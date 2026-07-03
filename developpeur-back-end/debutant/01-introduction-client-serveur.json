@@ -1,0 +1,360 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "debutant",
+  "module": "Introduction au Back-End et fonctionnement client-serveur",
+  "lesson": {
+    "title": "Comprendre le dialogue entre client et serveur",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le développement back-end consiste à écrire le code qui s'exécute sur un serveur, c'est-à-dire un ordinateur distant qui reçoit des demandes, traite des données, et renvoie des réponses, contrairement au front-end qui s'exécute directement dans le navigateur de l'utilisateur."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Le modèle client-serveur repose sur un échange simple : un client (souvent un navigateur ou une application mobile) envoie une requête à un serveur, qui la traite et renvoie une réponse. Ce cycle requête-réponse est au cœur de presque toutes les communications sur le web."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Ce dialogue fonctionne comme une commande au restaurant : le client (le convive) passe une commande précise, le serveur (la cuisine) la prépare, puis renvoie le plat demandé. Le convive n'a pas besoin de savoir comment le plat est cuisiné, seulement ce qu'il a demandé et ce qu'il reçoit en retour."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Chaque serveur est identifié par une adresse (comme un nom de domaine) et écoute sur un ou plusieurs ports, des numéros qui permettent de diriger une requête vers le bon service sur cette machine, un peu comme un numéro d'appartement précise à quel logement d'un immeuble une lettre est destinée."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "client-serveur-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Dans le modèle client-serveur, quel est le rôle principal du serveur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Recevoir des requêtes envoyées par des clients, les traiter, puis renvoyer une réponse appropriée.", "is_correct": true },
+        { "id": "b", "text": "Afficher directement les pages web dans la barre d'adresse du navigateur de l'utilisateur.", "is_correct": false },
+        { "id": "c", "text": "Stocker exclusivement les mots de passe des utilisateurs, sans aucune autre fonction.", "is_correct": false },
+        { "id": "d", "text": "Générer le design visuel et les couleurs d'un site web.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un serveur est un programme (souvent exécuté sur une machine distante) qui reste en écoute, attend qu'un client lui envoie une requête, puis exécute la logique nécessaire (consulter une base de données, effectuer un calcul, vérifier une autorisation) avant de renvoyer une réponse. C'est cette capacité à traiter des demandes et à y répondre de façon fiable et répétée qui définit fondamentalement le rôle d'un serveur, quel que soit le langage ou la technologie utilisés pour l'implémenter.",
+      "wrong_answer_explanations": {
+        "b": "L'affichage visuel d'une page dans le navigateur relève du rendu front-end (HTML, CSS, JavaScript exécuté côté client), pas du rôle du serveur lui-même.",
+        "c": "Un serveur peut stocker des données variées, mais son rôle ne se limite absolument pas aux mots de passe ; il gère l'ensemble de la logique métier et des échanges de données de l'application.",
+        "d": "Le design visuel (couleurs, mise en page) est défini par le CSS, exécuté et interprété côté client dans le navigateur, pas par le serveur."
+      },
+      "memory_tip": "Le serveur reçoit, traite, puis répond : il ne fait jamais l'inverse.",
+      "concept_tested": "role_serveur_modele_client_serveur"
+    },
+    {
+      "id_temp": "client-serveur-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : dans le modèle client-serveur classique, c'est toujours le client qui initie l'échange en envoyant une requête, le serveur ne fait qu'y répondre.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie pour le modèle client-serveur classique basé sur HTTP : le serveur reste passif, en écoute, et attend qu'un client lui envoie une requête avant de réagir. Il ne peut pas, de sa propre initiative, contacter un client au hasard pour lui envoyer des données sans qu'une requête préalable n'ait été établie (des technologies comme les WebSockets permettent des échanges plus bidirectionnels, mais elles sortent du modèle requête-réponse classique abordé ici).",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le principe fondamental du modèle client-serveur HTTP classique, où le serveur ne répond qu'en réaction à une requête initiée par un client, sans jamais prendre l'initiative en dehors de ce cadre."
+      },
+      "memory_tip": "Le client parle en premier ; le serveur ne fait qu'écouter et répondre.",
+      "concept_tested": "initiative_requete_client"
+    },
+    {
+      "id_temp": "client-serveur-003",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque terme du vocabulaire client-serveur à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Client", "right": "Programme (navigateur, application mobile) qui envoie une requête" },
+        { "left": "Serveur", "right": "Programme qui reçoit une requête, la traite, et renvoie une réponse" },
+        { "left": "Requête", "right": "Message envoyé par le client pour demander une action ou une donnée" },
+        { "left": "Réponse", "right": "Message renvoyé par le serveur contenant le résultat de la requête" }
+      ],
+      "correct_answer_explanation": "Ces quatre termes forment le vocabulaire de base de toute communication client-serveur. Le client est celui qui exprime un besoin sous forme de requête ; le serveur reçoit cette requête, exécute la logique nécessaire pour y répondre, puis retourne une réponse au client. Comprendre cette terminologie précisément est indispensable avant d'aborder des concepts plus avancés comme les API REST ou les codes de statut HTTP.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Client envoie une requête, serveur renvoie une réponse : ce cycle est la base de tout échange web.",
+      "concept_tested": "vocabulaire_base_client_serveur"
+    },
+    {
+      "id_temp": "client-serveur-004",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la méthode HTTP conventionnellement utilisée pour créer une nouvelle ressource sur un serveur.",
+      "code_snippet": "___ /utilisateurs HTTP/1.1",
+      "choices": [
+        { "id": "a", "text": "GET", "is_correct": false },
+        { "id": "b", "text": "POST", "is_correct": true },
+        { "id": "c", "text": "DELETE", "is_correct": false },
+        { "id": "d", "text": "HEAD", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La méthode HTTP POST est conventionnellement utilisée pour envoyer des données au serveur afin de créer une nouvelle ressource, comme un nouvel utilisateur ajouté à une liste. Le corps de la requête POST contient généralement les données de cette nouvelle ressource (par exemple son nom et son email), que le serveur va traiter et enregistrer, souvent dans une base de données.",
+      "wrong_answer_explanations": {
+        "a": "GET est utilisée pour récupérer une ressource existante, pas pour en créer une nouvelle ; elle ne devrait d'ailleurs jamais modifier l'état du serveur.",
+        "c": "DELETE est utilisée pour supprimer une ressource existante, l'opération inverse de la création.",
+        "d": "HEAD est similaire à GET mais ne renvoie que les en-têtes de la réponse, sans le corps ; elle sert à vérifier des métadonnées, pas à créer une ressource."
+      },
+      "memory_tip": "GET récupère, POST crée, DELETE supprime : ces méthodes HTTP correspondent chacune à une action précise.",
+      "concept_tested": "methode_http_post_creation"
+    },
+    {
+      "id_temp": "client-serveur-005",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Un client envoie une requête vers une page qui n'existe pas sur le serveur. Le serveur répond avec le code de statut HTTP 404. Que signifie ce code pour le client ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le serveur a rencontré une erreur interne inattendue lors du traitement de la requête.", "is_correct": false },
+        { "id": "b", "text": "La requête a été traitée avec succès et la ressource demandée est bien renvoyée.", "is_correct": false },
+        { "id": "c", "text": "La ressource demandée par le client n'a pas été trouvée sur le serveur.", "is_correct": true },
+        { "id": "d", "text": "Le client doit patienter, car le serveur est temporairement surchargé.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le code de statut 404 (Not Found) signifie précisément que le serveur a bien reçu et compris la requête, mais qu'il n'a trouvé aucune ressource correspondant à l'URL demandée par le client. C'est un code très courant, par exemple lorsqu'un lien pointe vers une page supprimée ou que l'utilisateur a fait une faute de frappe dans l'URL. Il fait partie de la famille des codes 4xx, qui indiquent une erreur du côté du client (une demande mal formée ou invalide), contrairement aux codes 5xx qui indiquent une erreur côté serveur.",
+      "wrong_answer_explanations": {
+        "a": "Une erreur interne inattendue du serveur correspondrait plutôt à un code de la famille 5xx, comme 500 (Internal Server Error), pas à 404.",
+        "b": "Un traitement réussi avec la ressource bien renvoyée correspondrait à un code de la famille 2xx, comme 200 (OK), l'exact opposé de 404.",
+        "d": "Une surcharge temporaire du serveur correspondrait plutôt à un code comme 503 (Service Unavailable), pas à 404, qui concerne une ressource introuvable, pas une indisponibilité du serveur."
+      },
+      "memory_tip": "404 : la ressource demandée est introuvable sur le serveur, mais le serveur lui-même fonctionne normalement.",
+      "concept_tested": "signification_code_statut_404"
+    },
+    {
+      "id_temp": "client-serveur-006",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "À quoi sert un numéro de port dans une communication réseau entre un client et un serveur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il identifie de façon unique l'adresse géographique physique du serveur.", "is_correct": false },
+        { "id": "b", "text": "Il chiffre automatiquement toutes les données échangées entre le client et le serveur.", "is_correct": false },
+        { "id": "c", "text": "Il remplace complètement le besoin d'une adresse ou d'un nom de domaine pour joindre un serveur.", "is_correct": false },
+        { "id": "d", "text": "Il permet de diriger une requête vers le bon service ou processus qui écoute sur cette machine, parmi potentiellement plusieurs services actifs.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une même machine serveur peut faire tourner plusieurs services simultanément (un serveur web, une base de données, un serveur de messagerie, par exemple). Le numéro de port (comme 80 pour HTTP, 443 pour HTTPS, ou 5432 pour PostgreSQL par convention) permet de préciser à quel service précis, parmi ceux actifs sur cette machine, la requête est destinée, un peu comme un numéro d'appartement précise à quel logement d'un immeuble une lettre est destinée.",
+      "wrong_answer_explanations": {
+        "a": "Le port n'a aucun rapport avec une localisation géographique ; c'est l'adresse IP ou le nom de domaine qui identifie la machine, le port identifie ensuite le service sur cette machine.",
+        "b": "Le port ne chiffre rien par lui-même ; c'est le protocole utilisé (comme HTTPS plutôt que HTTP) qui détermine si la communication est chiffrée, indépendamment du port choisi.",
+        "c": "Le port complète l'adresse ou le nom de domaine, il ne le remplace pas : les deux informations sont nécessaires ensemble pour joindre précisément un service donné sur une machine donnée."
+      },
+      "memory_tip": "L'adresse identifie la machine, le port identifie le service précis sur cette machine.",
+      "concept_tested": "role_numero_port"
+    },
+    {
+      "id_temp": "client-serveur-007",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Cette requête HTTP brute contient une erreur de syntaxe qui l'empêcherait d'être correctement interprétée par un serveur. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: GET /utilisateurs HTTP/1.1\n2: Host www.example.com\n3: Accept: application/json\n4: Connection: keep-alive",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : l'en-tête Host doit être suivi d'un deux-points avant sa valeur, comme les autres en-têtes ('Host: www.example.com').", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Dans une requête HTTP brute, chaque en-tête suit le format 'Nom-de-l-en-tête: valeur', avec un deux-points séparant le nom de la valeur. La ligne 2 écrit 'Host www.example.com' sans ce deux-points, ce qui rendrait l'en-tête invalide et non reconnu par un serveur strict, contrairement aux lignes 3 et 4 qui respectent correctement ce format avec 'Accept:' et 'Connection:'.",
+      "wrong_answer_explanations": {
+        "b": "La ligne de requête (méthode, chemin, version HTTP) est correctement formée : 'GET /utilisateurs HTTP/1.1' respecte la syntaxe attendue.",
+        "c": "L'en-tête Accept respecte correctement le format 'Nom: valeur' avec son deux-points.",
+        "d": "L'en-tête Connection respecte correctement le format 'Nom: valeur' avec son deux-points."
+      },
+      "memory_tip": "Chaque en-tête HTTP suit le format 'Nom: valeur', avec un deux-points obligatoire entre les deux.",
+      "concept_tested": "syntaxe_en_tete_http"
+    },
+    {
+      "id_temp": "client-serveur-008",
+      "format": "drag_drop",
+      "difficulty": "facile",
+      "question_text": "Remets dans l'ordre les étapes d'un cycle typique de requête-réponse entre un navigateur et un serveur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'utilisateur saisit une URL dans son navigateur." },
+        { "id": "b", "text": "Le navigateur envoie une requête HTTP vers le serveur correspondant à cette URL." },
+        { "id": "c", "text": "Le serveur reçoit la requête, exécute la logique nécessaire, et prépare une réponse." },
+        { "id": "d", "text": "Le serveur renvoie la réponse (souvent du HTML, du JSON, ou une erreur) au navigateur." },
+        { "id": "e", "text": "Le navigateur reçoit la réponse et l'affiche ou la traite selon son contenu." }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "Ce cycle illustre le déroulement complet d'une interaction client-serveur classique : l'utilisateur déclenche l'action en saisissant une URL, le navigateur traduit cela en une requête HTTP envoyée au serveur concerné, le serveur traite cette requête (calculs, accès à une base de données), puis renvoie une réponse, que le navigateur reçoit enfin et affiche ou traite selon son type de contenu. Chaque étape dépend de la précédente, dans cet ordre strict.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Saisie de l'URL, envoi de la requête, traitement serveur, réponse, puis affichage : cet ordre ne varie jamais.",
+      "concept_tested": "cycle_requete_reponse_complet"
+    },
+    {
+      "id_temp": "client-serveur-009",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la principale différence entre HTTP et HTTPS ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "HTTP n'existe plus du tout aujourd'hui, seul HTTPS est utilisé sur le web moderne.", "is_correct": false },
+        { "id": "b", "text": "HTTPS chiffre les données échangées entre le client et le serveur, alors que HTTP les transmet en clair, sans chiffrement.", "is_correct": true },
+        { "id": "c", "text": "HTTP fonctionne uniquement pour les requêtes GET, alors que HTTPS gère toutes les autres méthodes.", "is_correct": false },
+        { "id": "d", "text": "HTTPS est un langage de programmation distinct de HTTP, utilisé uniquement côté serveur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "HTTPS (HTTP Secure) ajoute une couche de chiffrement (via TLS) par-dessus le protocole HTTP classique, rendant les données échangées illisibles pour quiconque intercepterait la communication en transit, comme un mot de passe ou un numéro de carte bancaire. HTTP, sans ce chiffrement, transmet les données en clair, ce qui les rend vulnérables à une interception sur un réseau non sécurisé. C'est pour cette raison que HTTPS est aujourd'hui la norme recommandée, en particulier pour tout site manipulant des données sensibles.",
+      "wrong_answer_explanations": {
+        "a": "HTTP existe toujours et reste techniquement utilisable, même si HTTPS est largement recommandé et privilégié aujourd'hui pour des raisons de sécurité ; ce n'est pas une disparition totale.",
+        "c": "Les deux protocoles supportent exactement les mêmes méthodes HTTP (GET, POST, PUT, DELETE, etc.) ; la différence ne porte que sur le chiffrement, pas sur les méthodes disponibles.",
+        "d": "HTTPS n'est pas un langage de programmation ; c'est une variante sécurisée (chiffrée) du protocole de communication HTTP, utilisée aussi bien côté client que côté serveur."
+      },
+      "memory_tip": "Le 'S' de HTTPS veut dire 'Secure' : les données sont chiffrées en transit, contrairement à HTTP.",
+      "concept_tested": "difference_http_https"
+    },
+    {
+      "id_temp": "client-serveur-010",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : dans le modèle HTTP classique (sans WebSocket ni technologie équivalente), un serveur peut envoyer des données à un client à tout moment, même sans requête préalable de ce client.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Dans le modèle HTTP classique, la communication est strictement initiée par le client : le serveur ne peut répondre qu'à une requête déjà reçue, il ne peut pas spontanément 'pousser' des données vers un client sans requête préalable. Pour des besoins de communication en temps réel où le serveur doit pouvoir initier l'envoi de données (comme une messagerie instantanée), on utilise des technologies complémentaires comme les WebSockets, qui sortent du modèle requête-réponse HTTP classique abordé dans ce module.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignorerait la contrainte fondamentale du modèle HTTP classique, où toute communication doit être initiée par une requête du client avant qu'une réponse du serveur puisse être envoyée."
+      },
+      "memory_tip": "En HTTP classique, le serveur ne parle jamais en premier : il attend toujours une requête du client.",
+      "concept_tested": "limite_initiative_serveur_http_classique"
+    },
+    {
+      "id_temp": "client-serveur-011",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le chiffre qui débute la famille de codes de statut HTTP indiquant un succès de la requête.",
+      "code_snippet": "Un code de statut commençant par le chiffre ___ (comme 200 ou 201) indique que la requête a été traitée avec succès.",
+      "choices": [
+        { "id": "a", "text": "1", "is_correct": false },
+        { "id": "b", "text": "4", "is_correct": false },
+        { "id": "c", "text": "2", "is_correct": true },
+        { "id": "d", "text": "5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les codes de statut HTTP commençant par 2 (la famille 2xx) indiquent qu'une requête a été reçue, comprise, et traitée avec succès par le serveur, comme 200 (OK) ou 201 (Created). Cette organisation par famille de premier chiffre permet de catégoriser rapidement le type de résultat d'une requête, sans avoir à mémoriser chaque code individuellement.",
+      "wrong_answer_explanations": {
+        "a": "La famille 1xx correspond à des réponses informatives intermédiaires (comme 100 Continue), pas à un succès final de la requête.",
+        "b": "La famille 4xx correspond à une erreur du côté du client (comme 404 Not Found ou 400 Bad Request), pas à un succès.",
+        "d": "La famille 5xx correspond à une erreur du côté du serveur (comme 500 Internal Server Error), pas à un succès."
+      },
+      "memory_tip": "2xx = succès, 4xx = erreur côté client, 5xx = erreur côté serveur.",
+      "concept_tested": "famille_codes_statut_2xx"
+    },
+    {
+      "id_temp": "client-serveur-012",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Dans l'URL suivante, quel est le numéro de port utilisé pour joindre le serveur ?",
+      "code_snippet": "https://api.example.com:8443/utilisateurs?id=5",
+      "choices": [
+        { "id": "a", "text": "443, le port par défaut de HTTPS.", "is_correct": false },
+        { "id": "b", "text": "5, car c'est la valeur associée au paramètre id dans l'URL.", "is_correct": false },
+        { "id": "c", "text": "80, le port par défaut de HTTP.", "is_correct": false },
+        { "id": "d", "text": "8443, le port explicitement précisé après le nom de domaine dans l'URL.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Dans une URL, le numéro de port, quand il est explicitement précisé, apparaît juste après le nom de domaine, séparé par un deux-points, avant le chemin de la ressource. Ici, ':8443' indique que le serveur écoute sur le port 8443 pour cette requête, remplaçant le port par défaut habituel de HTTPS (443) qui aurait été utilisé implicitement si aucun port n'avait été précisé dans l'URL.",
+      "wrong_answer_explanations": {
+        "a": "443 est bien le port par défaut de HTTPS, mais il n'est utilisé que lorsqu'aucun port n'est explicitement précisé dans l'URL ; ici, 8443 est explicitement indiqué et prévaut.",
+        "b": "'id=5' est un paramètre de requête (query parameter) transmis dans l'URL, sans aucun rapport avec le numéro de port utilisé pour la connexion.",
+        "c": "80 est le port par défaut de HTTP (non sécurisé), pas de HTTPS, et de toute façon un port explicitement précisé dans l'URL prévaut toujours sur un port par défaut."
+      },
+      "memory_tip": "Le port explicitement précisé dans une URL (après les deux-points) prévaut toujours sur le port par défaut du protocole.",
+      "concept_tested": "identification_port_dans_url"
+    },
+    {
+      "id_temp": "client-serveur-013",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que signifie le terme 'stateless' (sans état) appliqué au protocole HTTP ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Chaque requête HTTP est traitée indépendamment, sans que le serveur ne conserve automatiquement de mémoire des requêtes précédentes de ce même client.", "is_correct": true },
+        { "id": "b", "text": "Le serveur ne peut jamais stocker aucune donnée dans une base de données.", "is_correct": false },
+        { "id": "c", "text": "Le client ne peut envoyer qu'une seule requête au serveur pendant toute la durée de vie de l'application.", "is_correct": false },
+        { "id": "d", "text": "Les réponses du serveur ne peuvent jamais contenir de données, seulement des codes de statut.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le caractère 'stateless' de HTTP signifie que chaque requête est traitée de façon totalement indépendante des requêtes précédentes : le serveur ne garde, par défaut, aucun souvenir automatique qu'un client donné a déjà envoyé une requête auparavant. Si l'application a besoin de mémoriser un état entre plusieurs requêtes (comme le fait qu'un utilisateur soit connecté), cela doit être géré explicitement, par exemple via des cookies, des sessions, ou des tokens envoyés à chaque nouvelle requête.",
+      "wrong_answer_explanations": {
+        "b": "Le caractère stateless de HTTP concerne uniquement le protocole de communication lui-même, pas la capacité du serveur à stocker des données dans une base de données, qui reste entière et indépendante de cette notion.",
+        "c": "Un client peut envoyer autant de requêtes qu'il le souhaite ; le caractère stateless signifie seulement que chacune est traitée indépendamment des autres, pas qu'il existe une limite au nombre de requêtes.",
+        "d": "Les réponses HTTP contiennent très souvent des données (HTML, JSON, images), en plus du code de statut ; le caractère stateless ne limite en rien le contenu des réponses."
+      },
+      "memory_tip": "Stateless signifie que chaque requête est traitée seule, sans mémoire automatique des requêtes précédentes.",
+      "concept_tested": "definition_stateless_http"
+    },
+    {
+      "id_temp": "client-serveur-014",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque famille de codes de statut HTTP à sa signification générale.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "1xx", "right": "Réponse informative intermédiaire, traitement en cours" },
+        { "left": "2xx", "right": "La requête a été traitée avec succès" },
+        { "left": "4xx", "right": "Erreur causée par la requête du client" },
+        { "left": "5xx", "right": "Erreur survenue du côté du serveur" }
+      ],
+      "correct_answer_explanation": "Le premier chiffre d'un code de statut HTTP indique immédiatement sa catégorie générale : 1xx pour une information intermédiaire, 2xx pour un succès, 4xx pour une erreur imputable à la requête du client (mauvaise URL, données invalides), et 5xx pour une erreur survenue côté serveur pendant le traitement. Reconnaître cette catégorisation permet de diagnostiquer rapidement l'origine d'un problème lors du débogage d'une application.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "1xx info, 2xx succès, 4xx erreur client, 5xx erreur serveur : le premier chiffre suffit pour catégoriser un code de statut.",
+      "concept_tested": "categorisation_familles_codes_statut"
+    },
+    {
+      "id_temp": "client-serveur-015",
+      "format": "drag_drop",
+      "difficulty": "facile",
+      "question_text": "Remets dans l'ordre les composants d'une URL, du plus général au plus précis.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Protocole (https://)" },
+        { "id": "b", "text": "Nom de domaine (api.example.com)" },
+        { "id": "c", "text": "Port, si précisé (:8443)" },
+        { "id": "d", "text": "Chemin de la ressource (/utilisateurs)" },
+        { "id": "e", "text": "Paramètres de requête (?id=5)" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "Une URL suit une structure ordonnée bien définie : le protocole précise comment communiquer (https:// pour une connexion chiffrée), le nom de domaine identifie la machine à joindre, le port (s'il est précisé) identifie le service exact sur cette machine, le chemin désigne la ressource précise demandée, et les paramètres de requête ajoutent des informations complémentaires à cette demande. Reconnaître chaque composant permet de lire et de construire correctement n'importe quelle URL.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Protocole, domaine, port, chemin, puis paramètres : c'est l'ordre fixe de construction d'une URL complète.",
+      "concept_tested": "structure_ordonnee_url"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Client",
+      "short_definition": "Programme qui envoie une requête à un serveur pour demander une action ou une donnée.",
+      "concrete_example": "Un navigateur web est un client qui envoie une requête pour afficher une page."
+    },
+    {
+      "term": "Serveur",
+      "short_definition": "Programme qui reçoit des requêtes, les traite, puis renvoie une réponse au client.",
+      "concrete_example": "Un serveur web reçoit une requête GET et renvoie le HTML de la page demandée."
+    },
+    {
+      "term": "Port",
+      "short_definition": "Numéro qui identifie un service précis parmi ceux actifs sur une même machine serveur.",
+      "concrete_example": "Le port 443 est utilisé par défaut pour les connexions HTTPS."
+    },
+    {
+      "term": "Code de statut HTTP",
+      "short_definition": "Nombre renvoyé par le serveur indiquant le résultat du traitement d'une requête.",
+      "concrete_example": "Le code 404 signifie que la ressource demandée n'a pas été trouvée."
+    },
+    {
+      "term": "HTTPS",
+      "short_definition": "Version sécurisée et chiffrée du protocole HTTP, protégeant les données en transit.",
+      "concrete_example": "Un site affichant un cadenas dans la barre d'adresse utilise HTTPS."
+    },
+    {
+      "term": "Stateless",
+      "short_definition": "Caractéristique de HTTP où chaque requête est traitée indépendamment, sans mémoire automatique des précédentes.",
+      "concrete_example": "Sans cookie ni token, le serveur ne sait pas qu'une requête précédente venait du même utilisateur."
+    }
+  ]
+}

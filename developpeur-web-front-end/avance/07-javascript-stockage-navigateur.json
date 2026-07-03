@@ -1,0 +1,269 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "JavaScript — Stockage navigateur",
+  "lesson": {
+    "title": "Conserver des données dans le navigateur",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "localStorage et sessionStorage permettent de stocker des données directement dans le navigateur, sans serveur. localStorage conserve les données indéfiniment, même après fermeture du navigateur, tandis que sessionStorage les efface dès que l'onglet est fermé."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Ces deux API ne stockent que des chaînes de caractères. Pour sauvegarder un objet ou un tableau, il faut d'abord le convertir en texte avec JSON.stringify(), puis le reconvertir en objet JavaScript avec JSON.parse() lors de la lecture."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "localStorage est comme un carnet de notes qu'on range dans un tiroir : il reste là indéfiniment, même après avoir quitté la pièce. sessionStorage est comme un post-it collé sur l'écran, utile pendant la session de travail en cours, mais jeté dès qu'on ferme l'ordinateur (l'onglet)."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "localStorage ne doit jamais contenir de données sensibles (mots de passe, tokens d'authentification critiques), car il est accessible à tout script JavaScript exécuté sur la page, y compris un script malveillant injecté via une faille de sécurité comme le XSS."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-storage-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la principale différence entre localStorage et sessionStorage ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "localStorage conserve les données indéfiniment, sessionStorage les efface à la fermeture de l'onglet.", "is_correct": true },
+        { "id": "b", "text": "sessionStorage peut stocker des objets directement, localStorage uniquement du texte.", "is_correct": false },
+        { "id": "c", "text": "localStorage n'est disponible que sur mobile, sessionStorage uniquement sur ordinateur.", "is_correct": false },
+        { "id": "d", "text": "Il n'existe aucune différence, ce sont deux noms pour la même API.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "localStorage persiste les données de façon durable : elles restent disponibles même après fermeture complète du navigateur ou redémarrage de l'ordinateur, jusqu'à suppression explicite. sessionStorage, lui, est limité à la durée de vie de l'onglet : dès que l'onglet est fermé, toutes ses données disparaissent définitivement. Le choix entre les deux dépend donc de la durée pendant laquelle on souhaite conserver l'information.",
+      "wrong_answer_explanations": {
+        "b": "Les deux API fonctionnent de façon identique concernant le type de données stockées : toutes deux ne stockent que des chaînes de caractères, nécessitant JSON.stringify() pour des objets.",
+        "c": "Ces deux API sont disponibles sur tous les navigateurs modernes, mobiles comme ordinateurs, sans distinction de plateforme.",
+        "d": "Ce sont deux API distinctes avec un comportement de persistance différent, malgré une interface de programmation (setItem, getItem...) très similaire."
+      },
+      "memory_tip": "localStorage = carnet dans un tiroir (persistant). sessionStorage = post-it sur l'écran (disparaît à la fermeture de l'onglet).",
+      "concept_tested": "difference_localstorage_vs_sessionstorage"
+    },
+    {
+      "id_temp": "js-storage-002",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la méthode qui enregistre une valeur dans localStorage.",
+      "code_snippet": "localStorage.___(\"theme\", \"sombre\");",
+      "choices": [
+        { "id": "a", "text": "setItem", "is_correct": true },
+        { "id": "b", "text": "set", "is_correct": false },
+        { "id": "c", "text": "save", "is_correct": false },
+        { "id": "d", "text": "store", "is_correct": false }
+      ],
+      "correct_answer_explanation": "setItem(cle, valeur) enregistre une paire clé-valeur dans localStorage. Ici, la clé \"theme\" est associée à la valeur \"sombre\". Cette donnée reste stockée dans le navigateur jusqu'à ce qu'elle soit explicitement supprimée avec removeItem(), écrasée par un nouvel appel à setItem() avec la même clé, ou que localStorage soit entièrement vidé avec clear().",
+      "wrong_answer_explanations": {
+        "b": "set n'est pas le nom correct de la méthode ; il manque le mot Item, qui fait partie intégrante du nom officiel de la méthode.",
+        "c": "save n'est pas une méthode reconnue de l'API localStorage.",
+        "d": "store n'existe pas non plus comme méthode de cette API."
+      },
+      "memory_tip": "setItem(cle, valeur) pour enregistrer, getItem(cle) pour lire, removeItem(cle) pour supprimer une entrée précise.",
+      "concept_tested": "methode_setitem_localstorage"
+    },
+    {
+      "id_temp": "js-storage-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : localStorage et sessionStorage ne peuvent stocker que des chaînes de caractères, jamais directement des objets ou des tableaux.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Ces deux API de stockage n'acceptent que des chaînes de caractères en valeur. Si on essaie de stocker directement un objet ou un tableau, JavaScript le convertit automatiquement en la chaîne \"[object Object]\" (une conversion peu utile), ce qui fait perdre toutes les données réelles. Il faut donc toujours passer par JSON.stringify() avant de stocker un objet ou un tableau, puis JSON.parse() pour le récupérer correctement à la lecture.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une limitation fondamentale de ces API, à l'origine du besoin systématique de passer par JSON.stringify() et JSON.parse() pour manipuler des structures de données complexes."
+      },
+      "memory_tip": "localStorage et sessionStorage ne connaissent que le texte : toujours JSON.stringify() avant de stocker un objet ou un tableau.",
+      "concept_tested": "localstorage_uniquement_chaines_caracteres"
+    },
+    {
+      "id_temp": "js-storage-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Après rechargement de la page, la console affiche \"[object Object]\" au lieu des informations de l'utilisateur. Sur quelle ligne se trouve la cause du problème ?",
+      "code_snippet": "1: const utilisateur = { nom: \"Zoé\", age: 28 };\n2: localStorage.setItem(\"utilisateur\", utilisateur);\n3: \n4: const donneesRecuperees = localStorage.getItem(\"utilisateur\");\n5: console.log(donneesRecuperees);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 2 tente de stocker directement l'objet utilisateur, sans le convertir en texte. localStorage ne pouvant contenir que des chaînes de caractères, JavaScript convertit automatiquement l'objet en la chaîne générique \"[object Object]\", perdant ainsi toutes ses propriétés réelles (nom et age). La correction consiste à écrire localStorage.setItem(\"utilisateur\", JSON.stringify(utilisateur));, qui transforme l'objet en une chaîne JSON exploitable, à reconvertir ensuite avec JSON.parse() lors de la lecture.",
+      "wrong_answer_explanations": {
+        "a": "La création de l'objet utilisateur est parfaitement correcte en elle-même.",
+        "c": "getItem(\"utilisateur\") récupère fidèlement ce qui a été stocké, mais ce qui a été stocké était déjà corrompu par l'erreur de la ligne 2.",
+        "d": "console.log affiche exactement la valeur reçue ; le problème vient de la donnée corrompue en amont, pas de cet affichage."
+      },
+      "memory_tip": "Stocker un objet sans JSON.stringify() donne systématiquement \"[object Object]\", une conversion automatique inutile.",
+      "concept_tested": "erreur_stockage_objet_sans_json_stringify"
+    },
+    {
+      "id_temp": "js-storage-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque méthode ou fonction à son rôle dans le stockage de données structurées.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "localStorage.setItem()", "right": "Enregistre une paire clé-valeur de façon persistante" },
+        { "left": "localStorage.getItem()", "right": "Récupère la valeur (chaîne) associée à une clé" },
+        { "left": "JSON.stringify()", "right": "Convertit un objet ou un tableau JavaScript en chaîne de caractères" },
+        { "left": "JSON.parse()", "right": "Convertit une chaîne de caractères JSON en objet ou tableau JavaScript" }
+      ],
+      "correct_answer_explanation": "Ces quatre opérations forment le cycle complet pour stocker et récupérer une structure de données complexe dans localStorage. On convertit d'abord l'objet en chaîne avec JSON.stringify(), on la stocke avec setItem(), on la récupère plus tard avec getItem() (qui renvoie toujours une chaîne), puis on la reconvertit en objet exploitable avec JSON.parse(). Oublier l'une de ces quatre étapes casse généralement tout le processus.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Pour stocker : stringify puis setItem. Pour récupérer : getItem puis parse. Toujours dans cet ordre logique.",
+      "concept_tested": "cycle_stockage_json_localstorage"
+    },
+    {
+      "id_temp": "js-storage-006",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const panier = [\"pomme\", \"pain\", \"lait\"];\nlocalStorage.setItem(\"panier\", JSON.stringify(panier));\n\nconst panierRecupere = JSON.parse(localStorage.getItem(\"panier\"));\nconsole.log(panierRecupere.length);",
+      "choices": [
+        { "id": "a", "text": "3", "is_correct": true },
+        { "id": "b", "text": "\"[\\\"pomme\\\",\\\"pain\\\",\\\"lait\\\"]\"", "is_correct": false },
+        { "id": "c", "text": "undefined", "is_correct": false },
+        { "id": "d", "text": "Une erreur, car localStorage ne peut pas stocker de tableaux.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JSON.stringify(panier) transforme le tableau en une chaîne de caractères JSON valide, correctement stockée par setItem(). Lors de la récupération, getItem() renvoie cette chaîne, que JSON.parse() reconvertit fidèlement en un véritable tableau JavaScript de trois éléments. panierRecupere.length vaut donc bien 3, exactement comme le tableau d'origine, prouvant que la conversion aller-retour n'a fait perdre aucune donnée.",
+      "wrong_answer_explanations": {
+        "b": "Cette chaîne correspondrait à panierRecupere lui-même si on avait oublié JSON.parse() ; mais ici, .length est appliqué après une conversion réussie en véritable tableau, donnant un nombre, pas du texte.",
+        "c": "length est bien définie sur un tableau JavaScript valide reconstruit par JSON.parse() ; elle ne peut pas être undefined dans ce contexte.",
+        "d": "localStorage peut tout à fait stocker un tableau, à condition de le convertir d'abord en chaîne avec JSON.stringify(), ce qui est fait correctement ici."
+      },
+      "memory_tip": "JSON.stringify() puis JSON.parse() permet un aller-retour fidèle : le tableau récupéré est identique à l'original.",
+      "concept_tested": "cycle_complet_stringify_parse_tableau"
+    },
+    {
+      "id_temp": "js-storage-007",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour sauvegarder les préférences d'un utilisateur sous forme d'objet, puis les récupérer correctement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "const preferences = { theme: \"sombre\", langue: \"fr\" };" },
+        { "id": "b", "text": "localStorage.setItem(\"preferences\", JSON.stringify(preferences));" },
+        { "id": "c", "text": "const donneesBrutes = localStorage.getItem(\"preferences\");" },
+        { "id": "d", "text": "const preferencesRecuperees = JSON.parse(donneesBrutes);" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "On crée d'abord l'objet préférences en mémoire. On le convertit ensuite en chaîne JSON avant de le stocker avec setItem(), car localStorage ne peut recevoir que du texte. Plus tard (potentiellement après un rechargement de page), on récupère cette chaîne brute avec getItem(). Enfin, JSON.parse() reconvertit cette chaîne en un véritable objet JavaScript à nouveau exploitable, avec ses propriétés theme et langue accessibles normalement.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Créer l'objet, le transformer en texte pour le stocker, puis inverser l'opération pour le récupérer sous sa forme originale.",
+      "concept_tested": "ordre_stockage_recuperation_objet_json"
+    },
+    {
+      "id_temp": "js-storage-008",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il déconseillé de stocker un token d'authentification sensible directement dans localStorage ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que n'importe quel script JavaScript exécuté sur la page (y compris un script malveillant injecté via une faille XSS) peut lire librement le contenu de localStorage.", "is_correct": true },
+        { "id": "b", "text": "Parce que localStorage ne peut contenir que des nombres, jamais du texte comme un token.", "is_correct": false },
+        { "id": "c", "text": "Parce que localStorage est automatiquement envoyé à tous les sites visités par l'utilisateur.", "is_correct": false },
+        { "id": "d", "text": "Parce que localStorage limite le stockage à un seul caractère par entrée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "localStorage est accessible par n'importe quel script JavaScript s'exécutant dans le contexte de la page, sans restriction particulière. Si une faille de sécurité (comme une injection XSS) permet à un attaquant d'exécuter du code JavaScript sur la page, il peut directement lire tout le contenu de localStorage, y compris un token d'authentification sensible, et l'utiliser pour usurper l'identité de l'utilisateur. C'est pourquoi les données sensibles sont généralement préférées dans des cookies avec l'attribut HttpOnly, inaccessibles depuis JavaScript.",
+      "wrong_answer_explanations": {
+        "b": "localStorage stocke uniquement des chaînes de caractères, ce qui inclut parfaitement du texte comme un token ; ce n'est pas une limitation de type qui pose problème ici.",
+        "c": "localStorage reste strictement propre à chaque origine (domaine) et n'est jamais partagé automatiquement avec d'autres sites visités par l'utilisateur ; le risque vient d'un accès JavaScript local à la page elle-même, pas d'une transmission externe automatique.",
+        "d": "Il n'existe aucune limite d'un seul caractère par entrée ; localStorage peut stocker des chaînes de plusieurs kilo-octets par clé, dans la limite globale de stockage du navigateur (généralement autour de 5 à 10 Mo)."
+      },
+      "memory_tip": "localStorage est lisible par tout script sur la page : jamais de données ultra-sensibles dedans, à cause du risque XSS.",
+      "concept_tested": "risque_securite_token_dans_localstorage"
+    },
+    {
+      "id_temp": "js-storage-009",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la fonction qui reconvertit une chaîne JSON récupérée de localStorage en véritable objet JavaScript.",
+      "code_snippet": "const chaineBrute = localStorage.getItem(\"profil\");\nconst profil = JSON.___(chaineBrute);\nconsole.log(profil.nom);",
+      "choices": [
+        { "id": "a", "text": "parse", "is_correct": true },
+        { "id": "b", "text": "stringify", "is_correct": false },
+        { "id": "c", "text": "toObject", "is_correct": false },
+        { "id": "d", "text": "decode", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JSON.parse() effectue l'opération inverse de JSON.stringify() : elle prend une chaîne de caractères au format JSON et la transforme en une structure JavaScript exploitable (objet, tableau, ou valeur simple). C'est cette étape qui permet ensuite d'accéder normalement à des propriétés comme profil.nom, ce qui serait impossible sur une simple chaîne de caractères brute.",
+      "wrong_answer_explanations": {
+        "b": "stringify() fait l'opération inverse : elle transforme un objet JavaScript en chaîne de caractères, pas l'inverse comme demandé ici.",
+        "c": "toObject n'est pas une méthode reconnue de l'objet JSON en JavaScript standard.",
+        "d": "decode n'est pas non plus une méthode de l'objet JSON ; le terme correct pour cette conversion est parse."
+      },
+      "memory_tip": "stringify transforme un objet en texte. parse fait l'inverse : transforme du texte JSON en objet.",
+      "concept_tested": "methode_json_parse_reconversion"
+    },
+    {
+      "id_temp": "js-storage-010",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il si on appelle localStorage.getItem() avec une clé qui n'existe pas dans le stockage ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "La méthode renvoie null.", "is_correct": true },
+        { "id": "b", "text": "Une erreur est levée, interrompant l'exécution du script.", "is_correct": false },
+        { "id": "c", "text": "La méthode renvoie une chaîne vide \"\".", "is_correct": false },
+        { "id": "d", "text": "La méthode crée automatiquement cette clé avec une valeur par défaut.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "getItem() renvoie null lorsque la clé demandée n'existe pas dans le stockage, sans jamais provoquer d'erreur. C'est un comportement important à connaître, notamment quand on essaie ensuite d'appliquer JSON.parse() sur ce résultat : JSON.parse(null) renvoie effectivement null sans planter, mais il est prudent de vérifier explicitement l'existence de la donnée avant de la traiter, pour éviter des comportements inattendus plus loin dans le code.",
+      "wrong_answer_explanations": {
+        "b": "Aucune erreur n'est levée dans ce cas ; getItem() est conçue pour renvoyer simplement null en l'absence de correspondance, sans interrompre l'exécution du script.",
+        "c": "Une chaîne vide représenterait une valeur réellement stockée (vide), ce qui est différent de l'absence totale d'entrée pour cette clé, signalée par null.",
+        "d": "getItem() est une opération de lecture uniquement ; elle ne crée jamais automatiquement de nouvelle entrée dans le stockage, même en l'absence de correspondance."
+      },
+      "memory_tip": "getItem() sur une clé absente renvoie toujours null, jamais une erreur ni une chaîne vide.",
+      "concept_tested": "getitem_cle_absente_renvoie_null"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "localStorage",
+      "short_definition": "API de stockage navigateur qui conserve des données sous forme de chaînes de caractères, de façon persistante.",
+      "concrete_example": "localStorage.setItem(\"theme\", \"sombre\"); reste disponible même après fermeture du navigateur."
+    },
+    {
+      "term": "sessionStorage",
+      "short_definition": "API de stockage navigateur similaire à localStorage, mais limitée à la durée de vie de l'onglet ouvert.",
+      "concrete_example": "Les données stockées dans sessionStorage disparaissent dès que l'onglet est fermé."
+    },
+    {
+      "term": "JSON.stringify()",
+      "short_definition": "Fonction qui convertit un objet ou un tableau JavaScript en chaîne de caractères au format JSON.",
+      "concrete_example": "JSON.stringify({ nom: \"Zoé\" }) renvoie la chaîne '{\"nom\":\"Zoé\"}'."
+    },
+    {
+      "term": "JSON.parse()",
+      "short_definition": "Fonction qui convertit une chaîne de caractères au format JSON en objet ou tableau JavaScript exploitable.",
+      "concrete_example": "JSON.parse('{\"nom\":\"Zoé\"}') renvoie l'objet { nom: \"Zoé\" }."
+    },
+    {
+      "term": "setItem() / getItem()",
+      "short_definition": "Méthodes de localStorage et sessionStorage pour enregistrer et récupérer une valeur associée à une clé.",
+      "concrete_example": "localStorage.setItem(\"cle\", \"valeur\"); puis localStorage.getItem(\"cle\") renvoie \"valeur\"."
+    },
+    {
+      "term": "XSS (Cross-Site Scripting)",
+      "short_definition": "Faille de sécurité permettant à un attaquant d'exécuter du code JavaScript non autorisé sur une page.",
+      "concrete_example": "Un script XSS injecté peut lire tout le contenu de localStorage, y compris des données sensibles mal protégées."
+    },
+    {
+      "term": "removeItem() / clear()",
+      "short_definition": "Méthodes pour supprimer une entrée précise ou vider entièrement le stockage.",
+      "concrete_example": "localStorage.removeItem(\"theme\"); supprime uniquement cette clé, tandis que localStorage.clear(); efface tout."
+    }
+  ]
+}

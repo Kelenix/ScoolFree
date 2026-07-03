@@ -1,0 +1,367 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "JavaScript — Objets littéraux",
+  "lesson": {
+    "title": "Regrouper des données liées ensemble",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un objet littéral regroupe plusieurs valeurs liées sous forme de propriétés nommées, entre accolades. const utilisateur = { nom: \"Lina\", age: 28 }; crée un objet avec deux propriétés, nom et age."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Un objet est comme une fiche d'identité : chaque information (nom, âge, ville) est une propriété étiquetée, regroupée dans une seule fiche, plutôt que dispersée dans plusieurs variables séparées et difficiles à relier entre elles."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "On accède à une propriété avec la notation point (utilisateur.nom) ou la notation crochets (utilisateur[\"nom\"]). La notation point est plus lisible, mais la notation crochets est nécessaire quand le nom de la propriété est stocké dans une variable ou contient des caractères spéciaux."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un objet peut aussi contenir des fonctions, appelées méthodes dans ce contexte. À l'intérieur d'une méthode, this fait référence à l'objet lui-même, permettant d'accéder à ses autres propriétés."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-objets-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Comment accède-t-on à la propriété nom de l'objet const utilisateur = { nom: \"Sam\", age: 30 }; ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "utilisateur(nom)", "is_correct": false },
+        { "id": "b", "text": "utilisateur.nom", "is_correct": true },
+        { "id": "c", "text": "utilisateur->nom", "is_correct": false },
+        { "id": "d", "text": "nom.utilisateur", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La notation point (objet.propriete) est la façon la plus courante d'accéder à une propriété d'un objet en JavaScript. utilisateur.nom renvoie directement la valeur \"Sam\" associée à cette propriété. Cette syntaxe est lisible et s'utilise dès qu'on connaît le nom exact de la propriété à l'avance dans le code.",
+      "wrong_answer_explanations": {
+        "a": "Les parenthèses servent à appeler une fonction, pas à accéder à une propriété d'objet ; cette syntaxe provoquerait une erreur.",
+        "c": "La flèche -> est utilisée dans d'autres langages comme PHP pour accéder aux propriétés d'un objet, mais elle n'existe pas en JavaScript.",
+        "d": "L'ordre est inversé : c'est toujours l'objet qui précède le point, suivi du nom de la propriété, jamais l'inverse."
+      },
+      "memory_tip": "objet.propriete : l'objet d'abord, un point, puis le nom de la propriété recherchée.",
+      "concept_tested": "notation_point_acces_propriete"
+    },
+    {
+      "id_temp": "js-objets-002",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la création de cet objet représentant un livre, avec deux propriétés.",
+      "code_snippet": "const livre = { titre: \"Le Petit Prince\", auteur___ \"Antoine de Saint-Exupéry\" };",
+      "choices": [
+        { "id": "a", "text": ": ", "is_correct": true },
+        { "id": "b", "text": "= ", "is_correct": false },
+        { "id": "c", "text": "-> ", "is_correct": false },
+        { "id": "d", "text": "== ", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Dans un objet littéral, chaque propriété s'écrit sous la forme nom: valeur, séparée par un deux-points, et chaque paire propriété-valeur est séparée des autres par une virgule. Ici, auteur: \"Antoine de Saint-Exupéry\" définit correctement la seconde propriété de l'objet livre, suivant le même format que titre.",
+      "wrong_answer_explanations": {
+        "b": "Le signe égal est utilisé pour assigner une valeur à une variable, pas pour définir une propriété à l'intérieur d'un objet littéral.",
+        "c": "La flèche n'est pas une syntaxe reconnue pour définir une propriété d'objet en JavaScript.",
+        "d": "Le double égal est un opérateur de comparaison, sans aucun rapport avec la syntaxe de définition des propriétés d'un objet."
+      },
+      "memory_tip": "Dans un objet littéral, chaque propriété s'écrit toujours nom: valeur, avec un deux-points, jamais un signe égal.",
+      "concept_tested": "syntaxe_deux_points_propriete_objet"
+    },
+    {
+      "id_temp": "js-objets-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la notation crochets (objet[\"propriete\"]) et la notation point (objet.propriete) permettent toutes les deux d'accéder à la même propriété d'un objet.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Les deux notations donnent un accès équivalent à la même propriété, tant que le nom est correctement orthographié. La notation crochets utilise une chaîne de caractères entre guillemets (ou une variable contenant ce nom), ce qui la rend indispensable quand le nom de la propriété est dynamique (stocké dans une variable) ou contient des espaces ou des caractères spéciaux, des cas où la notation point ne fonctionnerait pas.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait l'équivalence fonctionnelle entre ces deux notations pour un accès statique à une propriété nommée simplement."
+      },
+      "memory_tip": "Point et crochets accèdent à la même chose ; les crochets deviennent indispensables pour un nom de propriété dynamique ou complexe.",
+      "concept_tested": "equivalence_notation_point_et_crochets"
+    },
+    {
+      "id_temp": "js-objets-004",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Ce code affiche undefined au lieu de \"Paris\". Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: const ville = { nom: \"Paris\", population: 2100000 };\n2: \n3: console.log(ville.Nom);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 3 : la propriété s'appelle \"nom\" en minuscule, pas \"Nom\".", "is_correct": true },
+        { "id": "c", "text": "Aucune erreur, ce code fonctionne normalement.", "is_correct": false },
+        { "id": "d", "text": "L'objet ville est mal formé.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JavaScript est sensible à la casse : nom et Nom sont considérés comme deux noms de propriété totalement différents. L'objet ville possède une propriété nom (en minuscule), mais la ligne 3 tente d'accéder à Nom (avec une majuscule), qui n'existe pas dans cet objet. Accéder à une propriété inexistante ne provoque pas d'erreur, mais renvoie simplement undefined.",
+      "wrong_answer_explanations": {
+        "a": "L'objet ville est correctement défini, avec les propriétés nom et population.",
+        "c": "Ce code affiche bien undefined, ce qui n'est pas le résultat attendu (\"Paris\") ; il y a donc une erreur logique liée à la casse.",
+        "d": "L'objet lui-même est parfaitement bien formé ; le problème vient uniquement de la casse utilisée lors de l'accès à la propriété."
+      },
+      "memory_tip": "JavaScript est sensible à la casse : nom et Nom sont deux propriétés différentes, jamais confondues automatiquement.",
+      "concept_tested": "sensibilite_casse_nom_propriete"
+    },
+    {
+      "id_temp": "js-objets-005",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque terme lié aux objets à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Objet littéral", "right": "Structure qui regroupe plusieurs valeurs sous forme de propriétés nommées" },
+        { "left": "Propriété", "right": "Paire nom-valeur définie à l'intérieur d'un objet" },
+        { "left": "Méthode", "right": "Fonction stockée en tant que propriété d'un objet" },
+        { "left": "this", "right": "Référence à l'objet courant à l'intérieur de l'une de ses méthodes" }
+      ],
+      "correct_answer_explanation": "Ces quatre notions forment la base du vocabulaire des objets en JavaScript. Un objet littéral regroupe des données liées entre elles. Chaque paire nom-valeur à l'intérieur s'appelle une propriété. Quand la valeur associée est une fonction, on l'appelle méthode plutôt que fonction, car elle appartient à un objet précis. this, à l'intérieur d'une méthode, permet d'accéder aux autres propriétés de ce même objet.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Objet = la fiche entière. Propriété = une ligne d'information sur la fiche. Méthode = une action que l'objet peut effectuer sur lui-même.",
+      "concept_tested": "vocabulaire_objets_de_base"
+    },
+    {
+      "id_temp": "js-objets-006",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const produit = {\n  nom: \"Clavier\",\n  prix: 45,\n  afficherPrix: function () {\n    console.log(`${this.nom} coûte ${this.prix} €`);\n  }\n};\n\nproduit.afficherPrix();",
+      "choices": [
+        { "id": "a", "text": "undefined coûte undefined €", "is_correct": false },
+        { "id": "b", "text": "produit.nom coûte produit.prix €", "is_correct": false },
+        { "id": "c", "text": "Clavier coûte 45 €", "is_correct": true },
+        { "id": "d", "text": "Une erreur, car this n'est pas défini dans un objet.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "afficherPrix est une méthode de l'objet produit, appelée avec la syntaxe produit.afficherPrix(). Dans ce contexte d'appel, this fait référence à l'objet produit lui-même. this.nom vaut donc \"Clavier\" et this.prix vaut 45, ce qui donne le message \"Clavier coûte 45 €\" une fois affiché.",
+      "wrong_answer_explanations": {
+        "a": "this.nom et this.prix sont parfaitement définis, car this pointe vers produit, qui possède bien ces deux propriétés avec des valeurs réelles.",
+        "b": "Le template literal interpole les valeurs réelles des propriétés (via this.nom et this.prix), pas les noms littéraux du code source.",
+        "d": "this fonctionne normalement à l'intérieur d'une méthode d'objet, appelée via la syntaxe objet.methode() ; ce n'est pas une source d'erreur ici."
+      },
+      "memory_tip": "Quand une méthode est appelée via objet.methode(), this représente cet objet, avec accès à toutes ses propriétés.",
+      "concept_tested": "this_dans_methode_objet_basique"
+    },
+    {
+      "id_temp": "js-objets-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Dans quel cas est-il indispensable d'utiliser la notation crochets (objet[variable]) plutôt que la notation point ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Quand l'objet contient plus de trois propriétés.", "is_correct": false },
+        { "id": "b", "text": "Quand la valeur de la propriété est un nombre plutôt qu'une chaîne de caractères.", "is_correct": false },
+        { "id": "c", "text": "La notation crochets n'est jamais nécessaire, la notation point suffit toujours.", "is_correct": false },
+        { "id": "d", "text": "Quand le nom de la propriété à lire est stocké dans une variable, connu seulement au moment de l'exécution.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La notation point exige de connaître et d'écrire le nom exact de la propriété directement dans le code, à l'avance. Si le nom de la propriété à lire est stocké dans une variable (par exemple const cle = \"nom\"; objet[cle]), seule la notation crochets permet cet accès dynamique, car elle évalue le contenu entre crochets comme une expression, contrairement à la notation point qui interprète toujours ce qui suit le point comme un nom littéral fixe.",
+      "wrong_answer_explanations": {
+        "a": "Le nombre de propriétés d'un objet n'a aucune influence sur le choix entre les deux notations d'accès.",
+        "b": "Le type de la valeur associée à une propriété (nombre, texte, etc.) n'a aucun rapport avec le choix de la notation d'accès.",
+        "c": "Il existe des cas concrets, comme l'accès dynamique via une variable, où seule la notation crochets fonctionne correctement."
+      },
+      "memory_tip": "Nom de propriété connu à l'avance dans le code → notation point. Nom stocké dans une variable → notation crochets obligatoire.",
+      "concept_tested": "necessite_notation_crochets_acces_dynamique"
+    },
+    {
+      "id_temp": "js-objets-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour créer un objet représentant un contact, puis afficher l'une de ses propriétés.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "const contact = {" },
+        { "id": "b", "text": "  nom: \"Zoé\"," },
+        { "id": "c", "text": "  telephone: \"0600000000\"" },
+        { "id": "d", "text": "};" },
+        { "id": "e", "text": "console.log(contact.nom);" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "On ouvre l'objet avec une accolade, puis on définit chaque propriété séparée par une virgule (sauf la dernière, qui n'en a pas besoin). On referme ensuite l'objet avec l'accolade correspondante et le point-virgule final. Ce n'est qu'après cette création complète qu'on peut accéder à l'une de ses propriétés et l'afficher.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Un objet doit être entièrement défini (ouvert, propriétés, fermé) avant qu'on puisse accéder à l'une de ses propriétés.",
+      "concept_tested": "ordre_creation_objet_puis_acces"
+    },
+    {
+      "id_temp": "js-objets-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : on peut ajouter une nouvelle propriété à un objet après sa création, simplement en lui assignant une valeur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Les objets JavaScript sont modifiables par défaut : on peut ajouter une nouvelle propriété à tout moment simplement en écrivant objet.nouvellePropriete = valeur;. Si la propriété n'existait pas encore, elle est créée ; si elle existait déjà, sa valeur est simplement mise à jour. Ce comportement reste possible même si l'objet a été déclaré avec const, car const empêche uniquement de réassigner la variable elle-même, pas de modifier le contenu de l'objet qu'elle référence.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse confondrait la restriction de const (qui empêche la réassignation de la variable) avec une restriction inexistante sur la modification du contenu interne de l'objet."
+      },
+      "memory_tip": "Un objet reste modifiable même déclaré avec const : on peut ajouter ou changer ses propriétés librement, seule la variable elle-même est protégée.",
+      "concept_tested": "ajout_propriete_objet_apres_creation"
+    },
+    {
+      "id_temp": "js-objets-010",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const voiture = { marque: \"Renault\" };\nvoiture.couleur = \"rouge\";\nconsole.log(voiture);",
+      "choices": [
+        { "id": "a", "text": "{ marque: \"Renault\" }", "is_correct": false },
+        { "id": "b", "text": "Une erreur, car voiture est déclaré avec const.", "is_correct": false },
+        { "id": "c", "text": "{ marque: \"Renault\", couleur: \"rouge\" }", "is_correct": true },
+        { "id": "d", "text": "\"rouge\"", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Même si voiture est déclaré avec const, il reste tout à fait possible d'ajouter une nouvelle propriété à cet objet après sa création. voiture.couleur = \"rouge\"; ajoute la propriété couleur, sans jamais réassigner la variable voiture elle-même (qui continue de pointer vers le même objet, désormais enrichi). L'objet final possède donc bien les deux propriétés marque et couleur.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignorerait que la propriété couleur a bien été ajoutée avec succès à l'objet existant.",
+        "b": "const interdit uniquement la réassignation de la variable elle-même (voiture = autreChose), pas la modification du contenu de l'objet référencé ; aucune erreur ne se produit ici.",
+        "d": "console.log(voiture) affiche l'objet entier avec toutes ses propriétés, pas seulement la dernière valeur ajoutée isolément."
+      },
+      "memory_tip": "const protège la variable (son pointeur vers l'objet), pas le contenu interne de l'objet lui-même, qui reste modifiable.",
+      "concept_tested": "const_objet_modifiable_malgre_const"
+    },
+    {
+      "id_temp": "js-objets-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que renvoie l'accès à une propriété qui n'existe pas dans un objet, comme objet.proprieteInexistante ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une erreur qui interrompt l'exécution du programme.", "is_correct": false },
+        { "id": "b", "text": "undefined", "is_correct": true },
+        { "id": "c", "text": "null", "is_correct": false },
+        { "id": "d", "text": "Une chaîne de caractères vide.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Accéder à une propriété inexistante d'un objet ne provoque jamais d'erreur en JavaScript : cela renvoie simplement undefined, la valeur signalant l'absence de contenu défini. C'est un comportement à connaître, car il permet de vérifier facilement si une propriété existe avant de l'utiliser, sans avoir besoin d'un bloc try/catch pour cette simple vérification.",
+      "wrong_answer_explanations": {
+        "a": "Aucune erreur n'est levée dans ce cas précis ; JavaScript se contente de renvoyer undefined, sans bloquer l'exécution du reste du programme.",
+        "c": "null représenterait une absence de valeur volontairement assignée par le développeur, ce qui est différent d'une propriété qui n'existe simplement pas du tout dans l'objet.",
+        "d": "Une chaîne vide serait une valeur explicitement définie par le développeur, pas le comportement automatique pour une propriété absente."
+      },
+      "memory_tip": "Propriété absente d'un objet = undefined, jamais une erreur, jamais null automatiquement.",
+      "concept_tested": "acces_propriete_inexistante_undefined"
+    },
+    {
+      "id_temp": "js-objets-012",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque exemple de code à ce qu'il représente.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "{ nom: \"Léo\" }", "right": "Un objet avec une propriété" },
+        { "left": "personne.nom", "right": "Accès à une propriété via la notation point" },
+        { "left": "personne[\"nom\"]", "right": "Accès à une propriété via la notation crochets" },
+        { "left": "personne.direBonjour()", "right": "Appel d'une méthode de l'objet personne" }
+      ],
+      "correct_answer_explanation": "Ces quatre exemples couvrent les usages fondamentaux d'un objet. La création regroupe des propriétés entre accolades. L'accès se fait par point ou par crochets, selon le contexte. L'appel d'une méthode ajoute des parenthèses après le nom, exactement comme pour une fonction classique, mais précédé de l'objet et d'un point pour indiquer à quel objet cette méthode appartient.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Sans parenthèses, on lit une propriété. Avec parenthèses, on appelle une méthode (une fonction stockée dans l'objet).",
+      "concept_tested": "reconnaissance_syntaxes_objet_courantes"
+    },
+    {
+      "id_temp": "js-objets-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "La méthode ne fonctionne pas comme prévu et affiche \"undefined a 0 ans\". Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: const chat = {\n2:   nom: \"Félix\",\n3:   age: 3,\n4:   presenter: function () {\n5:     console.log(`${this.Nom} a ${this.age} ans`);\n6:   }\n7: };\n8: chat.presenter();",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 5 : this.Nom devrait être this.nom, en minuscule.", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 8", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'objet définit la propriété nom en minuscule (ligne 2), mais la méthode presenter utilise this.Nom avec une majuscule à la ligne 5. Comme JavaScript est sensible à la casse, this.Nom ne correspond à aucune propriété existante et renvoie undefined, ce qui explique le message incorrect \"undefined a 0 ans\" (le \"0 ans\" viendrait d'une autre coïncidence, mais ici age fonctionne correctement puisqu'il est bien orthographié).",
+      "wrong_answer_explanations": {
+        "a": "nom: \"Félix\" est correctement défini à la ligne 2, avec la bonne casse en minuscule.",
+        "c": "age: 3 est correctement défini également, et fonctionnerait normalement si utilisé avec la même casse.",
+        "d": "L'appel chat.presenter(); est syntaxiquement correct et déclenche bien l'exécution de la méthode."
+      },
+      "memory_tip": "Vérifie toujours la casse exacte du nom de propriété utilisé avec this : une majuscule en trop suffit à casser l'accès.",
+      "concept_tested": "erreur_casse_this_propriete_methode"
+    },
+    {
+      "id_temp": "js-objets-014",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi regrouper des données liées dans un objet plutôt que d'utiliser plusieurs variables séparées ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les objets s'exécutent toujours plus vite que des variables séparées.", "is_correct": false },
+        { "id": "b", "text": "Un objet ne peut contenir que des nombres, jamais de texte.", "is_correct": false },
+        { "id": "c", "text": "Cela empêche totalement toute erreur de programmation.", "is_correct": false },
+        { "id": "d", "text": "Cela organise logiquement les données liées entre elles, facilite leur transmission groupée (par exemple à une fonction) et rend le code plus lisible.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Regrouper des informations liées (comme nom, age et ville d'une même personne) dans un seul objet évite de jongler avec plusieurs variables séparées qui n'ont de sens que combinées ensemble. Cela facilite aussi le passage de toutes ces informations à une fonction en un seul argument, au lieu de devoir en transmettre plusieurs séparément, et rend le code globalement plus clair et plus facile à maintenir.",
+      "wrong_answer_explanations": {
+        "a": "La performance d'exécution entre variables séparées et propriétés d'objet est équivalente dans la quasi-totalité des cas pratiques ; ce n'est pas l'argument principal en faveur des objets.",
+        "b": "Un objet peut contenir n'importe quel type de valeur en tant que propriété : texte, nombre, boolean, tableau, fonction, ou même un autre objet.",
+        "c": "Les objets n'éliminent aucune catégorie d'erreur de programmation ; ils améliorent seulement l'organisation logique des données liées."
+      },
+      "memory_tip": "Un objet regroupe logiquement ce qui appartient ensemble, comme une fiche unique plutôt que des informations éparpillées.",
+      "concept_tested": "avantage_regroupement_donnees_objet"
+    },
+    {
+      "id_temp": "js-objets-015",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const cle = \"prix\";\nconst article = { nom: \"Stylo\", prix: 2 };\n\nconsole.log(article[cle]);",
+      "choices": [
+        { "id": "a", "text": "2", "is_correct": true },
+        { "id": "b", "text": "\"prix\"", "is_correct": false },
+        { "id": "c", "text": "undefined", "is_correct": false },
+        { "id": "d", "text": "Une erreur de syntaxe.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La notation crochets évalue ce qui se trouve entre les crochets comme une expression, pas comme un texte littéral. Ici, cle contient la chaîne \"prix\", donc article[cle] équivaut exactement à article[\"prix\"], qui renvoie la valeur 2 associée à cette propriété. C'est précisément ce mécanisme qui rend la notation crochets indispensable pour un accès dynamique basé sur une variable.",
+      "wrong_answer_explanations": {
+        "b": "Le résultat n'est pas le nom de la variable cle lui-même, mais bien la valeur de la propriété que cette variable désigne, une fois évaluée par les crochets.",
+        "c": "La propriété prix existe bel et bien dans l'objet article, avec la valeur 2, donc le résultat n'est pas undefined.",
+        "d": "Cette syntaxe est parfaitement valide en JavaScript ; l'accès dynamique via une variable entre crochets est un usage courant et correct."
+      },
+      "memory_tip": "Entre crochets, le contenu est évalué comme une variable ou une expression, pas lu comme du texte littéral.",
+      "concept_tested": "acces_dynamique_variable_entre_crochets"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Objet littéral",
+      "short_definition": "Structure JavaScript qui regroupe plusieurs valeurs sous forme de propriétés nommées, entre accolades.",
+      "concrete_example": "const livre = { titre: \"1984\", auteur: \"Orwell\" }; est un objet littéral avec deux propriétés."
+    },
+    {
+      "term": "Propriété",
+      "short_definition": "Paire nom-valeur définie à l'intérieur d'un objet.",
+      "concrete_example": "Dans { nom: \"Léo\" }, nom est le nom de la propriété et \"Léo\" en est la valeur."
+    },
+    {
+      "term": "Notation point",
+      "short_definition": "Syntaxe objet.propriete pour accéder à une propriété dont le nom est connu à l'avance.",
+      "concrete_example": "utilisateur.nom accède directement à la propriété nom de l'objet utilisateur."
+    },
+    {
+      "term": "Notation crochets",
+      "short_definition": "Syntaxe objet[expression] permettant un accès dynamique à une propriété, notamment via une variable.",
+      "concrete_example": "objet[cle] accède à la propriété dont le nom est stocké dans la variable cle."
+    },
+    {
+      "term": "Méthode",
+      "short_definition": "Fonction stockée comme propriété d'un objet, appelée avec la syntaxe objet.methode().",
+      "concrete_example": "chat.presenter() appelle la méthode presenter définie dans l'objet chat."
+    },
+    {
+      "term": "this (dans un objet)",
+      "short_definition": "Référence à l'objet courant, utilisable à l'intérieur de l'une de ses méthodes.",
+      "concrete_example": "Dans une méthode, this.nom accède à la propriété nom du même objet qui contient cette méthode."
+    },
+    {
+      "term": "Sensibilité à la casse",
+      "short_definition": "Caractéristique de JavaScript qui distingue les majuscules des minuscules dans les noms de propriétés et de variables.",
+      "concrete_example": "nom et Nom sont deux propriétés totalement différentes pour JavaScript."
+    }
+  ]
+}

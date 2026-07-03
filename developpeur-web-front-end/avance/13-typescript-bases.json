@@ -1,0 +1,367 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "TypeScript — Bases pour développeur front-end",
+  "lesson": {
+    "title": "Ajouter des types à JavaScript",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "TypeScript est un langage qui ajoute un système de types statiques à JavaScript. Un fichier TypeScript (.ts) est ensuite compilé (transformé) en JavaScript standard (.js), le seul langage que le navigateur peut réellement exécuter."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "On annote le type d'une variable avec un deux-points suivi du type, comme let age: number = 25;. Si on tente ensuite d'assigner une valeur d'un autre type à cette variable, TypeScript signale une erreur dès la phase de compilation, avant même l'exécution du code."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "TypeScript agit comme un correcteur orthographique appliqué au code : il repère à l'avance des erreurs de type (comme essayer d'additionner un texte et un nombre par erreur) avant même que le programme ne soit exécuté, plutôt que de laisser ces erreurs se révéler seulement en production, potentiellement devant l'utilisateur final."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Une interface définit la forme attendue d'un objet : quelles propriétés il doit posséder et de quel type. C'est une façon de documenter et de faire vérifier automatiquement la structure des données manipulées dans un projet, en particulier pour les objets complexes échangés entre différentes parties du code."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "typescript-bases-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que se passe-t-il concrètement avec le code TypeScript avant qu'il ne s'exécute dans un navigateur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Rien de spécial, les navigateurs modernes exécutent directement les fichiers .ts sans transformation.", "is_correct": false },
+        { "id": "b", "text": "Il est compilé (transpilé) en JavaScript standard, seul langage que le navigateur peut réellement interpréter.", "is_correct": true },
+        { "id": "c", "text": "Il est automatiquement converti en HTML avant l'exécution.", "is_correct": false },
+        { "id": "d", "text": "TypeScript remplace complètement le moteur JavaScript du navigateur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Aucun navigateur ne comprend nativement TypeScript ; un outil de compilation (comme tsc, le compilateur officiel) transforme le code TypeScript en JavaScript standard équivalent, en retirant au passage toutes les annotations de type (qui n'existent que pour la vérification pendant le développement). C'est ce fichier JavaScript résultant qui est effectivement envoyé et exécuté dans le navigateur.",
+      "wrong_answer_explanations": {
+        "a": "Aucun navigateur actuel ne sait interpréter directement un fichier .ts ; une étape de compilation reste toujours indispensable avant le déploiement.",
+        "c": "TypeScript n'a aucun rapport avec la génération de HTML ; c'est un langage de programmation qui produit du JavaScript, pas du balisage.",
+        "d": "TypeScript ne remplace jamais le moteur JavaScript du navigateur ; il produit simplement du code JavaScript standard que ce même moteur exécute normalement."
+      },
+      "memory_tip": "Aucun navigateur n'exécute directement TypeScript ; il faut toujours le compiler en JavaScript standard au préalable.",
+      "concept_tested": "necessite_compilation_typescript_vers_javascript"
+    },
+    {
+      "id_temp": "typescript-bases-002",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète l'annotation de type indiquant que cette fonction accepte un nombre et renvoie un nombre.",
+      "code_snippet": "function doubler(valeur: ___): number {\n  return valeur * 2;\n}",
+      "choices": [
+        { "id": "a", "text": "number", "is_correct": true },
+        { "id": "b", "text": "int", "is_correct": false },
+        { "id": "c", "text": "Number", "is_correct": false },
+        { "id": "d", "text": "digit", "is_correct": false }
+      ],
+      "correct_answer_explanation": "number est le type primitif TypeScript représentant n'importe quelle valeur numérique, entière ou décimale (TypeScript ne distingue pas ces deux catégories comme le font d'autres langages). L'annotation valeur: number impose que l'argument transmis à cette fonction soit bien un nombre, sous peine d'erreur de compilation si on tentait de lui passer, par exemple, une chaîne de caractères.",
+      "wrong_answer_explanations": {
+        "b": "int n'est pas un type reconnu en TypeScript ; ce type existe dans d'autres langages (comme Java ou C#) qui distinguent entiers et décimaux, mais pas en TypeScript.",
+        "c": "Number (avec une majuscule) fait référence à l'objet englobant JavaScript, pas au type primitif attendu ici pour une annotation de type simple ; la convention TypeScript utilise la minuscule pour les types primitifs.",
+        "d": "digit n'est pas un type TypeScript reconnu."
+      },
+      "memory_tip": "number (en minuscule) est le type primitif TypeScript pour toute valeur numérique, sans distinction entier/décimal.",
+      "concept_tested": "type_primitif_number_typescript"
+    },
+    {
+      "id_temp": "typescript-bases-003",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : les erreurs de type détectées par TypeScript se produisent lors de la compilation, avant même l'exécution du code, plutôt qu'au moment où l'erreur se manifesterait réellement en JavaScript classique.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. C'est précisément l'un des principaux avantages de TypeScript : le compilateur analyse le code et signale des incohérences de type avant même que le programme ne soit exécuté, permettant de corriger ces erreurs potentielles dès le développement, plutôt que de les découvrir en production, potentiellement après qu'un utilisateur ait rencontré un bug lié à un type incorrect.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait précisément l'avantage central de la vérification statique de type, qui a lieu à la compilation, en amont de toute exécution réelle du programme."
+      },
+      "memory_tip": "TypeScript détecte les erreurs de type dès la compilation, avant l'exécution, contrairement à JavaScript qui ne les révèle souvent qu'à l'exécution.",
+      "concept_tested": "detection_erreurs_avant_execution_typescript"
+    },
+    {
+      "id_temp": "typescript-bases-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code TypeScript ne compile pas, à cause d'une incohérence de type. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: function saluer(nom: string): string {\n2:   return `Bonjour ${nom}`;\n3: }\n4: \n5: console.log(saluer(42));",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : la fonction attend un argument de type string, mais 42 est un number.", "is_correct": true },
+        { "id": "d", "text": "Ligne 3", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction saluer est explicitement typée pour n'accepter qu'un argument de type string. La ligne 5 lui transmet 42, une valeur numérique (type number), ce qui provoque une erreur de compilation TypeScript, signalée avant même toute tentative d'exécution du code. Il faudrait soit transmettre une chaîne comme \"42\", soit modifier le type attendu par la fonction si l'intention était réellement d'accepter des nombres.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la fonction avec ses types (nom: string, et un retour de type string) est correcte et cohérente.",
+        "b": "Le template literal à l'intérieur de la fonction est syntaxiquement correct et produit bien une chaîne de caractères, conforme au type de retour annoncé.",
+        "d": "L'accolade fermante de la fonction est correctement placée."
+      },
+      "memory_tip": "TypeScript vérifie systématiquement la cohérence entre le type annoncé d'un paramètre et le type réel de l'argument transmis lors de l'appel.",
+      "concept_tested": "erreur_type_argument_incompatible"
+    },
+    {
+      "id_temp": "typescript-bases-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque type TypeScript de base à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "string", "right": "Chaîne de caractères, comme du texte" },
+        { "left": "number", "right": "Valeur numérique, entière ou décimale" },
+        { "left": "boolean", "right": "Valeur vraie ou fausse (true ou false)" },
+        { "left": "any", "right": "Type générique qui désactive la vérification de type pour cette valeur" }
+      ],
+      "correct_answer_explanation": "Ces quatre types représentent les briques de base du système de types TypeScript. string, number et boolean correspondent directement aux types primitifs déjà présents en JavaScript, simplement rendus explicites et vérifiables. any est un type spécial qui désactive volontairement la vérification stricte, utile ponctuellement pour du code de transition ou des cas complexes, mais généralement déconseillé en usage systématique, car il annule les bénéfices de sécurité de TypeScript pour cette valeur précise.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "string, number et boolean formalisent les types JavaScript de base ; any désactive volontairement la vérification, à utiliser avec parcimonie.",
+      "concept_tested": "correspondance_types_base_typescript"
+    },
+    {
+      "id_temp": "typescript-bases-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec cette interface, que se passe-t-il si on tente de créer un objet lui correspondant mais sans la propriété age ?",
+      "code_snippet": "interface Utilisateur {\n  nom: string;\n  age: number;\n}\n\nconst personne: Utilisateur = { nom: \"Lina\" };",
+      "choices": [
+        { "id": "a", "text": "L'objet est créé normalement, age valant automatiquement 0 par défaut.", "is_correct": false },
+        { "id": "b", "text": "Aucune erreur, TypeScript ignore silencieusement les propriétés manquantes des interfaces.", "is_correct": false },
+        { "id": "c", "text": "Une erreur de compilation, car la propriété age, non optionnelle, est manquante dans l'objet fourni.", "is_correct": true },
+        { "id": "d", "text": "L'objet est créé, mais age vaut automatiquement undefined sans erreur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'interface Utilisateur exige que tout objet de ce type possède à la fois nom et age, tous deux non marqués comme optionnels (ce qui se ferait avec un point d'interrogation, comme age?: number). Tenter d'assigner un objet incomplet, comme { nom: \"Lina\" } sans age, à une variable typée Utilisateur provoque une erreur de compilation, TypeScript signalant précisément la propriété manquante requise par l'interface.",
+      "wrong_answer_explanations": {
+        "a": "TypeScript n'attribue jamais de valeur par défaut automatique comme 0 pour une propriété manquante ; il signale simplement une erreur si elle est requise par l'interface.",
+        "b": "TypeScript vérifie strictement que chaque propriété non optionnelle d'une interface est bien présente ; il ne les ignore jamais silencieusement.",
+        "d": "Une propriété non optionnelle manquante provoque toujours une erreur de compilation, elle ne devient jamais simplement undefined sans signalement."
+      },
+      "memory_tip": "Une interface TypeScript exige la présence de toutes ses propriétés non optionnelles ; en omettre une provoque une erreur de compilation.",
+      "concept_tested": "erreur_propriete_manquante_interface"
+    },
+    {
+      "id_temp": "typescript-bases-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que fait le point d'interrogation dans age?: number à l'intérieur d'une interface ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il transforme automatiquement le type number en chaîne de caractères.", "is_correct": false },
+        { "id": "b", "text": "Il empêche définitivement la propriété age d'être modifiée après la création de l'objet.", "is_correct": false },
+        { "id": "c", "text": "Il déclenche une question de confirmation à chaque utilisation de cette propriété.", "is_correct": false },
+        { "id": "d", "text": "Il rend la propriété age facultative : un objet respectant cette interface peut l'inclure ou non.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le point d'interrogation après le nom d'une propriété dans une interface (comme age?: number) marque cette propriété comme optionnelle. Un objet conforme à cette interface peut alors inclure cette propriété ou l'omettre complètement, sans provoquer d'erreur de compilation dans les deux cas, contrairement à une propriété obligatoire qui doit toujours être présente.",
+      "wrong_answer_explanations": {
+        "a": "Le point d'interrogation ne change jamais le type déclaré de la propriété ; il indique uniquement son caractère optionnel, sans affecter number lui-même.",
+        "b": "Aucun lien n'existe entre le caractère optionnel d'une propriété et sa possibilité d'être modifiée après création ; ce serait plutôt le rôle du mot-clé readonly pour empêcher toute modification.",
+        "c": "Aucune confirmation interactive n'est déclenchée par cette syntaxe ; c'est purement une annotation de type vérifiée à la compilation, sans effet à l'exécution."
+      },
+      "memory_tip": "Le point d'interrogation après un nom de propriété dans une interface la rend facultative, sans affecter son type déclaré.",
+      "concept_tested": "propriete_optionnelle_interface"
+    },
+    {
+      "id_temp": "typescript-bases-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces lignes dans l'ordre pour définir une interface Produit et créer un objet conforme.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "interface Produit {" },
+        { "id": "b", "text": "  nom: string;" },
+        { "id": "c", "text": "  prix: number;" },
+        { "id": "d", "text": "}" },
+        { "id": "e", "text": "const stylo: Produit = { nom: \"Stylo\", prix: 2 };" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "On définit d'abord l'interface complète, listant chaque propriété attendue et son type. Une fois l'interface fermée, on peut créer un objet en lui assignant explicitement ce type (const stylo: Produit), ce qui déclenche la vérification par TypeScript que l'objet fourni respecte bien exactement la structure attendue par l'interface, ni plus ni moins de propriétés que prévu (selon la configuration stricte du projet).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Une interface doit être entièrement définie avant de pouvoir l'utiliser pour typer un objet et vérifier sa conformité.",
+      "concept_tested": "construction_interface_puis_objet_conforme"
+    },
+    {
+      "id_temp": "typescript-bases-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le mot-clé qui définit un type personnalisé limité à un ensemble précis de valeurs littérales possibles.",
+      "code_snippet": "___ Statut = \"actif\" | \"inactif\" | \"suspendu\";",
+      "choices": [
+        { "id": "a", "text": "enum", "is_correct": false },
+        { "id": "b", "text": "type", "is_correct": true },
+        { "id": "c", "text": "class", "is_correct": false },
+        { "id": "d", "text": "const", "is_correct": false }
+      ],
+      "correct_answer_explanation": "type crée un alias de type personnalisé. Ici, Statut devient un type qui n'accepte que l'une de ces trois chaînes précises (\"actif\", \"inactif\", \"suspendu\"), grâce à un union type (le symbole | signifiant « ou »). Toute variable typée Statut ne pourra jamais recevoir une autre valeur que ces trois options, TypeScript signalant une erreur pour toute autre chaîne.",
+      "wrong_answer_explanations": {
+        "a": "enum crée un type différent, une énumération avec des noms symboliques associés généralement à des valeurs numériques ou textuelles, une syntaxe distincte de cette déclaration de type par union de littéraux.",
+        "c": "class définit une classe orientée objet, avec potentiellement des propriétés et méthodes, un concept complètement différent d'un simple alias de type.",
+        "d": "const déclare une variable classique, pas un type personnalisé réutilisable pour typer d'autres valeurs ou propriétés."
+      },
+      "memory_tip": "type crée un alias réutilisable, souvent combiné avec | (union) pour limiter les valeurs possibles à un ensemble précis.",
+      "concept_tested": "mot_cle_type_union_litteraux"
+    },
+    {
+      "id_temp": "typescript-bases-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : utiliser le type any sur une variable désactive complètement la vérification de type de TypeScript pour cette valeur précise, ce qui annule certains bénéfices du langage.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Une variable typée any peut recevoir n'importe quelle valeur de n'importe quel type, sans jamais déclencher d'erreur de compilation liée à son type, ce qui revient à désactiver ponctuellement la protection offerte par TypeScript pour cette valeur précise. C'est pourquoi un usage excessif de any est généralement déconseillé dans un projet TypeScript, car il réduit les garanties de sécurité de type que le langage est censé apporter.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait précisément le comportement documenté et volontaire du type any, conçu justement pour échapper à la vérification stricte de type dans des cas particuliers."
+      },
+      "memory_tip": "any désactive volontairement la vérification de type ; à utiliser avec parcimonie, car il annule les garanties de sécurité de TypeScript.",
+      "concept_tested": "risque_usage_excessif_type_any"
+    },
+    {
+      "id_temp": "typescript-bases-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que permet le mot-clé readonly appliqué à une propriété d'interface, comme readonly id: number ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il rend la propriété totalement invisible lors de l'affichage de l'objet dans la console.", "is_correct": false },
+        { "id": "b", "text": "Il transforme automatiquement la propriété en un type number, peu importe sa déclaration initiale.", "is_correct": false },
+        { "id": "c", "text": "Il empêche cette propriété d'être modifiée après l'initialisation de l'objet, tout en autorisant sa lecture normale.", "is_correct": true },
+        { "id": "d", "text": "Il oblige cette propriété à toujours valoir la même valeur pour tous les objets de cette interface.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "readonly marque une propriété comme accessible en lecture, mais protégée contre toute réassignation après la création initiale de l'objet. Tenter de modifier cette propriété plus tard dans le code (comme objet.id = 5;) provoque une erreur de compilation. C'est utile pour des propriétés qui ne devraient logiquement jamais changer après leur définition initiale, comme un identifiant unique.",
+      "wrong_answer_explanations": {
+        "a": "readonly n'a aucun effet sur la visibilité de la propriété ; elle reste parfaitement lisible et visible, seule sa modification est bloquée.",
+        "b": "readonly ne change jamais le type déclaré de la propriété ; il ajoute uniquement une contrainte de non-modification, sans affecter le type lui-même.",
+        "d": "readonly ne force aucune valeur commune entre différents objets ; chaque objet garde sa propre valeur pour cette propriété, simplement non modifiable après coup pour cet objet précis."
+      },
+      "memory_tip": "readonly protège une propriété contre toute modification après l'initialisation, tout en gardant sa lecture normale possible.",
+      "concept_tested": "mot_cle_readonly_propriete_interface"
+    },
+    {
+      "id_temp": "typescript-bases-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec cette fonction générique, que renvoie premierElement([1, 2, 3]) selon TypeScript ?",
+      "code_snippet": "function premierElement<T>(tableau: T[]): T {\n  return tableau[0];\n}",
+      "choices": [
+        { "id": "a", "text": "Une erreur de compilation, car T n'est pas un type reconnu par TypeScript.", "is_correct": false },
+        { "id": "b", "text": "Toujours une valeur de type string, peu importe le tableau fourni en argument.", "is_correct": false },
+        { "id": "c", "text": "Le tableau entier, pas seulement son premier élément.", "is_correct": false },
+        { "id": "d", "text": "Une valeur de type number, TypeScript déduisant automatiquement que T correspond à number pour cet appel précis.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "T est un paramètre de type générique, une sorte de variable représentant un type qui sera déterminé au moment de l'appel de la fonction. Avec premierElement([1, 2, 3]), TypeScript déduit automatiquement que T correspond à number, car le tableau fourni contient des nombres. La fonction renvoie donc bien une valeur de type number, garantissant que le type de retour correspond toujours au type des éléments du tableau fourni, quel qu'il soit.",
+      "wrong_answer_explanations": {
+        "a": "T est une syntaxe standard et reconnue de TypeScript pour définir un paramètre de type générique, permettant d'écrire des fonctions réutilisables avec différents types tout en gardant une vérification de type précise.",
+        "b": "Le type déduit pour T dépend entièrement du tableau fourni à chaque appel ; ici, il s'agit de number, pas systématiquement de string.",
+        "c": "La fonction renvoie explicitement tableau[0], soit uniquement le premier élément du tableau, pas le tableau entier."
+      },
+      "memory_tip": "Un paramètre de type générique comme T s'adapte automatiquement au type réel utilisé lors de chaque appel de la fonction.",
+      "concept_tested": "fonction_generique_deduction_type"
+    },
+    {
+      "id_temp": "typescript-bases-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi TypeScript est-il particulièrement apprécié dans de grands projets front-end avec plusieurs développeurs collaborant ensemble ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "TypeScript élimine complètement le besoin d'écrire des tests automatisés dans un projet.", "is_correct": false },
+        { "id": "b", "text": "Les types documentent explicitement la forme attendue des données, ce qui facilite la compréhension du code par d'autres développeurs et réduit les erreurs d'intégration entre différentes parties écrites par des personnes différentes.", "is_correct": true },
+        { "id": "c", "text": "TypeScript force automatiquement tous les développeurs à utiliser le même éditeur de code.", "is_correct": false },
+        { "id": "d", "text": "TypeScript accélère systématiquement le temps d'exécution du code final, plus que le JavaScript équivalent.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Dans un projet collaboratif, les types explicites servent de documentation vivante et vérifiée automatiquement : un développeur qui utilise une fonction ou un objet créé par un collègue sait immédiatement, grâce aux annotations de type, quelle structure de données est attendue, sans avoir besoin de lire tout le code source ou de deviner. Cela réduit considérablement les erreurs d'intégration entre différentes parties du code écrites par des personnes différentes, un problème fréquent dans les grands projets JavaScript non typés.",
+      "wrong_answer_explanations": {
+        "a": "TypeScript ne remplace jamais le besoin de tests automatisés ; il vérifie la cohérence des types, mais pas la logique métier réelle du programme, que seuls des tests peuvent valider.",
+        "c": "TypeScript n'impose aucun éditeur de code particulier ; il fonctionne avec n'importe quel éditeur, même si certains offrent une meilleure intégration (comme l'autocomplétion) grâce aux types.",
+        "d": "Une fois compilé en JavaScript standard, le code produit s'exécute à la même vitesse que du JavaScript écrit directement ; TypeScript n'apporte aucune accélération d'exécution, ses bénéfices se situent au niveau du développement."
+      },
+      "memory_tip": "Les types TypeScript documentent et vérifient automatiquement les échanges de données entre développeurs, réduisant les erreurs d'intégration dans les grands projets.",
+      "concept_tested": "avantage_typescript_collaboration_grand_projet"
+    },
+    {
+      "id_temp": "typescript-bases-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque concept TypeScript à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Interface", "right": "Définit la forme attendue d'un objet, ses propriétés et leurs types" },
+        { "left": "Type générique (<T>)", "right": "Permet d'écrire une fonction ou structure réutilisable avec différents types" },
+        { "left": "Union de types (|)", "right": "Limite une valeur à l'un des types ou valeurs listés" },
+        { "left": "readonly", "right": "Protège une propriété contre toute modification après l'initialisation" }
+      ],
+      "correct_answer_explanation": "Ces quatre concepts forment des outils essentiels du système de types de TypeScript, permettant de documenter et de vérifier précisément la structure et les contraintes des données manipulées dans un projet. Combinés, ils permettent d'exprimer des règles de type très précises, allant bien au-delà des simples annotations string ou number de base, pour des structures de données complexes et réalistes.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Interface structure un objet, générique adapte le type à l'usage, union limite les valeurs possibles, readonly protège contre la modification.",
+      "concept_tested": "synthese_concepts_typescript_avances"
+    },
+    {
+      "id_temp": "typescript-bases-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette fonction censée n'accepter que des statuts valides ne détecte jamais l'erreur suivante. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: type Statut = \"actif\" | \"inactif\";\n2: function changerStatut(nouveauStatut: any) {\n3:   console.log(`Nouveau statut : ${nouveauStatut}`);\n4: }\n5: changerStatut(\"supprime\");",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2 : le paramètre est typé any au lieu de Statut, ce qui désactive toute vérification et accepte n'importe quelle valeur, y compris \"supprime\".", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Bien que le type Statut soit correctement défini à la ligne 1, la fonction changerStatut n'utilise pas ce type pour son paramètre nouveauStatut, qui est typé any à la place. any accepte n'importe quelle valeur sans vérification, ce qui permet d'appeler changerStatut(\"supprime\") sans provoquer d'erreur, alors que \"supprime\" ne fait pas partie des valeurs valides définies par Statut. Il fallait écrire nouveauStatut: Statut à la ligne 2 pour que TypeScript applique réellement cette contrainte.",
+      "wrong_answer_explanations": {
+        "a": "La définition du type Statut avec ses deux valeurs valides est correcte en elle-même.",
+        "c": "L'affichage du statut avec un template literal est syntaxiquement correct, indépendamment du problème de typage du paramètre.",
+        "d": "L'appel changerStatut(\"supprime\") serait effectivement invalide si le paramètre était correctement typé Statut ; le problème n'est pas cet appel lui-même mais l'absence de vérification en amont."
+      },
+      "memory_tip": "Définir un type précis ne suffit pas : il faut l'utiliser réellement pour typer les paramètres concernés, sinon la vérification reste inactive.",
+      "concept_tested": "type_defini_mais_non_utilise_parametre_any"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "TypeScript",
+      "short_definition": "Langage ajoutant un système de types statiques à JavaScript, compilé en JavaScript standard avant exécution.",
+      "concrete_example": "let age: number = 25; annote explicitement le type de cette variable."
+    },
+    {
+      "term": "Interface",
+      "short_definition": "Structure qui définit la forme attendue d'un objet, listant ses propriétés et leurs types.",
+      "concrete_example": "interface Utilisateur { nom: string; age: number; } décrit la structure attendue d'un utilisateur."
+    },
+    {
+      "term": "any",
+      "short_definition": "Type spécial qui désactive la vérification de type pour une valeur, acceptant n'importe quel type sans erreur.",
+      "concrete_example": "let donnee: any = 5; donnee = \"texte\"; ne provoque aucune erreur, contrairement à un type précis."
+    },
+    {
+      "term": "Propriété optionnelle (?)",
+      "short_definition": "Propriété d'interface marquée par un point d'interrogation, pouvant être présente ou absente sans erreur.",
+      "concrete_example": "interface Profil { surnom?: string; } permet d'omettre surnom sans provoquer d'erreur."
+    },
+    {
+      "term": "readonly",
+      "short_definition": "Mot-clé qui protège une propriété contre toute modification après l'initialisation de l'objet.",
+      "concrete_example": "interface Produit { readonly id: number; } empêche de modifier id après création."
+    },
+    {
+      "term": "Type générique (<T>)",
+      "short_definition": "Paramètre de type qui permet à une fonction ou structure de s'adapter à différents types selon l'usage.",
+      "concrete_example": "function premier<T>(tableau: T[]): T { return tableau[0]; } fonctionne avec tout type de tableau."
+    },
+    {
+      "term": "Union de types (|)",
+      "short_definition": "Combinaison de plusieurs types ou valeurs littérales possibles pour une même variable.",
+      "concrete_example": "type Statut = \"actif\" | \"inactif\"; limite les valeurs possibles à ces deux chaînes précises."
+    }
+  ]
+}

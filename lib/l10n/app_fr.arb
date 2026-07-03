@@ -1,0 +1,333 @@
+{
+  "@@locale": "fr",
+  "appName": "ScoolFree",
+  "@appName": {
+    "description": "Nom de l'application"
+  },
+  "commonContinue": "Continuer",
+  "@commonContinue": {
+    "description": "Libellé du bouton principal de progression"
+  },
+  "commonRetry": "Réessayer",
+  "@commonRetry": {
+    "description": "Bouton de nouvelle tentative après une erreur"
+  },
+  "commonLoading": "Chargement…",
+  "@commonLoading": {
+    "description": "État de chargement générique"
+  },
+  "commonError": "Une erreur est survenue.",
+  "@commonError": {
+    "description": "Message d'erreur générique"
+  },
+  "commonEmpty": "Rien à afficher pour le moment.",
+  "@commonEmpty": {
+    "description": "État vide générique"
+  },
+  "homeTitle": "Accueil",
+  "@homeTitle": {
+    "description": "Titre de l'écran d'accueil"
+  },
+  "homeWelcome": "Bienvenue sur ScoolFree",
+  "@homeWelcome": {
+    "description": "Message d'accueil du MVP"
+  },
+  "navHome": "Accueil",
+  "navPath": "Parcours",
+  "challengeTitle": "Défi de la semaine",
+  "challengeSubtitle": "{count} questions · XP bonus",
+  "@challengeSubtitle": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "challengeStart": "Relever le défi",
+  "challengeDoneTitle": "Défi relevé cette semaine !",
+  "challengeDoneBody": "Reviens la semaine prochaine pour un nouveau défi.",
+  "homeChallengeCta": "Relever",
+  "homeChallengeDone": "Relevé ✓",
+  "leagueTitle": "Ligue",
+  "leagueWeeklyRanking": "Classement de la semaine",
+  "leagueYourRank": "Ta position : {rank} / {total}",
+  "@leagueYourRank": {
+    "placeholders": { "rank": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "leaguePromotion": "Promotion",
+  "leagueRelegation": "Relégation",
+  "leagueXp": "{xp} XP",
+  "@leagueXp": {
+    "placeholders": { "xp": { "type": "int" } }
+  },
+  "homeLeagueSubtitle": "Ligue {name}",
+  "@homeLeagueSubtitle": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "authSignInTitle": "Content de te revoir",
+  "authSignUpTitle": "Crée ton compte",
+  "authEmailLabel": "Email",
+  "authPasswordLabel": "Mot de passe",
+  "authNameLabel": "Ton prénom",
+  "authSignInCta": "Se connecter",
+  "authSignUpCta": "Créer mon compte",
+  "authForgotPassword": "Mot de passe oublié ?",
+  "authNoAccount": "Pas encore de compte ? Inscris-toi",
+  "authHaveAccount": "Déjà un compte ? Connecte-toi",
+  "authResetTitle": "Réinitialiser le mot de passe",
+  "authResetCta": "Envoyer le lien",
+  "authResetHint": "Entre ton email : nous t'enverrons un lien de réinitialisation.",
+  "authResetSent": "Si un compte existe, un email vient de partir. Vérifie ta boîte.",
+  "authSignOut": "Se déconnecter",
+  "authErrorEmailInvalid": "Entre un email valide.",
+  "authErrorFieldRequired": "Ce champ est requis.",
+  "authErrorPasswordShort": "6 caractères minimum.",
+  "authErrorNameShort": "Entre au moins 2 caractères.",
+  "landingTagline": "Apprends un métier de l'informatique.\n5 minutes par jour.",
+  "landingSubline": "Gratuit, ludique et efficace.",
+  "landingCta": "C'est parti !",
+  "landingHaveAccount": "J'ai déjà un compte",
+  "onboardingWelcomeTitle": "Bienvenue !",
+  "onboardingWelcomeBody": "Réponds à quelques questions : on te proposera le parcours IT fait pour toi.",
+  "onboardingStart": "C'est parti",
+  "onboardingNext": "Continuer",
+  "onboardingGoalTitle": "Ton objectif quotidien ?",
+  "onboardingGoalSubtitle": "Tu pourras le modifier à tout moment.",
+  "onboardingGoalOption": "{count} min / jour",
+  "@onboardingGoalOption": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "onboardingLevelTitle": "Ton niveau de départ ?",
+  "onboardingLevelTrue": "Vrai débutant",
+  "onboardingLevelTrueDesc": "Je pars de zéro.",
+  "onboardingLevelFalse": "Faux débutant",
+  "onboardingLevelFalseDesc": "J'ai déjà quelques bases.",
+  "onboardingRecommendTitle": "Ton parcours recommandé",
+  "onboardingRecommendBody": "D'après tes réponses, commence par :",
+  "onboardingFinish": "Commencer mon parcours",
+  "professionDeveloppeurWebFrontEnd": "Développeur Web Front-End",
+  "parcoursTitle": "Mon parcours",
+  "levelDebutant": "Débutant",
+  "levelIntermediaire": "Intermédiaire",
+  "levelAvance": "Avancé",
+  "parcoursModuleCount": "{count, plural, =0{Aucun module} =1{1 module} other{{count} modules}}",
+  "@parcoursModuleCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "parcoursEmpty": "Le contenu n'est pas encore disponible. Réessaie bientôt.",
+  "homeOpenTrack": "Continuer mon parcours",
+  "moduleLessonSoon": "La leçon et le quiz de ce module arrivent très bientôt.",
+  "homeGreeting": "Prêt à progresser ?",
+  "homeContinueTitle": "Continue ton parcours",
+  "homeDailyGoalTitle": "Objectif du jour",
+  "homeGoalProgress": "{done} / {total} min",
+  "@homeGoalProgress": {
+    "placeholders": { "done": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "homeReviewTitle": "Révisions du jour",
+  "homeReviewEmpty": "Rien à réviser pour l'instant. Continue comme ça !",
+  "homeReviewDue": "{count, plural, =1{1 question à réviser} other{{count} questions à réviser}}",
+  "@homeReviewDue": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "homeStatHearts": "Vies",
+  "homeStatStreak": "Série",
+  "homeStatXp": "XP",
+  "parcoursStart": "Commencer",
+  "parcoursLevelLocked": "Termine le niveau précédent pour débloquer",
+  "parcoursNodeLocked": "Termine le module précédent pour débloquer celui-ci.",
+  "catalogueTitle": "Métiers",
+  "catalogueSubtitle": "Choisis le métier à apprendre",
+  "catalogueActive": "En cours",
+  "catalogueSwitch": "Changer de métier",
+  "offlineDownload": "Télécharger pour le hors-ligne",
+  "offlineDownloaded": "Disponible hors-ligne",
+  "offlineDownloading": "Téléchargement…",
+  "offlineDelete": "Supprimer le pack",
+  "offlineDone": "Pack téléchargé ({size})",
+  "@offlineDone": {
+    "placeholders": { "size": { "type": "String" } }
+  },
+  "offlinePremium": "Le téléchargement hors-ligne est une fonctionnalité Premium.",
+  "offlineWifiHint": "Téléchargement recommandé en Wi-Fi.",
+  "moduleStartQuiz": "Commencer le quiz",
+  "lessonNext": "Suivant",
+  "lessonAnalogy": "Analogie",
+  "lessonIntro": "Mini-leçon",
+  "lessonDurationMin": "{min} min de lecture",
+  "@lessonDurationMin": {
+    "placeholders": { "min": { "type": "int" } }
+  },
+  "quizVerify": "Vérifier",
+  "quizCorrect": "Correct !",
+  "quizIncorrect": "Pas tout à fait",
+  "quizEmpty": "Ce module n'a pas encore de questions.",
+  "quizResultTitle": "Quiz terminé !",
+  "quizGreatJob": "Beau travail, continue comme ça !",
+  "quizScoreLabel": "{correct} / {total} bonnes réponses",
+  "@quizScoreLabel": {
+    "placeholders": { "correct": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "quizXpEarned": "+{xp} XP",
+  "@quizXpEarned": {
+    "placeholders": { "xp": { "type": "int" } }
+  },
+  "quizFinish": "Terminer",
+  "quizShare": "Partager mon score",
+  "shareCta": "Partager",
+  "shareQuizHeadline": "{correct}/{total} au quiz !",
+  "@shareQuizHeadline": {
+    "placeholders": { "correct": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "shareStreakHeadline": "{days, plural, =1{1 jour de série !} other{{days} jours de série !}}",
+  "@shareStreakHeadline": {
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "shareSubline": "J'apprends les métiers IT sur ScoolFree",
+  "shareMessage": "J'apprends les métiers de l'informatique sur ScoolFree, le Duolingo des métiers IT. Rejoins-moi !",
+  "profileShare": "Partager ma progression",
+  "heartsOutTitle": "Plus de vies !",
+  "heartsOutBody": "Tu as perdu toutes tes vies. Attends qu'une vie se recharge, ou passe en illimité.",
+  "heartsNextRefillIn": "Prochaine vie dans {time}",
+  "@heartsNextRefillIn": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "heartsWatchAdSoon": "Regarder une pub (bientôt)",
+  "heartsWatchAd": "Regarder une pub",
+  "heartsGoUnlimited": "Passer en illimité",
+  "commonQuit": "Quitter",
+  "heartsUnlimited": "Illimité",
+  "glossaryTitle": "Glossaire",
+  "glossarySearchHint": "Rechercher un terme…",
+  "glossaryEmpty": "Aucun terme trouvé.",
+  "glossaryExample": "Exemple",
+  "glossaryTermCount": "{count, plural, =1{1 terme} other{{count} termes}}",
+  "@glossaryTermCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "glossaryPickLetter": "Choisis une lettre",
+  "profileTitle": "Profil",
+  "profileMemberSince": "Membre depuis {date}",
+  "@profileMemberSince": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "profileGlobalProgress": "Progression globale",
+  "profileModulesDone": "{done} / {total} modules",
+  "@profileModulesDone": {
+    "placeholders": { "done": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "profileCurrentLevel": "Niveau actuel",
+  "profileStatXp": "XP",
+  "profileStatStreak": "Série",
+  "profileStatQuizzes": "Quiz",
+  "profileStatAvgScore": "Score moyen",
+  "profileStatTime": "Temps total",
+  "profileTimeMinutes": "{min} min",
+  "@profileTimeMinutes": {
+    "placeholders": { "min": { "type": "int" } }
+  },
+  "profilePercent": "{pct} %",
+  "@profilePercent": {
+    "placeholders": { "pct": { "type": "int" } }
+  },
+  "profileHistoryTitle": "Historique des quiz",
+  "profileHistoryEmpty": "Aucun quiz terminé pour l'instant.",
+  "profileRankTitle": "Rang",
+  "profileRankToNext": "{xp} XP jusqu'au rang {rank}",
+  "@profileRankToNext": {
+    "placeholders": { "xp": { "type": "int" }, "rank": { "type": "String" } }
+  },
+  "profileRankMax": "Rang maximal atteint !",
+  "profileStreakFreezeTitle": "Protection de série",
+  "profileStreakFreezeCount": "{count, plural, =0{Aucune protection} =1{1 protection} other{{count} protections}}",
+  "@profileStreakFreezeCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "profileStreakFreezeBody": "Protège ta série si tu manques un jour.",
+  "profileBadgesTitle": "Succès",
+  "profileBadgesProgress": "{done} / {total} débloqués",
+  "@profileBadgesProgress": {
+    "placeholders": { "done": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "badgeUnlocked": "Nouveau succès débloqué !",
+  "moduleStartTitle": "Prêt à commencer ?",
+  "moduleStartSubtitle": "Mini-leçon puis quiz",
+  "commonCancel": "Annuler",
+  "commonSave": "Enregistrer",
+  "commonDelete": "Supprimer",
+  "premiumBadge": "Premium",
+  "paywallTitle": "Passe en Premium",
+  "paywallSubtitle": "Apprends sans aucune limite",
+  "paywallBenefitHearts": "Vies illimitées",
+  "paywallBenefitNoAds": "Zéro publicité",
+  "paywallBenefitLevels": "Niveaux Intermédiaire & Avancé débloqués",
+  "paywallBenefitExplanations": "Explications pédagogiques détaillées",
+  "paywallBenefitOffline": "Mode hors-ligne",
+  "paywallBenefitStats": "Statistiques avancées",
+  "paywallMonthly": "Mensuel",
+  "paywallAnnual": "Annuel",
+  "paywallMonthlyPrice": "1 500 FCFA / mois",
+  "paywallAnnualPrice": "12 000 FCFA / an",
+  "paywallAnnualHint": "2 mois offerts",
+  "paywallSubscribe": "S'abonner",
+  "paywallActive": "Tu es Premium. Merci !",
+  "paywallManage": "Gérer / annuler",
+  "paywallDevNote": "Paiement réel via RevenueCat (à configurer). Ici, l'abonnement est simulé pour tester les fonctionnalités Premium.",
+  "settingsPremium": "Abonnement Premium",
+  "settingsPremiumActive": "Actif",
+  "settingsPremiumInactive": "Gratuit",
+  "settingsSimulatePremium": "Simuler Premium (dev)",
+  "premiumLockedTitle": "Contenu Premium",
+  "premiumLockedBody": "Passe en Premium pour débloquer ce niveau.",
+  "premiumExplanationTeaser": "Passe en Premium pour l'explication détaillée.",
+  "settingsReferral": "Parrainer un ami",
+  "referralTitle": "Parrainage",
+  "referralReward": "3 jours de Premium offerts, pour toi et ton ami.",
+  "referralYourCode": "Ton code de parrainage",
+  "referralShare": "Partager mon code",
+  "referralCopied": "Code copié",
+  "referralShareMessage": "Rejoins-moi sur ScoolFree, le Duolingo des métiers IT ! Utilise mon code {code} pour 3 jours de Premium offerts.",
+  "@referralShareMessage": {
+    "placeholders": { "code": { "type": "String" } }
+  },
+  "referralEnterTitle": "Tu as reçu un code ?",
+  "referralEnterHint": "Entre le code d'un ami",
+  "referralRedeem": "Valider le code",
+  "referralCount": "{count, plural, =0{Aucun parrainage} =1{1 personne parrainée} other{{count} personnes parrainées}}",
+  "@referralCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "referralSuccess": "Bravo ! 3 jours de Premium débloqués.",
+  "referralErrorOwn": "C'est ton propre code.",
+  "referralErrorRedeemed": "Tu as déjà utilisé un code de parrainage.",
+  "referralErrorEmpty": "Entre un code.",
+  "referralServerNote": "Le comptage des parrainages et la récompense du parrain s'activeront avec ton compte en ligne.",
+  "settingsTitle": "Paramètres",
+  "settingsSectionAccount": "Compte",
+  "settingsSectionLearning": "Apprentissage",
+  "settingsSectionNotifications": "Notifications",
+  "settingsSectionLanguage": "Langue",
+  "settingsSectionLegal": "Légal",
+  "settingsSectionDanger": "Zone sensible",
+  "settingsName": "Nom",
+  "settingsEmail": "Email",
+  "settingsNotConnected": "Non connecté (mode dev)",
+  "settingsDailyGoal": "Objectif quotidien",
+  "settingsGoalMinutes": "{min} min / jour",
+  "@settingsGoalMinutes": {
+    "placeholders": { "min": { "type": "int" } }
+  },
+  "settingsLevel": "Niveau de départ",
+  "settingsDailyReminder": "Rappel quotidien",
+  "settingsReminderTime": "Heure du rappel",
+  "notifReminderTitle": "C'est l'heure d'apprendre !",
+  "notifReminderBody": "Fais ta leçon du jour et garde ta série.",
+  "settingsLanguage": "Langue de l'interface",
+  "settingsLangSystem": "Automatique (système)",
+  "settingsLangFr": "Français",
+  "settingsLangEn": "English",
+  "settingsPrivacy": "Politique de confidentialité",
+  "settingsTerms": "Conditions d'utilisation",
+  "settingsDeleteAccount": "Supprimer mon compte",
+  "settingsDeleteConfirmTitle": "Supprimer le compte ?",
+  "settingsDeleteConfirmBody": "Cette action est irréversible. Toutes tes données (progression, historique, réglages) seront effacées.",
+  "settingsEditName": "Modifier le nom",
+  "legalPrivacyBody": "Contenu de la politique de confidentialité à finaliser avant publication (traitement des données, base légale RGPD, droits d'accès/rectification/suppression, contact du responsable de traitement).",
+  "legalTermsBody": "Conditions générales d'utilisation à finaliser avant publication (objet du service, compte, abonnement, responsabilités, droit applicable)."
+}

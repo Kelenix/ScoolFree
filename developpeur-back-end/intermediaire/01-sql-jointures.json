@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "intermediaire",
+  "module": "SQL — Jointures (INNER, LEFT, multi-tables)",
+  "lesson": {
+    "title": "Combiner des données réparties sur plusieurs tables",
+    "duration_estimate_minutes": 7,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une jointure (JOIN) combine les lignes de deux tables reliées par une clé commune, généralement une clé primaire d'une table associée à une clé étrangère dans l'autre, permettant d'obtenir en une seule requête des données qui seraient autrement dispersées."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "INNER JOIN ne renvoie que les lignes ayant une correspondance dans les deux tables, alors que LEFT JOIN renvoie toutes les lignes de la table de gauche, avec des valeurs NULL pour les colonnes de la table de droite lorsqu'aucune correspondance n'existe."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "La clause ON précise la condition de correspondance entre les deux tables, généralement une égalité entre la clé primaire de l'une et la clé étrangère de l'autre, comme ON utilisateurs.id = commandes.utilisateur_id."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Une jointure fonctionne comme relier deux fiches de deux classeurs différents grâce à un numéro de référence commun : une fiche client dans un classeur, une fiche commande dans un autre, reliées par l'identifiant client présent dans les deux."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "sql-jointures-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que fait cette requête SQL utilisant INNER JOIN ?",
+      "code_snippet": "SELECT utilisateurs.nom, commandes.produit\nFROM utilisateurs\nINNER JOIN commandes ON utilisateurs.id = commandes.utilisateur_id;",
+      "choices": [
+        { "id": "a", "text": "Elle combine les lignes des deux tables, en ne gardant que les utilisateurs ayant au moins une commande correspondante, associée via la clé utilisateur_id.", "is_correct": true },
+        { "id": "b", "text": "Elle renvoie tous les utilisateurs, même ceux n'ayant jamais passé de commande.", "is_correct": false },
+        { "id": "c", "text": "Elle supprime tous les utilisateurs n'ayant pas encore de commande enregistrée.", "is_correct": false },
+        { "id": "d", "text": "Elle crée une nouvelle table combinant physiquement utilisateurs et commandes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "INNER JOIN combine les lignes des deux tables uniquement lorsque la condition précisée dans ON est satisfaite, c'est-à-dire lorsque utilisateurs.id correspond à une valeur de commandes.utilisateur_id. Un utilisateur n'ayant passé aucune commande n'aura donc aucune ligne de commandes correspondante, et sera totalement absent du résultat de cette requête, contrairement à un LEFT JOIN qui l'inclurait quand même.",
+      "wrong_answer_explanations": {
+        "b": "INNER JOIN exclut justement les utilisateurs sans commande correspondante ; pour les inclure malgré tout, il faudrait utiliser LEFT JOIN à la place.",
+        "c": "SELECT avec JOIN est une opération de lecture, elle ne supprime jamais de données réelles dans les tables ; les utilisateurs sans commande restent bien présents dans la table utilisateurs, ils sont simplement absents de ce résultat précis.",
+        "d": "Une requête SELECT avec JOIN produit un résultat temporaire affiché ou exploité par l'application ; elle ne crée jamais physiquement de nouvelle table dans la base de données."
+      },
+      "memory_tip": "INNER JOIN ne garde que les lignes ayant une correspondance dans les deux tables, excluant celles qui n'en ont pas.",
+      "concept_tested": "comportement_inner_join"
+    },
+    {
+      "id_temp": "sql-jointures-002",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : un LEFT JOIN renvoie toutes les lignes de la table de gauche (celle précisée après FROM), même celles n'ayant aucune correspondance dans la table de droite, avec des valeurs NULL pour les colonnes de cette dernière dans ce cas.",
+      "code_snippet": "SELECT utilisateurs.nom, commandes.produit\nFROM utilisateurs\nLEFT JOIN commandes ON utilisateurs.id = commandes.utilisateur_id;",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Contrairement à INNER JOIN, LEFT JOIN garantit que toutes les lignes de la table de gauche (utilisateurs, ici) apparaissent dans le résultat, qu'elles aient ou non une correspondance dans la table de droite (commandes). Pour un utilisateur sans aucune commande, la colonne commandes.produit apparaîtra avec la valeur NULL, indiquant l'absence de correspondance, plutôt que d'exclure entièrement cet utilisateur du résultat.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le comportement caractéristique de LEFT JOIN, précisément conçu pour préserver toutes les lignes de la table de gauche, avec des NULL en l'absence de correspondance."
+      },
+      "memory_tip": "LEFT JOIN préserve toutes les lignes de la table de gauche, complétant par NULL l'absence de correspondance à droite.",
+      "concept_tested": "comportement_left_join"
+    },
+    {
+      "id_temp": "sql-jointures-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la clause précisant la condition de correspondance entre deux tables dans une jointure.",
+      "code_snippet": "SELECT * FROM utilisateurs\nINNER JOIN commandes ___ utilisateurs.id = commandes.utilisateur_id;",
+      "choices": [
+        { "id": "a", "text": "WHERE", "is_correct": false },
+        { "id": "b", "text": "ON", "is_correct": true },
+        { "id": "c", "text": "GROUP BY", "is_correct": false },
+        { "id": "d", "text": "HAVING", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La clause ON précise explicitement la condition de correspondance utilisée pour relier les lignes des deux tables jointes, généralement une égalité entre une clé primaire et une clé étrangère. Sans cette clause, SQL ne saurait pas comment associer les lignes des deux tables entre elles.",
+      "wrong_answer_explanations": {
+        "a": "WHERE filtre les lignes du résultat selon une condition, mais ce n'est pas la clause dédiée à préciser la condition de jointure elle-même, qui utilise ON.",
+        "c": "GROUP BY regroupe des lignes partageant une même valeur pour des calculs d'agrégation, un concept distinct de la condition de jointure.",
+        "d": "HAVING filtre des groupes après un GROUP BY, sans rapport avec la condition de correspondance entre deux tables jointes."
+      },
+      "memory_tip": "La clause ON précise la condition de correspondance entre les deux tables jointes, généralement une égalité de clés.",
+      "concept_tested": "syntaxe_clause_on"
+    },
+    {
+      "id_temp": "sql-jointures-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec ces deux tables, combien de lignes renvoie cette requête utilisant LEFT JOIN ?",
+      "code_snippet": "Table utilisateurs :\nid | nom\n1  | Alix\n2  | Robin\n\nTable commandes :\nid | utilisateur_id | produit\n1  | 1              | Clavier\n\nSELECT utilisateurs.nom, commandes.produit\nFROM utilisateurs\nLEFT JOIN commandes ON utilisateurs.id = commandes.utilisateur_id;",
+      "choices": [
+        { "id": "a", "text": "Une seule ligne, uniquement celle d'Alix, la seule ayant une commande.", "is_correct": false },
+        { "id": "b", "text": "Aucune ligne, car Robin n'a pas de commande correspondante.", "is_correct": false },
+        { "id": "c", "text": "Deux lignes : Alix avec 'Clavier', et Robin avec NULL comme produit, car LEFT JOIN préserve les utilisateurs sans commande correspondante.", "is_correct": true },
+        { "id": "d", "text": "Trois lignes, car LEFT JOIN duplique chaque utilisateur pour chaque commande existante dans toute la table.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "LEFT JOIN préserve toutes les lignes de la table utilisateurs (la table de gauche), qu'elles aient ou non une correspondance dans commandes. Alix (id 1) a une commande correspondante (Clavier), donc cette ligne combine les deux tables normalement. Robin (id 2) n'a aucune commande correspondante, mais apparaît quand même dans le résultat, avec NULL comme valeur pour commandes.produit. Le résultat contient donc exactement deux lignes.",
+      "wrong_answer_explanations": {
+        "a": "LEFT JOIN garantit que Robin apparaît aussi dans le résultat, même sans commande correspondante, avec NULL pour la colonne produit ; il n'est donc pas exclu.",
+        "b": "LEFT JOIN inclut justement les utilisateurs sans correspondance, comme Robin, contrairement à INNER JOIN qui les exclurait.",
+        "d": "Le nombre de lignes du résultat dépend du nombre de correspondances réelles entre les deux tables, pas d'une duplication systématique ; ici, il y a exactement deux lignes, une par utilisateur."
+      },
+      "memory_tip": "Avec LEFT JOIN, chaque ligne de la table de gauche apparaît au moins une fois, complétée par NULL si aucune correspondance n'existe à droite.",
+      "concept_tested": "comptage_lignes_left_join"
+    },
+    {
+      "id_temp": "sql-jointures-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque type de jointure à son comportement.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "INNER JOIN", "right": "Ne garde que les lignes ayant une correspondance dans les deux tables" },
+        { "left": "LEFT JOIN", "right": "Garde toutes les lignes de la table de gauche, avec NULL si aucune correspondance" },
+        { "left": "Clé primaire (table de référence)", "right": "Valeur unique identifiant chaque ligne, souvent utilisée côté 'un'" },
+        { "left": "Clé étrangère (table liée)", "right": "Référence la clé primaire d'une autre table, souvent côté 'plusieurs'" }
+      ],
+      "correct_answer_explanation": "Ces quatre notions permettent de comprendre comment et pourquoi deux tables sont jointes. INNER JOIN et LEFT JOIN diffèrent par leur traitement des lignes sans correspondance. La clé primaire et la clé étrangère sont les deux colonnes typiquement utilisées dans la condition ON d'une jointure, représentant respectivement le côté 'un' (un utilisateur) et le côté 'plusieurs' (ses nombreuses commandes possibles) d'une relation.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "INNER exclut les non-correspondances, LEFT les préserve ; la jointure relie généralement une clé primaire à une clé étrangère.",
+      "concept_tested": "vocabulaire_jointures"
+    },
+    {
+      "id_temp": "sql-jointures-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi utilise-t-on souvent des alias de table (comme 'u' pour utilisateurs et 'c' pour commandes) dans une requête impliquant une jointure ?",
+      "code_snippet": "SELECT u.nom, c.produit\nFROM utilisateurs u\nINNER JOIN commandes c ON u.id = c.utilisateur_id;",
+      "choices": [
+        { "id": "a", "text": "Les alias sont obligatoires dès qu'une requête contient plus d'une table, sans exception.", "is_correct": false },
+        { "id": "b", "text": "Les alias renomment définitivement les tables dans la base de données elle-même, de façon permanente.", "is_correct": false },
+        { "id": "c", "text": "Les alias accélèrent techniquement l'exécution de la requête par le serveur de base de données.", "is_correct": false },
+        { "id": "d", "text": "Les alias rendent la requête plus concise et plus lisible, surtout lorsque plusieurs tables partagent des noms de colonnes similaires (comme id, présent dans presque toutes les tables).", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un alias de table (comme 'u' pour utilisateurs) est un raccourci temporaire, valable uniquement pour la durée de la requête, permettant d'écrire u.nom plutôt que utilisateurs.nom. Cela devient particulièrement utile lorsque plusieurs tables partagent des noms de colonnes identiques (comme id, très courant), où préciser la table d'origine devient nécessaire pour lever toute ambiguïté, tout en gardant la requête lisible et moins verbeuse.",
+      "wrong_answer_explanations": {
+        "a": "Les alias sont une facilité d'écriture optionnelle, pas une obligation syntaxique ; une requête avec plusieurs tables reste parfaitement valide sans alias, bien que plus verbeuse.",
+        "b": "Un alias est purement local à la requête dans laquelle il est défini ; il ne modifie jamais le nom réel de la table dans le schéma de la base de données.",
+        "c": "Un alias est une simple facilité syntaxique pour l'écriture de la requête ; il n'a aucun impact sur la façon dont le serveur de base de données exécute réellement la requête en interne."
+      },
+      "memory_tip": "Un alias de table est un raccourci temporaire et local à la requête, améliorant la lisibilité sans modifier la base de données.",
+      "concept_tested": "utilite_alias_table"
+    },
+    {
+      "id_temp": "sql-jointures-007",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette requête provoque une erreur d'ambiguïté de colonne. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: SELECT nom, produit\n2: FROM utilisateurs u\n3: INNER JOIN commandes c ON u.id = c.utilisateur_id\n4: WHERE id = 3;",
+      "choices": [
+        { "id": "a", "text": "Ligne 4 : la colonne id existe potentiellement dans les deux tables jointes (utilisateurs et commandes), rendant la référence ambiguë sans préciser explicitement de quelle table elle provient (comme u.id ou c.id).", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 2", "is_correct": false },
+        { "id": "d", "text": "Ligne 3", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Après une jointure entre utilisateurs et commandes, la colonne id existe potentiellement dans les deux tables (l'id de l'utilisateur, et l'id de la commande elle-même). La ligne 4 utilise simplement 'id' sans préciser de quelle table elle provient, ce qui rend la référence ambiguë pour le moteur SQL, provoquant une erreur. Il faudrait écrire WHERE u.id = 3; (ou c.id = 3, selon l'intention réelle) pour lever cette ambiguïté.",
+      "wrong_answer_explanations": {
+        "b": "La clause SELECT nom, produit fait référence à des colonnes qui, si elles n'existent que dans une seule des deux tables, ne provoquent pas la même ambiguïté que la colonne id, présente potentiellement dans les deux.",
+        "c": "La déclaration de l'alias u pour la table utilisateurs est syntaxiquement correcte.",
+        "d": "La condition de jointure ON u.id = c.utilisateur_id précise explicitement de quelle table provient chaque colonne, évitant toute ambiguïté à cette ligne précise."
+      },
+      "memory_tip": "Après une jointure, toute colonne existant dans plusieurs tables doit être précisée avec son alias pour éviter une erreur d'ambiguïté.",
+      "concept_tested": "erreur_ambiguite_colonne_jointure"
+    },
+    {
+      "id_temp": "sql-jointures-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les éléments d'une requête utilisant une jointure entre deux tables, avec un alias et une condition de filtrage supplémentaire.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "SELECT u.nom, c.produit" },
+        { "id": "b", "text": "FROM utilisateurs u" },
+        { "id": "c", "text": "INNER JOIN commandes c ON u.id = c.utilisateur_id" },
+        { "id": "d", "text": "WHERE c.produit = 'Clavier';" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Une requête avec jointure suit cet ordre syntaxique : SELECT précise les colonnes désirées (avec leurs alias de table pour lever toute ambiguïté), FROM indique la table principale avec son alias, INNER JOIN (ou LEFT JOIN) ajoute la seconde table avec sa condition de correspondance via ON, puis WHERE filtre éventuellement le résultat combiné selon une condition supplémentaire, ici sur une colonne de la table jointe.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "SELECT, FROM avec alias, JOIN avec ON, puis WHERE : l'ordre syntaxique d'une requête jointe et filtrée.",
+      "concept_tested": "ordre_syntaxique_requete_jointure"
+    },
+    {
+      "id_temp": "sql-jointures-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : il est possible de joindre plus de deux tables dans une même requête SQL, en enchaînant plusieurs clauses JOIN successives.",
+      "code_snippet": "SELECT u.nom, c.produit, p.categorie\nFROM utilisateurs u\nINNER JOIN commandes c ON u.id = c.utilisateur_id\nINNER JOIN produits p ON c.produit_id = p.id;",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie : il est parfaitement possible d'enchaîner plusieurs clauses JOIN dans une même requête pour combiner autant de tables que nécessaire, chaque nouvelle jointure s'appuyant sur les tables déjà combinées précédemment. Ici, produits est joint à commandes (via produit_id), qui est elle-même déjà jointe à utilisateurs, formant une chaîne de relations exploitée en une seule requête.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait qu'enchaîner plusieurs clauses JOIN successives est une pratique standard et parfaitement valide en SQL, permettant de combiner autant de tables reliées que nécessaire dans une seule requête."
+      },
+      "memory_tip": "Plusieurs clauses JOIN peuvent s'enchaîner dans une même requête pour combiner plus de deux tables reliées entre elles.",
+      "concept_tested": "jointure_multiple_tables"
+    },
+    {
+      "id_temp": "sql-jointures-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le type de jointure permettant de conserver tous les utilisateurs, y compris ceux n'ayant passé aucune commande.",
+      "code_snippet": "SELECT u.nom, c.produit\nFROM utilisateurs u\n___ JOIN commandes c ON u.id = c.utilisateur_id;",
+      "choices": [
+        { "id": "a", "text": "INNER", "is_correct": false },
+        { "id": "b", "text": "LEFT", "is_correct": true },
+        { "id": "c", "text": "CROSS", "is_correct": false },
+        { "id": "d", "text": "SELF", "is_correct": false }
+      ],
+      "correct_answer_explanation": "LEFT JOIN garantit que toutes les lignes de la table de gauche (utilisateurs) apparaissent dans le résultat, même celles sans correspondance dans la table de droite (commandes), avec NULL pour les colonnes de cette dernière dans ce cas. C'est le choix approprié lorsqu'on souhaite explicitement préserver les entités sans relation existante, contrairement à INNER JOIN qui les exclurait.",
+      "wrong_answer_explanations": {
+        "a": "INNER JOIN exclurait justement les utilisateurs sans commande correspondante, l'inverse du comportement recherché ici.",
+        "c": "CROSS JOIN produit toutes les combinaisons possibles entre les lignes des deux tables (un produit cartésien), sans condition de correspondance ; ce n'est pas le comportement recherché ici.",
+        "d": "'SELF' n'est pas un type de jointure ; une auto-jointure (self join) désigne plutôt le fait de joindre une table à elle-même, un concept distinct du mot-clé JOIN utilisé ici."
+      },
+      "memory_tip": "LEFT JOIN préserve toutes les lignes de la table de gauche, même sans correspondance à droite.",
+      "concept_tested": "choix_left_join_preservation"
+    },
+    {
+      "id_temp": "sql-jointures-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que renvoie une colonne provenant de la table de droite dans un LEFT JOIN, pour une ligne de la table de gauche n'ayant aucune correspondance ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une chaîne vide, quel que soit le type de données de la colonne concernée.", "is_correct": false },
+        { "id": "b", "text": "Le nombre 0, quel que soit le type de données de la colonne concernée.", "is_correct": false },
+        { "id": "c", "text": "La valeur NULL, indiquant explicitement l'absence de correspondance pour cette ligne.", "is_correct": true },
+        { "id": "d", "text": "La requête échoue systématiquement avec une erreur dans ce cas précis.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Lorsqu'une ligne de la table de gauche n'a aucune correspondance dans la table de droite lors d'un LEFT JOIN, toutes les colonnes provenant de cette table de droite reçoivent la valeur NULL pour cette ligne, indiquant explicitement l'absence de donnée correspondante, plutôt qu'une valeur par défaut arbitraire comme une chaîne vide ou zéro, qui pourrait être confondue avec une vraie donnée existante.",
+      "wrong_answer_explanations": {
+        "a": "Une chaîne vide serait une vraie valeur textuelle, potentiellement confondue avec une donnée réelle ; NULL est spécifiquement conçu pour représenter l'absence de valeur, sans ambiguïté.",
+        "b": "Le nombre 0 serait une vraie valeur numérique, potentiellement confondue avec une donnée réelle ; NULL est la valeur standard représentant l'absence de correspondance, quel que soit le type de colonne concerné.",
+        "d": "Un LEFT JOIN est précisément conçu pour gérer sans erreur les lignes sans correspondance, en les préservant avec des valeurs NULL plutôt que de provoquer un échec de la requête."
+      },
+      "memory_tip": "Sans correspondance en LEFT JOIN, les colonnes de la table de droite valent NULL, jamais une chaîne vide ni zéro.",
+      "concept_tested": "valeur_null_absence_correspondance"
+    },
+    {
+      "id_temp": "sql-jointures-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec ces tables, que renvoie cette requête utilisant INNER JOIN ?",
+      "code_snippet": "Table utilisateurs :\nid | nom\n1  | Alix\n2  | Robin\n\nTable commandes :\nid | utilisateur_id | produit\n1  | 1              | Clavier\n\nSELECT u.nom, c.produit\nFROM utilisateurs u\nINNER JOIN commandes c ON u.id = c.utilisateur_id;",
+      "choices": [
+        { "id": "a", "text": "Deux lignes : Alix avec 'Clavier', et Robin avec NULL.", "is_correct": false },
+        { "id": "b", "text": "Aucune ligne, car aucun utilisateur n'a plusieurs commandes.", "is_correct": false },
+        { "id": "c", "text": "Trois lignes, une pour chaque combinaison possible entre les deux tables.", "is_correct": false },
+        { "id": "d", "text": "Une seule ligne : Alix avec 'Clavier', car Robin n'a aucune commande correspondante et est donc exclu par INNER JOIN.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "INNER JOIN ne conserve que les lignes ayant une correspondance dans les deux tables. Alix (id 1) a une commande correspondante (Clavier), donc cette combinaison apparaît dans le résultat. Robin (id 2) n'a aucune commande correspondante dans la table commandes, il est donc totalement exclu du résultat par INNER JOIN, contrairement à ce qui se passerait avec un LEFT JOIN. Le résultat contient donc exactement une seule ligne.",
+      "wrong_answer_explanations": {
+        "a": "Ce résultat avec NULL pour Robin correspondrait à un LEFT JOIN, pas à un INNER JOIN, qui exclut entièrement les lignes sans correspondance plutôt que de les compléter par NULL.",
+        "b": "INNER JOIN combine bien les lignes ayant une correspondance ; ici, Alix a exactement une commande correspondante, produisant une ligne de résultat, pas zéro.",
+        "c": "INNER JOIN ne produit pas toutes les combinaisons possibles (un produit cartésien) ; il ne combine que les lignes satisfaisant réellement la condition de correspondance précisée dans ON."
+      },
+      "memory_tip": "INNER JOIN exclut totalement les lignes sans correspondance, contrairement à LEFT JOIN qui les préserve avec NULL.",
+      "concept_tested": "resultat_inner_join_exclusion"
+    },
+    {
+      "id_temp": "sql-jointures-013",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette requête censée utiliser un LEFT JOIN se comporte en réalité comme un INNER JOIN, excluant les utilisateurs sans commande. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: SELECT u.nom, c.produit\n2: FROM utilisateurs u\n3: LEFT JOIN commandes c ON u.id = c.utilisateur_id\n4: WHERE c.produit IS NOT NULL;",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 4 : la condition WHERE c.produit IS NOT NULL filtre après coup les lignes où produit vaut NULL, éliminant ainsi les utilisateurs sans commande que LEFT JOIN avait pourtant préservés.", "is_correct": true },
+        { "id": "c", "text": "Ligne 1", "is_correct": false },
+        { "id": "d", "text": "Ligne 3", "is_correct": false }
+      ],
+      "correct_answer_explanation": "LEFT JOIN préserve bien initialement tous les utilisateurs, y compris ceux sans commande (avec NULL pour c.produit). Mais la clause WHERE c.produit IS NOT NULL, appliquée après la jointure, filtre ensuite ces lignes en excluant celles où c.produit est NULL, ce qui annule effectivement l'effet recherché du LEFT JOIN et reproduit le comportement d'un INNER JOIN. Pour préserver réellement tous les utilisateurs, il faudrait retirer cette condition WHERE ou la reformuler différemment selon le besoin réel.",
+      "wrong_answer_explanations": {
+        "a": "La clause FROM utilisateurs u est syntaxiquement correcte et sans effet sur ce problème.",
+        "c": "La clause SELECT est syntaxiquement correcte et sans effet sur ce problème.",
+        "d": "La clause LEFT JOIN elle-même est correctement écrite et produit bien initialement le comportement attendu, avant d'être annulée par la clause WHERE suivante."
+      },
+      "memory_tip": "Filtrer après un LEFT JOIN avec une condition WHERE sur une colonne de la table jointe peut annuler l'effet du LEFT JOIN en excluant les lignes NULL.",
+      "concept_tested": "piege_where_annule_left_join"
+    },
+    {
+      "id_temp": "sql-jointures-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque scénario de jointure à la requête ou au comportement adapté.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Ne montrer que les utilisateurs ayant au moins une commande", "right": "INNER JOIN entre utilisateurs et commandes" },
+        { "left": "Montrer tous les utilisateurs, avec ou sans commande", "right": "LEFT JOIN entre utilisateurs et commandes" },
+        { "left": "Combiner trois tables reliées entre elles", "right": "Enchaîner plusieurs clauses JOIN successives" },
+        { "left": "Éviter une erreur d'ambiguïté sur une colonne partagée", "right": "Préciser l'alias de la table devant le nom de la colonne" }
+      ],
+      "correct_answer_explanation": "Ces quatre scénarios couvrent les cas d'usage les plus courants des jointures SQL. Le choix entre INNER JOIN et LEFT JOIN dépend directement du besoin de préserver ou non les entités sans correspondance. Plusieurs clauses JOIN peuvent s'enchaîner pour combiner davantage de tables. Et préciser systématiquement l'alias devant une colonne potentiellement partagée évite les erreurs d'ambiguïté qui surviendraient sinon.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le choix du type de jointure dépend du besoin réel : exclure ou préserver les lignes sans correspondance.",
+      "concept_tested": "synthese_scenarios_jointures"
+    },
+    {
+      "id_temp": "sql-jointures-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la performance d'une requête avec plusieurs jointures peut-elle se dégrader significativement sur une très grande table, sans index approprié sur les colonnes de jointure ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Sans index, le moteur de base de données doit potentiellement comparer chaque ligne d'une table à chaque ligne de l'autre pour trouver les correspondances, un coût qui augmente rapidement avec le volume de données.", "is_correct": true },
+        { "id": "b", "text": "SQL limite techniquement le nombre de jointures possibles à deux tables maximum par requête.", "is_correct": false },
+        { "id": "c", "text": "Une jointure sans index provoque systématiquement une erreur de syntaxe, empêchant l'exécution de la requête.", "is_correct": false },
+        { "id": "d", "text": "Les jointures ne sont jamais affectées par la taille des tables impliquées, quel que soit le contexte.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans index sur les colonnes utilisées dans la condition ON (comme utilisateur_id), le moteur de base de données peut être contraint de parcourir l'intégralité d'une table pour chaque ligne de l'autre table, afin de vérifier la condition de correspondance, un coût qui croît rapidement avec le volume de données (une complexité proche du produit des tailles des deux tables). Un index sur ces colonnes permet au moteur de retrouver directement les lignes correspondantes sans balayage complet, un sujet approfondi dans un module ultérieur sur l'optimisation des requêtes.",
+      "wrong_answer_explanations": {
+        "b": "SQL ne limite pas techniquement le nombre de tables pouvant être jointes dans une même requête ; on peut enchaîner autant de clauses JOIN que la logique métier le nécessite.",
+        "c": "L'absence d'index n'entraîne jamais une erreur de syntaxe ; la requête reste parfaitement valide et s'exécute, seulement plus lentement sur de grands volumes de données.",
+        "d": "La taille des tables impliquées a un impact direct et réel sur la performance d'une jointure, en particulier sans index adapté sur les colonnes de correspondance utilisées."
+      },
+      "memory_tip": "Sans index sur les colonnes de jointure, le coût d'une jointure peut croître rapidement avec le volume de données des tables impliquées.",
+      "concept_tested": "impact_absence_index_jointure"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "JOIN",
+      "short_definition": "Opération SQL combinant les lignes de deux tables selon une condition de correspondance.",
+      "concrete_example": "INNER JOIN commandes ON utilisateurs.id = commandes.utilisateur_id combine les deux tables."
+    },
+    {
+      "term": "INNER JOIN",
+      "short_definition": "Type de jointure ne conservant que les lignes ayant une correspondance dans les deux tables.",
+      "concrete_example": "Un utilisateur sans commande est exclu du résultat d'un INNER JOIN avec la table commandes."
+    },
+    {
+      "term": "LEFT JOIN",
+      "short_definition": "Type de jointure conservant toutes les lignes de la table de gauche, avec NULL si aucune correspondance.",
+      "concrete_example": "Un utilisateur sans commande apparaît quand même avec un LEFT JOIN, produit valant NULL."
+    },
+    {
+      "term": "Alias de table",
+      "short_definition": "Raccourci temporaire et local à une requête, désignant une table par un nom plus court.",
+      "concrete_example": "FROM utilisateurs u permet d'écrire u.nom plutôt que utilisateurs.nom."
+    },
+    {
+      "term": "Ambiguïté de colonne",
+      "short_definition": "Erreur survenant quand une colonne référencée existe dans plusieurs tables jointes sans précision.",
+      "concrete_example": "WHERE id = 3 après une jointure peut être ambigu si id existe dans les deux tables."
+    }
+  ]
+}

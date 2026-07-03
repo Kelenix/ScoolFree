@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "debutant",
+  "module": "Variables d'environnement et configuration",
+  "lesson": {
+    "title": "Séparer la configuration du code source",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une variable d'environnement est une valeur de configuration définie en dehors du code source, accessible depuis le programme au moment de son exécution, souvent utilisée pour stocker des informations qui varient selon l'endroit où l'application est déployée (développement, production)."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "En Node.js, l'objet global process.env contient toutes les variables d'environnement disponibles, accessibles comme process.env.NOM_DE_LA_VARIABLE, chaque valeur étant toujours une chaîne de caractères, même si elle représente un nombre ou un booléen."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un fichier .env, combiné à une bibliothèque comme dotenv, permet de définir ces variables localement pendant le développement, sans jamais les inscrire directement dans le code source, ce qui est essentiel pour ne jamais exposer des informations sensibles comme des mots de passe ou des clés d'API dans un dépôt de code partagé."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Séparer la configuration du code fonctionne comme changer les piles d'une télécommande sans avoir à reconstruire l'appareil : la configuration (les piles, les valeurs d'environnement) peut être ajustée sans jamais toucher au code lui-même (la télécommande)."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "config-env-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi est-il déconseillé d'écrire directement une clé d'API secrète ou un mot de passe de base de données dans le code source d'une application ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que si le code source est partagé (dépôt Git, collègue, dépôt public), cette information sensible serait exposée à quiconque y a accès, alors qu'une variable d'environnement reste en dehors du code versionné.", "is_correct": true },
+        { "id": "b", "text": "Parce que Node.js interdit techniquement d'écrire une chaîne de caractères longue directement dans le code.", "is_correct": false },
+        { "id": "c", "text": "Parce que cela ralentit systématiquement l'exécution du programme de façon mesurable.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une valeur écrite directement dans le code ne peut techniquement jamais être utilisée dans une requête réseau.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le code source d'une application est très souvent partagé (avec des collègues, via un dépôt Git, parfois publiquement). Si une information sensible comme une clé d'API ou un mot de passe est écrite directement dans ce code, elle devient visible par toute personne ayant accès à ce code, y compris dans l'historique des versions passées, même après une suppression ultérieure. Une variable d'environnement, définie séparément (souvent dans un fichier .env exclu du versionnage), reste en dehors du code partagé, réduisant ce risque d'exposition accidentelle.",
+      "wrong_answer_explanations": {
+        "b": "Node.js n'impose aucune limite technique sur la longueur d'une chaîne de caractères écrite directement dans le code ; le problème est uniquement une question de sécurité et de bonne pratique, pas une contrainte technique du langage.",
+        "c": "Écrire une valeur directement dans le code n'a aucun impact mesurable sur la vitesse d'exécution par rapport à la lire depuis une variable d'environnement ; la différence de performance est négligeable dans les deux cas.",
+        "d": "Une valeur écrite directement dans le code peut parfaitement être utilisée dans une requête réseau, exactement comme une valeur lue depuis une variable d'environnement ; ce n'est pas une limitation technique."
+      },
+      "memory_tip": "Une information sensible écrite directement dans le code partagé devient visible par quiconque y a accès ; une variable d'environnement reste en dehors du code versionné.",
+      "concept_tested": "raison_eviter_secrets_code_source"
+    },
+    {
+      "id_temp": "config-env-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : en Node.js, chaque valeur accessible via process.env est toujours une chaîne de caractères, même si elle représente conceptuellement un nombre ou un booléen.",
+      "code_snippet": "console.log(typeof process.env.PORT);",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Toutes les variables d'environnement, quelle que soit leur signification conceptuelle, sont toujours représentées comme des chaînes de caractères par process.env. Ainsi, process.env.PORT vaudra par exemple la chaîne \"3000\", pas le nombre 3000. Si le code a besoin d'utiliser cette valeur comme un nombre (par exemple pour l'utiliser avec app.listen()), il faut explicitement la convertir avec une fonction comme Number() ou parseInt(), sinon des comparaisons ou calculs numériques pourraient se comporter de façon inattendue.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une caractéristique fondamentale et bien documentée de process.env : toutes ses valeurs, sans exception, sont systématiquement représentées comme des chaînes de caractères."
+      },
+      "memory_tip": "process.env ne contient toujours que des chaînes de caractères ; une conversion explicite est nécessaire pour obtenir un nombre ou un booléen réel.",
+      "concept_tested": "type_chaine_process_env"
+    },
+    {
+      "id_temp": "config-env-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète l'objet global de Node.js permettant d'accéder aux variables d'environnement définies pour le processus en cours.",
+      "code_snippet": "const portConfiguree = ___.env.PORT;",
+      "choices": [
+        { "id": "a", "text": "window", "is_correct": false },
+        { "id": "b", "text": "process", "is_correct": true },
+        { "id": "c", "text": "module", "is_correct": false },
+        { "id": "d", "text": "global", "is_correct": false }
+      ],
+      "correct_answer_explanation": "process est l'objet global fourni par Node.js représentant le processus en cours d'exécution. Sa propriété env contient l'ensemble des variables d'environnement disponibles pour ce processus, accessibles individuellement comme process.env.PORT ou process.env.NODE_ENV, permettant de lire une configuration définie en dehors du code source lui-même.",
+      "wrong_answer_explanations": {
+        "a": "window est un objet global spécifique aux navigateurs web, représentant la fenêtre ; il n'existe pas dans l'environnement d'exécution Node.js côté serveur.",
+        "c": "module est un objet lié au système de modules CommonJS de Node.js (utilisé notamment avec module.exports), sans rapport avec les variables d'environnement.",
+        "d": "global est bien un objet global de Node.js, mais il ne contient pas directement les variables d'environnement ; c'est spécifiquement process.env qui joue ce rôle."
+      },
+      "memory_tip": "process.env contient l'ensemble des variables d'environnement disponibles pour le processus Node.js en cours.",
+      "concept_tested": "objet_process_env"
+    },
+    {
+      "id_temp": "config-env-004",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Avec cette configuration, que va afficher ce code si aucune variable d'environnement PORT n'est définie sur la machine ?",
+      "code_snippet": "const port = process.env.PORT || 3000;\nconsole.log(port);",
+      "choices": [
+        { "id": "a", "text": "undefined, car process.env.PORT n'a jamais de valeur par défaut.", "is_correct": false },
+        { "id": "b", "text": "Une erreur, car l'opérateur || ne peut pas être utilisé avec process.env.", "is_correct": false },
+        { "id": "c", "text": "3000, car l'opérateur || renvoie la valeur de droite lorsque la valeur de gauche est absente (undefined, dans ce cas).", "is_correct": true },
+        { "id": "d", "text": "\"3000\", la chaîne de caractères représentant process.env.PORT directement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Si aucune variable d'environnement PORT n'est définie, process.env.PORT vaut undefined. L'opérateur || (OU logique) renvoie sa valeur de droite lorsque celle de gauche est absente ou fausse au sens JavaScript (comme undefined, null, ou une chaîne vide) ; ici, il renvoie donc 3000, agissant comme une valeur de secours par défaut pratique lorsque la configuration externe est absente, un motif très courant en configuration Node.js.",
+      "wrong_answer_explanations": {
+        "a": "L'expression process.env.PORT || 3000 fournit justement une valeur de secours (3000) lorsque process.env.PORT est absent, évitant que port ne reste undefined.",
+        "b": "L'opérateur || est un opérateur JavaScript standard, utilisable avec n'importe quelle expression, y compris process.env.PORT ; il n'y a aucune restriction technique de ce type.",
+        "d": "process.env.PORT vaut undefined dans ce scénario, pas la chaîne \"3000\" ; c'est justement pour cette raison que la valeur de secours numérique 3000 est utilisée à la place."
+      },
+      "memory_tip": "process.env.PORT || valeurParDefaut fournit une valeur de secours pratique lorsque la variable d'environnement est absente.",
+      "concept_tested": "valeur_secours_operateur_ou"
+    },
+    {
+      "id_temp": "config-env-005",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque élément lié à la configuration d'une application Node.js à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "process.env", "right": "Objet contenant les variables d'environnement du processus en cours" },
+        { "left": "Fichier .env", "right": "Fichier local définissant des variables d'environnement pour le développement" },
+        { "left": "dotenv", "right": "Bibliothèque chargeant les variables d'un fichier .env dans process.env" },
+        { "left": "NODE_ENV", "right": "Variable conventionnelle indiquant l'environnement d'exécution (development, production)" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments travaillent ensemble pour gérer la configuration d'une application Node.js de façon flexible et sécurisée. process.env expose les variables disponibles. Un fichier .env centralise ces valeurs localement pendant le développement. La bibliothèque dotenv charge automatiquement le contenu de ce fichier dans process.env au démarrage de l'application. Et NODE_ENV est une convention largement adoptée pour distinguer le comportement de l'application selon qu'elle tourne en développement ou en production.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "process.env expose les variables, .env les définit localement, dotenv les charge, NODE_ENV distingue les environnements.",
+      "concept_tested": "elements_configuration_nodejs"
+    },
+    {
+      "id_temp": "config-env-006",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi un fichier .env contenant des informations sensibles est-il généralement ajouté au fichier .gitignore d'un projet ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour empêcher Node.js de lire ce fichier au démarrage de l'application.", "is_correct": false },
+        { "id": "b", "text": "Pour que le fichier .env soit automatiquement supprimé après chaque exécution de l'application.", "is_correct": false },
+        { "id": "c", "text": "Pour convertir automatiquement son contenu en variables d'environnement système globales.", "is_correct": false },
+        { "id": "d", "text": "Pour que ce fichier ne soit jamais suivi ni envoyé dans le dépôt Git partagé, évitant d'exposer ses informations sensibles à quiconque a accès au dépôt.", "is_correct": true }
+      ],
+      "correct_answer_explanation": ".gitignore liste les fichiers et dossiers que Git doit ignorer, c'est-à-dire ne jamais inclure dans le suivi de version ni dans les envois vers un dépôt partagé. En y ajoutant le fichier .env, on garantit que les informations sensibles qu'il contient (mots de passe, clés d'API) ne se retrouvent jamais accidentellement dans l'historique Git du projet, visible par quiconque aurait accès à ce dépôt, y compris dans le futur si le dépôt devient public.",
+      "wrong_answer_explanations": {
+        "a": ".gitignore concerne uniquement le comportement de Git (le système de contrôle de version), pas le comportement de Node.js ou de la bibliothèque dotenv, qui continuent de lire normalement le fichier .env localement présent sur la machine.",
+        "b": ".gitignore n'entraîne aucune suppression du fichier concerné ; il indique simplement à Git de ne pas suivre ce fichier, qui reste physiquement présent sur la machine et pleinement utilisable par l'application.",
+        "c": ".gitignore ne transforme ni ne charge aucune donnée dans des variables d'environnement ; c'est le rôle de la bibliothèque dotenv, une préoccupation totalement distincte du contrôle de version."
+      },
+      "memory_tip": ".gitignore empêche un fichier sensible comme .env d'être suivi et partagé via Git, sans affecter son utilisation locale par l'application.",
+      "concept_tested": "raison_gitignore_fichier_env"
+    },
+    {
+      "id_temp": "config-env-007",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Ce script ne parvient jamais à lire les variables définies dans le fichier .env du projet, process.env.CLE_API renvoyant toujours undefined. Sur quelle ligne se trouve le problème le plus probable ?",
+      "code_snippet": "1: const express = require(\"express\");\n2: const app = express();\n3:\n4: console.log(process.env.CLE_API);\n5:\n6: require(\"dotenv\").config();",
+      "choices": [
+        { "id": "a", "text": "Ligne 4 : cette ligne lit process.env.CLE_API avant que require(\"dotenv\").config() (ligne 6) n'ait eu l'occasion de charger les variables du fichier .env, donc la variable n'est pas encore disponible à ce moment précis.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 2", "is_correct": false },
+        { "id": "d", "text": "Ligne 6", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'appel à require(\"dotenv\").config() doit être effectué le plus tôt possible dans le script, avant toute tentative de lecture de process.env pour des variables définies dans le fichier .env, car c'est cet appel qui charge effectivement ces valeurs dans process.env. Ici, la ligne 4 tente de lire process.env.CLE_API avant que la ligne 6 n'ait eu l'occasion de s'exécuter, donc cette variable n'est logiquement pas encore chargée à ce moment précis, renvoyant undefined. Il faudrait déplacer require(\"dotenv\").config() tout en haut du fichier, avant toute lecture de process.env liée au fichier .env.",
+      "wrong_answer_explanations": {
+        "b": "L'import d'Express est syntaxiquement correct et sans rapport direct avec le problème de chargement des variables d'environnement.",
+        "c": "La création de l'application Express est syntaxiquement correcte et sans rapport direct avec le problème de chargement des variables d'environnement.",
+        "d": "L'appel require(\"dotenv\").config() est syntaxiquement correct en lui-même ; le problème est uniquement sa position tardive dans le fichier, après la tentative de lecture de la ligne 4."
+      },
+      "memory_tip": "require(\"dotenv\").config() doit être appelé le plus tôt possible dans le script, avant toute lecture de process.env liée au fichier .env.",
+      "concept_tested": "erreur_ordre_chargement_dotenv"
+    },
+    {
+      "id_temp": "config-env-008",
+      "format": "drag_drop",
+      "difficulty": "facile",
+      "question_text": "Remets dans l'ordre les étapes permettant d'utiliser des variables d'environnement définies dans un fichier .env avec la bibliothèque dotenv.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Installer la bibliothèque avec npm install dotenv." },
+        { "id": "b", "text": "Créer un fichier .env à la racine du projet, contenant des lignes comme CLE_API=abc123." },
+        { "id": "c", "text": "Ajouter require(\"dotenv\").config(); tout en haut du fichier principal de l'application." },
+        { "id": "d", "text": "Accéder aux valeurs chargées via process.env.CLE_API dans le reste du code." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Utiliser dotenv suit cette progression logique : on installe d'abord la bibliothèque via npm, on définit ensuite les variables souhaitées dans un fichier .env local, on charge ces variables dans process.env en appelant dotenv.config() le plus tôt possible dans le script principal, puis on peut enfin accéder à ces valeurs depuis n'importe quelle partie du code via process.env, exactement comme n'importe quelle autre variable d'environnement système.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Installer dotenv, créer le fichier .env, charger avec config() en tout début de script, puis lire via process.env.",
+      "concept_tested": "etapes_utilisation_dotenv"
+    },
+    {
+      "id_temp": "config-env-009",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : la variable conventionnelle NODE_ENV permet généralement de distinguer si une application tourne en environnement de développement ou de production, influençant potentiellement son comportement (comme l'affichage détaillé ou non des erreurs).",
+      "code_snippet": "if (process.env.NODE_ENV === \"production\") {\n  // désactiver les messages d'erreur détaillés\n}",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. NODE_ENV est une variable d'environnement conventionnelle, largement adoptée dans l'écosystème Node.js, souvent définie à 'development' ou 'production'. De nombreuses bibliothèques et applications adaptent leur comportement selon cette valeur : par exemple, afficher des messages d'erreur détaillés et des logs verbeux en développement, mais des messages plus sobres et sécurisés en production, pour éviter d'exposer des détails techniques sensibles aux utilisateurs finaux.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait l'usage conventionnel très répandu de NODE_ENV dans l'écosystème Node.js pour adapter le comportement d'une application selon son environnement d'exécution."
+      },
+      "memory_tip": "NODE_ENV distingue conventionnellement développement et production, influençant souvent le comportement d'une application.",
+      "concept_tested": "convention_node_env"
+    },
+    {
+      "id_temp": "config-env-010",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom du fichier conventionnellement utilisé pour définir des variables d'environnement locales, généralement exclu du contrôle de version.",
+      "code_snippet": "Un fichier nommé ___ contient des lignes comme PORT=3000 et CLE_API=abc123.",
+      "choices": [
+        { "id": "a", "text": ".gitignore", "is_correct": false },
+        { "id": "b", "text": ".env", "is_correct": true },
+        { "id": "c", "text": "package.json", "is_correct": false },
+        { "id": "d", "text": "index.html", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le fichier .env est la convention largement adoptée pour définir des variables d'environnement locales sous forme de paires NOM=valeur, une par ligne. Combiné à une bibliothèque comme dotenv, son contenu est chargé automatiquement dans process.env au démarrage de l'application, sans jamais avoir à écrire ces valeurs directement dans le code source.",
+      "wrong_answer_explanations": {
+        "a": ".gitignore liste les fichiers que Git doit ignorer (comme .env lui-même) ; ce n'est pas le fichier contenant les variables d'environnement, mais celui qui empêche leur suivi par Git.",
+        "c": "package.json décrit un projet Node.js et ses dépendances ; il n'est pas conventionnellement utilisé pour stocker des variables d'environnement sensibles.",
+        "d": "index.html est un fichier de structure de page web côté front-end, sans rapport avec la configuration d'un serveur back-end en Node.js."
+      },
+      "memory_tip": "Le fichier .env centralise les variables d'environnement locales sous forme de paires NOM=valeur.",
+      "concept_tested": "convention_nom_fichier_env"
+    },
+    {
+      "id_temp": "config-env-011",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quel est l'avantage principal de définir le port d'écoute d'un serveur via une variable d'environnement, plutôt que de toujours utiliser une valeur fixe écrite directement dans le code ?",
+      "code_snippet": "const port = process.env.PORT || 3000;\napp.listen(port);",
+      "choices": [
+        { "id": "a", "text": "Cela accélère techniquement le démarrage du serveur par rapport à une valeur fixe.", "is_correct": false },
+        { "id": "b", "text": "Cela chiffre automatiquement toutes les communications passant par ce port.", "is_correct": false },
+        { "id": "c", "text": "Cela permet à l'application de s'adapter facilement à différents environnements de déploiement, où le port disponible ou attendu peut varier, sans avoir à modifier le code source lui-même.", "is_correct": true },
+        { "id": "d", "text": "Cela empêche définitivement toute erreur liée à un port déjà utilisé par un autre programme.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un serveur peut être déployé dans des environnements très différents (une machine de développement locale, un service d'hébergement en production qui impose parfois son propre port via une variable d'environnement fournie automatiquement). En lisant le port depuis process.env.PORT, avec une valeur de secours pour le développement local, l'application s'adapte automatiquement à chaque contexte de déploiement, sans qu'il soit nécessaire de modifier et redéployer le code source pour chaque environnement différent.",
+      "wrong_answer_explanations": {
+        "a": "Lire une valeur depuis process.env n'a aucun impact mesurable sur la vitesse de démarrage du serveur par rapport à l'utilisation d'une valeur fixe écrite directement dans le code.",
+        "b": "Le port d'écoute et le chiffrement des communications sont deux préoccupations totalement distinctes ; définir un port via une variable d'environnement n'active ni ne configure aucun chiffrement.",
+        "d": "Une erreur de port déjà utilisé (comme EADDRINUSE) peut survenir peu importe la façon dont le port est défini, fixe ou via une variable d'environnement ; ce n'est pas ce mécanisme qui protège contre ce type d'erreur."
+      },
+      "memory_tip": "Une variable d'environnement pour le port permet à l'application de s'adapter à différents environnements de déploiement sans modifier le code.",
+      "concept_tested": "avantage_port_variable_environnement"
+    },
+    {
+      "id_temp": "config-env-012",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Avec cette configuration, que va afficher ce code si la variable d'environnement MODE_DEBUG vaut la chaîne \"false\" (et non le booléen JavaScript false) ?",
+      "code_snippet": "if (process.env.MODE_DEBUG) {\n  console.log(\"Mode debug activé\");\n} else {\n  console.log(\"Mode debug désactivé\");\n}",
+      "choices": [
+        { "id": "a", "text": "\"Mode debug désactivé\", car la chaîne \"false\" est automatiquement convertie en booléen false par la condition if.", "is_correct": false },
+        { "id": "b", "text": "Une erreur, car process.env.MODE_DEBUG ne peut jamais être utilisé directement dans une condition if.", "is_correct": false },
+        { "id": "c", "text": "Rien ne s'affiche, car aucune des deux branches n'est exécutée dans ce cas précis.", "is_correct": false },
+        { "id": "d", "text": "\"Mode debug activé\", car la chaîne non vide \"false\" est considérée comme une valeur 'vraie' (truthy) par la condition if, même si son contenu textuel suggère le contraire.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "process.env.MODE_DEBUG contient toujours une chaîne de caractères, jamais un vrai booléen. La chaîne \"false\" est une chaîne non vide, et en JavaScript, toute chaîne non vide est considérée comme une valeur 'vraie' (truthy) dans une condition, y compris la chaîne littérale \"false\". La condition if (process.env.MODE_DEBUG) est donc vraie, affichant 'Mode debug activé', même si l'intention était probablement de désactiver le mode debug avec cette valeur textuelle. C'est un piège classique : il faudrait comparer explicitement avec === \"true\" pour obtenir le comportement attendu.",
+      "wrong_answer_explanations": {
+        "a": "JavaScript ne convertit jamais automatiquement la chaîne \"false\" en booléen false dans une condition if ; seule une chaîne vide (\"\") serait considérée comme fausse (falsy), pas une chaîne contenant le texte 'false'.",
+        "b": "process.env.MODE_DEBUG, étant une chaîne de caractères, peut parfaitement être utilisé dans une condition if, exactement comme n'importe quelle autre valeur JavaScript.",
+        "c": "La condition if / else garantit qu'exactement une des deux branches sera exécutée ; ici, c'est la branche 'if' qui s'exécute, affichant bien un message, pas aucun."
+      },
+      "memory_tip": "Toute chaîne non vide, y compris \"false\", est considérée comme vraie (truthy) dans une condition if en JavaScript ; comparer explicitement avec === \"true\" évite ce piège.",
+      "concept_tested": "piege_chaine_false_condition_truthy"
+    },
+    {
+      "id_temp": "config-env-013",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Ce code censé additionner le port configuré avec 1000 produit un résultat inattendu comme \"30001000\" au lieu de 4000. Sur quelle ligne se trouve la cause de ce problème ?",
+      "code_snippet": "1: // process.env.PORT vaut la chaîne \"3000\"\n2: const port = process.env.PORT;\n3: const portDecalee = port + 1000;\n4: console.log(portDecalee);",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : port est une chaîne de caractères (\"3000\"), donc l'opérateur + effectue une concaténation de texte avec 1000 plutôt qu'une addition numérique, produisant \"30001000\" au lieu du résultat numérique attendu.", "is_correct": true },
+        { "id": "b", "text": "Ligne 4", "is_correct": false },
+        { "id": "c", "text": "Ligne 1", "is_correct": false },
+        { "id": "d", "text": "Ligne 2", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Puisque process.env.PORT est toujours une chaîne de caractères (\"3000\", pas le nombre 3000), l'opérateur + à la ligne 3 se comporte comme un opérateur de concaténation de texte dès que l'un de ses deux opérandes est une chaîne, produisant \"30001000\" plutôt que l'addition numérique 4000 attendue. Il faudrait convertir explicitement port en nombre avant l'addition, par exemple avec Number(port) + 1000 ou parseInt(port, 10) + 1000, pour obtenir le résultat numérique correct.",
+      "wrong_answer_explanations": {
+        "b": "console.log(portDecalee); affiche fidèlement la valeur calculée à la ligne précédente ; le problème n'est pas dans cet affichage, mais dans le calcul lui-même.",
+        "c": "Le commentaire de la ligne 1 décrit simplement la valeur supposée de process.env.PORT, sans effet sur l'exécution réelle du code.",
+        "d": "const port = process.env.PORT; assigne correctement la valeur (une chaîne) à la variable port ; ce n'est pas cette assignation qui cause le problème, mais l'opération effectuée ensuite sur cette chaîne."
+      },
+      "memory_tip": "Sans conversion explicite (Number() ou parseInt()), une variable d'environnement reste une chaîne, et + effectue une concaténation plutôt qu'une addition numérique.",
+      "concept_tested": "erreur_concatenation_au_lieu_addition"
+    },
+    {
+      "id_temp": "config-env-014",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque piège courant lié aux variables d'environnement à sa conséquence.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Lire process.env avant dotenv.config()", "right": "La variable attendue n'est pas encore chargée, renvoyant undefined" },
+        { "left": "Utiliser + sur une variable d'environnement numérique sans conversion", "right": "Produit une concaténation de texte plutôt qu'une addition numérique" },
+        { "left": "Tester une variable d'environnement valant la chaîne \"false\" avec un simple if", "right": "La condition est considérée comme vraie, car toute chaîne non vide est truthy" },
+        { "left": "Écrire un secret directement dans le code plutôt que dans .env", "right": "Le secret devient visible dans l'historique du dépôt de code partagé" }
+      ],
+      "correct_answer_explanation": "Ces quatre pièges reviennent fréquemment lors de la manipulation de variables d'environnement en Node.js. Chacun découle du même principe de base : process.env ne contient toujours que des chaînes de caractères, et l'ordre de chargement de la configuration (via dotenv) a une importance réelle. Comprendre ces pièges permet d'écrire une configuration plus robuste, avec des conversions explicites et un chargement effectué au bon moment.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "La plupart des pièges liés aux variables d'environnement viennent du fait qu'elles sont toujours des chaînes, et que leur chargement doit intervenir tôt dans le script.",
+      "concept_tested": "synthese_pieges_variables_environnement"
+    },
+    {
+      "id_temp": "config-env-015",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi est-il courant de fournir un fichier nommé .env.example (contenant les noms des variables attendues, sans leurs vraies valeurs) dans un projet, en plus du fichier .env réel exclu du dépôt ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": ".env.example remplace complètement le besoin d'un fichier .env réel pour faire fonctionner l'application.", "is_correct": false },
+        { "id": "b", "text": ".env.example documente quelles variables d'environnement l'application attend, sans exposer leurs valeurs réelles sensibles, aidant les autres développeurs à configurer correctement leur propre environnement local.", "is_correct": true },
+        { "id": "c", "text": ".env.example est automatiquement renommé en .env par Node.js au premier démarrage de l'application.", "is_correct": false },
+        { "id": "d", "text": ".env.example est requis uniquement en production, jamais en développement local.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Puisque le fichier .env réel est exclu du dépôt de code (pour protéger les informations sensibles qu'il contient), un nouveau développeur rejoignant le projet ne saurait pas quelles variables créer ni sous quel nom exact, sans une source d'information alternative. .env.example (versionné, lui, dans le dépôt) liste les noms des variables attendues avec des valeurs d'exemple ou vides (comme CLE_API=), documentant ainsi la configuration nécessaire sans jamais exposer les vraies valeurs sensibles utilisées en réalité.",
+      "wrong_answer_explanations": {
+        "a": "L'application continue de lire ses valeurs réelles depuis le fichier .env local ; .env.example n'est qu'une documentation, il ne remplace jamais le fichier .env réel nécessaire au fonctionnement effectif de l'application.",
+        "c": "Aucun renommage automatique de ce type n'est effectué par Node.js ; chaque développeur doit créer manuellement son propre fichier .env local, en s'inspirant de .env.example.",
+        "d": ".env.example est utile dès la phase de développement local, pour aider chaque nouveau développeur à savoir quelles variables configurer ; ce n'est absolument pas une préoccupation limitée à la production."
+      },
+      "memory_tip": ".env.example documente les variables attendues sans exposer leurs valeurs réelles, aidant à la configuration d'un nouvel environnement de développement.",
+      "concept_tested": "utilite_fichier_env_example"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Variable d'environnement",
+      "short_definition": "Valeur de configuration définie en dehors du code source, accessible au moment de l'exécution.",
+      "concrete_example": "process.env.PORT contient le port sur lequel le serveur doit écouter."
+    },
+    {
+      "term": "process.env",
+      "short_definition": "Objet global Node.js contenant l'ensemble des variables d'environnement du processus en cours.",
+      "concrete_example": "process.env.NODE_ENV indique si l'application tourne en développement ou en production."
+    },
+    {
+      "term": "Fichier .env",
+      "short_definition": "Fichier local définissant des variables d'environnement sous forme de paires NOM=valeur.",
+      "concrete_example": "Un fichier .env peut contenir la ligne PORT=3000."
+    },
+    {
+      "term": "dotenv",
+      "short_definition": "Bibliothèque Node.js chargeant les variables d'un fichier .env dans process.env.",
+      "concrete_example": "require(\"dotenv\").config(); charge le contenu du fichier .env au démarrage."
+    },
+    {
+      "term": "NODE_ENV",
+      "short_definition": "Variable conventionnelle indiquant l'environnement d'exécution d'une application Node.js.",
+      "concrete_example": "process.env.NODE_ENV === \"production\" désactive souvent les logs détaillés."
+    }
+  ]
+}

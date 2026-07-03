@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "intermediaire",
+  "module": "Authentification — Sessions et cookies",
+  "lesson": {
+    "title": "Reconnaître un utilisateur entre plusieurs requêtes",
+    "duration_estimate_minutes": 7,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "HTTP étant stateless (sans état), un serveur ne se souvient pas automatiquement qu'une requête provient du même client qu'une requête précédente. Les sessions et les cookies permettent de contourner cette limitation pour maintenir un utilisateur connecté."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un cookie est une petite donnée que le serveur demande au navigateur de stocker, puis de renvoyer automatiquement à chaque requête suivante vers ce même site, permettant au serveur de retrouver un contexte associé à ce client."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Une session stocke les données d'un utilisateur connecté du côté serveur (souvent en mémoire ou dans une base de données), le cookie ne contenant généralement qu'un identifiant de session, sans les données sensibles elles-mêmes."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Un cookie de session fonctionne comme un ticket de vestiaire : le ticket lui-même ne contient pas le manteau, seulement un numéro permettant au vestiaire (le serveur) de retrouver le bon manteau (les données de session) associé à ce numéro précis."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "sessions-cookies-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Qu'est-ce qu'un cookie, dans le contexte d'une application web ?",
+      "code_snippet": "res.cookie(\"session_id\", \"abc123\", { httpOnly: true });",
+      "choices": [
+        { "id": "a", "text": "Une petite donnée que le serveur demande au navigateur de stocker, puis de renvoyer automatiquement à chaque requête suivante vers ce même site.", "is_correct": true },
+        { "id": "b", "text": "Un fichier binaire volumineux stocké exclusivement sur le serveur, jamais transmis au navigateur.", "is_correct": false },
+        { "id": "c", "text": "Une méthode de chiffrement remplaçant complètement le besoin d'HTTPS.", "is_correct": false },
+        { "id": "d", "text": "Un type de base de données spécialisé dans le stockage de sessions utilisateur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un cookie est une petite donnée (généralement quelques kilo-octets maximum) que le serveur envoie au navigateur via un en-tête HTTP (Set-Cookie), et que le navigateur stocke puis renvoie automatiquement dans l'en-tête Cookie de chaque requête suivante vers ce même domaine. Cela permet au serveur de retrouver un contexte (comme une session utilisateur) associé à ce client précis, malgré le caractère stateless de HTTP.",
+      "wrong_answer_explanations": {
+        "b": "Un cookie est justement transmis entre le serveur et le navigateur à chaque requête concernée, stocké côté client (dans le navigateur), pas exclusivement côté serveur.",
+        "c": "Un cookie n'est pas un mécanisme de chiffrement ; il peut être transmis de façon sécurisée via HTTPS, mais ce sont deux concepts distincts et complémentaires, pas substituables l'un à l'autre.",
+        "d": "Un cookie est une simple donnée transmise via HTTP, pas un système de base de données ; les sessions peuvent être stockées dans une base de données côté serveur, mais le cookie lui-même n'en est pas une."
+      },
+      "memory_tip": "Un cookie est une petite donnée stockée côté navigateur, renvoyée automatiquement au serveur à chaque requête suivante.",
+      "concept_tested": "definition_cookie"
+    },
+    {
+      "id_temp": "sessions-cookies-002",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : un cookie marqué avec l'attribut httpOnly ne peut pas être lu ou modifié par du code JavaScript exécuté côté navigateur, réduisant le risque qu'un script malveillant ne le vole.",
+      "code_snippet": "res.cookie(\"session_id\", \"abc123\", { httpOnly: true });",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. L'attribut httpOnly indique au navigateur de ne rendre ce cookie accessible que via les requêtes HTTP elles-mêmes, jamais via document.cookie ou toute autre API JavaScript côté navigateur. Cette protection est particulièrement importante pour les cookies contenant un identifiant de session sensible, réduisant le risque qu'une faille XSS (injection de script malveillant) ne permette de voler ce cookie directement depuis le navigateur de la victime.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le rôle précis de l'attribut httpOnly, justement conçu pour empêcher l'accès à un cookie depuis du code JavaScript côté navigateur, une protection de sécurité importante."
+      },
+      "memory_tip": "httpOnly empêche JavaScript côté navigateur de lire ou modifier un cookie, réduisant le risque de vol via une faille XSS.",
+      "concept_tested": "attribut_httponly_cookie"
+    },
+    {
+      "id_temp": "sessions-cookies-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète l'en-tête HTTP utilisé par le serveur pour demander au navigateur de stocker un cookie.",
+      "code_snippet": "___: session_id=abc123; HttpOnly",
+      "choices": [
+        { "id": "a", "text": "Content-Type", "is_correct": false },
+        { "id": "b", "text": "Set-Cookie", "is_correct": true },
+        { "id": "c", "text": "Authorization", "is_correct": false },
+        { "id": "d", "text": "Accept", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Set-Cookie est l'en-tête HTTP utilisé par le serveur, dans sa réponse, pour demander au navigateur de stocker un cookie précis. Le navigateur mémorise alors cette valeur et la renverra automatiquement via l'en-tête Cookie dans chaque requête suivante vers ce même domaine, respectant les éventuels attributs associés (comme HttpOnly ou Secure).",
+      "wrong_answer_explanations": {
+        "a": "Content-Type précise le format du contenu transmis dans le corps d'une réponse, sans rapport avec la création d'un cookie.",
+        "c": "Authorization est un en-tête utilisé pour transmettre des informations d'authentification dans une requête, pas pour demander au navigateur de stocker un cookie.",
+        "d": "Accept est un en-tête de requête précisant les formats de réponse acceptés par le client, sans rapport avec la création d'un cookie."
+      },
+      "memory_tip": "Set-Cookie (dans la réponse du serveur) demande au navigateur de stocker un cookie, renvoyé ensuite via l'en-tête Cookie.",
+      "concept_tested": "entete_set_cookie"
+    },
+    {
+      "id_temp": "sessions-cookies-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec ce middleware de session, que contient req.session après qu'un utilisateur se soit connecté avec succès ?",
+      "code_snippet": "app.post(\"/connexion\", (req, res) => {\n  req.session.utilisateurId = 42;\n  res.send(\"Connecté\");\n});\n\napp.get(\"/profil\", (req, res) => {\n  res.send(\"Utilisateur connecté : \" + req.session.utilisateurId);\n});",
+      "choices": [
+        { "id": "a", "text": "req.session reste toujours vide, car les sessions ne peuvent pas stocker de données personnalisées comme un id.", "is_correct": false },
+        { "id": "b", "text": "req.session.utilisateurId vaut 42 pour les requêtes suivantes du même client, car la donnée assignée dans /connexion est conservée côté serveur et associée à ce client via le cookie de session.", "is_correct": true },
+        { "id": "c", "text": "req.session.utilisateurId redevient automatiquement undefined dès que la route /connexion se termine.", "is_correct": false },
+        { "id": "d", "text": "Une erreur est levée, car il est interdit d'assigner une nouvelle propriété à req.session.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une fois req.session.utilisateurId = 42 assigné dans la route /connexion, un middleware de session (comme express-session) sauvegarde cette donnée côté serveur, associée à un identifiant de session transmis au client via un cookie. Lors d'une requête suivante du même client (comme vers /profil), ce cookie permet au middleware de retrouver la session correspondante, incluant utilisateurId, qui reste donc accessible et vaut 42.",
+      "wrong_answer_explanations": {
+        "a": "req.session peut stocker n'importe quelle donnée personnalisée assignée par le développeur, comme un identifiant d'utilisateur ; ce n'est absolument pas une limitation des sessions.",
+        "c": "Une donnée assignée à req.session persiste au-delà de la requête où elle a été définie, précisément grâce au mécanisme de session, tant que la session reste active (pas expirée ni détruite).",
+        "d": "Assigner une nouvelle propriété à req.session est une opération parfaitement normale et courante avec un middleware de session ; ce n'est pas interdit ni source d'erreur."
+      },
+      "memory_tip": "Une donnée assignée à req.session persiste côté serveur entre plusieurs requêtes du même client, grâce au cookie de session.",
+      "concept_tested": "persistance_donnees_session"
+    },
+    {
+      "id_temp": "sessions-cookies-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque terme lié aux sessions et cookies à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Cookie", "right": "Petite donnée stockée côté navigateur, renvoyée automatiquement à chaque requête" },
+        { "left": "Session", "right": "Données utilisateur stockées côté serveur, associées à un identifiant transmis via cookie" },
+        { "left": "httpOnly", "right": "Empêche JavaScript côté navigateur d'accéder à un cookie" },
+        { "left": "Secure", "right": "N'autorise la transmission d'un cookie que via une connexion HTTPS chiffrée" }
+      ],
+      "correct_answer_explanation": "Ces quatre notions travaillent ensemble pour maintenir un utilisateur connecté de façon sécurisée. Le cookie transporte un identifiant. La session stocke les données réelles côté serveur, associées à cet identifiant. httpOnly protège le cookie contre un vol via JavaScript malveillant. Et Secure garantit que le cookie ne circule jamais en clair sur une connexion non chiffrée, réduisant le risque d'interception réseau.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Cookie transporte, session stocke côté serveur, httpOnly protège de JavaScript, Secure protège du réseau non chiffré.",
+      "concept_tested": "vocabulaire_sessions_cookies"
+    },
+    {
+      "id_temp": "sessions-cookies-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi stocke-t-on généralement les données de session côté serveur, en ne transmettant au client qu'un identifiant de session via un cookie, plutôt que de stocker directement toutes les données utilisateur dans le cookie lui-même ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un cookie a une taille limitée et n'est pas conçu pour stocker de grandes quantités de données ; de plus, garder les données sensibles côté serveur réduit le risque qu'elles soient exposées ou modifiées directement par le client.", "is_correct": true },
+        { "id": "b", "text": "Il est techniquement impossible d'inclure la moindre donnée dans un cookie, seuls des identifiants sont autorisés par la spécification HTTP.", "is_correct": false },
+        { "id": "c", "text": "Les navigateurs modernes suppriment automatiquement tout cookie contenant plus d'un caractère.", "is_correct": false },
+        { "id": "d", "text": "Stocker les données côté serveur est requis uniquement pour les applications utilisant HTTPS, jamais pour celles utilisant HTTP simple.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un cookie a une taille maximale limitée (généralement autour de 4 kilo-octets) et n'est pas conçu pour transporter de grandes quantités de données structurées. Plus important encore, un cookie reste sous le contrôle du client (le navigateur), qui pourrait potentiellement le lire ou le modifier ; garder les données sensibles (comme des informations de profil ou des permissions) côté serveur, en ne transmettant qu'un identifiant de session au client, réduit considérablement le risque qu'un utilisateur malveillant ne puisse falsifier ces données pour usurper une identité ou obtenir des permissions non autorisées.",
+      "wrong_answer_explanations": {
+        "b": "Un cookie peut techniquement contenir n'importe quelle chaîne de caractères, pas seulement un identifiant ; la limitation concerne surtout la taille maximale et les bonnes pratiques de sécurité, pas une interdiction technique absolue.",
+        "c": "Les navigateurs ne suppriment jamais automatiquement un cookie simplement parce qu'il contient plus d'un caractère ; les cookies peuvent contenir des chaînes de longueur raisonnable, dans la limite de leur taille maximale autorisée.",
+        "d": "Cette bonne pratique s'applique indépendamment du protocole utilisé (HTTP ou HTTPS) ; elle concerne la conception de la gestion des sessions elle-même, pas spécifiquement le chiffrement du transport."
+      },
+      "memory_tip": "Garder les données sensibles côté serveur (avec juste un identifiant côté client) limite les risques de falsification et de taille excessive du cookie.",
+      "concept_tested": "raison_donnees_session_cote_serveur"
+    },
+    {
+      "id_temp": "sessions-cookies-007",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Ce cookie de session, censé être protégé contre le vol via JavaScript, reste vulnérable à ce type d'attaque. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: res.cookie(\"session_id\", genererIdSession(), {\n2:   secure: true,\n3:   sameSite: \"strict\"\n4: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Lignes 1 à 4 : l'attribut httpOnly est absent de la configuration du cookie, ce qui le laisse accessible depuis du code JavaScript côté navigateur, vulnérable à un vol via une faille XSS.", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ce cookie configure bien secure (transmission uniquement via HTTPS) et sameSite (protection contre certaines attaques cross-site), mais omet l'attribut httpOnly, qui est spécifiquement celui empêchant l'accès à ce cookie depuis du code JavaScript. Sans lui, un script malveillant injecté via une faille XSS pourrait lire ce cookie via document.cookie et l'exfiltrer vers un serveur externe contrôlé par un attaquant, malgré la présence des autres protections.",
+      "wrong_answer_explanations": {
+        "a": "secure: true est une protection valide, garantissant que le cookie ne circule que sur une connexion HTTPS chiffrée, mais elle ne protège pas contre un accès direct depuis du code JavaScript.",
+        "c": "sameSite: \"strict\" est une protection valide contre certaines attaques cross-site, mais elle ne protège pas contre un accès direct depuis du code JavaScript exécuté sur le site lui-même.",
+        "d": "La ligne d'appel à res.cookie() est syntaxiquement correcte ; le problème est l'absence d'un attribut précis (httpOnly) dans la configuration fournie."
+      },
+      "memory_tip": "secure et sameSite protègent le transport et certaines attaques cross-site, mais seul httpOnly protège contre un accès direct via JavaScript.",
+      "concept_tested": "absence_httponly_vulnerabilite_xss"
+    },
+    {
+      "id_temp": "sessions-cookies-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes du cycle de vie d'une session utilisateur classique via cookies.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'utilisateur envoie ses identifiants de connexion au serveur." },
+        { "id": "b", "text": "Le serveur vérifie les identifiants, crée une session côté serveur, et renvoie un cookie contenant l'identifiant de cette session." },
+        { "id": "c", "text": "Le navigateur stocke ce cookie et le renvoie automatiquement à chaque requête suivante vers ce serveur." },
+        { "id": "d", "text": "Le serveur retrouve la session correspondante grâce à cet identifiant, reconnaissant ainsi l'utilisateur sans qu'il ait à se reconnecter à chaque requête." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Ce cycle illustre le déroulement classique d'une authentification par session : l'utilisateur s'authentifie une première fois, le serveur crée une session et transmet un identifiant via cookie, le navigateur conserve et renvoie automatiquement ce cookie, permettant au serveur de retrouver la session correspondante et de reconnaître l'utilisateur pour chaque requête suivante, sans qu'une nouvelle authentification complète ne soit nécessaire à chaque fois.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Connexion, création de session avec cookie, renvoi automatique du cookie, puis reconnaissance de l'utilisateur à chaque requête suivante.",
+      "concept_tested": "cycle_vie_session_utilisateur"
+    },
+    {
+      "id_temp": "sessions-cookies-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : lorsqu'un utilisateur se déconnecte, il est important de détruire sa session côté serveur (pas seulement de supprimer le cookie côté client), pour empêcher qu'un identifiant de session encore valide ne puisse être réutilisé.",
+      "code_snippet": "app.post(\"/deconnexion\", (req, res) => {\n  req.session.destroy(() => {\n    res.clearCookie(\"session_id\");\n    res.send(\"Déconnecté\");\n  });\n});",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Supprimer uniquement le cookie côté client (avec res.clearCookie()) ne suffit pas : si un attaquant avait auparavant intercepté ou copié la valeur de ce cookie (identifiant de session), il pourrait encore l'utiliser pour usurper la session tant qu'elle reste active côté serveur. Détruire explicitement la session côté serveur (avec req.session.destroy()) invalide définitivement cet identifiant, empêchant toute réutilisation ultérieure, même si un attaquant en possédait une copie.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse sous-estimerait un risque de sécurité réel : sans destruction de la session côté serveur, un identifiant de session copié ou intercepté pourrait rester valide et exploitable, même après une 'déconnexion' apparente côté client."
+      },
+      "memory_tip": "Une déconnexion sécurisée doit détruire la session côté serveur, pas seulement supprimer le cookie côté client.",
+      "concept_tested": "importance_destruction_session_deconnexion"
+    },
+    {
+      "id_temp": "sessions-cookies-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète l'attribut de cookie garantissant qu'il ne sera transmis que via une connexion HTTPS chiffrée, jamais en clair via HTTP simple.",
+      "code_snippet": "res.cookie(\"session_id\", idSession, { ___: true });",
+      "choices": [
+        { "id": "a", "text": "httpOnly", "is_correct": false },
+        { "id": "b", "text": "secure", "is_correct": true },
+        { "id": "c", "text": "sameSite", "is_correct": false },
+        { "id": "d", "text": "maxAge", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'attribut secure: true garantit que le navigateur ne transmettra ce cookie que via une connexion HTTPS chiffrée, jamais via une connexion HTTP simple non chiffrée, réduisant le risque qu'un attaquant intercepte ce cookie sur un réseau non sécurisé (comme un Wi-Fi public non protégé).",
+      "wrong_answer_explanations": {
+        "a": "httpOnly empêche l'accès au cookie depuis du code JavaScript côté navigateur, une protection distincte de celle garantissant une transmission uniquement chiffrée.",
+        "c": "sameSite contrôle si un cookie est envoyé lors de requêtes provenant d'un autre site (protection contre certaines attaques cross-site), sans rapport direct avec le chiffrement du transport lui-même.",
+        "d": "maxAge définit la durée de vie du cookie avant son expiration automatique, sans rapport avec la garantie d'une transmission uniquement via HTTPS."
+      },
+      "memory_tip": "L'attribut secure garantit qu'un cookie ne circule jamais sur une connexion HTTP non chiffrée.",
+      "concept_tested": "attribut_secure_cookie"
+    },
+    {
+      "id_temp": "sessions-cookies-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il généralement si un client envoie une requête sans le cookie de session attendu, ou avec un identifiant de session expiré ou invalide ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le serveur crée automatiquement et silencieusement une session avec les droits d'administration par défaut.", "is_correct": false },
+        { "id": "b", "text": "Le serveur ne retrouve aucune session valide correspondante, et traite généralement la requête comme provenant d'un visiteur non authentifié.", "is_correct": true },
+        { "id": "c", "text": "Le serveur renvoie systématiquement une erreur fatale, empêchant l'application de fonctionner pour cette requête.", "is_correct": false },
+        { "id": "d", "text": "Le serveur récupère automatiquement les données de la dernière session valide connue, quel que soit l'utilisateur concerné.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans cookie de session valide (absent, expiré, ou ne correspondant à aucune session active côté serveur), le middleware de session ne peut retrouver aucun contexte utilisateur associé. La requête est alors généralement traitée comme provenant d'un visiteur anonyme, non authentifié, ce qui est le comportement attendu et sûr : il ne faut jamais présumer qu'un client est authentifié en l'absence de preuve valide de son identité.",
+      "wrong_answer_explanations": {
+        "a": "Un serveur bien conçu ne crée jamais automatiquement de session avec des droits élevés par défaut ; l'absence de session valide doit toujours être traitée comme l'absence d'authentification, jamais comme un accès privilégié implicite.",
+        "c": "L'absence ou l'invalidité d'un cookie de session n'est pas censée provoquer une erreur fatale de l'application ; elle doit simplement être traitée comme une requête non authentifiée, un cas parfaitement normal à gérer.",
+        "d": "Le serveur ne peut techniquement pas savoir 'quelle serait la dernière session valide' sans un identifiant précis permettant de la retrouver ; sans cookie valide, aucune session spécifique ne peut être récupérée par défaut."
+      },
+      "memory_tip": "Sans cookie de session valide, une requête doit toujours être traitée comme non authentifiée, jamais comme ayant des droits par défaut.",
+      "concept_tested": "comportement_absence_session_valide"
+    },
+    {
+      "id_temp": "sessions-cookies-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec ce cookie configuré avec un maxAge de 60000 millisecondes, que se passe-t-il si le client envoie une requête 90 secondes après avoir reçu ce cookie ?",
+      "code_snippet": "res.cookie(\"session_id\", idSession, { maxAge: 60000 });",
+      "choices": [
+        { "id": "a", "text": "Le cookie est renvoyé normalement, car maxAge n'a aucun effet réel sur la durée de vie d'un cookie.", "is_correct": false },
+        { "id": "b", "text": "Le serveur renvoie automatiquement un nouveau cookie avec une durée de vie prolongée, sans intervention du développeur.", "is_correct": false },
+        { "id": "c", "text": "Le cookie a expiré après 60 secondes (60000 millisecondes) et n'est donc plus renvoyé par le navigateur, qui l'a supprimé automatiquement une fois ce délai dépassé.", "is_correct": true },
+        { "id": "d", "text": "Le navigateur renvoie le cookie, mais accompagné systématiquement d'un message d'erreur explicite signalant son expiration.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'attribut maxAge définit la durée de vie d'un cookie en millisecondes, à partir du moment où il est reçu. Ici, 60000 millisecondes correspondent à 60 secondes. Après ce délai, le navigateur considère le cookie comme expiré et le supprime automatiquement, sans le renvoyer dans les requêtes suivantes. À 90 secondes, ce délai est dépassé : le cookie n'est donc plus présent ni renvoyé par le navigateur.",
+      "wrong_answer_explanations": {
+        "a": "maxAge a un effet bien réel et standard sur la durée de vie d'un cookie ; les navigateurs respectent cette valeur pour déterminer quand supprimer automatiquement le cookie concerné.",
+        "b": "Aucun mécanisme automatique ne prolonge la durée de vie d'un cookie sans intervention explicite du développeur, qui devrait renvoyer un nouveau cookie avec un nouveau maxAge s'il souhaite prolonger la session.",
+        "d": "Un cookie expiré est simplement absent des requêtes suivantes ; le navigateur ne génère aucun message d'erreur explicite signalant spécifiquement cette expiration au serveur ou à l'utilisateur."
+      },
+      "memory_tip": "maxAge définit la durée de vie d'un cookie en millisecondes ; passé ce délai, le navigateur le supprime et ne le renvoie plus.",
+      "concept_tested": "expiration_cookie_maxage"
+    },
+    {
+      "id_temp": "sessions-cookies-013",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette route censée protéger l'accès au profil utilisateur laisse en réalité passer des requêtes non authentifiées. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: app.get(\"/profil\", (req, res) => {\n2:   const utilisateurId = req.session.utilisateurId;\n3:   res.send(\"Profil de l'utilisateur \" + utilisateurId);\n4: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 3 : cette route ne vérifie jamais si utilisateurId existe réellement avant de construire la réponse, laissant passer une requête sans session valide en affichant 'Profil de l'utilisateur undefined' plutôt que de refuser l'accès.", "is_correct": true },
+        { "id": "c", "text": "Ligne 2", "is_correct": false },
+        { "id": "d", "text": "Cette route est parfaitement sécurisée, aucune correction n'est nécessaire.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Si req.session.utilisateurId est undefined (aucune session valide, utilisateur non connecté), la ligne 3 construit quand même une réponse ('Profil de l'utilisateur undefined'), sans jamais vérifier explicitement la présence d'une authentification valide ni refuser l'accès avec un code 401. Il faudrait ajouter une vérification explicite, comme if (!utilisateurId) { return res.status(401).send(\"Non authentifié\"); }, avant de construire la réponse du profil.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la route est syntaxiquement correcte ; le problème concerne l'absence de vérification d'authentification à l'intérieur de son corps.",
+        "c": "La lecture de req.session.utilisateurId est syntaxiquement correcte ; le problème est qu'aucune vérification n'est faite sur cette valeur avant de continuer le traitement.",
+        "d": "Cette route laisse effectivement passer des requêtes sans session valide, construisant une réponse inappropriée plutôt que de refuser explicitement l'accès ; une correction est nécessaire."
+      },
+      "memory_tip": "Une route protégée doit toujours vérifier explicitement la présence d'une authentification valide avant de traiter la requête.",
+      "concept_tested": "absence_verification_authentification_route"
+    },
+    {
+      "id_temp": "sessions-cookies-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque attribut de cookie à la protection qu'il apporte.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "httpOnly", "right": "Empêche l'accès au cookie depuis du code JavaScript côté navigateur" },
+        { "left": "secure", "right": "N'autorise la transmission du cookie que via une connexion HTTPS chiffrée" },
+        { "left": "sameSite", "right": "Limite l'envoi du cookie lors de requêtes provenant d'un autre site" },
+        { "left": "maxAge", "right": "Définit la durée de vie du cookie avant son expiration automatique" }
+      ],
+      "correct_answer_explanation": "Ces quatre attributs, combinés, renforcent significativement la sécurité d'un cookie de session. httpOnly protège contre un vol via JavaScript. secure protège contre une interception réseau non chiffrée. sameSite protège contre certaines attaques provenant d'autres sites. Et maxAge limite la fenêtre de temps pendant laquelle un cookie volé resterait exploitable, en le faisant expirer après une durée raisonnable.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "httpOnly protège de JavaScript, secure du réseau non chiffré, sameSite des autres sites, maxAge limite la durée d'exploitation possible.",
+      "concept_tested": "synthese_attributs_securite_cookie"
+    },
+    {
+      "id_temp": "sessions-cookies-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi le stockage des sessions en mémoire (directement dans le processus Node.js) devient-il problématique lorsqu'une application est déployée sur plusieurs serveurs ou processus en parallèle ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un stockage de session en mémoire est propre à chaque processus ; si une requête suivante d'un même utilisateur est traitée par un autre serveur ou processus que celui où sa session a été créée, cette session ne sera pas retrouvée, l'utilisateur semblant alors déconnecté.", "is_correct": true },
+        { "id": "b", "text": "Le stockage en mémoire est techniquement impossible à mettre en place dans une application Node.js, quel que soit le contexte.", "is_correct": false },
+        { "id": "c", "text": "Les sessions stockées en mémoire sont automatiquement partagées et synchronisées entre tous les serveurs déployés, sans configuration supplémentaire nécessaire.", "is_correct": false },
+        { "id": "d", "text": "Cette problématique ne concerne que les applications utilisant exclusivement HTTPS, jamais celles utilisant HTTP simple.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un stockage de session en mémoire vit uniquement dans le processus Node.js qui l'a créé. Si l'application est déployée sur plusieurs serveurs ou processus (pour gérer davantage de trafic, une pratique courante appelée scalabilité horizontale, approfondie dans un module ultérieur), une requête suivante du même utilisateur pourrait être dirigée vers un serveur différent de celui ayant créé sa session initiale, qui ne la trouverait donc pas dans sa propre mémoire locale. Une solution courante consiste à stocker les sessions dans un système partagé accessible par tous les serveurs (comme Redis, abordé dans un module ultérieur), plutôt qu'en mémoire locale à chaque processus.",
+      "wrong_answer_explanations": {
+        "b": "Le stockage en mémoire est parfaitement possible et même le comportement par défaut de nombreuses bibliothèques de session en Node.js ; le problème n'est pas sa faisabilité technique, mais son incompatibilité avec un déploiement multi-serveur.",
+        "c": "Les sessions stockées en mémoire ne sont jamais automatiquement partagées entre plusieurs processus ou serveurs distincts ; chaque processus maintient sa propre mémoire isolée, sans synchronisation automatique intégrée.",
+        "d": "Cette problématique concerne l'architecture de déploiement de l'application (mono-serveur contre multi-serveur), indépendamment du protocole de transport (HTTP ou HTTPS) utilisé pour les requêtes elles-mêmes."
+      },
+      "memory_tip": "Un stockage de session en mémoire est isolé par processus, posant problème dès qu'une application est déployée sur plusieurs serveurs.",
+      "concept_tested": "limite_stockage_session_memoire_multi_serveur"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Cookie",
+      "short_definition": "Petite donnée stockée côté navigateur, renvoyée automatiquement à chaque requête vers le même site.",
+      "concrete_example": "Set-Cookie: session_id=abc123 demande au navigateur de stocker ce cookie."
+    },
+    {
+      "term": "Session",
+      "short_definition": "Données utilisateur stockées côté serveur, associées à un identifiant transmis via cookie.",
+      "concrete_example": "req.session.utilisateurId = 42; stocke cette donnée côté serveur pour ce client."
+    },
+    {
+      "term": "httpOnly",
+      "short_definition": "Attribut de cookie empêchant son accès depuis du code JavaScript côté navigateur.",
+      "concrete_example": "res.cookie(\"session_id\", id, { httpOnly: true }); protège contre le vol via XSS."
+    },
+    {
+      "term": "secure",
+      "short_definition": "Attribut de cookie n'autorisant sa transmission que via une connexion HTTPS chiffrée.",
+      "concrete_example": "res.cookie(\"session_id\", id, { secure: true }); empêche une transmission en clair."
+    },
+    {
+      "term": "maxAge",
+      "short_definition": "Attribut de cookie définissant sa durée de vie en millisecondes avant expiration automatique.",
+      "concrete_example": "{ maxAge: 3600000 } fait expirer un cookie après une heure."
+    }
+  ]
+}

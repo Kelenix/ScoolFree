@@ -1,0 +1,367 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "CSS — Grid et mise en page avancée",
+  "lesson": {
+    "title": "Construire des grilles en deux dimensions",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "CSS Grid est un système de mise en page qui organise les enfants d'un conteneur en lignes ET en colonnes simultanément. On l'active avec display: grid sur le conteneur parent."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Si Flexbox est une étagère à une seule dimension (une ligne ou une colonne), Grid est un véritable damier à deux dimensions, comme une feuille de calcul avec des lignes et des colonnes qu'on peut dimensionner indépendamment."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "grid-template-columns définit le nombre et la taille des colonnes. La valeur 1fr 1fr 1fr crée trois colonnes de largeur égale, où fr (fraction) représente une part de l'espace disponible. repeat(3, 1fr) est un raccourci équivalent pour éviter de répéter 1fr trois fois."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "La propriété gap définit l'espacement entre les lignes et les colonnes de la grille, sans avoir besoin d'ajouter des marges sur chaque élément individuellement. Un élément enfant peut s'étendre sur plusieurs colonnes avec grid-column: span 2, ou occuper une plage précise avec grid-column: 1 / 3."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-grid-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que fait la propriété display: grid appliquée à un conteneur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle transforme le conteneur en grille à deux dimensions, organisant ses enfants en lignes et colonnes.", "is_correct": true },
+        { "id": "b", "text": "Elle ajoute automatiquement une bordure quadrillée visible autour du conteneur.", "is_correct": false },
+        { "id": "c", "text": "Elle aligne les enfants uniquement sur une seule ligne horizontale.", "is_correct": false },
+        { "id": "d", "text": "Elle transforme tous les enfants en images.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "display: grid active le système de mise en page CSS Grid sur le conteneur. Cela permet de définir des colonnes et des lignes avec des propriétés comme grid-template-columns et grid-template-rows, et de positionner les enfants à des emplacements précis dans cette structure à deux dimensions. C'est la différence fondamentale avec Flexbox, qui ne gère qu'une seule dimension à la fois.",
+      "wrong_answer_explanations": {
+        "b": "Aucune bordure visuelle n'est ajoutée automatiquement. Le quadrillage n'est qu'une structure logique invisible, sauf si on ajoute volontairement des bordures avec border.",
+        "c": "Aligner les enfants sur une seule ligne est plutôt le comportement par défaut de Flexbox (display: flex), pas de Grid, qui gère naturellement plusieurs lignes et colonnes.",
+        "d": "display: grid ne change jamais le type de contenu des enfants ; elle organise seulement leur disposition dans l'espace."
+      },
+      "memory_tip": "Grid = deux dimensions (lignes ET colonnes). Flexbox = une seule dimension à la fois.",
+      "concept_tested": "role_display_grid"
+    },
+    {
+      "id_temp": "css-grid-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la propriété qui définit trois colonnes de largeur égale dans le conteneur.",
+      "code_snippet": ".grille {\n  display: grid;\n  ___: 1fr 1fr 1fr;\n}",
+      "choices": [
+        { "id": "a", "text": "grid-template-rows", "is_correct": false },
+        { "id": "b", "text": "grid-template-columns", "is_correct": true },
+        { "id": "c", "text": "grid-columns", "is_correct": false },
+        { "id": "d", "text": "column-count", "is_correct": false }
+      ],
+      "correct_answer_explanation": "grid-template-columns définit le nombre de colonnes et leur taille respective. Trois valeurs 1fr signifient trois colonnes qui se partagent équitablement l'espace disponible. C'est l'une des deux propriétés essentielles de Grid, avec grid-template-rows qui gère, elle, les lignes (l'axe vertical).",
+      "wrong_answer_explanations": {
+        "a": "grid-template-rows définit les lignes horizontales de la grille (l'axe vertical), pas les colonnes.",
+        "c": "grid-columns n'est pas le nom correct de la propriété ; il manque le mot template, qui fait partie intégrante du nom officiel.",
+        "d": "column-count existe en CSS mais appartient à un système différent (les colonnes de texte façon journal, multi-column layout), pas à CSS Grid."
+      },
+      "memory_tip": "grid-template-columns = colonnes (verticales), grid-template-rows = lignes (horizontales).",
+      "concept_tested": "propriete_grid_template_columns"
+    },
+    {
+      "id_temp": "css-grid-003",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : la propriété gap ajoute de l'espace à la fois entre les colonnes et entre les lignes d'une grille.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. gap: 20px; applique 20 pixels d'espace à la fois entre les colonnes (espace vertical entre elles) et entre les lignes (espace horizontal entre elles). Si on veut un contrôle séparé, on peut utiliser row-gap pour l'espacement entre les lignes et column-gap pour l'espacement entre les colonnes, mais gap seule applique la même valeur aux deux axes.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait que gap est un raccourci qui s'applique simultanément aux deux directions de la grille, sauf si on précise des valeurs séparées avec row-gap et column-gap."
+      },
+      "memory_tip": "gap = espace dans les deux sens à la fois. Pour un contrôle séparé, utilise row-gap et column-gap.",
+      "concept_tested": "propriete_gap_double_direction"
+    },
+    {
+      "id_temp": "css-grid-004",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque terme lié à CSS Grid à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "fr", "right": "Unité représentant une fraction de l'espace disponible dans la grille" },
+        { "left": "gap", "right": "Espace entre les lignes et les colonnes de la grille" },
+        { "left": "grid-template-columns", "right": "Définit le nombre et la taille des colonnes" },
+        { "left": "repeat()", "right": "Fonction qui répète une valeur de taille plusieurs fois, sans la réécrire" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments forment le vocabulaire de base pour construire une grille CSS. L'unité fr permet de répartir l'espace proportionnellement sans calcul manuel en pixels. gap espace les cellules entre elles. grid-template-columns structure la grille horizontalement. repeat() simplifie l'écriture quand plusieurs colonnes partagent la même taille, par exemple repeat(4, 1fr) équivaut à 1fr 1fr 1fr 1fr.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "fr = fraction de l'espace, gap = espacement, template-columns = structure, repeat = raccourci d'écriture.",
+      "concept_tested": "vocabulaire_grid_correspondance"
+    },
+    {
+      "id_temp": "css-grid-005",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce CSS appliqué à un conteneur de 900 pixels de large, quelle sera la largeur de chaque colonne ?",
+      "code_snippet": ".grille {\n  display: grid;\n  grid-template-columns: 1fr 2fr 1fr;\n}",
+      "choices": [
+        { "id": "a", "text": "300px, 300px, 300px (toutes égales).", "is_correct": false },
+        { "id": "b", "text": "225px, 450px, 225px.", "is_correct": true },
+        { "id": "c", "text": "100px, 200px, 100px.", "is_correct": false },
+        { "id": "d", "text": "1px, 2px, 1px.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'unité fr répartit l'espace disponible proportionnellement aux valeurs indiquées. Ici, le total des fractions est 1 + 2 + 1 = 4 parts. Le conteneur de 900px est donc divisé en 4 parts égales de 225px chacune. La première colonne (1fr) obtient une part (225px), la deuxième (2fr) en obtient deux (450px), et la troisième (1fr) en obtient une (225px), pour un total de 900px.",
+      "wrong_answer_explanations": {
+        "a": "Cette répartition correspondrait à trois valeurs identiques (1fr 1fr 1fr), pas à 1fr 2fr 1fr où la colonne du milieu doit être deux fois plus large que les deux autres.",
+        "c": "Ce résultat ne représente que 400px sur les 900px disponibles ; le calcul ne tient pas compte de la totalité de l'espace du conteneur.",
+        "d": "fr n'est jamais converti directement en pixels de cette façon littérale ; c'est une unité proportionnelle qui dépend de l'espace total disponible."
+      },
+      "memory_tip": "Additionne toutes les valeurs fr pour connaître le nombre total de parts, puis divise l'espace disponible en conséquence.",
+      "concept_tested": "calcul_repartition_fr"
+    },
+    {
+      "id_temp": "css-grid-006",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "La grille ne s'organise pas en colonnes comme attendu. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: .grille {\n2:   display: grid;\n3:   grid-template-colums: repeat(3, 1fr);\n4:   gap: 16px;\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 contient une faute de frappe : grid-template-colums au lieu de grid-template-columns (il manque le second \"n\" dans columns). Le navigateur ne reconnaît pas cette propriété mal orthographiée et l'ignore silencieusement. Le conteneur reste donc en grid sans aucune colonne définie explicitement, ce qui produit un rendu très différent de celui attendu.",
+      "wrong_answer_explanations": {
+        "a": "display: grid; est correctement écrit et active bien le système de grille.",
+        "c": "gap: 16px; est syntaxiquement valide.",
+        "d": "L'accolade fermante est bien placée, ce n'est pas la source du problème."
+      },
+      "memory_tip": "columns se termine par -umns, pas -ums. Une lettre manquante suffit à rendre toute la propriété invalide.",
+      "concept_tested": "faute_frappe_grid_template_columns"
+    },
+    {
+      "id_temp": "css-grid-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la principale différence entre CSS Grid et Flexbox ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Grid gère deux dimensions (lignes et colonnes) simultanément, Flexbox ne gère qu'une seule dimension à la fois.", "is_correct": true },
+        { "id": "b", "text": "Flexbox est plus récent que Grid et le remplace entièrement.", "is_correct": false },
+        { "id": "c", "text": "Grid ne fonctionne qu'avec des images, Flexbox qu'avec du texte.", "is_correct": false },
+        { "id": "d", "text": "Il n'existe aucune différence fonctionnelle entre les deux.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Flexbox aligne les enfants sur un seul axe à la fois, soit une ligne (row), soit une colonne (column), ce qui en fait un outil à une dimension. CSS Grid permet de contrôler simultanément les lignes et les colonnes, ce qui en fait un outil à deux dimensions, idéal pour des mises en page complexes comme une page entière organisée en zones (en-tête, menu latéral, contenu, pied de page).",
+      "wrong_answer_explanations": {
+        "b": "Les deux technologies sont apparues à des moments proches et coexistent ; Flexbox ne remplace pas Grid, elles répondent à des besoins différents et sont souvent utilisées ensemble.",
+        "c": "Les deux systèmes fonctionnent avec n'importe quel type de contenu HTML, sans restriction liée au type d'élément.",
+        "d": "La différence de dimensionnalité (une dimension contre deux) est fondamentale et détermine quel outil choisir selon le besoin de mise en page."
+      },
+      "memory_tip": "Une ligne ou une colonne à la fois : Flexbox. Lignes ET colonnes ensemble : Grid.",
+      "concept_tested": "difference_grid_vs_flexbox"
+    },
+    {
+      "id_temp": "css-grid-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour créer une grille de quatre colonnes égales avec un espacement de 10 pixels.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": ".galerie {" },
+        { "id": "b", "text": "  display: grid;" },
+        { "id": "c", "text": "  grid-template-columns: repeat(4, 1fr);" },
+        { "id": "d", "text": "  gap: 10px;" },
+        { "id": "e", "text": "}" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "On ouvre d'abord le sélecteur avec son accolade. display: grid; active le système de grille. grid-template-columns: repeat(4, 1fr); crée quatre colonnes de largeur égale, en utilisant repeat() pour éviter de répéter 1fr quatre fois. gap: 10px; ajoute l'espacement entre les cellules. Enfin, l'accolade fermante termine la règle CSS.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ouvrir le sélecteur, activer grid, définir les colonnes, ajouter l'espacement, refermer.",
+      "concept_tested": "construction_grille_quatre_colonnes"
+    },
+    {
+      "id_temp": "css-grid-009",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la fonction qui permet d'écrire repeat(3, 1fr) au lieu de répéter 1fr 1fr 1fr manuellement.",
+      "code_snippet": "grid-template-columns: ___(3, 1fr);",
+      "choices": [
+        { "id": "a", "text": "repeat", "is_correct": true },
+        { "id": "b", "text": "times", "is_correct": false },
+        { "id": "c", "text": "multiply", "is_correct": false },
+        { "id": "d", "text": "loop", "is_correct": false }
+      ],
+      "correct_answer_explanation": "repeat(nombre, taille) est une fonction CSS qui répète une valeur de taille un certain nombre de fois, évitant ainsi de l'écrire manuellement à chaque colonne. repeat(3, 1fr) est donc strictement équivalent à 1fr 1fr 1fr, mais reste plus lisible et plus facile à modifier si le nombre de colonnes doit changer.",
+      "wrong_answer_explanations": {
+        "b": "times n'est pas une fonction CSS reconnue.",
+        "c": "multiply n'existe pas non plus comme fonction CSS standard.",
+        "d": "loop n'est pas un mot-clé ou une fonction CSS valide pour cet usage."
+      },
+      "memory_tip": "repeat(nombre, taille) = répète la taille indiquée, le nombre de fois indiqué.",
+      "concept_tested": "fonction_repeat_grid"
+    },
+    {
+      "id_temp": "css-grid-010",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : grid-column: span 2; fait en sorte qu'un élément occupe la largeur de deux colonnes au lieu d'une seule.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. grid-column: span 2; indique à un élément enfant de s'étendre sur deux colonnes consécutives de la grille, au lieu d'occuper une seule colonne par défaut. C'est très utile pour mettre en valeur un élément, par exemple une image principale dans une galerie qui doit être plus large que les autres vignettes.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le rôle de span, qui sert précisément à faire fusionner plusieurs cellules adjacentes pour un même élément."
+      },
+      "memory_tip": "span 2 = s'étend sur 2 colonnes (ou lignes, avec grid-row), comme fusionner deux cases d'un tableau.",
+      "concept_tested": "grid_column_span"
+    },
+    {
+      "id_temp": "css-grid-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que signifie grid-column: 1 / 3; appliqué à un élément enfant d'une grille ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'élément occupe uniquement la première colonne sur trois.", "is_correct": false },
+        { "id": "b", "text": "L'élément s'étend de la ligne de grille 1 jusqu'à la ligne de grille 3, occupant ainsi deux colonnes.", "is_correct": true },
+        { "id": "c", "text": "L'élément est divisé en trois sous-colonnes égales.", "is_correct": false },
+        { "id": "d", "text": "L'élément se positionne au tiers de la largeur du conteneur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En CSS Grid, les colonnes sont délimitées par des lignes de grille numérotées, en commençant à 1 pour la toute première ligne verticale. grid-column: 1 / 3; signifie que l'élément commence à la ligne de grille 1 et se termine à la ligne de grille 3, ce qui correspond à occuper l'espace de deux colonnes (entre les lignes 1 et 2, puis entre les lignes 2 et 3). C'est une alternative plus précise à span quand on veut positionner un élément à un endroit exact de la grille.",
+      "wrong_answer_explanations": {
+        "a": "Cette interprétation confondrait les numéros de colonnes avec les numéros de lignes de grille, qui délimitent les colonnes plutôt que de les désigner directement.",
+        "c": "Le slash dans cette syntaxe ne divise pas l'élément en plusieurs parties ; il indique une plage entre deux lignes de grille.",
+        "d": "Cette propriété ne définit aucun pourcentage de largeur ; elle se base uniquement sur les lignes de la grille définies par grid-template-columns."
+      },
+      "memory_tip": "Les chiffres dans grid-column désignent des lignes de grille, pas des colonnes directement. 1 / 3 = de la ligne 1 à la ligne 3.",
+      "concept_tested": "grid_column_lignes_de_grille"
+    },
+    {
+      "id_temp": "css-grid-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Sans display: grid sur le conteneur, que se passe-t-il si on ajoute quand même grid-template-columns: 1fr 1fr ; sur cet élément ?",
+      "code_snippet": ".conteneur {\n  grid-template-columns: 1fr 1fr;\n}",
+      "choices": [
+        { "id": "a", "text": "La grille fonctionne quand même normalement.", "is_correct": false },
+        { "id": "b", "text": "La propriété grid-template-columns est ignorée car le conteneur n'est pas en mode grid.", "is_correct": true },
+        { "id": "c", "text": "Le navigateur ajoute automatiquement display: grid à l'élément.", "is_correct": false },
+        { "id": "d", "text": "Une erreur de syntaxe est levée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "grid-template-columns n'a d'effet que sur un conteneur dont le display vaut grid (ou inline-grid). Sans cette activation, le navigateur ignore silencieusement cette propriété : elle est syntaxiquement valide mais sans effet, car le contexte de grille n'existe pas. C'est exactement le même principe que justify-content, qui ne fonctionne que sur un conteneur flex.",
+      "wrong_answer_explanations": {
+        "a": "Sans display: grid, aucun système de grille n'est activé, donc aucune colonne n'apparaît réellement, peu importe les valeurs indiquées.",
+        "c": "CSS n'ajoute jamais automatiquement une propriété manquante ; il revient au développeur d'écrire explicitement display: grid.",
+        "d": "Aucune erreur n'est levée par CSS dans ce genre de situation : une propriété sans effet est simplement ignorée, sans message d'avertissement visible."
+      },
+      "memory_tip": "Toute propriété spécifique à Grid (ou à Flexbox) nécessite d'abord display: grid (ou display: flex) pour avoir un effet.",
+      "concept_tested": "necessite_display_grid_prealable"
+    },
+    {
+      "id_temp": "css-grid-013",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque propriété à l'axe de la grille qu'elle contrôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "grid-template-columns", "right": "Axe horizontal (les colonnes)" },
+        { "left": "grid-template-rows", "right": "Axe vertical (les lignes)" },
+        { "left": "column-gap", "right": "Espace entre les colonnes uniquement" },
+        { "left": "row-gap", "right": "Espace entre les lignes uniquement" }
+      ],
+      "correct_answer_explanation": "Chaque propriété de Grid cible un axe précis. columns concerne toujours l'organisation horizontale, rows l'organisation verticale. De la même façon, column-gap n'affecte que l'espacement horizontal entre colonnes, et row-gap uniquement l'espacement vertical entre lignes. La propriété générique gap, elle, applique la même valeur aux deux à la fois.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "columns = horizontal, rows = vertical. Retenir cette règle évite toute confusion entre les deux familles de propriétés.",
+      "concept_tested": "correspondance_proprietes_axes_grid"
+    },
+    {
+      "id_temp": "css-grid-014",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi privilégier l'unité fr plutôt que des pourcentages pour répartir des colonnes dans une grille ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "fr est plus rapide à calculer pour le navigateur que les pourcentages.", "is_correct": false },
+        { "id": "b", "text": "fr répartit l'espace restant après soustraction des espacements (gap) et des tailles fixes, ce qui évite les calculs manuels complexes.", "is_correct": true },
+        { "id": "c", "text": "fr fonctionne uniquement avec Flexbox, jamais avec Grid.", "is_correct": false },
+        { "id": "d", "text": "Les pourcentages ne sont pas une syntaxe valide en CSS.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'unité fr a l'avantage de tenir automatiquement compte de l'espace déjà utilisé par gap ou par des colonnes de taille fixe (comme 200px), et de répartir uniquement ce qui reste. Avec des pourcentages, il faudrait calculer manuellement l'espace disponible une fois les gap et tailles fixes soustraits, ce qui devient vite complexe et source d'erreurs si la mise en page change.",
+      "wrong_answer_explanations": {
+        "a": "La performance de calcul entre fr et les pourcentages est équivalente pour le navigateur ; ce n'est pas la raison de cette recommandation.",
+        "c": "fr est une unité spécifique à CSS Grid ; elle n'a pas de signification ni d'usage dans Flexbox, qui utilise d'autres propriétés comme flex-grow.",
+        "d": "Les pourcentages sont parfaitement valides en CSS, y compris dans Grid, mais ils sont simplement moins pratiques dans ce contexte précis."
+      },
+      "memory_tip": "fr fait le calcul de répartition à ta place, en tenant compte de tout l'espace déjà réservé.",
+      "concept_tested": "avantage_fr_vs_pourcentage"
+    },
+    {
+      "id_temp": "css-grid-015",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Combien de colonnes cette grille va-t-elle créer ?",
+      "code_snippet": ".grille {\n  display: grid;\n  grid-template-columns: 100px repeat(2, 1fr) 50px;\n}",
+      "choices": [
+        { "id": "a", "text": "2 colonnes", "is_correct": false },
+        { "id": "b", "text": "4 colonnes", "is_correct": true },
+        { "id": "c", "text": "3 colonnes", "is_correct": false },
+        { "id": "d", "text": "Une erreur, car repeat() ne peut pas être combiné avec d'autres valeurs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La déclaration combine une valeur fixe (100px), puis repeat(2, 1fr) qui génère deux colonnes de 1fr chacune, puis une autre valeur fixe (50px). Au total : 1 (100px) + 2 (les deux 1fr du repeat) + 1 (50px) = 4 colonnes. repeat() peut tout à fait être mélangé avec d'autres valeurs dans la même déclaration, ce qui est très pratique pour des mises en page avec des colonnes fixes (comme une barre latérale) et des colonnes flexibles.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ne compterait que les deux valeurs fixes, en oubliant les colonnes générées par repeat().",
+        "c": "Cette réponse compterait repeat(2, 1fr) comme une seule colonne, alors qu'elle en génère réellement deux.",
+        "d": "repeat() se combine très bien avec d'autres valeurs dans la même liste de grid-template-columns, c'est un usage courant et entièrement valide."
+      },
+      "memory_tip": "repeat(n, valeur) compte pour n colonnes dans le total, même combiné avec d'autres valeurs fixes.",
+      "concept_tested": "comptage_colonnes_repeat_combine"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "CSS Grid",
+      "short_definition": "Système de mise en page CSS qui organise les enfants d'un conteneur en lignes et colonnes simultanément.",
+      "concrete_example": "display: grid; active ce système sur un conteneur."
+    },
+    {
+      "term": "grid-template-columns",
+      "short_definition": "Propriété qui définit le nombre et la taille des colonnes d'une grille.",
+      "concrete_example": "grid-template-columns: 1fr 1fr 1fr; crée trois colonnes égales."
+    },
+    {
+      "term": "fr",
+      "short_definition": "Unité représentant une fraction de l'espace disponible dans un conteneur Grid.",
+      "concrete_example": "Avec 1fr 2fr, la deuxième colonne est deux fois plus large que la première."
+    },
+    {
+      "term": "gap",
+      "short_definition": "Propriété qui définit l'espacement entre les lignes et les colonnes d'une grille (ou d'un conteneur flex).",
+      "concrete_example": "gap: 16px; ajoute 16 pixels d'espace entre toutes les cellules de la grille."
+    },
+    {
+      "term": "repeat()",
+      "short_definition": "Fonction CSS qui répète une valeur de taille un nombre donné de fois dans une déclaration de grille.",
+      "concrete_example": "repeat(4, 1fr) équivaut à écrire 1fr 1fr 1fr 1fr."
+    },
+    {
+      "term": "grid-column",
+      "short_definition": "Propriété qui définit sur quelles colonnes un élément enfant s'étend dans la grille.",
+      "concrete_example": "grid-column: span 2; fait occuper deux colonnes à un élément au lieu d'une seule."
+    },
+    {
+      "term": "Ligne de grille",
+      "short_definition": "Ligne numérotée qui délimite les colonnes ou les lignes d'une grille CSS, en commençant à 1.",
+      "concrete_example": "grid-column: 1 / 3; positionne un élément entre la ligne de grille 1 et la ligne de grille 3."
+    }
+  ]
+}

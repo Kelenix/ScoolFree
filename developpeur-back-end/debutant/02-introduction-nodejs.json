@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "debutant",
+  "module": "Introduction à Node.js et JavaScript côté serveur",
+  "lesson": {
+    "title": "Exécuter du JavaScript en dehors du navigateur",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Node.js est un environnement d'exécution qui permet de lancer du code JavaScript en dehors d'un navigateur, directement sur un serveur. Il repose sur le même moteur (V8) que celui utilisé dans Google Chrome pour interpréter le JavaScript."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Avec Node.js, un fichier JavaScript peut être exécuté directement depuis un terminal grâce à la commande node, sans avoir besoin d'un navigateur ni d'une page HTML pour l'accueillir."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "npm (Node Package Manager) est l'outil fourni avec Node.js pour installer, partager et gérer des bibliothèques de code réutilisables, appelées paquets, publiées par la communauté ou par d'autres équipes."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Node.js fonctionne comme un moteur de voiture que l'on retire d'un véhicule pour l'installer ailleurs : le moteur (V8, qui exécute le JavaScript) reste le même, mais il n'est plus limité à fonctionner uniquement à l'intérieur d'un navigateur."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "nodejs-intro-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce que Node.js, fondamentalement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un environnement d'exécution permettant de lancer du code JavaScript en dehors d'un navigateur, notamment sur un serveur.", "is_correct": true },
+        { "id": "b", "text": "Un nouveau langage de programmation distinct de JavaScript, avec sa propre syntaxe.", "is_correct": false },
+        { "id": "c", "text": "Un navigateur web alternatif conçu spécifiquement pour les développeurs back-end.", "is_correct": false },
+        { "id": "d", "text": "Une base de données intégrée fournie automatiquement avec chaque projet JavaScript.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Node.js embarque le moteur JavaScript V8 (le même que celui utilisé dans Google Chrome) et l'entoure d'un ensemble d'outils permettant d'exécuter du code JavaScript directement dans un terminal ou sur un serveur, sans avoir besoin d'une page web ni d'un navigateur. Cela permet d'utiliser un seul et même langage (JavaScript) aussi bien côté client (dans le navigateur) que côté serveur (avec Node.js), ce qui simplifie le partage de connaissances et parfois même de code entre les deux environnements.",
+      "wrong_answer_explanations": {
+        "b": "Node.js utilise exactement la même syntaxe JavaScript que celle exécutée dans un navigateur ; ce n'est pas un langage distinct, mais un environnement d'exécution pour ce même langage.",
+        "c": "Node.js n'affiche aucune interface graphique ni page web ; c'est un environnement d'exécution en ligne de commande, pas un navigateur.",
+        "d": "Node.js ne fournit aucune base de données intégrée par défaut ; il permet en revanche de se connecter à des bases de données externes via des bibliothèques dédiées."
+      },
+      "memory_tip": "Node.js = le moteur JavaScript des navigateurs (V8), libéré du navigateur pour tourner n'importe où.",
+      "concept_tested": "definition_nodejs"
+    },
+    {
+      "id_temp": "nodejs-intro-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Node.js permet d'exécuter du code JavaScript directement sur un serveur, sans avoir besoin d'un navigateur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Avant Node.js, le JavaScript ne pouvait s'exécuter que dans un navigateur, qui fournissait l'environnement nécessaire à son interprétation. Node.js a changé cela en fournissant son propre environnement d'exécution autonome, permettant de lancer un fichier JavaScript directement depuis un terminal avec la commande node, exactement comme on lancerait un script Python ou un programme compilé.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la raison d'être principale de Node.js, précisément conçu pour libérer le JavaScript de sa dépendance historique à un navigateur."
+      },
+      "memory_tip": "Node.js retire le JavaScript du navigateur pour le faire tourner de façon autonome, y compris sur un serveur.",
+      "concept_tested": "nodejs_execution_hors_navigateur"
+    },
+    {
+      "id_temp": "nodejs-intro-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la commande permettant d'exécuter le fichier app.js avec Node.js depuis un terminal.",
+      "code_snippet": "___ app.js",
+      "choices": [
+        { "id": "a", "text": "run", "is_correct": false },
+        { "id": "b", "text": "node", "is_correct": true },
+        { "id": "c", "text": "npm", "is_correct": false },
+        { "id": "d", "text": "exec", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La commande node, suivie du chemin d'un fichier JavaScript, indique à Node.js d'exécuter ce fichier. Par exemple, 'node app.js' lance l'exécution du fichier app.js situé dans le dossier courant, en interprétant tout le code JavaScript qu'il contient, du début à la fin du fichier.",
+      "wrong_answer_explanations": {
+        "a": "'run' n'est pas une commande reconnue directement par Node.js pour exécuter un fichier ; elle est parfois utilisée comme sous-commande d'un autre outil (comme npm run), mais pas seule.",
+        "c": "npm est le gestionnaire de paquets de Node.js, utilisé pour installer des bibliothèques (npm install) ou lancer des scripts définis dans package.json (npm run), pas pour exécuter directement un fichier JavaScript.",
+        "d": "'exec' n'est pas la commande standard de Node.js pour exécuter un fichier JavaScript depuis un terminal."
+      },
+      "memory_tip": "'node nomdufichier.js' exécute directement ce fichier avec Node.js.",
+      "concept_tested": "commande_node_execution_fichier"
+    },
+    {
+      "id_temp": "nodejs-intro-004",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Que va afficher ce script Node.js une fois exécuté avec la commande 'node script.js' ?",
+      "code_snippet": "const nom = \"serveur\";\nconsole.log(\"Bonjour depuis le \" + nom);",
+      "choices": [
+        { "id": "a", "text": "Une erreur, car console.log n'existe pas en dehors d'un navigateur.", "is_correct": false },
+        { "id": "b", "text": "Rien ne s'affiche, car Node.js ne peut pas exécuter de code contenant des chaînes de caractères.", "is_correct": false },
+        { "id": "c", "text": "\"Bonjour depuis le serveur\"", "is_correct": true },
+        { "id": "d", "text": "\"Bonjour depuis le nom\", car la variable n'est jamais correctement interpolée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "console.log fonctionne exactement de la même façon dans Node.js que dans un navigateur : il affiche le résultat de l'expression fournie dans la console (ici, celle du terminal plutôt que celle des outils de développement du navigateur). La concaténation avec l'opérateur + assemble la chaîne \"Bonjour depuis le \" avec la valeur de la variable nom (\"serveur\"), produisant \"Bonjour depuis le serveur\" affiché dans le terminal.",
+      "wrong_answer_explanations": {
+        "a": "console.log est disponible nativement dans Node.js, exactement comme dans un navigateur ; ce n'est pas une fonctionnalité réservée au seul environnement du navigateur.",
+        "b": "Node.js gère parfaitement les chaînes de caractères, exactement comme n'importe quel environnement JavaScript ; il n'existe aucune restriction de ce type.",
+        "d": "L'opérateur + concatène bien la valeur de la variable nom (\"serveur\"), pas le nom littéral de la variable elle-même ; le résultat inclut donc bien \"serveur\", pas le mot \"nom\"."
+      },
+      "memory_tip": "console.log fonctionne à l'identique dans Node.js et dans un navigateur, mais s'affiche dans le terminal plutôt que dans les outils de développement.",
+      "concept_tested": "console_log_dans_nodejs"
+    },
+    {
+      "id_temp": "nodejs-intro-005",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque concept de base de Node.js à sa fonction.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "require()", "right": "Importer un module ou une bibliothèque dans un fichier" },
+        { "left": "module.exports", "right": "Rendre une valeur ou une fonction accessible depuis d'autres fichiers" },
+        { "left": "npm", "right": "Installer et gérer des bibliothèques de code réutilisables" },
+        { "left": "package.json", "right": "Fichier décrivant un projet Node.js et ses dépendances" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments forment les fondations de tout projet Node.js structuré en plusieurs fichiers. require() permet d'importer le contenu exporté par un autre fichier ou une bibliothèque installée. module.exports permet, à l'inverse, de définir ce qu'un fichier rend disponible pour les autres. npm gère l'installation de bibliothèques externes. Et package.json centralise les informations du projet (nom, version, dépendances, scripts), permettant de le reconstruire facilement sur une autre machine.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "require() importe, module.exports exporte, npm installe, package.json décrit le projet.",
+      "concept_tested": "concepts_base_nodejs"
+    },
+    {
+      "id_temp": "nodejs-intro-006",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Ce petit projet Node.js à deux fichiers ne parvient pas à afficher le message attendu : l'import échoue. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: // fichier message.js\n2: const message = \"Bienvenue sur le serveur\";\n3: exports.message = message;\n4:\n5: // fichier app.js\n6: const { message } = require(\"./messages\");\n7: console.log(message);",
+      "choices": [
+        { "id": "a", "text": "Ligne 3", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 7", "is_correct": false },
+        { "id": "d", "text": "Ligne 6 : le chemin importé './messages' ne correspond pas au nom réel du fichier 'message.js', provoquant une erreur car le module n'est pas trouvé.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le fichier exporté s'appelle message.js (sans 's' final, ligne 1), mais la ligne 6 tente d'importer './messages' (avec un 's'), un chemin qui ne correspond à aucun fichier existant. Node.js chercherait alors un fichier nommé messages.js, introuvable, et lèverait une erreur de type 'Cannot find module'. Il faudrait corriger le chemin en './message' pour que l'import fonctionne correctement.",
+      "wrong_answer_explanations": {
+        "a": "exports.message = message; exporte correctement la variable message depuis ce fichier, en suivant la syntaxe attendue de Node.js pour les exports.",
+        "b": "La déclaration de la variable message avec sa valeur est syntaxiquement correcte et sans erreur.",
+        "c": "console.log(message); est correctement écrit et afficherait bien la valeur si l'import à la ligne 6 fonctionnait correctement."
+      },
+      "memory_tip": "Le chemin passé à require() doit correspondre exactement au nom réel du fichier, sinon Node.js ne le trouve pas.",
+      "concept_tested": "erreur_chemin_require_incorrect"
+    },
+    {
+      "id_temp": "nodejs-intro-007",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce que npm (Node Package Manager) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'outil fourni avec Node.js permettant d'installer, de partager et de gérer des bibliothèques de code réutilisables.", "is_correct": true },
+        { "id": "b", "text": "Un navigateur web utilisé pour tester des applications Node.js.", "is_correct": false },
+        { "id": "c", "text": "Un langage de programmation alternatif à JavaScript pour écrire du code serveur.", "is_correct": false },
+        { "id": "d", "text": "Un système de base de données fourni automatiquement avec chaque projet Node.js.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "npm est installé automatiquement avec Node.js et permet de rechercher, d'installer (avec npm install), et de gérer des bibliothèques de code (appelées paquets) publiées par la communauté ou par d'autres équipes, évitant d'avoir à réécrire soi-même des fonctionnalités déjà existantes et largement testées, comme un framework web ou un outil de validation de données.",
+      "wrong_answer_explanations": {
+        "b": "npm est un outil en ligne de commande, sans interface graphique de navigation ; ce n'est pas un navigateur web.",
+        "c": "npm ne modifie ni ne remplace le langage JavaScript ; il gère uniquement l'installation et la gestion de bibliothèques de code écrites en JavaScript (ou compatibles).",
+        "d": "npm ne fournit aucune base de données ; il permet en revanche d'installer des bibliothèques permettant ensuite de se connecter à une base de données externe si besoin."
+      },
+      "memory_tip": "npm installe et gère des bibliothèques de code réutilisables pour un projet Node.js.",
+      "concept_tested": "definition_npm"
+    },
+    {
+      "id_temp": "nodejs-intro-008",
+      "format": "drag_drop",
+      "difficulty": "facile",
+      "question_text": "Remets dans l'ordre les étapes typiques pour créer et exécuter un tout nouveau petit projet Node.js.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Créer un nouveau dossier pour le projet." },
+        { "id": "b", "text": "Initialiser le projet avec 'npm init', générant un fichier package.json." },
+        { "id": "c", "text": "Créer un fichier app.js contenant le code JavaScript du projet." },
+        { "id": "d", "text": "Exécuter le fichier avec la commande 'node app.js'." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Créer un projet Node.js suit généralement cette progression logique : on crée d'abord un dossier dédié, on l'initialise avec npm init pour générer un fichier package.json qui décrira le projet, on écrit ensuite le code JavaScript dans un ou plusieurs fichiers, puis on exécute le fichier principal avec la commande node pour lancer le programme et vérifier son bon fonctionnement.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Créer le dossier, initialiser avec npm init, écrire le code, puis exécuter avec node : c'est l'ordre logique de démarrage d'un projet.",
+      "concept_tested": "etapes_creation_projet_nodejs"
+    },
+    {
+      "id_temp": "nodejs-intro-009",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Node.js exécute automatiquement chaque requête entrante sur un thread (fil d'exécution) totalement séparé, comme le ferait un système multi-thread classique par défaut.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Node.js exécute le code JavaScript principal sur un seul thread, en s'appuyant sur une boucle d'événements (event loop) pour gérer plusieurs opérations qui semblent se dérouler en parallèle, notamment les opérations d'entrée-sortie (lecture de fichier, requête réseau), sans pour autant créer un thread séparé par requête entrante comme le ferait un modèle multi-thread traditionnel. Ce fonctionnement précis, notamment autour de l'asynchrone, sera approfondi dans un module ultérieur du niveau intermédiaire.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse attribuerait à Node.js un modèle d'exécution multi-thread classique par requête, alors que son modèle repose fondamentalement sur un thread principal unique associé à une boucle d'événements."
+      },
+      "memory_tip": "Node.js exécute le JavaScript sur un seul thread principal, coordonné par une boucle d'événements.",
+      "concept_tested": "modele_thread_unique_nodejs_intro"
+    },
+    {
+      "id_temp": "nodejs-intro-010",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le mot-clé permettant d'exporter une fonction depuis un fichier Node.js en utilisant la syntaxe classique de modules CommonJS.",
+      "code_snippet": "module.___ = maFonction;",
+      "choices": [
+        { "id": "a", "text": "import", "is_correct": false },
+        { "id": "b", "text": "exports", "is_correct": true },
+        { "id": "c", "text": "return", "is_correct": false },
+        { "id": "d", "text": "require", "is_correct": false }
+      ],
+      "correct_answer_explanation": "module.exports est la propriété utilisée dans la syntaxe classique de modules CommonJS (le système de modules historique de Node.js) pour définir ce qu'un fichier rend disponible aux autres fichiers qui l'importeront ensuite avec require(). Assigner module.exports = maFonction; signifie que ce fichier exporte uniquement cette fonction, récupérable ailleurs via const maFonction = require('./ceFichier');.",
+      "wrong_answer_explanations": {
+        "a": "'import' est un mot-clé utilisé dans la syntaxe des modules ES (ECMAScript modules), une syntaxe alternative distincte de CommonJS, pas une propriété de l'objet module.",
+        "c": "'return' est un mot-clé utilisé pour renvoyer une valeur depuis une fonction, sans rapport avec l'exportation d'un module entier.",
+        "d": "'require' est la fonction utilisée pour importer un module, l'opération inverse de l'exportation réalisée par module.exports."
+      },
+      "memory_tip": "module.exports définit ce qu'un fichier Node.js rend disponible aux autres fichiers via require().",
+      "concept_tested": "syntaxe_module_exports"
+    },
+    {
+      "id_temp": "nodejs-intro-011",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "À quoi sert principalement le fichier package.json dans un projet Node.js ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il contient exclusivement le code source complet de l'application.", "is_correct": false },
+        { "id": "b", "text": "Il stocke les mots de passe et informations sensibles du projet en clair.", "is_correct": false },
+        { "id": "c", "text": "Il décrit le projet (nom, version) et liste ses dépendances (bibliothèques installées) ainsi que des scripts utiles.", "is_correct": true },
+        { "id": "d", "text": "Il remplace complètement le besoin d'installer Node.js sur la machine.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "package.json centralise les métadonnées essentielles d'un projet Node.js : son nom, sa version, la liste des bibliothèques (dépendances) dont il a besoin pour fonctionner, ainsi que des scripts personnalisés (comme un script pour démarrer l'application ou lancer les tests). Grâce à ce fichier, n'importe qui peut recréer l'environnement exact du projet sur une autre machine simplement en exécutant npm install, qui installera automatiquement toutes les dépendances listées.",
+      "wrong_answer_explanations": {
+        "a": "package.json ne contient pas le code source de l'application lui-même, seulement des métadonnées descriptives sur le projet et ses dépendances.",
+        "b": "Stocker des mots de passe ou informations sensibles directement dans package.json serait une mauvaise pratique de sécurité ; ces informations doivent être gérées séparément, généralement via des variables d'environnement.",
+        "d": "package.json décrit un projet destiné à être exécuté par Node.js ; il ne remplace en rien le besoin d'avoir Node.js lui-même installé sur la machine pour exécuter ce projet."
+      },
+      "memory_tip": "package.json décrit le projet et ses dépendances, permettant de le recréer ailleurs avec npm install.",
+      "concept_tested": "role_package_json"
+    },
+    {
+      "id_temp": "nodejs-intro-012",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Avec ces deux fichiers, que va afficher la console lors de l'exécution de 'node app.js' ?",
+      "code_snippet": "// fichier calcul.js\nmodule.exports = function addition(a, b) {\n  return a + b;\n};\n\n// fichier app.js\nconst addition = require(\"./calcul\");\nconsole.log(addition(3, 4));",
+      "choices": [
+        { "id": "a", "text": "\"3 + 4\", le texte de l'opération plutôt que son résultat.", "is_correct": false },
+        { "id": "b", "text": "Une erreur, car un fichier ne peut exporter qu'un objet, jamais directement une fonction.", "is_correct": false },
+        { "id": "c", "text": "undefined, car addition(3, 4) ne retourne rien.", "is_correct": false },
+        { "id": "d", "text": "7, le résultat numérique de l'addition entre 3 et 4.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "module.exports peut exporter directement une fonction (pas seulement un objet), ce qui est fait ici avec la fonction addition. Le fichier app.js importe cette fonction via require('./calcul'), puis l'appelle avec les arguments 3 et 4. La fonction addition retourne bien a + b, soit 3 + 4 = 7, que console.log affiche ensuite dans la console sous forme du nombre 7.",
+      "wrong_answer_explanations": {
+        "a": "La fonction addition effectue une opération numérique réelle (a + b) et retourne son résultat calculé, pas une représentation textuelle littérale de l'opération.",
+        "b": "module.exports peut exporter n'importe quelle valeur JavaScript valide, y compris directement une fonction, comme c'est le cas ici ; ce n'est pas limité aux objets.",
+        "c": "La fonction addition contient bien une instruction return a + b;, qui renvoie effectivement le résultat du calcul ; elle ne retourne donc pas undefined."
+      },
+      "memory_tip": "Une fonction exportée via module.exports peut être importée et appelée normalement, comme n'importe quelle fonction JavaScript.",
+      "concept_tested": "export_import_fonction_entre_fichiers"
+    },
+    {
+      "id_temp": "nodejs-intro-013",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Ce fichier tente d'utiliser une fonction importée depuis un autre fichier, mais l'exécution échoue avec une erreur indiquant que 'addition' n'est pas une fonction. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: // fichier calcul.js\n2: function addition(a, b) {\n3:   return a + b;\n4: }\n5:\n6: // fichier app.js\n7: const { addition } = require(\"./calcul\");\n8: console.log(addition(2, 5));",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : la fonction addition n'est jamais exportée depuis calcul.js, donc la déstructuration { addition } à la ligne 7 récupère undefined.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 7", "is_correct": false },
+        { "id": "d", "text": "Ligne 8", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le fichier calcul.js définit bien la fonction addition, mais ne l'exporte jamais avec module.exports. Sans export explicite, require('./calcul') renvoie un objet vide par défaut, et la déstructuration const { addition } = ... récupère donc undefined au lieu de la fonction attendue, provoquant l'erreur 'addition is not a function' lors de l'appel à la ligne 8. Il aurait fallu ajouter module.exports = { addition }; à la fin de calcul.js.",
+      "wrong_answer_explanations": {
+        "b": "Le corps de la fonction (return a + b;) est syntaxiquement correct et ne pose aucun problème.",
+        "c": "La syntaxe de déstructuration à la ligne 7 est correcte ; le problème est qu'elle tente de récupérer une propriété qui n'a jamais été exportée par le fichier source.",
+        "d": "L'appel addition(2, 5) est syntaxiquement correct ; il échoue seulement parce que addition n'est pas une fonction valide à ce stade, en raison de l'export manquant."
+      },
+      "memory_tip": "Sans module.exports explicite, un fichier Node.js n'exporte rien, et toute déstructuration de require() renverra undefined.",
+      "concept_tested": "erreur_export_manquant"
+    },
+    {
+      "id_temp": "nodejs-intro-014",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque commande npm à sa fonction.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "npm init", "right": "Créer un nouveau fichier package.json pour un projet" },
+        { "left": "npm install", "right": "Installer les dépendances listées dans package.json" },
+        { "left": "npm start", "right": "Exécuter le script 'start' défini dans package.json" },
+        { "left": "npm run <nom>", "right": "Exécuter un script personnalisé nommé <nom> défini dans package.json" }
+      ],
+      "correct_answer_explanation": "Ces commandes npm couvrent les besoins de base de la gestion d'un projet Node.js. npm init initialise un nouveau projet en créant package.json. npm install télécharge et installe toutes les dépendances qui y sont listées. npm start et npm run <nom> exécutent respectivement le script 'start' par défaut ou un script personnalisé, tous deux définis dans la section 'scripts' de package.json, permettant de standardiser les commandes utilisées pour lancer, tester, ou construire un projet.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "init crée, install télécharge les dépendances, start et run <nom> exécutent des scripts définis dans package.json.",
+      "concept_tested": "commandes_npm_courantes"
+    },
+    {
+      "id_temp": "nodejs-intro-015",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi certaines opérations, comme la lecture d'un fichier ou l'appel à une base de données, sont-elles souvent réalisées de façon asynchrone dans Node.js plutôt que de façon strictement séquentielle et bloquante ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que Node.js est techniquement incapable d'exécuter du code de façon séquentielle.", "is_correct": false },
+        { "id": "b", "text": "Pour éviter de bloquer le thread principal pendant l'attente d'une opération lente, permettant à Node.js de continuer à traiter d'autres tâches en attendant.", "is_correct": true },
+        { "id": "c", "text": "Parce que les opérations asynchrones s'exécutent toujours instantanément, sans aucun délai.", "is_correct": false },
+        { "id": "d", "text": "Parce que cela est obligatoire pour que le code JavaScript soit syntaxiquement valide.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Node.js s'exécute principalement sur un seul thread : si une opération lente (comme lire un gros fichier ou attendre la réponse d'une base de données) bloquait ce thread jusqu'à sa fin, aucune autre requête ne pourrait être traitée entre-temps, ce qui limiterait fortement les performances d'un serveur destiné à gérer de nombreuses requêtes simultanées. En confiant ces opérations lentes à un traitement asynchrone, Node.js peut continuer à traiter d'autres tâches pendant que l'opération lente se déroule en arrière-plan, puis reprendre le traitement du résultat une fois celui-ci disponible. Ce mécanisme sera approfondi en détail avec les promesses et async/await dans un module ultérieur.",
+      "wrong_answer_explanations": {
+        "a": "Node.js exécute parfaitement du code séquentiel et synchrone ; l'asynchrone est un choix de conception pour les opérations lentes, pas une contrainte technique absolue de langage.",
+        "c": "Une opération asynchrone prend toujours un certain temps réel à se terminer (comme une lecture disque ou une requête réseau) ; l'asynchrone ne rend pas ces opérations instantanées, il évite seulement de bloquer le thread pendant leur exécution.",
+        "d": "Le code JavaScript synchrone est parfaitement valide syntaxiquement ; l'asynchrone est un choix architectural pour certaines opérations, pas une obligation syntaxique du langage."
+      },
+      "memory_tip": "L'asynchrone évite de bloquer le thread principal pendant une opération lente, laissant Node.js traiter d'autres tâches en attendant.",
+      "concept_tested": "raison_asynchrone_nodejs_intro"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Node.js",
+      "short_definition": "Environnement d'exécution permettant de lancer du code JavaScript en dehors d'un navigateur.",
+      "concrete_example": "La commande 'node app.js' exécute ce fichier JavaScript directement depuis un terminal."
+    },
+    {
+      "term": "npm",
+      "short_definition": "Gestionnaire de paquets fourni avec Node.js pour installer et gérer des bibliothèques de code.",
+      "concrete_example": "npm install express télécharge et installe la bibliothèque Express dans le projet."
+    },
+    {
+      "term": "require()",
+      "short_definition": "Fonction permettant d'importer un module ou une bibliothèque dans un fichier Node.js.",
+      "concrete_example": "const fs = require('fs'); importe le module natif de gestion de fichiers."
+    },
+    {
+      "term": "module.exports",
+      "short_definition": "Propriété permettant de définir ce qu'un fichier Node.js rend disponible aux autres fichiers.",
+      "concrete_example": "module.exports = maFonction; rend maFonction importable via require()."
+    },
+    {
+      "term": "package.json",
+      "short_definition": "Fichier décrivant un projet Node.js, ses dépendances et ses scripts.",
+      "concrete_example": "npm install lit package.json pour savoir quelles bibliothèques installer."
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "JavaScript — JSON et échanges de données",
+  "lesson": {
+    "title": "Échanger des données structurées avec un serveur",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "JSON (JavaScript Object Notation) est un format texte standard pour échanger des données structurées entre un client et un serveur. Il ressemble à la syntaxe des objets et tableaux JavaScript, mais avec des règles plus strictes : les clés doivent toujours être entre guillemets doubles."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "fetch(url) envoie une requête réseau et renvoie une Promise résolue avec un objet Response. response.json() lit le corps de cette réponse et le convertit en objet JavaScript exploitable, en renvoyant elle-même une nouvelle Promise (car la lecture du corps est asynchrone)."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Envoyer une requête avec fetch() et attendre sa réponse, c'est comme envoyer une lettre et attendre le courrier retour. response.json() consiste à ouvrir l'enveloppe reçue et à traduire son contenu (souvent écrit dans une langue commune, JSON) en quelque chose d'exploitable directement dans ton propre langage."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Pour envoyer des données vers un serveur (pas seulement les récupérer), on configure fetch() avec un second argument précisant la méthode HTTP (souvent POST), les en-têtes (comme Content-Type: application/json), et le corps de la requête converti en chaîne JSON avec JSON.stringify()."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-json-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que renvoie la fonction fetch(url) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Directement les données JSON demandées, sous forme d'objet JavaScript prêt à l'emploi.", "is_correct": false },
+        { "id": "b", "text": "Un texte brut contenant la réponse complète du serveur.", "is_correct": false },
+        { "id": "c", "text": "Une chaîne de caractères représentant l'URL demandée.", "is_correct": false },
+        { "id": "d", "text": "Une Promise résolue avec un objet Response, qui représente la réponse HTTP brute, pas encore les données extraites.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "fetch() renvoie toujours une Promise, résolue avec un objet Response une fois la réponse du serveur reçue. Cet objet contient des informations sur la réponse (statut HTTP, en-têtes) mais pas encore les données exploitables directement : il faut ensuite appeler une méthode comme response.json() pour extraire et convertir le corps de la réponse en objet JavaScript utilisable.",
+      "wrong_answer_explanations": {
+        "a": "fetch() ne renvoie jamais directement les données finales exploitables ; il faut une étape supplémentaire, comme response.json(), pour les extraire du corps de la réponse.",
+        "b": "L'objet Response n'est pas un simple texte brut ; c'est un objet structuré offrant plusieurs méthodes pour lire son contenu selon le format attendu (json(), text(), etc.).",
+        "c": "fetch() ne renvoie jamais l'URL elle-même ; elle envoie une requête vers cette URL et renvoie la réponse obtenue en retour."
+      },
+      "memory_tip": "fetch() renvoie l'enveloppe (Response), pas encore son contenu ; response.json() ouvre l'enveloppe et traduit son contenu.",
+      "concept_tested": "fetch_renvoie_promise_response"
+    },
+    {
+      "id_temp": "js-json-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la fonction qui convertit un objet JavaScript en chaîne de caractères au format JSON.",
+      "code_snippet": "const utilisateur = { nom: \"Léa\", age: 28 };\nconst texte = JSON.___(utilisateur);",
+      "choices": [
+        { "id": "a", "text": "encode", "is_correct": false },
+        { "id": "b", "text": "toText", "is_correct": false },
+        { "id": "c", "text": "stringify", "is_correct": true },
+        { "id": "d", "text": "serialize", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JSON.stringify() convertit une structure JavaScript (objet, tableau, ou valeur simple) en une chaîne de caractères au format JSON, prête à être envoyée dans le corps d'une requête réseau ou stockée dans localStorage. Ici, elle transformerait l'objet utilisateur en la chaîne '{\"nom\":\"Léa\",\"age\":28}'.",
+      "wrong_answer_explanations": {
+        "a": "encode n'est pas une méthode reconnue de l'objet JSON en JavaScript.",
+        "b": "toText n'existe pas non plus comme méthode de JSON.",
+        "d": "serialize n'est pas la méthode officielle de JavaScript ; le nom exact et standard de cette fonction est stringify."
+      },
+      "memory_tip": "JSON.stringify() transforme un objet JavaScript en texte JSON ; JSON.parse() fait l'inverse.",
+      "concept_tested": "methode_json_stringify"
+    },
+    {
+      "id_temp": "js-json-003",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : dans un fichier JSON valide, les clés d'un objet doivent obligatoirement être entourées de guillemets doubles, contrairement à un objet littéral JavaScript classique où c'est facultatif.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Le format JSON impose des règles plus strictes que la syntaxe JavaScript classique : toutes les clés doivent être entourées de guillemets doubles (jamais simples, jamais absents), et les chaînes de caractères doivent elles aussi utiliser des guillemets doubles. En JavaScript pur, un objet littéral peut écrire ses clés sans guillemets ({ nom: \"Léa\" }), mais cette syntaxe n'est pas un JSON valide si on tentait de l'utiliser telle quelle dans un fichier .json.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une règle stricte et bien documentée du format JSON, qui exige systématiquement des guillemets doubles autour de chaque clé, contrairement à la syntaxe plus souple des objets JavaScript classiques."
+      },
+      "memory_tip": "JSON exige toujours des guillemets doubles autour des clés ; JavaScript classique les rend facultatifs.",
+      "concept_tested": "regle_guillemets_doubles_json"
+    },
+    {
+      "id_temp": "js-json-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette fonction censée récupérer et afficher des données échoue systématiquement. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: async function chargerUtilisateur() {\n2:   const reponse = await fetch(\"/api/utilisateur\");\n3:   const donnees = reponse.json();\n4:   console.log(donnees.nom);\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3 : il manque le mot-clé await devant reponse.json(), qui renvoie elle-même une Promise.", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "response.json() est elle-même une opération asynchrone qui renvoie une Promise, pas directement les données. Sans await à la ligne 3, donnees contient l'objet Promise non résolu, pas les données réelles. Tenter d'accéder ensuite à donnees.nom échoue ou renvoie undefined, car une Promise n'a pas de propriété nom. Il fallait écrire const donnees = await reponse.json();.",
+      "wrong_answer_explanations": {
+        "a": "await fetch(\"/api/utilisateur\") est correctement écrit, avec le await nécessaire pour cette première étape asynchrone.",
+        "c": "console.log(donnees.nom) est syntaxiquement correct ; le problème vient de la valeur incorrecte de donnees définie à la ligne précédente.",
+        "d": "La déclaration de la fonction avec async est correcte et nécessaire pour utiliser await à l'intérieur."
+      },
+      "memory_tip": "response.json() est elle-même asynchrone et nécessite son propre await, en plus de celui déjà utilisé pour fetch().",
+      "concept_tested": "oubli_await_response_json"
+    },
+    {
+      "id_temp": "js-json-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément lié aux échanges de données à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "JSON.stringify()", "right": "Convertit un objet JavaScript en chaîne de caractères JSON" },
+        { "left": "JSON.parse()", "right": "Convertit une chaîne JSON en objet JavaScript exploitable" },
+        { "left": "fetch()", "right": "Envoie une requête réseau et renvoie une Promise résolue avec la réponse" },
+        { "left": "response.json()", "right": "Extrait et convertit le corps d'une réponse en objet JavaScript" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments forment le cycle complet d'un échange de données typique avec un serveur. On convertit ses propres données en JSON avant de les envoyer (stringify), on envoie la requête (fetch), on extrait et convertit la réponse reçue (response.json(), qui combine en interne une lecture et un parse), et on peut aussi convertir manuellement une chaîne JSON en objet avec JSON.parse() dans d'autres contextes, comme localStorage.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "stringify pour envoyer (objet vers texte), parse ou response.json() pour recevoir (texte vers objet).",
+      "concept_tested": "correspondance_cycle_json_fetch"
+    },
+    {
+      "id_temp": "js-json-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const donnees = { nom: \"Max\", actif: true, score: undefined };\nconsole.log(JSON.stringify(donnees));",
+      "choices": [
+        { "id": "a", "text": "'{\"nom\":\"Max\",\"actif\":true,\"score\":undefined}'", "is_correct": false },
+        { "id": "b", "text": "'{\"nom\":\"Max\",\"actif\":true}'", "is_correct": true },
+        { "id": "c", "text": "Une erreur, car undefined ne peut pas être traité par JSON.stringify().", "is_correct": false },
+        { "id": "d", "text": "'{\"nom\":\"Max\",\"actif\":true,\"score\":null}'", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JSON.stringify() ignore silencieusement les propriétés dont la valeur est undefined : elles sont totalement omises de la chaîne JSON résultante, plutôt que d'être converties d'une façon ou d'une autre. Le résultat final ne contient donc que nom et actif, la propriété score ayant simplement disparu du JSON produit, sans provoquer d'erreur.",
+      "wrong_answer_explanations": {
+        "a": "undefined n'est jamais écrit littéralement dans le JSON produit ; ce mot n'existe d'ailleurs pas comme valeur valide en JSON standard.",
+        "c": "JSON.stringify() ne provoque aucune erreur face à une propriété undefined ; elle l'ignore simplement silencieusement.",
+        "d": "undefined n'est jamais converti en null par JSON.stringify() sur une propriété d'objet ; il est complètement omis, pas remplacé par null (ce comportement de conversion en null s'applique uniquement dans un tableau, un cas différent)."
+      },
+      "memory_tip": "JSON.stringify() ignore et omet silencieusement toute propriété d'objet dont la valeur est undefined.",
+      "concept_tested": "stringify_ignore_valeurs_undefined"
+    },
+    {
+      "id_temp": "js-json-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que faut-il configurer dans fetch() pour envoyer des données JSON vers un serveur via une requête POST ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "method: \"POST\", des en-têtes incluant Content-Type: application/json, et un body contenant les données converties avec JSON.stringify().", "is_correct": true },
+        { "id": "b", "text": "Uniquement l'URL cible, fetch() détecte automatiquement qu'il s'agit d'un envoi de données.", "is_correct": false },
+        { "id": "c", "text": "method: \"SEND\", qui est la méthode HTTP dédiée à l'envoi de données JSON.", "is_correct": false },
+        { "id": "d", "text": "Un objet FormData obligatoire, JSON.stringify() ne pouvant jamais être utilisé avec fetch().", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Pour envoyer des données, il faut préciser explicitement method: \"POST\" (fetch() utilise GET par défaut, sans corps de requête), ajouter un en-tête Content-Type: application/json pour indiquer au serveur le format des données envoyées, et fournir ces données converties en chaîne JSON via JSON.stringify() dans la propriété body de l'objet de configuration.",
+      "wrong_answer_explanations": {
+        "b": "fetch() ne devine jamais automatiquement l'intention de la requête ; sans configuration explicite, elle effectue toujours une requête GET simple, sans envoi de données.",
+        "c": "SEND n'est pas une méthode HTTP reconnue ; les méthodes HTTP standards pour envoyer des données sont POST, PUT ou PATCH, selon le contexte.",
+        "d": "JSON.stringify() est parfaitement utilisable avec fetch(), comme valeur de body ; FormData est une alternative pour d'autres cas d'usage (comme l'envoi de fichiers), pas une obligation systématique."
+      },
+      "memory_tip": "Envoyer du JSON avec fetch() nécessite trois éléments : method POST, en-tête Content-Type adapté, et body en JSON.stringify().",
+      "concept_tested": "configuration_fetch_post_json"
+    },
+    {
+      "id_temp": "js-json-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces lignes dans l'ordre pour envoyer un nouvel utilisateur au serveur via une requête POST en JSON.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "const nouvelUtilisateur = { nom: \"Zoé\", age: 25 };" },
+        { "id": "b", "text": "const reponse = await fetch(\"/api/utilisateurs\", {" },
+        { "id": "c", "text": "  method: \"POST\"," },
+        { "id": "d", "text": "  headers: { \"Content-Type\": \"application/json\" }," },
+        { "id": "e", "text": "  body: JSON.stringify(nouvelUtilisateur)" },
+        { "id": "f", "text": "});" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e", "f"],
+      "correct_answer_explanation": "On prépare d'abord l'objet JavaScript à envoyer. On appelle ensuite fetch() avec l'URL cible et un objet de configuration précisant la méthode HTTP, les en-têtes appropriés, et le corps de la requête, obtenu en convertissant l'objet préparé en chaîne JSON avec JSON.stringify(). Cet ordre garantit que toutes les informations nécessaires sont réunies avant l'envoi effectif de la requête.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Prépare l'objet, puis configure fetch avec method, headers et body (converti en JSON.stringify), dans cet ordre logique.",
+      "concept_tested": "construction_requete_post_json_complete"
+    },
+    {
+      "id_temp": "js-json-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la propriété de l'objet Response qui indique si la requête a abouti avec un code de statut HTTP de succès (200-299).",
+      "code_snippet": "const reponse = await fetch(\"/api/donnees\");\nif (!reponse.___) {\n  throw new Error(\"Erreur de requête\");\n}",
+      "choices": [
+        { "id": "a", "text": "success", "is_correct": false },
+        { "id": "b", "text": "ok", "is_correct": true },
+        { "id": "c", "text": "valid", "is_correct": false },
+        { "id": "d", "text": "status200", "is_correct": false }
+      ],
+      "correct_answer_explanation": "reponse.ok est une propriété booléenne qui vaut true si le code de statut HTTP de la réponse se situe entre 200 et 299 (une plage indiquant un succès), et false sinon (comme pour une erreur 404 ou 500). C'est essentiel de la vérifier explicitement, car fetch() ne rejette sa Promise que pour des erreurs réseau réelles (comme une absence totale de connexion), pas pour des réponses HTTP d'erreur comme 404, qui sont considérées comme des réponses valides du point de vue de fetch().",
+      "wrong_answer_explanations": {
+        "a": "success n'est pas une propriété reconnue de l'objet Response en JavaScript natif.",
+        "c": "valid n'existe pas non plus comme propriété standard de Response.",
+        "d": "status200 n'est pas une syntaxe ou une propriété JavaScript valide ; la propriété correcte et standard est simplement ok."
+      },
+      "memory_tip": "fetch() ne rejette jamais sa Promise pour une erreur HTTP comme 404 ; il faut toujours vérifier manuellement reponse.ok.",
+      "concept_tested": "propriete_response_ok"
+    },
+    {
+      "id_temp": "js-json-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : fetch() rejette automatiquement sa Promise si le serveur répond avec un code d'erreur HTTP comme 404 ou 500.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. fetch() ne rejette sa Promise que pour des erreurs réseau véritables, comme une absence de connexion ou un serveur totalement injoignable. Une réponse avec un code de statut d'erreur (404, 500...) est considérée comme une réponse HTTP parfaitement valide du point de vue de fetch(), et sa Promise se résout normalement avec succès. Il faut donc toujours vérifier explicitement reponse.ok ou reponse.status pour détecter ces cas d'erreur applicative.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse est une confusion très fréquente chez les débutants ; fetch() ne considère jamais un code d'erreur HTTP comme une raison suffisante de rejeter sa Promise, contrairement à certaines bibliothèques comme axios qui, elles, le font automatiquement."
+      },
+      "memory_tip": "fetch() résout sa Promise même pour un 404 ou un 500 ; seule une erreur réseau réelle provoque un rejet automatique.",
+      "concept_tested": "fetch_ne_rejette_pas_sur_erreur_http"
+    },
+    {
+      "id_temp": "js-json-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il si on tente d'utiliser JSON.parse() sur une chaîne de texte qui n'est pas un JSON valide ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "JSON.parse() lève une erreur (SyntaxError), qui interrompt le script si elle n'est pas gérée avec try/catch.", "is_correct": true },
+        { "id": "b", "text": "JSON.parse() renvoie automatiquement null, sans provoquer d'erreur.", "is_correct": false },
+        { "id": "c", "text": "JSON.parse() renvoie la chaîne d'origine, inchangée.", "is_correct": false },
+        { "id": "d", "text": "JSON.parse() corrige automatiquement les erreurs de syntaxe mineures avant de convertir la chaîne.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JSON.parse() est strict : si la chaîne fournie ne respecte pas exactement la syntaxe JSON valide, elle lève une erreur de type SyntaxError, qui interrompt l'exécution du script si elle n'est pas explicitement capturée avec un bloc try/catch. C'est pourquoi il est recommandé d'entourer les appels à JSON.parse() sur des données externes (comme une réponse serveur imprévisible) d'une gestion d'erreur appropriée.",
+      "wrong_answer_explanations": {
+        "b": "JSON.parse() ne renvoie jamais silencieusement null en cas d'échec ; elle lève systématiquement une erreur explicite qu'il faut gérer.",
+        "c": "JSON.parse() ne renvoie jamais la chaîne telle quelle en cas d'échec ; elle échoue avec une erreur, sans repli automatique vers la valeur d'origine.",
+        "d": "JSON.parse() n'effectue aucune correction automatique ; elle exige une syntaxe JSON strictement valide, sans tolérance pour de petites erreurs."
+      },
+      "memory_tip": "JSON.parse() sur un texte invalide lève une erreur bloquante ; toujours l'entourer d'un try/catch pour des données externes imprévisibles.",
+      "concept_tested": "erreur_json_parse_syntaxe_invalide"
+    },
+    {
+      "id_temp": "js-json-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const texteJson = '{\"nom\":\"Nadia\",\"age\":30}';\nconst objet = JSON.parse(texteJson);\nconsole.log(objet.age + 5);",
+      "choices": [
+        { "id": "a", "text": "\"305\" (concaténation de texte)", "is_correct": false },
+        { "id": "b", "text": "35", "is_correct": true },
+        { "id": "c", "text": "undefined", "is_correct": false },
+        { "id": "d", "text": "Une erreur, car objet.age est une chaîne de caractères.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JSON.parse() reconstruit fidèlement les types de données d'origine à partir du texte JSON : ici, 30 redevient un véritable number, pas une chaîne de caractères, car il était écrit sans guillemets dans le JSON source. objet.age + 5 effectue donc une addition numérique normale, donnant 35, pas une concaténation de texte.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse supposerait à tort que objet.age reste une chaîne de caractères après JSON.parse() ; en réalité, les nombres JSON (sans guillemets) sont bien reconstruits comme de véritables number en JavaScript.",
+        "c": "objet.age est parfaitement défini après le parsing, avec la valeur numérique 30, donc l'addition se déroule normalement sans donner undefined.",
+        "d": "objet.age est un number après JSON.parse(), pas une chaîne de caractères, donc l'addition fonctionne normalement sans provoquer d'erreur."
+      },
+      "memory_tip": "JSON.parse() reconstruit fidèlement les types d'origine : un nombre sans guillemets dans le JSON redevient un vrai number JavaScript.",
+      "concept_tested": "parse_reconstruit_types_numeriques"
+    },
+    {
+      "id_temp": "js-json-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le format JSON est-il particulièrement adapté aux échanges de données entre un client JavaScript et un serveur, quel que soit le langage utilisé côté serveur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "JSON est un format texte simple et universel, interprétable par pratiquement tous les langages de programmation modernes, pas seulement JavaScript.", "is_correct": true },
+        { "id": "b", "text": "JSON ne peut être généré et lu que par du code JavaScript, ce qui garantit une compatibilité totale entre client et serveur.", "is_correct": false },
+        { "id": "c", "text": "JSON est plus rapide à transmettre sur le réseau que n'importe quel autre format existant.", "is_correct": false },
+        { "id": "d", "text": "JSON remplace complètement le besoin d'utiliser HTTP pour les échanges de données.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Bien que son nom contienne « JavaScript », JSON est un format texte simple et indépendant de tout langage, largement adopté et interprétable par presque tous les langages de programmation modernes (Python, PHP, Java, etc.). Cette universalité en fait un choix naturel pour les échanges de données entre un client (souvent en JavaScript) et un serveur écrit dans n'importe quel autre langage, sans nécessiter de conversion complexe entre systèmes.",
+      "wrong_answer_explanations": {
+        "b": "C'est l'inverse de la réalité : JSON est justement indépendant de JavaScript et lisible par la quasi-totalité des langages de programmation modernes, ce qui explique sa popularité universelle.",
+        "c": "La vitesse de transmission dépend surtout de la taille des données et de la connexion réseau, pas d'une propriété intrinsèque particulière au format JSON par rapport à d'autres formats texte comparables.",
+        "d": "JSON définit uniquement un format de structuration des données ; il ne remplace jamais HTTP, qui reste le protocole de transport utilisé pour transmettre ces données JSON entre client et serveur."
+      },
+      "memory_tip": "Malgré son nom, JSON est indépendant de JavaScript et lisible par presque tous les langages, ce qui explique son adoption universelle.",
+      "concept_tested": "universalite_format_json_multi_langages"
+    },
+    {
+      "id_temp": "js-json-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque situation à son comportement attendu concernant fetch() et les erreurs.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Le serveur est totalement injoignable (pas de réseau)", "right": "La Promise de fetch() est rejetée, capturable avec catch()" },
+        { "left": "Le serveur répond avec un code 404", "right": "La Promise de fetch() se résout normalement, reponse.ok vaut false" },
+        { "left": "reponse.json() est appelée sur une réponse dont le corps n'est pas du JSON valide", "right": "La Promise de reponse.json() est rejetée avec une erreur de syntaxe" },
+        { "left": "Le serveur répond avec un code 200 et un JSON valide", "right": "Tout se déroule normalement, sans aucune erreur à gérer" }
+      ],
+      "correct_answer_explanation": "Ces quatre situations illustrent la nuance essentielle entre erreur réseau et erreur applicative avec fetch(). Une vraie panne réseau rejette la Promise de fetch() elle-même. Une réponse d'erreur HTTP (comme 404) est traitée comme un succès du point de vue de fetch(), d'où la nécessité de vérifier manuellement reponse.ok. Un corps de réponse mal formé fait échouer spécifiquement l'étape reponse.json(), indépendamment du succès de la requête réseau elle-même.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Distingue toujours l'échec réseau (Promise de fetch rejetée) de l'échec applicatif (reponse.ok à false), deux mécanismes différents.",
+      "concept_tested": "distinction_erreur_reseau_vs_erreur_http"
+    },
+    {
+      "id_temp": "js-json-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette fonction ne détecte jamais les erreurs serveur comme un 404, malgré son bloc try/catch. Sur quelle ligne se trouve la lacune la plus probable ?",
+      "code_snippet": "1: async function chargerDonnees() {\n2:   try {\n3:     const reponse = await fetch(\"/api/donnees\");\n4:     const donnees = await reponse.json();\n5:     return donnees;\n6:   } catch (erreur) {\n7:     console.log(\"Erreur :\", erreur);\n8:   }\n9: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : il manque une vérification explicite de reponse.ok avant de continuer, sinon un code d'erreur HTTP passe inaperçu.", "is_correct": true },
+        { "id": "b", "text": "Ligne 4", "is_correct": false },
+        { "id": "c", "text": "Ligne 6", "is_correct": false },
+        { "id": "d", "text": "Ligne 7", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Comme fetch() ne rejette jamais sa Promise pour un code d'erreur HTTP comme 404, le bloc try/catch ne capture ici que d'éventuelles erreurs réseau réelles, pas les réponses d'erreur du serveur. Il manque une vérification explicite après la ligne 3, comme if (!reponse.ok) { throw new Error(`Erreur ${reponse.status}`); }, pour transformer volontairement ce cas en une erreur que le catch pourra alors intercepter correctement.",
+      "wrong_answer_explanations": {
+        "b": "await reponse.json() est correctement écrit ; le problème est que cette ligne s'exécute même après un 404, sans qu'aucune vérification n'ait été faite avant.",
+        "c": "Le bloc catch est syntaxiquement correct et fonctionnerait très bien si une erreur lui était réellement transmise, ce qui n'est pas le cas ici pour un simple code d'erreur HTTP.",
+        "d": "console.log(\"Erreur :\", erreur); est une instruction correcte à l'intérieur du catch, mais elle ne s'exécute jamais dans le cas d'un 404 non explicitement détecté."
+      },
+      "memory_tip": "Sans vérification explicite de reponse.ok, un try/catch autour de fetch() ne détecte jamais les erreurs HTTP comme 404 ou 500.",
+      "concept_tested": "lacune_verification_ok_dans_try_catch"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "JSON",
+      "short_definition": "Format texte standard pour structurer des données, largement utilisé pour les échanges entre client et serveur.",
+      "concrete_example": "{\"nom\":\"Léa\",\"age\":28} est un objet JSON valide, avec des clés entre guillemets doubles."
+    },
+    {
+      "term": "JSON.stringify()",
+      "short_definition": "Fonction qui convertit une structure JavaScript en chaîne de caractères au format JSON.",
+      "concrete_example": "JSON.stringify({ nom: \"Léa\" }) renvoie la chaîne '{\"nom\":\"Léa\"}'."
+    },
+    {
+      "term": "JSON.parse()",
+      "short_definition": "Fonction qui convertit une chaîne au format JSON en structure JavaScript exploitable.",
+      "concrete_example": "JSON.parse('{\"nom\":\"Léa\"}') renvoie l'objet { nom: \"Léa\" }."
+    },
+    {
+      "term": "response.json()",
+      "short_definition": "Méthode asynchrone qui extrait et convertit le corps d'une réponse fetch en objet JavaScript.",
+      "concrete_example": "const donnees = await reponse.json(); récupère les données exploitables de la réponse."
+    },
+    {
+      "term": "response.ok",
+      "short_definition": "Propriété booléenne indiquant si le code de statut HTTP de la réponse se situe entre 200 et 299.",
+      "concrete_example": "if (!reponse.ok) { throw new Error(...); } détecte une réponse d'erreur comme 404 ou 500."
+    },
+    {
+      "term": "Content-Type",
+      "short_definition": "En-tête HTTP qui précise le format des données envoyées ou attendues, comme application/json.",
+      "concrete_example": "headers: { \"Content-Type\": \"application/json\" } indique au serveur que le corps est du JSON."
+    },
+    {
+      "term": "Erreur réseau vs erreur HTTP",
+      "short_definition": "Distinction entre l'échec de connexion (rejette la Promise de fetch) et une réponse d'erreur du serveur (résout normalement la Promise).",
+      "concrete_example": "Un 404 résout normalement fetch(), tandis qu'une absence totale de réseau rejette sa Promise."
+    }
+  ]
+}

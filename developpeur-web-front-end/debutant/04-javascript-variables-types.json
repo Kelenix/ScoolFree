@@ -1,0 +1,365 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "JavaScript — Variables et types",
+  "lesson": {
+    "title": "Stocker et nommer des valeurs",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une variable est un espace nommé en mémoire qui contient une valeur. En JavaScript, on la déclare avec let, const ou var, suivi d'un nom, puis on lui attribue une valeur avec le signe égal."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Pense à une variable comme à une boîte étiquetée. let crée une boîte dont tu peux changer le contenu plus tard. const crée une boîte scellée dont le contenu ne change jamais une fois posé dedans. var est l'ancienne façon de faire des boîtes, avec des règles moins strictes."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "JavaScript possède plusieurs types de données de base : number (les nombres, entiers ou décimaux), string (le texte, entre guillemets ou apostrophes), boolean (true ou false), undefined (une variable déclarée sans valeur), et null (l'absence volontaire de valeur)."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Par défaut, privilégie const pour toute variable qui ne sera pas réassignée, et utilise let uniquement quand tu sais que la valeur va changer. var est aujourd'hui évité dans le code moderne à cause de son comportement moins prévisible."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-variables-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la principale différence entre let et const en JavaScript ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "let ne peut contenir que des nombres, const que du texte.", "is_correct": false },
+        { "id": "b", "text": "Une variable déclarée avec const ne peut pas être réassignée après sa création, contrairement à let.", "is_correct": true },
+        { "id": "c", "text": "const est plus rapide à exécuter que let.", "is_correct": false },
+        { "id": "d", "text": "Il n'y a aucune différence, ce sont deux synonymes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "const (pour « constante ») impose qu'une fois la valeur attribuée, on ne peut plus la réassigner avec le signe égal. let, en revanche, permet de changer la valeur autant de fois que nécessaire. Cette distinction aide à écrire du code plus prévisible : si tu vois const, tu sais que la valeur ne bougera jamais ailleurs dans le code.",
+      "wrong_answer_explanations": {
+        "a": "Le type de donnée stocké n'a aucun rapport avec le mot-clé utilisé. On peut mettre un nombre, une chaîne ou n'importe quel type dans une variable let ou const.",
+        "c": "Les deux mots-clés ont des performances d'exécution identiques. La différence est uniquement une règle de réassignation, pas de vitesse.",
+        "d": "Ce ne sont pas des synonymes : le comportement de réassignation diffère fondamentalement."
+      },
+      "memory_tip": "const = constante, comme en mathématiques : une fois fixée, elle ne change plus.",
+      "concept_tested": "difference_let_const"
+    },
+    {
+      "id_temp": "js-variables-002",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Ce code provoque une erreur à l'exécution. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: const age = 25;\n2: console.log(age);\n3: age = 26;\n4: console.log(age);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": true },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 tente de réassigner la variable age, déclarée avec const à la ligne 1. JavaScript interdit cette opération et lève une erreur de type TypeError: Assignment to constant variable. Pour permettre ce changement, il aurait fallu déclarer age avec let dès le départ.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration initiale const age = 25; est parfaitement valide.",
+        "b": "console.log(age); affiche simplement la valeur, aucune erreur possible ici.",
+        "d": "Cette ligne ne s'exécute jamais car le programme s'arrête déjà à la ligne 3 à cause de l'erreur."
+      },
+      "memory_tip": "const = on ne réassigne jamais. Si tu dois changer la valeur plus tard, utilise let dès le départ.",
+      "concept_tested": "erreur_reassignation_const"
+    },
+    {
+      "id_temp": "js-variables-003",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque valeur JavaScript à son type de donnée.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "\"Bonjour\"", "right": "string" },
+        { "left": "42", "right": "number" },
+        { "left": "true", "right": "boolean" },
+        { "left": "undefined", "right": "undefined" },
+        { "left": "null", "right": "null" }
+      ],
+      "correct_answer_explanation": "Chaque valeur en JavaScript appartient à un type précis. Le texte entre guillemets est une string. Un nombre, entier ou décimal, est un number. true et false sont des boolean. undefined signifie qu'une variable a été déclarée mais n'a reçu aucune valeur. null représente une absence de valeur volontairement assignée par le développeur. Connaître ces types est indispensable pour éviter les erreurs de comparaison ou de calcul.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "string = texte entre guillemets, number = chiffre, boolean = vrai/faux, undefined = oublié, null = vide exprès.",
+      "concept_tested": "identification_types_donnees_base"
+    },
+    {
+      "id_temp": "js-variables-004",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "let prenom;\nconsole.log(prenom);",
+      "choices": [
+        { "id": "a", "text": "null", "is_correct": false },
+        { "id": "b", "text": "undefined", "is_correct": true },
+        { "id": "c", "text": "\"\" (chaîne vide)", "is_correct": false },
+        { "id": "d", "text": "Une erreur, car prenom n'a pas de valeur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Quand on déclare une variable avec let sans lui attribuer de valeur, JavaScript lui donne automatiquement la valeur undefined. C'est l'état par défaut de toute variable « vide ». Cela ne provoque aucune erreur : la variable existe, elle a simplement pour contenu cette valeur spéciale qui signifie « pas encore défini ».",
+      "wrong_answer_explanations": {
+        "a": "null est une valeur que le développeur attribue volontairement pour signifier une absence intentionnelle. Ce n'est jamais la valeur par défaut automatique.",
+        "c": "Une chaîne vide est une valeur explicite que l'on doit écrire soi-même (let prenom = \"\";). Ce n'est pas ce qui se produit ici.",
+        "d": "Déclarer une variable sans l'initialiser est parfaitement valide en JavaScript et ne provoque aucune erreur."
+      },
+      "memory_tip": "Variable déclarée mais vide = undefined automatiquement. null doit être écrit exprès.",
+      "concept_tested": "valeur_undefined_par_defaut"
+    },
+    {
+      "id_temp": "js-variables-005",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le mot-clé pour déclarer une variable dont la valeur ne changera jamais.",
+      "code_snippet": "___ PI = 3.14;",
+      "choices": [
+        { "id": "a", "text": "let", "is_correct": false },
+        { "id": "b", "text": "const", "is_correct": true },
+        { "id": "c", "text": "var", "is_correct": false },
+        { "id": "d", "text": "fixed", "is_correct": false }
+      ],
+      "correct_answer_explanation": "const est le mot-clé approprié pour une valeur qui ne sera jamais réassignée, comme une constante mathématique. C'est aussi la bonne pratique moderne : utiliser const par défaut, et ne basculer vers let que si on sait que la valeur devra changer plus tard dans le code.",
+      "wrong_answer_explanations": {
+        "a": "let fonctionnerait techniquement, mais il signalerait à tort qu'on prévoit de réassigner la valeur, ce qui n'est pas l'intention ici.",
+        "c": "var est l'ancienne syntaxe, dépréciée dans le code moderne, qui ne porte aucune intention de constance.",
+        "d": "fixed n'est pas un mot-clé reconnu par JavaScript pour déclarer une variable."
+      },
+      "memory_tip": "Pour une valeur qui ne change jamais (comme PI), pense automatiquement const.",
+      "concept_tested": "usage_const_valeur_fixe"
+    },
+    {
+      "id_temp": "js-variables-006",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : en JavaScript, l'opérateur === compare à la fois la valeur et le type des deux éléments comparés.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. L'opérateur === (égalité stricte) vérifie que la valeur ET le type sont identiques. Par exemple, 5 === \"5\" renvoie false car l'un est un number et l'autre une string, même si leur apparence est similaire. C'est pourquoi === est recommandé en pratique : il évite les conversions automatiques surprenantes que fait l'opérateur == (égalité simple), qui lui ignore le type.",
+      "wrong_answer_explanations": {
+        "b": "C'est précisément la raison d'être de === par rapport à ==. Si on voulait ignorer le type, on utiliserait == à la place."
+      },
+      "memory_tip": "Trois signes égal (===) = comparaison stricte : valeur ET type. Deux signes (==) ignorent le type.",
+      "concept_tested": "operateur_egalite_stricte"
+    },
+    {
+      "id_temp": "js-variables-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que va retourner l'expression suivante : typeof \"25\" ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "\"number\"", "is_correct": false },
+        { "id": "b", "text": "\"string\"", "is_correct": true },
+        { "id": "c", "text": "\"boolean\"", "is_correct": false },
+        { "id": "d", "text": "25", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La valeur \"25\" est écrite entre guillemets, ce qui en fait une chaîne de caractères (string), même si elle ressemble visuellement à un nombre. L'opérateur typeof renvoie donc \"string\". C'est un piège fréquent pour les débutants : le contenu visuel ne détermine pas le type, seule la syntaxe utilisée (guillemets ou non) compte.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse confond l'apparence du contenu (des chiffres) avec le type réel de la donnée. Sans guillemets, 25 serait bien un number, mais ici les guillemets en font du texte.",
+        "c": "boolean concerne uniquement les valeurs true et false, sans rapport avec cette chaîne de caractères.",
+        "d": "typeof retourne toujours une chaîne de caractères décrivant le type (comme \"string\"), jamais la valeur elle-même."
+      },
+      "memory_tip": "Des guillemets autour d'un chiffre en font du texte, pas un nombre. \"25\" est une string.",
+      "concept_tested": "typeof_chaine_numerique"
+    },
+    {
+      "id_temp": "js-variables-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour déclarer une variable, lui donner une valeur initiale, puis l'afficher dans la console.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "console.log(score);" },
+        { "id": "b", "text": "let score = 0;" },
+        { "id": "c", "text": "score = score + 10;" }
+      ],
+      "correct_order": ["b", "c", "a"],
+      "correct_answer_explanation": "On commence par déclarer la variable avec let score = 0;, ce qui crée la variable et lui donne une valeur de départ. Ensuite, score = score + 10; modifie cette valeur en y ajoutant 10. Enfin, console.log(score); affiche le résultat final dans la console. L'ordre logique est toujours : déclarer, modifier, puis lire ou afficher.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "On ne peut pas modifier ou afficher une variable avant de l'avoir déclarée.",
+      "concept_tested": "ordre_declaration_modification_affichage"
+    },
+    {
+      "id_temp": "js-variables-009",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Le programme affiche un résultat inattendu : \"510\" au lieu de 15. Sur quelle ligne se trouve la cause du problème ?",
+      "code_snippet": "1: let a = \"5\";\n2: let b = 10;\n3: let total = a + b;\n4: console.log(total);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 1 stocke \"5\" comme une chaîne de caractères (string) à cause des guillemets, au lieu d'un nombre. À la ligne 3, l'opérateur + entre une string et un number ne fait pas une addition mathématique : JavaScript convertit le nombre en texte et colle les deux chaînes bout à bout, donnant \"510\" au lieu de 15. La correction consiste à écrire let a = 5; sans guillemets.",
+      "wrong_answer_explanations": {
+        "b": "let b = 10; est correctement défini comme un number, ce n'est pas la source du problème.",
+        "c": "L'opérateur + se comporte normalement selon les types qu'on lui donne. Le problème vient des types définis plus haut, pas de cette ligne.",
+        "d": "console.log affiche fidèlement le résultat du calcul précédent ; il ne fait qu'afficher ce qui lui est transmis."
+      },
+      "memory_tip": "+ entre une string et un number fait une concaténation (collage), pas une addition. Vérifie toujours les guillemets.",
+      "concept_tested": "concatenation_vs_addition_type_mixte"
+    },
+    {
+      "id_temp": "js-variables-010",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Lequel de ces noms de variable est valide en JavaScript ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "2eme_score", "is_correct": false },
+        { "id": "b", "text": "deuxiemeScore", "is_correct": true },
+        { "id": "c", "text": "deuxieme-score", "is_correct": false },
+        { "id": "d", "text": "let", "is_correct": false }
+      ],
+      "correct_answer_explanation": "deuxiemeScore est un nom de variable valide : il commence par une lettre et ne contient que des lettres, en respectant la convention camelCase couramment utilisée en JavaScript (première lettre minuscule, puis majuscule à chaque nouveau mot). Les noms de variables doivent commencer par une lettre, un underscore _ ou un dollar $, jamais par un chiffre.",
+      "wrong_answer_explanations": {
+        "a": "Un nom de variable ne peut pas commencer par un chiffre. 2eme_score provoquerait une erreur de syntaxe.",
+        "c": "Le tiret n'est pas autorisé dans un nom de variable car JavaScript l'interprète comme une soustraction. Il faudrait utiliser un underscore ou le camelCase à la place.",
+        "d": "let est un mot-clé réservé du langage, utilisé pour déclarer des variables. On ne peut pas l'utiliser comme nom de variable."
+      },
+      "memory_tip": "Un nom de variable commence par une lettre (jamais un chiffre) et n'utilise jamais de tiret ni de mot réservé.",
+      "concept_tested": "regles_nommage_variable"
+    },
+    {
+      "id_temp": "js-variables-011",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "let estMajeur = true;\nconsole.log(typeof estMajeur);",
+      "choices": [
+        { "id": "a", "text": "\"boolean\"", "is_correct": true },
+        { "id": "b", "text": "\"true\"", "is_correct": false },
+        { "id": "c", "text": "\"string\"", "is_correct": false },
+        { "id": "d", "text": "true", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La valeur true appartient au type boolean, qui ne contient que deux valeurs possibles : true et false. L'opérateur typeof renvoie donc la chaîne \"boolean\". C'est le type utilisé pour représenter des états binaires comme vrai/faux, oui/non, activé/désactivé.",
+      "wrong_answer_explanations": {
+        "b": "typeof ne retourne jamais la valeur elle-même sous forme de texte, mais le nom du type auquel elle appartient.",
+        "c": "true n'est pas entouré de guillemets, ce n'est donc pas une chaîne de caractères mais bien un boolean.",
+        "d": "typeof renvoie toujours une chaîne de caractères décrivant le type, pas la valeur brute true."
+      },
+      "memory_tip": "true et false sont toujours de type boolean, jamais string ni number.",
+      "concept_tested": "typeof_boolean"
+    },
+    {
+      "id_temp": "js-variables-012",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque mot-clé de déclaration à sa caractéristique principale.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "let", "right": "Variable réassignable, portée de bloc" },
+        { "left": "const", "right": "Variable non réassignable, portée de bloc" },
+        { "left": "var", "right": "Ancienne syntaxe, portée de fonction, évitée aujourd'hui" }
+      ],
+      "correct_answer_explanation": "let et const partagent une portée de bloc : une variable déclarée à l'intérieur d'accolades {} n'existe qu'à l'intérieur de ce bloc. var, plus ancien, a une portée de fonction, ce qui peut créer des comportements inattendus quand une variable « fuit » hors d'un bloc if ou for. C'est pourquoi le code moderne privilégie let et const, en réservant const par défaut et let pour les cas de réassignation.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "let et const sont modernes et limités au bloc. var est ancien et plus permissif, donc plus risqué.",
+      "concept_tested": "comparaison_let_const_var"
+    },
+    {
+      "id_temp": "js-variables-013",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète l'opérateur qui permet de vérifier si deux valeurs sont strictement différentes (valeur et type).",
+      "code_snippet": "if (age ___ 18) {\n  console.log(\"Pas le même âge\");\n}",
+      "choices": [
+        { "id": "a", "text": "!=", "is_correct": false },
+        { "id": "b", "text": "!==", "is_correct": true },
+        { "id": "c", "text": "<>", "is_correct": false },
+        { "id": "d", "text": "=/=", "is_correct": false }
+      ],
+      "correct_answer_explanation": "!== est l'opérateur d'inégalité stricte : il renvoie true si la valeur ou le type diffèrent. C'est l'équivalent négatif de ===, et il est recommandé pour les mêmes raisons : éviter les conversions automatiques de type qui peuvent fausser une comparaison. Par exemple, 18 !== \"18\" renvoie true car les types sont différents, même si les chiffres semblent identiques.",
+      "wrong_answer_explanations": {
+        "a": "!= existe en JavaScript mais c'est une inégalité non stricte : elle ignore le type et peut donner des résultats surprenants en convertissant les valeurs avant de comparer.",
+        "c": "<> n'est pas un opérateur reconnu en JavaScript. Il provient d'autres langages comme SQL ou Pascal.",
+        "d": "=/= n'existe pas du tout comme opérateur en JavaScript."
+      },
+      "memory_tip": "Comme ===, !== compare aussi le type. Trois signes (===, !==) = comparaison stricte.",
+      "concept_tested": "operateur_inegalite_stricte"
+    },
+    {
+      "id_temp": "js-variables-014",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : en JavaScript, une chaîne de caractères peut être délimitée par des guillemets doubles, des guillemets simples ou des backticks (accent grave).",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. JavaScript accepte trois façons d'écrire une chaîne de caractères : \"texte\" (guillemets doubles), 'texte' (guillemets simples), et `texte` (backticks). Les backticks ont un avantage supplémentaire : ils permettent d'insérer directement des variables dans le texte grâce à la syntaxe ${variable}, ce qu'on appelle un template literal.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse n'est pas la bonne, l'affirmation est bien vraie : les trois syntaxes sont valides."
+      },
+      "memory_tip": "Trois façons d'écrire du texte : \"...\", '...', ou `...` (ce dernier pour insérer des variables avec ${}).",
+      "concept_tested": "syntaxes_chaines_de_caracteres"
+    },
+    {
+      "id_temp": "js-variables-015",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "let prenom = \"Alex\";\nlet age = 30;\nconsole.log(`${prenom} a ${age} ans.`);",
+      "choices": [
+        { "id": "a", "text": "${prenom} a ${age} ans.", "is_correct": false },
+        { "id": "b", "text": "Alex a 30 ans.", "is_correct": true },
+        { "id": "c", "text": "undefined a undefined ans.", "is_correct": false },
+        { "id": "d", "text": "Une erreur de syntaxe.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le texte est écrit avec des backticks, ce qui en fait un template literal. À l'intérieur, ${prenom} et ${age} sont remplacés directement par la valeur des variables correspondantes. Le résultat est donc une phrase complète où les valeurs sont insérées naturellement, ce qui est beaucoup plus lisible que de concaténer du texte avec l'opérateur +.",
+      "wrong_answer_explanations": {
+        "a": "Ce résultat se produirait si le texte était entre guillemets simples ou doubles, car ${} n'est interprété qu'à l'intérieur de backticks.",
+        "c": "Les variables prenom et age ont bien des valeurs assignées (\"Alex\" et 30), elles ne sont donc pas undefined.",
+        "d": "La syntaxe est parfaitement valide : les backticks et la notation ${} forment un template literal correctement écrit."
+      },
+      "memory_tip": "Backticks + ${variable} = insertion directe de la valeur dans le texte, sans + ni guillemets supplémentaires.",
+      "concept_tested": "template_literals_interpolation"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Variable",
+      "short_definition": "Espace nommé en mémoire qui stocke une valeur pouvant être lue ou modifiée par le programme.",
+      "concrete_example": "let score = 0; crée une variable nommée score contenant la valeur 0."
+    },
+    {
+      "term": "let",
+      "short_definition": "Mot-clé pour déclarer une variable dont la valeur peut être réassignée.",
+      "concrete_example": "let compteur = 1; compteur = 2; est autorisé."
+    },
+    {
+      "term": "const",
+      "short_definition": "Mot-clé pour déclarer une variable dont la valeur ne peut pas être réassignée après sa création.",
+      "concrete_example": "const PI = 3.14; ne peut plus être modifié ensuite dans le code."
+    },
+    {
+      "term": "Type de donnée",
+      "short_definition": "Catégorie qui définit la nature d'une valeur, comme number, string ou boolean.",
+      "concrete_example": "L'opérateur typeof permet de connaître le type d'une valeur : typeof 5 retourne \"number\"."
+    },
+    {
+      "term": "undefined",
+      "short_definition": "Valeur automatiquement attribuée à une variable déclarée mais non initialisée.",
+      "concrete_example": "let x; console.log(x); affiche undefined."
+    },
+    {
+      "term": "Égalité stricte (===)",
+      "short_definition": "Opérateur qui compare à la fois la valeur et le type de deux éléments.",
+      "concrete_example": "5 === \"5\" renvoie false car les types (number et string) diffèrent."
+    },
+    {
+      "term": "Template literal",
+      "short_definition": "Chaîne de caractères délimitée par des backticks, permettant d'insérer des variables avec ${}.",
+      "concrete_example": "`Bonjour ${prenom}` insère directement la valeur de la variable prenom dans le texte."
+    }
+  ]
+}

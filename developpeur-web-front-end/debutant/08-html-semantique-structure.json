@@ -1,0 +1,366 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "HTML — Sémantique et structure",
+  "lesson": {
+    "title": "Donner du sens à la structure d'une page",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le HTML sémantique utilise des balises qui décrivent le rôle réel du contenu, plutôt que des <div> génériques partout. header, nav, main, section, article, aside et footer indiquent clairement la fonction de chaque zone de la page."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Un journal papier a des zones reconnaissables : l'en-tête avec le nom du journal, le sommaire, les articles, les encadrés annexes, le pied de page avec les mentions légales. Le HTML sémantique reproduit cette organisation pour qu'un humain (et un lecteur d'écran) comprenne la structure sans avoir besoin de la lire visuellement."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "<header> contient l'en-tête (souvent logo et titre), <nav> regroupe les liens de navigation, <main> contient le contenu principal unique de la page, <footer> contient le pied de page. Ces balises n'ont pas de style visuel particulier par défaut : leur intérêt est sémantique, pas esthétique."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "<article> représente un contenu autonome et réutilisable (un billet de blog, une actualité), tandis que <section> regroupe un ensemble thématique de contenu à l'intérieur d'une page, sans être forcément indépendant. <aside> contient un contenu annexe, lié mais secondaire, comme une barre latérale."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "html-semantique-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quel est l'avantage principal d'utiliser des balises sémantiques comme <header> ou <nav> plutôt que des <div> génériques ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elles rendent automatiquement la page plus rapide à charger.", "is_correct": false },
+        { "id": "b", "text": "Elles décrivent le rôle du contenu, ce qui améliore l'accessibilité et le référencement, sans changer le style par défaut.", "is_correct": true },
+        { "id": "c", "text": "Elles remplacent complètement le besoin d'utiliser du CSS.", "is_correct": false },
+        { "id": "d", "text": "Elles sont obligatoires pour que le HTML soit valide.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les balises sémantiques donnent un sens explicite à chaque zone de la page, ce qui aide les lecteurs d'écran à naviguer plus facilement (par exemple, sauter directement à la navigation ou au contenu principal) et aide les moteurs de recherche à mieux comprendre la structure du contenu. Contrairement à <div>, qui ne porte aucune signification, <header> ou <nav> communiquent une intention claire, tout en conservant un rendu visuel identique par défaut.",
+      "wrong_answer_explanations": {
+        "a": "L'utilisation de balises sémantiques n'a aucun effet mesurable sur la vitesse de chargement de la page ; ce n'est pas leur rôle.",
+        "c": "Le CSS reste indispensable pour styliser visuellement la page, peu importe les balises HTML utilisées ; les balises sémantiques ne remplacent jamais le CSS.",
+        "d": "Une page HTML reste parfaitement valide même en utilisant uniquement des <div> ; les balises sémantiques sont une bonne pratique recommandée, pas une obligation technique."
+      },
+      "memory_tip": "Les balises sémantiques disent « quoi », pas « comment ça a l'air ». Le style reste toujours géré par le CSS.",
+      "concept_tested": "avantage_balises_semantiques"
+    },
+    {
+      "id_temp": "html-semantique-002",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque balise sémantique à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "<header>", "right": "En-tête de page ou de section, souvent logo et titre" },
+        { "left": "<nav>", "right": "Regroupe les liens de navigation principaux" },
+        { "left": "<main>", "right": "Contenu principal et unique de la page" },
+        { "left": "<footer>", "right": "Pied de page, souvent mentions légales et liens secondaires" }
+      ],
+      "correct_answer_explanation": "Ces quatre balises structurent le squelette sémantique d'une page typique. <header> et <footer> peuvent aussi être utilisées à l'intérieur d'un <article> pour son propre en-tête ou pied, pas seulement au niveau de la page entière. <main> ne doit apparaître qu'une seule fois par page, car il représente le contenu principal unique, différent du contenu répété sur toutes les pages comme la navigation ou le pied de page.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "header = haut, footer = bas, nav = liens, main = le cœur unique du contenu de la page.",
+      "concept_tested": "correspondance_balises_semantiques_structure"
+    },
+    {
+      "id_temp": "html-semantique-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : une page HTML ne doit contenir qu'une seule balise <main>.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. <main> représente le contenu principal unique et central de la page, celui qui la distingue des autres pages du site. Avoir plusieurs <main> n'aurait aucun sens logique et casserait son utilité pour l'accessibilité, notamment pour les lecteurs d'écran qui utilisent cette balise comme repère pour « sauter directement au contenu important », en ignorant l'en-tête et la navigation répétés sur chaque page.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la règle sémantique fondamentale de <main>, qui perd tout son sens et son utilité d'accessibilité si elle est répétée plusieurs fois sur la même page."
+      },
+      "memory_tip": "main = LE contenu principal, un seul par page, comme le sujet central d'un article.",
+      "concept_tested": "unicite_balise_main"
+    },
+    {
+      "id_temp": "html-semantique-004",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "La structure sémantique de cette page est incorrecte. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: <body>\n2:   <header><h1>Mon Blog</h1></header>\n3:   <main>\n4:     <article><p>Premier article</p></article>\n5:   </main>\n6:   <main>\n7:     <footer><p>© 2026</p></footer>\n8:   </main>\n9: </body>",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 4", "is_correct": false },
+        { "id": "c", "text": "Ligne 6", "is_correct": true },
+        { "id": "d", "text": "Ligne 9", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 6 ouvre un second <main>, ce qui viole la règle d'unicité de cette balise sur une même page. Le pied de page (footer) ne fait pas partie du contenu principal ; il devrait être placé directement dans <body>, en dehors et après la fermeture du premier <main>, pas à l'intérieur d'un second <main>.",
+      "wrong_answer_explanations": {
+        "a": "<header><h1>Mon Blog</h1></header> est correctement structuré et placé.",
+        "b": "<article><p>Premier article</p></article> est un contenu principal valide à l'intérieur de main.",
+        "d": "</body> ferme correctement le document, ce n'est pas la source du problème structurel."
+      },
+      "memory_tip": "Un seul <main> par page. Le footer se place normalement en dehors de main, directement dans body.",
+      "concept_tested": "erreur_deux_balises_main"
+    },
+    {
+      "id_temp": "html-semantique-005",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence entre <section> et <article> ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "<section> ne peut contenir que du texte, <article> peut contenir des images.", "is_correct": false },
+        { "id": "b", "text": "<article> est réservé aux articles de blog, <section> à tout le reste sans distinction.", "is_correct": false },
+        { "id": "c", "text": "Il n'y a aucune différence, ce sont deux synonymes en HTML.", "is_correct": false },
+        { "id": "d", "text": "<article> représente un contenu autonome et réutilisable ailleurs, <section> regroupe un ensemble thématique de contenu au sein de la page.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "<article> désigne un contenu qui a du sens indépendamment du reste de la page, comme un billet de blog, un commentaire ou une actualité, qui pourrait techniquement être extrait et republié ailleurs sans perdre son sens. <section> regroupe plutôt un ensemble de contenus liés par un thème commun à l'intérieur d'une page plus large, sans forcément être autonome, par exemple une section « Nos services » sur une page d'accueil.",
+      "wrong_answer_explanations": {
+        "a": "Les deux balises peuvent contenir n'importe quel type de contenu HTML, texte comme images ; ce n'est pas une restriction de contenu qui les distingue.",
+        "b": "<article> ne se limite pas aux blogs ; elle convient à tout contenu autonome, comme un commentaire d'utilisateur ou une fiche produit indépendante.",
+        "c": "Ces deux balises ont des rôles sémantiques bien distincts, liés à l'autonomie du contenu qu'elles englobent, et ne sont jamais interchangeables sans perte de sens."
+      },
+      "memory_tip": "article = autonome (pourrait vivre seul ailleurs). section = regroupement thématique dans la page.",
+      "concept_tested": "difference_section_vs_article"
+    },
+    {
+      "id_temp": "html-semantique-006",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Quel est le rendu visuel par défaut de <header>, <nav>, <main> et <footer> dans un navigateur, sans aucun CSS appliqué ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elles sont automatiquement mises en couleur pour être facilement identifiables visuellement.", "is_correct": false },
+        { "id": "b", "text": "Elles restent invisibles tant qu'aucun CSS ne leur est appliqué.", "is_correct": false },
+        { "id": "c", "text": "Elles s'affichent comme des blocs simples, sans style particulier, chacun sur sa propre ligne, comme des <div>.", "is_correct": true },
+        { "id": "d", "text": "Elles se positionnent automatiquement aux quatre coins de l'écran.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ces balises sémantiques sont, par défaut, des éléments de bloc tout à fait basiques, sans aucune mise en forme particulière (pas de couleur, pas de bordure, pas de positionnement spécial), exactement comme un <div>. Leur valeur ajoutée est purement sémantique et n'affecte jamais le rendu visuel sans CSS ; c'est justement ce qui permet de les styliser librement selon les besoins du design.",
+      "wrong_answer_explanations": {
+        "a": "Aucune couleur automatique n'est appliquée par le navigateur à ces balises ; toute couleur doit être définie explicitement en CSS.",
+        "b": "Ces balises sont parfaitement visibles par défaut, comme n'importe quel élément de bloc contenant du texte ou d'autres éléments.",
+        "d": "Aucun positionnement automatique aux coins de l'écran n'est appliqué ; ces balises suivent le flux normal du document, du haut vers le bas, comme des <div>."
+      },
+      "memory_tip": "Les balises sémantiques sont visuellement neutres par défaut : leur seul rôle natif est de porter du sens, pas du style.",
+      "concept_tested": "rendu_visuel_neutre_balises_semantiques"
+    },
+    {
+      "id_temp": "html-semantique-007",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces éléments dans l'ordre logique d'une structure de page sémantique typique.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "<header>" },
+        { "id": "b", "text": "<nav>" },
+        { "id": "c", "text": "<main>" },
+        { "id": "d", "text": "<footer>" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Une structure de page typique commence par l'en-tête (header), souvent suivi ou contenant la navigation (nav), puis vient le contenu principal (main), et enfin le pied de page (footer) qui clôture la page. Cet ordre reflète l'organisation naturelle de lecture d'une page web, du haut vers le bas, et facilite la compréhension de la structure pour les technologies d'assistance.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "header, nav, main, footer : l'ordre naturel de lecture d'une page, du haut vers le bas.",
+      "concept_tested": "ordre_structure_semantique_typique"
+    },
+    {
+      "id_temp": "html-semantique-008",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la balise qui représente un contenu annexe, lié au contenu principal mais pouvant être considéré séparément, comme une barre latérale.",
+      "code_snippet": "<___>\n  <h3>Articles similaires</h3>\n  <ul><li>Article 1</li></ul>\n</___>",
+      "choices": [
+        { "id": "a", "text": "aside", "is_correct": true },
+        { "id": "b", "text": "sidebar", "is_correct": false },
+        { "id": "c", "text": "extra", "is_correct": false },
+        { "id": "d", "text": "related", "is_correct": false }
+      ],
+      "correct_answer_explanation": "<aside> représente un contenu indirectement lié au contenu principal environnant, comme une barre latérale de liens similaires, une citation encadrée, ou de la publicité contextuelle. Ce contenu enrichit la page sans être indispensable à la compréhension du contenu principal.",
+      "wrong_answer_explanations": {
+        "b": "sidebar n'est pas une balise HTML reconnue, même si le mot anglais correspond visuellement à l'usage habituel de <aside>.",
+        "c": "extra n'existe pas comme balise HTML standard.",
+        "d": "related n'est pas non plus une balise HTML reconnue."
+      },
+      "memory_tip": "aside = à côté (contenu annexe), comme une note en marge d'un livre.",
+      "concept_tested": "balise_aside_contenu_annexe"
+    },
+    {
+      "id_temp": "html-semantique-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : on peut utiliser plusieurs balises <article> sur une même page, par exemple pour afficher une liste d'actualités.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Contrairement à <main>, qui doit rester unique, <article> peut être répétée autant de fois que nécessaire sur une même page, chaque occurrence représentant un contenu indépendant. Une page listant plusieurs actualités utiliserait naturellement un <article> par actualité affichée.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse confondrait la règle d'unicité de <main> avec <article>, qui elle peut être répétée librement selon le nombre de contenus autonomes présents sur la page."
+      },
+      "memory_tip": "main = unique par page. article = répétable autant de fois que nécessaire.",
+      "concept_tested": "repetabilite_balise_article"
+    },
+    {
+      "id_temp": "html-semantique-010",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le HTML sémantique améliore-t-il concrètement l'expérience des utilisateurs de lecteurs d'écran ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le HTML sémantique augmente automatiquement le volume sonore de la synthèse vocale.", "is_correct": false },
+        { "id": "b", "text": "Les balises sémantiques traduisent automatiquement le contenu dans une autre langue pour l'utilisateur.", "is_correct": false },
+        { "id": "c", "text": "Les lecteurs d'écran peuvent utiliser les balises sémantiques comme repères pour permettre à l'utilisateur de naviguer directement vers une zone précise, comme le contenu principal ou la navigation.", "is_correct": true },
+        { "id": "d", "text": "Le HTML sémantique n'a aucun effet réel sur les lecteurs d'écran, seulement sur le référencement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les lecteurs d'écran interprètent les balises sémantiques pour construire une carte de navigation de la page, permettant à l'utilisateur de sauter directement à une zone précise (« aller à la navigation », « aller au contenu principal ») sans devoir écouter l'intégralité de la page depuis le début à chaque fois. Sans balises sémantiques, tout se ressemble à une suite de <div> indifférenciées, rendant cette navigation beaucoup plus laborieuse.",
+      "wrong_answer_explanations": {
+        "a": "Le HTML sémantique n'a aucun effet sur le volume ou les paramètres audio de la synthèse vocale ; il concerne uniquement la structure et la navigation du contenu.",
+        "b": "Aucune traduction automatique n'est liée aux balises sémantiques ; la traduction est un mécanisme totalement distinct, géré par d'autres outils.",
+        "d": "L'accessibilité est justement l'un des bénéfices concrets les plus importants du HTML sémantique, au même titre que le référencement, pas une conséquence secondaire ou inexistante."
+      },
+      "memory_tip": "Le HTML sémantique donne des repères de navigation directs aux lecteurs d'écran, comme une table des matières interactive.",
+      "concept_tested": "benefice_accessibilite_semantique_lecteur_ecran"
+    },
+    {
+      "id_temp": "html-semantique-011",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque situation de contenu à la balise sémantique la plus appropriée.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Un billet de blog complet", "right": "<article>" },
+        { "left": "Une barre latérale de liens recommandés", "right": "<aside>" },
+        { "left": "Un regroupement thématique « Nos services » sur une page d'accueil", "right": "<section>" },
+        { "left": "Le menu de navigation principal du site", "right": "<nav>" }
+      ],
+      "correct_answer_explanation": "Choisir la bonne balise sémantique dépend du rôle réel du contenu, pas seulement de son apparence visuelle. Un billet de blog est autonome et réutilisable (article). Une barre latérale de liens est un contenu annexe (aside). Un regroupement thématique sans autonomie propre est une section. Un ensemble de liens de navigation principaux se place dans nav, qu'il s'agisse du menu principal ou d'une navigation secondaire comme un fil d'Ariane.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Pose-toi la question : ce contenu pourrait-il exister seul ailleurs (article), est-il annexe (aside), thématique (section), ou de la navigation (nav) ?",
+      "concept_tested": "choix_balise_semantique_selon_contexte"
+    },
+    {
+      "id_temp": "html-semantique-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Un site contient trois liens de navigation principaux et un fil d'Ariane (breadcrumb) en haut d'une page produit. Combien de balises <nav> serait-il raisonnable d'utiliser sur cette page ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une seule, obligatoirement, quel que soit le nombre de zones de navigation.", "is_correct": false },
+        { "id": "b", "text": "Deux : une pour le menu principal, une pour le fil d'Ariane, car ce sont deux zones de navigation distinctes.", "is_correct": true },
+        { "id": "c", "text": "Aucune, car <nav> est réservé uniquement au menu principal du site.", "is_correct": false },
+        { "id": "d", "text": "<nav> ne peut jamais être utilisée plus d'une fois dans tout le site.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Contrairement à <main>, <nav> n'a aucune restriction d'unicité : une page peut contenir plusieurs zones de navigation distinctes, chacune méritant sa propre balise <nav>, par exemple le menu principal et un fil d'Ariane (breadcrumb) qui indique le chemin de navigation actuel. Chaque <nav> peut être identifiée séparément avec un attribut aria-label pour préciser son rôle si plusieurs sont présentes sur la même page.",
+      "wrong_answer_explanations": {
+        "a": "Aucune règle n'impose une seule balise <nav> par page ; ce serait même contre-productif si plusieurs zones de navigation distinctes existent.",
+        "c": "<nav> convient à toute zone de liens de navigation significative, pas seulement au menu principal ; un fil d'Ariane en est un exemple tout aussi valide.",
+        "d": "Rien n'empêche d'utiliser <nav> sur plusieurs pages différentes d'un même site, et même plusieurs fois sur une même page si nécessaire."
+      },
+      "memory_tip": "<nav> n'a pas de limite d'unicité comme <main> ; on peut en avoir plusieurs pour différentes zones de navigation.",
+      "concept_tested": "multiplicite_balise_nav_autorisee"
+    },
+    {
+      "id_temp": "html-semantique-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Un footer de page contient habituellement quel type de contenu ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le contenu principal et le plus important de toute la page.", "is_correct": false },
+        { "id": "b", "text": "Uniquement des images, jamais de texte.", "is_correct": false },
+        { "id": "c", "text": "Le titre principal de la page, équivalent à un <h1>.", "is_correct": false },
+        { "id": "d", "text": "Des informations secondaires comme les mentions légales, les liens vers les réseaux sociaux, ou les coordonnées de contact.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "<footer> regroupe généralement des informations complémentaires et récurrentes présentes en bas de chaque page : mentions légales, copyright, liens vers les réseaux sociaux, informations de contact, ou liens vers d'autres pages importantes comme la politique de confidentialité. Ce contenu est secondaire par rapport au contenu principal de la page, situé dans <main>.",
+      "wrong_answer_explanations": {
+        "a": "Le contenu principal et le plus important se trouve dans <main>, pas dans <footer>, qui contient du contenu complémentaire et récurrent.",
+        "b": "<footer> peut contenir n'importe quel type de contenu HTML, texte comme images ; il n'existe aucune restriction de ce type.",
+        "c": "Le titre principal de la page se trouve généralement dans <header>, pas dans <footer>, qui apparaît en fin de page."
+      },
+      "memory_tip": "footer = informations secondaires et récurrentes de fin de page, jamais le contenu principal.",
+      "concept_tested": "contenu_typique_balise_footer"
+    },
+    {
+      "id_temp": "html-semantique-014",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette structure sémantique contient une erreur d'organisation. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: <body>\n2:   <nav>\n3:     <main>\n4:       <h1>Bienvenue</h1>\n5:     </main>\n6:     <a href=\"/accueil\">Accueil</a>\n7:   </nav>\n8: </body>",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": true },
+        { "id": "c", "text": "Ligne 6", "is_correct": false },
+        { "id": "d", "text": "Ligne 7", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 place <main> à l'intérieur de <nav>, ce qui est sémantiquement incorrect. <nav> est destinée à contenir des liens de navigation, pas le contenu principal de la page. <main> devrait se trouver comme frère de <nav> (au même niveau), pas imbriqué dedans, pour respecter la logique de la structure : la navigation d'un côté, le contenu principal de l'autre.",
+      "wrong_answer_explanations": {
+        "a": "L'ouverture de <nav> en elle-même est correcte ; le problème vient de ce qu'on place ensuite à l'intérieur.",
+        "c": "Le lien <a href=\"/accueil\">Accueil</a> est un contenu tout à fait approprié à l'intérieur de <nav>, il ne pose aucun problème.",
+        "d": "La fermeture de </nav> est correctement placée, ce n'est pas la source de l'erreur structurelle."
+      },
+      "memory_tip": "<main> ne doit jamais être imbriqué à l'intérieur de <nav>, <header>, <aside> ou <footer> ; il doit rester au niveau principal du body.",
+      "concept_tested": "erreur_main_imbrique_dans_nav"
+    },
+    {
+      "id_temp": "html-semantique-015",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle balise choisirait-on pour représenter un commentaire laissé par un utilisateur sous un article de blog ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "<article>", "is_correct": true },
+        { "id": "b", "text": "<header>", "is_correct": false },
+        { "id": "c", "text": "<nav>", "is_correct": false },
+        { "id": "d", "text": "<main>", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un commentaire d'utilisateur est un contenu autonome : il pourrait techniquement être extrait, cité ou republié ailleurs sans perdre son sens complet, exactement comme la définition d'<article>. Il est d'ailleurs courant de trouver plusieurs balises <article> imbriquées : un article de blog principal contenant lui-même plusieurs commentaires, chacun étant à son tour un <article> autonome.",
+      "wrong_answer_explanations": {
+        "b": "<header> représente un en-tête, pas un contenu autonome comme un commentaire.",
+        "c": "<nav> est réservée aux zones de liens de navigation, sans aucun rapport avec un commentaire d'utilisateur.",
+        "d": "<main> doit rester unique par page et représenter le contenu principal global, pas un élément individuel comme un commentaire parmi d'autres."
+      },
+      "memory_tip": "Si un contenu pourrait être republié seul et garder son sens (un commentaire, un article, une actualité), pense à <article>.",
+      "concept_tested": "choix_article_pour_commentaire"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "HTML sémantique",
+      "short_definition": "Usage de balises HTML qui décrivent le rôle réel du contenu plutôt que des <div> génériques.",
+      "concrete_example": "<nav> indique explicitement une zone de navigation, contrairement à un simple <div class=\"nav\">."
+    },
+    {
+      "term": "<main>",
+      "short_definition": "Balise représentant le contenu principal et unique d'une page, ne devant apparaître qu'une seule fois.",
+      "concrete_example": "<main><h1>Titre de la page</h1><p>Contenu principal.</p></main>"
+    },
+    {
+      "term": "<article>",
+      "short_definition": "Balise représentant un contenu autonome et réutilisable, indépendamment du reste de la page.",
+      "concrete_example": "Un billet de blog complet est placé dans une balise <article>."
+    },
+    {
+      "term": "<section>",
+      "short_definition": "Balise regroupant un ensemble thématique de contenu à l'intérieur d'une page, sans autonomie propre.",
+      "concrete_example": "Une section « Nos services » sur une page d'accueil regroupe plusieurs offres liées par ce thème."
+    },
+    {
+      "term": "<aside>",
+      "short_definition": "Balise représentant un contenu annexe, lié mais secondaire par rapport au contenu principal.",
+      "concrete_example": "Une barre latérale de liens vers des articles similaires est placée dans <aside>."
+    },
+    {
+      "term": "<nav>",
+      "short_definition": "Balise regroupant un ensemble de liens de navigation significatifs, pouvant être utilisée plusieurs fois par page.",
+      "concrete_example": "Le menu principal et un fil d'Ariane peuvent chacun être placés dans leur propre <nav>."
+    },
+    {
+      "term": "Accessibilité",
+      "short_definition": "Ensemble de pratiques visant à rendre le contenu web utilisable par tous, y compris les personnes utilisant des lecteurs d'écran.",
+      "concrete_example": "Le HTML sémantique améliore l'accessibilité en donnant des repères de navigation clairs aux lecteurs d'écran."
+    }
+  ]
+}

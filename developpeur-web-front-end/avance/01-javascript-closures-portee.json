@@ -1,0 +1,369 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "JavaScript — Closures et portée avancée",
+  "lesson": {
+    "title": "Des fonctions qui se souviennent de leur environnement",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une closure (fermeture) se produit quand une fonction interne conserve l'accès aux variables de la fonction externe qui l'a créée, même après que cette fonction externe a terminé son exécution. C'est l'un des mécanismes les plus puissants et les plus subtils de JavaScript."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Imagine une fonction externe comme une valise qu'on referme. Normalement, son contenu (les variables locales) disparaît une fois la valise refermée. Mais si une fonction interne garde une clé de cette valise (une closure), elle peut continuer à accéder à son contenu indéfiniment, même bien après la fermeture."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Les closures permettent de créer des variables privées, inaccessibles depuis l'extérieur, mais modifiables uniquement via des fonctions précises. C'est une technique fondamentale pour encapsuler un état sans exposer de variable globale."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un piège classique des closures apparaît dans les boucles : utiliser var crée une seule variable partagée par toutes les itérations, tandis que let crée une nouvelle variable indépendante à chaque tour de boucle. Cette différence devient visible avec setTimeout à l'intérieur d'une boucle."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-closures-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la définition la plus précise d'une closure en JavaScript ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une fonction qui conserve l'accès aux variables de la fonction externe dans laquelle elle a été créée, même après que cette dernière a terminé son exécution.", "is_correct": true },
+        { "id": "b", "text": "Une fonction qui ne peut être appelée qu'une seule fois dans tout le programme.", "is_correct": false },
+        { "id": "c", "text": "Une fonction qui s'exécute automatiquement au chargement de la page.", "is_correct": false },
+        { "id": "d", "text": "Une méthode réservée aux tableaux pour fermer une boucle prématurément.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une closure se forme dès qu'une fonction interne est définie à l'intérieur d'une autre fonction et qu'elle utilise une variable de cette fonction externe. Même quand la fonction externe a fini de s'exécuter et que son contexte semble disparaître, la fonction interne garde un lien vivant vers cette variable. C'est ce mécanisme qui permet, par exemple, de créer des compteurs indépendants ou des données privées en JavaScript.",
+      "wrong_answer_explanations": {
+        "b": "Aucune limitation de ce type n'existe ; une fonction issue d'une closure peut être appelée autant de fois que nécessaire, chaque appel agissant sur l'état conservé par cette closure précise.",
+        "c": "L'exécution automatique au chargement concerne d'autres mécanismes (comme les IIFE, ou les écouteurs DOMContentLoaded), pas la définition même d'une closure.",
+        "d": "Les closures n'ont aucun rapport avec l'arrêt prématuré d'une boucle ; ce comportement est plutôt celui de l'instruction break."
+      },
+      "memory_tip": "Une closure, c'est une fonction qui garde la clé d'une pièce (les variables externes) même après que la porte principale (la fonction externe) s'est refermée.",
+      "concept_tested": "definition_closure"
+    },
+    {
+      "id_temp": "js-closures-002",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "function creerCompteur() {\n  let compte = 0;\n  return function () {\n    compte = compte + 1;\n    return compte;\n  };\n}\n\nconst compteur = creerCompteur();\nconsole.log(compteur());\nconsole.log(compteur());",
+      "choices": [
+        { "id": "a", "text": "1 puis 1", "is_correct": false },
+        { "id": "b", "text": "1 puis 2", "is_correct": true },
+        { "id": "c", "text": "undefined puis undefined", "is_correct": false },
+        { "id": "d", "text": "Une erreur, car compte n'existe plus après le premier appel.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "creerCompteur() crée une variable locale compte et renvoie une fonction interne qui y a accès grâce à une closure. Chaque appel à compteur() incrémente cette même variable compte, qui reste en mémoire entre les appels grâce à la closure. Le premier appel l'incrémente à 1, le second à 2 : la fonction se « souvient » de l'état précédent.",
+      "wrong_answer_explanations": {
+        "a": "Si compte était réinitialisée à chaque appel, on obtiendrait bien ce résultat, mais c'est exactement ce que la closure empêche : la variable persiste entre les appels au lieu d'être recréée.",
+        "c": "compte est correctement incrémentée et renvoyée à chaque appel ; rien dans ce code ne produit undefined.",
+        "d": "C'est précisément l'inverse qui se produit : la closure garantit que compte continue d'exister et reste accessible, même après la fin de l'exécution de creerCompteur()."
+      },
+      "memory_tip": "Une closure garde l'état en mémoire entre les appels successifs de la fonction interne, comme une mémoire persistante.",
+      "concept_tested": "closure_compteur_etat_persistant"
+    },
+    {
+      "id_temp": "js-closures-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette fonction pour qu'elle utilise une closure et renvoie une fonction qui multiplie n'importe quel nombre par le facteur reçu.",
+      "code_snippet": "function creerMultiplicateur(facteur) {\n  return function (nombre) {\n    return nombre ___ facteur;\n  };\n}\n\nconst doubler = creerMultiplicateur(2);\nconsole.log(doubler(5));",
+      "choices": [
+        { "id": "a", "text": "*", "is_correct": true },
+        { "id": "b", "text": "+", "is_correct": false },
+        { "id": "c", "text": "/", "is_correct": false },
+        { "id": "d", "text": "=", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'opérateur * (multiplication) est nécessaire pour que la fonction interne calcule nombre multiplié par facteur. Grâce à la closure, la fonction renvoyée par creerMultiplicateur(2) se souvient que facteur vaut 2, même longtemps après la fin de l'exécution de creerMultiplicateur(). Ainsi, doubler(5) renvoie 10, car la fonction interne combine le nombre passé en argument avec le facteur mémorisé.",
+      "wrong_answer_explanations": {
+        "b": "+ ferait une addition au lieu d'une multiplication, ce qui ne correspond pas au comportement « multiplicateur » recherché.",
+        "c": "/ diviserait le nombre par le facteur au lieu de le multiplier, ce qui est l'opération inverse de celle voulue.",
+        "d": "= est un opérateur d'assignation, pas de calcul ; il n'a pas sa place dans une expression de retour comme celle-ci."
+      },
+      "memory_tip": "Une fonction qui crée et renvoie une autre fonction personnalisée selon un paramètre s'appelle une fonction factory, rendue possible par les closures.",
+      "concept_tested": "fonction_factory_closure"
+    },
+    {
+      "id_temp": "js-closures-004",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : si on appelle deux fois la même fonction qui crée et renvoie une closure (comme creerCompteur()), les deux closures obtenues partagent la même variable et le même état.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Chaque appel à la fonction externe crée une toute nouvelle exécution, avec son propre ensemble de variables locales totalement indépendant. Donc const compteurA = creerCompteur(); et const compteurB = creerCompteur(); produisent deux closures complètement séparées, chacune avec sa propre variable compte. Incrémenter compteurA() n'a strictement aucun effet sur compteurB().",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse confondrait l'appel multiple d'une même closure (qui partage effectivement son état) avec l'appel multiple de la fonction génératrice de closures, qui crée à chaque fois un état totalement neuf et indépendant."
+      },
+      "memory_tip": "Chaque appel de la fonction externe fabrique une nouvelle « boîte » de variables, indépendante des autres appels précédents.",
+      "concept_tested": "independance_closures_multiples"
+    },
+    {
+      "id_temp": "js-closures-005",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code devait afficher 0, 1, 2 avec un délai d'une seconde entre chaque, mais affiche 3, 3, 3. Sur quelle ligne se trouve la cause du problème ?",
+      "code_snippet": "1: for (var i = 0; i < 3; i++) {\n2:   setTimeout(() => {\n3:     console.log(i);\n4:   }, 1000);\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 1 déclare i avec var, qui n'a pas de portée de bloc : une seule et même variable i est partagée par toutes les itérations de la boucle. Quand les fonctions différées par setTimeout s'exécutent enfin (après que la boucle entière s'est déjà terminée), elles lisent toutes la valeur finale de cette unique variable, soit 3. La correction consiste à remplacer var par let, qui crée une nouvelle variable i indépendante à chaque itération, capturée séparément par chaque closure.",
+      "wrong_answer_explanations": {
+        "b": "L'appel à setTimeout() avec un délai de 1000 millisecondes est syntaxiquement et logiquement correct.",
+        "c": "console.log(i) est correct ; le problème n'est pas cette instruction mais la variable qu'elle lit, partagée entre toutes les itérations.",
+        "d": "Le délai et la fermeture de la fonction fléchée sont corrects ; ce n'est pas la source du bug."
+      },
+      "memory_tip": "var dans une boucle = une seule variable partagée. let dans une boucle = une variable neuve à chaque tour, piégée séparément par chaque closure.",
+      "concept_tested": "piege_var_vs_let_boucle_settimeout"
+    },
+    {
+      "id_temp": "js-closures-006",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque terme à sa définition dans le contexte des closures.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Closure", "right": "Fonction qui garde accès aux variables de son environnement de création" },
+        { "left": "Portée lexicale", "right": "Règle qui détermine l'accès aux variables selon l'endroit où le code est écrit" },
+        { "left": "IIFE", "right": "Fonction immédiatement invoquée, exécutée dès sa définition" },
+        { "left": "Variable privée", "right": "Variable accessible uniquement via des fonctions précises, jamais directement de l'extérieur" }
+      ],
+      "correct_answer_explanation": "Ces quatre notions sont étroitement liées. La portée lexicale est la règle de base qui permet aux closures d'exister : elle détermine quelles variables sont visibles à un endroit du code, en fonction de la structure d'écriture, pas du contexte d'exécution. Une IIFE (Immediately Invoked Function Expression) est souvent utilisée pour créer un espace privé exécuté une seule fois. Et combiner ces concepts permet de créer des variables privées, protégées de toute modification directe depuis l'extérieur.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "La portée lexicale est la règle, la closure en est la conséquence, et les variables privées en sont une application pratique.",
+      "concept_tested": "vocabulaire_closures_avance"
+    },
+    {
+      "id_temp": "js-closures-007",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces lignes dans l'ordre pour créer un compte bancaire avec un solde privé, accessible uniquement via des fonctions dédiées.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "function creerCompte(soldeInitial) {" },
+        { "id": "b", "text": "  let solde = soldeInitial;" },
+        { "id": "c", "text": "  return {" },
+        { "id": "d", "text": "    deposer: (montant) => { solde += montant; }," },
+        { "id": "e", "text": "    consulterSolde: () => solde" },
+        { "id": "f", "text": "  };" },
+        { "id": "g", "text": "}" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e", "f", "g"],
+      "correct_answer_explanation": "On déclare d'abord la fonction externe avec son paramètre initial. La variable solde, déclarée à l'intérieur, devient une variable privée : aucun code extérieur ne peut y accéder directement, seulement via les fonctions renvoyées. L'objet renvoyé expose deux fonctions qui, grâce à la closure, partagent l'accès à cette même variable solde : deposer() la modifie, consulterSolde() la lit. C'est un exemple classique d'encapsulation réalisée uniquement avec des closures, sans avoir besoin de classes.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Une variable déclarée dans la fonction externe et utilisée par les fonctions internes renvoyées devient effectivement privée et partagée entre elles.",
+      "concept_tested": "encapsulation_solde_prive_closure"
+    },
+    {
+      "id_temp": "js-closures-008",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quel est l'intérêt principal d'une IIFE (fonction immédiatement invoquée) comme (function() { ... })() ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Créer un espace de portée isolé qui s'exécute immédiatement, sans polluer l'espace global avec ses variables internes.", "is_correct": true },
+        { "id": "b", "text": "Empêcher définitivement la fonction d'être appelée une seconde fois.", "is_correct": false },
+        { "id": "c", "text": "Accélérer l'exécution du reste du script qui suit.", "is_correct": false },
+        { "id": "d", "text": "Transformer automatiquement la fonction en closure utilisable plus tard dans le code.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une IIFE s'exécute une seule fois, immédiatement après sa définition, et crée son propre contexte de portée. Toutes les variables déclarées à l'intérieur restent invisibles depuis l'extérieur, ce qui évite de polluer l'espace global avec des noms de variables temporaires. C'était une technique très utilisée avant l'arrivée des modules ES6, pour isoler le code d'une bibliothèque sans risquer de conflit de noms avec d'autres scripts.",
+      "wrong_answer_explanations": {
+        "b": "Rien n'empêche techniquement de réexécuter le même bloc de code ailleurs ; l'IIFE s'exécute simplement une fois à l'endroit précis où elle est écrite, sans mécanisme de blocage permanent.",
+        "c": "Une IIFE n'a aucun effet particulier sur la vitesse d'exécution du reste du script ; son rôle est l'isolation de portée, pas la performance.",
+        "d": "Une IIFE peut contenir des closures en son sein, mais elle-même, une fois exécutée et terminée, ne devient pas automatiquement une closure réutilisable plus tard."
+      },
+      "memory_tip": "IIFE = exécutée immédiatement, une seule fois, pour isoler ses variables du reste du programme.",
+      "concept_tested": "interet_iife_isolation_portee"
+    },
+    {
+      "id_temp": "js-closures-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Pour corriger le bug classique de var dans une boucle avec setTimeout, quel mot-clé doit remplacer var ?",
+      "code_snippet": "for (___ i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 1000);\n}",
+      "choices": [
+        { "id": "a", "text": "let", "is_correct": true },
+        { "id": "b", "text": "const", "is_correct": false },
+        { "id": "c", "text": "var", "is_correct": false },
+        { "id": "d", "text": "static", "is_correct": false }
+      ],
+      "correct_answer_explanation": "let crée une nouvelle liaison de variable indépendante à chaque itération de la boucle, contrairement à var qui partage une seule variable pour toutes les itérations. Grâce à cette particularité, chaque fonction passée à setTimeout capture sa propre valeur de i au moment de son itération, ce qui affiche correctement 0, 1, puis 2.",
+      "wrong_answer_explanations": {
+        "b": "const ne peut pas être utilisé ici, car i doit être réassignée à chaque itération par i++, ce qui est interdit pour une variable constante.",
+        "c": "var est justement la cause du bug initial ; la garder ne corrige rien, c'est l'absence de portée de bloc de var qui pose problème.",
+        "d": "static n'est pas un mot-clé valide pour déclarer une variable de boucle en JavaScript ; il s'utilise dans un tout autre contexte, celui des classes."
+      },
+      "memory_tip": "let dans une boucle for crée une variable séparée et indépendante à chaque tour, contrairement à var qui en partage une seule.",
+      "concept_tested": "correction_bug_var_avec_let"
+    },
+    {
+      "id_temp": "js-closures-010",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce code corrigé utilisant let, dans quel ordre et avec quelles valeurs les messages s'afficheront-ils, après environ une seconde ?",
+      "code_snippet": "for (let i = 0; i < 3; i++) {\n  setTimeout(() => {\n    console.log(i);\n  }, 1000);\n}",
+      "choices": [
+        { "id": "a", "text": "3, 3, 3", "is_correct": false },
+        { "id": "b", "text": "0, 1, 2", "is_correct": true },
+        { "id": "c", "text": "2, 1, 0", "is_correct": false },
+        { "id": "d", "text": "undefined, undefined, undefined", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec let, chaque itération de la boucle crée sa propre variable i, isolée des autres. La fonction passée à setTimeout capture donc, via sa closure, la valeur de i propre à son itération précise : 0 pour la première, 1 pour la deuxième, 2 pour la troisième. Une fois le délai d'une seconde écoulé pour les trois timers (qui ont démarré presque simultanément), les messages s'affichent dans cet ordre : 0, puis 1, puis 2.",
+      "wrong_answer_explanations": {
+        "a": "Ce résultat se produirait avec var, justement à cause du partage d'une seule variable entre toutes les itérations ; ce n'est pas le cas ici avec let.",
+        "c": "Aucun mécanisme n'inverserait l'ordre d'exécution des timers, qui démarrent dans l'ordre de la boucle et se déclenchent donc dans le même ordre, après un délai comparable.",
+        "d": "i a toujours une valeur numérique définie à chaque itération grâce à la boucle ; elle n'est jamais undefined dans ce contexte."
+      },
+      "memory_tip": "let répare le piège classique de var en isolant une valeur différente de i pour chaque fonction différée.",
+      "concept_tested": "resultat_let_boucle_settimeout_corrige"
+    },
+    {
+      "id_temp": "js-closures-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi les closures sont-elles utiles pour créer des données privées en JavaScript, qui ne possède pas de mot-clé natif comme private (avant les classes ES2022) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une variable déclarée dans une fonction externe n'est accessible que via les fonctions internes qu'elle expose, sans aucun autre moyen d'y accéder directement.", "is_correct": true },
+        { "id": "b", "text": "Parce que JavaScript chiffre automatiquement les variables déclarées à l'intérieur d'une fonction.", "is_correct": false },
+        { "id": "c", "text": "Parce que les closures empêchent toute modification de la variable, même via les fonctions internes.", "is_correct": false },
+        { "id": "d", "text": "Parce que les variables internes sont automatiquement supprimées après chaque appel.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une variable déclarée dans une fonction externe n'est jamais accessible directement depuis l'extérieur de cette fonction, par la portée lexicale normale de JavaScript. La seule façon d'interagir avec elle est de passer par les fonctions internes qui en ont la closure, et que l'on choisit d'exposer (par exemple via un objet renvoyé). Ce mécanisme permet de simuler une forme d'encapsulation, similaire aux attributs privés d'autres langages orientés objet, sans avoir besoin d'une syntaxe dédiée.",
+      "wrong_answer_explanations": {
+        "b": "JavaScript n'effectue aucun chiffrement réel des données ; la protection vient uniquement de l'absence de référence directe possible depuis l'extérieur, pas d'un mécanisme cryptographique.",
+        "c": "Les closures n'empêchent pas la modification de la variable ; au contraire, elles permettent justement de la modifier, mais uniquement via les fonctions internes dédiées à cet effet (comme deposer() dans l'exemple du compte bancaire).",
+        "d": "Les variables capturées par une closure restent en mémoire tant que la closure existe ; elles ne sont pas supprimées après chaque appel, c'est justement ce qui permet de conserver un état entre les appels."
+      },
+      "memory_tip": "Pas de mot-clé private en JavaScript classique, mais une variable hors de portée lexicale directe agit comme si elle l'était.",
+      "concept_tested": "raison_closures_pour_donnees_privees"
+    },
+    {
+      "id_temp": "js-closures-012",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : une fonction fléchée définie à l'intérieur d'une fonction classique peut elle aussi créer une closure sur les variables de cette fonction englobante.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Le mécanisme de closure ne dépend pas du type de syntaxe utilisé pour écrire la fonction (déclaration classique, expression de fonction, ou fonction fléchée) : toute fonction définie à l'intérieur d'une autre conserve l'accès aux variables de son environnement de création, par la portée lexicale. Les fonctions fléchées sont d'ailleurs très souvent utilisées précisément pour créer des closures, comme dans les exemples de compteur ou de fonction factory.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse confondrait peut-être la spécificité des fonctions fléchées concernant le mot-clé this (qu'elles n'ont pas en propre) avec leur capacité à créer des closures, qui elle reste entièrement intacte."
+      },
+      "memory_tip": "Toute fonction imbriquée, peu importe sa syntaxe, peut créer une closure sur son environnement de création.",
+      "concept_tested": "closure_fonctionne_avec_arrow_function"
+    },
+    {
+      "id_temp": "js-closures-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Dans l'exemple du compte bancaire créé par closure (creerCompte), comment peut-on modifier directement la variable solde depuis l'extérieur de la fonction, sans passer par deposer() ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "En écrivant compte.solde = 1000; directement.", "is_correct": false },
+        { "id": "b", "text": "Ce n'est pas possible : solde reste inaccessible directement depuis l'extérieur, c'est tout l'intérêt de cette approche.", "is_correct": true },
+        { "id": "c", "text": "En important explicitement la variable avec import { solde } from \"compte\";", "is_correct": false },
+        { "id": "d", "text": "En utilisant compte.getSolde().valeur = 1000;", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exactement l'objectif recherché par cette technique : solde n'est jamais exposée en tant que propriété directement accessible sur l'objet renvoyé. Seules les fonctions deposer() et consulterSolde(), explicitement définies dans la fonction externe, ont accès à cette variable grâce à la closure. Aucune syntaxe externe ne permet de la modifier directement, ce qui garantit que toute modification du solde passe obligatoirement par une logique contrôlée (par exemple, vérifier qu'un montant n'est pas négatif).",
+      "wrong_answer_explanations": {
+        "a": "compte.solde n'existe pas comme propriété de l'objet renvoyé ; seules deposer et consulterSolde sont exposées, solde reste invisible de l'extérieur.",
+        "c": "La syntaxe import/export concerne les modules JavaScript entre fichiers différents, pas l'accès à une variable locale capturée par une closure à l'intérieur d'une même fonction.",
+        "d": "consulterSolde() renvoie directement la valeur numérique du solde, pas un objet possédant une propriété valeur modifiable ; cette syntaxe ne correspond pas à l'implémentation."
+      },
+      "memory_tip": "Si une variable n'est jamais exposée par aucune fonction renvoyée, elle reste totalement inaccessible et protégée de l'extérieur.",
+      "concept_tested": "impossibilite_acces_direct_variable_privee"
+    },
+    {
+      "id_temp": "js-closures-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque situation de code à son comportement attendu concernant les closures.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Deux appels distincts à une fonction factory", "right": "Produisent deux closures totalement indépendantes" },
+        { "left": "Deux appels à la même fonction issue d'une closure", "right": "Partagent et modifient le même état mémorisé" },
+        { "left": "var dans une boucle avec setTimeout", "right": "Toutes les fonctions différées lisent la même valeur finale" },
+        { "left": "let dans une boucle avec setTimeout", "right": "Chaque fonction différée lit sa propre valeur capturée à son itération" }
+      ],
+      "correct_answer_explanation": "Ces quatre situations résument les comportements essentiels à maîtriser sur les closures. La distinction entre « créer une nouvelle closure » et « réutiliser une closure existante » est cruciale : la première produit toujours un état neuf et séparé, la seconde continue d'agir sur un état déjà existant et partagé. Le cas des boucles avec var ou let est l'illustration la plus concrète et la plus fréquemment rencontrée de cette mécanique en situation réelle.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Nouvelle fonction externe appelée = nouvel état. Même fonction interne rappelée = même état partagé et modifié.",
+      "concept_tested": "synthese_comportements_closures"
+    },
+    {
+      "id_temp": "js-closures-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quel est un cas d'usage concret et courant des closures dans une application front-end réelle ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Créer une fonction de gestion d'état (comme un compteur de panier d'achat) qui garde sa valeur en mémoire sans variable globale.", "is_correct": true },
+        { "id": "b", "text": "Changer la couleur de fond d'un élément HTML.", "is_correct": false },
+        { "id": "c", "text": "Charger une feuille de style CSS externe.", "is_correct": false },
+        { "id": "d", "text": "Définir la structure HTML d'une page.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les closures sont idéales pour gérer un état qui doit persister entre plusieurs appels de fonction, sans recourir à une variable globale risquant d'être modifiée accidentellement ailleurs dans le code. Un compteur d'articles dans un panier, un système de cache simple, ou un gestionnaire d'identifiants uniques sont des exemples concrets où une fonction factory basée sur une closure protège et organise proprement cet état.",
+      "wrong_answer_explanations": {
+        "b": "Changer une couleur de fond relève de la manipulation du DOM ou du CSS, une opération ponctuelle qui ne nécessite généralement aucune mémorisation d'état via une closure.",
+        "c": "Le chargement d'une feuille de style est une opération de structure de page (balise <link> en HTML), totalement indépendante du mécanisme des closures JavaScript.",
+        "d": "La structure HTML est définie dans le balisage de la page, sans lien avec la logique de closures qui concerne exclusivement le comportement du code JavaScript."
+      },
+      "memory_tip": "Dès qu'un état doit être mémorisé entre plusieurs appels sans variable globale, pense aux closures.",
+      "concept_tested": "usage_pratique_closure_gestion_etat"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Closure",
+      "short_definition": "Fonction qui conserve l'accès aux variables de son environnement de création, même après la fin de l'exécution de la fonction externe.",
+      "concrete_example": "Un compteur créé par creerCompteur() continue d'accéder à sa variable compte à chaque appel."
+    },
+    {
+      "term": "Portée lexicale",
+      "short_definition": "Règle qui détermine l'accès aux variables en fonction de l'endroit où le code est physiquement écrit.",
+      "concrete_example": "Une fonction interne a accès aux variables de la fonction qui l'entoure dans le code, peu importe quand elle est appelée."
+    },
+    {
+      "term": "IIFE",
+      "short_definition": "Fonction immédiatement invoquée, exécutée une seule fois dès sa définition, pour isoler une portée.",
+      "concrete_example": "(function() { let secret = 42; })(); exécute immédiatement le code et isole la variable secret."
+    },
+    {
+      "term": "Fonction factory",
+      "short_definition": "Fonction qui crée et renvoie une autre fonction personnalisée, généralement grâce à une closure.",
+      "concrete_example": "creerMultiplicateur(2) renvoie une fonction qui multiplie toujours par 2."
+    },
+    {
+      "term": "Variable privée",
+      "short_definition": "Variable inaccessible directement depuis l'extérieur, modifiable uniquement via des fonctions dédiées.",
+      "concrete_example": "Dans un compte bancaire créé par closure, solde n'est accessible que via deposer() et consulterSolde()."
+    },
+    {
+      "term": "Encapsulation",
+      "short_definition": "Principe consistant à protéger l'état interne d'un programme en limitant son accès direct.",
+      "concrete_example": "Les closures permettent l'encapsulation en JavaScript sans avoir besoin de classes ni de mot-clé private."
+    },
+    {
+      "term": "Portée de bloc",
+      "short_definition": "Portée limitée à l'intérieur des accolades {} où une variable est déclarée, propre à let et const.",
+      "concrete_example": "Dans une boucle for (let i ...), chaque itération crée une nouvelle variable i limitée à cette itération."
+    }
+  ]
+}

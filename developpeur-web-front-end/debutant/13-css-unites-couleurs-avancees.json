@@ -1,0 +1,366 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "CSS — Unités et couleurs avancées",
+  "lesson": {
+    "title": "Exprimer précisément tailles et couleurs",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "CSS propose plusieurs façons d'exprimer une couleur : par nom (red), en hexadécimal (#ff0000), avec rgb(255, 0, 0), ou avec hsl(0, 100%, 50%). Chaque format a ses avantages selon le besoin de précision ou de manipulation."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "rgba() et hsla() ajoutent un quatrième paramètre, l'opacité (alpha), entre 0 (totalement transparent) et 1 (totalement opaque). rgba(255, 0, 0, 0.5) donne un rouge à moitié transparent, utile pour des superpositions ou des effets de fondu."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "hsl (teinte, saturation, luminosité) fonctionne comme un cadran de sélection de couleur intuitif : la teinte choisit la couleur de base sur une roue chromatique (0 à 360 degrés), la saturation règle son intensité, et la luminosité règle sa clarté, du noir au blanc en passant par la couleur pure."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "La propriété opacity, différente de rgba, rend transparent l'élément entier, y compris son contenu (texte, image). rgba ne rend transparente que la couleur spécifiée (comme le fond), sans affecter le reste du contenu de l'élément."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-couleurs-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que représente le quatrième paramètre dans rgba(255, 0, 0, 0.5) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "La luminosité de la couleur.", "is_correct": false },
+        { "id": "b", "text": "L'opacité de la couleur, une valeur entre 0 (transparent) et 1 (opaque).", "is_correct": true },
+        { "id": "c", "text": "Un quatrième canal de couleur, en plus du rouge, vert et bleu.", "is_correct": false },
+        { "id": "d", "text": "La taille de l'élément en pixels.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le \"a\" dans rgba signifie « alpha », qui représente l'opacité de la couleur. Une valeur de 0.5 rend la couleur à moitié transparente, laissant apparaître ce qui se trouve derrière elle. Une valeur de 0 rendrait la couleur totalement invisible, tandis que 1 (la valeur par défaut de rgb sans alpha) la rendrait totalement opaque.",
+      "wrong_answer_explanations": {
+        "a": "La luminosité est un concept propre au format hsl, pas à rgba, qui reste basé sur les canaux rouge, vert, bleu, plus l'opacité.",
+        "c": "Il n'existe que trois canaux de couleur (rouge, vert, bleu) dans ce format ; le quatrième paramètre ne concerne pas une couleur mais la transparence.",
+        "d": "rgba() ne définit jamais de dimensions ; il ne concerne que la couleur et sa transparence, jamais la taille d'un élément."
+      },
+      "memory_tip": "rgba = rouge, vert, bleu, alpha (transparence). Le a est toujours en dernière position.",
+      "concept_tested": "role_canal_alpha_rgba"
+    },
+    {
+      "id_temp": "css-couleurs-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la fonction de couleur qui utilise la teinte, la saturation et la luminosité.",
+      "code_snippet": ".titre {\n  color: ___(200, 80%, 50%);\n}",
+      "choices": [
+        { "id": "a", "text": "hsl", "is_correct": true },
+        { "id": "b", "text": "rgb", "is_correct": false },
+        { "id": "c", "text": "hex", "is_correct": false },
+        { "id": "d", "text": "cmyk", "is_correct": false }
+      ],
+      "correct_answer_explanation": "hsl(teinte, saturation, luminosité) exprime une couleur selon trois critères intuitifs : la teinte (un angle de 0 à 360 sur la roue chromatique), la saturation (l'intensité de la couleur en pourcentage) et la luminosité (la clarté, du noir au blanc). C'est souvent plus facile à ajuster mentalement que rgb, notamment pour créer des variations de la même teinte en changeant seulement la luminosité.",
+      "wrong_answer_explanations": {
+        "b": "rgb() utilise trois valeurs numériques de 0 à 255 pour rouge, vert et bleu, une syntaxe différente de celle basée sur teinte/saturation/luminosité.",
+        "c": "hex n'est pas une fonction CSS ; le format hexadécimal s'écrit directement avec un dièse, comme #3399cc, sans fonction englobante.",
+        "d": "cmyk (cyan, magenta, jaune, noir) est un modèle de couleur utilisé en impression, pas une fonction CSS reconnue pour le web."
+      },
+      "memory_tip": "hsl = Hue (teinte), Saturation, Lightness (luminosité). Trois valeurs intuitives pour ajuster une couleur.",
+      "concept_tested": "fonction_couleur_hsl"
+    },
+    {
+      "id_temp": "css-couleurs-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la propriété opacity rend transparent uniquement l'arrière-plan d'un élément, en laissant son texte totalement opaque.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. opacity rend transparent l'élément dans son ensemble, y compris tout son contenu : texte, images, bordures. Pour ne rendre transparent que l'arrière-plan sans affecter le texte, il faut utiliser une couleur de fond avec un canal alpha, comme background-color: rgba(0, 0, 0, 0.5), qui laisse le texte totalement opaque tandis que seul le fond devient semi-transparent.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse confondrait opacity (qui affecte tout l'élément) avec rgba appliqué uniquement à background-color (qui n'affecte que le fond)."
+      },
+      "memory_tip": "opacity affecte TOUT l'élément (contenu inclus). Pour un fond seul transparent, utilise rgba sur background-color.",
+      "concept_tested": "difference_opacity_vs_rgba_fond"
+    },
+    {
+      "id_temp": "css-couleurs-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Le texte du bouton devient illisible (presque invisible) au lieu d'avoir seulement un fond légèrement transparent. Sur quelle ligne se trouve la cause du problème ?",
+      "code_snippet": "1: .bouton {\n2:   background-color: blue;\n3:   color: white;\n4:   opacity: 0.2;\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : opacity rend tout l'élément transparent, y compris le texte.", "is_correct": true },
+        { "id": "d", "text": "Aucune erreur, ce comportement est celui recherché.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 4 utilise opacity: 0.2, ce qui rend l'intégralité du bouton presque invisible, texte compris, pas seulement son fond. Pour obtenir un fond bleu légèrement transparent tout en gardant le texte blanc parfaitement lisible, il aurait fallu utiliser background-color: rgba(0, 0, 255, 0.2); à la place de opacity, en laissant color: white; intact et pleinement opaque.",
+      "wrong_answer_explanations": {
+        "a": "background-color: blue; est une déclaration correcte en elle-même ; le problème vient de la propriété opacity appliquée ensuite sur l'élément entier.",
+        "b": "color: white; est également correct ; c'est son opacité qui est affectée indirectement par la ligne suivante, pas cette déclaration elle-même.",
+        "d": "Ce comportement (texte presque invisible) n'est très probablement pas le résultat recherché si l'intention était de garder un texte lisible avec juste un fond semi-transparent."
+      },
+      "memory_tip": "Pour un fond transparent sans affecter la lisibilité du texte, utilise rgba() sur background-color, jamais opacity sur tout l'élément.",
+      "concept_tested": "erreur_opacity_rend_texte_illisible"
+    },
+    {
+      "id_temp": "css-couleurs-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque format de couleur à sa syntaxe.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Nom de couleur", "right": "red" },
+        { "left": "Hexadécimal", "right": "#ff0000" },
+        { "left": "rgb", "right": "rgb(255, 0, 0)" },
+        { "left": "hsl", "right": "hsl(0, 100%, 50%)" }
+      ],
+      "correct_answer_explanation": "Ces quatre exemples représentent tous exactement la même couleur, le rouge pur, exprimée de quatre façons différentes. Le nom de couleur est le plus simple mais limité à un ensemble prédéfini de noms reconnus. L'hexadécimal est compact et très utilisé en design. rgb sépare les trois canaux en valeurs numériques de 0 à 255. hsl exprime la couleur de façon plus intuitive avec teinte, saturation et luminosité.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ces quatre syntaxes peuvent exprimer exactement la même couleur ; le choix dépend du contexte et de la préférence du développeur.",
+      "concept_tested": "equivalence_formats_couleur"
+    },
+    {
+      "id_temp": "css-couleurs-006",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Entre hsl(0, 100%, 50%) et hsl(0, 100%, 20%), quelle est la différence visuelle ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les deux couleurs sont strictement identiques.", "is_correct": false },
+        { "id": "b", "text": "La seconde couleur est complètement transparente.", "is_correct": false },
+        { "id": "c", "text": "La seconde couleur est un rouge beaucoup plus sombre que la première, car sa luminosité est plus faible.", "is_correct": true },
+        { "id": "d", "text": "La seconde couleur est un bleu, pas un rouge.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les deux couleurs partagent la même teinte (0, correspondant au rouge) et la même saturation (100%), mais diffèrent par leur luminosité : 50% pour la première (un rouge vif standard) et 20% pour la seconde (un rouge beaucoup plus sombre, proche du bordeaux). Réduire la luminosité assombrit progressivement la couleur vers le noir, sans changer sa teinte de base.",
+      "wrong_answer_explanations": {
+        "a": "La différence de luminosité (50% contre 20%) produit un résultat visuel clairement différent, un rouge plus sombre dans le second cas.",
+        "b": "hsl n'a pas de canal de transparence dans cette syntaxe à trois valeurs ; pour ajouter de la transparence, il faudrait utiliser hsla avec un quatrième paramètre.",
+        "d": "La teinte reste à 0 dans les deux cas, ce qui correspond toujours au rouge sur la roue chromatique, pas au bleu."
+      },
+      "memory_tip": "Réduire la luminosité en hsl assombrit la couleur vers le noir, sans changer sa teinte de base.",
+      "concept_tested": "effet_luminosite_hsl_sur_couleur"
+    },
+    {
+      "id_temp": "css-couleurs-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quel est l'avantage principal d'utiliser hsl() plutôt que rgb() pour créer des variations d'une même couleur (plus claire ou plus foncée) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "hsl() est le seul format capable d'afficher la couleur noire.", "is_correct": false },
+        { "id": "b", "text": "rgb() ne peut représenter qu'un nombre limité de couleurs, contrairement à hsl().", "is_correct": false },
+        { "id": "c", "text": "hsl() se charge plus rapidement que rgb() dans le navigateur.", "is_correct": false },
+        { "id": "d", "text": "Avec hsl(), il suffit de modifier uniquement la luminosité, en gardant la teinte et la saturation identiques.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Avec rgb(), créer une version plus claire ou plus foncée d'une couleur nécessite d'ajuster les trois canaux (rouge, vert, bleu) de façon coordonnée, ce qui est peu intuitif à calculer mentalement. Avec hsl(), il suffit de changer uniquement la valeur de luminosité, en laissant la teinte et la saturation identiques, ce qui rend la création de variantes (comme un bouton et son état survolé légèrement plus sombre) beaucoup plus simple et prévisible.",
+      "wrong_answer_explanations": {
+        "a": "rgb() peut tout aussi bien représenter le noir, avec rgb(0, 0, 0) ; ce n'est pas une exclusivité de hsl().",
+        "b": "Les deux formats, rgb et hsl, peuvent représenter exactement le même ensemble complet de couleurs ; ils ne diffèrent que par leur façon de les exprimer, pas par leur étendue.",
+        "c": "Le format de couleur utilisé n'a aucune incidence mesurable sur la vitesse de chargement d'une page ; ce n'est pas un critère de performance."
+      },
+      "memory_tip": "hsl facilite les variations d'une même couleur : change juste la luminosité, garde teinte et saturation identiques.",
+      "concept_tested": "avantage_hsl_variations_couleur"
+    },
+    {
+      "id_temp": "css-couleurs-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets les paramètres de la fonction rgba dans leur ordre correct.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Rouge (0-255)" },
+        { "id": "b", "text": "Vert (0-255)" },
+        { "id": "c", "text": "Bleu (0-255)" },
+        { "id": "d", "text": "Opacité (0-1)" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "La fonction rgba() respecte toujours cet ordre précis : rouge, vert, bleu, puis opacité (alpha). Par exemple, rgba(255, 0, 0, 0.5) signifie rouge à sa valeur maximale, vert et bleu à zéro (donnant du rouge pur), et une opacité de 0.5, soit un rouge semi-transparent. Modifier l'ordre de ces paramètres changerait complètement la couleur obtenue.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "rgba respecte toujours l'ordre R-G-B-A : Rouge, Vert, Bleu, puis Alpha (opacité) en dernier.",
+      "concept_tested": "ordre_parametres_fonction_rgba"
+    },
+    {
+      "id_temp": "css-couleurs-009",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la valeur d'opacité qui rend un élément totalement invisible tout en le laissant présent dans la page.",
+      "code_snippet": ".element-cache {\n  opacity: ___;\n}",
+      "choices": [
+        { "id": "a", "text": "1", "is_correct": false },
+        { "id": "b", "text": "0", "is_correct": true },
+        { "id": "c", "text": "100", "is_correct": false },
+        { "id": "d", "text": "none", "is_correct": false }
+      ],
+      "correct_answer_explanation": "opacity: 0; rend l'élément totalement invisible visuellement, mais il continue d'occuper son espace dans la page et reste techniquement présent dans le DOM (contrairement à display: none qui le retire du rendu et de l'espace occupé). C'est une différence importante à connaître selon l'effet recherché, par exemple pour des animations de fondu.",
+      "wrong_answer_explanations": {
+        "a": "opacity: 1; correspond à une opacité totale (l'élément parfaitement visible), soit l'exact opposé de l'effet recherché ici.",
+        "c": "opacity accepte des valeurs entre 0 et 1, pas des pourcentages comme 100 ; cette syntaxe ne fonctionnerait pas correctement.",
+        "d": "none n'est pas une valeur valide pour opacity ; cette valeur mot-clé s'utilise plutôt avec la propriété display."
+      },
+      "memory_tip": "opacity va de 0 (invisible) à 1 (totalement visible), jamais en pourcentage ni avec des mots-clés comme none.",
+      "concept_tested": "valeur_opacity_zero_invisible"
+    },
+    {
+      "id_temp": "css-couleurs-010",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le code hexadécimal #ff0000 correspond-il exactement à rgb(255, 0, 0) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que c'est une pure coïncidence, sans lien réel entre les deux formats.", "is_correct": false },
+        { "id": "b", "text": "Parce que ff signifie \"full\" (plein), peu importe le canal de couleur concerné.", "is_correct": false },
+        { "id": "c", "text": "Parce que chaque paire de deux chiffres hexadécimaux (ff, 00, 00) représente une valeur de 0 à 255 pour rouge, vert et bleu, exactement comme en rgb.", "is_correct": true },
+        { "id": "d", "text": "Parce que le format hexadécimal ignore complètement le canal bleu.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le format hexadécimal encode chaque canal de couleur (rouge, vert, bleu) sur deux chiffres en base 16, pouvant aller de 00 à ff. ff en hexadécimal correspond exactement à 255 en base 10, et 00 correspond à 0. Donc #ff0000 signifie rouge à 255, vert à 0, bleu à 0, ce qui est très exactement équivalent à rgb(255, 0, 0). Ce sont deux façons différentes d'exprimer la même information numérique.",
+      "wrong_answer_explanations": {
+        "a": "Il existe un lien mathématique direct et systématique entre les deux formats, basé sur la conversion entre base 16 (hexadécimal) et base 10 (décimal).",
+        "b": "ff représente simplement la valeur maximale possible (255) pour n'importe quel canal, pas un mot-clé signifiant \"plein\" en soi ; c'est une valeur numérique en base 16.",
+        "d": "Le canal bleu est bien pris en compte dans le format hexadécimal ; ici, sa valeur est simplement 00 (zéro), pas ignorée."
+      },
+      "memory_tip": "Chaque paire hexadécimale (00 à ff) correspond exactement à une valeur décimale de 0 à 255, comme en rgb.",
+      "concept_tested": "correspondance_hexadecimal_rgb"
+    },
+    {
+      "id_temp": "css-couleurs-011",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : la propriété color ne peut recevoir qu'un nom de couleur prédéfini, comme red ou blue, jamais une valeur hexadécimale ou rgb.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. La propriété color accepte tous les formats de couleur valides en CSS : les noms prédéfinis, l'hexadécimal, rgb(), rgba(), hsl() et hsla(). Le choix du format est une question de préférence ou de besoin (précision, gestion de la transparence), pas une restriction technique de la propriété color elle-même.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse limiterait artificiellement les possibilités de color, alors qu'elle accepte en réalité tous les formats de couleur standards du CSS."
+      },
+      "memory_tip": "color, comme toute propriété de couleur en CSS, accepte indifféremment tous les formats : nom, hexadécimal, rgb, hsl, avec ou sans transparence.",
+      "concept_tested": "flexibilite_formats_couleur_propriete_color"
+    },
+    {
+      "id_temp": "css-couleurs-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Quel effet visuel obtient-on avec background-color: rgba(0, 0, 0, 0.5); appliqué à un calque placé au-dessus d'une image ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'image devient complètement invisible, remplacée entièrement par du noir opaque.", "is_correct": false },
+        { "id": "b", "text": "Aucun effet visuel, car 0.5 n'est pas une valeur valide.", "is_correct": false },
+        { "id": "c", "text": "L'image devient plus lumineuse.", "is_correct": false },
+        { "id": "d", "text": "Un voile noir semi-transparent qui assombrit l'image visible en dessous, sans la cacher complètement.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "rgba(0, 0, 0, 0.5) correspond à du noir avec une opacité de 50%. Placé en superposition (par exemple avec position absolute par-dessus une image), cela crée un effet de voile semi-transparent qui assombrit visuellement ce qui se trouve en dessous, sans le masquer totalement, technique très utilisée pour améliorer la lisibilité d'un texte blanc placé sur une photo.",
+      "wrong_answer_explanations": {
+        "a": "Une opacité de 0.5 (50%) laisse justement passer une partie de ce qui se trouve derrière ; seule une opacité de 1 (100%) rendrait le calque totalement opaque et masquerait entièrement l'image.",
+        "b": "0.5 est une valeur parfaitement valide pour le canal alpha de rgba, comprise entre 0 et 1 comme attendu.",
+        "c": "Un voile noir semi-transparent assombrit toujours l'image en dessous, il ne peut jamais l'éclaircir."
+      },
+      "memory_tip": "Un calque en rgba noir semi-transparent crée un effet de voile qui assombrit le contenu en dessous, sans le cacher entièrement.",
+      "concept_tested": "effet_voile_rgba_superposition"
+    },
+    {
+      "id_temp": "css-couleurs-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il si on écrit une valeur hexadécimale incomplète, comme #f00 (trois chiffres au lieu de six) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "CSS interprète chaque chiffre comme doublé automatiquement, donc #f00 équivaut exactement à #ff0000.", "is_correct": true },
+        { "id": "b", "text": "Cela provoque systématiquement une erreur de syntaxe, la couleur ne s'affiche pas.", "is_correct": false },
+        { "id": "c", "text": "Cela affiche automatiquement une couleur grise par défaut.", "is_correct": false },
+        { "id": "d", "text": "Le format à trois chiffres n'existe pas en CSS.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "CSS propose un raccourci hexadécimal à trois chiffres, où chaque chiffre représente un canal de couleur et est automatiquement dupliqué pour former la valeur complète à six chiffres. #f00 devient donc #ff0000, une abréviation valide et largement utilisée pour des couleurs simples dont les deux chiffres de chaque canal sont identiques.",
+      "wrong_answer_explanations": {
+        "b": "Cette syntaxe raccourcie est parfaitement valide et reconnue en CSS ; elle ne provoque aucune erreur.",
+        "c": "Aucune couleur grise par défaut n'est appliquée ; le raccourci produit fidèlement la couleur voulue via le doublement de chaque chiffre.",
+        "d": "Le format à trois chiffres existe bel et bien en CSS, comme raccourci officiel du format à six chiffres."
+      },
+      "memory_tip": "#f00 = #ff0000 : chaque chiffre du raccourci à trois caractères est automatiquement doublé.",
+      "concept_tested": "raccourci_hexadecimal_trois_chiffres"
+    },
+    {
+      "id_temp": "css-couleurs-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque besoin à la propriété ou fonction de couleur la plus adaptée.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Rendre tout un élément semi-transparent, contenu inclus", "right": "opacity" },
+        { "left": "Rendre seulement le fond d'un élément semi-transparent", "right": "background-color avec rgba" },
+        { "left": "Créer facilement une variante plus sombre d'une couleur existante", "right": "hsl en modifiant la luminosité" },
+        { "left": "Écrire une couleur de façon compacte et largement reconnue", "right": "Format hexadécimal" }
+      ],
+      "correct_answer_explanation": "Chaque situation appelle un outil de couleur différent selon l'effet recherché. opacity affecte l'élément entier. rgba sur background-color cible uniquement le fond. hsl facilite les ajustements de luminosité sans recalculer trois canaux séparés. Le format hexadécimal reste la référence la plus compacte et universellement reconnue, notamment dans les maquettes de design partagées entre équipes.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Choisis l'outil de couleur selon le besoin précis : transparence globale, transparence de fond seul, variation de teinte, ou compacité d'écriture.",
+      "concept_tested": "choix_outil_couleur_selon_besoin"
+    },
+    {
+      "id_temp": "css-couleurs-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la plage de valeurs acceptée par chaque canal (rouge, vert, bleu) dans la fonction rgb() ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "De 0 à 100", "is_correct": false },
+        { "id": "b", "text": "De 0 à 255", "is_correct": true },
+        { "id": "c", "text": "De 0 à 1", "is_correct": false },
+        { "id": "d", "text": "De -255 à 255", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque canal de la fonction rgb() (rouge, vert, bleu) accepte une valeur entière comprise entre 0 (absence totale de ce canal) et 255 (intensité maximale de ce canal), ce qui correspond à la plage de valeurs représentable sur un octet informatique (8 bits, soit 256 valeurs possibles de 0 à 255).",
+      "wrong_answer_explanations": {
+        "a": "La plage de 0 à 100 correspond plutôt aux pourcentages utilisés pour la saturation et la luminosité dans hsl(), pas aux canaux de rgb().",
+        "c": "La plage de 0 à 1 correspond au canal alpha (opacité) dans rgba(), pas aux canaux de couleur rouge, vert et bleu eux-mêmes.",
+        "d": "Aucune valeur négative n'est acceptée pour les canaux de couleur en rgb() ; la plage commence toujours à 0."
+      },
+      "memory_tip": "rgb() : chaque canal va de 0 à 255. hsl() : saturation et luminosité vont de 0% à 100%. rgba/hsla : l'alpha va de 0 à 1.",
+      "concept_tested": "plage_valeurs_canaux_rgb"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "rgb()",
+      "short_definition": "Fonction CSS exprimant une couleur via trois canaux (rouge, vert, bleu), chacun de 0 à 255.",
+      "concrete_example": "rgb(0, 255, 0) représente un vert pur."
+    },
+    {
+      "term": "rgba()",
+      "short_definition": "Variante de rgb() ajoutant un quatrième canal, l'opacité (alpha), de 0 à 1.",
+      "concrete_example": "rgba(0, 0, 0, 0.3) représente un noir semi-transparent."
+    },
+    {
+      "term": "hsl()",
+      "short_definition": "Fonction CSS exprimant une couleur via teinte, saturation et luminosité.",
+      "concrete_example": "hsl(120, 100%, 50%) représente un vert pur et vif."
+    },
+    {
+      "term": "Format hexadécimal",
+      "short_definition": "Notation compacte d'une couleur utilisant des chiffres en base 16, précédés d'un dièse.",
+      "concrete_example": "#00ff00 représente un vert pur, équivalent à rgb(0, 255, 0)."
+    },
+    {
+      "term": "Canal alpha",
+      "short_definition": "Valeur de transparence d'une couleur, comprise entre 0 (invisible) et 1 (opaque).",
+      "concrete_example": "Dans rgba(255, 0, 0, 0.5), 0.5 est le canal alpha, rendant le rouge semi-transparent."
+    },
+    {
+      "term": "opacity",
+      "short_definition": "Propriété CSS qui rend transparent un élément entier, y compris tout son contenu.",
+      "concrete_example": "opacity: 0.5; rend un bouton et son texte tous deux à moitié transparents."
+    },
+    {
+      "term": "Teinte (hue)",
+      "short_definition": "Composante de hsl() représentant la couleur de base sur une roue chromatique de 0 à 360 degrés.",
+      "concrete_example": "Une teinte de 0 correspond au rouge, 120 au vert, 240 au bleu."
+    }
+  ]
+}

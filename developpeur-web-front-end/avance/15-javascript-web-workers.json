@@ -1,0 +1,367 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "JavaScript — Web Workers",
+  "lesson": {
+    "title": "Exécuter du code en parallèle, hors du thread principal",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "JavaScript s'exécute normalement sur un seul thread (fil d'exécution) dans le navigateur, appelé le thread principal, qui gère aussi le rendu visuel de la page. Un calcul très lourd sur ce thread bloque donc l'interface, la rendant figée le temps du calcul."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un Web Worker exécute du code JavaScript dans un thread séparé, en parallèle du thread principal, sans jamais bloquer l'interface utilisateur, quelle que soit la durée du calcul effectué à l'intérieur de ce worker."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Le thread principal est comme un serveur unique dans un restaurant, qui doit à la fois prendre les commandes et servir les plats : si on lui demande de préparer un plat très long en cuisine lui-même, plus personne n'est servi entre-temps. Un Web Worker, c'est engager un second cuisinier en coulisses, qui prépare ce plat long pendant que le serveur continue de s'occuper normalement de la salle."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "La communication entre le thread principal et un Worker se fait exclusivement par messages, via postMessage() pour envoyer des données et l'écouteur d'événement message pour les recevoir, jamais par un accès direct et partagé aux mêmes variables, contrairement à un accès mémoire partagé classique."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "web-workers-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi un calcul très lourd exécuté directement sur le thread principal bloque-t-il l'interface utilisateur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que le navigateur limite artificiellement la vitesse de tout calcul dépassant une certaine complexité.", "is_correct": false },
+        { "id": "b", "text": "Parce que JavaScript s'exécute normalement sur un seul thread, qui gère aussi le rendu visuel ; tant que ce thread est occupé par le calcul, il ne peut pas traiter les interactions ni redessiner la page.", "is_correct": true },
+        { "id": "c", "text": "Parce que les calculs lourds consomment automatiquement toute la mémoire disponible du navigateur.", "is_correct": false },
+        { "id": "d", "text": "Parce que le processeur de l'ordinateur ne peut exécuter qu'une seule instruction JavaScript par heure.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JavaScript est traditionnellement mono-thread dans le navigateur : un seul fil d'exécution gère à la fois la logique du script, les interactions utilisateur, et le rendu visuel de la page. Si ce thread unique est occupé à exécuter un calcul long et synchrone, il ne peut traiter aucune autre tâche en attendant, ce qui gèle visuellement l'interface (impossible de cliquer, de faire défiler, ou de voir une animation) jusqu'à ce que le calcul se termine.",
+      "wrong_answer_explanations": {
+        "a": "Aucune limitation artificielle de ce type n'existe ; le blocage vient directement de la nature mono-thread de l'exécution JavaScript classique, pas d'une restriction imposée volontairement.",
+        "c": "La consommation de mémoire est un problème distinct de celui du blocage du thread ; un calcul peut bloquer l'interface sans nécessairement consommer une quantité excessive de mémoire.",
+        "d": "Cette affirmation est absurde et sans rapport avec le fonctionnement réel de JavaScript, qui exécute normalement des millions d'instructions par seconde."
+      },
+      "memory_tip": "Le thread principal gère à la fois le code JavaScript et le rendu visuel ; un calcul long dessus bloque donc toute l'interface pendant sa durée.",
+      "concept_tested": "raison_blocage_thread_principal_calcul_lourd"
+    },
+    {
+      "id_temp": "web-workers-002",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la méthode utilisée pour envoyer des données entre le thread principal et un Web Worker.",
+      "code_snippet": "monWorker.___({ nombre: 42 });",
+      "choices": [
+        { "id": "a", "text": "send", "is_correct": false },
+        { "id": "b", "text": "postMessage", "is_correct": true },
+        { "id": "c", "text": "emit", "is_correct": false },
+        { "id": "d", "text": "transmit", "is_correct": false }
+      ],
+      "correct_answer_explanation": "postMessage(donnees) envoie des données vers un Worker (ou depuis un Worker vers le thread principal, selon le contexte d'appel). Ces données sont automatiquement copiées (pas partagées en mémoire) entre les deux threads, ce qui garantit l'absence de conflit d'accès concurrent, un problème classique dans la programmation multi-thread traditionnelle.",
+      "wrong_answer_explanations": {
+        "a": "send n'est pas la méthode standard reconnue pour cet usage dans l'API Web Worker.",
+        "c": "emit n'est pas non plus une méthode native de communication entre threads en JavaScript ; ce terme est plutôt associé à des bibliothèques d'événements personnalisées.",
+        "d": "transmit n'existe pas comme méthode standard pour cet usage ; le nom officiel et universellement utilisé est postMessage."
+      },
+      "memory_tip": "postMessage() est la seule voie de communication officielle entre le thread principal et un Web Worker, dans les deux sens.",
+      "concept_tested": "methode_postmessage_communication_worker"
+    },
+    {
+      "id_temp": "web-workers-003",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : un Web Worker a directement accès au DOM de la page, pouvant modifier des éléments HTML sans passer par le thread principal.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Un Web Worker s'exécute dans un contexte totalement séparé, sans aucun accès direct au DOM, à window, ou à la plupart des API liées à l'interface visuelle de la page. S'il a besoin de modifier l'affichage suite à un calcul, il doit envoyer un message au thread principal via postMessage(), qui se chargera lui-même de la modification réelle du DOM, le seul endroit où cette manipulation reste possible.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignorerait une restriction fondamentale et volontaire de l'API Web Worker, justifiée par la sécurité et la cohérence : seul le thread principal peut manipuler le DOM directement."
+      },
+      "memory_tip": "Un Web Worker n'a jamais d'accès direct au DOM ; il doit toujours communiquer via postMessage() pour qu'une modification visuelle soit effectuée par le thread principal.",
+      "concept_tested": "worker_sans_acces_direct_dom"
+    },
+    {
+      "id_temp": "web-workers-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code censé recevoir le résultat d'un calcul depuis un Worker ne fonctionne jamais. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: const worker = new Worker(\"calcul.js\");\n2: worker.postMessage(100);\n3: worker.addEventListener(\"message\", (evenement) => {\n4:   console.log(\"Résultat reçu :\", evenement.data);\n5: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Aucune ligne, mais l'ordre pose problème : l'écouteur devrait idéalement être attaché avant l'envoi du message, pour ne manquer aucune réponse arrivant très rapidement.", "is_correct": true },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Bien que ce code fonctionne généralement en pratique (car l'exécution du Worker prend presque toujours plus de temps que l'attachement synchrone de l'écouteur juste après), la bonne pratique recommandée est d'attacher l'écouteur \"message\" avant d'envoyer le premier postMessage(), pour éliminer tout risque théorique de rater une réponse extrêmement rapide du Worker, qui arriverait avant que l'écouteur ne soit effectivement en place. Inverser l'ordre des lignes 2 et 3 rendrait ce code plus robuste et conforme aux bonnes pratiques.",
+      "wrong_answer_explanations": {
+        "a": "La création du Worker avec new Worker(\"calcul.js\") est syntaxiquement correcte.",
+        "b": "L'envoi du message avec postMessage(100) est également correct en lui-même, c'est son positionnement relatif à l'écouteur qui mérite attention.",
+        "d": "L'affichage du résultat reçu est correctement écrit, une fois que l'écouteur est effectivement déclenché."
+      },
+      "memory_tip": "Par prudence, attache toujours l'écouteur \"message\" avant d'envoyer le premier postMessage() à un Worker, pour éviter tout risque de réponse manquée.",
+      "concept_tested": "ordre_attachement_ecouteur_avant_postmessage"
+    },
+    {
+      "id_temp": "web-workers-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque élément lié aux Web Workers à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "new Worker(\"fichier.js\")", "right": "Crée un Worker exécutant le code de ce fichier dans un thread séparé" },
+        { "left": "postMessage()", "right": "Envoie des données entre le thread principal et le Worker" },
+        { "left": "onmessage / addEventListener(\"message\")", "right": "Reçoit les données envoyées par l'autre thread" },
+        { "left": "terminate()", "right": "Arrête définitivement un Worker en cours d'exécution" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments forment le cycle de vie complet d'un Web Worker. On le crée à partir d'un fichier JavaScript séparé. La communication se fait exclusivement par messages, dans les deux directions. terminate() permet de mettre fin proprement à un Worker devenu inutile, libérant les ressources qu'il occupait, une bonne pratique pour éviter de laisser tourner inutilement des threads devenus superflus.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Créer, communiquer par messages dans les deux sens, puis arrêter proprement avec terminate() quand le Worker n'est plus nécessaire.",
+      "concept_tested": "correspondance_elements_web_worker"
+    },
+    {
+      "id_temp": "web-workers-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Dans le fichier du Worker (calcul.js), comment reçoit-on les données envoyées depuis le thread principal ?",
+      "code_snippet": "// calcul.js\nself.addEventListener(\"message\", (evenement) => {\n  const resultat = evenement.data * 2;\n  self.postMessage(resultat);\n});",
+      "choices": [
+        { "id": "a", "text": "Ce code fonctionne correctement : self fait référence au contexte global du Worker, permettant d'écouter les messages entrants et d'en renvoyer en retour.", "is_correct": true },
+        { "id": "b", "text": "Ce code échoue, car self n'est jamais défini à l'intérieur d'un fichier de Worker.", "is_correct": false },
+        { "id": "c", "text": "Ce code ne peut recevoir des messages qu'une seule fois, jamais de façon répétée.", "is_correct": false },
+        { "id": "d", "text": "self fait ici référence au thread principal, pas au Worker lui-même.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "À l'intérieur d'un fichier de Worker, self (ou this au niveau global du fichier) représente le contexte global du Worker lui-même, l'équivalent de window dans le thread principal, mais adapté à cet environnement séparé sans DOM. self.addEventListener(\"message\", ...) écoute les messages envoyés par le thread principal via postMessage(), et self.postMessage(resultat) renvoie le résultat calculé vers ce même thread principal, qui pourra l'écouter à son tour via son propre écouteur \"message\".",
+      "wrong_answer_explanations": {
+        "b": "self est parfaitement défini et disponible à l'intérieur de tout fichier de Worker, représentant son contexte global d'exécution.",
+        "c": "L'écouteur \"message\" reste actif et peut recevoir autant de messages successifs que le thread principal souhaite en envoyer, sans limite à un seul message.",
+        "d": "self, à l'intérieur du fichier de Worker, fait bien référence au Worker lui-même, pas au thread principal, qui lui utiliserait sa propre référence à l'instance Worker créée avec new Worker(...)."
+      },
+      "memory_tip": "self à l'intérieur d'un fichier Worker représente le contexte global de ce Worker, l'équivalent de window pour le thread principal.",
+      "concept_tested": "self_contexte_global_worker"
+    },
+    {
+      "id_temp": "web-workers-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Dans quel cas d'usage concret un Web Worker apporte-t-il un bénéfice réel par rapport à une exécution classique sur le thread principal ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour manipuler directement et rapidement des éléments du DOM lors d'une animation.", "is_correct": false },
+        { "id": "b", "text": "Pour afficher une simple boîte de dialogue d'alerte à l'utilisateur.", "is_correct": false },
+        { "id": "c", "text": "Pour effectuer un calcul intensif et long, comme le traitement d'une grande quantité de données ou un algorithme complexe, sans figer l'interface utilisateur pendant son exécution.", "is_correct": true },
+        { "id": "d", "text": "Pour styliser dynamiquement un élément avec du CSS.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un Web Worker est particulièrement utile pour des calculs longs et intensifs en ressources processeur, comme le traitement d'un gros volume de données, un algorithme de tri complexe, ou une opération cryptographique lourde, qui pourraient sinon bloquer visiblement l'interface s'ils étaient exécutés directement sur le thread principal. En déportant ce calcul dans un Worker, l'interface reste parfaitement réactive et fluide pendant toute la durée du traitement.",
+      "wrong_answer_explanations": {
+        "a": "La manipulation du DOM est justement l'une des choses qu'un Worker ne peut jamais faire directement, cette tâche restant réservée au thread principal.",
+        "b": "Une simple boîte de dialogue est une opération quasi instantanée qui ne bloque jamais significativement l'interface ; elle ne justifie absolument pas l'usage d'un Worker.",
+        "d": "Le style CSS est appliqué au niveau du DOM et du rendu visuel, un domaine exclusivement réservé au thread principal, totalement inaccessible depuis un Worker."
+      },
+      "memory_tip": "Les Web Workers sont adaptés aux calculs longs et intensifs, jamais à la manipulation du DOM ou à des tâches déjà quasi instantanées.",
+      "concept_tested": "cas_usage_pertinent_web_worker"
+    },
+    {
+      "id_temp": "web-workers-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces lignes dans l'ordre pour créer un Worker, lui envoyer une donnée, et afficher sa réponse.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "const worker = new Worker(\"calcul.js\");" },
+        { "id": "b", "text": "worker.addEventListener(\"message\", (e) => {" },
+        { "id": "c", "text": "  console.log(\"Résultat :\", e.data);" },
+        { "id": "d", "text": "});" },
+        { "id": "e", "text": "worker.postMessage(50);" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "On crée d'abord l'instance du Worker à partir de son fichier source. On attache ensuite l'écouteur \"message\" pour recevoir sa réponse future, avant d'envoyer effectivement le premier message avec postMessage(). Respecter cet ordre (écouteur avant l'envoi) élimine tout risque, même théorique, de rater une réponse extrêmement rapide du Worker.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Toujours attacher l'écouteur de réponse avant d'envoyer le premier message à un Worker, pour ne jamais risquer de rater sa réponse.",
+      "concept_tested": "construction_worker_ecouteur_avant_envoi"
+    },
+    {
+      "id_temp": "web-workers-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la méthode qui arrête définitivement un Worker depuis le thread principal, libérant les ressources qu'il occupait.",
+      "code_snippet": "worker.___();",
+      "choices": [
+        { "id": "a", "text": "stop", "is_correct": false },
+        { "id": "b", "text": "terminate", "is_correct": true },
+        { "id": "c", "text": "kill", "is_correct": false },
+        { "id": "d", "text": "close", "is_correct": false }
+      ],
+      "correct_answer_explanation": "worker.terminate() arrête immédiatement et définitivement le Worker depuis le thread principal, quel que soit son état d'exécution actuel, libérant les ressources système qu'il occupait. C'est une bonne pratique de terminer un Worker devenu inutile, plutôt que de le laisser tourner indéfiniment en arrière-plan sans raison, ce qui gaspillerait des ressources.",
+      "wrong_answer_explanations": {
+        "a": "stop n'est pas la méthode reconnue pour arrêter un Worker depuis le thread principal.",
+        "c": "kill n'existe pas non plus comme méthode standard de l'API Worker en JavaScript.",
+        "d": "close() existe mais s'appelle plutôt depuis l'intérieur du Worker lui-même pour qu'il se termine de son propre chef, pas depuis le thread principal pour l'arrêter de l'extérieur."
+      },
+      "memory_tip": "terminate() (depuis le thread principal) arrête un Worker de l'extérieur ; close() (depuis l'intérieur du Worker) l'arrête de lui-même.",
+      "concept_tested": "methode_terminate_arret_worker"
+    },
+    {
+      "id_temp": "web-workers-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : les données transmises via postMessage() entre le thread principal et un Worker sont copiées, pas partagées en mémoire, ce qui signifie que modifier l'original après l'envoi n'affecte pas la copie reçue par l'autre thread.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Par défaut, postMessage() utilise un mécanisme de clonage structuré (structured clone) qui copie intégralement les données transmises, plutôt que de partager une référence directe vers le même emplacement mémoire. Ainsi, une fois le message envoyé, chaque thread possède sa propre copie indépendante des données, et modifier l'originale d'un côté n'affecte jamais la copie détenue par l'autre thread, évitant les conflits d'accès concurrent classiques de la programmation multi-thread.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le mécanisme de clonage structuré par défaut de postMessage(), conçu précisément pour éviter le partage direct de mémoire entre threads, une source classique de bugs complexes dans d'autres langages."
+      },
+      "memory_tip": "postMessage() copie les données (clonage structuré) par défaut, sans jamais partager directement la même mémoire entre les deux threads.",
+      "concept_tested": "clonage_structure_postmessage_copie_pas_partage"
+    },
+    {
+      "id_temp": "web-workers-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi ne peut-on pas simplement créer un Worker à partir de fonctions définies directement dans le fichier principal, sans passer par un fichier séparé ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les Workers ne peuvent techniquement contenir aucune fonction, seulement des variables simples.", "is_correct": false },
+        { "id": "b", "text": "Un Worker ne peut être créé qu'une seule fois par page, quel que soit le fichier source utilisé.", "is_correct": false },
+        { "id": "c", "text": "Les fonctions JavaScript ne peuvent jamais être exportées vers un fichier séparé.", "is_correct": false },
+        { "id": "d", "text": "new Worker() attend le chemin vers un fichier JavaScript séparé et indépendant, exécuté dans son propre contexte isolé, sans accès direct aux variables ou fonctions du script principal.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'API Worker exige un fichier JavaScript distinct et complet, chargé et exécuté dans son propre contexte global totalement isolé du script principal (sans accès à ses variables, fonctions, ou au DOM). C'est cette séparation stricte qui garantit l'isolation et la sécurité du mécanisme : le Worker ne peut communiquer avec le reste de l'application que via le canal de messages postMessage(), jamais par un accès direct et partagé au code ou aux données du thread principal.",
+      "wrong_answer_explanations": {
+        "a": "Un fichier de Worker peut parfaitement contenir des fonctions complexes, exactement comme n'importe quel autre script JavaScript ; ce n'est pas une limitation de contenu.",
+        "b": "Rien n'empêche de créer plusieurs Workers différents sur une même page, chacun à partir de son propre fichier source ou même du même fichier réutilisé plusieurs fois.",
+        "c": "Les fonctions JavaScript peuvent parfaitement être organisées dans des fichiers séparés ; ce n'est absolument pas une limitation technique du langage."
+      },
+      "memory_tip": "Un Worker nécessite toujours un fichier source séparé et isolé, sans accès direct aux variables ou fonctions du script principal.",
+      "concept_tested": "necessite_fichier_separe_pour_worker"
+    },
+    {
+      "id_temp": "web-workers-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un développeur tente d'accéder à document.querySelector(...) à l'intérieur d'un fichier de Worker. Que se passe-t-il ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une erreur se produit, car document n'existe pas dans le contexte global d'un Worker, qui n'a aucun accès au DOM.", "is_correct": true },
+        { "id": "b", "text": "Le Worker accède normalement au DOM de la page qui l'a créé, exactement comme le thread principal.", "is_correct": false },
+        { "id": "c", "text": "Le Worker crée automatiquement un DOM virtuel isolé pour permettre cette manipulation.", "is_correct": false },
+        { "id": "d", "text": "L'élément recherché est renvoyé, mais toute modification dessus reste sans effet visuel.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "document n'est tout simplement pas défini dans le contexte global d'exécution d'un Worker, qui n'a jamais accès au DOM par conception. Tenter d'utiliser document.querySelector(...) à l'intérieur d'un fichier de Worker provoque une erreur explicite (ReferenceError, indiquant que document n'est pas défini), car cette API n'existe tout simplement pas dans cet environnement isolé.",
+      "wrong_answer_explanations": {
+        "b": "C'est précisément l'inverse : un Worker n'a jamais d'accès direct au DOM de la page qui l'a créé, une restriction fondamentale et volontaire de son fonctionnement.",
+        "c": "Aucun DOM virtuel n'est créé automatiquement à l'intérieur d'un Worker ; cette API n'est simplement pas disponible dans son contexte.",
+        "d": "L'élément ne peut jamais être trouvé, puisque document lui-même n'existe pas dans ce contexte, provoquant une erreur avant même toute tentative de recherche d'élément."
+      },
+      "memory_tip": "document, window et tout ce qui concerne le DOM sont totalement absents du contexte global d'un Worker, provoquant une erreur si on tente de les utiliser.",
+      "concept_tested": "absence_document_dans_worker"
+    },
+    {
+      "id_temp": "web-workers-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quelle est la différence entre un Web Worker classique (dédié) et un Shared Worker ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un Shared Worker peut être partagé et accessible depuis plusieurs onglets ou fenêtres du même site, tandis qu'un Worker classique reste dédié uniquement au contexte qui l'a créé.", "is_correct": true },
+        { "id": "b", "text": "Un Shared Worker s'exécute directement sur le thread principal, contrairement à un Worker classique.", "is_correct": false },
+        { "id": "c", "text": "Un Worker classique peut accéder au DOM, contrairement à un Shared Worker.", "is_correct": false },
+        { "id": "d", "text": "Il n'existe aucune différence réelle, ce sont deux noms pour la même technologie.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un Worker classique (dédié) n'est accessible que depuis le script qui l'a créé, dans un seul onglet ou une seule fenêtre. Un SharedWorker, lui, peut être partagé et accédé simultanément par plusieurs onglets ou fenêtres ouverts sur le même site, ce qui permet par exemple de centraliser une connexion réseau partagée ou un état commun entre plusieurs onglets d'une même application, sans dupliquer cette ressource pour chaque onglet séparément.",
+      "wrong_answer_explanations": {
+        "b": "Un SharedWorker s'exécute toujours dans son propre thread séparé, exactement comme un Worker classique ; il ne s'exécute jamais directement sur le thread principal.",
+        "c": "Aucun des deux types de Worker n'a d'accès direct au DOM ; cette restriction s'applique de façon identique aux Workers classiques et aux SharedWorkers.",
+        "d": "Ces deux types de Workers ont un comportement réellement différent concernant leur partage entre plusieurs contextes (onglets ou fenêtres) d'une même application."
+      },
+      "memory_tip": "Un Worker classique reste dédié à un seul contexte ; un SharedWorker peut être partagé entre plusieurs onglets ou fenêtres du même site.",
+      "concept_tested": "difference_worker_classique_vs_shared_worker"
+    },
+    {
+      "id_temp": "web-workers-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque situation à son comportement attendu concernant les Web Workers.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Un calcul très long exécuté dans un Worker", "right": "N'affecte jamais la fluidité de l'interface du thread principal" },
+        { "left": "Une tentative de manipuler le DOM depuis un Worker", "right": "Provoque une erreur, document n'étant pas défini dans ce contexte" },
+        { "left": "Envoyer un gros objet via postMessage()", "right": "L'objet est cloné (copié), pas partagé directement en mémoire" },
+        { "left": "Appeler worker.terminate() depuis le thread principal", "right": "Arrête immédiatement et définitivement ce Worker" }
+      ],
+      "correct_answer_explanation": "Ces quatre situations résument les comportements essentiels à retenir sur les Web Workers. Leur principal intérêt (ne jamais bloquer l'interface) va de pair avec leurs limitations volontaires (aucun accès au DOM, communication uniquement par messages clonés), qui garantissent la sécurité et la simplicité de ce mécanisme de parallélisation, au prix d'une communication un peu plus indirecte qu'un accès mémoire partagé classique.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Les Workers offrent du parallélisme sûr en échange de limitations volontaires : pas de DOM, communication uniquement par messages clonés.",
+      "concept_tested": "synthese_comportements_web_workers"
+    },
+    {
+      "id_temp": "web-workers-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce Worker censé calculer une somme de grands nombres et mettre à jour l'affichage échoue à la seconde partie. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: // calcul.js\n2: self.addEventListener(\"message\", (e) => {\n3:   const somme = e.data.reduce((acc, n) => acc + n, 0);\n4:   document.querySelector(\"#resultat\").textContent = somme;\n5: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : document n'existe pas dans un Worker ; il faut envoyer le résultat via self.postMessage(somme) et laisser le thread principal mettre à jour le DOM.", "is_correct": true },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 4 tente d'utiliser document à l'intérieur du fichier de Worker, ce qui provoque une erreur, car cette API n'existe tout simplement pas dans ce contexte isolé. La correction consiste à remplacer cette ligne par self.postMessage(somme);, puis à gérer la mise à jour réelle de l'affichage dans le thread principal, via son propre écouteur \"message\" attaché à l'instance du Worker, le seul endroit où document reste accessible.",
+      "wrong_answer_explanations": {
+        "a": "L'écoute du message entrant est correctement définie à la ligne 2.",
+        "b": "Le calcul de la somme avec reduce() est syntaxiquement et logiquement correct.",
+        "d": "Le commentaire indiquant le nom du fichier n'a aucune incidence sur l'exécution du code."
+      },
+      "memory_tip": "Un Worker doit toujours renvoyer son résultat via postMessage() ; c'est ensuite au thread principal, qui a accès au DOM, de mettre à jour l'affichage.",
+      "concept_tested": "erreur_document_dans_worker_au_lieu_postmessage"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Web Worker",
+      "short_definition": "Mécanisme qui exécute du code JavaScript dans un thread séparé, en parallèle du thread principal.",
+      "concrete_example": "new Worker(\"calcul.js\") crée un Worker exécutant ce fichier dans un contexte isolé."
+    },
+    {
+      "term": "Thread principal",
+      "short_definition": "Fil d'exécution unique qui gère normalement le code JavaScript et le rendu visuel d'une page.",
+      "concrete_example": "Un calcul lourd exécuté sur le thread principal bloque visiblement l'interface pendant sa durée."
+    },
+    {
+      "term": "postMessage()",
+      "short_definition": "Méthode qui envoie des données entre le thread principal et un Worker, dans les deux directions.",
+      "concrete_example": "worker.postMessage(100); envoie la valeur 100 vers le Worker."
+    },
+    {
+      "term": "self",
+      "short_definition": "Référence au contexte global d'exécution à l'intérieur d'un fichier de Worker, équivalent de window.",
+      "concrete_example": "self.addEventListener(\"message\", callback); écoute les messages entrants dans le Worker."
+    },
+    {
+      "term": "terminate()",
+      "short_definition": "Méthode appelée depuis le thread principal pour arrêter définitivement un Worker.",
+      "concrete_example": "worker.terminate(); libère les ressources occupées par ce Worker devenu inutile."
+    },
+    {
+      "term": "Clonage structuré",
+      "short_definition": "Mécanisme par défaut de postMessage() qui copie les données transmises, sans jamais les partager directement en mémoire.",
+      "concrete_example": "Modifier l'objet original après l'envoi n'affecte jamais la copie reçue par l'autre thread."
+    },
+    {
+      "term": "SharedWorker",
+      "short_definition": "Type de Worker accessible et partagé simultanément par plusieurs onglets ou fenêtres du même site.",
+      "concrete_example": "Un SharedWorker peut centraliser une connexion réseau commune entre plusieurs onglets ouverts."
+    }
+  ]
+}

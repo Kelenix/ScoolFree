@@ -1,0 +1,365 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "CSS — Responsive design et media queries",
+  "lesson": {
+    "title": "Adapter la mise en page à chaque écran",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le design responsive consiste à adapter automatiquement l'apparence d'un site selon la taille de l'écran qui l'affiche : téléphone, tablette ou ordinateur. L'outil principal pour cela est la media query, une règle CSS conditionnelle."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une media query s'écrit @media (condition) { règles CSS }. Par exemple, @media (max-width: 768px) { ... } applique les styles à l'intérieur uniquement quand la largeur de l'écran est inférieure ou égale à 768 pixels."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Une media query fonctionne comme une consigne conditionnelle : « si la largeur de l'écran est inférieure à telle valeur, alors applique ces styles ». C'est exactement la même logique qu'un if en JavaScript, mais directement intégrée dans la feuille de style CSS."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "L'approche mobile-first consiste à écrire d'abord les styles de base pour petit écran, puis à ajouter des media queries avec min-width pour enrichir la mise en page sur des écrans plus grands. C'est l'approche recommandée aujourd'hui, car la majorité du trafic web provient d'appareils mobiles."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-responsive-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "À quoi sert une media query en CSS ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle applique des styles CSS uniquement si certaines conditions sur l'écran ou l'appareil sont remplies.", "is_correct": true },
+        { "id": "b", "text": "Elle charge une feuille de style différente pour chaque navigateur.", "is_correct": false },
+        { "id": "c", "text": "Elle compresse le fichier CSS pour accélérer le chargement.", "is_correct": false },
+        { "id": "d", "text": "Elle traduit automatiquement le contenu de la page selon la langue de l'utilisateur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une media query applique un bloc de règles CSS uniquement quand une condition est vraie, le plus souvent liée à la largeur de l'écran (max-width ou min-width). Cela permet d'écrire des styles différents pour mobile, tablette et ordinateur dans un seul fichier CSS, sans avoir besoin de fichiers séparés ni de JavaScript.",
+      "wrong_answer_explanations": {
+        "b": "Les media queries réagissent aux caractéristiques de l'écran ou de l'appareil, pas au type de navigateur utilisé.",
+        "c": "La compression de fichiers est une opération technique séparée (minification), sans rapport avec le rôle des media queries.",
+        "d": "La traduction de contenu est gérée par d'autres mécanismes (fichiers de traduction, JavaScript d'internationalisation), jamais par les media queries CSS."
+      },
+      "memory_tip": "media query = un if conditionnel directement dans le CSS, basé sur les caractéristiques de l'écran.",
+      "concept_tested": "role_media_query"
+    },
+    {
+      "id_temp": "css-responsive-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la media query pour appliquer ces styles uniquement quand l'écran fait 768 pixels de large ou moins.",
+      "code_snippet": "@media (___: 768px) {\n  .menu { display: none; }\n}",
+      "choices": [
+        { "id": "a", "text": "max-width", "is_correct": true },
+        { "id": "b", "text": "min-width", "is_correct": false },
+        { "id": "c", "text": "width", "is_correct": false },
+        { "id": "d", "text": "screen-size", "is_correct": false }
+      ],
+      "correct_answer_explanation": "max-width: 768px signifie « tant que la largeur de l'écran est inférieure ou égale à 768 pixels ». C'est la condition adaptée pour cibler les petits écrans (mobile, tablette) dans une approche desktop-first. À l'inverse, min-width ciblerait les écrans à partir d'une certaine largeur, utilisée dans une approche mobile-first.",
+      "wrong_answer_explanations": {
+        "b": "min-width appliquerait la règle à partir de 768px et au-delà, soit l'inverse de l'effet recherché ici (cibler les petits écrans).",
+        "c": "width seule n'est pas un descripteur de media query valide pour exprimer une condition de seuil ; il faut préciser min- ou max- devant.",
+        "d": "screen-size n'est pas un descripteur de media query reconnu en CSS standard."
+      },
+      "memory_tip": "max-width = jusqu'à cette largeur (petits écrans). min-width = à partir de cette largeur (grands écrans).",
+      "concept_tested": "descripteur_max_width_media_query"
+    },
+    {
+      "id_temp": "css-responsive-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : sans la balise <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> dans le <head>, les media queries basées sur la largeur peuvent ne pas fonctionner correctement sur mobile.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Sans cette balise meta, les navigateurs mobiles affichent par défaut la page comme si elle était conçue pour un écran large (souvent 980px), puis la réduisent visuellement pour qu'elle tienne sur l'écran. Cela fausse complètement la détection de largeur utilisée par les media queries. La balise viewport indique au navigateur d'utiliser la largeur réelle de l'appareil, ce qui est indispensable pour que le responsive design fonctionne comme prévu.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse sous-estimerait l'importance de cette balise, pourtant considérée comme une étape obligatoire de tout projet responsive moderne."
+      },
+      "memory_tip": "Sans la balise viewport, le mobile « ment » sur sa largeur réelle, et les media queries sont alors faussées.",
+      "concept_tested": "necessite_balise_viewport"
+    },
+    {
+      "id_temp": "css-responsive-004",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "La media query ne s'applique jamais. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: @media max-width: 600px {\n2:   .sidebar {\n3:     display: none;\n4:   }\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 1 oublie les parenthèses obligatoires autour de la condition. La syntaxe correcte est @media (max-width: 600px) { ... }, avec la condition entourée de parenthèses. Sans elles, le navigateur ne reconnaît pas une condition valide et ignore l'intégralité du bloc, donc sidebar ne sera jamais masquée, peu importe la largeur de l'écran.",
+      "wrong_answer_explanations": {
+        "b": "Le sélecteur .sidebar est correctement écrit à l'intérieur du bloc.",
+        "c": "display: none; est une déclaration CSS valide.",
+        "d": "L'accolade fermante finale est correctement placée pour clore le bloc de media query."
+      },
+      "memory_tip": "La condition d'une media query doit toujours être entre parenthèses : @media (condition) { ... }.",
+      "concept_tested": "oubli_parentheses_media_query"
+    },
+    {
+      "id_temp": "css-responsive-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque unité CSS à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "%", "right": "Pourcentage relatif à la taille de l'élément parent" },
+        { "left": "em", "right": "Taille relative à la taille de police de l'élément parent" },
+        { "left": "rem", "right": "Taille relative à la taille de police de l'élément racine (html)" },
+        { "left": "vw", "right": "Pourcentage de la largeur totale de la fenêtre du navigateur" }
+      ],
+      "correct_answer_explanation": "Ces unités relatives sont essentielles pour un design qui s'adapte à différentes tailles d'écran. % dépend du parent direct, em dépend de la taille de police héritée du parent (et peut donc s'accumuler en cascade), rem se base toujours sur la racine du document (généralement 16px par défaut), ce qui le rend plus prévisible, et vw représente un pourcentage de la largeur totale de la fenêtre, indépendamment de tout élément parent.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "rem = relatif à la racine (root em), toujours stable. em = relatif au parent, peut s'accumuler.",
+      "concept_tested": "unites_relatives_responsive"
+    },
+    {
+      "id_temp": "css-responsive-006",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Sur un écran de 500 pixels de large, quel style sera appliqué à .titre ?",
+      "code_snippet": ".titre {\n  font-size: 24px;\n}\n\n@media (max-width: 600px) {\n  .titre {\n    font-size: 18px;\n  }\n}",
+      "choices": [
+        { "id": "a", "text": "font-size: 24px (la règle de base l'emporte toujours).", "is_correct": false },
+        { "id": "b", "text": "font-size: 18px (la media query s'applique car 500px est inférieur à 600px).", "is_correct": true },
+        { "id": "c", "text": "Les deux tailles s'additionnent : 42px.", "is_correct": false },
+        { "id": "d", "text": "Aucune taille n'est appliquée, car il y a un conflit.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La règle de base définit 24px, mais comme l'écran fait 500px, ce qui est bien inférieur ou égal à 600px, la condition de la media query est remplie. Les règles à l'intérieur du bloc @media s'appliquent alors et écrasent la valeur précédente pour ce même sélecteur, à condition d'être déclarées après dans le fichier (ce qui est le cas ici). Le résultat final est donc 18px.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignorerait que la condition de la media query est satisfaite (500px ≤ 600px), donc son style doit bien s'appliquer.",
+        "c": "Les propriétés CSS identiques ne s'additionnent jamais ; la déclaration la plus prioritaire (ici celle dans la media query valide) remplace simplement l'autre.",
+        "d": "Il n'y a pas de conflit bloquant en CSS de ce type ; les règles en conflit se résolvent toujours selon l'ordre et la spécificité, sans jamais annuler l'affichage."
+      },
+      "memory_tip": "Quand la condition de la media query est vraie, ses styles remplacent ceux définis avant elle pour le même sélecteur.",
+      "concept_tested": "application_media_query_active"
+    },
+    {
+      "id_temp": "css-responsive-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence entre l'approche mobile-first et l'approche desktop-first en CSS responsive ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Mobile-first écrit d'abord les styles pour petit écran, puis ajoute des règles avec min-width pour les grands écrans.", "is_correct": true },
+        { "id": "b", "text": "Mobile-first ne fonctionne que sur les téléphones, jamais sur ordinateur.", "is_correct": false },
+        { "id": "c", "text": "Desktop-first n'utilise jamais de media queries.", "is_correct": false },
+        { "id": "d", "text": "Les deux approches produisent un code strictement identique.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En mobile-first, le CSS de base (sans media query) cible les petits écrans, puis des media queries avec min-width ajoutent ou modifient des styles à mesure que l'écran s'agrandit. En desktop-first, c'est l'inverse : le CSS de base cible les grands écrans, et des media queries avec max-width adaptent l'affichage pour les écrans plus petits. Le choix entre ces deux approches influence l'organisation du fichier CSS et l'ordre des conditions, mais le résultat visuel final peut être identique.",
+      "wrong_answer_explanations": {
+        "b": "Mobile-first décrit seulement l'ordre d'écriture du CSS ; le site fonctionne et s'affiche très bien sur tous les types d'écrans, y compris les ordinateurs.",
+        "c": "Desktop-first utilise aussi des media queries, simplement avec max-width au lieu de min-width, pour adapter l'affichage vers le bas.",
+        "d": "Le code CSS écrit diffère structurellement entre les deux approches, même si le rendu visuel final peut être rendu identique avec suffisamment de soin."
+      },
+      "memory_tip": "Mobile-first = base petite + min-width pour agrandir. Desktop-first = base grande + max-width pour réduire.",
+      "concept_tested": "difference_mobile_first_desktop_first"
+    },
+    {
+      "id_temp": "css-responsive-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces blocs dans l'ordre logique d'une approche mobile-first : style de base, puis adaptation pour tablette, puis adaptation pour grand écran.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": ".conteneur { display: block; }" },
+        { "id": "b", "text": "@media (min-width: 768px) { .conteneur { display: flex; } }" },
+        { "id": "c", "text": "@media (min-width: 1200px) { .conteneur { max-width: 1140px; margin: 0 auto; } }" }
+      ],
+      "correct_order": ["a", "b", "c"],
+      "correct_answer_explanation": "En mobile-first, on écrit d'abord le style de base sans condition, pensé pour les petits écrans (ici un simple empilement en bloc). Ensuite, on ajoute des media queries avec des valeurs de min-width croissantes : 768px pour les tablettes, où on passe à un agencement flexible, puis 1200px pour les grands écrans, où on limite la largeur maximale et on centre le contenu. Cet ordre croissant des seuils est la convention standard pour une lecture logique du fichier.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "En mobile-first, les seuils min-width s'enchaînent toujours du plus petit au plus grand dans le fichier.",
+      "concept_tested": "ordre_breakpoints_mobile_first"
+    },
+    {
+      "id_temp": "css-responsive-009",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète l'attribut de la balise meta qui indique au navigateur d'utiliser la largeur réelle de l'appareil.",
+      "code_snippet": "<meta name=\"viewport\" ___=\"width=device-width, initial-scale=1\">",
+      "choices": [
+        { "id": "a", "text": "content", "is_correct": true },
+        { "id": "b", "text": "value", "is_correct": false },
+        { "id": "c", "text": "data", "is_correct": false },
+        { "id": "d", "text": "settings", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'attribut content contient la configuration de la balise meta. Pour le viewport, width=device-width indique d'utiliser la largeur réelle de l'écran de l'appareil (et non une largeur par défaut fictive), et initial-scale=1 fixe le niveau de zoom initial à 100%. Cette combinaison est la base indispensable de toute page responsive.",
+      "wrong_answer_explanations": {
+        "b": "value n'est pas l'attribut utilisé pour configurer une balise meta ; c'est toujours content.",
+        "c": "data n'est pas non plus l'attribut correct pour cette balise.",
+        "d": "settings n'existe pas comme attribut HTML reconnu pour <meta>."
+      },
+      "memory_tip": "Toute balise <meta> stocke sa configuration dans l'attribut content.",
+      "concept_tested": "attribut_content_meta_viewport"
+    },
+    {
+      "id_temp": "css-responsive-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : la valeur en rem d'un élément reste toujours basée sur la taille de police de l'élément <html>, peu importe la profondeur d'imbrication de cet élément dans la page.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Contrairement à em, qui se calcule par rapport à la taille de police du parent direct (et peut donc varier selon le niveau d'imbrication), rem (root em) se calcule toujours par rapport à la taille de police définie sur l'élément racine <html>, généralement 16px par défaut. Cette stabilité rend rem plus prévisible pour construire une échelle de tailles cohérente dans toute l'application, sans surprise liée à l'imbrication des éléments.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse confondrait rem avec em. C'est justement la spécificité de rem de toujours pointer vers la racine, quelle que soit la profondeur d'imbrication de l'élément concerné."
+      },
+      "memory_tip": "rem regarde toujours tout en haut (la racine html), peu importe où il se trouve dans la page.",
+      "concept_tested": "stabilite_rem_racine_document"
+    },
+    {
+      "id_temp": "css-responsive-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi recommande-t-on souvent d'appliquer max-width: 100% sur les images dans un design responsive ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour empêcher l'image de déborder de son conteneur sur un petit écran, tout en gardant ses proportions.", "is_correct": true },
+        { "id": "b", "text": "Pour forcer l'image à occuper exactement 100% de la largeur de l'écran, peu importe son conteneur.", "is_correct": false },
+        { "id": "c", "text": "Pour réduire le poids du fichier image téléchargé.", "is_correct": false },
+        { "id": "d", "text": "Pour empêcher l'image de s'afficher sur mobile.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "max-width: 100% empêche une image de dépasser la largeur de son conteneur parent : si le conteneur rétrécit (par exemple sur mobile), l'image rétrécit avec lui, sans jamais le déborder. Combinée à height: auto, cette règle préserve les proportions originales de l'image. C'est l'une des bases les plus simples et les plus utilisées du design responsive pour le contenu visuel.",
+      "wrong_answer_explanations": {
+        "b": "max-width: 100% est une limite maximale, pas une valeur fixe imposée ; l'image peut très bien être plus petite que son conteneur si sa taille naturelle est inférieure.",
+        "c": "Cette propriété n'a aucun effet sur le poids réel du fichier téléchargé par le navigateur ; elle agit uniquement sur l'affichage visuel après le chargement.",
+        "d": "L'image reste parfaitement visible sur mobile ; cette propriété ne masque rien, elle adapte simplement sa taille d'affichage."
+      },
+      "memory_tip": "max-width: 100% = ne jamais dépasser le conteneur, mais peut être plus petit si nécessaire.",
+      "concept_tested": "max_width_100_images_responsive"
+    },
+    {
+      "id_temp": "css-responsive-012",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque descripteur de media query à ce qu'il teste.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "min-width", "right": "Largeur de l'écran à partir d'une valeur donnée" },
+        { "left": "max-width", "right": "Largeur de l'écran jusqu'à une valeur donnée" },
+        { "left": "orientation: portrait", "right": "L'écran est plus haut que large" },
+        { "left": "orientation: landscape", "right": "L'écran est plus large que haut" }
+      ],
+      "correct_answer_explanation": "Au-delà de la largeur, les media queries peuvent tester d'autres caractéristiques de l'écran. orientation: portrait cible les écrans en mode vertical (plus hauts que larges), tandis que orientation: landscape cible le mode horizontal (plus large que haut). Ces descripteurs se combinent souvent avec min-width et max-width pour des adaptations très précises selon le contexte d'utilisation de l'appareil.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "min = à partir de, max = jusqu'à. portrait = debout (haut), landscape = couché (large).",
+      "concept_tested": "descripteurs_media_query_avances"
+    },
+    {
+      "id_temp": "css-responsive-013",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'appelle-t-on un \"breakpoint\" en design responsive ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un bug qui casse la mise en page sur certains écrans.", "is_correct": false },
+        { "id": "b", "text": "Une valeur de largeur d'écran à partir de laquelle la mise en page change grâce à une media query.", "is_correct": true },
+        { "id": "c", "text": "Un point d'arrêt utilisé pour déboguer du code JavaScript.", "is_correct": false },
+        { "id": "d", "text": "La taille maximale autorisée pour une image sur le site.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un breakpoint est un seuil de largeur d'écran (souvent 600px, 768px, 1024px...) choisi pour déclencher un changement de mise en page via une media query. On parle de breakpoint car c'est le point où le design « casse » volontairement son comportement habituel pour s'adapter à une nouvelle catégorie de taille d'écran, comme le passage d'un menu visible à un menu masqué derrière une icône.",
+      "wrong_answer_explanations": {
+        "a": "Un breakpoint n'est pas un défaut ou une erreur ; c'est un choix de conception délibéré pour adapter l'affichage.",
+        "c": "Le terme \"breakpoint\" existe aussi en débogage JavaScript pour suspendre l'exécution du code, mais dans le contexte du design responsive, il désigne un seuil de largeur d'écran, un concept totalement différent.",
+        "d": "La taille maximale d'une image se contrôle avec des propriétés comme max-width, sans rapport direct avec le concept de breakpoint."
+      },
+      "memory_tip": "breakpoint = seuil de largeur où le design change de comportement, choisi volontairement par le développeur.",
+      "concept_tested": "definition_breakpoint"
+    },
+    {
+      "id_temp": "css-responsive-014",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Sur mobile, la page s'affiche minuscule et l'utilisateur doit zoomer pour la lire, alors que les media queries semblent correctement écrites. Sur quelle ligne se trouve la cause la plus probable ?",
+      "code_snippet": "1: <head>\n2:   <meta charset=\"UTF-8\">\n3:   <title>Mon site</title>\n4:   <link rel=\"stylesheet\" href=\"style.css\">\n5: </head>",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Aucune ligne précise : il manque entièrement la balise meta viewport.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Ce <head> ne contient aucune balise <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">. Sans elle, les navigateurs mobiles affichent la page comme si elle était conçue pour un écran large, puis réduisent tout pour que ça tienne visuellement, ce qui rend le texte minuscule et oblige l'utilisateur à zoomer. Aucune des lignes existantes n'est fautive ; c'est une balise manquante qui est en cause.",
+      "wrong_answer_explanations": {
+        "a": "<meta charset=\"UTF-8\"> gère l'encodage des caractères, sans rapport avec le comportement responsive de la page.",
+        "b": "<title>Mon site</title> définit le titre de l'onglet, sans aucun lien avec l'affichage responsive.",
+        "c": "Le chargement de la feuille de style est correctement effectué ; le problème ne vient pas du CSS externe mais de l'absence de configuration du viewport."
+      },
+      "memory_tip": "Page minuscule sur mobile malgré des media queries correctes = vérifie en premier la présence de la balise meta viewport.",
+      "concept_tested": "absence_meta_viewport_diagnostic"
+    },
+    {
+      "id_temp": "css-responsive-015",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Dans une approche mobile-first, pourquoi écrit-on les media queries avec min-width plutôt qu'avec max-width ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que min-width est la seule syntaxe reconnue par tous les navigateurs.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'on part du style de base pour petit écran et qu'on ajoute progressivement des améliorations à mesure que l'écran s'agrandit.", "is_correct": true },
+        { "id": "c", "text": "Parce que max-width ne fonctionne pas sur les écrans tactiles.", "is_correct": false },
+        { "id": "d", "text": "Il n'y a aucune raison particulière, les deux syntaxes sont interchangeables dans tous les cas.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'approche mobile-first part du principe que le style sans condition cible déjà le petit écran. Ensuite, à chaque seuil franchi vers le haut (min-width: 768px, puis min-width: 1024px...), on ajoute des styles supplémentaires ou on enrichit la mise en page, sans avoir besoin d'annuler quoi que ce soit. C'est une construction additive et progressive, généralement considérée plus simple à maintenir que l'approche inverse, qui nécessite souvent d'annuler des styles desktop pour les adapter au mobile.",
+      "wrong_answer_explanations": {
+        "a": "min-width et max-width sont toutes deux des syntaxes standards et largement supportées ; ce n'est pas une question de compatibilité technique.",
+        "c": "max-width fonctionne exactement de la même façon sur tous les types d'écrans, tactiles ou non ; cette affirmation est sans fondement.",
+        "d": "Le choix entre les deux syntaxes correspond à une philosophie de construction différente (additive ou soustractive), ce n'est pas un détail interchangeable sans conséquence sur l'organisation du code."
+      },
+      "memory_tip": "Mobile-first construit en ajoutant (min-width), desktop-first construit en retirant (max-width).",
+      "concept_tested": "raison_min_width_mobile_first"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Media query",
+      "short_definition": "Règle CSS conditionnelle qui applique des styles uniquement si une caractéristique de l'écran est respectée.",
+      "concrete_example": "@media (max-width: 600px) { ... } applique les styles seulement sur les écrans de 600px ou moins."
+    },
+    {
+      "term": "Responsive design",
+      "short_definition": "Approche de conception qui adapte automatiquement la mise en page à la taille de l'écran utilisé.",
+      "concrete_example": "Un menu qui s'affiche en ligne sur ordinateur et se transforme en icône sur mobile est un exemple de design responsive."
+    },
+    {
+      "term": "Viewport",
+      "short_definition": "Zone visible de la page dans le navigateur, configurable via une balise meta pour le responsive.",
+      "concrete_example": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> configure le viewport pour mobile."
+    },
+    {
+      "term": "Breakpoint",
+      "short_definition": "Seuil de largeur d'écran à partir duquel la mise en page change via une media query.",
+      "concrete_example": "768px est un breakpoint courant pour distinguer mobile et tablette."
+    },
+    {
+      "term": "Mobile-first",
+      "short_definition": "Approche qui écrit d'abord les styles pour petit écran, puis ajoute des améliorations avec min-width.",
+      "concrete_example": "Le CSS de base cible le mobile, et @media (min-width: 1024px) ajoute la mise en page pour grand écran."
+    },
+    {
+      "term": "rem",
+      "short_definition": "Unité de taille relative à la taille de police de l'élément racine (html), stable peu importe l'imbrication.",
+      "concrete_example": "Si html a une taille de police de 16px, alors 1rem vaut toujours 16px partout dans la page."
+    },
+    {
+      "term": "vw",
+      "short_definition": "Unité représentant un pourcentage de la largeur totale de la fenêtre du navigateur (viewport width).",
+      "concrete_example": "width: 50vw; donne une largeur égale à la moitié de la largeur de l'écran, peu importe le conteneur parent."
+    }
+  ]
+}

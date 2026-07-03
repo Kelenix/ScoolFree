@@ -1,0 +1,364 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "CSS — Boîte et mise en page",
+  "lesson": {
+    "title": "Le modèle de boîte",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "En CSS, chaque élément HTML est traité comme une boîte rectangulaire. Cette boîte est composée de quatre zones concentriques : le contenu, le padding (rembourrage intérieur), la bordure (border), et la marge extérieure (margin). Comprendre ce modèle est la clé pour maîtriser les espacements."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Imagine un cadre photo. Le contenu, c'est la photo. Le padding, c'est le passe-partout blanc autour de la photo. La bordure, c'est le cadre en bois. Et la marge, c'est l'espace vide entre ce cadre et le mur ou les autres cadres."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Le padding fait grandir la boîte vers l'intérieur (entre le contenu et le bord). La marge éloigne l'élément des autres. Confondre ces deux notions est l'erreur la plus fréquente en CSS débutant : si tu veux écarter deux blocs, c'est la marge ; si tu veux aérer le texte d'un bouton, c'est le padding."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "La propriété display contrôle si un élément se comporte en bloc (prend toute la largeur, va à la ligne, comme <p> ou <div>) ou en ligne (suit le texte, comme <a> ou <span>). Changer cette valeur permet de modifier complètement la mise en page sans toucher au HTML."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-boite-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelles sont les quatre zones qui composent le modèle de boîte CSS, de l'intérieur vers l'extérieur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Contenu, marge, bordure, padding", "is_correct": false },
+        { "id": "b", "text": "Contenu, padding, bordure, marge", "is_correct": true },
+        { "id": "c", "text": "Marge, bordure, padding, contenu", "is_correct": false },
+        { "id": "d", "text": "Padding, contenu, marge, bordure", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le modèle de boîte CSS s'organise toujours dans cet ordre, du centre vers l'extérieur : le contenu (texte ou image), le padding (espace intérieur entre le contenu et la bordure), la bordure (border), et enfin la marge (margin) qui sépare l'élément des autres. Retenir cet ordre permet de comprendre instantanément quelle propriété modifier pour obtenir l'effet voulu.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse inverse padding et marge. Le padding est intérieur (entre contenu et bordure), la marge est extérieure.",
+        "c": "C'est l'ordre inverse : marge à l'extérieur, contenu au centre. La question demande l'ordre intérieur vers extérieur.",
+        "d": "Cet ordre est incohérent : le contenu est toujours au centre, jamais entre deux autres zones."
+      },
+      "memory_tip": "Du centre vers l'extérieur : Contenu → Padding → Bordure → Marge (CPBM).",
+      "concept_tested": "ordre_zones_box_model"
+    },
+    {
+      "id_temp": "css-boite-002",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la propriété qui crée un espace intérieur entre le texte et la bordure du bouton.",
+      "code_snippet": "button {\n  ___: 12px;\n  border: 1px solid black;\n}",
+      "choices": [
+        { "id": "a", "text": "margin", "is_correct": false },
+        { "id": "b", "text": "padding", "is_correct": true },
+        { "id": "c", "text": "spacing", "is_correct": false },
+        { "id": "d", "text": "border-spacing", "is_correct": false }
+      ],
+      "correct_answer_explanation": "padding crée un espace intérieur à la boîte, entre le contenu (ici le texte du bouton) et la bordure. C'est ce qui donne l'impression que le bouton « respire » et n'est pas collé à son texte. Sans padding, le texte toucherait directement la bordure, ce qui donnerait un rendu très serré et peu agréable.",
+      "wrong_answer_explanations": {
+        "a": "margin crée un espace extérieur, entre cet élément et ses voisins. Pour aérer l'intérieur d'un bouton, ce n'est pas ce qu'on cherche.",
+        "c": "spacing n'existe pas en tant que propriété CSS isolée pour gérer les espaces internes.",
+        "d": "border-spacing existe mais sert uniquement à espacer les cellules d'un tableau (<table>), pas à aérer un bouton."
+      },
+      "memory_tip": "padding = rembourrage. Comme dans un coussin, c'est ce qui amortit l'intérieur.",
+      "concept_tested": "propriete_padding_espace_interieur"
+    },
+    {
+      "id_temp": "css-boite-003",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : la propriété margin crée un espace à l'intérieur de l'élément, entre son contenu et sa bordure.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. C'est le padding qui crée un espace intérieur. La margin, elle, crée un espace extérieur : elle éloigne l'élément de ses voisins (autres blocs autour). Cette confusion entre les deux est l'erreur la plus fréquente chez les débutants en CSS. Bonne pratique : retenir que « in » est dans padd-in-g, donc intérieur.",
+      "wrong_answer_explanations": {
+        "a": "Confusion classique. Margin et padding ont des rôles inverses : margin est dehors, padding est dedans."
+      },
+      "memory_tip": "Padding = dedans (intérieur), Margin = dehors (extérieur, comme la marge d'une feuille de cahier).",
+      "concept_tested": "difference_margin_vs_padding"
+    },
+    {
+      "id_temp": "css-boite-004",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque propriété CSS à son effet.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "padding", "right": "Espace intérieur entre le contenu et la bordure" },
+        { "left": "margin", "right": "Espace extérieur entre l'élément et ses voisins" },
+        { "left": "border", "right": "Ligne dessinée autour de l'élément" },
+        { "left": "width", "right": "Largeur de la zone de contenu" },
+        { "left": "height", "right": "Hauteur de la zone de contenu" }
+      ],
+      "correct_answer_explanation": "Ces cinq propriétés sont la base du contrôle des dimensions et des espacements en CSS. padding pousse le bord vers l'extérieur en ajoutant du remplissage à l'intérieur. margin pousse les autres éléments plus loin. border dessine le contour visible. width et height fixent les dimensions du contenu lui-même. Toutes les autres propriétés de mise en page s'appuient sur ces fondamentaux.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Padding et margin pour les espaces, border pour le trait, width et height pour la taille.",
+      "concept_tested": "correspondance_proprietes_box_model"
+    },
+    {
+      "id_temp": "css-boite-005",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la largeur totale occupée par cet élément à l'écran (en mode box-sizing par défaut) ?",
+      "code_snippet": ".boite {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n  margin: 10px;\n}",
+      "choices": [
+        { "id": "a", "text": "200 pixels exactement.", "is_correct": false },
+        { "id": "b", "text": "250 pixels (contenu + padding + border).", "is_correct": true },
+        { "id": "c", "text": "270 pixels (tout additionné, marge incluse).", "is_correct": false },
+        { "id": "d", "text": "220 pixels (contenu + padding seulement).", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En mode par défaut (box-sizing: content-box), la propriété width définit uniquement la largeur du contenu. La largeur totale visible de la boîte s'obtient en ajoutant : 200 (contenu) + 2 × 20 (padding gauche et droit) + 2 × 5 (bordure gauche et droite) = 250 pixels. La marge n'est pas comptée dans la « largeur de la boîte » elle-même, elle s'ajoute autour mais n'est pas visible (elle pousse les voisins).",
+      "wrong_answer_explanations": {
+        "a": "200 pixels serait juste seulement si box-sizing valait border-box. En mode par défaut, padding et bordure s'ajoutent.",
+        "c": "La marge (10 px de chaque côté) n'entre pas dans la largeur de la boîte elle-même. Elle réserve un espace autour, mais elle est transparente et n'appartient pas à l'élément visuel.",
+        "d": "Cette réponse oublie d'ajouter la bordure (5 px de chaque côté)."
+      },
+      "memory_tip": "En content-box, width = contenu seul. Ajoute padding et border pour la taille réelle.",
+      "concept_tested": "calcul_largeur_totale_content_box"
+    },
+    {
+      "id_temp": "css-boite-006",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Le bouton n'a pas d'espace autour. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: button {\n2:   background-color: blue;\n3:   color: white;\n4:   margine: 15px;\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 4", "is_correct": true },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 4 écrit margine au lieu de margin. CSS ne reconnaît pas cette propriété et l'ignore silencieusement, sans message d'erreur. Le bouton reste donc collé à ses voisins. C'est une faute de frappe typique : margin est un mot anglais court qu'on a tendance à franciser inconsciemment.",
+      "wrong_answer_explanations": {
+        "a": "background-color: blue; est syntaxiquement correct.",
+        "b": "color: white; est correct.",
+        "d": "L'accolade de fermeture est bien placée, pas d'erreur ici."
+      },
+      "memory_tip": "Les propriétés CSS sont en anglais : margin (pas margine), color (pas couleur).",
+      "concept_tested": "faute_frappe_margin"
+    },
+    {
+      "id_temp": "css-boite-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence principale entre un élément display: block et un élément display: inline ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "block prend toute la largeur disponible et va à la ligne, inline suit le flux du texte sans retour à la ligne.", "is_correct": true },
+        { "id": "b", "text": "block est invisible, inline est visible.", "is_correct": false },
+        { "id": "c", "text": "block ne peut contenir que du texte, inline peut contenir des images.", "is_correct": false },
+        { "id": "d", "text": "block accepte les styles, inline les refuse.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un élément block occupe par défaut toute la largeur de son conteneur parent et provoque un retour à la ligne avant et après lui (comme <p>, <div>, <h1>). Un élément inline ne prend que la largeur de son contenu et reste sur la même ligne que le texte qui l'entoure (comme <span>, <a>, <strong>). C'est une distinction fondamentale qui détermine comment les éléments se placent les uns par rapport aux autres.",
+      "wrong_answer_explanations": {
+        "b": "Les deux types sont parfaitement visibles. La visibilité dépend d'autres propriétés (display: none, visibility, opacity).",
+        "c": "Les deux peuvent contenir du texte et certains autres éléments selon les règles d'imbrication HTML, sans lien direct avec block ou inline.",
+        "d": "Les deux acceptent les styles. La nuance est que les inline ignorent certaines propriétés comme width et height par défaut, mais ils ne refusent pas les styles en général."
+      },
+      "memory_tip": "block = bloc rectangulaire qui occupe sa ligne. inline = en ligne, à la suite du texte.",
+      "concept_tested": "difference_display_block_inline"
+    },
+    {
+      "id_temp": "css-boite-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets les zones du modèle de boîte CSS dans l'ordre, de la plus intérieure à la plus extérieure.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Bordure (border)" },
+        { "id": "b", "text": "Contenu (content)" },
+        { "id": "c", "text": "Marge extérieure (margin)" },
+        { "id": "d", "text": "Rembourrage intérieur (padding)" }
+      ],
+      "correct_order": ["b", "d", "a", "c"],
+      "correct_answer_explanation": "Le modèle de boîte s'organise toujours du centre vers l'extérieur. Au cœur, le contenu (texte ou image). Autour, le padding qui ajoute du rembourrage. Encore autour, la bordure visible. Enfin tout à l'extérieur, la marge qui sépare la boîte des voisines. Visualiser cette structure permet de prédire l'effet de chaque propriété avant même de tester.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Du centre vers l'extérieur : Contenu → Padding → Border → Margin.",
+      "concept_tested": "ordre_zones_box_model_drag"
+    },
+    {
+      "id_temp": "css-boite-009",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la valeur qui permet de centrer horizontalement cet élément de bloc dans son parent.",
+      "code_snippet": ".centre {\n  width: 400px;\n  margin: 0 ___;\n}",
+      "choices": [
+        { "id": "a", "text": "center", "is_correct": false },
+        { "id": "b", "text": "auto", "is_correct": true },
+        { "id": "c", "text": "middle", "is_correct": false },
+        { "id": "d", "text": "0", "is_correct": false }
+      ],
+      "correct_answer_explanation": "margin: 0 auto; est l'astuce historique pour centrer horizontalement un élément de bloc qui a une largeur fixe. Le 0 fixe la marge haute et basse à zéro, et auto demande au navigateur de répartir équitablement l'espace restant à gauche et à droite, ce qui place l'élément au milieu. Cela ne fonctionne que si l'élément a une largeur définie (sinon il prendrait déjà toute la place).",
+      "wrong_answer_explanations": {
+        "a": "center n'est pas une valeur valide pour la propriété margin. C'est une valeur de text-align.",
+        "c": "middle n'existe pas pour margin. Cette valeur existe pour vertical-align mais dans un contexte très différent.",
+        "d": "0 collerait l'élément contre les bords gauches du parent, sans le centrer."
+      },
+      "memory_tip": "margin: 0 auto = haut/bas à zéro, gauche/droite répartis automatiquement.",
+      "concept_tested": "margin_auto_centrer_horizontalement"
+    },
+    {
+      "id_temp": "css-boite-010",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : la balise <span> est par défaut un élément de bloc (display: block).",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. <span> est par défaut un élément inline : il ne provoque pas de retour à la ligne et ignore les propriétés width et height. C'est l'équivalent neutre de <strong> ou <em> pour grouper un morceau de texte au sein d'un paragraphe. À l'inverse, <div> est l'équivalent neutre en mode bloc. Confondre <span> et <div> mène à des comportements de mise en page surprenants.",
+      "wrong_answer_explanations": {
+        "a": "Cette confusion est fréquente car on parle souvent de <span> et <div> ensemble. Pourtant, <div> est bloc et <span> est inline, ils ont des comportements opposés par défaut."
+      },
+      "memory_tip": "<div> = division (bloc), <span> = portion de texte (inline).",
+      "concept_tested": "span_inline_par_defaut"
+    },
+    {
+      "id_temp": "css-boite-011",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence visible entre display: none et visibility: hidden appliqués à un élément ?",
+      "code_snippet": "/* Cas 1 */\n.cache-a { display: none; }\n\n/* Cas 2 */\n.cache-b { visibility: hidden; }",
+      "choices": [
+        { "id": "a", "text": "Les deux donnent exactement le même résultat visuel.", "is_correct": false },
+        { "id": "b", "text": "display: none retire l'élément complètement, visibility: hidden le rend invisible mais garde sa place.", "is_correct": true },
+        { "id": "c", "text": "display: none rend l'élément invisible mais garde sa place, visibility: hidden le retire.", "is_correct": false },
+        { "id": "d", "text": "Les deux retirent l'élément ; aucune ne garde sa place.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "display: none retire totalement l'élément du flux de la page : il n'occupe plus aucun espace, comme s'il n'existait pas. visibility: hidden, au contraire, rend l'élément transparent mais conserve l'espace qu'il occupait : un trou vide reste à sa place. Ce détail est crucial quand on cache temporairement des éléments dans une interface : le choix dépend de si on veut que les autres éléments se déplacent ou non.",
+      "wrong_answer_explanations": {
+        "a": "Les effets sont très différents visuellement, surtout dans une mise en page où plusieurs éléments se suivent.",
+        "c": "C'est l'inverse. display: none retire, visibility: hidden garde la place.",
+        "d": "visibility: hidden conserve toujours l'espace de l'élément, contrairement à display: none."
+      },
+      "memory_tip": "display: none = effacé du puzzle. visibility: hidden = morceau invisible mais toujours là.",
+      "concept_tested": "difference_display_none_visibility_hidden"
+    },
+    {
+      "id_temp": "css-boite-012",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "À quoi sert la propriété box-sizing: border-box ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle ajoute automatiquement une bordure de 1 pixel à tous les éléments.", "is_correct": false },
+        { "id": "b", "text": "Elle fait en sorte que width et height incluent le padding et la bordure, pas seulement le contenu.", "is_correct": true },
+        { "id": "c", "text": "Elle supprime tous les paddings et marges des éléments.", "is_correct": false },
+        { "id": "d", "text": "Elle force tous les éléments à devenir carrés.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec box-sizing: border-box, la valeur de width devient la largeur totale de la boîte (contenu + padding + bordure), pas seulement celle du contenu. Cela rend les calculs de mise en page beaucoup plus intuitifs : si tu dis width: 300px, l'élément fera vraiment 300 pixels à l'écran, peu importe le padding ou la bordure. La plupart des projets modernes appliquent cette règle à tous les éléments en début de feuille de style.",
+      "wrong_answer_explanations": {
+        "a": "Aucune bordure n'est ajoutée. Seul le calcul de la largeur change.",
+        "c": "Padding et marges restent appliqués normalement. Le comportement de leur calcul change seulement.",
+        "d": "Les dimensions restent libres, l'élément ne devient pas forcément carré."
+      },
+      "memory_tip": "border-box = la largeur inclut tout jusqu'à la bordure. Plus simple à calculer.",
+      "concept_tested": "role_box_sizing_border_box"
+    },
+    {
+      "id_temp": "css-boite-013",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque valeur de la propriété display à son comportement.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "block", "right": "Prend toute la largeur et provoque un retour à la ligne" },
+        { "left": "inline", "right": "Suit le flux du texte, sans largeur ni hauteur appliquables" },
+        { "left": "inline-block", "right": "Suit le flux mais accepte width et height" },
+        { "left": "none", "right": "Retire l'élément du rendu et du flux de la page" }
+      ],
+      "correct_answer_explanation": "Ces quatre valeurs couvrent la majorité des cas pratiques. block force la mise en page en colonne. inline garde le flux horizontal mais limite les contrôles de taille. inline-block est l'hybride utile pour des éléments qui doivent rester sur la même ligne tout en ayant des dimensions imposées (boutons côte à côte, par exemple). none est l'interrupteur on/off de l'affichage.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "block = colonne, inline = ligne, inline-block = ligne avec contrôle, none = caché.",
+      "concept_tested": "valeurs_display_et_comportement"
+    },
+    {
+      "id_temp": "css-boite-014",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Le padding ne s'applique pas comme prévu. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: .carte {\n2:   background-color: white;\n3:   padding: 20;\n4:   border: 1px solid gray;\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 oublie l'unité. En CSS, une valeur de longueur doit toujours être suivie d'une unité (px, em, rem, %, etc.), sauf si elle vaut 0. Sans unité, le navigateur considère la valeur comme invalide et ignore la propriété. La bonne écriture est padding: 20px;.",
+      "wrong_answer_explanations": {
+        "a": "background-color: white; est correct.",
+        "c": "border: 1px solid gray; est syntaxiquement valide.",
+        "d": "L'accolade fermante est bien placée."
+      },
+      "memory_tip": "En CSS, jamais de nombre seul (sauf 0). Toujours une unité : px, em, %, etc.",
+      "concept_tested": "oubli_unite_padding"
+    },
+    {
+      "id_temp": "css-boite-015",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Quand on écrit margin: 10px 20px 30px 40px;, dans quel ordre ces quatre valeurs sont-elles appliquées ? Remets-les dans l'ordre correct.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Bas (bottom)" },
+        { "id": "b", "text": "Haut (top)" },
+        { "id": "c", "text": "Gauche (left)" },
+        { "id": "d", "text": "Droite (right)" }
+      ],
+      "correct_order": ["b", "d", "a", "c"],
+      "correct_answer_explanation": "Quand margin (ou padding) reçoit quatre valeurs, elles s'appliquent dans le sens horaire en partant du haut : Top, Right, Bottom, Left. Donc margin: 10px 20px 30px 40px; signifie 10 en haut, 20 à droite, 30 en bas et 40 à gauche. Pour mémoriser cet ordre, beaucoup retiennent le mot anglais TRBL (à prononcer « trouble »).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "TRBL (« trouble ») : Top, Right, Bottom, Left. Sens horaire en partant du haut.",
+      "concept_tested": "ordre_valeurs_raccourci_margin"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Modèle de boîte (box model)",
+      "short_definition": "Structure rectangulaire à quatre zones (contenu, padding, bordure, marge) appliquée à chaque élément HTML.",
+      "concrete_example": "Une carte avec un titre est entourée d'un padding intérieur, d'une bordure visible et d'une marge pour la séparer des autres cartes."
+    },
+    {
+      "term": "Padding",
+      "short_definition": "Espace intérieur d'une boîte, entre le contenu et la bordure.",
+      "concrete_example": "padding: 12px; donne 12 pixels de respiration autour du texte dans un bouton."
+    },
+    {
+      "term": "Margin",
+      "short_definition": "Espace extérieur d'une boîte, qui la sépare des éléments voisins.",
+      "concrete_example": "margin-bottom: 20px; ajoute 20 pixels d'espace sous l'élément."
+    },
+    {
+      "term": "Border",
+      "short_definition": "Ligne visible dessinée autour d'un élément, entre le padding et la marge.",
+      "concrete_example": "border: 2px solid black; trace un trait noir continu de 2 pixels autour de l'élément."
+    },
+    {
+      "term": "Élément de bloc (block)",
+      "short_definition": "Élément qui occupe toute la largeur disponible et provoque un retour à la ligne.",
+      "concrete_example": "<div>, <p>, <h1> sont par défaut des éléments de bloc."
+    },
+    {
+      "term": "Élément en ligne (inline)",
+      "short_definition": "Élément qui suit le flux du texte et ne provoque pas de retour à la ligne.",
+      "concrete_example": "<span>, <a>, <strong> sont par défaut des éléments en ligne."
+    },
+    {
+      "term": "box-sizing",
+      "short_definition": "Propriété qui détermine si width et height incluent le padding et la bordure ou non.",
+      "concrete_example": "box-sizing: border-box; fait en sorte que width: 300px corresponde à la largeur totale visible."
+    }
+  ]
+}

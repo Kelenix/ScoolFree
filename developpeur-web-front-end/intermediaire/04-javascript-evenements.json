@@ -1,0 +1,367 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "JavaScript — Événements",
+  "lesson": {
+    "title": "Réagir aux actions de l'utilisateur",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un événement est une action détectée par le navigateur : un clic, une saisie au clavier, un survol de souris, l'envoi d'un formulaire. JavaScript permet d'« écouter » ces événements et de réagir avec addEventListener(\"type\", fonction)."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "addEventListener fonctionne comme une sonnette connectée. Tu branches une fonction (la sonnerie) sur un événement précis (l'appui sur le bouton). Tant que personne n'appuie, rien ne se passe ; dès que l'événement survient, la fonction se déclenche automatiquement."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "La fonction associée à un événement reçoit automatiquement un objet événement (souvent nommé e ou event) qui contient des informations utiles : e.target (l'élément concerné), e.type (le nom de l'événement), et la méthode e.preventDefault() qui annule le comportement par défaut du navigateur, comme le rechargement de page lors de la soumission d'un formulaire."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Il faut passer la fonction elle-même à addEventListener, sans l'appeler avec des parenthèses. Écrire addEventListener(\"click\", maFonction()) exécute maFonction immédiatement au chargement, ce qui n'est presque jamais l'effet recherché. La bonne syntaxe est addEventListener(\"click\", maFonction), sans parenthèses après le nom de la fonction."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-evenements-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la syntaxe correcte pour exécuter une fonction quand un bouton est cliqué ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "bouton.addEventListener(\"click\", maFonction);", "is_correct": true },
+        { "id": "b", "text": "bouton.addEventListener(\"click\", maFonction());", "is_correct": false },
+        { "id": "c", "text": "bouton.onClick(maFonction);", "is_correct": false },
+        { "id": "d", "text": "bouton.click = maFonction;", "is_correct": false }
+      ],
+      "correct_answer_explanation": "addEventListener(\"click\", maFonction) attache la fonction maFonction à l'événement click du bouton, sans l'exécuter immédiatement. La fonction ne sera appelée que lorsque l'utilisateur cliquera réellement sur le bouton. C'est la méthode standard et la plus flexible pour gérer les événements en JavaScript moderne, car elle permet aussi d'attacher plusieurs écouteurs au même événement.",
+      "wrong_answer_explanations": {
+        "b": "Ajouter des parenthèses après maFonction l'exécute immédiatement au moment où cette ligne de code est lue, et c'est le résultat de cet appel (souvent undefined) qui est passé à addEventListener, pas la fonction elle-même.",
+        "c": "onClick (avec un C majuscule) n'est pas une syntaxe JavaScript valide pour le DOM natif ; cette casse est plutôt utilisée dans des frameworks comme React, pas en JavaScript natif.",
+        "d": "bouton.click n'est pas une propriété destinée à recevoir un gestionnaire de cette façon ; click() est une méthode qui simule un clic, pas une propriété à laquelle on assigne une fonction."
+      },
+      "memory_tip": "Toujours passer le nom de la fonction sans parenthèses à addEventListener, sinon elle s'exécute tout de suite.",
+      "concept_tested": "syntaxe_addeventlistener_de_base"
+    },
+    {
+      "id_temp": "js-evenements-002",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Le message s'affiche immédiatement au chargement de la page, sans attendre le clic. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: function afficherMessage() {\n2:   console.log(\"Bouton cliqué !\");\n3: }\n4: \n5: const bouton = document.querySelector(\"#valider\");\n6: bouton.addEventListener(\"click\", afficherMessage());",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 5", "is_correct": false },
+        { "id": "c", "text": "Ligne 6", "is_correct": true },
+        { "id": "d", "text": "Ligne 2", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 6 ajoute des parenthèses après afficherMessage, ce qui appelle la fonction immédiatement pendant l'exécution de cette ligne, plutôt que de la passer en référence à addEventListener. Le résultat (undefined, puisque la fonction ne retourne rien) est ce qui est réellement transmis comme deuxième argument, et aucun clic ne sera réellement écouté. La correction consiste à retirer les parenthèses : addEventListener(\"click\", afficherMessage).",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la fonction est syntaxiquement correcte.",
+        "b": "La sélection du bouton avec querySelector() est correcte.",
+        "d": "console.log(\"Bouton cliqué !\") est une instruction valide ; le problème n'est pas son contenu mais le fait qu'elle s'exécute au mauvais moment à cause de l'erreur ligne 6."
+      },
+      "memory_tip": "Des parenthèses après le nom de fonction dans addEventListener déclenchent l'appel immédiat, pas l'écoute différée.",
+      "concept_tested": "erreur_appel_immediat_au_lieu_de_reference"
+    },
+    {
+      "id_temp": "js-evenements-003",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque type d'événement à la situation qui le déclenche.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "\"click\"", "right": "L'utilisateur clique sur un élément" },
+        { "left": "\"submit\"", "right": "Un formulaire est envoyé" },
+        { "left": "\"keydown\"", "right": "Une touche du clavier est enfoncée" },
+        { "left": "\"mouseover\"", "right": "Le curseur de la souris survole un élément" }
+      ],
+      "correct_answer_explanation": "Chaque type d'événement correspond à une action précise de l'utilisateur ou du navigateur. click se déclenche au clic, submit lors de la validation d'un formulaire (souvent via un bouton de type submit ou la touche Entrée), keydown à chaque touche enfoncée, et mouseover dès que le curseur entre dans la zone d'un élément. Connaître ces noms exacts est indispensable car ils doivent être écrits sans erreur dans addEventListener.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le nom de l'événement décrit l'action précise : click = cliquer, submit = envoyer, keydown = touche enfoncée.",
+      "concept_tested": "types_evenements_courants"
+    },
+    {
+      "id_temp": "js-evenements-004",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la méthode de l'objet événement qui empêche le rechargement automatique de la page lors de la soumission d'un formulaire.",
+      "code_snippet": "formulaire.addEventListener(\"submit\", (e) => {\n  e.___();\n  console.log(\"Formulaire intercepté\");\n});",
+      "choices": [
+        { "id": "a", "text": "stop", "is_correct": false },
+        { "id": "b", "text": "preventDefault", "is_correct": true },
+        { "id": "c", "text": "cancel", "is_correct": false },
+        { "id": "d", "text": "block", "is_correct": false }
+      ],
+      "correct_answer_explanation": "e.preventDefault() annule le comportement par défaut associé à l'événement. Pour un formulaire, ce comportement par défaut est de recharger la page (ou de naviguer vers l'URL indiquée dans action). En appelant preventDefault(), on garde le contrôle total en JavaScript pour, par exemple, valider les champs ou envoyer les données sans recharger la page.",
+      "wrong_answer_explanations": {
+        "a": "stop n'est pas une méthode reconnue de l'objet événement en JavaScript natif.",
+        "c": "cancel n'existe pas non plus comme méthode sur l'objet événement pour ce cas d'usage.",
+        "d": "block n'est pas une méthode JavaScript standard pour cet objet ; elle n'existe pas dans l'API des événements."
+      },
+      "memory_tip": "preventDefault() empêche le comportement automatique du navigateur, ici le rechargement de page.",
+      "concept_tested": "methode_preventdefault"
+    },
+    {
+      "id_temp": "js-evenements-005",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : si un bouton est à l'intérieur d'une div, cliquer sur le bouton déclenche aussi les écouteurs de clic attachés à la div, à cause d'un mécanisme appelé la propagation (bubbling).",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Par défaut, un événement déclenché sur un élément remonte ensuite vers ses parents successifs jusqu'à la racine du document : c'est la propagation, ou bubbling. Si une div contient un bouton, et que les deux ont un écouteur sur \"click\", cliquer sur le bouton déclenche d'abord l'écouteur du bouton, puis celui de la div, car l'événement continue de remonter dans l'arborescence du DOM.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le comportement par défaut de propagation des événements en JavaScript, qui est actif sauf si on l'arrête explicitement avec e.stopPropagation()."
+      },
+      "memory_tip": "Un événement « fait des bulles » : il remonte de l'élément cliqué vers ses parents, comme une bulle qui monte à la surface.",
+      "concept_tested": "propagation_evenement_bubbling"
+    },
+    {
+      "id_temp": "js-evenements-006",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher la console quand l'utilisateur clique sur le bouton avec id=\"envoyer\" ?",
+      "code_snippet": "const bouton = document.querySelector(\"#envoyer\");\n\nbouton.addEventListener(\"click\", (e) => {\n  console.log(e.target.id);\n});",
+      "choices": [
+        { "id": "a", "text": "\"click\"", "is_correct": false },
+        { "id": "b", "text": "\"envoyer\"", "is_correct": true },
+        { "id": "c", "text": "undefined", "is_correct": false },
+        { "id": "d", "text": "Le bouton entier (l'élément HTML).", "is_correct": false }
+      ],
+      "correct_answer_explanation": "e.target représente l'élément précis sur lequel l'événement s'est produit, ici le bouton cliqué. En accédant à sa propriété id, on récupère la valeur de l'attribut id de cet élément, qui est \"envoyer\". e.target est extrêmement utile quand on attache un seul écouteur à un parent et qu'on veut savoir précisément quel enfant a été cliqué.",
+      "wrong_answer_explanations": {
+        "a": "\"click\" est la valeur de e.type (le nom de l'événement), pas de e.target.id qui concerne l'identifiant de l'élément cliqué.",
+        "c": "Le bouton possède bien un id=\"envoyer\" défini dans le HTML, donc e.target.id n'est pas undefined.",
+        "d": "e.target renvoie bien l'élément HTML entier, mais la question porte sur e.target.id, qui extrait spécifiquement sa propriété id, une chaîne de caractères."
+      },
+      "memory_tip": "e.target = l'élément exact qui a déclenché l'événement. e.type = le nom de l'événement lui-même.",
+      "concept_tested": "propriete_event_target"
+    },
+    {
+      "id_temp": "js-evenements-007",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour intercepter la soumission d'un formulaire et empêcher le rechargement de la page.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "const formulaire = document.querySelector(\"#contact\");" },
+        { "id": "b", "text": "formulaire.addEventListener(\"submit\", (e) => {" },
+        { "id": "c", "text": "  e.preventDefault();" },
+        { "id": "d", "text": "  console.log(\"Formulaire envoyé sans rechargement\");" },
+        { "id": "e", "text": "});" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "On commence par sélectionner le formulaire ciblé. Ensuite, on attache un écouteur sur l'événement submit. À l'intérieur de la fonction, on appelle d'abord e.preventDefault() pour bloquer le rechargement automatique, avant d'exécuter le reste de la logique métier (ici, un simple affichage). Cet ordre est important : preventDefault() doit être appelé avant que le navigateur n'ait eu le temps d'exécuter son comportement par défaut.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Sélectionner, écouter, puis dans la fonction : preventDefault d'abord, logique métier ensuite.",
+      "concept_tested": "ordre_interception_formulaire"
+    },
+    {
+      "id_temp": "js-evenements-008",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quel est l'avantage principal d'addEventListener() par rapport à l'ancienne syntaxe element.onclick = fonction ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "addEventListener() est plus rapide à exécuter pour le navigateur.", "is_correct": false },
+        { "id": "b", "text": "addEventListener() permet d'attacher plusieurs fonctions différentes au même événement, sans les écraser.", "is_correct": true },
+        { "id": "c", "text": "addEventListener() ne fonctionne qu'avec les clics, onclick fonctionne avec tous les événements.", "is_correct": false },
+        { "id": "d", "text": "Il n'y a aucune différence pratique entre les deux approches.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec onclick = fonction, assigner une nouvelle fonction remplace systématiquement la précédente : un seul gestionnaire peut être actif à la fois sur cette propriété. addEventListener(), en revanche, permet d'empiler plusieurs écouteurs indépendants sur le même événement et le même élément, qui s'exécuteront tous lors du déclenchement, sans s'écraser mutuellement. C'est pourquoi addEventListener() est devenu la méthode recommandée en JavaScript moderne.",
+      "wrong_answer_explanations": {
+        "a": "La différence de performance entre les deux approches est négligeable pour un usage normal ; ce n'est pas l'argument principal en faveur d'addEventListener().",
+        "c": "C'est l'inverse qui serait plus proche de la réalité : addEventListener() fonctionne avec tous les types d'événements (click, keydown, submit...), exactement comme les propriétés on... (onclick, onkeydown...).",
+        "d": "La différence de comportement en cas d'attachements multiples est réelle et significative dans la pratique du développement."
+      },
+      "memory_tip": "addEventListener empile les écouteurs, onclick = fonction les remplace un par un.",
+      "concept_tested": "avantage_addeventlistener_vs_onclick"
+    },
+    {
+      "id_temp": "js-evenements-009",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de l'événement déclenché quand l'utilisateur relâche une touche du clavier (par opposition à l'enfoncement).",
+      "code_snippet": "champTexte.addEventListener(\"___\", () => {\n  console.log(\"Touche relâchée\");\n});",
+      "choices": [
+        { "id": "a", "text": "keydown", "is_correct": false },
+        { "id": "b", "text": "keyup", "is_correct": true },
+        { "id": "c", "text": "keypress", "is_correct": false },
+        { "id": "d", "text": "keyrelease", "is_correct": false }
+      ],
+      "correct_answer_explanation": "keyup se déclenche au moment précis où l'utilisateur relâche une touche du clavier, après l'avoir enfoncée. C'est l'inverse de keydown, déclenché dès que la touche est pressée, avant même d'être relâchée. Cette distinction est utile par exemple pour valider un champ seulement une fois que l'utilisateur a fini de taper un caractère, plutôt qu'au moment exact de l'appui.",
+      "wrong_answer_explanations": {
+        "a": "keydown correspond au moment où la touche est enfoncée, pas relâchée. C'est l'événement opposé à celui demandé ici.",
+        "c": "keypress existe dans d'anciennes versions de JavaScript mais est aujourd'hui déconseillé et ne se comporte pas comme keyup ; il ne capture pas non plus toutes les touches (comme les touches de fonction).",
+        "d": "keyrelease n'est pas un nom d'événement reconnu en JavaScript ; le bon nom est keyup."
+      },
+      "memory_tip": "keydown = la touche descend (s'enfonce). keyup = la touche remonte (se relâche).",
+      "concept_tested": "evenement_keyup_vs_keydown"
+    },
+    {
+      "id_temp": "js-evenements-010",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pour pouvoir retirer un écouteur d'événement plus tard avec removeEventListener(), que faut-il impérativement faire lors de l'ajout ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Utiliser une fonction anonyme directement dans addEventListener().", "is_correct": false },
+        { "id": "b", "text": "Passer une référence vers une fonction nommée, identique à celle utilisée pour le retrait.", "is_correct": true },
+        { "id": "c", "text": "Ajouter l'écouteur uniquement après le chargement complet de la page.", "is_correct": false },
+        { "id": "d", "text": "Utiliser exclusivement l'événement \"click\".", "is_correct": false }
+      ],
+      "correct_answer_explanation": "removeEventListener() exige exactement la même référence de fonction que celle utilisée lors de l'ajout avec addEventListener(). Si on utilise une fonction anonyme (écrite directement en ligne), il est impossible de la retirer plus tard, car chaque fonction anonyme est une entité unique en mémoire, même si son code est identique. Il faut donc déclarer la fonction séparément, lui donner un nom, et réutiliser ce même nom dans addEventListener() et removeEventListener().",
+      "wrong_answer_explanations": {
+        "a": "C'est précisément l'inverse de la bonne pratique : une fonction anonyme rend le retrait ultérieur impossible, car on ne peut plus y faire référence ailleurs dans le code.",
+        "c": "Le moment d'ajout de l'écouteur (avant ou après le chargement complet) n'a aucun rapport avec la possibilité de le retirer plus tard.",
+        "d": "Le type d'événement utilisé (\"click\", \"keydown\", etc.) n'a aucune influence sur la possibilité de retirer l'écouteur ; c'est uniquement une question de référence de fonction."
+      },
+      "memory_tip": "Pour pouvoir retirer un écouteur, donne toujours un nom à la fonction, jamais une fonction anonyme.",
+      "concept_tested": "condition_removeeventlistener_fonction_nommee"
+    },
+    {
+      "id_temp": "js-evenements-011",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque propriété ou méthode de l'objet événement à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "e.target", "right": "L'élément précis sur lequel l'événement s'est produit" },
+        { "left": "e.type", "right": "Le nom de l'événement déclenché (\"click\", \"submit\"...)" },
+        { "left": "e.preventDefault()", "right": "Annule le comportement par défaut du navigateur" },
+        { "left": "e.key", "right": "La touche précise pressée lors d'un événement clavier" }
+      ],
+      "correct_answer_explanation": "L'objet événement, automatiquement fourni à la fonction écouteur, regroupe toutes les informations utiles sur ce qui vient de se produire. target identifie l'élément concerné, type nomme l'événement lui-même, preventDefault() permet de bloquer un comportement automatique du navigateur, et key (disponible uniquement sur les événements clavier) indique précisément quelle touche a été utilisée, par exemple \"Enter\" ou \"a\".",
+      "wrong_answer_explanations": {},
+      "memory_tip": "target = qui, type = quoi, preventDefault = bloquer le réflexe du navigateur, key = quelle touche.",
+      "concept_tested": "proprietes_objet_evenement"
+    },
+    {
+      "id_temp": "js-evenements-012",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Le champ de recherche ne filtre jamais les résultats en tapant. Sur quelle ligne se trouve l'erreur la plus probable ?",
+      "code_snippet": "1: const champRecherche = document.querySelector(\"#recherche\");\n2: \n3: champRecherche.addEventListener(\"clikc\", (e) => {\n4:   console.log(e.target.value);\n5: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 contient une faute de frappe : \"clikc\" au lieu de \"click\". Mais surtout, même corrigée en \"click\", ce ne serait pas l'événement adapté pour réagir à la saisie de texte : il faudrait \"input\" ou \"keyup\", qui se déclenchent à chaque caractère tapé. Le navigateur ne reconnaît pas \"clikc\" comme un nom d'événement valide et ignore silencieusement l'instruction, donc rien ne se déclenche jamais, ni au clic ni à la saisie.",
+      "wrong_answer_explanations": {
+        "a": "La sélection du champ de recherche est syntaxiquement correcte.",
+        "c": "console.log(e.target.value) est une instruction valide pour lire la valeur saisie dans un champ, ce n'est pas la source du problème.",
+        "d": "L'accolade et la parenthèse fermantes sont correctement placées."
+      },
+      "memory_tip": "Une faute de frappe dans le nom d'un événement est ignorée silencieusement par JavaScript, sans message d'erreur.",
+      "concept_tested": "faute_frappe_nom_evenement"
+    },
+    {
+      "id_temp": "js-evenements-013",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : on peut attacher plusieurs écouteurs différents sur le même événement et le même élément avec addEventListener(), et ils s'exécuteront tous.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Contrairement à element.onclick = fonction qui ne garde qu'un seul gestionnaire actif, addEventListener() permet d'empiler plusieurs fonctions différentes sur le même événement du même élément. Lors du déclenchement de l'événement, toutes les fonctions attachées s'exécutent les unes après les autres, dans l'ordre où elles ont été ajoutées.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse confondrait le comportement d'addEventListener() avec celui de l'ancienne syntaxe onclick = fonction, qui elle ne conserve qu'un seul gestionnaire à la fois."
+      },
+      "memory_tip": "addEventListener empile sans limite ; chaque appel ajoute un écouteur de plus, sans supprimer les précédents.",
+      "concept_tested": "empilement_multiples_addeventlistener"
+    },
+    {
+      "id_temp": "js-evenements-014",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher la console au chargement de la page, avant tout clic de l'utilisateur ?",
+      "code_snippet": "function direBonjour() {\n  console.log(\"Bonjour\");\n}\n\nconst bouton = document.querySelector(\"#saluer\");\nbouton.addEventListener(\"click\", direBonjour);",
+      "choices": [
+        { "id": "a", "text": "Bonjour", "is_correct": false },
+        { "id": "b", "text": "Rien ne s'affiche tant qu'aucun clic n'a eu lieu.", "is_correct": true },
+        { "id": "c", "text": "undefined", "is_correct": false },
+        { "id": "d", "text": "Une erreur de syntaxe.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ici, direBonjour est passée sans parenthèses, donc en tant que référence de fonction, pas en tant qu'appel immédiat. addEventListener() se contente d'enregistrer cette référence pour plus tard et n'exécute rien tout de suite. Tant que l'utilisateur n'a pas cliqué sur le bouton, la console reste silencieuse ; le message \"Bonjour\" n'apparaîtra qu'au moment du clic.",
+      "wrong_answer_explanations": {
+        "a": "\"Bonjour\" ne s'affiche qu'au moment du clic, pas au chargement de la page, justement parce que la fonction est passée par référence et non appelée immédiatement.",
+        "c": "Rien n'est affiché du tout avant l'interaction, donc il n'y a pas non plus de undefined visible dans la console à ce stade.",
+        "d": "Le code est syntaxiquement valide ; passer une référence de fonction sans parenthèses à addEventListener() est exactement la bonne pratique."
+      },
+      "memory_tip": "Une fonction passée par référence (sans parenthèses) attend son moment ; elle ne s'exécute pas tout de suite.",
+      "concept_tested": "reference_fonction_sans_execution_immediate"
+    },
+    {
+      "id_temp": "js-evenements-015",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quel événement est le plus adapté pour détecter que l'utilisateur a survolé un élément avec sa souris, sans cliquer ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "\"click\"", "is_correct": false },
+        { "id": "b", "text": "\"mouseover\"", "is_correct": true },
+        { "id": "c", "text": "\"submit\"", "is_correct": false },
+        { "id": "d", "text": "\"keydown\"", "is_correct": false }
+      ],
+      "correct_answer_explanation": "\"mouseover\" se déclenche dès que le curseur de la souris entre dans la zone occupée par l'élément, sans qu'aucun clic ne soit nécessaire. C'est l'événement adapté pour des effets comme afficher une infobulle ou changer un style au survol via JavaScript (même si, pour un simple changement de style, la pseudo-classe CSS :hover suffit généralement sans JavaScript).",
+      "wrong_answer_explanations": {
+        "a": "\"click\" nécessite une action de clic effective, ce qui ne correspond pas à un simple survol sans interaction.",
+        "c": "\"submit\" concerne uniquement l'envoi d'un formulaire, sans rapport avec le survol d'un élément.",
+        "d": "\"keydown\" détecte une touche de clavier enfoncée, totalement indépendant des mouvements de la souris."
+      },
+      "memory_tip": "mouseover = la souris passe au-dessus, sans avoir besoin de cliquer.",
+      "concept_tested": "evenement_mouseover_survol"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Événement",
+      "short_definition": "Action détectée par le navigateur, comme un clic, une saisie clavier ou l'envoi d'un formulaire.",
+      "concrete_example": "Un clic sur un bouton déclenche l'événement \"click\"."
+    },
+    {
+      "term": "addEventListener",
+      "short_definition": "Méthode qui attache une fonction à exécuter lorsqu'un événement précis se produit sur un élément.",
+      "concrete_example": "bouton.addEventListener(\"click\", maFonction); exécute maFonction à chaque clic sur bouton."
+    },
+    {
+      "term": "Objet événement",
+      "short_definition": "Objet automatiquement transmis à la fonction écouteur, contenant des informations sur l'événement survenu.",
+      "concrete_example": "Dans (e) => { console.log(e.target); }, e est l'objet événement."
+    },
+    {
+      "term": "preventDefault",
+      "short_definition": "Méthode de l'objet événement qui annule le comportement par défaut du navigateur pour cet événement.",
+      "concrete_example": "e.preventDefault(); empêche le rechargement de page lors de la soumission d'un formulaire."
+    },
+    {
+      "term": "Propagation (bubbling)",
+      "short_definition": "Mécanisme par lequel un événement déclenché sur un élément remonte ensuite vers ses éléments parents.",
+      "concrete_example": "Cliquer sur un bouton dans une div déclenche aussi les écouteurs de clic attachés à cette div."
+    },
+    {
+      "term": "e.target",
+      "short_definition": "Propriété de l'objet événement qui identifie l'élément précis sur lequel l'événement s'est produit.",
+      "concrete_example": "Dans un écouteur sur une liste, e.target identifie précisément quel élément <li> a été cliqué."
+    },
+    {
+      "term": "removeEventListener",
+      "short_definition": "Méthode qui retire un écouteur précédemment ajouté, à condition d'utiliser la même référence de fonction.",
+      "concrete_example": "bouton.removeEventListener(\"click\", direBonjour); retire l'écouteur ajouté avec cette fonction nommée."
+    }
+  ]
+}

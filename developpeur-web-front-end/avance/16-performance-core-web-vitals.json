@@ -1,0 +1,366 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "Performance — Core Web Vitals",
+  "lesson": {
+    "title": "Mesurer l'expérience réelle des utilisateurs",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Les Core Web Vitals sont un ensemble de métriques définies pour mesurer objectivement la qualité de l'expérience utilisateur d'une page web : sa rapidité de chargement visuel, sa réactivité aux interactions, et sa stabilité visuelle pendant le chargement."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "LCP (Largest Contentful Paint) mesure le temps nécessaire pour afficher le plus grand élément visible de la page (souvent une image principale ou un titre important), un indicateur de la rapidité perçue du chargement principal."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "CLS (Cumulative Layout Shift) mesure les décalages visuels inattendus pendant le chargement, comme un bouton qui se déplace juste au moment où l'utilisateur allait cliquer dessus, parce qu'une image ou une publicité vient de charger au-dessus et pousse tout le contenu vers le bas, une expérience frustrante bien connue de nombreux utilisateurs."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "INP (Interaction to Next Paint) mesure la réactivité globale de la page aux interactions de l'utilisateur (clic, frappe clavier) tout au long de sa visite, remplaçant l'ancienne métrique FID (First Input Delay) qui ne mesurait que la toute première interaction."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "core-web-vitals-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que mesure précisément la métrique LCP (Largest Contentful Paint) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le nombre total d'images présentes sur la page.", "is_correct": false },
+        { "id": "b", "text": "Le temps nécessaire pour afficher le plus grand élément visible de la page à l'écran, souvent une image principale ou un gros titre.", "is_correct": true },
+        { "id": "c", "text": "Le nombre de requêtes réseau effectuées au total par la page.", "is_correct": false },
+        { "id": "d", "text": "La taille totale en octets du fichier HTML de la page.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "LCP mesure le temps écoulé entre le début du chargement de la page et le moment où le plus grand élément de contenu visible (généralement une image, une vidéo, ou un bloc de texte volumineux) devient effectivement affiché à l'écran. C'est un indicateur pertinent de la rapidité perçue par l'utilisateur pour voir le contenu principal de la page, plus représentatif que le simple temps de chargement technique global de tous les éléments.",
+      "wrong_answer_explanations": {
+        "a": "LCP ne compte jamais le nombre d'images présentes ; elle mesure un temps d'affichage précis pour l'élément le plus visuellement significatif.",
+        "c": "Le nombre de requêtes réseau est une métrique technique différente, sans rapport direct avec ce que mesure spécifiquement LCP.",
+        "d": "La taille du fichier HTML est un facteur qui peut influencer indirectement LCP, mais ce n'est pas ce que cette métrique mesure directement elle-même."
+      },
+      "memory_tip": "LCP = temps d'affichage du plus grand élément visible, un indicateur clé de la rapidité perçue du chargement principal.",
+      "concept_tested": "definition_metrique_lcp"
+    },
+    {
+      "id_temp": "core-web-vitals-002",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le nom de la métrique qui mesure les décalages visuels inattendus survenant pendant le chargement d'une page.",
+      "code_snippet": "___ (Cumulative Layout Shift) mesure la stabilité visuelle d'une page pendant son chargement.",
+      "choices": [
+        { "id": "a", "text": "LCP", "is_correct": false },
+        { "id": "b", "text": "CLS", "is_correct": true },
+        { "id": "c", "text": "INP", "is_correct": false },
+        { "id": "d", "text": "TTI", "is_correct": false }
+      ],
+      "correct_answer_explanation": "CLS (Cumulative Layout Shift) quantifie l'ampleur cumulée des décalages visuels imprévus qui surviennent pendant le chargement d'une page, comme un bouton qui se déplace parce qu'une image sans dimensions réservées vient de se charger juste au-dessus. Un score CLS faible signifie une page visuellement stable, sans surprise désagréable pour l'utilisateur pendant qu'il consulte ou interagit avec la page.",
+      "wrong_answer_explanations": {
+        "a": "LCP mesure le temps d'affichage du plus grand élément visible, pas la stabilité visuelle ou les décalages de mise en page.",
+        "c": "INP mesure la réactivité aux interactions de l'utilisateur, pas la stabilité visuelle pendant le chargement.",
+        "d": "TTI (Time to Interactive) mesure le moment où la page devient pleinement interactive, un concept lié mais différent de la stabilité visuelle mesurée par CLS."
+      },
+      "memory_tip": "CLS mesure les décalages visuels inattendus ; un score faible signifie une page stable, sans éléments qui bougent de façon surprenante.",
+      "concept_tested": "definition_metrique_cls"
+    },
+    {
+      "id_temp": "core-web-vitals-003",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : INP (Interaction to Next Paint) mesure la réactivité de la page tout au long de la visite de l'utilisateur, pas seulement lors de sa toute première interaction.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Contrairement à l'ancienne métrique FID (First Input Delay), qui ne mesurait que la latence de la toute première interaction de l'utilisateur avec la page, INP observe l'ensemble des interactions survenues pendant toute la durée de la visite, retenant généralement la plus lente d'entre elles comme représentative de l'expérience globale ressentie par l'utilisateur en matière de réactivité.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait précisément l'amélioration apportée par INP par rapport à l'ancienne métrique FID, qui elle se limitait à la première interaction seulement."
+      },
+      "memory_tip": "INP a remplacé FID en évaluant la réactivité sur l'ensemble de la visite, pas seulement lors de la toute première interaction de l'utilisateur.",
+      "concept_tested": "inp_evalue_toute_la_visite_pas_seulement_premiere_interaction"
+    },
+    {
+      "id_temp": "core-web-vitals-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette page obtient un mauvais score CLS à cause d'un décalage visuel notable au chargement. Sur quelle ligne se trouve la cause la plus probable ?",
+      "code_snippet": "1: <article>\n2:   <h1>Titre de l'article</h1>\n3:   <img src=\"photo-principale.jpg\" alt=\"Photo de l'article\">\n4:   <p>Texte de l'article...</p>\n5: </article>",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 3 : l'image ne précise aucune dimension (width et height), donc l'espace qu'elle occupera n'est pas réservé avant son chargement complet, provoquant un décalage du contenu suivant.", "is_correct": true },
+        { "id": "c", "text": "Ligne 2", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans attributs width et height (ou une propriété CSS aspect-ratio équivalente), le navigateur ne connaît pas à l'avance l'espace que l'image va occuper une fois chargée. Il affiche donc initialement le paragraphe juste en dessous, avant de repousser brutalement ce contenu vers le bas dès que l'image finit de charger et prend sa place réelle, provoquant un décalage visuel notable (mauvais CLS). Ajouter width=\"800\" height=\"600\" (ou les valeurs réelles de l'image) permet au navigateur de réserver l'espace correct dès le départ, avant même le chargement complet de l'image.",
+      "wrong_answer_explanations": {
+        "a": "L'ouverture de la balise <article> ne pose aucun problème de stabilité visuelle.",
+        "c": "Le titre <h1> est un élément textuel simple, sans dimension variable selon un chargement asynchrone, il ne cause pas ce type de décalage.",
+        "d": "Le paragraphe de texte n'est pas la cause du décalage ; il en est plutôt la victime, repoussé par l'image qui charge après lui sans espace réservé."
+      },
+      "memory_tip": "Toujours préciser width et height (ou aspect-ratio) sur une image pour réserver son espace avant chargement, évitant un mauvais score CLS.",
+      "concept_tested": "cause_cls_image_sans_dimensions"
+    },
+    {
+      "id_temp": "core-web-vitals-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque métrique Core Web Vitals à ce qu'elle mesure.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "LCP (Largest Contentful Paint)", "right": "Rapidité d'affichage du plus grand élément visible" },
+        { "left": "CLS (Cumulative Layout Shift)", "right": "Stabilité visuelle, absence de décalages inattendus" },
+        { "left": "INP (Interaction to Next Paint)", "right": "Réactivité de la page aux interactions tout au long de la visite" },
+        { "left": "FID (First Input Delay, ancienne métrique)", "right": "Réactivité mesurée uniquement lors de la toute première interaction" }
+      ],
+      "correct_answer_explanation": "Ces quatre métriques (les trois Core Web Vitals actuelles plus l'ancienne FID qu'elles ont progressivement remplacée ou complétée) couvrent ensemble les trois dimensions essentielles de l'expérience utilisateur perçue : la rapidité de chargement visuel, la stabilité de l'affichage, et la réactivité aux interactions. Optimiser un site pour ces métriques revient à optimiser directement l'expérience concrète vécue par les visiteurs, plutôt que des mesures techniques plus abstraites et moins représentatives du ressenti réel.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "LCP = rapidité visuelle, CLS = stabilité, INP = réactivité globale (FID ne couvrait que la première interaction).",
+      "concept_tested": "correspondance_metriques_core_web_vitals"
+    },
+    {
+      "id_temp": "core-web-vitals-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Une page charge une bannière publicitaire volumineuse en haut de page, plusieurs secondes après le reste du contenu, poussant tout le texte déjà lu par l'utilisateur vers le bas. Quel impact cela a-t-il sur les Core Web Vitals de cette page ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Cela dégrade principalement le score CLS, à cause du décalage visuel inattendu subi par le contenu déjà affiché et potentiellement déjà lu par l'utilisateur.", "is_correct": true },
+        { "id": "b", "text": "Cela n'a aucun impact sur les Core Web Vitals, ceux-ci ne concernant que le chargement initial de la page.", "is_correct": false },
+        { "id": "c", "text": "Cela améliore le score LCP, car un élément supplémentaire vient d'être ajouté à la page.", "is_correct": false },
+        { "id": "d", "text": "Cela affecte uniquement le temps de chargement du serveur, sans lien avec l'expérience visuelle de l'utilisateur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ce scénario est exactement le cas d'usage typique mesuré par CLS : un élément qui apparaît tardivement et pousse le contenu déjà affiché (et potentiellement déjà en cours de lecture par l'utilisateur) provoque un décalage visuel inattendu et frustrant, exactement ce que cette métrique cherche à quantifier et à pénaliser. Pour éviter cela, il faudrait réserver à l'avance l'espace destiné à cette bannière, même avant son chargement effectif.",
+      "wrong_answer_explanations": {
+        "b": "Les Core Web Vitals, et CLS en particulier, prennent bien en compte les décalages survenant à tout moment du cycle de vie de la page, pas seulement lors du tout premier chargement initial.",
+        "c": "LCP concerne le temps d'affichage du plus grand élément, pas le nombre d'éléments présents sur la page ; l'ajout tardif d'une bannière n'améliore jamais ce score, il pourrait même le dégrader si cette bannière devient l'élément le plus grand affiché tardivement.",
+        "d": "L'impact concerne directement l'expérience visuelle perçue par l'utilisateur, mesurée par CLS, pas une métrique de performance serveur distincte."
+      },
+      "memory_tip": "Un élément qui apparaît tardivement et repousse le contenu déjà affiché dégrade systématiquement le score CLS de la page.",
+      "concept_tested": "impact_element_tardif_sur_cls"
+    },
+    {
+      "id_temp": "core-web-vitals-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi charger une police de caractères personnalisée peut-il indirectement affecter le score CLS d'une page ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les polices personnalisées sont techniquement incompatibles avec la mesure du CLS, qui les ignore systématiquement.", "is_correct": false },
+        { "id": "b", "text": "Charger une police personnalisée bloque définitivement l'affichage de toute la page tant qu'elle n'est pas chargée.", "is_correct": false },
+        { "id": "c", "text": "Les polices personnalisées n'ont jamais aucun impact sur le rendu visuel d'une page.", "is_correct": false },
+        { "id": "d", "text": "Si la police personnalisée a des dimensions de caractères différentes de la police de repli affichée initialement, le texte peut changer de taille une fois la police chargée, provoquant un décalage de tout le contenu qui suit.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Avant qu'une police personnalisée ne soit complètement chargée, le navigateur affiche généralement le texte avec une police de repli (souvent une police système par défaut). Si cette police de repli a des dimensions de caractères sensiblement différentes de la police personnalisée finale (largeur, hauteur de ligne), le texte peut changer visuellement de taille une fois le chargement terminé, ce qui repousse le reste du contenu de la page et génère un décalage de mise en page comptabilisé dans le score CLS.",
+      "wrong_answer_explanations": {
+        "a": "CLS prend en compte tout décalage visuel réel de la page, y compris ceux causés indirectement par un changement de police, sans exception particulière pour ce cas.",
+        "b": "Le comportement par défaut varie selon la configuration (comme la propriété CSS font-display), mais une police personnalisée ne bloque pas systématiquement tout l'affichage de la page ; c'est justement pour éviter cela que des stratégies de repli existent.",
+        "c": "Une police personnalisée a bel et bien un impact visuel réel et direct sur le rendu du texte, notamment sur ses dimensions, ce qui peut justement provoquer ce type de décalage."
+      },
+      "memory_tip": "Un changement de police après chargement peut modifier les dimensions du texte, provoquant un décalage de mise en page comptabilisé dans le score CLS.",
+      "concept_tested": "impact_chargement_police_sur_cls"
+    },
+    {
+      "id_temp": "core-web-vitals-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces bonnes pratiques dans un ordre logique de priorité pour améliorer le LCP d'une page dont l'image principale se charge lentement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Identifier précisément quel élément de la page constitue le LCP actuel (souvent via les outils de développement du navigateur)." },
+        { "id": "b", "text": "Optimiser le poids de cette image (compression, format moderne comme WebP)." },
+        { "id": "c", "text": "Précharger cette image prioritaire avec <link rel=\"preload\">, pour qu'elle commence à charger le plus tôt possible." },
+        { "id": "d", "text": "Mesurer à nouveau le LCP pour vérifier l'amélioration effective obtenue." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "L'optimisation de performance suit une démarche méthodique : on identifie d'abord précisément quel élément est responsable du LCP mesuré, avant de chercher à l'optimiser à l'aveugle. On réduit ensuite son poids (souvent la cause principale d'un LCP lent). On peut aussi accélérer son chargement en le priorisant explicitement avec preload. Enfin, on mesure à nouveau pour confirmer objectivement que l'optimisation a bien eu l'effet recherché, plutôt que de supposer une amélioration sans la vérifier concrètement.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Toute optimisation de performance suit une démarche : identifier, optimiser, puis mesurer à nouveau pour confirmer l'amélioration réelle obtenue.",
+      "concept_tested": "demarche_optimisation_lcp"
+    },
+    {
+      "id_temp": "core-web-vitals-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète l'attribut de balise <link> qui indique au navigateur de charger une ressource en priorité, avant qu'elle ne soit découverte naturellement dans le HTML.",
+      "code_snippet": "<link rel=\"___\" href=\"image-principale.jpg\" as=\"image\">",
+      "choices": [
+        { "id": "a", "text": "prefetch", "is_correct": false },
+        { "id": "b", "text": "important", "is_correct": false },
+        { "id": "c", "text": "preload", "is_correct": true },
+        { "id": "d", "text": "priority", "is_correct": false }
+      ],
+      "correct_answer_explanation": "rel=\"preload\" indique au navigateur de commencer à charger cette ressource avec une priorité élevée, dès que possible, sans attendre que le parseur HTML ne la découvre naturellement à sa position habituelle dans le document. C'est une technique couramment utilisée pour accélérer le chargement de l'élément responsable du LCP, comme une image principale critique pour l'affichage initial de la page.",
+      "wrong_answer_explanations": {
+        "a": "prefetch indique plutôt de charger une ressource à faible priorité, probablement utile pour une navigation future (comme la page suivante), pas pour accélérer un élément critique de la page actuelle.",
+        "b": "important n'est pas une valeur reconnue pour cet attribut ; ce mot est plutôt associé à la règle CSS !important, un concept totalement différent.",
+        "d": "priority n'est pas une valeur valide pour l'attribut rel d'une balise <link>."
+      },
+      "memory_tip": "preload charge une ressource en priorité élevée pour la page actuelle ; prefetch charge à faible priorité pour une navigation future probable.",
+      "concept_tested": "attribut_rel_preload"
+    },
+    {
+      "id_temp": "core-web-vitals-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : réserver un espace fixe (via CSS) pour une publicité ou un widget chargé dynamiquement, même avant qu'il ne soit réellement chargé, permet de réduire le score CLS.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. En définissant à l'avance une taille fixe (via width, height, ou min-height en CSS) pour l'emplacement destiné à un contenu chargé dynamiquement plus tard, le navigateur réserve cet espace dès le rendu initial de la page. Quand le contenu réel se charge ensuite, il occupe simplement cet espace déjà prévu, sans provoquer de décalage du reste de la mise en page, ce qui améliore directement le score CLS.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une technique standard et largement recommandée pour prévenir les décalages de mise en page causés par du contenu chargé dynamiquement après le rendu initial."
+      },
+      "memory_tip": "Réserver un espace fixe pour un contenu chargé dynamiquement plus tard évite un décalage lors de son apparition, améliorant le score CLS.",
+      "concept_tested": "reservation_espace_prevention_cls"
+    },
+    {
+      "id_temp": "core-web-vitals-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi un long script JavaScript synchrone exécuté au chargement de la page peut-il dégrader le score INP, même bien après le chargement initial ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "INP ne mesure jamais l'impact du JavaScript, uniquement celui du CSS et des images.", "is_correct": false },
+        { "id": "b", "text": "Un script qui occupe longtemps le thread principal retarde le traitement de toute interaction utilisateur qui surviendrait pendant cette période, augmentant la latence mesurée par INP.", "is_correct": true },
+        { "id": "c", "text": "Un script long exécuté au chargement n'a plus aucun effet une fois la page complètement affichée.", "is_correct": false },
+        { "id": "d", "text": "INP se calcule uniquement à partir du poids total en octets des fichiers JavaScript chargés.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Tant que le thread principal est occupé à exécuter du code JavaScript (même dans le cadre d'une initialisation au chargement), il ne peut traiter aucune interaction utilisateur qui surviendrait pendant ce laps de temps, comme un clic sur un bouton. Cela augmente le délai de réponse mesuré, dégradant potentiellement le score INP, même si l'utilisateur interagit avec la page relativement tôt après son affichage visuelle initiale, tant que ce script continue de bloquer le thread.",
+      "wrong_answer_explanations": {
+        "a": "INP mesure précisément l'impact du JavaScript sur la réactivité de la page, puisque c'est généralement l'exécution de scripts qui occupe le thread principal et retarde le traitement des interactions.",
+        "c": "Si ce script long continue de s'exécuter (ou si d'autres scripts continuent de s'exécuter après lui) au moment où l'utilisateur tente d'interagir, son effet reste tout à fait présent et mesurable sur cette interaction précise.",
+        "d": "INP mesure un temps de latence réel entre une interaction et la réponse visuelle suivante, pas simplement le poids en octets des fichiers JavaScript chargés."
+      },
+      "memory_tip": "Tout code JavaScript qui occupe longtemps le thread principal retarde le traitement des interactions utilisateur, dégradant potentiellement le score INP.",
+      "concept_tested": "impact_javascript_long_sur_inp"
+    },
+    {
+      "id_temp": "core-web-vitals-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un développeur découpe une fonction de traitement très longue en plusieurs petites tâches, exécutées successivement via plusieurs appels à setTimeout(fonction, 0). Quel est l'effet probable sur la réactivité de la page pendant ce traitement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Aucune différence, car setTimeout(fonction, 0) exécute toujours instantanément sans jamais libérer le thread.", "is_correct": false },
+        { "id": "b", "text": "Cela ralentit fortement le traitement global, sans aucun bénéfice sur la réactivité de l'interface.", "is_correct": false },
+        { "id": "c", "text": "Cette technique n'a aucun effet, car JavaScript ignore systématiquement les délais inférieurs à une seconde.", "is_correct": false },
+        { "id": "d", "text": "Le découpage en petites tâches permet au thread principal de traiter d'éventuelles interactions utilisateur entre chaque tâche, améliorant la réactivité perçue par rapport à un seul bloc continu ininterrompu.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "En découpant un traitement long en plusieurs tâches plus courtes, chacune programmée via setTimeout, le thread principal a l'opportunité de traiter d'autres tâches en attente (comme une interaction utilisateur) entre chaque petit morceau, plutôt que de rester bloqué en continu par un seul bloc de calcul ininterrompu. Cela améliore la réactivité perçue de l'interface, même si le temps total du traitement complet reste globalement similaire, voire légèrement plus long à cause de la légère surcharge de cette découpe.",
+      "wrong_answer_explanations": {
+        "a": "Même avec un délai de 0 milliseconde, setTimeout place la tâche dans la file d'attente des tâches asynchrones, permettant au navigateur de traiter d'autres événements en attente avant de reprendre l'exécution du code découpé.",
+        "b": "Le bénéfice réel de cette technique est justement d'améliorer la réactivité perçue de l'interface, en échange d'une possible très légère augmentation du temps total du traitement, un compromis souvent avantageux pour l'expérience utilisateur.",
+        "c": "JavaScript exécute parfaitement des délais de toute durée, y compris très courts comme 0 milliseconde ; il n'existe aucune ignorance systématique de ce type."
+      },
+      "memory_tip": "Découper un long traitement en petites tâches via setTimeout permet au thread principal de rester réactif aux interactions entre chaque morceau.",
+      "concept_tested": "decoupage_taches_amelioration_reactivite_inp"
+    },
+    {
+      "id_temp": "core-web-vitals-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi les Core Web Vitals sont-ils devenus un facteur pris en compte par les moteurs de recherche pour le classement des pages ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'ils mesurent uniquement la quantité de mots-clés présents dans le contenu de la page.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'ils sont directement liés au prix payé pour l'hébergement du site web.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'ils reflètent objectivement des aspects concrets de l'expérience utilisateur réelle (rapidité perçue, stabilité, réactivité), des critères jugés pertinents pour évaluer la qualité globale d'une page web.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'ils garantissent l'absence totale de fautes d'orthographe dans le contenu de la page.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les Core Web Vitals ont été conçus précisément pour quantifier objectivement des aspects concrets et mesurables de l'expérience utilisateur, historiquement difficiles à évaluer de façon standardisée. Un site rapide, stable visuellement, et réactif offre une meilleure expérience à ses visiteurs, un critère de qualité que les moteurs de recherche cherchent à valoriser, en complément d'autres facteurs plus traditionnels comme la pertinence du contenu par rapport à une recherche donnée.",
+      "wrong_answer_explanations": {
+        "a": "Les Core Web Vitals ne mesurent absolument aucun aspect lié au contenu textuel ou aux mots-clés d'une page ; ils se concentrent exclusivement sur des aspects de performance et d'expérience utilisateur technique.",
+        "b": "Ces métriques sont entièrement indépendantes du coût ou du type d'hébergement choisi pour un site ; elles mesurent le résultat concret perçu par l'utilisateur final, peu importe l'infrastructure sous-jacente.",
+        "d": "Les Core Web Vitals n'ont aucun rapport avec la qualité orthographique ou rédactionnelle du contenu d'une page ; ce sont des métriques purement techniques de performance et d'expérience visuelle."
+      },
+      "memory_tip": "Les Core Web Vitals quantifient objectivement l'expérience utilisateur réelle, un critère de qualité pertinent au-delà du seul contenu textuel d'une page.",
+      "concept_tested": "raison_core_web_vitals_facteur_referencement"
+    },
+    {
+      "id_temp": "core-web-vitals-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque bonne pratique d'optimisation à la métrique Core Web Vitals qu'elle améliore principalement.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Ajouter width et height sur toutes les images", "right": "CLS" },
+        { "left": "Précharger l'image principale avec <link rel=\"preload\">", "right": "LCP" },
+        { "left": "Découper un long traitement JavaScript en petites tâches", "right": "INP" },
+        { "left": "Réserver un espace fixe pour un contenu chargé dynamiquement (publicité, widget)", "right": "CLS" }
+      ],
+      "correct_answer_explanation": "Chaque bonne pratique cible une métrique précise selon le problème qu'elle résout concrètement. Réserver l'espace des images et des contenus dynamiques stabilise visuellement la page (CLS). Précharger l'élément principal accélère son affichage (LCP). Découper le JavaScript long libère régulièrement le thread principal pour les interactions (INP). Combiner ces pratiques ensemble optimise globalement l'expérience mesurée par les trois métriques principales des Core Web Vitals.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chaque optimisation cible une métrique précise ; les combiner ensemble améliore globalement l'ensemble des Core Web Vitals d'une page.",
+      "concept_tested": "synthese_bonnes_pratiques_par_metrique"
+    },
+    {
+      "id_temp": "core-web-vitals-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette page obtient un mauvais score LCP, l'image principale prenant plusieurs secondes à s'afficher. Sur quelle ligne se trouve la cause la plus probable de cette lenteur ?",
+      "code_snippet": "1: <head>\n2:   <link rel=\"stylesheet\" href=\"style.css\">\n3: </head>\n4: <body>\n5:   <img src=\"photo-principale.jpg\" alt=\"Photo principale\" loading=\"lazy\">\n6: </body>",
+      "choices": [
+        { "id": "a", "text": "Ligne 5 : l'attribut loading=\"lazy\" retarde volontairement le chargement de cette image, ce qui est contre-productif si elle constitue justement le plus grand élément visible immédiatement à l'écran (le LCP).", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 1", "is_correct": false },
+        { "id": "d", "text": "Ligne 3", "is_correct": false }
+      ],
+      "correct_answer_explanation": "loading=\"lazy\" retarde intentionnellement le chargement d'une image jusqu'à ce qu'elle approche de la zone visible pendant le défilement, une technique excellente pour des images situées plus bas dans la page, hors de la zone visible initiale. Mais appliquée ici à l'image principale, immédiatement visible dès le chargement de la page (probablement l'élément responsable du LCP), cet attribut retarde inutilement et de façon contre-productive son affichage, dégradant le score LCP au lieu de l'améliorer. Il faudrait retirer loading=\"lazy\" sur cette image précise, et éventuellement la précharger avec <link rel=\"preload\"> pour accélérer encore son affichage.",
+      "wrong_answer_explanations": {
+        "b": "Le chargement d'une feuille de style CSS est une pratique normale et nécessaire, sans lien direct avec ce problème spécifique de lazy loading mal appliqué.",
+        "c": "L'ouverture de la section <head> est correcte et standard.",
+        "d": "La fermeture de <head> et l'ouverture de <body> sont correctement structurées."
+      },
+      "memory_tip": "Ne jamais appliquer loading=\"lazy\" sur l'image principale visible dès le chargement (probable élément du LCP) ; réserver cette technique aux images hors champ initial.",
+      "concept_tested": "erreur_lazy_loading_sur_image_lcp"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Core Web Vitals",
+      "short_definition": "Ensemble de métriques mesurant objectivement la qualité de l'expérience utilisateur d'une page web.",
+      "concrete_example": "LCP, CLS et INP sont les trois métriques principales des Core Web Vitals actuelles."
+    },
+    {
+      "term": "LCP (Largest Contentful Paint)",
+      "short_definition": "Métrique mesurant le temps d'affichage du plus grand élément visible de la page.",
+      "concrete_example": "Précharger l'image principale d'une page améliore généralement son score LCP."
+    },
+    {
+      "term": "CLS (Cumulative Layout Shift)",
+      "short_definition": "Métrique mesurant les décalages visuels inattendus survenant pendant le chargement d'une page.",
+      "concrete_example": "Une image sans width ni height provoque souvent un décalage visuel, dégradant le score CLS."
+    },
+    {
+      "term": "INP (Interaction to Next Paint)",
+      "short_definition": "Métrique mesurant la réactivité de la page aux interactions utilisateur, tout au long de la visite.",
+      "concrete_example": "Un long script bloquant le thread principal peut dégrader le score INP d'une page."
+    },
+    {
+      "term": "rel=\"preload\"",
+      "short_definition": "Attribut de balise <link> qui charge une ressource en priorité élevée, avant sa découverte naturelle dans le HTML.",
+      "concrete_example": "<link rel=\"preload\" href=\"image.jpg\" as=\"image\"> accélère le chargement d'une image critique."
+    },
+    {
+      "term": "loading=\"lazy\"",
+      "short_definition": "Attribut qui différe le chargement d'une image jusqu'à son approche de la zone visible, à ne pas utiliser sur l'élément LCP.",
+      "concrete_example": "Une image en bas de page bénéficie de loading=\"lazy\", contrairement à l'image principale visible immédiatement."
+    },
+    {
+      "term": "FID (First Input Delay)",
+      "short_definition": "Ancienne métrique mesurant uniquement la latence de la toute première interaction, remplacée par INP.",
+      "concrete_example": "INP a remplacé FID pour évaluer la réactivité sur l'ensemble de la visite, pas seulement au premier clic."
+    }
+  ]
+}

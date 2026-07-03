@@ -1,0 +1,370 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "JavaScript — Tableaux et méthodes",
+  "lesson": {
+    "title": "Manipuler des collections de données",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un tableau (array) est une liste ordonnée de valeurs, créée avec des crochets : const fruits = [\"pomme\", \"banane\", \"cerise\"]. Chaque valeur a une position (un index) qui commence à 0, pas à 1."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Pense à un tableau comme à un immeuble avec des boîtes aux lettres numérotées à partir de 0. fruits[0] ouvre la première boîte, fruits[1] la deuxième, et ainsi de suite. La propriété length te dit combien de boîtes existent au total."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Les méthodes de modification changent le tableau d'origine : push() ajoute un élément à la fin, pop() retire le dernier élément. Les méthodes de transformation comme map() et filter() ne modifient pas le tableau original, elles en créent un nouveau."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "map() transforme chaque élément et renvoie un nouveau tableau de même taille. filter() garde uniquement les éléments qui respectent une condition et renvoie un tableau potentiellement plus court. forEach() exécute une action sur chaque élément sans rien renvoyer."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-tableaux-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quel est l'index du premier élément d'un tableau en JavaScript ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "1", "is_correct": false },
+        { "id": "b", "text": "0", "is_correct": true },
+        { "id": "c", "text": "-1", "is_correct": false },
+        { "id": "d", "text": "Cela dépend du tableau.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En JavaScript, comme dans la plupart des langages de programmation, les tableaux sont indexés à partir de 0. Le premier élément se trouve donc à l'index 0, le deuxième à l'index 1, et ainsi de suite. Pour un tableau de longueur n, le dernier élément valide se trouve toujours à l'index n - 1.",
+      "wrong_answer_explanations": {
+        "a": "Compter à partir de 1 est une habitude naturelle issue du langage courant, mais ce n'est pas la convention utilisée par JavaScript ni la plupart des langages de programmation.",
+        "c": "-1 n'est pas un index valide pour accéder à un élément classique ; il est parfois utilisé dans certaines méthodes pour signaler une absence de résultat, mais jamais comme position du premier élément.",
+        "d": "L'indexation à partir de 0 est une règle fixe et universelle pour tous les tableaux JavaScript, sans exception."
+      },
+      "memory_tip": "Les tableaux commencent toujours à l'index 0, jamais à 1.",
+      "concept_tested": "indexation_tableau_depuis_zero"
+    },
+    {
+      "id_temp": "js-tableaux-002",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const fruits = [\"pomme\", \"banane\", \"cerise\"];\nconsole.log(fruits.length);",
+      "choices": [
+        { "id": "a", "text": "2", "is_correct": false },
+        { "id": "b", "text": "3", "is_correct": true },
+        { "id": "c", "text": "\"cerise\"", "is_correct": false },
+        { "id": "d", "text": "undefined", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La propriété length renvoie le nombre total d'éléments présents dans le tableau. Ici, le tableau contient trois éléments (\"pomme\", \"banane\", \"cerise\"), donc fruits.length vaut 3. C'est une propriété, pas une méthode : on l'utilise sans parenthèses, contrairement à push() ou map().",
+      "wrong_answer_explanations": {
+        "a": "2 correspondrait à l'index du dernier élément (fruits[2]), pas au nombre total d'éléments. Ne pas confondre length et le dernier index valide.",
+        "c": "length renvoie toujours un nombre, jamais la valeur d'un élément du tableau.",
+        "d": "length est toujours définie pour un tableau, même vide (où elle vaudrait 0). Elle n'est jamais undefined sur un tableau valide."
+      },
+      "memory_tip": "length = nombre total d'éléments. Le dernier index valide est toujours length - 1.",
+      "concept_tested": "propriete_length_tableau"
+    },
+    {
+      "id_temp": "js-tableaux-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la méthode qui ajoute un élément à la fin du tableau.",
+      "code_snippet": "const taches = [\"acheter du pain\"];\ntaches.___(\"appeler le médecin\");",
+      "choices": [
+        { "id": "a", "text": "push", "is_correct": true },
+        { "id": "b", "text": "add", "is_correct": false },
+        { "id": "c", "text": "append", "is_correct": false },
+        { "id": "d", "text": "insert", "is_correct": false }
+      ],
+      "correct_answer_explanation": "push() ajoute un ou plusieurs éléments à la fin du tableau et modifie directement le tableau d'origine. Après cet appel, taches contient deux éléments : \"acheter du pain\" et \"appeler le médecin\". C'est l'une des méthodes les plus utilisées pour construire un tableau progressivement.",
+      "wrong_answer_explanations": {
+        "b": "add n'est pas une méthode reconnue sur les tableaux JavaScript ; elle existe en revanche sur d'autres structures comme Set ou Map.",
+        "c": "append existe comme méthode sur des éléments du DOM (pour ajouter un nœud enfant), pas sur les tableaux JavaScript classiques.",
+        "d": "insert n'est pas une méthode de tableau en JavaScript standard. Pour insérer à une position précise, on utilise splice()."
+      },
+      "memory_tip": "push = pousser un élément à la fin de la pile, comme empiler une nouvelle assiette.",
+      "concept_tested": "methode_push_ajout_fin"
+    },
+    {
+      "id_temp": "js-tableaux-004",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la méthode map() modifie le tableau d'origine au lieu d'en créer un nouveau.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. map() ne touche jamais au tableau original : elle crée et renvoie un tout nouveau tableau contenant le résultat de la transformation appliquée à chaque élément. Le tableau de départ reste totalement intact après l'appel. C'est une différence essentielle avec des méthodes comme push() ou splice(), qui elles modifient le tableau original.",
+      "wrong_answer_explanations": {
+        "a": "Cette confusion vient du fait que certaines méthodes de tableau modifient l'original (push, pop, splice), mais map() ne fait jamais partie de cette catégorie : elle est dite « non mutante »."
+      },
+      "memory_tip": "map() transforme et renvoie du neuf, sans toucher à l'original. C'est une photocopie modifiée, pas l'original raturé.",
+      "concept_tested": "map_ne_modifie_pas_original"
+    },
+    {
+      "id_temp": "js-tableaux-005",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const nombres = [1, 2, 3, 4];\nconst doubles = nombres.map(n => n * 2);\nconsole.log(doubles);",
+      "choices": [
+        { "id": "a", "text": "[1, 2, 3, 4]", "is_correct": false },
+        { "id": "b", "text": "[2, 4, 6, 8]", "is_correct": true },
+        { "id": "c", "text": "8", "is_correct": false },
+        { "id": "d", "text": "undefined", "is_correct": false }
+      ],
+      "correct_answer_explanation": "map() applique la fonction n => n * 2 à chaque élément du tableau nombres et construit un nouveau tableau avec les résultats, dans le même ordre. 1 devient 2, 2 devient 4, 3 devient 6, et 4 devient 8. Le résultat final est donc [2, 4, 6, 8], stocké dans doubles, tandis que nombres reste inchangé.",
+      "wrong_answer_explanations": {
+        "a": "Ce résultat correspondrait au tableau original non transformé ; mais map() applique bien la transformation demandée et renvoie un tableau différent.",
+        "c": "8 est seulement le dernier élément transformé, pas le tableau entier renvoyé par map().",
+        "d": "map() renvoie toujours un tableau (même vide si la source est vide), jamais undefined."
+      },
+      "memory_tip": "map() transforme chaque élément un par un et garde la même longueur de tableau.",
+      "concept_tested": "fonctionnement_map_transformation"
+    },
+    {
+      "id_temp": "js-tableaux-006",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Ce code ne filtre pas correctement les nombres pairs. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: const nombres = [1, 2, 3, 4, 5, 6];\n2: const pairs = nombres.filter(n => {\n3:   n % 2 = 0;\n4: });\n5: console.log(pairs);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": true },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 utilise un seul signe égal (=), qui est une assignation, au lieu d'une comparaison (===). De plus, le résultat n'est jamais retourné avec return. filter() s'attend à recevoir true ou false pour chaque élément afin de décider s'il le garde. Sans return et avec une syntaxe d'assignation invalide ici (n % 2 ne peut pas recevoir une valeur), le code provoque en réalité une erreur d'exécution. Il fallait écrire return n % 2 === 0;.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration du tableau nombres est syntaxiquement correcte.",
+        "b": "L'appel à filter() avec une fonction fléchée à accolades est une syntaxe valide en soi ; le problème vient du contenu du corps de la fonction.",
+        "d": "console.log(pairs) est correct ; il ne fait qu'afficher la variable, ce n'est pas la source de l'erreur."
+      },
+      "memory_tip": "Avec des accolades sur une arrow function, n'oublie jamais le return, et utilise === pour comparer, jamais =.",
+      "concept_tested": "erreur_filter_sans_return_et_egalite"
+    },
+    {
+      "id_temp": "js-tableaux-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence principale entre forEach() et map() ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "forEach() ne renvoie rien (undefined), map() renvoie un nouveau tableau transformé.", "is_correct": true },
+        { "id": "b", "text": "forEach() modifie le tableau original, map() ne le modifie jamais.", "is_correct": false },
+        { "id": "c", "text": "forEach() ne fonctionne qu'avec des nombres, map() avec tous les types.", "is_correct": false },
+        { "id": "d", "text": "Il n'y a aucune différence, ce sont deux noms pour la même méthode.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "forEach() exécute une fonction sur chaque élément du tableau, généralement pour produire un effet de bord (comme un affichage), mais elle renvoie toujours undefined : on ne peut pas récupérer de résultat construit. map(), elle, construit et renvoie un nouveau tableau contenant le résultat de la transformation appliquée à chaque élément. On utilise donc map() quand on veut un tableau transformé en sortie, et forEach() quand on veut juste exécuter une action sans rien récupérer.",
+      "wrong_answer_explanations": {
+        "b": "Aucune des deux méthodes ne modifie le tableau original par défaut. La différence porte sur leur valeur de retour, pas sur la mutation du tableau de départ.",
+        "c": "Les deux méthodes fonctionnent avec des tableaux contenant n'importe quel type de valeur (nombres, chaînes, objets...), sans restriction.",
+        "d": "Ce sont deux méthodes bien distinctes avec des comportements et des usages différents, malgré une syntaxe d'appel similaire."
+      },
+      "memory_tip": "forEach() agit sans rien renvoyer. map() transforme et renvoie un nouveau tableau.",
+      "concept_tested": "difference_foreach_vs_map"
+    },
+    {
+      "id_temp": "js-tableaux-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces lignes dans l'ordre pour filtrer les nombres supérieurs à 10, puis afficher le résultat.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "console.log(grands);" },
+        { "id": "b", "text": "const nombres = [5, 12, 8, 20, 3];" },
+        { "id": "c", "text": "const grands = nombres.filter(n => n > 10);" }
+      ],
+      "correct_order": ["b", "c", "a"],
+      "correct_answer_explanation": "On commence par créer le tableau source nombres. Ensuite, on applique filter() avec une condition (n > 10) pour générer un nouveau tableau ne contenant que les éléments qui respectent cette condition, ici 12 et 20. Enfin, on affiche le résultat de cette opération. L'ordre logique est toujours : créer la donnée source, la transformer, puis exploiter le résultat.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "On ne peut filtrer un tableau qu'une fois qu'il existe, et on ne peut afficher un résultat qu'une fois qu'il est calculé.",
+      "concept_tested": "ordre_creation_filtre_affichage"
+    },
+    {
+      "id_temp": "js-tableaux-009",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque méthode de tableau à son effet.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "push()", "right": "Ajoute un élément à la fin et modifie le tableau original" },
+        { "left": "pop()", "right": "Retire le dernier élément et modifie le tableau original" },
+        { "left": "map()", "right": "Transforme chaque élément et renvoie un nouveau tableau" },
+        { "left": "filter()", "right": "Garde seulement les éléments qui respectent une condition" },
+        { "left": "find()", "right": "Renvoie le premier élément qui respecte une condition, ou undefined" }
+      ],
+      "correct_answer_explanation": "Ces cinq méthodes couvrent les opérations les plus fréquentes sur les tableaux. push() et pop() modifient directement le tableau original (méthodes mutantes), tandis que map(), filter() et find() ne le modifient jamais (méthodes non mutantes), elles produisent un résultat séparé. find() se distingue en renvoyant un seul élément (pas un tableau), le premier qui correspond, ou undefined si aucun ne correspond.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "push/pop changent l'original. map/filter/find créent quelque chose de nouveau sans y toucher.",
+      "concept_tested": "correspondance_methodes_tableau_courantes"
+    },
+    {
+      "id_temp": "js-tableaux-010",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const utilisateurs = [\n  { nom: \"Lina\", age: 17 },\n  { nom: \"Sam\", age: 22 }\n];\n\nconst majeur = utilisateurs.find(u => u.age >= 18);\nconsole.log(majeur.nom);",
+      "choices": [
+        { "id": "a", "text": "Lina", "is_correct": false },
+        { "id": "b", "text": "Sam", "is_correct": true },
+        { "id": "c", "text": "[{ nom: \"Sam\", age: 22 }]", "is_correct": false },
+        { "id": "d", "text": "undefined", "is_correct": false }
+      ],
+      "correct_answer_explanation": "find() parcourt le tableau et renvoie le premier élément qui satisfait la condition u.age >= 18, pas un tableau de résultats. Lina a 17 ans, donc elle ne correspond pas. Sam a 22 ans, donc l'objet { nom: \"Sam\", age: 22 } est renvoyé directement et stocké dans majeur. On accède ensuite à sa propriété nom, ce qui affiche \"Sam\".",
+      "wrong_answer_explanations": {
+        "a": "Lina ne respecte pas la condition u.age >= 18 puisqu'elle a 17 ans ; elle est donc ignorée par find().",
+        "c": "find() renvoie un seul objet, pas un tableau contenant cet objet. C'est filter() qui renverrait un tableau de résultats.",
+        "d": "Un résultat a bien été trouvé (Sam correspond à la condition), donc find() ne renvoie pas undefined dans ce cas précis."
+      },
+      "memory_tip": "find() renvoie l'élément lui-même (le premier trouvé), jamais un tableau. filter() renvoie toujours un tableau.",
+      "concept_tested": "find_renvoie_element_pas_tableau"
+    },
+    {
+      "id_temp": "js-tableaux-011",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Comment accède-t-on au deuxième élément du tableau const couleurs = [\"rouge\", \"vert\", \"bleu\"]; ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "couleurs[2]", "is_correct": false },
+        { "id": "b", "text": "couleurs[1]", "is_correct": true },
+        { "id": "c", "text": "couleurs(1)", "is_correct": false },
+        { "id": "d", "text": "couleurs.second", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Puisque l'indexation commence à 0, le premier élément est à l'index 0 (\"rouge\"), donc le deuxième élément se trouve à l'index 1 (\"vert\"). On accède à un élément de tableau avec des crochets contenant l'index souhaité, jamais des parenthèses.",
+      "wrong_answer_explanations": {
+        "a": "couleurs[2] correspond au troisième élément (\"bleu\"), pas au deuxième.",
+        "c": "Les parenthèses sont utilisées pour appeler une fonction, pas pour accéder à un élément de tableau. La syntaxe correcte utilise des crochets.",
+        "d": "couleurs.second n'est pas une syntaxe valide ; les tableaux JavaScript n'ont pas de propriétés nommées comme \"second\" par défaut."
+      },
+      "memory_tip": "Toujours index - 1 par rapport au rang naturel : le 2e élément est à l'index 1.",
+      "concept_tested": "acces_element_par_index"
+    },
+    {
+      "id_temp": "js-tableaux-012",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la méthode qui vérifie si au moins un élément du tableau respecte une condition, en renvoyant un boolean.",
+      "code_snippet": "const notes = [8, 12, 15, 6];\nconst aUneNoteEliminatoire = notes.___(n => n < 7);",
+      "choices": [
+        { "id": "a", "text": "find", "is_correct": false },
+        { "id": "b", "text": "some", "is_correct": true },
+        { "id": "c", "text": "every", "is_correct": false },
+        { "id": "d", "text": "filter", "is_correct": false }
+      ],
+      "correct_answer_explanation": "some() teste si au moins un élément du tableau respecte la condition donnée, et renvoie true ou false. Ici, 6 est inférieur à 7, donc some() renvoie true dès qu'elle rencontre cet élément, sans avoir besoin de vérifier les autres. C'est la méthode adaptée quand on veut une réponse booléenne simple, pas l'élément lui-même.",
+      "wrong_answer_explanations": {
+        "a": "find() renverrait l'élément correspondant (6) lui-même, pas un boolean true/false.",
+        "c": "every() vérifie au contraire que TOUS les éléments respectent la condition, pas qu'au moins un seul la respecte.",
+        "d": "filter() renverrait un tableau contenant tous les éléments correspondants ([6]), pas une simple valeur booléenne."
+      },
+      "memory_tip": "some = au moins un. every = absolument tous. Les deux renvoient un boolean.",
+      "concept_tested": "methode_some_verification_boolean"
+    },
+    {
+      "id_temp": "js-tableaux-013",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la méthode every() renvoie true si le tableau est vide, peu importe la condition testée.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie, bien que ce comportement surprenne souvent au premier abord. every() renvoie true par défaut sur un tableau vide, car il n'existe aucun élément qui viole la condition testée : il n'y a simplement rien à vérifier. C'est un comportement logique mathématique (on dit qu'une condition est « vacuously true » sur un ensemble vide), mais qui peut provoquer des bugs si on ne s'y attend pas dans un code de validation.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse semble intuitive mais ne correspond pas au comportement réel de JavaScript. Un tableau vide ne contient aucun contre-exemple, donc every() considère que la condition est respectée par tous (zéro) éléments."
+      },
+      "memory_tip": "every() sur un tableau vide = true, car il n'y a aucun élément pour contredire la règle.",
+      "concept_tested": "every_tableau_vide_renvoie_true"
+    },
+    {
+      "id_temp": "js-tableaux-014",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que va renvoyer cette expression : [1, 2, 3].includes(2) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "1 (l'index de la valeur trouvée)", "is_correct": false },
+        { "id": "b", "text": "true", "is_correct": true },
+        { "id": "c", "text": "2 (la valeur elle-même)", "is_correct": false },
+        { "id": "d", "text": "[2]", "is_correct": false }
+      ],
+      "correct_answer_explanation": "includes() vérifie simplement si une valeur est présente dans le tableau et renvoie un boolean : true si elle est trouvée, false sinon. Ici, 2 est bien présent dans [1, 2, 3], donc le résultat est true. Cette méthode est plus lisible que indexOf() quand on veut juste savoir si une valeur existe, sans se soucier de sa position.",
+      "wrong_answer_explanations": {
+        "a": "Renvoyer l'index est le comportement de la méthode indexOf(), pas de includes(), qui se contente d'un résultat booléen.",
+        "c": "includes() ne renvoie jamais la valeur recherchée elle-même, seulement la confirmation de sa présence sous forme de boolean.",
+        "d": "includes() ne renvoie jamais de tableau ; pour obtenir un sous-ensemble du tableau d'origine, il faudrait utiliser filter()."
+      },
+      "memory_tip": "includes() répond juste oui ou non (true/false) à la question « cette valeur est-elle dans le tableau ? ».",
+      "concept_tested": "methode_includes_verification_presence"
+    },
+    {
+      "id_temp": "js-tableaux-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code devrait afficher la somme des nombres (15) mais affiche autre chose. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: const nombres = [1, 2, 3, 4, 5];\n2: const somme = nombres.reduce((accumulateur, n) => {\n3:   accumulateur + n;\n4: }, 0);\n5: console.log(somme);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": true },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "reduce() attend que la fonction passée en argument renvoie, à chaque étape, la nouvelle valeur de l'accumulateur. À la ligne 3, le calcul accumulateur + n est effectué mais jamais renvoyé avec return. Comme la fonction utilise des accolades, il n'y a pas de retour implicite : à chaque itération, l'accumulateur redevient donc undefined, ce qui casse tout le calcul. Il fallait écrire return accumulateur + n;.",
+      "wrong_answer_explanations": {
+        "a": "Le tableau nombres est correctement déclaré.",
+        "b": "L'appel à reduce() avec une valeur initiale de 0 comme second argument est une syntaxe parfaitement correcte.",
+        "d": "La ligne 4 ferme correctement la fonction et fournit la valeur initiale 0 à reduce(), ce n'est pas la source du problème."
+      },
+      "memory_tip": "reduce() a besoin que chaque itération RENVOIE la nouvelle valeur de l'accumulateur, sinon tout se perd en route.",
+      "concept_tested": "reduce_sans_return_accumulateur"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Tableau (array)",
+      "short_definition": "Structure de données qui stocke une liste ordonnée de valeurs, indexée à partir de 0.",
+      "concrete_example": "const fruits = [\"pomme\", \"banane\"]; crée un tableau de deux chaînes de caractères."
+    },
+    {
+      "term": "Index",
+      "short_definition": "Position numérique d'un élément dans un tableau, en commençant à 0.",
+      "concrete_example": "Dans [\"a\", \"b\", \"c\"], \"b\" se trouve à l'index 1."
+    },
+    {
+      "term": "map()",
+      "short_definition": "Méthode qui transforme chaque élément d'un tableau et renvoie un nouveau tableau de même taille.",
+      "concrete_example": "[1, 2, 3].map(n => n * 2) renvoie [2, 4, 6]."
+    },
+    {
+      "term": "filter()",
+      "short_definition": "Méthode qui garde uniquement les éléments respectant une condition et renvoie un nouveau tableau.",
+      "concrete_example": "[1, 2, 3, 4].filter(n => n > 2) renvoie [3, 4]."
+    },
+    {
+      "term": "forEach()",
+      "short_definition": "Méthode qui exécute une action sur chaque élément d'un tableau, sans rien renvoyer.",
+      "concrete_example": "fruits.forEach(f => console.log(f)); affiche chaque fruit, un par ligne."
+    },
+    {
+      "term": "find()",
+      "short_definition": "Méthode qui renvoie le premier élément d'un tableau respectant une condition, ou undefined si aucun ne correspond.",
+      "concrete_example": "utilisateurs.find(u => u.age >= 18) renvoie le premier utilisateur majeur trouvé."
+    },
+    {
+      "term": "reduce()",
+      "short_definition": "Méthode qui accumule les éléments d'un tableau en une seule valeur, à travers une fonction appliquée successivement.",
+      "concrete_example": "[1, 2, 3].reduce((acc, n) => acc + n, 0) renvoie 6."
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "Performance Web — Optimisation et bonnes pratiques",
+  "lesson": {
+    "title": "Rendre une interface rapide et fluide",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Certains événements se déclenchent très fréquemment, comme la saisie clavier ou le défilement de la page. Exécuter une opération coûteuse (comme une requête réseau) à chaque déclenchement peut ralentir sérieusement l'interface. Le debounce et le throttle sont deux techniques pour limiter cette fréquence d'exécution."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Le debounce, c'est attendre que quelqu'un ait fini de parler avant de répondre : on ne réagit qu'après une pause. Le throttle, c'est répondre au maximum une fois toutes les X secondes pendant que la personne parle en continu, sans attendre qu'elle s'arrête."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Le navigateur doit recalculer la position et la taille des éléments (reflow) puis redessiner leur apparence visuelle (repaint) à chaque changement affectant la mise en page. Ces opérations sont coûteuses en performance ; les déclencher trop souvent, notamment en boucle, peut ralentir sérieusement une page."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Le lazy loading (chargement différé) consiste à ne charger une ressource, comme une image, que lorsqu'elle est sur le point d'être visible à l'écran, plutôt qu'au chargement initial de toute la page. Cela réduit le temps de chargement initial, surtout sur des pages longues avec beaucoup d'images."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "perf-web-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que fait une fonction debounce appliquée à un événement déclenché fréquemment ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle retarde l'exécution de la fonction jusqu'à ce qu'aucun nouveau déclenchement n'ait eu lieu pendant un certain délai.", "is_correct": true },
+        { "id": "b", "text": "Elle exécute la fonction immédiatement à chaque déclenchement, sans aucun délai.", "is_correct": false },
+        { "id": "c", "text": "Elle empêche définitivement l'événement de se déclencher plus d'une fois dans toute la session.", "is_correct": false },
+        { "id": "d", "text": "Elle exécute la fonction une fois par seconde exactement, peu importe la fréquence des déclenchements.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le debounce annule et redémarre un minuteur à chaque nouveau déclenchement de l'événement. La fonction n'est finalement exécutée que si aucun nouveau déclenchement n'est survenu pendant le délai fixé, c'est-à-dire une fois que l'utilisateur a « fini » d'agir (par exemple, arrêté de taper dans un champ de recherche). C'est très utile pour éviter d'envoyer une requête réseau à chaque frappe au clavier.",
+      "wrong_answer_explanations": {
+        "b": "C'est exactement le comportement que le debounce cherche à éviter : sans lui, chaque déclenchement provoquerait une exécution immédiate, ce qui peut surcharger l'application.",
+        "c": "Le debounce ne bloque jamais définitivement l'événement ; il retarde simplement l'exécution de la fonction associée, qui peut être redéclenchée indéfiniment selon le comportement de l'utilisateur.",
+        "d": "Exécuter à intervalle fixe régulier correspond plutôt au comportement du throttle, pas du debounce, qui lui attend une pause complète avant de s'exécuter."
+      },
+      "memory_tip": "debounce = attendre une pause complète dans les déclenchements avant d'agir, comme attendre que quelqu'un finisse de parler.",
+      "concept_tested": "definition_debounce"
+    },
+    {
+      "id_temp": "perf-web-002",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : le throttle garantit qu'une fonction s'exécute au maximum une fois par intervalle de temps fixé, même si l'événement se déclenche en continu pendant cet intervalle.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Le throttle limite la fréquence d'exécution d'une fonction à un intervalle régulier fixé, par exemple une exécution maximum toutes les 200 millisecondes, même si l'événement source (comme le défilement de page) se déclenche des dizaines de fois pendant ce laps de temps. C'est différent du debounce, qui attend au contraire une pause complète avant de s'exécuter une seule fois.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse confondrait le throttle avec un comportement sans aucune limitation ; c'est justement le rôle du throttle de garantir cette fréquence maximale régulière, même en cas de déclenchements continus."
+      },
+      "memory_tip": "throttle = exécution régulière plafonnée, même en cas de déclenchements continus, contrairement au debounce qui attend une pause.",
+      "concept_tested": "definition_throttle"
+    },
+    {
+      "id_temp": "perf-web-003",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque technique ou concept de performance à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Debounce", "right": "Exécute la fonction après une pause complète des déclenchements" },
+        { "left": "Throttle", "right": "Limite l'exécution à une fréquence maximale régulière" },
+        { "left": "Lazy loading", "right": "Charge une ressource seulement quand elle devient nécessaire" },
+        { "left": "Reflow", "right": "Recalcul de la position et de la taille des éléments par le navigateur" }
+      ],
+      "correct_answer_explanation": "Ces quatre concepts sont des outils fondamentaux d'optimisation front-end. Debounce et throttle limitent la fréquence d'exécution du code JavaScript face à des événements très fréquents. Le lazy loading limite le nombre de ressources chargées immédiatement. Le reflow, lui, concerne le travail interne du navigateur pour recalculer la mise en page après un changement structurel, une opération coûteuse à éviter de déclencher inutilement.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Debounce et throttle limitent le JavaScript, lazy loading limite le chargement réseau, reflow concerne le calcul visuel du navigateur.",
+      "concept_tested": "vocabulaire_performance_correspondance"
+    },
+    {
+      "id_temp": "perf-web-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette barre de recherche envoie une requête réseau à chaque frappe de touche, ce qui surcharge le serveur. Sur quelle ligne se trouve la cause principale du problème ?",
+      "code_snippet": "1: const champRecherche = document.querySelector(\"#recherche\");\n2: \n3: champRecherche.addEventListener(\"input\", (e) => {\n4:   fetch(`/api/recherche?q=${e.target.value}`)\n5:     .then(reponse => reponse.json())\n6:     .then(resultats => afficherResultats(resultats));\n7: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 3 : l'événement \"input\" déclenche directement fetch() sans limitation de fréquence.", "is_correct": true },
+        { "id": "c", "text": "Ligne 5", "is_correct": false },
+        { "id": "d", "text": "Ligne 6", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le code appelle directement fetch() à chaque déclenchement de l'événement \"input\", c'est-à-dire à chaque caractère tapé par l'utilisateur, sans aucune limitation de fréquence. Sur une saisie rapide, cela peut envoyer des dizaines de requêtes par seconde, la plupart devenues obsolètes avant même d'avoir reçu leur réponse. La solution consiste à envelopper cet appel dans une fonction debounce, qui n'exécutera fetch() qu'une fois l'utilisateur ayant arrêté de taper pendant un court délai (par exemple 300ms).",
+      "wrong_answer_explanations": {
+        "a": "La sélection du champ de recherche est correcte et nécessaire, ce n'est pas la source du problème de fréquence excessive.",
+        "c": "L'extraction du JSON avec .json() est une étape normale et correcte du traitement de la réponse.",
+        "d": "Afficher les résultats une fois reçus est le comportement attendu ; le problème vient uniquement du nombre excessif de requêtes déclenchées en amont."
+      },
+      "memory_tip": "Un événement \"input\" sans debounce ni throttle envoie une action à chaque frappe, ce qui peut vite surcharger un serveur ou l'interface.",
+      "concept_tested": "absence_debounce_champ_recherche"
+    },
+    {
+      "id_temp": "perf-web-005",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète l'attribut HTML qui permet de différer le chargement d'une image jusqu'à ce qu'elle soit sur le point d'être visible à l'écran.",
+      "code_snippet": "<img src=\"photo.jpg\" ___=\"lazy\" alt=\"Description de la photo\">",
+      "choices": [
+        { "id": "a", "text": "loading", "is_correct": true },
+        { "id": "b", "text": "defer", "is_correct": false },
+        { "id": "c", "text": "async", "is_correct": false },
+        { "id": "d", "text": "delay", "is_correct": false }
+      ],
+      "correct_answer_explanation": "loading=\"lazy\" est un attribut natif du navigateur qui retarde le chargement de l'image jusqu'à ce qu'elle approche de la zone visible de l'écran (le viewport), lors du défilement de la page. Cela réduit considérablement le temps de chargement initial d'une page contenant de nombreuses images, en particulier celles situées loin en bas de la page.",
+      "wrong_answer_explanations": {
+        "b": "defer est un attribut utilisé sur les balises <script>, pas sur les images, pour différer l'exécution d'un script jusqu'à la fin du chargement du HTML.",
+        "c": "async est également un attribut de <script>, utilisé pour exécuter un script de façon asynchrone, sans rapport avec le chargement différé des images.",
+        "d": "delay n'est pas un attribut HTML reconnu."
+      },
+      "memory_tip": "loading=\"lazy\" sur une image = elle ne se charge que quand elle approche de l'écran visible.",
+      "concept_tested": "attribut_loading_lazy_image"
+    },
+    {
+      "id_temp": "perf-web-006",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quelle est la différence entre un reflow et un repaint dans le processus de rendu du navigateur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le reflow recalcule la position et la taille des éléments, le repaint redessine leur apparence visuelle sans changer la mise en page.", "is_correct": true },
+        { "id": "b", "text": "Le reflow concerne uniquement les images, le repaint uniquement le texte.", "is_correct": false },
+        { "id": "c", "text": "Le repaint est toujours plus coûteux que le reflow.", "is_correct": false },
+        { "id": "d", "text": "Il n'y a aucune différence, ce sont deux noms pour la même opération.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un reflow (aussi appelé layout) se produit quand une modification affecte la structure ou les dimensions de la page, obligeant le navigateur à recalculer la position et la taille de nombreux éléments, potentiellement en cascade. Un repaint se produit quand seule l'apparence visuelle change (une couleur, par exemple), sans affecter la mise en page globale. Le reflow est généralement plus coûteux que le repaint, car il peut déclencher un recalcul de toute la page, tandis que le repaint se contente de redessiner ce qui a changé visuellement.",
+      "wrong_answer_explanations": {
+        "b": "Ces deux opérations concernent l'ensemble des éléments de la page, sans distinction de type de contenu comme les images ou le texte spécifiquement.",
+        "c": "C'est l'inverse qui est généralement vrai : le reflow est habituellement plus coûteux, car il implique souvent un recalcul en cascade de la mise en page.",
+        "d": "Ce sont deux étapes bien distinctes du processus de rendu, avec des coûts et des déclencheurs différents."
+      },
+      "memory_tip": "Reflow = recalculer où et quelle taille (mise en page). Repaint = redessiner l'apparence (couleurs, ombres), sans changer la disposition.",
+      "concept_tested": "difference_reflow_vs_repaint"
+    },
+    {
+      "id_temp": "perf-web-007",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces lignes dans l'ordre pour implémenter une fonction debounce simple.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "function debounce(fonction, delai) {" },
+        { "id": "b", "text": "  let minuteur;" },
+        { "id": "c", "text": "  return function (...args) {" },
+        { "id": "d", "text": "    clearTimeout(minuteur);" },
+        { "id": "e", "text": "    minuteur = setTimeout(() => fonction(...args), delai);" },
+        { "id": "f", "text": "  };" },
+        { "id": "g", "text": "}" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e", "f", "g"],
+      "correct_answer_explanation": "La fonction debounce reçoit la fonction à retarder et le délai souhaité. Elle déclare une variable minuteur qui persistera grâce à une closure. Elle renvoie une nouvelle fonction, celle qui sera réellement utilisée comme gestionnaire d'événement. À chaque appel de cette fonction renvoyée, on annule d'abord le minuteur précédent avec clearTimeout() (s'il existait), puis on en programme un nouveau. Si aucun nouvel appel ne survient avant la fin de ce délai, la fonction d'origine s'exécute enfin.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "clearTimeout() avant chaque nouveau setTimeout() est le cœur du mécanisme de debounce : on repousse sans cesse l'exécution tant que de nouveaux appels arrivent.",
+      "concept_tested": "implementation_fonction_debounce"
+    },
+    {
+      "id_temp": "perf-web-008",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Ce code lit et modifie la largeur de plusieurs éléments dans une boucle, ce qui provoque un phénomène coûteux appelé « layout thrashing ». Pourquoi ce code est-il particulièrement lent ?",
+      "code_snippet": "const boites = document.querySelectorAll(\".boite\");\n\nboites.forEach(boite => {\n  const largeur = boite.offsetWidth;\n  boite.style.width = (largeur + 10) + \"px\";\n});",
+      "choices": [
+        { "id": "a", "text": "Parce que lire offsetWidth juste après avoir modifié style.width sur l'élément précédent force le navigateur à recalculer immédiatement la mise en page à chaque itération, au lieu de le faire une seule fois à la fin.", "is_correct": true },
+        { "id": "b", "text": "Parce que querySelectorAll() est intrinsèquement plus lent que getElementById().", "is_correct": false },
+        { "id": "c", "text": "Parce que forEach() ne peut pas être utilisé avec des éléments du DOM.", "is_correct": false },
+        { "id": "d", "text": "Parce que l'addition (largeur + 10) est une opération coûteuse pour le processeur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Normalement, le navigateur regroupe plusieurs modifications de style pour ne recalculer la mise en page qu'une seule fois, en différé. Mais lire une propriété comme offsetWidth force le navigateur à appliquer immédiatement tous les changements en attente pour renvoyer une valeur à jour, ce qui déclenche un reflow synchrone. En alternant lecture (offsetWidth) et écriture (style.width) sur des éléments différents dans une boucle, chaque itération déclenche son propre reflow forcé, au lieu d'un seul reflow groupé à la fin, ce qui multiplie le coût total par le nombre d'éléments.",
+      "wrong_answer_explanations": {
+        "b": "La différence de performance entre ces deux méthodes de sélection est négligeable comparée au coût des reflows forcés répétés ; ce n'est pas la cause du ralentissement observé ici.",
+        "c": "forEach() fonctionne parfaitement avec une NodeList issue de querySelectorAll() ; ce n'est pas une source d'erreur ou de lenteur ici.",
+        "d": "Une simple addition numérique est une opération quasiment instantanée pour le processeur ; elle n'a aucune mesure commune avec le coût d'un reflow du navigateur."
+      },
+      "memory_tip": "Alterner lecture et écriture de propriétés de mise en page dans une boucle force un reflow à chaque itération : regroupe toutes les lectures, puis toutes les écritures.",
+      "concept_tested": "layout_thrashing_lecture_ecriture_alternee"
+    },
+    {
+      "id_temp": "perf-web-009",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Dans quel cas d'usage le throttle est-il plus adapté que le debounce ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour limiter la fréquence d'exécution d'une fonction lors du défilement continu de la page (scroll), en gardant des mises à jour régulières.", "is_correct": true },
+        { "id": "b", "text": "Pour attendre que l'utilisateur ait complètement fini de taper dans un champ de recherche avant de lancer une requête.", "is_correct": false },
+        { "id": "c", "text": "Pour valider un formulaire uniquement au moment de sa soumission.", "is_correct": false },
+        { "id": "d", "text": "Pour charger une image une seule fois au démarrage de la page.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Lors d'un défilement (scroll), on veut souvent que l'interface se mette à jour régulièrement pendant toute la durée du défilement (par exemple, afficher ou masquer un bouton « retour en haut »), pas seulement une fois que l'utilisateur s'est arrêté. Le throttle est adapté ici car il garantit des exécutions régulières et répétées à intervalle fixe, même si l'événement continue de se déclencher sans interruption.",
+      "wrong_answer_explanations": {
+        "b": "Ce cas correspond exactement à l'usage typique du debounce, qui attend une pause complète avant d'agir, contrairement au throttle qui agit régulièrement pendant l'action continue.",
+        "c": "La validation à la soumission d'un formulaire est un événement ponctuel unique (\"submit\"), sans rapport avec la nécessité de limiter une fréquence de déclenchements répétés.",
+        "d": "Le chargement initial d'une image au démarrage de la page est une opération unique, sans lien avec la problématique de fréquence que résolvent le debounce ou le throttle."
+      },
+      "memory_tip": "Throttle pour des mises à jour régulières pendant une action continue (scroll). Debounce pour attendre la fin de l'action (fin de frappe).",
+      "concept_tested": "cas_usage_throttle_vs_debounce"
+    },
+    {
+      "id_temp": "perf-web-010",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : le lazy loading des images améliore le temps de chargement initial d'une page, mais peut légèrement retarder l'affichage d'une image au moment où l'utilisateur y arrive en scrollant très rapidement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Le lazy loading retarde intentionnellement le téléchargement d'une image jusqu'à son approche de la zone visible, ce qui réduit le poids initial de la page et accélère son premier affichage. En contrepartie, si l'utilisateur défile très rapidement, l'image peut ne pas avoir eu le temps de se charger complètement avant d'apparaître à l'écran, provoquant un bref délai d'affichage ou un effet de chargement progressif visible, un compromis généralement acceptable au vu du gain global de performance.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le compromis réel du lazy loading : le gain sur le chargement initial se paie parfois par un léger délai d'affichage lors d'un défilement très rapide vers des images pas encore chargées."
+      },
+      "memory_tip": "Le lazy loading est un compromis : chargement initial plus rapide, contre un léger risque de délai d'affichage lors d'un défilement très rapide.",
+      "concept_tested": "compromis_lazy_loading_defilement_rapide"
+    },
+    {
+      "id_temp": "perf-web-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi modifier la propriété transform ou opacity en CSS est-il généralement plus performant que modifier width ou top pour animer un élément ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que transform et opacity peuvent souvent être traités uniquement au niveau du repaint (voire de la composition), sans déclencher de reflow coûteux, contrairement à width ou top.", "is_correct": true },
+        { "id": "b", "text": "Parce que transform et opacity ne fonctionnent que sur les images.", "is_correct": false },
+        { "id": "c", "text": "Parce que width et top sont des propriétés obsolètes qui ne fonctionnent plus dans les navigateurs modernes.", "is_correct": false },
+        { "id": "d", "text": "Il n'y a en réalité aucune différence de performance entre ces propriétés.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Modifier width, height, top ou left affecte directement la mise en page de la page, ce qui force un reflow (recalcul de position et de taille), potentiellement en cascade sur d'autres éléments. transform et opacity, en revanche, peuvent souvent être gérés uniquement lors des étapes de peinture et de composition, sans recalcul de mise en page, ce qui les rend nettement moins coûteux à animer, surtout pour des animations fluides à 60 images par seconde.",
+      "wrong_answer_explanations": {
+        "b": "transform et opacity fonctionnent sur n'importe quel élément HTML, pas seulement les images ; ce sont des propriétés CSS génériques.",
+        "c": "width et top restent parfaitement fonctionnels et largement utilisés dans tous les navigateurs modernes ; ils ne sont pas obsolètes, simplement plus coûteux à animer que transform ou opacity.",
+        "d": "La différence de coût de rendu entre ces approches est bien réelle et documentée, en particulier pour des animations fréquentes ou complexes."
+      },
+      "memory_tip": "Pour animer, privilégie transform et opacity : ils évitent généralement le reflow coûteux, contrairement à width, height, top ou left.",
+      "concept_tested": "performance_transform_opacity_vs_reflow"
+    },
+    {
+      "id_temp": "perf-web-012",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque type de modification à son impact probable sur le rendu du navigateur.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Modifier element.style.width", "right": "Déclenche généralement un reflow (recalcul de mise en page)" },
+        { "left": "Modifier element.style.backgroundColor", "right": "Déclenche généralement un repaint sans reflow" },
+        { "left": "Modifier element.style.transform", "right": "Peut souvent être géré sans reflow ni repaint complet, via la composition" },
+        { "left": "Lire element.offsetHeight juste après une modification de style", "right": "Force un reflow synchrone immédiat pour obtenir une valeur à jour" }
+      ],
+      "correct_answer_explanation": "Chaque type de modification a un coût différent pour le navigateur. Changer une dimension impacte la mise en page globale (reflow). Changer une couleur n'affecte que l'apparence visuelle (repaint). transform, souvent accéléré matériellement, peut éviter les deux étapes les plus coûteuses. Enfin, lire une propriété calculée comme offsetHeight force le navigateur à traiter immédiatement tout changement de mise en page en attente, ce qui peut créer un reflow synchrone si on vient de modifier le style juste avant.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Dimensions = reflow. Couleurs = repaint. transform = souvent ni l'un ni l'autre. Lire une propriété calculée après une modification = reflow forcé immédiat.",
+      "concept_tested": "correspondance_modifications_impact_rendu"
+    },
+    {
+      "id_temp": "perf-web-013",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la fonction native JavaScript utilisée pour programmer une exécution après un délai précis, base technique du debounce et du throttle.",
+      "code_snippet": "const minuteur = ___(() => {\n  console.log(\"Exécuté après le délai\");\n}, 500);",
+      "choices": [
+        { "id": "a", "text": "setTimeout", "is_correct": true },
+        { "id": "b", "text": "setInterval", "is_correct": false },
+        { "id": "c", "text": "delay", "is_correct": false },
+        { "id": "d", "text": "wait", "is_correct": false }
+      ],
+      "correct_answer_explanation": "setTimeout(fonction, delai) programme une seule exécution de la fonction après le délai indiqué en millisecondes. C'est la brique de base utilisée pour implémenter un debounce, en combinant setTimeout avec clearTimeout pour annuler et reprogrammer l'exécution à chaque nouveau déclenchement de l'événement.",
+      "wrong_answer_explanations": {
+        "b": "setInterval() répète l'exécution indéfiniment à intervalle régulier, jusqu'à ce qu'on l'arrête avec clearInterval() ; c'est différent d'une exécution unique différée comme setTimeout(), bien qu'il puisse aussi servir de base à un throttle.",
+        "c": "delay n'est pas une fonction JavaScript native reconnue pour cet usage.",
+        "d": "wait n'existe pas comme fonction native de temporisation en JavaScript."
+      },
+      "memory_tip": "setTimeout = une seule exécution différée. setInterval = exécutions répétées à intervalle régulier.",
+      "concept_tested": "fonction_settimeout_base_technique"
+    },
+    {
+      "id_temp": "perf-web-014",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la minification des fichiers CSS et JavaScript améliore-t-elle les performances d'un site en production ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle réduit la taille des fichiers en supprimant les espaces, commentaires et noms de variables inutiles, ce qui accélère leur téléchargement.", "is_correct": true },
+        { "id": "b", "text": "Elle traduit automatiquement le code dans un langage plus rapide à exécuter par le navigateur.", "is_correct": false },
+        { "id": "c", "text": "Elle supprime automatiquement les bugs présents dans le code source.", "is_correct": false },
+        { "id": "d", "text": "Elle fusionne obligatoirement tous les fichiers CSS et JavaScript du projet en un seul fichier.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La minification retire tout ce qui n'est utile qu'à la lisibilité humaine (espaces, indentation, commentaires) et raccourcit parfois les noms de variables internes, sans changer le comportement du code. Le fichier résultant est plus léger, donc plus rapide à télécharger par le navigateur, ce qui est particulièrement utile sur des connexions lentes ou pour des fichiers volumineux.",
+      "wrong_answer_explanations": {
+        "b": "La minification ne change jamais le langage du code ; elle reste du CSS ou du JavaScript standard, simplement compacté dans sa forme d'écriture.",
+        "c": "La minification n'analyse ni ne corrige la logique du code ; elle se contente d'une transformation syntaxique de compactage, sans effet sur les éventuels bugs.",
+        "d": "La fusion de plusieurs fichiers en un seul (bundling) est une optimisation distincte, souvent réalisée par les mêmes outils, mais ce n'est pas une conséquence obligatoire de la minification elle-même."
+      },
+      "memory_tip": "Minification = compacter le fichier (moins d'octets à télécharger), sans changer le comportement du code.",
+      "concept_tested": "benefice_minification_fichiers"
+    },
+    {
+      "id_temp": "perf-web-015",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quelle bonne pratique évite le layout thrashing (reflows forcés répétés) quand on doit lire et écrire des propriétés de mise en page sur plusieurs éléments ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Regrouper d'abord toutes les lectures (comme offsetWidth), puis effectuer ensuite toutes les écritures (comme style.width), plutôt que de les alterner élément par élément.", "is_correct": true },
+        { "id": "b", "text": "Toujours utiliser var au lieu de let pour déclarer les variables dans la boucle.", "is_correct": false },
+        { "id": "c", "text": "Ne jamais utiliser querySelectorAll(), uniquement getElementById().", "is_correct": false },
+        { "id": "d", "text": "Ajouter un console.log() après chaque modification pour forcer le navigateur à se synchroniser.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En séparant clairement la phase de lecture (collecter toutes les valeurs offsetWidth dans un tableau, par exemple) de la phase d'écriture (appliquer ensuite tous les nouveaux styles), le navigateur peut effectuer un seul reflow global à la fin, au lieu d'un reflow forcé à chaque alternance lecture-écriture. Cette technique, parfois appelée « batching » des lectures et écritures, est une pratique standard pour éviter le layout thrashing dans du code manipulant intensément le DOM.",
+      "wrong_answer_explanations": {
+        "b": "Le choix entre var et let pour une variable de boucle n'a strictement aucun rapport avec le phénomène de layout thrashing, qui concerne l'alternance de lectures et d'écritures sur le DOM.",
+        "c": "Le choix de la méthode de sélection des éléments (querySelectorAll ou getElementById) n'a aucune influence sur le layout thrashing ; c'est l'ordre des opérations de lecture et d'écriture qui compte.",
+        "d": "console.log() n'a aucun effet de synchronisation sur le rendu du navigateur ; il n'aide en rien à éviter un reflow forcé et pourrait même ajouter un coût de performance supplémentaire s'il est utilisé excessivement."
+      },
+      "memory_tip": "Sépare toujours les lectures et les écritures de propriétés de mise en page : lis tout d'abord, écris tout ensuite.",
+      "concept_tested": "bonne_pratique_batching_lecture_ecriture"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Debounce",
+      "short_definition": "Technique qui retarde l'exécution d'une fonction jusqu'à ce qu'aucun nouveau déclenchement ne survienne pendant un délai donné.",
+      "concrete_example": "Un champ de recherche avec debounce n'envoie sa requête qu'une fois l'utilisateur arrêté de taper pendant 300ms."
+    },
+    {
+      "term": "Throttle",
+      "short_definition": "Technique qui limite l'exécution d'une fonction à une fréquence maximale régulière, même en cas de déclenchements continus.",
+      "concrete_example": "Un gestionnaire de scroll avec throttle ne s'exécute qu'une fois toutes les 200ms, même pendant un défilement continu."
+    },
+    {
+      "term": "Reflow",
+      "short_definition": "Recalcul par le navigateur de la position et de la taille des éléments après un changement affectant la mise en page.",
+      "concrete_example": "Changer width ou height sur un élément déclenche généralement un reflow."
+    },
+    {
+      "term": "Repaint",
+      "short_definition": "Redessin par le navigateur de l'apparence visuelle d'un élément, sans changement de sa position ou de sa taille.",
+      "concrete_example": "Changer background-color déclenche un repaint sans reflow."
+    },
+    {
+      "term": "Layout thrashing",
+      "short_definition": "Phénomène de ralentissement causé par l'alternance répétée de lectures et d'écritures de propriétés de mise en page.",
+      "concrete_example": "Lire offsetWidth juste après avoir modifié style.width dans une boucle provoque un layout thrashing."
+    },
+    {
+      "term": "Lazy loading",
+      "short_definition": "Chargement différé d'une ressource jusqu'à ce qu'elle devienne nécessaire, par exemple visible à l'écran.",
+      "concrete_example": "<img loading=\"lazy\"> retarde le chargement d'une image jusqu'à son approche de la zone visible."
+    },
+    {
+      "term": "Minification",
+      "short_definition": "Réduction de la taille d'un fichier CSS ou JavaScript en supprimant les espaces, commentaires et noms superflus.",
+      "concrete_example": "Un fichier style.css minifié pèse généralement moins lourd que sa version originale lisible."
+    }
+  ]
+}

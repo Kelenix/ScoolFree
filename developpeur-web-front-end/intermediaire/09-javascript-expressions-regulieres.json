@@ -1,0 +1,366 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "JavaScript — Expressions régulières",
+  "lesson": {
+    "title": "Rechercher des motifs dans du texte",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une expression régulière (regex) est un motif utilisé pour rechercher, tester ou remplacer des séquences de caractères dans une chaîne de texte. En JavaScript, elle s'écrit entre deux barres obliques, comme /motif/."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Une expression régulière fonctionne comme une grille de mots croisés très flexible : au lieu de chercher un mot exact, tu décris une forme générale (« une lettre suivie de trois chiffres ») que le texte doit respecter pour être considéré comme correspondant."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "test() vérifie si une chaîne correspond au motif et renvoie true ou false. match() renvoie les correspondances trouvées dans une chaîne, ou null si aucune. replace() remplace une portion de texte correspondant au motif par une autre valeur."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Des symboles spéciaux enrichissent les motifs : \\d représente n'importe quel chiffre, \\w une lettre ou un chiffre, + signifie « une ou plusieurs fois », * signifie « zéro ou plusieurs fois », et le drapeau g (global) après le motif recherche toutes les correspondances, pas seulement la première."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-regex-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que renvoie la méthode test() d'une expression régulière ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le nombre de correspondances trouvées dans la chaîne.", "is_correct": false },
+        { "id": "b", "text": "La portion de texte exacte qui correspond au motif.", "is_correct": false },
+        { "id": "c", "text": "Un boolean, true si le motif correspond à la chaîne testée, false sinon.", "is_correct": true },
+        { "id": "d", "text": "Un tableau contenant toutes les correspondances trouvées.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "test() est une méthode simple qui répond uniquement à la question « ce motif correspond-il quelque part dans cette chaîne ? » par true ou false, sans donner davantage de détails sur la correspondance elle-même (ni sa position, ni son contenu exact). C'est la méthode adaptée quand on veut juste valider un format, comme vérifier qu'un mot de passe contient au moins un chiffre.",
+      "wrong_answer_explanations": {
+        "a": "Compter le nombre de correspondances n'est pas le rôle de test() ; cette information nécessiterait une autre approche, comme match() avec le drapeau g.",
+        "b": "Renvoyer le texte correspondant exact est plutôt le rôle de match(), pas de test(), qui se contente d'une réponse booléenne simple.",
+        "d": "Un tableau de correspondances est renvoyé par match() (avec le drapeau g), pas par test(), qui reste une réponse booléenne unique."
+      },
+      "memory_tip": "test() répond juste vrai ou faux ; pour récupérer le texte trouvé, il faut utiliser match() à la place.",
+      "concept_tested": "methode_test_regex_boolean"
+    },
+    {
+      "id_temp": "js-regex-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la méthode qui vérifie si la chaîne contient uniquement des chiffres, selon ce motif.",
+      "code_snippet": "const motif = /^[0-9]+$/;\nconsole.log(motif.___(\"12345\"));",
+      "choices": [
+        { "id": "a", "text": "test", "is_correct": true },
+        { "id": "b", "text": "check", "is_correct": false },
+        { "id": "c", "text": "verify", "is_correct": false },
+        { "id": "d", "text": "match", "is_correct": false }
+      ],
+      "correct_answer_explanation": "test() est une méthode de l'objet expression régulière (pas de la chaîne), qui prend la chaîne à tester en argument et renvoie true ou false selon qu'elle correspond au motif. Ici, motif.test(\"12345\") renvoie true, car \"12345\" ne contient que des chiffres, du début (^) à la fin ($) de la chaîne, correspondant exactement au motif défini.",
+      "wrong_answer_explanations": {
+        "b": "check n'est pas une méthode reconnue des expressions régulières en JavaScript.",
+        "c": "verify n'existe pas non plus comme méthode d'expression régulière en JavaScript.",
+        "d": "match() est une méthode qui s'appelle sur la chaîne elle-même (chaine.match(motif)), pas sur l'expression régulière directement comme ici (motif.test(chaine))."
+      },
+      "memory_tip": "test() s'appelle sur l'expression régulière : motif.test(chaine). match() s'appelle sur la chaîne : chaine.match(motif).",
+      "concept_tested": "syntaxe_appel_test_sur_regex"
+    },
+    {
+      "id_temp": "js-regex-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la méthode match() renvoie null si aucune correspondance n'est trouvée dans la chaîne testée.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Si aucune portion de la chaîne ne correspond au motif recherché, match() renvoie null plutôt qu'un tableau vide. C'est un point important à connaître, car tenter d'accéder directement à une propriété du résultat (comme .length) sans vérifier au préalable qu'il n'est pas null provoquerait une erreur, puisque null ne possède aucune propriété.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le comportement réel de match() en cas d'absence de correspondance, qui renvoie bien null et non un tableau vide."
+      },
+      "memory_tip": "match() sans résultat renvoie null, pas un tableau vide ; toujours vérifier ce cas avant d'utiliser le résultat.",
+      "concept_tested": "match_renvoie_null_si_aucune_correspondance"
+    },
+    {
+      "id_temp": "js-regex-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code provoque une erreur à l'exécution quand la chaîne testée ne contient aucun chiffre. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: const texte = \"Bonjour tout le monde\";\n2: const resultat = texte.match(/[0-9]+/);\n3: console.log(resultat.length);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : resultat vaut null, qui ne possède pas de propriété length.", "is_correct": true },
+        { "id": "d", "text": "Aucune erreur possible avec ce code.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Comme la chaîne \"Bonjour tout le monde\" ne contient aucun chiffre, match() renvoie null à la ligne 2. À la ligne 3, tenter d'accéder à resultat.length échoue, car null n'est pas un objet et ne possède aucune propriété, provoquant une erreur \"Cannot read properties of null\". Il faudrait vérifier if (resultat !== null) avant d'accéder à length, ou utiliser resultat?.length avec l'opérateur de chaînage optionnel.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la chaîne texte est correcte.",
+        "b": "L'appel à match() avec ce motif est syntaxiquement correct ; il renvoie légitimement null en l'absence de chiffre, ce n'est pas une erreur en soi.",
+        "d": "Ce code contient bien un risque d'erreur réel, précisément parce que match() peut renvoyer null, un cas non géré ici avant l'accès à .length."
+      },
+      "memory_tip": "Toujours vérifier qu'un résultat de match() n'est pas null avant d'essayer d'accéder à ses propriétés.",
+      "concept_tested": "erreur_acces_propriete_sur_match_null"
+    },
+    {
+      "id_temp": "js-regex-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque symbole d'expression régulière à sa signification.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "\\d", "right": "N'importe quel chiffre" },
+        { "left": "\\w", "right": "N'importe quelle lettre ou chiffre" },
+        { "left": "+", "right": "Une ou plusieurs fois l'élément précédent" },
+        { "left": "*", "right": "Zéro ou plusieurs fois l'élément précédent" }
+      ],
+      "correct_answer_explanation": "Ces symboles forment la base du vocabulaire des expressions régulières. \\d et \\w sont des classes de caractères prédéfinies, très utilisées pour valider des formats simples. + et * sont des quantificateurs, qui précisent combien de fois l'élément juste avant doit se répéter pour que la correspondance soit valide, une différence subtile mais essentielle entre \"au moins une fois\" et \"éventuellement aucune fois\".",
+      "wrong_answer_explanations": {},
+      "memory_tip": "\\d = chiffre, \\w = lettre ou chiffre. + = au moins une fois, * = zéro fois ou plus (peut être absent).",
+      "concept_tested": "symboles_regex_de_base"
+    },
+    {
+      "id_temp": "js-regex-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const texte = \"J'ai 3 chats et 12 poissons\";\nconst nombres = texte.match(/[0-9]+/g);\nconsole.log(nombres);",
+      "choices": [
+        { "id": "a", "text": "\"3\"", "is_correct": false },
+        { "id": "b", "text": "3", "is_correct": false },
+        { "id": "c", "text": "null", "is_correct": false },
+        { "id": "d", "text": "[\"3\", \"12\"]", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le drapeau g (global) demande à match() de trouver toutes les correspondances dans la chaîne, pas seulement la première. Ici, deux séquences de chiffres existent dans le texte : \"3\" et \"12\". match() les renvoie donc toutes les deux, regroupées dans un tableau : [\"3\", \"12\"]. Sans le drapeau g, seule la première correspondance (\"3\") aurait été renvoyée, avec des informations supplémentaires sur sa position.",
+      "wrong_answer_explanations": {
+        "a": "Sans le drapeau g, seule \"3\" serait renvoyée (avec des informations supplémentaires), mais ici g est bien présent, donc les deux correspondances sont incluses.",
+        "b": "match() renvoie toujours des chaînes de caractères, jamais des nombres convertis automatiquement ; le résultat contient \"3\" et \"12\" comme texte, pas comme valeurs numériques.",
+        "c": "Deux correspondances existent bel et bien dans le texte (\"3\" et \"12\"), donc match() ne renvoie pas null dans ce cas précis."
+      },
+      "memory_tip": "Le drapeau g après le motif recherche toutes les correspondances de la chaîne, pas seulement la première trouvée.",
+      "concept_tested": "drapeau_g_toutes_correspondances"
+    },
+    {
+      "id_temp": "js-regex-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que fait ce code : \"2026-07-01\".replace(/-/g, \"/\") ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il supprime tous les tirets sans les remplacer, donnant \"20260701\".", "is_correct": false },
+        { "id": "b", "text": "Il remplace tous les tirets de la chaîne par des barres obliques, donnant \"2026/07/01\".", "is_correct": true },
+        { "id": "c", "text": "Il remplace uniquement le premier tiret rencontré, donnant \"2026/07-01\".", "is_correct": false },
+        { "id": "d", "text": "Il provoque une erreur, car - est un caractère spécial en regex nécessitant un échappement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "replace(motif, remplacement) remplace chaque portion de la chaîne correspondant au motif par la valeur de remplacement indiquée. Ici, le motif /-/g cible tous les tirets (grâce au drapeau g pour une portée globale), et chacun est remplacé par une barre oblique, transformant \"2026-07-01\" en \"2026/07/01\".",
+      "wrong_answer_explanations": {
+        "a": "Une chaîne de remplacement vide aurait effectivement supprimé les tirets, mais ici le remplacement \"/\" est bien fourni, donc les tirets sont remplacés, pas supprimés.",
+        "c": "Sans le drapeau g, seul le premier tiret serait remplacé, mais ici g est bien présent, ce qui étend le remplacement à toutes les occurrences trouvées.",
+        "d": "Le tiret n'est un caractère spécial en regex que dans certains contextes précis, comme à l'intérieur de crochets pour définir une plage ([a-z]) ; utilisé seul comme ici, il n'a pas besoin d'échappement et fonctionne normalement."
+      },
+      "memory_tip": "replace() avec le drapeau g sur le motif remplace toutes les occurrences trouvées, pas seulement la première.",
+      "concept_tested": "methode_replace_avec_drapeau_global"
+    },
+    {
+      "id_temp": "js-regex-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour valider qu'un code postal contient exactement cinq chiffres.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "const motifCodePostal = /^[0-9]{5}$/;" },
+        { "id": "b", "text": "const codePostal = \"75001\";" },
+        { "id": "c", "text": "const estValide = motifCodePostal.test(codePostal);" },
+        { "id": "d", "text": "console.log(estValide);" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "On définit d'abord le motif attendu, avec {5} qui exige exactement cinq répétitions du chiffre précédent, encadré par ^ (début) et $ (fin) pour garantir que toute la chaîne correspond, pas seulement une partie. On déclare ensuite la valeur à tester. On applique test() pour obtenir un résultat booléen. Enfin, on affiche ce résultat.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "{n} après un élément regex exige exactement n répétitions ; ^ et $ garantissent que toute la chaîne correspond, du début à la fin.",
+      "concept_tested": "construction_validation_code_postal_regex"
+    },
+    {
+      "id_temp": "js-regex-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le drapeau qui rend la recherche insensible à la casse (majuscules/minuscules).",
+      "code_snippet": "const motif = /bonjour/___;\nconsole.log(motif.test(\"BONJOUR\"));",
+      "choices": [
+        { "id": "a", "text": "g", "is_correct": false },
+        { "id": "b", "text": "s", "is_correct": false },
+        { "id": "c", "text": "i", "is_correct": true },
+        { "id": "d", "text": "m", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le drapeau i (insensitive, insensible à la casse) rend la correspondance indépendante des majuscules et minuscules. Sans ce drapeau, /bonjour/.test(\"BONJOUR\") renverrait false, car \"bonjour\" et \"BONJOUR\" sont considérés comme différents. Avec i, la correspondance réussit, peu importe la casse utilisée dans la chaîne testée.",
+      "wrong_answer_explanations": {
+        "a": "g (global) recherche toutes les correspondances plutôt que de s'arrêter à la première, mais ne change rien à la sensibilité à la casse.",
+        "b": "s (dotAll) modifie le comportement du point . pour qu'il corresponde aussi aux sauts de ligne, sans lien avec la casse.",
+        "d": "m (multiline) modifie le comportement de ^ et $ pour qu'ils s'appliquent à chaque ligne d'un texte multi-lignes, sans rapport avec la casse."
+      },
+      "memory_tip": "Le drapeau i rend la recherche insensible à la casse : majuscules et minuscules sont alors traitées de façon identique.",
+      "concept_tested": "drapeau_i_insensible_casse"
+    },
+    {
+      "id_temp": "js-regex-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : dans une expression régulière, le point . représente par défaut n'importe quel caractère, sauf un saut de ligne.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Par défaut, le point . dans une expression régulière correspond à n'importe quel caractère unique, à l'exception des sauts de ligne. Pour inclure aussi les sauts de ligne dans cette correspondance, il faut ajouter le drapeau s (dotAll) à l'expression, ce qui change ce comportement par défaut.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait cette exception précise et bien documentée du comportement par défaut du point en expression régulière, qui exclut les sauts de ligne sauf ajout explicite du drapeau s."
+      },
+      "memory_tip": "Le point . correspond à presque tout caractère, sauf un saut de ligne, sauf si le drapeau s est ajouté.",
+      "concept_tested": "comportement_point_exclut_saut_ligne"
+    },
+    {
+      "id_temp": "js-regex-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quelle est la principale différence entre test() et match() pour vérifier une correspondance ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "test() fonctionne uniquement avec des nombres, match() avec du texte.", "is_correct": false },
+        { "id": "b", "text": "match() ne peut jamais être utilisée avec le drapeau g, contrairement à test().", "is_correct": false },
+        { "id": "c", "text": "test() est appelée sur une chaîne, match() sur une expression régulière.", "is_correct": false },
+        { "id": "d", "text": "test() renvoie un simple boolean, tandis que match() renvoie le détail des correspondances trouvées (ou null).", "is_correct": true }
+      ],
+      "correct_answer_explanation": "test() se contente de répondre par true ou false à la question de correspondance, sans détail supplémentaire. match(), appelée sur la chaîne (chaine.match(regex)), renvoie soit un tableau contenant la ou les correspondances trouvées (selon la présence du drapeau g), soit null si rien ne correspond. On choisit l'une ou l'autre selon qu'on a simplement besoin d'une validation ou du contenu précis trouvé.",
+      "wrong_answer_explanations": {
+        "a": "Les deux méthodes fonctionnent avec du texte contenant n'importe quel type de caractères, chiffres inclus ; ce n'est pas une distinction liée au type de données.",
+        "b": "match() peut parfaitement être utilisée avec le drapeau g, ce qui change justement son comportement pour renvoyer toutes les correspondances au lieu d'une seule avec des détails.",
+        "c": "C'est l'inverse : test() s'appelle sur l'expression régulière (regex.test(chaine)), tandis que match() s'appelle sur la chaîne (chaine.match(regex))."
+      },
+      "memory_tip": "test() = réponse binaire simple. match() = détail des correspondances (texte trouvé, position) ou null si rien.",
+      "concept_tested": "difference_test_vs_match"
+    },
+    {
+      "id_temp": "js-regex-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const email = \"contact@exemple.com\";\nconst motif = /^[\\w.]+@[\\w]+\\.[a-z]+$/;\nconsole.log(motif.test(email));",
+      "choices": [
+        { "id": "a", "text": "true", "is_correct": true },
+        { "id": "b", "text": "false", "is_correct": false },
+        { "id": "c", "text": "\"contact@exemple.com\"", "is_correct": false },
+        { "id": "d", "text": "Une erreur de syntaxe dans l'expression régulière.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le motif décrit un format d'email basique : une ou plusieurs lettres, chiffres ou points ([\\w.]+), suivis d'un @, puis une ou plusieurs lettres ou chiffres ([\\w]+), un point littéral (\\.), et enfin une ou plusieurs lettres minuscules ([a-z]+). \"contact@exemple.com\" respecte parfaitement cette structure : \"contact\" avant le @, \"exemple\" après, puis \".com\". test() renvoie donc true.",
+      "wrong_answer_explanations": {
+        "b": "L'adresse email fournie correspond exactement au motif décrit, sans aucune anomalie de format ; le résultat est donc true, pas false.",
+        "c": "test() renvoie toujours un boolean (true ou false), jamais le texte correspondant lui-même ; ce comportement est celui de match(), pas de test().",
+        "d": "Cette expression régulière est syntaxiquement valide en JavaScript, sans erreur de construction."
+      },
+      "memory_tip": "\\. dans une regex représente un point littéral, contrairement au point seul . qui représente n'importe quel caractère.",
+      "concept_tested": "validation_regex_format_email_basique"
+    },
+    {
+      "id_temp": "js-regex-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que signifie le symbole ^ placé au tout début d'une expression régulière, comme dans /^Bonjour/ ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il inverse le résultat de la correspondance.", "is_correct": false },
+        { "id": "b", "text": "Il exige que la correspondance commence précisément au début de la chaîne testée.", "is_correct": true },
+        { "id": "c", "text": "Il rend la correspondance insensible à la casse.", "is_correct": false },
+        { "id": "d", "text": "Il répète l'élément suivant zéro ou une fois.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "^ ancre la correspondance au tout début de la chaîne (ou de chaque ligne, avec le drapeau m). /^Bonjour/.test(\"Bonjour tout le monde\") renvoie true, car la chaîne commence bien par \"Bonjour\". En revanche, /^Bonjour/.test(\"Dire Bonjour\") renverrait false, car \"Bonjour\" n'apparaît pas au tout début de cette chaîne, malgré sa présence ailleurs dans le texte.",
+      "wrong_answer_explanations": {
+        "a": "L'inversion du résultat se fait différemment, par exemple en utilisant ! devant l'appel à test(), pas avec le symbole ^ à l'intérieur du motif lui-même.",
+        "c": "La sensibilité à la casse se contrôle avec le drapeau i, placé après le motif, pas avec le symbole ^ à l'intérieur de celui-ci.",
+        "d": "Un élément répété zéro ou une fois s'exprime avec le symbole ? placé après cet élément, un concept totalement différent de l'ancrage réalisé par ^."
+      },
+      "memory_tip": "^ ancre au début de la chaîne, $ ancre à la fin. Ensemble, ils garantissent une correspondance sur la totalité de la chaîne.",
+      "concept_tested": "symbole_ancrage_debut_chaine"
+    },
+    {
+      "id_temp": "js-regex-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque expression régulière à ce qu'elle valide.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "/^[0-9]{4}$/", "right": "Exactement quatre chiffres, ni plus ni moins" },
+        { "left": "/^[a-zA-Z]+$/", "right": "Uniquement des lettres, une ou plusieurs, majuscules ou minuscules" },
+        { "left": "/^\\d{2}\\/\\d{2}\\/\\d{4}$/", "right": "Une date au format JJ/MM/AAAA" },
+        { "left": "/^.{8,}$/", "right": "Au moins huit caractères, de n'importe quel type" }
+      ],
+      "correct_answer_explanation": "Ces quatre motifs illustrent des validations courantes rencontrées dans des formulaires réels. {4} exige un nombre exact de répétitions. [a-zA-Z]+ combine une plage de lettres avec le quantificateur +. La combinaison de \\d, de barres obliques échappées (\\/) et d'accolades permet de valider un format de date précis. {8,} (avec une virgule et sans limite supérieure) exige un minimum de répétitions, souvent utilisé pour la longueur minimale d'un mot de passe.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "{n} = exactement n fois. {n,} = au moins n fois, sans maximum. Combiner ces quantificateurs avec des classes de caractères couvre la plupart des validations de formulaire.",
+      "concept_tested": "lecture_motifs_regex_validations_courantes"
+    },
+    {
+      "id_temp": "js-regex-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette validation de mot de passe accepte à tort des mots de passe de seulement trois caractères. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: const motDePasse = \"abc\";\n2: const motif = /^.{3,}$/;\n3: const estValide = motif.test(motDePasse);\n4: console.log(estValide);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2 : {3,} exige seulement 3 caractères minimum, ce qui est probablement trop permissif pour un mot de passe sécurisé.", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le motif /^.{3,}$/ exige seulement un minimum de 3 caractères, ce qui explique pourquoi \"abc\" (exactement 3 caractères) est jugé valide par test(). Ce n'est pas un bug de syntaxe, mais un choix de contrainte trop permissif pour un mot de passe réellement sécurisé, où un minimum de 8 caractères ou plus serait généralement recommandé, en remplaçant {3,} par {8,}.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration du mot de passe testé est correcte ; le problème ne vient pas de la valeur elle-même mais de la règle de validation appliquée.",
+        "c": "L'appel à test() est syntaxiquement et logiquement correct ; il applique fidèlement la règle définie à la ligne 2, qui est elle-même trop permissive.",
+        "d": "L'affichage du résultat est correct ; il reflète simplement le résultat (vrai) d'une règle de validation insuffisamment stricte."
+      },
+      "memory_tip": "Une regex de validation peut être syntaxiquement correcte tout en étant mal calibrée pour l'usage réel prévu, comme un minimum trop bas pour un mot de passe.",
+      "concept_tested": "regle_validation_trop_permissive_mot_de_passe"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Expression régulière (regex)",
+      "short_definition": "Motif utilisé pour rechercher, tester ou remplacer des séquences de caractères dans un texte.",
+      "concrete_example": "/^[0-9]+$/ décrit un motif correspondant à une suite d'un ou plusieurs chiffres."
+    },
+    {
+      "term": "test()",
+      "short_definition": "Méthode d'une expression régulière qui renvoie true ou false selon la correspondance avec une chaîne.",
+      "concrete_example": "/bonjour/.test(\"Dire bonjour\") renvoie true."
+    },
+    {
+      "term": "match()",
+      "short_definition": "Méthode d'une chaîne qui renvoie les correspondances trouvées avec un motif, ou null si aucune.",
+      "concrete_example": "\"3 chats, 12 poissons\".match(/[0-9]+/g) renvoie [\"3\", \"12\"]."
+    },
+    {
+      "term": "Drapeau g (global)",
+      "short_definition": "Modificateur qui étend la recherche à toutes les correspondances, pas seulement la première.",
+      "concrete_example": "/-/g cible tous les tirets d'une chaîne, pas seulement le premier rencontré."
+    },
+    {
+      "term": "Drapeau i (insensitive)",
+      "short_definition": "Modificateur qui rend la correspondance insensible à la casse (majuscules/minuscules).",
+      "concrete_example": "/bonjour/i.test(\"BONJOUR\") renvoie true grâce à ce drapeau."
+    },
+    {
+      "term": "Quantificateur",
+      "short_definition": "Symbole qui précise combien de fois l'élément précédent doit se répéter dans le motif.",
+      "concrete_example": "{5} exige exactement cinq répétitions, + exige au moins une fois, * accepte zéro fois ou plus."
+    },
+    {
+      "term": "Ancrage (^ et $)",
+      "short_definition": "Symboles qui forcent une correspondance au début (^) ou à la fin ($) de la chaîne testée.",
+      "concrete_example": "/^[0-9]{5}$/ exige que toute la chaîne, du début à la fin, soit composée de cinq chiffres."
+    }
+  ]
+}

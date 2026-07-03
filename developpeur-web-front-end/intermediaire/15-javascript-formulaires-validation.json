@@ -1,0 +1,369 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "JavaScript — Formulaires et validation",
+  "lesson": {
+    "title": "Contrôler et traiter la saisie utilisateur en JavaScript",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Au-delà de la validation HTML native, JavaScript permet une validation personnalisée plus poussée : vérifier qu'un mot de passe contient un chiffre, que deux champs correspondent, ou afficher des messages d'erreur stylisés selon les besoins précis de l'application."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "L'objet FormData permet de récupérer facilement toutes les valeurs d'un formulaire en une seule fois, sans avoir à sélectionner chaque champ individuellement. new FormData(formulaire) crée cet objet à partir de l'élément <form> correspondant."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "FormData fonctionne comme une enveloppe qui collecte automatiquement le contenu de tous les champs d'un formulaire, prête à être envoyée ou consultée, plutôt que d'aller chercher chaque feuille de papier une par une dans différents tiroirs."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "L'événement submit sur un formulaire se déclenche lors de sa soumission. Appeler event.preventDefault() à l'intérieur empêche le rechargement automatique de la page, ce qui permet de gérer la validation et l'envoi des données entièrement en JavaScript, par exemple via fetch()."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-formulaires-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "À quoi sert l'objet FormData créé avec new FormData(monFormulaire) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il supprime automatiquement tous les champs du formulaire.", "is_correct": false },
+        { "id": "b", "text": "Il regroupe facilement toutes les valeurs saisies dans le formulaire, sans avoir à sélectionner chaque champ un par un.", "is_correct": true },
+        { "id": "c", "text": "Il valide automatiquement chaque champ selon des règles prédéfinies par le navigateur.", "is_correct": false },
+        { "id": "d", "text": "Il affiche visuellement le formulaire dans une nouvelle fenêtre.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "FormData collecte automatiquement toutes les paires nom-valeur des champs d'un formulaire, en se basant sur leurs attributs name, sans avoir besoin de sélectionner et lire chaque champ individuellement avec querySelector. C'est particulièrement utile pour préparer facilement l'envoi de toutes les données d'un formulaire vers un serveur, notamment avec fetch().",
+      "wrong_answer_explanations": {
+        "a": "FormData ne supprime jamais de contenu ; elle se contente de lire et de collecter les valeurs actuelles des champs, sans les modifier.",
+        "c": "FormData ne valide rien par elle-même ; elle collecte simplement les données telles qu'elles sont, valides ou non, sans vérification de format.",
+        "d": "FormData n'a aucun effet visuel ; c'est une structure de données en mémoire, invisible à l'écran, destinée à être manipulée en JavaScript."
+      },
+      "memory_tip": "FormData collecte automatiquement toutes les valeurs d'un formulaire en une seule fois, basé sur les attributs name des champs.",
+      "concept_tested": "role_objet_formdata"
+    },
+    {
+      "id_temp": "js-formulaires-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la méthode appelée sur l'objet événement pour empêcher le rechargement automatique de la page lors de la soumission d'un formulaire.",
+      "code_snippet": "formulaire.addEventListener(\"submit\", (e) => {\n  e.___();\n});",
+      "choices": [
+        { "id": "a", "text": "preventDefault", "is_correct": true },
+        { "id": "b", "text": "stopSubmit", "is_correct": false },
+        { "id": "c", "text": "cancel", "is_correct": false },
+        { "id": "d", "text": "block", "is_correct": false }
+      ],
+      "correct_answer_explanation": "e.preventDefault() annule le comportement par défaut de l'événement submit, qui serait normalement de recharger la page ou de naviguer vers l'URL indiquée dans l'attribut action du formulaire. Cela permet de gérer entièrement la validation et l'envoi des données en JavaScript, sans interruption ni rechargement intempestif de la page.",
+      "wrong_answer_explanations": {
+        "b": "stopSubmit n'est pas une méthode reconnue de l'objet événement en JavaScript.",
+        "c": "cancel n'existe pas non plus comme méthode standard pour cet usage précis sur l'objet événement.",
+        "d": "block n'est pas une méthode JavaScript valide pour cet objet."
+      },
+      "memory_tip": "preventDefault() sur l'événement submit empêche le rechargement automatique de la page, laissant JavaScript gérer la suite.",
+      "concept_tested": "methode_preventdefault_formulaire"
+    },
+    {
+      "id_temp": "js-formulaires-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la validation JavaScript personnalisée doit toujours être doublée par une validation côté serveur, pour des raisons de sécurité.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Toute validation effectuée côté client, que ce soit en HTML natif ou en JavaScript personnalisé, reste facilement contournable par un utilisateur malveillant, qui peut envoyer des requêtes directement au serveur sans passer par le formulaire ni exécuter le JavaScript de la page. Le serveur doit donc toujours revalider indépendamment toutes les données reçues, la validation côté client servant uniquement à améliorer l'expérience utilisateur en donnant un retour immédiat, pas à garantir la sécurité des données.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse créerait une fausse impression de sécurité ; la validation côté client, même sophistiquée en JavaScript, ne remplace jamais la nécessité d'une validation indépendante côté serveur."
+      },
+      "memory_tip": "Toute validation côté client (HTML ou JavaScript) doit toujours être doublée côté serveur, qui ne peut jamais faire confiance aveuglément aux données reçues.",
+      "concept_tested": "necessite_validation_serveur_en_complement"
+    },
+    {
+      "id_temp": "js-formulaires-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce formulaire recharge toujours la page malgré la présence de ce gestionnaire d'événement. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: const formulaire = document.querySelector(\"#contact\");\n2: formulaire.addEventListener(\"submit\", () => {\n3:   console.log(\"Formulaire soumis\");\n4: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2 : la fonction ne reçoit pas l'objet événement, donc preventDefault() ne peut pas être appelée.", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Aucune ligne, ce code est complet et correct.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction passée à addEventListener ne déclare aucun paramètre pour recevoir l'objet événement, et surtout, elle n'appelle jamais preventDefault(). Sans cet appel explicite, le comportement par défaut du navigateur s'exécute normalement : la page se recharge ou navigue selon l'attribut action du formulaire. Il fallait écrire (e) => { e.preventDefault(); console.log(...); } pour bloquer ce rechargement.",
+      "wrong_answer_explanations": {
+        "a": "La sélection du formulaire avec querySelector est correcte.",
+        "c": "console.log(\"Formulaire soumis\") est une instruction valide, mais son exécution ne suffit jamais à elle seule à empêcher le comportement par défaut du formulaire.",
+        "d": "Ce code contient bien une omission critique : sans preventDefault(), le formulaire continuera toujours de recharger la page à chaque soumission."
+      },
+      "memory_tip": "Sans appel explicite à preventDefault() sur l'événement submit, le formulaire recharge toujours la page par défaut.",
+      "concept_tested": "oubli_preventdefault_formulaire_soumis"
+    },
+    {
+      "id_temp": "js-formulaires-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément lié aux formulaires JavaScript à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "FormData", "right": "Collecte automatiquement les valeurs d'un formulaire" },
+        { "left": "event.preventDefault()", "right": "Empêche le rechargement automatique de la page à la soumission" },
+        { "left": "checkValidity()", "right": "Vérifie si un champ respecte ses contraintes de validation HTML" },
+        { "left": "reportValidity()", "right": "Affiche le message d'erreur natif du navigateur pour un champ invalide" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments permettent de combiner validation native et logique JavaScript personnalisée. FormData facilite la récupération groupée des données. preventDefault() garde le contrôle du processus de soumission. checkValidity() interroge par programmation si un champ respecte ses règles HTML (required, pattern, etc.), renvoyant un boolean. reportValidity() va plus loin en affichant explicitement le message d'erreur natif du navigateur, comme si l'utilisateur avait tenté de soumettre normalement.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "checkValidity() renvoie juste un boolean ; reportValidity() affiche en plus le message d'erreur natif visible à l'utilisateur.",
+      "concept_tested": "correspondance_elements_formulaire_js"
+    },
+    {
+      "id_temp": "js-formulaires-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console, sachant que le champ email du formulaire contient \"test@exemple.com\" ?",
+      "code_snippet": "const formulaire = document.querySelector(\"#inscription\");\nconst donnees = new FormData(formulaire);\nconsole.log(donnees.get(\"email\"));",
+      "codesnippet_note": null,
+      "choices": [
+        { "id": "a", "text": "undefined", "is_correct": false },
+        { "id": "b", "text": "L'objet FormData entier.", "is_correct": false },
+        { "id": "c", "text": "\"test@exemple.com\"", "is_correct": true },
+        { "id": "d", "text": "Une erreur, car get() n'existe pas sur FormData.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "donnees.get(\"email\") récupère la valeur associée au champ dont l'attribut name vaut \"email\" dans le formulaire, ici \"test@exemple.com\". FormData possède bien une méthode get(cle) pour accéder à une valeur précise, similaire dans son usage à un objet Map, ce qui rend l'extraction de données individuelles très simple une fois l'objet créé.",
+      "wrong_answer_explanations": {
+        "a": "La valeur est bien présente dans le formulaire et correctement collectée par FormData ; get(\"email\") la retrouve donc sans problème, ce n'est pas undefined.",
+        "b": "get() renvoie une seule valeur précise correspondant à la clé demandée, pas l'objet FormData entier avec toutes les données.",
+        "d": "get() est une méthode bien réelle et standard de l'objet FormData, permettant de récupérer une valeur individuelle par son nom de champ."
+      },
+      "memory_tip": "FormData.get(\"nomDuChamp\") récupère la valeur d'un champ précis, en se basant sur son attribut name.",
+      "concept_tested": "methode_formdata_get"
+    },
+    {
+      "id_temp": "js-formulaires-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il utile d'appeler reportValidity() en JavaScript plutôt que de se fier uniquement à la validation automatique du navigateur à la soumission ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "reportValidity() est la seule méthode capable de valider un champ required.", "is_correct": false },
+        { "id": "b", "text": "reportValidity() supprime définitivement les contraintes de validation HTML natives du champ.", "is_correct": false },
+        { "id": "c", "text": "reportValidity() remplace complètement le besoin d'utiliser preventDefault().", "is_correct": false },
+        { "id": "d", "text": "Pour déclencher manuellement l'affichage des messages d'erreur natifs à un moment précis choisi en JavaScript, par exemple avant un traitement personnalisé supplémentaire.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "reportValidity() permet de déclencher manuellement l'affichage du message d'erreur natif du navigateur pour un champ précis, à n'importe quel moment choisi en JavaScript, pas seulement lors de la tentative de soumission classique. C'est utile par exemple pour valider un champ dès qu'il perd le focus, ou pour combiner cette validation native avec une logique personnalisée supplémentaire avant de continuer le traitement du formulaire.",
+      "wrong_answer_explanations": {
+        "a": "La validation automatique du navigateur à la soumission fonctionne très bien sans jamais appeler explicitement reportValidity() ; cette méthode n'est pas la seule façon de valider un champ required.",
+        "b": "reportValidity() ne supprime jamais les contraintes de validation existantes ; elle se contente de vérifier et d'afficher leur état actuel.",
+        "c": "preventDefault() et reportValidity() ont des rôles complémentaires mais distincts : l'un bloque le rechargement de page, l'autre affiche un message de validation, ils ne sont pas interchangeables."
+      },
+      "memory_tip": "reportValidity() déclenche manuellement l'affichage du message d'erreur natif, à un moment précis choisi en JavaScript.",
+      "concept_tested": "utilite_reportvalidity_controle_manuel"
+    },
+    {
+      "id_temp": "js-formulaires-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour intercepter la soumission d'un formulaire, en extraire les données, puis les afficher.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "const formulaire = document.querySelector(\"#contact\");" },
+        { "id": "b", "text": "formulaire.addEventListener(\"submit\", (e) => {" },
+        { "id": "c", "text": "  e.preventDefault();" },
+        { "id": "d", "text": "  const donnees = new FormData(formulaire);" },
+        { "id": "e", "text": "  console.log(donnees.get(\"nom\"));" },
+        { "id": "f", "text": "});" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e", "f"],
+      "correct_answer_explanation": "On sélectionne d'abord le formulaire, puis on attache un écouteur sur son événement submit. À l'intérieur, on bloque immédiatement le rechargement automatique avec preventDefault(), avant de créer l'objet FormData à partir du formulaire (qui contient les valeurs au moment de la soumission), puis d'en extraire et afficher une valeur précise. Cet ordre garantit que preventDefault() est appelé avant tout traitement, évitant tout risque de rechargement intempestif.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Toujours appeler preventDefault() en tout premier dans un gestionnaire de soumission, avant tout autre traitement.",
+      "concept_tested": "construction_interception_formulaire_complete"
+    },
+    {
+      "id_temp": "js-formulaires-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la propriété qui indique si un champ respecte actuellement ses contraintes de validation, sans afficher de message.",
+      "code_snippet": "const champ = document.querySelector(\"#email\");\nconsole.log(champ.___);",
+      "choices": [
+        { "id": "a", "text": "isValid", "is_correct": false },
+        { "id": "b", "text": "validity.valid", "is_correct": true },
+        { "id": "c", "text": "checked", "is_correct": false },
+        { "id": "d", "text": "valid", "is_correct": false }
+      ],
+      "correct_answer_explanation": "champ.validity.valid est une propriété booléenne qui indique si le champ respecte actuellement l'ensemble de ses contraintes de validation HTML (required, pattern, type, etc.), sans déclencher l'affichage d'aucun message d'erreur, contrairement à checkValidity() ou reportValidity() qui sont des méthodes actives. C'est utile pour simplement consulter l'état de validité sans effet de bord visuel.",
+      "wrong_answer_explanations": {
+        "a": "isValid n'est pas une propriété reconnue sur un élément de formulaire en JavaScript natif.",
+        "c": "checked concerne l'état coché ou non d'une case à cocher ou d'un bouton radio, sans rapport avec la validité générale d'un champ.",
+        "d": "valid seul (sans le préfixe validity.) n'est pas une propriété valide ; il faut toujours passer par l'objet validity du champ."
+      },
+      "memory_tip": "champ.validity.valid consulte silencieusement l'état de validité, sans afficher de message, contrairement à checkValidity() ou reportValidity().",
+      "concept_tested": "propriete_validity_valid"
+    },
+    {
+      "id_temp": "js-formulaires-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : setCustomValidity() permet de définir un message d'erreur personnalisé pour un champ, qui s'affiche comme s'il s'agissait d'une erreur de validation native du navigateur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. champ.setCustomValidity(\"message personnalisé\") marque le champ comme invalide avec ce message précis, qui s'affichera exactement comme un message d'erreur natif lors de la tentative de soumission ou d'un appel à reportValidity(). Pour retirer cette invalidité personnalisée une fois la condition résolue, il faut appeler setCustomValidity(\"\") avec une chaîne vide, ce qui remet le champ dans un état valide selon ses propres règles.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une fonctionnalité réelle et utile de l'API de validation des formulaires, qui permet précisément de créer des règles de validation personnalisées tout en profitant de l'affichage natif des messages d'erreur du navigateur."
+      },
+      "memory_tip": "setCustomValidity(\"message\") crée une erreur personnalisée ; setCustomValidity(\"\") (vide) la retire pour revenir à un état valide.",
+      "concept_tested": "methode_setcustomvalidity_message_personnalise"
+    },
+    {
+      "id_temp": "js-formulaires-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Comment vérifier en JavaScript que deux champs de mot de passe saisis par l'utilisateur correspondent bien ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "En ajoutant simplement l'attribut required sur les deux champs.", "is_correct": false },
+        { "id": "b", "text": "Cette vérification est impossible à réaliser en JavaScript, seul un serveur peut le faire.", "is_correct": false },
+        { "id": "c", "text": "En comparant directement les deux valeurs des champs avec ===, après les avoir récupérées via leur propriété value.", "is_correct": true },
+        { "id": "d", "text": "En utilisant uniquement l'attribut pattern identique sur les deux champs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Pour comparer deux mots de passe saisis, on récupère la valeur de chaque champ via sa propriété value (par exemple champMotDePasse.value et champConfirmation.value), puis on les compare avec l'opérateur d'égalité stricte ===. Si elles diffèrent, on peut afficher une erreur personnalisée, par exemple avec setCustomValidity() sur le champ de confirmation.",
+      "wrong_answer_explanations": {
+        "a": "required rend chaque champ obligatoire individuellement, mais ne compare jamais leur contenu entre eux ; ce n'est pas suffisant pour vérifier une correspondance.",
+        "b": "Cette vérification est parfaitement réalisable côté client en JavaScript, même si elle doit ensuite être revalidée côté serveur pour la sécurité complète du processus.",
+        "d": "pattern impose un format à chaque champ individuellement, sans jamais comparer deux champs différents entre eux."
+      },
+      "memory_tip": "Pour comparer deux champs, récupère leurs valeurs via .value puis compare-les avec ===, aucun attribut HTML seul ne suffit pour cela.",
+      "concept_tested": "verification_correspondance_deux_champs"
+    },
+    {
+      "id_temp": "js-formulaires-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Un formulaire contient <input name=\"couleurs\" value=\"rouge\"> et <input name=\"couleurs\" value=\"bleu\"> (deux champs avec le même name, comme des cases à cocher). Que renvoie donnees.getAll(\"couleurs\") sur l'objet FormData correspondant, si les deux sont cochées ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "\"rougebleu\"", "is_correct": false },
+        { "id": "b", "text": "\"rouge\"", "is_correct": false },
+        { "id": "c", "text": "undefined", "is_correct": false },
+        { "id": "d", "text": "[\"rouge\", \"bleu\"]", "is_correct": true }
+      ],
+      "correct_answer_explanation": "getAll(cle) renvoie un tableau contenant toutes les valeurs associées à ce nom de champ, contrairement à get() qui ne renvoie que la première valeur trouvée. Comme les deux champs partagent le même name=\"couleurs\" et sont tous deux cochés, getAll(\"couleurs\") renvoie [\"rouge\", \"bleu\"], les deux valeurs distinctes.",
+      "wrong_answer_explanations": {
+        "a": "FormData ne concatène jamais les valeurs en une seule chaîne ; elles restent distinctes, chacune un élément séparé du tableau renvoyé.",
+        "b": "get(\"couleurs\") renverrait uniquement \"rouge\", la première valeur trouvée ; mais ici c'est getAll() qui est utilisée, renvoyant toutes les valeurs sous forme de tableau.",
+        "c": "Les champs sont bien présents et cochés dans le formulaire, donc getAll() les trouve normalement, sans jamais renvoyer undefined dans ce cas."
+      },
+      "memory_tip": "get() renvoie la première valeur d'un nom de champ ; getAll() renvoie toutes les valeurs de ce nom sous forme de tableau.",
+      "concept_tested": "methode_formdata_getall_champs_multiples"
+    },
+    {
+      "id_temp": "js-formulaires-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que se passe-t-il si on appelle fetch() avec un objet FormData directement en tant que body de la requête ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il faut obligatoirement convertir FormData en chaîne JSON avec JSON.stringify() avant de l'utiliser dans fetch().", "is_correct": false },
+        { "id": "b", "text": "fetch() accepte directement un objet FormData comme body, en définissant automatiquement l'en-tête Content-Type approprié.", "is_correct": true },
+        { "id": "c", "text": "fetch() rejette systématiquement un objet FormData, provoquant une erreur.", "is_correct": false },
+        { "id": "d", "text": "FormData ne peut être utilisée qu'avec la méthode HTTP GET, jamais POST.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "fetch() accepte nativement un objet FormData directement comme valeur de body, sans conversion préalable. Le navigateur configure alors automatiquement l'en-tête Content-Type approprié (généralement multipart/form-data), ce qui est particulièrement pratique pour envoyer des formulaires contenant potentiellement des fichiers, en plus des champs de texte classiques.",
+      "wrong_answer_explanations": {
+        "a": "Convertir FormData en JSON avec JSON.stringify() ne fonctionne d'ailleurs pas correctement, car FormData n'est pas une structure de données sérialisable simplement de cette façon ; il faut la transmettre telle quelle à fetch().",
+        "c": "fetch() est spécifiquement conçue pour accepter FormData comme corps de requête, sans provoquer d'erreur ; c'est un usage standard et bien supporté.",
+        "d": "FormData s'utilise couramment avec la méthode POST (la plus fréquente pour l'envoi de formulaires), mais rien n'empêche techniquement son usage avec d'autres méthodes HTTP selon le besoin."
+      },
+      "memory_tip": "fetch() accepte FormData directement comme body, avec configuration automatique de l'en-tête Content-Type adapté.",
+      "concept_tested": "utilisation_formdata_avec_fetch"
+    },
+    {
+      "id_temp": "js-formulaires-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque méthode liée à la validation à son comportement précis.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "checkValidity()", "right": "Renvoie un boolean, sans afficher de message d'erreur" },
+        { "left": "reportValidity()", "right": "Renvoie un boolean ET affiche le message d'erreur natif si invalide" },
+        { "left": "setCustomValidity(\"message\")", "right": "Force un champ à être invalide avec un message personnalisé" },
+        { "left": "setCustomValidity(\"\")", "right": "Retire une invalidité personnalisée précédemment définie" }
+      ],
+      "correct_answer_explanation": "Ces quatre méthodes permettent un contrôle fin de la validation en JavaScript, au-delà de la validation HTML automatique à la soumission. checkValidity() est silencieuse, utile pour une simple vérification logique. reportValidity() est plus visible, utile pour guider directement l'utilisateur. setCustomValidity() permet d'imposer ou de retirer des règles de validation entièrement personnalisées, au-delà de ce que permettent les attributs HTML natifs comme pattern ou required.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "checkValidity = silencieux, reportValidity = visible, setCustomValidity = règle personnalisée à imposer ou retirer.",
+      "concept_tested": "synthese_methodes_validation_formulaire"
+    },
+    {
+      "id_temp": "js-formulaires-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code censé vérifier la correspondance de deux mots de passe affiche toujours \"Les mots de passe ne correspondent pas\", même quand ils sont identiques. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: const motDePasse = document.querySelector(\"#motdepasse\");\n2: const confirmation = document.querySelector(\"#confirmation\");\n3: \n4: if (motDePasse === confirmation) {\n5:   console.log(\"Les mots de passe correspondent\");\n6: } else {\n7:   console.log(\"Les mots de passe ne correspondent pas\");\n8: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 4 : la comparaison se fait entre les éléments HTML eux-mêmes, pas entre leurs valeurs saisies.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 5", "is_correct": false },
+        { "id": "d", "text": "Ligne 7", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 4 compare motDePasse et confirmation directement, qui sont deux éléments DOM distincts (deux objets différents en mémoire), jamais égaux entre eux même s'ils contiennent la même valeur saisie. Il fallait comparer leur contenu textuel avec motDePasse.value === confirmation.value, en accédant explicitement à la propriété value de chaque champ, pour comparer réellement le texte saisi par l'utilisateur.",
+      "wrong_answer_explanations": {
+        "b": "La sélection du premier champ avec querySelector est correcte.",
+        "c": "console.log(\"Les mots de passe correspondent\"); est correct en lui-même, mais ce bloc n'est jamais exécuté à cause de la comparaison erronée à la ligne 4.",
+        "d": "console.log(\"Les mots de passe ne correspondent pas\"); est correct en lui-même ; le problème n'est pas cet affichage mais la condition qui y mène toujours."
+      },
+      "memory_tip": "Comparer deux éléments DOM directement compare leur identité (toujours différente), pas leur contenu ; toujours utiliser .value pour comparer des saisies.",
+      "concept_tested": "erreur_comparaison_elements_dom_au_lieu_value"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "FormData",
+      "short_definition": "Objet JavaScript qui collecte automatiquement toutes les valeurs d'un formulaire, basé sur l'attribut name des champs.",
+      "concrete_example": "new FormData(document.querySelector(\"#contact\")) crée cet objet à partir du formulaire correspondant."
+    },
+    {
+      "term": "event.preventDefault()",
+      "short_definition": "Méthode qui annule le comportement par défaut d'un événement, comme le rechargement de page à la soumission d'un formulaire.",
+      "concrete_example": "e.preventDefault(); dans un écouteur \"submit\" empêche le rechargement automatique."
+    },
+    {
+      "term": "checkValidity()",
+      "short_definition": "Méthode qui vérifie si un champ respecte ses contraintes de validation, en renvoyant un boolean sans afficher de message.",
+      "concrete_example": "champ.checkValidity() renvoie true ou false selon l'état actuel du champ."
+    },
+    {
+      "term": "reportValidity()",
+      "short_definition": "Méthode qui vérifie la validité d'un champ et affiche explicitement le message d'erreur natif si besoin.",
+      "concrete_example": "champ.reportValidity() déclenche l'affichage du message d'erreur natif du navigateur."
+    },
+    {
+      "term": "setCustomValidity()",
+      "short_definition": "Méthode qui définit un message d'erreur personnalisé, affiché comme une erreur de validation native.",
+      "concrete_example": "champ.setCustomValidity(\"Les mots de passe ne correspondent pas\"); force le champ à être invalide avec ce message."
+    },
+    {
+      "term": "FormData.get()",
+      "short_definition": "Méthode qui récupère la première valeur associée à un nom de champ dans un objet FormData.",
+      "concrete_example": "donnees.get(\"email\") renvoie la valeur saisie dans le champ nommé email."
+    },
+    {
+      "term": "FormData.getAll()",
+      "short_definition": "Méthode qui récupère toutes les valeurs associées à un même nom de champ, sous forme de tableau.",
+      "concrete_example": "donnees.getAll(\"couleurs\") renvoie un tableau si plusieurs champs partagent ce même nom."
+    }
+  ]
+}

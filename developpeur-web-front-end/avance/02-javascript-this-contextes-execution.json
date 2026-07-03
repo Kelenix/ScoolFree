@@ -1,0 +1,370 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "JavaScript — this et contextes d'exécution",
+  "lesson": {
+    "title": "Comprendre à qui appartient this",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "this est un mot-clé spécial dont la valeur dépend de la façon dont une fonction est appelée, pas de l'endroit où elle est écrite. Dans une méthode d'objet, this représente généralement l'objet qui appelle la méthode."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Pense à this comme à un badge d'identité que la fonction reçoit uniquement au moment où on l'appelle, pas au moment où on l'écrit. Le même badge (this) peut représenter des personnes différentes selon la porte (l'appel) par laquelle la fonction est invoquée."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Les méthodes call(), apply() et bind() permettent de contrôler explicitement quelle valeur this doit prendre lors de l'exécution d'une fonction. call() et apply() exécutent la fonction immédiatement avec le this fourni, tandis que bind() renvoie une nouvelle fonction avec ce this figé, sans l'exécuter tout de suite."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Les fonctions fléchées n'ont pas leur propre this : elles héritent du this de leur environnement d'écriture (la portée lexicale environnante), ce qui les rend très utiles à l'intérieur d'une méthode pour éviter les pertes de contexte fréquentes avec les fonctions classiques."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-this-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que détermine principalement la valeur de this dans une fonction classique en JavaScript ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'endroit où la fonction a été écrite dans le code.", "is_correct": false },
+        { "id": "b", "text": "La façon dont la fonction est appelée au moment de l'exécution.", "is_correct": true },
+        { "id": "c", "text": "Le nombre de paramètres que la fonction accepte.", "is_correct": false },
+        { "id": "d", "text": "Le type de données renvoyé par la fonction.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Contrairement aux variables classiques qui suivent la portée lexicale (l'endroit d'écriture), this est déterminé dynamiquement au moment de l'appel de la fonction. La même fonction peut avoir un this différent selon qu'elle est appelée comme méthode d'un objet (objet.methode()), seule (fonction()), ou avec call/apply/bind qui imposent explicitement une valeur.",
+      "wrong_answer_explanations": {
+        "a": "C'est exactement l'inverse de la règle des fonctions fléchées, mais pour une fonction classique, l'endroit d'écriture n'a aucune influence sur la valeur de this.",
+        "c": "Le nombre de paramètres d'une fonction n'a aucun rapport avec la détermination de this.",
+        "d": "Le type de valeur renvoyée par une fonction est totalement indépendant de la valeur de this pendant son exécution."
+      },
+      "memory_tip": "this se décide au moment de l'appel (« qui m'appelle ? »), jamais au moment de l'écriture du code.",
+      "concept_tested": "this_determine_par_appel"
+    },
+    {
+      "id_temp": "js-this-002",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const utilisateur = {\n  nom: \"Lina\",\n  saluer: function () {\n    console.log(`Bonjour, je suis ${this.nom}`);\n  }\n};\n\nutilisateur.saluer();",
+      "choices": [
+        { "id": "a", "text": "Bonjour, je suis Lina", "is_correct": true },
+        { "id": "b", "text": "Bonjour, je suis undefined", "is_correct": false },
+        { "id": "c", "text": "Une erreur, car this n'est pas défini.", "is_correct": false },
+        { "id": "d", "text": "Bonjour, je suis utilisateur", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Quand une fonction est appelée comme méthode d'un objet, avec la syntaxe objet.methode(), this à l'intérieur de cette fonction représente l'objet qui précède le point au moment de l'appel : ici, utilisateur. this.nom vaut donc \"Lina\", et le message s'affiche correctement. C'est le cas d'usage le plus simple et le plus courant de this en JavaScript.",
+      "wrong_answer_explanations": {
+        "b": "this.nom est parfaitement défini ici, car this pointe vers utilisateur, qui possède bien une propriété nom.",
+        "c": "this a toujours une valeur définie lors d'un appel de méthode classique comme celui-ci ; aucune erreur n'est levée dans ce contexte.",
+        "d": "this ne fait jamais référence au nom de la variable qui stocke l'objet, mais à l'objet lui-même. this.nom accède donc à la propriété nom de cet objet, pas au mot \"utilisateur\"."
+      },
+      "memory_tip": "objet.methode() → this dans methode représente objet, celui situé juste avant le point au moment de l'appel.",
+      "concept_tested": "this_dans_methode_objet_simple"
+    },
+    {
+      "id_temp": "js-this-003",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code affiche \"Bonjour, je suis undefined\" au lieu du nom attendu. Sur quelle ligne se trouve la cause du problème ?",
+      "code_snippet": "1: const utilisateur = {\n2:   nom: \"Sam\",\n3:   saluer: function () {\n4:     setTimeout(function () {\n5:       console.log(`Bonjour, je suis ${this.nom}`);\n6:     }, 1000);\n7:   }\n8: };\n9: utilisateur.saluer();",
+      "choices": [
+        { "id": "a", "text": "Ligne 3", "is_correct": false },
+        { "id": "b", "text": "Ligne 4", "is_correct": true },
+        { "id": "c", "text": "Ligne 5", "is_correct": false },
+        { "id": "d", "text": "Ligne 9", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction classique passée à setTimeout à la ligne 4 est appelée par setTimeout lui-même, pas par utilisateur.methode(). Elle perd donc totalement le lien avec l'objet utilisateur : this à l'intérieur de cette fonction classique ne pointe plus vers utilisateur, mais vers l'objet global (ou undefined en mode strict), qui n'a pas de propriété nom. C'est un piège très classique appelé « perte de contexte de this ». La solution la plus simple est de remplacer la fonction classique par une fonction fléchée à la ligne 4, qui hériterait alors du this de saluer.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la méthode saluer avec function() est correcte en elle-même ; le problème survient plus loin, avec la fonction imbriquée passée à setTimeout.",
+        "c": "console.log(...) affiche fidèlement la valeur de this.nom telle qu'elle est au moment de l'exécution ; le problème vient de la valeur incorrecte de this, pas de cette ligne.",
+        "d": "L'appel utilisateur.saluer() est correctement effectué comme une méthode, ce qui donne initialement le bon this à l'intérieur de saluer elle-même."
+      },
+      "memory_tip": "Une fonction classique passée en callback (comme à setTimeout) perd le this de la méthode englobante. Utilise une fonction fléchée pour le conserver.",
+      "concept_tested": "perte_contexte_this_callback_settimeout"
+    },
+    {
+      "id_temp": "js-this-004",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque méthode de contrôle de this à son comportement.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "call()", "right": "Exécute la fonction immédiatement avec le this fourni et des arguments listés un par un" },
+        { "left": "apply()", "right": "Exécute la fonction immédiatement avec le this fourni et des arguments regroupés dans un tableau" },
+        { "left": "bind()", "right": "Renvoie une nouvelle fonction avec le this figé, sans l'exécuter immédiatement" },
+        { "left": "Fonction fléchée", "right": "N'a pas son propre this ; hérite de celui de son environnement d'écriture" }
+      ],
+      "correct_answer_explanation": "Ces quatre outils permettent de maîtriser le contrôle de this dans des situations complexes. call() et apply() font la même chose (forcer un this précis et exécuter immédiatement), leur seule différence étant la façon de transmettre les arguments (un par un pour call, en tableau pour apply). bind() diffère en ne lançant pas l'exécution tout de suite, mais en produisant une fonction réutilisable avec un this déjà figé. La fonction fléchée, elle, évite complètement le problème en n'ayant jamais de this propre.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "call = arguments un par un, apply = arguments en tableau (Array), bind = fige pour plus tard, sans exécuter.",
+      "concept_tested": "correspondance_call_apply_bind_arrow"
+    },
+    {
+      "id_temp": "js-this-005",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const utilisateur = {\n  nom: \"Nour\",\n  saluer: function () {\n    const salutation = () => {\n      console.log(`Bonjour, je suis ${this.nom}`);\n    };\n    salutation();\n  }\n};\n\nutilisateur.saluer();",
+      "choices": [
+        { "id": "a", "text": "Bonjour, je suis Nour", "is_correct": true },
+        { "id": "b", "text": "Bonjour, je suis undefined", "is_correct": false },
+        { "id": "c", "text": "Une erreur de syntaxe.", "is_correct": false },
+        { "id": "d", "text": "Bonjour, je suis salutation", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Contrairement à une fonction classique, la fonction fléchée salutation n'a pas son propre this : elle hérite du this de son environnement d'écriture, ici le corps de la méthode saluer. Comme saluer a été appelée via utilisateur.saluer(), son this vaut utilisateur, et la fonction fléchée interne hérite de cette même valeur. this.nom vaut donc bien \"Nour\", contrairement à l'exemple équivalent utilisant une fonction classique dans setTimeout, qui perdrait ce contexte.",
+      "wrong_answer_explanations": {
+        "b": "C'est précisément le problème que les fonctions fléchées permettent d'éviter : elles n'ont pas de this propre pouvant devenir undefined dans ce genre de situation.",
+        "c": "Le code est syntaxiquement valide ; les fonctions fléchées imbriquées dans une méthode sont une pratique tout à fait courante et correcte.",
+        "d": "this ne fait jamais référence au nom de la fonction elle-même ; il représente toujours un objet, ici utilisateur, hérité par la fonction fléchée."
+      },
+      "memory_tip": "Une fonction fléchée n'a pas de this propre ; elle emprunte celui de la fonction ou du bloc qui l'entoure au moment de son écriture.",
+      "concept_tested": "arrow_function_herite_this_lexical"
+    },
+    {
+      "id_temp": "js-this-006",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la méthode qui permet d'exécuter immédiatement saluer avec this fixé à autreUtilisateur.",
+      "code_snippet": "function saluer() {\n  console.log(`Bonjour, je suis ${this.nom}`);\n}\n\nconst autreUtilisateur = { nom: \"Théo\" };\nsaluer.___(autreUtilisateur);",
+      "choices": [
+        { "id": "a", "text": "call", "is_correct": true },
+        { "id": "b", "text": "bind", "is_correct": false },
+        { "id": "c", "text": "run", "is_correct": false },
+        { "id": "d", "text": "this", "is_correct": false }
+      ],
+      "correct_answer_explanation": "call(autreUtilisateur) exécute immédiatement la fonction saluer, en forçant this à valoir autreUtilisateur pendant cette exécution précise. Le message affiché sera donc \"Bonjour, je suis Théo\". C'est une façon d'emprunter une fonction définie ailleurs et de l'exécuter avec un contexte différent de celui prévu initialement.",
+      "wrong_answer_explanations": {
+        "b": "bind(autreUtilisateur) ne déclenche pas l'exécution immédiate : elle renvoie une nouvelle fonction avec ce this figé, qu'il faudrait encore appeler séparément avec des parenthèses supplémentaires.",
+        "c": "run n'est pas une méthode reconnue sur les fonctions JavaScript pour ce genre d'usage.",
+        "d": "this n'est pas une méthode que l'on peut appeler sur une fonction ; c'est un mot-clé qui prend une valeur pendant l'exécution."
+      },
+      "memory_tip": "call() exécute tout de suite avec le this indiqué. bind() attend d'être rappelée avec des parenthèses supplémentaires.",
+      "concept_tested": "methode_call_execution_immediate"
+    },
+    {
+      "id_temp": "js-this-007",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : bind() exécute immédiatement la fonction avec le this fourni, exactement comme call().",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. bind() ne déclenche jamais l'exécution immédiate de la fonction. Elle renvoie une toute nouvelle fonction, avec le this définitivement figé à la valeur fournie, mais qu'il faut encore appeler séparément (avec des parenthèses) pour qu'elle s'exécute réellement. C'est très différent de call() et apply(), qui exécutent la fonction tout de suite au moment de l'appel.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse confondrait bind() avec call() ou apply(), qui elles exécutent effectivement la fonction immédiatement, contrairement à bind()."
+      },
+      "memory_tip": "bind() prépare une fonction pour plus tard, elle ne l'exécute jamais toute seule. Il faut encore l'appeler explicitement.",
+      "concept_tested": "bind_ne_execute_pas_immediatement"
+    },
+    {
+      "id_temp": "js-this-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces lignes dans l'ordre pour créer une fonction figée avec bind(), puis l'appeler séparément.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "function saluer() { console.log(`Bonjour, je suis ${this.nom}`); }" },
+        { "id": "b", "text": "const utilisateur = { nom: \"Alex\" };" },
+        { "id": "c", "text": "const saluerAlex = saluer.bind(utilisateur);" },
+        { "id": "d", "text": "saluerAlex();" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "On commence par définir la fonction générique saluer, indépendante de tout objet précis. On crée ensuite l'objet utilisateur qui servira de contexte. bind(utilisateur) produit une nouvelle fonction saluerAlex, avec this définitivement figé sur utilisateur, mais sans exécution immédiate. Ce n'est qu'à la dernière ligne, avec l'appel explicite saluerAlex(), que la fonction s'exécute réellement, affichant \"Bonjour, je suis Alex\".",
+      "wrong_answer_explanations": {},
+      "memory_tip": "bind() crée une fonction prête à l'emploi avec un this fixé ; il faut toujours l'appeler séparément avec des parenthèses ensuite.",
+      "concept_tested": "ordre_creation_appel_fonction_bind"
+    },
+    {
+      "id_temp": "js-this-009",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quelle est la principale différence entre call() et apply() ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "call() accepte les arguments un par un, apply() les accepte regroupés dans un tableau.", "is_correct": true },
+        { "id": "b", "text": "call() exécute la fonction immédiatement, apply() attend un appel séparé.", "is_correct": false },
+        { "id": "c", "text": "apply() ne fonctionne qu'avec des fonctions fléchées.", "is_correct": false },
+        { "id": "d", "text": "call() ne fonctionne qu'avec des méthodes d'objet, jamais avec des fonctions indépendantes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "call() et apply() ont exactement le même rôle (imposer un this et exécuter immédiatement), mais elles diffèrent dans la façon de transmettre les arguments supplémentaires de la fonction. call(this, arg1, arg2) les liste un par un, tandis que apply(this, [arg1, arg2]) les regroupe dans un seul tableau. Ce détail devient utile quand on possède déjà les arguments sous forme de tableau et qu'on ne veut pas les extraire un par un manuellement.",
+      "wrong_answer_explanations": {
+        "b": "Les deux méthodes, call() et apply(), exécutent la fonction immédiatement ; c'est bind() qui, seule, diffère en attendant un appel séparé.",
+        "c": "apply() fonctionne avec n'importe quelle fonction classique ; les fonctions fléchées, elles, ignorent de toute façon la valeur de this fournie par ces méthodes, car elles n'ont pas de this propre.",
+        "d": "call() peut s'utiliser avec n'importe quelle fonction indépendante, pas seulement des méthodes d'objet ; c'est même l'un de ses usages les plus fréquents, pour emprunter une fonction à un autre contexte."
+      },
+      "memory_tip": "call = arguments séparés par des virgules. apply = arguments regroupés dans un tableau ([ ]).",
+      "concept_tested": "difference_call_vs_apply"
+    },
+    {
+      "id_temp": "js-this-010",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "function afficherInfo(ville, pays) {\n  console.log(`${this.nom} habite à ${ville}, ${pays}`);\n}\n\nconst personne = { nom: \"Kim\" };\nafficherInfo.call(personne, \"Lyon\", \"France\");",
+      "choices": [
+        { "id": "a", "text": "Kim habite à Lyon, France", "is_correct": true },
+        { "id": "b", "text": "undefined habite à Lyon, France", "is_correct": false },
+        { "id": "c", "text": "Kim habite à France, Lyon", "is_correct": false },
+        { "id": "d", "text": "Une erreur, car call() ne peut recevoir que deux arguments.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "call() force this à valoir personne pour cette exécution précise, donc this.nom vaut \"Kim\". Les arguments suivants (\"Lyon\" puis \"France\") sont transmis dans l'ordre à la fonction, correspondant respectivement aux paramètres ville et pays. Le message affiché combine donc correctement toutes ces valeurs : \"Kim habite à Lyon, France\".",
+      "wrong_answer_explanations": {
+        "b": "this.nom est parfaitement défini ici, car call() a explicitement fixé this à personne, qui possède bien une propriété nom valant \"Kim\".",
+        "c": "Les arguments sont transmis dans l'ordre exact où ils sont écrits après le premier argument (le this) : \"Lyon\" correspond à ville, \"France\" à pays, sans inversion.",
+        "d": "call() peut recevoir un nombre illimité d'arguments après le premier (qui définit this) ; il n'existe aucune limite de deux arguments supplémentaires."
+      },
+      "memory_tip": "call(this, arg1, arg2, ...) : le premier argument fixe this, tous les suivants sont transmis dans l'ordre à la fonction.",
+      "concept_tested": "call_avec_arguments_supplementaires"
+    },
+    {
+      "id_temp": "js-this-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Dans un gestionnaire d'événement DOM classique comme element.addEventListener(\"click\", function() { ... }), que représente this à l'intérieur de la fonction (non fléchée) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'objet global window, toujours.", "is_correct": false },
+        { "id": "b", "text": "L'élément DOM sur lequel l'écouteur a été attaché.", "is_correct": true },
+        { "id": "c", "text": "undefined, systématiquement.", "is_correct": false },
+        { "id": "d", "text": "L'événement lui-même (l'objet event).", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Quand une fonction classique (non fléchée) est utilisée comme gestionnaire d'événement, le navigateur l'appelle d'une façon particulière qui fixe automatiquement this sur l'élément DOM auquel l'écouteur a été attaché. C'est très pratique pour accéder à des propriétés de cet élément directement via this, sans avoir besoin de le reséléctionner. Ce comportement change si on utilise une fonction fléchée à la place, qui elle hériterait du this de son contexte d'écriture environnant, généralement pas l'élément DOM.",
+      "wrong_answer_explanations": {
+        "a": "this ne pointe pas vers window dans ce contexte précis ; c'est le comportement d'une fonction classique appelée seule, sans objet précédent, un cas différent de celui d'un gestionnaire d'événement.",
+        "c": "this a une valeur bien définie dans ce contexte, l'élément DOM concerné ; il n'est jamais undefined ici, même en mode strict.",
+        "d": "L'objet événement est transmis séparément comme paramètre de la fonction (souvent nommé e ou event), pas via this qui, lui, représente l'élément DOM."
+      },
+      "memory_tip": "Dans un gestionnaire d'événement avec une fonction classique, this = l'élément DOM concerné par l'événement.",
+      "concept_tested": "this_dans_gestionnaire_evenement_dom"
+    },
+    {
+      "id_temp": "js-this-012",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette méthode extraite dans une variable ne fonctionne plus comme prévu une fois appelée séparément. Sur quelle ligne se trouve la source du problème ?",
+      "code_snippet": "1: const utilisateur = {\n2:   nom: \"Eli\",\n3:   saluer: function () {\n4:     console.log(`Bonjour, je suis ${this.nom}`);\n5:   }\n6: };\n7: \n8: const fonctionExtraite = utilisateur.saluer;\n9: fonctionExtraite();",
+      "choices": [
+        { "id": "a", "text": "Ligne 3", "is_correct": false },
+        { "id": "b", "text": "Ligne 8", "is_correct": false },
+        { "id": "c", "text": "Ligne 9", "is_correct": true },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "À la ligne 9, fonctionExtraite() est appelée seule, sans être précédée d'un objet (pas de syntaxe objet.methode()). Le lien avec utilisateur a été perdu dès l'extraction à la ligne 8 : this ne dépend jamais de l'endroit où la fonction a été définie, mais de la façon dont elle est appelée. Ici, appelée seule, this ne vaut plus utilisateur mais devient undefined (en mode strict) ou l'objet global, ce qui casse l'accès à this.nom.",
+      "wrong_answer_explanations": {
+        "a": "La définition de la méthode saluer à l'intérieur de l'objet est parfaitement correcte en elle-même.",
+        "b": "Extraire une référence vers une fonction dans une variable est une opération valide en JavaScript ; le problème n'apparaît qu'au moment de l'appel, pas de l'extraction.",
+        "d": "console.log(...) affiche fidèlement ce que this.nom contient réellement au moment de l'exécution ; la ligne en elle-même ne contient pas l'erreur."
+      },
+      "memory_tip": "Extraire une méthode dans une variable puis l'appeler seule casse le lien this avec l'objet d'origine.",
+      "concept_tested": "perte_this_extraction_methode_variable"
+    },
+    {
+      "id_temp": "js-this-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi utilise-t-on souvent bind() sur une méthode avant de la passer en callback, par exemple à addEventListener ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour garantir que this, à l'intérieur de la méthode, continue de représenter l'objet d'origine, même une fois appelée par un autre code.", "is_correct": true },
+        { "id": "b", "text": "Pour accélérer l'exécution de la méthode.", "is_correct": false },
+        { "id": "c", "text": "Pour transformer la méthode en Promise.", "is_correct": false },
+        { "id": "d", "text": "Pour empêcher la méthode d'être appelée plusieurs fois.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Quand une méthode est passée en callback (par exemple bouton.addEventListener(\"click\", objet.methode)), elle perd son lien avec l'objet d'origine, car elle sera appelée par le code interne d'addEventListener, pas via objet.methode(). En utilisant objet.methode.bind(objet), on fige définitivement this sur objet, quelle que soit la façon dont la fonction sera ensuite invoquée. C'est une solution alternative à l'utilisation d'une fonction fléchée englobante.",
+      "wrong_answer_explanations": {
+        "b": "bind() n'a aucun effet mesurable sur la vitesse d'exécution ; son rôle est exclusivement de contrôler la valeur de this, pas la performance.",
+        "c": "bind() ne transforme jamais une fonction en Promise ; ces deux concepts sont complètement indépendants l'un de l'autre.",
+        "d": "bind() n'impose aucune limite sur le nombre d'appels possibles à la fonction résultante ; elle peut être appelée autant de fois que nécessaire."
+      },
+      "memory_tip": "bind() avant un callback = garantir que this restera toujours le bon objet, peu importe qui appelle la fonction ensuite.",
+      "concept_tested": "usage_bind_avant_callback"
+    },
+    {
+      "id_temp": "js-this-014",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : appeler une fonction fléchée avec call(), apply() ou bind() permet quand même de modifier la valeur de son this.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Une fonction fléchée n'ayant pas de this propre, elle ignore totalement le premier argument fourni à call(), apply() ou bind(). Son this reste toujours celui hérité de son contexte lexical d'écriture, peu importe la méthode utilisée pour tenter de le modifier. C'est une différence fondamentale avec les fonctions classiques, sur lesquelles ces trois méthodes ont un effet réel.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignorerait la nature même des fonctions fléchées, conçues précisément pour ne jamais posséder de this propre modifiable, contrairement aux fonctions classiques."
+      },
+      "memory_tip": "call, apply et bind n'ont aucun effet sur le this d'une fonction fléchée : elle garde toujours son this hérité du contexte d'écriture.",
+      "concept_tested": "call_apply_bind_sans_effet_sur_arrow"
+    },
+    {
+      "id_temp": "js-this-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que vaut this dans une fonction classique appelée seule, en dehors de tout objet, en mode strict (\"use strict\")?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'objet global (window dans un navigateur).", "is_correct": false },
+        { "id": "b", "text": "undefined", "is_correct": true },
+        { "id": "c", "text": "null", "is_correct": false },
+        { "id": "d", "text": "Le nom de la fonction elle-même.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En mode strict, une fonction classique appelée sans être rattachée à un objet (comme maFonction() directement) a un this qui vaut undefined, plutôt que de retomber par défaut sur l'objet global. C'est une amélioration volontaire du mode strict par rapport au mode non strict, où this vaudrait automatiquement l'objet global (window) dans ce même cas, ce qui pouvait provoquer des bugs silencieux difficiles à repérer.",
+      "wrong_answer_explanations": {
+        "a": "C'est le comportement du mode non strict (classique, sans \"use strict\") ; le mode strict corrige justement ce comportement en réglant this sur undefined dans ce cas précis.",
+        "c": "null n'est jamais la valeur automatique de this dans ce contexte, que ce soit en mode strict ou non strict ; c'est undefined qui s'applique en mode strict.",
+        "d": "this ne fait jamais référence au nom de la fonction qui l'utilise ; c'est un concept totalement distinct du nom de la fonction elle-même."
+      },
+      "memory_tip": "Mode strict + fonction appelée seule = this vaut undefined, pas l'objet global comme en mode classique.",
+      "concept_tested": "this_mode_strict_fonction_seule"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "this",
+      "short_definition": "Mot-clé dont la valeur représente le contexte d'exécution d'une fonction, déterminé par la façon dont elle est appelée.",
+      "concrete_example": "Dans objet.methode(), this à l'intérieur de methode représente objet."
+    },
+    {
+      "term": "call()",
+      "short_definition": "Méthode qui exécute une fonction immédiatement avec un this fourni, et des arguments listés un par un.",
+      "concrete_example": "saluer.call(personne, \"Paris\") exécute saluer avec this fixé à personne."
+    },
+    {
+      "term": "apply()",
+      "short_definition": "Méthode qui exécute une fonction immédiatement avec un this fourni, et des arguments regroupés dans un tableau.",
+      "concrete_example": "saluer.apply(personne, [\"Paris\", \"France\"]) transmet les arguments sous forme de tableau."
+    },
+    {
+      "term": "bind()",
+      "short_definition": "Méthode qui renvoie une nouvelle fonction avec le this figé, sans l'exécuter immédiatement.",
+      "concrete_example": "const saluerFixe = saluer.bind(personne); crée une fonction réutilisable avec this déjà fixé."
+    },
+    {
+      "term": "Perte de contexte",
+      "short_definition": "Situation où this ne représente plus l'objet attendu, souvent après extraction ou passage en callback d'une méthode.",
+      "concrete_example": "const f = objet.methode; f(); perd le lien entre this et objet."
+    },
+    {
+      "term": "this lexical (fonction fléchée)",
+      "short_definition": "Comportement des fonctions fléchées qui héritent du this de leur environnement d'écriture, sans en posséder un propre.",
+      "concrete_example": "Une fonction fléchée définie dans une méthode hérite du this de cette méthode, sans le perdre en callback."
+    },
+    {
+      "term": "Mode strict",
+      "short_definition": "Mode d'exécution JavaScript plus rigoureux, activé avec \"use strict\", qui modifie certains comportements par défaut comme this.",
+      "concrete_example": "En mode strict, this vaut undefined dans une fonction appelée seule, au lieu de l'objet global."
+    }
+  ]
+}

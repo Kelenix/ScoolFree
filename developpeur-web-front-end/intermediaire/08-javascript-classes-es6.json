@@ -1,0 +1,369 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "JavaScript — Classes ES6",
+  "lesson": {
+    "title": "Créer des modèles d'objets réutilisables",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une classe est un modèle qui décrit la structure et le comportement d'un ensemble d'objets similaires. Elle se déclare avec le mot-clé class, et contient une méthode spéciale constructor, exécutée automatiquement à chaque création d'un nouvel objet."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Une classe est comme un plan de construction pour des maisons identiques dans leur structure mais différentes dans leurs finitions. Le constructor, c'est l'étape de personnalisation initiale : chaque maison (objet) reçoit sa propre couleur de porte, mais toutes suivent le même plan général."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "new NomDeClasse(arguments) crée une instance de la classe : un nouvel objet basé sur ce modèle. Le constructor reçoit ces arguments et les assigne généralement à this, pour que chaque instance ait ses propres valeurs de propriétés."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "extends permet à une classe d'hériter des propriétés et méthodes d'une autre classe, évitant de dupliquer du code commun. super() appelle le constructor de la classe parente, généralement en première ligne du constructor de la classe enfant, avant d'ajouter ses propres propriétés spécifiques."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-classes-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "À quoi sert la méthode constructor à l'intérieur d'une classe ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle affiche automatiquement un message dans la console à chaque création d'objet.", "is_correct": false },
+        { "id": "b", "text": "Elle s'exécute automatiquement lors de la création d'une nouvelle instance, généralement pour initialiser ses propriétés.", "is_correct": true },
+        { "id": "c", "text": "Elle détruit l'objet une fois qu'il n'est plus utilisé.", "is_correct": false },
+        { "id": "d", "text": "Elle permet d'hériter d'une autre classe.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "constructor est une méthode spéciale, appelée automatiquement à chaque fois qu'on crée une nouvelle instance de la classe avec new. Elle reçoit généralement des arguments et les assigne aux propriétés de l'objet en cours de création via this, ce qui permet à chaque instance de démarrer avec ses propres valeurs personnalisées.",
+      "wrong_answer_explanations": {
+        "a": "constructor n'affiche rien automatiquement dans la console ; son rôle est d'initialiser les propriétés de l'objet, pas d'afficher un message par défaut.",
+        "c": "JavaScript gère automatiquement la libération de mémoire des objets inutilisés via son ramasse-miettes (garbage collector) ; ce n'est jamais le rôle du constructor.",
+        "d": "L'héritage entre classes se déclare avec le mot-clé extends sur la classe elle-même, pas à l'intérieur de la méthode constructor."
+      },
+      "memory_tip": "constructor s'exécute automatiquement à chaque new NomDeClasse(...), pour initialiser les propriétés de cette instance précise.",
+      "concept_tested": "role_constructor"
+    },
+    {
+      "id_temp": "js-classes-002",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "class Personne {\n  constructor(nom) {\n    this.nom = nom;\n  }\n  saluer() {\n    console.log(`Bonjour, je suis ${this.nom}`);\n  }\n}\n\nconst p = new Personne(\"Léa\");\np.saluer();",
+      "choices": [
+        { "id": "a", "text": "Bonjour, je suis Léa", "is_correct": true },
+        { "id": "b", "text": "Bonjour, je suis undefined", "is_correct": false },
+        { "id": "c", "text": "Une erreur, car saluer n'est pas une propriété de l'objet.", "is_correct": false },
+        { "id": "d", "text": "Bonjour, je suis this.nom", "is_correct": false }
+      ],
+      "correct_answer_explanation": "new Personne(\"Léa\") crée une instance dont le constructor assigne \"Léa\" à this.nom. Appeler p.saluer() exécute la méthode saluer, où this fait référence à l'instance p elle-même. this.nom vaut donc \"Léa\", et le message s'affiche correctement avec cette valeur interpolée dans le template literal.",
+      "wrong_answer_explanations": {
+        "b": "this.nom est parfaitement défini grâce au constructor, qui l'a explicitement assigné lors de la création de l'instance avec \"Léa\".",
+        "c": "Les méthodes déclarées dans une classe sont automatiquement disponibles sur chaque instance ; saluer() est un appel de méthode tout à fait valide ici.",
+        "d": "Le template literal interpole la valeur réelle de this.nom, pas le texte littéral \"this.nom\" écrit dans le code source."
+      },
+      "memory_tip": "Dans une méthode de classe appelée via instance.methode(), this représente cette instance précise, avec ses propres propriétés.",
+      "concept_tested": "this_dans_methode_de_classe"
+    },
+    {
+      "id_temp": "js-classes-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le mot-clé permettant à la classe Etudiant d'hériter des propriétés et méthodes de la classe Personne.",
+      "code_snippet": "class Etudiant ___ Personne {\n  constructor(nom, ecole) {\n    super(nom);\n    this.ecole = ecole;\n  }\n}",
+      "choices": [
+        { "id": "a", "text": "extends", "is_correct": true },
+        { "id": "b", "text": "inherits", "is_correct": false },
+        { "id": "c", "text": "implements", "is_correct": false },
+        { "id": "d", "text": "from", "is_correct": false }
+      ],
+      "correct_answer_explanation": "extends établit une relation d'héritage entre deux classes : Etudiant hérite ici de toutes les propriétés et méthodes définies dans Personne, tout en pouvant ajouter les siennes propres, comme ecole. Cette classe enfant peut aussi redéfinir des méthodes héritées si nécessaire, un mécanisme appelé la surcharge (override).",
+      "wrong_answer_explanations": {
+        "b": "inherits n'est pas un mot-clé JavaScript reconnu pour établir une relation d'héritage entre classes.",
+        "c": "implements n'existe pas non plus en JavaScript standard ; ce mot-clé apparaît dans d'autres langages comme TypeScript ou Java, avec un sens différent (interfaces).",
+        "d": "from n'a aucun rôle dans la déclaration d'une classe ; ce mot-clé s'utilise plutôt dans la syntaxe d'import de modules."
+      },
+      "memory_tip": "extends établit l'héritage entre deux classes : la classe enfant récupère tout ce que possède la classe parente.",
+      "concept_tested": "mot_cle_extends_heritage"
+    },
+    {
+      "id_temp": "js-classes-004",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : dans une classe enfant utilisant extends, l'appel à super() doit obligatoirement se faire avant d'utiliser this dans le constructor.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Dans une classe enfant qui hérite d'une autre via extends, le constructor doit appeler super() avant toute utilisation de this. Cette règle existe car super() initialise la partie de l'objet héritée de la classe parente ; tenter d'utiliser this avant cet appel provoquerait une erreur de type ReferenceError, car l'objet n'est pas encore complètement initialisé.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une règle stricte du langage : JavaScript impose cet ordre précis pour garantir que l'initialisation héritée du parent se fasse avant tout ajout propre à l'enfant."
+      },
+      "memory_tip": "Dans un constructor de classe enfant, super() doit toujours être appelé avant toute utilisation de this.",
+      "concept_tested": "obligation_super_avant_this"
+    },
+    {
+      "id_temp": "js-classes-005",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette classe enfant provoque une erreur à l'exécution. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: class Animal {\n2:   constructor(nom) {\n3:     this.nom = nom;\n4:   }\n5: }\n6: class Chien extends Animal {\n7:   constructor(nom, race) {\n8:     this.race = race;\n9:     super(nom);\n10:   }\n11: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 3", "is_correct": false },
+        { "id": "b", "text": "Ligne 8 : this.race est utilisé avant l'appel à super(nom).", "is_correct": true },
+        { "id": "c", "text": "Ligne 9", "is_correct": false },
+        { "id": "d", "text": "Ligne 6", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 8 utilise this.race = race; avant que super(nom) ne soit appelé à la ligne 9. Or, dans une classe enfant, this ne devient utilisable qu'après l'appel à super(), qui initialise la partie héritée de l'objet. Utiliser this avant cet appel provoque une erreur de type ReferenceError. La correction consiste à inverser l'ordre : appeler d'abord super(nom);, puis seulement ensuite this.race = race;.",
+      "wrong_answer_explanations": {
+        "a": "this.nom = nom; à l'intérieur du constructor de la classe parente Animal est parfaitement correct, car cette classe n'hérite de rien et n'a donc pas de contrainte liée à super().",
+        "c": "L'appel super(nom); est correctement écrit en lui-même ; le problème est uniquement sa position, après l'utilisation de this au lieu d'avant.",
+        "d": "class Chien extends Animal est une déclaration d'héritage tout à fait correcte."
+      },
+      "memory_tip": "Dans le constructor d'une classe enfant, toujours appeler super() en tout premier, avant la moindre utilisation de this.",
+      "concept_tested": "erreur_this_avant_super"
+    },
+    {
+      "id_temp": "js-classes-006",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque terme lié aux classes à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Classe", "right": "Modèle qui décrit la structure et le comportement d'objets similaires" },
+        { "left": "Instance", "right": "Objet concret créé à partir d'une classe, via new" },
+        { "left": "constructor", "right": "Méthode exécutée automatiquement à la création d'une instance" },
+        { "left": "extends", "right": "Mot-clé qui établit une relation d'héritage entre deux classes" }
+      ],
+      "correct_answer_explanation": "Ces quatre notions forment le vocabulaire de base de la programmation orientée objet en JavaScript avec les classes ES6. Une classe est le plan général, une instance est un objet concret basé sur ce plan, constructor initialise chaque nouvelle instance, et extends permet de réutiliser et d'étendre le comportement d'une classe existante sans dupliquer son code.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Classe = le plan. Instance = l'objet réel construit selon ce plan. constructor = l'étape d'initialisation. extends = l'héritage entre plans.",
+      "concept_tested": "vocabulaire_classes_es6"
+    },
+    {
+      "id_temp": "js-classes-007",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "class Animal {\n  parler() {\n    console.log(\"Un animal fait un bruit\");\n  }\n}\n\nclass Chat extends Animal {\n  parler() {\n    console.log(\"Le chat miaule\");\n  }\n}\n\nconst mon_chat = new Chat();\nmon_chat.parler();",
+      "choices": [
+        { "id": "a", "text": "Un animal fait un bruit", "is_correct": false },
+        { "id": "b", "text": "Le chat miaule", "is_correct": true },
+        { "id": "c", "text": "Un animal fait un bruit, puis Le chat miaule", "is_correct": false },
+        { "id": "d", "text": "Une erreur, car parler() est définie deux fois.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chat redéfinit sa propre version de la méthode parler(), qui surcharge (override) celle héritée d'Animal. Quand mon_chat.parler() est appelée, JavaScript utilise en priorité la méthode définie directement dans la classe Chat, celle la plus proche de l'instance, plutôt que celle héritée d'Animal. Le résultat est donc \"Le chat miaule\", pas le message générique de la classe parente.",
+      "wrong_answer_explanations": {
+        "a": "La méthode de la classe parente Animal est bien surchargée par celle de Chat ; c'est cette dernière qui s'exécute en priorité lors de l'appel.",
+        "c": "Un seul message s'affiche, pas les deux : la version surchargée dans Chat remplace complètement celle d'Animal pour cette instance, sans les cumuler.",
+        "d": "Redéfinir une méthode dans une classe enfant qui hérite d'une classe parente est une pratique tout à fait normale et valide, appelée surcharge, sans provoquer aucune erreur."
+      },
+      "memory_tip": "Une méthode redéfinie dans une classe enfant surcharge (remplace) celle héritée du parent pour les instances de cette classe enfant.",
+      "concept_tested": "surcharge_methode_heritage"
+    },
+    {
+      "id_temp": "js-classes-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour définir une classe Livre, créer une instance, et afficher l'une de ses propriétés.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "class Livre {" },
+        { "id": "b", "text": "  constructor(titre) {" },
+        { "id": "c", "text": "    this.titre = titre;" },
+        { "id": "d", "text": "  }" },
+        { "id": "e", "text": "}" },
+        { "id": "f", "text": "const monLivre = new Livre(\"1984\");" },
+        { "id": "g", "text": "console.log(monLivre.titre);" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e", "f", "g"],
+      "correct_answer_explanation": "On déclare d'abord la classe entière, avec son constructor qui assigne le paramètre reçu à une propriété de l'instance. Une fois la classe complètement définie et fermée, on peut créer une instance avec new Livre(\"1984\"), qui déclenche l'exécution du constructor avec cet argument. Enfin, on accède à la propriété titre de cette instance précise pour l'afficher.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Une classe doit être entièrement définie avant de pouvoir créer des instances avec new, exactement comme pour les fonctions classiques.",
+      "concept_tested": "ordre_definition_classe_puis_instanciation"
+    },
+    {
+      "id_temp": "js-classes-009",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il si on tente d'utiliser une classe sans le mot-clé new, comme Personne(\"Léa\") au lieu de new Personne(\"Léa\") ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Cela fonctionne exactement de la même façon qu'avec new.", "is_correct": false },
+        { "id": "b", "text": "Cela crée un objet, mais sans exécuter le constructor.", "is_correct": false },
+        { "id": "c", "text": "JavaScript lève une erreur, car les classes ne peuvent pas être appelées sans new.", "is_correct": true },
+        { "id": "d", "text": "Cela renvoie automatiquement undefined, sans erreur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Contrairement à certaines fonctions classiques qui peuvent être appelées avec ou sans new selon leur conception, une classe déclarée avec le mot-clé class ne peut jamais être appelée sans new. Tenter de le faire provoque une erreur explicite du type \"Class constructor Personne cannot be invoked without 'new'\", une protection intégrée au langage pour éviter les erreurs d'utilisation involontaires.",
+      "wrong_answer_explanations": {
+        "a": "Le comportement diffère radicalement : sans new, une erreur est immédiatement levée, empêchant toute création d'objet.",
+        "b": "Aucun objet n'est créé du tout dans ce cas ; l'erreur est levée avant même que la moindre tentative de construction ne puisse avoir lieu.",
+        "d": "Ce n'est pas undefined qui est renvoyé, mais une erreur explicite qui interrompt l'exécution du script à cet endroit précis."
+      },
+      "memory_tip": "Une classe ES6 exige toujours le mot-clé new pour être instanciée ; l'omettre provoque systématiquement une erreur.",
+      "concept_tested": "obligation_new_pour_instancier_classe"
+    },
+    {
+      "id_temp": "js-classes-010",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète l'appel qui exécute le constructor de la classe parente Animal, en lui transmettant le paramètre nom.",
+      "code_snippet": "class Chien extends Animal {\n  constructor(nom, race) {\n    ___(nom);\n    this.race = race;\n  }\n}",
+      "choices": [
+        { "id": "a", "text": "parent", "is_correct": false },
+        { "id": "b", "text": "super", "is_correct": true },
+        { "id": "c", "text": "Animal", "is_correct": false },
+        { "id": "d", "text": "this.super", "is_correct": false }
+      ],
+      "correct_answer_explanation": "super(nom) appelle le constructor de la classe parente (Animal), en lui transmettant l'argument nom. Cela exécute la logique d'initialisation définie dans Animal (probablement this.nom = nom;), avant que le constructor de Chien ne poursuive avec ses propres propriétés spécifiques, comme race.",
+      "wrong_answer_explanations": {
+        "a": "parent n'est pas un mot-clé JavaScript reconnu pour cet usage.",
+        "c": "Écrire directement Animal(nom) ne fonctionnerait pas correctement dans ce contexte ; il faut utiliser le mot-clé spécial super pour appeler proprement le constructor parent dans une relation d'héritage de classe.",
+        "d": "this.super n'est pas une syntaxe valide ; super s'utilise seul, comme un mot-clé indépendant, pas comme une propriété de this."
+      },
+      "memory_tip": "super(...) appelle le constructor de la classe parente, généralement en première ligne du constructor enfant.",
+      "concept_tested": "syntaxe_appel_super_constructor"
+    },
+    {
+      "id_temp": "js-classes-011",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : deux instances différentes créées à partir de la même classe possèdent chacune leurs propres valeurs de propriétés, totalement indépendantes l'une de l'autre.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Chaque appel à new NomDeClasse(...) crée un objet totalement distinct, avec son propre espace mémoire pour ses propriétés. Modifier une propriété sur une instance n'affecte jamais les autres instances de la même classe, même si elles partagent la même structure et les mêmes méthodes définies dans la classe.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse confondrait les instances individuelles (indépendantes) avec les méthodes de la classe (partagées) ; les valeurs des propriétés, elles, restent toujours propres à chaque instance."
+      },
+      "memory_tip": "Chaque instance a ses propres propriétés indépendantes, même si elle partage les mêmes méthodes définies une seule fois dans la classe.",
+      "concept_tested": "independance_proprietes_entre_instances"
+    },
+    {
+      "id_temp": "js-classes-012",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi utiliser des classes plutôt que des fonctions factory basées sur des closures pour créer des objets similaires ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les classes sont toujours plus rapides à exécuter que n'importe quelle autre approche.", "is_correct": false },
+        { "id": "b", "text": "Les fonctions factory ne peuvent jamais créer plus d'un objet.", "is_correct": false },
+        { "id": "c", "text": "Les classes empêchent totalement toute modification ultérieure des objets créés.", "is_correct": false },
+        { "id": "d", "text": "Les classes offrent une syntaxe standardisée et lisible pour l'héritage (extends, super), particulièrement utile pour des hiérarchies d'objets complexes.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Les classes offrent une syntaxe claire et standardisée, en particulier pour organiser des hiérarchies d'héritage entre plusieurs types d'objets liés (comme Animal, Chien, Chat), avec des mécanismes intégrés comme extends et super. Les fonctions factory basées sur des closures restent une alternative valable pour des besoins plus simples, mais deviennent vite plus verbeuses pour représenter de l'héritage complexe entre plusieurs niveaux d'objets.",
+      "wrong_answer_explanations": {
+        "a": "Les classes ES6 sont en réalité une syntaxe simplifiée (du sucre syntaxique) au-dessus du même mécanisme de prototypes que les fonctions ; leur performance est équivalente, pas systématiquement supérieure.",
+        "b": "Une fonction factory peut être appelée autant de fois que nécessaire pour créer autant d'objets distincts que voulu, exactement comme une classe avec new.",
+        "c": "Les classes ne rendent jamais les objets immuables par défaut ; leurs propriétés restent parfaitement modifiables après création, sauf mesure explicite contraire."
+      },
+      "memory_tip": "Les classes brillent surtout pour organiser proprement des hiérarchies d'héritage entre plusieurs types d'objets liés.",
+      "concept_tested": "avantage_classes_vs_factory_pour_heritage"
+    },
+    {
+      "id_temp": "js-classes-013",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "class Compteur {\n  constructor() {\n    this.valeur = 0;\n  }\n  incrementer() {\n    this.valeur++;\n  }\n}\n\nconst c1 = new Compteur();\nconst c2 = new Compteur();\nc1.incrementer();\nc1.incrementer();\nconsole.log(c1.valeur, c2.valeur);",
+      "choices": [
+        { "id": "a", "text": "2 2", "is_correct": false },
+        { "id": "b", "text": "0 0", "is_correct": false },
+        { "id": "c", "text": "2 0", "is_correct": true },
+        { "id": "d", "text": "undefined undefined", "is_correct": false }
+      ],
+      "correct_answer_explanation": "c1 et c2 sont deux instances totalement indépendantes de Compteur, chacune avec sa propre propriété valeur, initialisée à 0 par le constructor. Appeler c1.incrementer() deux fois n'affecte que la propriété valeur de c1, qui passe à 2, tandis que c2.valeur reste inchangée à 0, puisque incrementer() n'a jamais été appelée sur cette seconde instance.",
+      "wrong_answer_explanations": {
+        "a": "Les deux instances sont indépendantes ; incrémenter c1 n'a aucun effet sur la valeur de c2, qui reste à 0.",
+        "b": "c1.valeur a bien été modifiée par les deux appels à incrementer(), elle ne reste pas à 0.",
+        "d": "Les deux instances possèdent une propriété valeur correctement initialisée par le constructor ; aucune des deux ne vaut undefined."
+      },
+      "memory_tip": "Chaque instance de classe garde son propre état interne, totalement indépendant des autres instances de la même classe.",
+      "concept_tested": "etat_independant_entre_instances_compteur"
+    },
+    {
+      "id_temp": "js-classes-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque situation de code à son comportement attendu concernant les classes.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "class Chien extends Animal { constructor(){ this.x = 1; super(); } }", "right": "Erreur : this utilisé avant l'appel à super()" },
+        { "left": "class Chat { constructor(){ this.son = \"miaou\"; } }", "right": "Valide : aucune classe parente, super() n'est pas requis" },
+        { "left": "const c = Compteur();", "right": "Erreur : une classe ne peut pas être appelée sans new" },
+        { "left": "class B extends A { son() { super.son(); } }", "right": "Valide : appelle la méthode son() de la classe parente A depuis B" }
+      ],
+      "correct_answer_explanation": "Ces quatre cas couvrent les règles essentielles à respecter avec les classes et l'héritage. this ne peut jamais être utilisé avant super() dans une classe enfant. Une classe qui n'hérite de rien n'a pas besoin de super() dans son constructor. Toute classe exige new pour être instanciée. Enfin, super.methode() (avec un point, différent de super() seul) permet d'appeler explicitement une méthode précise de la classe parente depuis une méthode surchargée dans la classe enfant.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "super() seul appelle le constructor parent. super.methode() appelle une méthode précise du parent, même si elle est surchargée dans l'enfant.",
+      "concept_tested": "synthese_regles_classes_heritage"
+    },
+    {
+      "id_temp": "js-classes-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle convention de nommage est utilisée pour les noms de classes en JavaScript ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "camelCase, comme pour les fonctions et variables classiques", "is_correct": false },
+        { "id": "b", "text": "snake_case, avec des underscores entre chaque mot", "is_correct": false },
+        { "id": "c", "text": "Toutes les lettres en majuscules, comme pour les constantes globales", "is_correct": false },
+        { "id": "d", "text": "PascalCase, avec une majuscule à chaque mot, y compris le premier (comme UtilisateurConnecte)", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La convention établie pour les noms de classes en JavaScript est le PascalCase : chaque mot commence par une majuscule, y compris le tout premier (par exemple UtilisateurConnecte, Animal, ou Vehicule). Cette convention permet de distinguer visuellement immédiatement une classe (utilisée avec new) d'une fonction ou variable classique, qui elles suivent le camelCase.",
+      "wrong_answer_explanations": {
+        "a": "camelCase (première lettre minuscule) est la convention utilisée pour les fonctions et variables classiques, pas pour les noms de classes.",
+        "b": "snake_case n'est pas une convention utilisée en JavaScript pour nommer quoi que ce soit, ni classes, ni fonctions, ni variables.",
+        "c": "Les majuscules intégrales sont réservées aux constantes globales figées, un usage totalement différent du nommage des classes."
+      },
+      "memory_tip": "PascalCase pour les classes (UtilisateurConnecte), camelCase pour les fonctions et variables (calculerTotal).",
+      "concept_tested": "convention_nommage_pascalcase_classe"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Classe",
+      "short_definition": "Modèle qui décrit la structure (propriétés) et le comportement (méthodes) d'un ensemble d'objets similaires.",
+      "concrete_example": "class Personne { constructor(nom) { this.nom = nom; } } définit un modèle de personne."
+    },
+    {
+      "term": "Instance",
+      "short_definition": "Objet concret créé à partir d'une classe grâce au mot-clé new.",
+      "concrete_example": "const p = new Personne(\"Léa\"); crée une instance de Personne."
+    },
+    {
+      "term": "constructor",
+      "short_definition": "Méthode spéciale exécutée automatiquement lors de la création d'une nouvelle instance.",
+      "concrete_example": "constructor(nom) { this.nom = nom; } initialise la propriété nom à chaque création."
+    },
+    {
+      "term": "extends",
+      "short_definition": "Mot-clé qui établit une relation d'héritage, permettant à une classe de réutiliser le contenu d'une autre.",
+      "concrete_example": "class Chien extends Animal {} fait hériter Chien de toutes les propriétés et méthodes d'Animal."
+    },
+    {
+      "term": "super",
+      "short_definition": "Mot-clé qui appelle le constructor (ou une méthode) de la classe parente depuis une classe enfant.",
+      "concrete_example": "super(nom); exécute le constructor de la classe parente avec l'argument nom."
+    },
+    {
+      "term": "Surcharge (override)",
+      "short_definition": "Redéfinition d'une méthode héritée dans une classe enfant, qui remplace celle de la classe parente pour ses instances.",
+      "concrete_example": "Une méthode parler() redéfinie dans Chat remplace celle héritée d'Animal pour les instances de Chat."
+    },
+    {
+      "term": "PascalCase",
+      "short_definition": "Convention de nommage où chaque mot commence par une majuscule, utilisée pour les noms de classes.",
+      "concrete_example": "UtilisateurConnecte et VehiculeElectrique suivent la convention PascalCase."
+    }
+  ]
+}

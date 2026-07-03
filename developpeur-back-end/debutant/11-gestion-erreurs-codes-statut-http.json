@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "debutant",
+  "module": "Gestion des erreurs de base et codes de statut HTTP",
+  "lesson": {
+    "title": "Répondre correctement quand quelque chose échoue",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une application back-end rencontre inévitablement des situations d'échec : une ressource introuvable, une donnée invalide envoyée par le client, ou une erreur interne inattendue. Bien gérer ces situations est aussi important que de gérer le cas de succès."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Les codes de statut HTTP permettent de communiquer précisément la nature d'un échec : 400 pour une requête invalide côté client, 401 pour une authentification manquante, 403 pour un accès interdit, 404 pour une ressource introuvable, et 500 pour une erreur interne du serveur."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "En JavaScript, le bloc try/catch permet d'intercepter une erreur survenue pendant l'exécution d'un code, évitant que le programme ne s'arrête brutalement, et permettant de renvoyer une réponse appropriée au client plutôt que de le laisser sans réponse."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Un code de statut d'erreur précis fonctionne comme une étiquette claire sur un colis retourné : plutôt que de simplement dire 'refusé', préciser 'adresse invalide' ou 'destinataire introuvable' permet à l'expéditeur de comprendre exactement quoi corriger avant de renvoyer le colis."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "erreurs-http-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la différence entre un code de statut 400 (Bad Request) et un code 500 (Internal Server Error) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "400 indique que la requête envoyée par le client est invalide ou mal formée, alors que 500 indique une erreur inattendue survenue dans le traitement côté serveur, indépendante de la requête elle-même.", "is_correct": true },
+        { "id": "b", "text": "400 et 500 signifient exactement la même chose, ce sont juste deux conventions différentes utilisées selon les frameworks.", "is_correct": false },
+        { "id": "c", "text": "400 concerne uniquement les erreurs de bases de données, alors que 500 concerne uniquement les erreurs réseau.", "is_correct": false },
+        { "id": "d", "text": "400 est renvoyé uniquement par les navigateurs, jamais par un serveur back-end lui-même.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un code 400 signale que le problème vient de la requête elle-même, envoyée par le client (des données manquantes, un format invalide, un champ obligatoire absent). Le client devrait alors corriger sa requête avant de réessayer. Un code 500, en revanche, signale un problème survenu du côté du serveur pendant le traitement (une erreur de programmation, une base de données inaccessible), indépendamment de la validité de la requête du client, qui n'a souvent aucun moyen de corriger ce type d'erreur lui-même.",
+      "wrong_answer_explanations": {
+        "b": "Ces deux codes ont des significations bien distinctes et standardisées, définies par la spécification HTTP elle-même, pas par convention propre à un framework particulier.",
+        "c": "Ni 400 ni 500 ne sont limités à un type de cause technique précis (base de données ou réseau) ; ils désignent respectivement une catégorie générale d'erreur côté client ou côté serveur, quelle qu'en soit la cause réelle.",
+        "d": "400 est un code de statut HTTP standard, renvoyé par un serveur back-end lui-même en réponse à une requête invalide ; ce n'est jamais un code généré uniquement par un navigateur."
+      },
+      "memory_tip": "4xx signale une erreur côté client (requête invalide) ; 5xx signale une erreur côté serveur (traitement interne défaillant).",
+      "concept_tested": "difference_400_500"
+    },
+    {
+      "id_temp": "erreurs-http-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : un bloc try/catch permet d'intercepter une erreur survenue pendant l'exécution du code contenu dans le bloc try, évitant que le programme ne s'arrête brutalement.",
+      "code_snippet": "try {\n  JSON.parse(donneesInvalides);\n} catch (erreur) {\n  console.log(\"Erreur interceptée :\", erreur.message);\n}",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Si une exception est levée à l'intérieur du bloc try (comme une erreur de syntaxe JSON), l'exécution du bloc try s'arrête immédiatement à cet endroit, mais plutôt que de faire planter tout le programme, le contrôle passe au bloc catch correspondant, où l'erreur devient accessible (ici via la variable erreur), permettant de la traiter, de la journaliser, ou de renvoyer une réponse appropriée au client plutôt que de laisser le programme s'arrêter sans réponse.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le rôle fondamental de try/catch, précisément conçu pour intercepter une erreur et éviter l'arrêt brutal du programme qui surviendrait sans cette protection."
+      },
+      "memory_tip": "try/catch intercepte une erreur survenue dans le bloc try, évitant l'arrêt brutal du programme et permettant une réponse appropriée.",
+      "concept_tested": "fonctionnement_try_catch"
+    },
+    {
+      "id_temp": "erreurs-http-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le code de statut HTTP conventionnellement utilisé lorsqu'un client tente d'accéder à une ressource sans être authentifié du tout.",
+      "code_snippet": "res.status(___).send(\"Authentification requise\");",
+      "choices": [
+        { "id": "a", "text": "200", "is_correct": false },
+        { "id": "b", "text": "401", "is_correct": true },
+        { "id": "c", "text": "404", "is_correct": false },
+        { "id": "d", "text": "500", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le code 401 (Unauthorized, un nom historiquement un peu trompeur) signale que le client doit s'authentifier avant de pouvoir accéder à la ressource demandée, aucune identité valide n'ayant été fournie avec la requête. C'est différent du code 403 (Forbidden), qui signale que le client est bien authentifié, mais n'a pas les droits nécessaires pour accéder à cette ressource précise.",
+      "wrong_answer_explanations": {
+        "a": "200 (OK) signale un succès ; il serait totalement contradictoire de l'utiliser pour signaler l'absence d'authentification requise.",
+        "c": "404 (Not Found) signale qu'une ressource est introuvable, une situation distincte de l'absence d'authentification, où la ressource existe mais nécessite une identité valide pour y accéder.",
+        "d": "500 (Internal Server Error) signale une erreur interne du serveur, sans rapport avec une question d'authentification du client."
+      },
+      "memory_tip": "401 signale l'absence d'authentification ; 403 signale une authentification présente mais insuffisante pour accéder à la ressource.",
+      "concept_tested": "code_statut_401_authentification"
+    },
+    {
+      "id_temp": "erreurs-http-004",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Avec cette route Express, que reçoit un client si le produit demandé n'existe pas dans la liste ?",
+      "code_snippet": "const produits = [{ id: 1, nom: \"Clavier\" }];\n\napp.get(\"/produits/:id\", (req, res) => {\n  const produit = produits.find(p => p.id === Number(req.params.id));\n  if (!produit) {\n    return res.status(404).send(\"Produit introuvable\");\n  }\n  res.send(produit);\n});",
+      "choices": [
+        { "id": "a", "text": "Un code de statut 200 avec un corps vide, car aucun produit n'a été trouvé.", "is_correct": false },
+        { "id": "b", "text": "Une erreur qui plante le serveur, car find() ne peut pas renvoyer undefined.", "is_correct": false },
+        { "id": "c", "text": "Un code de statut 404 avec le message 'Produit introuvable', car la condition if (!produit) détecte l'absence de correspondance dans le tableau.", "is_correct": true },
+        { "id": "d", "text": "Le premier produit du tableau, renvoyé par défaut si aucune correspondance exacte n'est trouvée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "produits.find() renvoie undefined lorsqu'aucun élément du tableau ne correspond à la condition fournie. La condition if (!produit) devient alors vraie (car !undefined vaut true), déclenchant l'envoi d'une réponse avec le code de statut 404 et le message 'Produit introuvable', avant que la ligne res.send(produit) ne soit jamais atteinte grâce au mot-clé return qui interrompt l'exécution de la fonction à cet endroit.",
+      "wrong_answer_explanations": {
+        "a": "La condition if (!produit) intercepte précisément ce cas et renvoie explicitement un code 404 avec un message, pas un code 200 avec un corps vide.",
+        "b": "find() est conçu pour renvoyer undefined lorsqu'aucun élément ne correspond, un comportement normal et documenté, pas une erreur qui ferait planter le serveur.",
+        "d": "find() ne renvoie jamais un élément par défaut lorsqu'aucune correspondance exacte n'est trouvée ; il renvoie undefined, correctement intercepté ici par la condition if (!produit)."
+      },
+      "memory_tip": "Array.find() renvoie undefined sans correspondance ; vérifier ce cas avec if (!resultat) permet de renvoyer un 404 approprié.",
+      "concept_tested": "gestion_ressource_introuvable_find"
+    },
+    {
+      "id_temp": "erreurs-http-005",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque code de statut d'erreur courant à sa signification.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "400", "right": "La requête envoyée par le client est invalide ou mal formée" },
+        { "left": "401", "right": "Le client doit s'authentifier avant d'accéder à la ressource" },
+        { "left": "403", "right": "Le client est authentifié mais n'a pas les droits nécessaires" },
+        { "left": "500", "right": "Une erreur inattendue est survenue dans le traitement côté serveur" }
+      ],
+      "correct_answer_explanation": "Ces quatre codes couvrent les situations d'échec les plus courantes rencontrées par une API back-end. 400 et les codes 4xx en général pointent vers un problème du côté du client (requête invalide, authentification absente ou insuffisante). 500 et les codes 5xx pointent vers un problème du côté du serveur, indépendamment de la validité de la requête reçue. Bien distinguer ces cas aide le client à comprendre s'il doit corriger sa requête, ou si le problème est hors de son contrôle.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "400 requête invalide, 401 authentification manquante, 403 droits insuffisants, 500 erreur serveur interne.",
+      "concept_tested": "correspondance_codes_erreur_courants"
+    },
+    {
+      "id_temp": "erreurs-http-006",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi est-il important d'entourer d'un bloc try/catch le code d'une route Express qui pourrait lever une exception, comme un appel à JSON.parse() sur une donnée potentiellement invalide ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "try/catch est requis uniquement pour les routes utilisant la méthode GET, jamais pour les autres méthodes.", "is_correct": false },
+        { "id": "b", "text": "try/catch accélère techniquement l'exécution du code qu'il entoure, comparé à un code sans cette protection.", "is_correct": false },
+        { "id": "c", "text": "try/catch empêche complètement toute erreur de se produire dans le code qu'il entoure.", "is_correct": false },
+        { "id": "d", "text": "Sans try/catch, une exception non interceptée dans une route pourrait interrompre le traitement de cette requête de façon incontrôlée, empêchant l'envoi d'une réponse appropriée au client plutôt qu'un plantage silencieux.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Sans try/catch, une exception levée pendant le traitement d'une requête (comme une erreur de syntaxe JSON) pourrait interrompre cette requête de façon incontrôlée, laissant potentiellement le client sans réponse claire, ou provoquant un comportement inattendu selon le contexte d'exécution. En interceptant l'erreur avec catch, on peut choisir explicitement de renvoyer une réponse appropriée au client (comme un code 400 avec un message d'erreur clair), plutôt que de laisser l'exception se propager sans contrôle.",
+      "wrong_answer_explanations": {
+        "a": "try/catch est une construction JavaScript générale, utilisable avec n'importe quelle méthode HTTP (GET, POST, PUT, DELETE) ou même en dehors de tout contexte de route ; ce n'est pas une restriction propre à GET.",
+        "b": "try/catch n'a aucun impact positif mesurable sur la vitesse d'exécution du code protégé ; son rôle est uniquement de gérer les erreurs potentielles, pas d'optimiser la performance.",
+        "c": "try/catch n'empêche jamais qu'une erreur se produise ; il permet seulement de l'intercepter après qu'elle soit survenue, pour réagir de façon contrôlée plutôt que de laisser le programme s'arrêter brutalement."
+      },
+      "memory_tip": "try/catch n'empêche pas les erreurs, mais permet de réagir de façon contrôlée plutôt que de laisser le programme s'arrêter brutalement.",
+      "concept_tested": "importance_try_catch_route"
+    },
+    {
+      "id_temp": "erreurs-http-007",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Cette route censée gérer proprement une erreur de format JSON plante quand même le processus. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: app.post(\"/donnees\", (req, res) => {\n2:   const contenu = JSON.parse(req.query.texte);\n3:   res.send(\"Données reçues : \" + contenu);\n4: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 4", "is_correct": false },
+        { "id": "b", "text": "Ligne 2 : l'appel à JSON.parse() n'est entouré d'aucun bloc try/catch, donc une valeur de req.query.texte invalide provoquerait une exception non interceptée.", "is_correct": true },
+        { "id": "c", "text": "Ligne 1", "is_correct": false },
+        { "id": "d", "text": "Ligne 3", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'appel JSON.parse(req.query.texte) traite une donnée fournie par le client (via un paramètre de requête), sans aucune garantie qu'elle respecte un format JSON valide. Sans bloc try/catch autour de cet appel, une valeur invalide provoquerait une exception non interceptée, qui pourrait interrompre le traitement de cette requête de façon incontrôlée. Il faudrait entourer cet appel d'un try/catch, renvoyant par exemple un code 400 dans le bloc catch si l'analyse échoue.",
+      "wrong_answer_explanations": {
+        "a": "res.send(...) serait exécuté normalement si la ligne précédente réussissait ; le problème se situe avant, à la ligne où l'analyse JSON risquée est effectuée sans protection.",
+        "c": "La déclaration de la route avec app.post(\"/donnees\", ...) est syntaxiquement correcte ; le problème concerne l'absence de gestion d'erreur à l'intérieur de son corps.",
+        "d": "La concaténation à la ligne 3 serait syntaxiquement correcte si contenu avait été obtenu avec succès à la ligne précédente ; le problème vient de cette ligne précédente, pas de celle-ci."
+      },
+      "memory_tip": "Toute opération risquée sur une donnée fournie par le client, comme JSON.parse(), devrait être entourée d'un try/catch dans une route.",
+      "concept_tested": "absence_try_catch_route_json_parse"
+    },
+    {
+      "id_temp": "erreurs-http-008",
+      "format": "drag_drop",
+      "difficulty": "facile",
+      "question_text": "Remets dans l'ordre les étapes de gestion propre d'une erreur potentielle dans une route Express traitant une donnée reçue du client.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Entourer le traitement de la donnée reçue d'un bloc try." },
+        { "id": "b", "text": "Traiter la donnée normalement dans ce bloc (par exemple avec JSON.parse())." },
+        { "id": "c", "text": "Ajouter un bloc catch pour intercepter une éventuelle exception." },
+        { "id": "d", "text": "Dans le bloc catch, renvoyer une réponse avec un code de statut approprié, comme 400." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Gérer proprement une erreur potentielle suit cette progression logique : on entoure le traitement risqué d'un bloc try, on y place la logique normale de traitement de la donnée, on ajoute ensuite un bloc catch pour intercepter toute exception qui surviendrait, et dans ce bloc catch, on renvoie une réponse claire au client avec un code de statut approprié à la situation (comme 400 pour une donnée invalide), plutôt que de laisser l'exception se propager sans contrôle et sans réponse pour le client.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "try entoure le risque, le bloc traite normalement, catch intercepte l'erreur, puis on renvoie une réponse avec un code de statut adapté.",
+      "concept_tested": "etapes_gestion_propre_erreur_route"
+    },
+    {
+      "id_temp": "erreurs-http-009",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : il est considéré comme une bonne pratique de renvoyer systématiquement le code 200 (OK) pour toute réponse, y compris en cas d'erreur, tant que le corps de la réponse contient un message d'erreur explicite.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Renvoyer systématiquement 200, même en cas d'échec réel, est généralement considéré comme une mauvaise pratique : cela empêche les outils standards (clients HTTP, systèmes de monitoring, navigateurs) de détecter automatiquement qu'une erreur s'est produite en se basant uniquement sur le code de statut, les obligeant à analyser systématiquement le contenu de chaque réponse pour savoir si elle représente réellement un succès. Utiliser le code de statut HTTP approprié (400, 404, 500, etc.) permet une détection immédiate et standardisée de l'échec, sans avoir à interpréter le contenu.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse validerait une pratique généralement déconseillée, qui prive les outils standards de la possibilité de détecter automatiquement un échec via le code de statut HTTP lui-même."
+      },
+      "memory_tip": "Utiliser le code de statut HTTP approprié à chaque situation permet une détection standardisée des erreurs, sans avoir à analyser le contenu de chaque réponse.",
+      "concept_tested": "mauvaise_pratique_toujours_200"
+    },
+    {
+      "id_temp": "erreurs-http-010",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le mot-clé permettant de définir le bloc de code exécuté si une exception survient dans le bloc try qui le précède.",
+      "code_snippet": "try {\n  traiterDonnee();\n} ___ (erreur) {\n  console.log(\"Erreur :\", erreur.message);\n}",
+      "choices": [
+        { "id": "a", "text": "catch", "is_correct": true },
+        { "id": "b", "text": "except", "is_correct": false },
+        { "id": "c", "text": "rescue", "is_correct": false },
+        { "id": "d", "text": "handle", "is_correct": false }
+      ],
+      "correct_answer_explanation": "catch est le mot-clé JavaScript définissant le bloc exécuté si une exception est levée dans le bloc try qui le précède. La variable fournie entre parenthèses (ici erreur) représente l'exception effectivement levée, avec des propriétés comme message décrivant la cause de l'erreur, exploitable pour journaliser le problème ou décider de la réponse à renvoyer au client.",
+      "wrong_answer_explanations": {
+        "b": "'except' est le mot-clé équivalent utilisé dans d'autres langages comme Python, mais ce n'est pas la syntaxe JavaScript, qui utilise catch.",
+        "c": "'rescue' est un mot-clé utilisé dans d'autres langages comme Ruby, mais ce n'est pas la syntaxe JavaScript, qui utilise catch.",
+        "d": "'handle' n'est pas un mot-clé réservé de la syntaxe try/catch en JavaScript."
+      },
+      "memory_tip": "En JavaScript, c'est catch (pas except ni rescue) qui définit le bloc exécuté en cas d'exception dans le try précédent.",
+      "concept_tested": "syntaxe_mot_cle_catch"
+    },
+    {
+      "id_temp": "erreurs-http-011",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi est-il utile d'inclure un message d'erreur clair et spécifique dans le corps d'une réponse d'erreur, plutôt que de se contenter du seul code de statut HTTP ?",
+      "code_snippet": "res.status(400).send({ erreur: \"Le champ 'email' est requis et doit être une adresse valide.\" });",
+      "choices": [
+        { "id": "a", "text": "Le code de statut HTTP seul est techniquement invalide sans un message d'accompagnement dans le corps de la réponse.", "is_correct": false },
+        { "id": "b", "text": "Inclure un message d'erreur ralentit systématiquement et significativement la réponse renvoyée au client.", "is_correct": false },
+        { "id": "c", "text": "Un message clair aide le développeur ou l'utilisateur du client à comprendre précisément ce qui doit être corrigé, plutôt que de deviner la cause exacte à partir du seul code numérique.", "is_correct": true },
+        { "id": "d", "text": "Un message d'erreur remplace complètement le besoin de définir un code de statut HTTP approprié.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le code de statut HTTP (comme 400) indique une catégorie générale de problème, mais ne précise pas la cause exacte. Un message clair, comme 'Le champ email est requis et doit être une adresse valide', permet au développeur consommant l'API (ou à l'utilisateur final, selon le contexte) de comprendre immédiatement quoi corriger, sans avoir à deviner ou à consulter une documentation externe pour interpréter un simple code numérique.",
+      "wrong_answer_explanations": {
+        "a": "Un code de statut HTTP est parfaitement valide même sans corps de réponse détaillé ; inclure un message reste une bonne pratique recommandée, pas une exigence technique du protocole HTTP.",
+        "b": "Ajouter un message d'erreur textuel dans le corps de la réponse a un impact négligeable sur la performance, largement compensé par la clarté apportée au client recevant cette réponse.",
+        "d": "Un message d'erreur textuel complète le code de statut HTTP, il ne le remplace jamais ; les deux éléments travaillent ensemble pour communiquer précisément le résultat d'une requête."
+      },
+      "memory_tip": "Un message d'erreur clair complète le code de statut HTTP, précisant exactement ce qui doit être corrigé par le client.",
+      "concept_tested": "importance_message_erreur_explicite"
+    },
+    {
+      "id_temp": "erreurs-http-012",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Avec ce code, que va afficher la console si traiterDonnee() lève une exception avec le message \"Format invalide\" ?",
+      "code_snippet": "function traiterDonnee() {\n  throw new Error(\"Format invalide\");\n}\n\ntry {\n  traiterDonnee();\n} catch (erreur) {\n  console.log(\"Erreur rencontrée :\", erreur.message);\n}",
+      "choices": [
+        { "id": "a", "text": "Une erreur non interceptée qui interrompt tout le programme, malgré la présence du try/catch.", "is_correct": false },
+        { "id": "b", "text": "Rien ne s'affiche, car throw ne peut pas être utilisé à l'intérieur d'une fonction appelée depuis un bloc try.", "is_correct": false },
+        { "id": "c", "text": "\"Erreur rencontrée : undefined\", car erreur.message ne contient jamais le texte fourni à throw new Error().", "is_correct": false },
+        { "id": "d", "text": "\"Erreur rencontrée : Format invalide\", le bloc catch interceptant l'exception et affichant son message.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "throw new Error(\"Format invalide\") lève une exception avec un objet Error dont la propriété message vaut \"Format invalide\". Puisque l'appel à traiterDonnee() se trouve dans le bloc try, cette exception est interceptée par le bloc catch correspondant, où erreur.message est bien accessible et affiché, produisant 'Erreur rencontrée : Format invalide' dans la console, exactement comme attendu par la conception du bloc try/catch.",
+      "wrong_answer_explanations": {
+        "a": "Le bloc try/catch intercepte parfaitement une exception levée par une fonction appelée depuis son bloc try, même si cette exception est levée à l'intérieur de cette fonction plutôt que directement dans le bloc try lui-même ; le programme ne s'interrompt donc pas de façon incontrôlée.",
+        "b": "throw peut être utilisé librement à l'intérieur de n'importe quelle fonction, y compris une fonction appelée depuis un bloc try ; l'exception remonte alors normalement jusqu'au bloc catch englobant.",
+        "c": "erreur.message contient précisément le texte fourni lors de la création de l'objet Error avec new Error(\"...\"), ici \"Format invalide\", pas undefined."
+      },
+      "memory_tip": "Une exception levée dans une fonction appelée depuis un bloc try est correctement interceptée par le catch englobant, où son message reste accessible.",
+      "concept_tested": "propagation_exception_fonction_appelee"
+    },
+    {
+      "id_temp": "erreurs-http-013",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Cette route renvoie toujours un code 200, même lorsqu'une erreur survient réellement pendant le traitement. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: app.post(\"/utilisateurs\", (req, res) => {\n2:   try {\n3:     const donnees = JSON.parse(req.body.texte);\n4:     res.send(\"Utilisateur créé\");\n5:   } catch (erreur) {\n6:     res.send(\"Une erreur est survenue : \" + erreur.message);\n7:   }\n8: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 3", "is_correct": false },
+        { "id": "b", "text": "Ligne 4", "is_correct": false },
+        { "id": "c", "text": "Ligne 6 : le bloc catch appelle res.send() sans avoir explicitement défini un code de statut d'erreur (comme res.status(400)), donc la réponse conserve le code 200 par défaut malgré l'échec réel du traitement.", "is_correct": true },
+        { "id": "d", "text": "Ligne 2", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le bloc catch intercepte correctement l'exception et envoie un message décrivant l'erreur, mais oublie de définir explicitement un code de statut d'erreur avant l'envoi de la réponse. Sans cela, res.send() utilise le code de statut par défaut, 200 (OK), ce qui est trompeur : le client reçoit un message d'erreur textuel, mais un code de statut suggérant un succès. Il faudrait écrire res.status(400).send(\"...\") pour refléter correctement l'échec réel du traitement.",
+      "wrong_answer_explanations": {
+        "a": "L'appel JSON.parse(req.body.texte) est syntaxiquement correct ; il est d'ailleurs celui qui, en cas d'échec, déclenche le passage au bloc catch, ce qui fonctionne comme prévu.",
+        "b": "res.send(\"Utilisateur créé\"); serait correctement exécuté en cas de succès ; ce n'est pas la ligne posant problème pour le scénario d'erreur décrit ici.",
+        "d": "Le bloc try est syntaxiquement correct et englobe bien la logique risquée ; le problème se situe dans la réponse envoyée par le bloc catch, pas dans le bloc try lui-même."
+      },
+      "memory_tip": "Un bloc catch qui répond sans définir explicitement un code de statut d'erreur laisse le code 200 par défaut, trompeur en cas d'échec réel.",
+      "concept_tested": "oubli_status_explicite_dans_catch"
+    },
+    {
+      "id_temp": "erreurs-http-014",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque bonne pratique de gestion d'erreur à sa justification.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Entourer une opération risquée d'un try/catch", "right": "Évite qu'une exception non interceptée n'interrompe le traitement de façon incontrôlée" },
+        { "left": "Définir un code de statut explicite dans le catch", "right": "Reflète fidèlement l'échec réel plutôt que de conserver 200 par défaut" },
+        { "left": "Inclure un message d'erreur clair et spécifique", "right": "Aide à comprendre précisément la cause du problème sans deviner" },
+        { "left": "Ne jamais renvoyer 200 systématiquement", "right": "Permet une détection standardisée des erreurs via le code de statut lui-même" }
+      ],
+      "correct_answer_explanation": "Ces quatre bonnes pratiques forment ensemble une gestion d'erreur robuste et prévisible dans une API back-end. Elles partagent un objectif commun : permettre à celui qui consomme l'API (un autre développeur, un système automatisé) de comprendre rapidement et précisément ce qui s'est passé, sans avoir à deviner ni à analyser en détail le comportement interne du serveur.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ces bonnes pratiques partagent un objectif commun : rendre les erreurs compréhensibles et détectables de façon fiable et standardisée.",
+      "concept_tested": "synthese_bonnes_pratiques_gestion_erreur"
+    },
+    {
+      "id_temp": "erreurs-http-015",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi est-il risqué, en production, de renvoyer directement le message d'erreur brut d'une exception technique (comme une trace d'erreur interne détaillée) directement au client final ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un message d'erreur technique brut est toujours plus court qu'un message adapté, ce qui ralentit paradoxalement le traitement.", "is_correct": false },
+        { "id": "b", "text": "Une telle réponse pourrait exposer des détails techniques internes sensibles (structure de la base de données, chemins de fichiers internes) à des utilisateurs potentiellement malveillants.", "is_correct": true },
+        { "id": "c", "text": "Cela est techniquement impossible : JavaScript empêche automatiquement l'envoi d'un message d'erreur brut au client.", "is_correct": false },
+        { "id": "d", "text": "Cela n'a aucune conséquence particulière, tant que le code de statut HTTP renvoyé reste correct.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une trace d'erreur technique détaillée peut révéler des informations sensibles sur l'infrastructure interne de l'application (structure de tables de base de données, chemins de fichiers du serveur, versions de bibliothèques utilisées), qu'un utilisateur malveillant pourrait exploiter pour préparer une attaque ciblée. En production, il est recommandé de renvoyer des messages d'erreur génériques et sûrs au client, tout en conservant les détails techniques complets uniquement dans les journaux internes (logs) du serveur, consultables seulement par l'équipe de développement.",
+      "wrong_answer_explanations": {
+        "a": "La longueur d'un message d'erreur n'a aucun impact significatif sur la performance du traitement ; le risque réel concerne l'exposition d'informations sensibles, pas la vitesse.",
+        "c": "JavaScript n'empêche techniquement en rien d'envoyer le message brut d'une exception au client ; c'est au développeur de choisir consciemment de filtrer ces informations avant l'envoi, rien ne le fait automatiquement.",
+        "d": "Le code de statut HTTP et le contenu du message d'erreur sont deux aspects distincts d'une réponse ; un code de statut correct n'empêche en rien qu'un message trop détaillé expose des informations sensibles au client."
+      },
+      "memory_tip": "En production, exposer des détails techniques bruts d'une erreur au client peut révéler des informations exploitables par un attaquant ; préférer un message générique et journaliser les détails en interne.",
+      "concept_tested": "risque_exposition_details_erreur_production"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "try/catch",
+      "short_definition": "Structure JavaScript permettant d'intercepter une exception survenue dans un bloc de code.",
+      "concrete_example": "try { JSON.parse(texte); } catch (e) { console.log(e.message); }"
+    },
+    {
+      "term": "Code 400 (Bad Request)",
+      "short_definition": "Code de statut HTTP signalant que la requête envoyée par le client est invalide.",
+      "concrete_example": "res.status(400).send(\"Le champ email est requis.\");"
+    },
+    {
+      "term": "Code 401 (Unauthorized)",
+      "short_definition": "Code de statut HTTP signalant qu'une authentification est requise pour accéder à la ressource.",
+      "concrete_example": "res.status(401).send(\"Authentification requise.\");"
+    },
+    {
+      "term": "Code 500 (Internal Server Error)",
+      "short_definition": "Code de statut HTTP signalant une erreur inattendue survenue côté serveur.",
+      "concrete_example": "res.status(500).send(\"Une erreur interne est survenue.\");"
+    },
+    {
+      "term": "throw",
+      "short_definition": "Mot-clé JavaScript permettant de lever explicitement une exception.",
+      "concrete_example": "throw new Error(\"Format invalide\"); interrompt l'exécution normale du code."
+    }
+  ]
+}

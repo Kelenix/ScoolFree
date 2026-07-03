@@ -1,0 +1,367 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "HTML — Éléments multimédias",
+  "lesson": {
+    "title": "Intégrer son, vidéo et contenu externe",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "<audio> et <video> intègrent respectivement du son et de la vidéo directement dans la page, sans passer par un plugin externe. Les deux acceptent l'attribut controls pour afficher les commandes natives du navigateur (lecture, pause, volume)."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Pour maximiser la compatibilité entre navigateurs, on peut proposer plusieurs formats du même fichier grâce à des balises <source> imbriquées, chacune avec un attribut src différent. Le navigateur choisit automatiquement le premier format qu'il sait lire."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "<iframe> fonctionne comme une fenêtre découpée dans la page, qui affiche le contenu d'une autre page web entièrement indépendante, comme une vidéo YouTube ou une carte Google Maps intégrée, sans jamais fusionner son code avec celui de la page hôte."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "L'attribut autoplay démarre automatiquement la lecture d'une vidéo ou d'un son dès le chargement de la page, mais la plupart des navigateurs modernes bloquent l'autoplay avec du son par défaut, sauf si l'attribut muted est également présent, pour éviter une expérience intrusive à l'utilisateur."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "html-multimedia-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quel attribut permet d'afficher les commandes natives de lecture (play, pause, volume) sur une balise <video> ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "visible", "is_correct": false },
+        { "id": "b", "text": "show", "is_correct": false },
+        { "id": "c", "text": "controls", "is_correct": true },
+        { "id": "d", "text": "buttons", "is_correct": false }
+      ],
+      "correct_answer_explanation": "controls est un attribut booléen qui affiche l'interface de lecture standard fournie par le navigateur, incluant le bouton play/pause, la barre de progression et le contrôle du volume. Sans cet attribut, la vidéo se charge mais l'utilisateur n'a aucun moyen natif de la contrôler, sauf à ajouter ses propres commandes personnalisées en JavaScript.",
+      "wrong_answer_explanations": {
+        "a": "visible n'est pas un attribut HTML reconnu pour les balises multimédias.",
+        "b": "show n'existe pas non plus comme attribut HTML standard pour cet usage.",
+        "d": "buttons n'est pas un attribut HTML reconnu ; le nom exact et standard est controls."
+      },
+      "memory_tip": "controls affiche l'interface de lecture standard du navigateur, sans avoir besoin de la recréer soi-même.",
+      "concept_tested": "attribut_controls_video_audio"
+    },
+    {
+      "id_temp": "html-multimedia-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la balise qui intègre le contenu d'une page web externe, comme une carte ou une vidéo YouTube, à l'intérieur de la page actuelle.",
+      "code_snippet": "<___ src=\"https://exemple.com/carte\" width=\"600\" height=\"400\"></___>",
+      "choices": [
+        { "id": "a", "text": "embed", "is_correct": false },
+        { "id": "b", "text": "iframe", "is_correct": true },
+        { "id": "c", "text": "frame", "is_correct": false },
+        { "id": "d", "text": "include", "is_correct": false }
+      ],
+      "correct_answer_explanation": "<iframe> (inline frame) intègre une page web entière et indépendante à l'intérieur d'une zone définie de la page actuelle, via son attribut src. C'est la technique standard pour intégrer du contenu externe comme une vidéo YouTube, une carte interactive, ou un formulaire hébergé ailleurs, sans avoir à recopier ce contenu.",
+      "wrong_answer_explanations": {
+        "a": "<embed> existe en HTML mais sert principalement à intégrer des contenus via des plugins externes plus anciens, un usage aujourd'hui bien moins courant que <iframe>.",
+        "c": "<frame> est une balise obsolète, utilisée uniquement dans d'anciennes structures de <frameset>, aujourd'hui abandonnées en HTML5.",
+        "d": "include n'est pas une balise HTML ; ce mot évoque plutôt un concept d'autres langages de programmation, sans équivalent direct en HTML pour cet usage."
+      },
+      "memory_tip": "iframe = inline frame, une fenêtre qui affiche une autre page web entière, complètement indépendante.",
+      "concept_tested": "balise_iframe_contenu_externe"
+    },
+    {
+      "id_temp": "html-multimedia-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la plupart des navigateurs modernes bloquent par défaut la lecture automatique (autoplay) d'une vidéo avec le son activé, sauf si l'attribut muted est également présent.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Pour protéger les utilisateurs d'une expérience intrusive et inattendue, les navigateurs modernes bloquent généralement l'autoplay des vidéos avec du son, sauf si l'attribut muted est également présent, ce qui rend la vidéo silencieuse par défaut. C'est une politique volontaire des navigateurs, indépendante de la spécification HTML elle-même, mise en place pour améliorer le confort de navigation.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une politique très répandue et volontaire des navigateurs modernes, mise en place justement pour éviter les lectures automatiques sonores non désirées."
+      },
+      "memory_tip": "autoplay + son activé est généralement bloqué par le navigateur ; il faut ajouter muted pour permettre la lecture automatique.",
+      "concept_tested": "blocage_autoplay_avec_son"
+    },
+    {
+      "id_temp": "html-multimedia-004",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "La vidéo se charge mais ne propose aucun contrôle visible pour l'utilisateur. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: <video width=\"640\" height=\"360\">\n2:   <source src=\"presentation.mp4\" type=\"video/mp4\">\n3:   Votre navigateur ne supporte pas la vidéo HTML5.\n4: </video>",
+      "choices": [
+        { "id": "a", "text": "Ligne 1 : il manque l'attribut controls.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La balise <video> à la ligne 1 ne possède pas l'attribut controls. Sans lui, la vidéo se charge normalement mais aucune interface de lecture (play, pause, volume) n'est affichée par défaut, rendant la vidéo impossible à contrôler pour l'utilisateur sans ajout de commandes personnalisées en JavaScript.",
+      "wrong_answer_explanations": {
+        "b": "La balise <source> avec son attribut src et type est correctement définie.",
+        "c": "Ce texte de repli s'affiche uniquement si le navigateur ne supporte pas la balise <video>, ce qui est un usage correct et normal de ce contenu alternatif.",
+        "d": "La fermeture de la balise <video> est correctement placée."
+      },
+      "memory_tip": "Sans l'attribut controls, une vidéo se charge mais reste sans interface de lecture visible pour l'utilisateur.",
+      "concept_tested": "oubli_attribut_controls_video"
+    },
+    {
+      "id_temp": "html-multimedia-005",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque balise multimédia à son usage principal.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "<audio>", "right": "Intègre un fichier son avec ses propres commandes de lecture" },
+        { "left": "<video>", "right": "Intègre un fichier vidéo avec ses propres commandes de lecture" },
+        { "left": "<iframe>", "right": "Intègre le contenu d'une page web externe et indépendante" },
+        { "left": "<source>", "right": "Propose un format alternatif à l'intérieur d'une balise audio ou video" }
+      ],
+      "correct_answer_explanation": "Chacune de ces balises répond à un besoin d'intégration de contenu différent. <audio> et <video> gèrent respectivement le son et la vidéo natifs. <iframe> intègre une page web complète et distincte. <source>, utilisée à l'intérieur de <audio> ou <video>, permet de proposer plusieurs formats du même contenu, le navigateur choisissant automatiquement le premier qu'il sait lire.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "audio et video gèrent du contenu multimédia natif, iframe intègre une page web entière, source propose des formats alternatifs.",
+      "concept_tested": "correspondance_balises_multimedia"
+    },
+    {
+      "id_temp": "html-multimedia-006",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il si le navigateur ne supporte pas la balise <video>, dans ce code ?",
+      "code_snippet": "<video controls>\n  <source src=\"film.mp4\" type=\"video/mp4\">\n  Votre navigateur ne supporte pas la lecture de vidéos HTML5.\n</video>",
+      "choices": [
+        { "id": "a", "text": "Une page blanche s'affiche, sans aucun contenu.", "is_correct": false },
+        { "id": "b", "text": "Le texte \"Votre navigateur ne supporte pas la lecture de vidéos HTML5.\" s'affiche à la place de la vidéo.", "is_correct": true },
+        { "id": "c", "text": "Le navigateur télécharge automatiquement un lecteur vidéo externe.", "is_correct": false },
+        { "id": "d", "text": "Une erreur JavaScript bloque le chargement de toute la page.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le contenu texte placé à l'intérieur de la balise <video>, après la ou les balises <source>, sert de contenu de repli (fallback). Il ne s'affiche que si le navigateur est incapable de lire la balise <video> elle-même ou aucun des formats proposés, offrant ainsi un message explicatif à la place d'un espace vide ou cassé.",
+      "wrong_answer_explanations": {
+        "a": "Le contenu de repli prévu dans le code s'affiche justement pour éviter une page blanche ou un espace vide inexpliqué.",
+        "c": "Aucun téléchargement automatique de lecteur externe ne se produit ; le navigateur affiche simplement le contenu HTML alternatif prévu dans le code.",
+        "d": "Ce mécanisme de repli est purement du HTML, sans lien avec JavaScript ; il ne provoque jamais d'erreur ni de blocage de la page."
+      },
+      "memory_tip": "Le contenu texte à l'intérieur de <video> ou <audio>, après les <source>, sert de message de repli si la lecture est impossible.",
+      "concept_tested": "contenu_repli_video_fallback"
+    },
+    {
+      "id_temp": "html-multimedia-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi propose-t-on parfois plusieurs balises <source> à l'intérieur d'une même balise <video> ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour offrir plusieurs formats du même contenu vidéo, le navigateur choisissant automatiquement le premier format qu'il sait lire.", "is_correct": true },
+        { "id": "b", "text": "Pour afficher plusieurs vidéos différentes en même temps, côte à côte.", "is_correct": false },
+        { "id": "c", "text": "Pour créer automatiquement une playlist qui enchaîne les vidéos.", "is_correct": false },
+        { "id": "d", "text": "C'est une syntaxe obligatoire, une seule balise <source> provoquerait une erreur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Tous les navigateurs ne supportent pas nécessairement les mêmes formats vidéo ou audio. En proposant plusieurs balises <source>, chacune pointant vers un format différent du même contenu (par exemple mp4 puis webm), on maximise la compatibilité : le navigateur essaie chaque source dans l'ordre et utilise la première qu'il est capable de lire, ignorant les autres.",
+      "wrong_answer_explanations": {
+        "b": "Plusieurs <source> à l'intérieur d'une même balise <video> représentent toujours le même contenu, dans des formats différents, pas plusieurs vidéos distinctes affichées simultanément.",
+        "c": "Aucune playlist automatique n'est créée par cette technique ; elle sert uniquement à la compatibilité de format, pas à l'enchaînement de plusieurs contenus.",
+        "d": "Une seule balise <source>, ou même l'utilisation directe de l'attribut src sur <video> sans <source>, reste parfaitement valide et ne provoque aucune erreur."
+      },
+      "memory_tip": "Plusieurs <source> = plusieurs formats du même contenu, pour la compatibilité, pas plusieurs contenus différents.",
+      "concept_tested": "role_multiples_source_compatibilite"
+    },
+    {
+      "id_temp": "html-multimedia-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour intégrer un fichier audio avec deux formats de compatibilité et un message de repli.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "<audio controls>" },
+        { "id": "b", "text": "  <source src=\"musique.mp3\" type=\"audio/mpeg\">" },
+        { "id": "c", "text": "  <source src=\"musique.ogg\" type=\"audio/ogg\">" },
+        { "id": "d", "text": "  Votre navigateur ne supporte pas la lecture audio." },
+        { "id": "e", "text": "</audio>" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "On ouvre la balise <audio> avec l'attribut controls pour afficher les commandes de lecture. On propose ensuite plusieurs formats via des balises <source> successives, dans un ordre de préférence (le navigateur essaie chacune jusqu'à en trouver une compatible). Le texte de repli, placé après les sources, ne s'affiche que si aucun format n'est supporté. On referme enfin la balise <audio>.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ouvrir audio/video, lister les sources par ordre de préférence, ajouter le message de repli, puis refermer.",
+      "concept_tested": "construction_audio_multi_formats"
+    },
+    {
+      "id_temp": "html-multimedia-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète l'attribut qui coupe le son d'une vidéo, souvent nécessaire pour autoriser la lecture automatique dans la plupart des navigateurs.",
+      "code_snippet": "<video autoplay ___ controls>\n  <source src=\"intro.mp4\" type=\"video/mp4\">\n</video>",
+      "choices": [
+        { "id": "a", "text": "silent", "is_correct": false },
+        { "id": "b", "text": "muted", "is_correct": true },
+        { "id": "c", "text": "volume=\"0\"", "is_correct": false },
+        { "id": "d", "text": "mute", "is_correct": false }
+      ],
+      "correct_answer_explanation": "muted est l'attribut booléen qui coupe le son d'une vidéo ou d'un audio. Combiné à autoplay, il permet généralement de contourner le blocage des navigateurs sur la lecture automatique avec son, car une lecture silencieuse est considérée comme beaucoup moins intrusive pour l'utilisateur.",
+      "wrong_answer_explanations": {
+        "a": "silent n'est pas un attribut HTML reconnu pour couper le son d'un élément multimédia.",
+        "c": "volume=\"0\" n'est pas une syntaxe HTML valide ; le volume ne se contrôle pas via un attribut HTML statique de cette façon, mais plutôt en JavaScript sur la propriété volume.",
+        "d": "mute (sans le \"d\" final) n'est pas l'orthographe correcte de cet attribut HTML ; le bon mot est muted."
+      },
+      "memory_tip": "muted coupe le son ; combiné à autoplay, il permet généralement de contourner le blocage de lecture automatique des navigateurs.",
+      "concept_tested": "attribut_muted_autoplay"
+    },
+    {
+      "id_temp": "html-multimedia-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : le contenu affiché à l'intérieur d'une balise <iframe> reste complètement indépendant du CSS et du JavaScript de la page qui l'intègre.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Une <iframe> charge une page web totalement séparée, avec son propre document HTML, son propre CSS et son propre JavaScript, complètement isolés de la page qui l'intègre (sauf mécanismes spécifiques de communication entre fenêtres, plus avancés). Modifier le CSS de la page principale n'affecte jamais l'apparence du contenu à l'intérieur de l'iframe, et inversement.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait l'isolation fondamentale d'une iframe, qui charge un document totalement séparé, avec ses propres styles et scripts indépendants de la page hôte."
+      },
+      "memory_tip": "Une iframe est une page web totalement séparée, isolée du CSS et du JavaScript de la page qui l'intègre.",
+      "concept_tested": "isolation_css_js_iframe"
+    },
+    {
+      "id_temp": "html-multimedia-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quels sont les deux attributs indispensables pour définir la taille d'une <iframe> ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "top et left", "is_correct": false },
+        { "id": "b", "text": "size et scale", "is_correct": false },
+        { "id": "c", "text": "width et height", "is_correct": true },
+        { "id": "d", "text": "min et max", "is_correct": false }
+      ],
+      "correct_answer_explanation": "width et height définissent respectivement la largeur et la hauteur de la zone occupée par l'iframe dans la page. Sans ces attributs (ou un style CSS équivalent), l'iframe adopte une taille par défaut souvent trop petite ou mal adaptée au contenu qu'elle doit afficher, comme une vidéo ou une carte interactive.",
+      "wrong_answer_explanations": {
+        "a": "top et left sont des propriétés liées au positionnement CSS, pas des attributs HTML de dimensionnement pour une iframe.",
+        "b": "size et scale ne sont pas des attributs HTML reconnus pour la balise iframe.",
+        "d": "min et max ne sont pas des attributs valides pour dimensionner une iframe ; ce sont plutôt des concepts liés à des propriétés CSS comme min-width ou max-width."
+      },
+      "memory_tip": "width et height (en HTML ou en CSS) définissent la taille visible d'une iframe dans la page.",
+      "concept_tested": "attributs_width_height_iframe"
+    },
+    {
+      "id_temp": "html-multimedia-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un navigateur reconnaît le format mp4 mais pas le format ogg. Que va-t-il se passer avec ce code ?",
+      "code_snippet": "<video controls>\n  <source src=\"clip.ogg\" type=\"video/ogg\">\n  <source src=\"clip.mp4\" type=\"video/mp4\">\n</video>",
+      "choices": [
+        { "id": "a", "text": "Le navigateur essaie clip.ogg, échoue, puis passe automatiquement à clip.mp4 et le lit normalement.", "is_correct": true },
+        { "id": "b", "text": "Le navigateur ne lit rien du tout, car le premier format proposé (ogg) n'est pas supporté.", "is_correct": false },
+        { "id": "c", "text": "Le navigateur lit les deux fichiers simultanément, en les superposant.", "is_correct": false },
+        { "id": "d", "text": "Une erreur bloquante empêche le chargement de la page entière.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le navigateur parcourt les balises <source> dans leur ordre d'apparition et essaie chacune jusqu'à en trouver une qu'il est capable de lire. Ici, il tente d'abord clip.ogg, constate qu'il ne le supporte pas, puis passe à clip.mp4, qu'il sait lire, et l'utilise pour la lecture. L'ordre des <source> n'a donc pas d'importance pour le résultat final, tant qu'au moins un format est compatible.",
+      "wrong_answer_explanations": {
+        "b": "Le navigateur ne s'arrête jamais au premier échec ; il continue d'essayer les balises <source> suivantes jusqu'à en trouver une compatible.",
+        "c": "Une seule des sources proposées est réellement utilisée à la fois, jamais plusieurs simultanément ; ce sont des alternatives, pas des couches superposées.",
+        "d": "Ce mécanisme de sélection de format ne provoque jamais d'erreur bloquante ; il est justement conçu pour éviter ce genre de blocage en offrant des alternatives."
+      },
+      "memory_tip": "Le navigateur teste chaque <source> dans l'ordre et utilise la première qu'il sait lire, peu importe sa position dans le code.",
+      "concept_tested": "mecanisme_selection_source_compatible"
+    },
+    {
+      "id_temp": "html-multimedia-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi l'attribut sandbox est-il parfois ajouté à une balise <iframe> ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour restreindre les capacités du contenu intégré (comme l'exécution de scripts ou l'ouverture de popups), renforçant ainsi la sécurité de la page hôte.", "is_correct": true },
+        { "id": "b", "text": "Pour ajouter un fond de couleur sable derrière la vidéo.", "is_correct": false },
+        { "id": "c", "text": "Pour agrandir automatiquement la taille de l'iframe au maximum.", "is_correct": false },
+        { "id": "d", "text": "Pour synchroniser le volume de l'iframe avec celui de la page principale.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "sandbox impose des restrictions de sécurité sur le contenu chargé dans l'iframe, en désactivant par défaut certaines capacités potentiellement risquées, comme l'exécution de JavaScript, la soumission de formulaires, ou l'ouverture de nouvelles fenêtres. On peut ensuite réactiver sélectivement certaines permissions précises si nécessaire, ce qui limite les risques si le contenu intégré provient d'une source moins fiable.",
+      "wrong_answer_explanations": {
+        "b": "Le nom sandbox n'a aucun rapport avec une couleur ou un style visuel ; c'est une mesure de sécurité technique, sans effet sur l'apparence.",
+        "c": "sandbox ne modifie jamais la taille de l'iframe ; le dimensionnement reste géré séparément par width et height ou par CSS.",
+        "d": "Aucune synchronisation de volume n'est liée à cet attribut ; sandbox concerne exclusivement les permissions de sécurité du contenu intégré."
+      },
+      "memory_tip": "sandbox = restreindre par sécurité les capacités du contenu externe intégré dans l'iframe.",
+      "concept_tested": "attribut_sandbox_securite_iframe"
+    },
+    {
+      "id_temp": "html-multimedia-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque attribut multimédia à son effet.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "controls", "right": "Affiche l'interface de lecture native du navigateur" },
+        { "left": "autoplay", "right": "Démarre automatiquement la lecture dès le chargement" },
+        { "left": "loop", "right": "Relance automatiquement la lecture depuis le début une fois terminée" },
+        { "left": "muted", "right": "Coupe le son par défaut" }
+      ],
+      "correct_answer_explanation": "Ces quatre attributs, tous booléens (leur simple présence suffit à les activer), permettent de configurer précisément le comportement d'un élément <audio> ou <video>. Ils peuvent être combinés librement selon le besoin, par exemple autoplay et muted ensemble pour une vidéo de fond qui démarre automatiquement en silence, ou loop pour une musique d'ambiance qui se répète indéfiniment.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "controls = interface visible, autoplay = démarrage auto, loop = répétition, muted = silence par défaut. Tous combinables.",
+      "concept_tested": "correspondance_attributs_multimedia"
+    },
+    {
+      "id_temp": "html-multimedia-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette vidéo de fond, censée démarrer automatiquement en boucle et sans son, ne démarre jamais automatiquement dans la plupart des navigateurs. Sur quelle ligne se trouve la cause la plus probable ?",
+      "code_snippet": "1: <video autoplay loop width=\"800\" height=\"450\">\n2:   <source src=\"fond.mp4\" type=\"video/mp4\">\n3: </video>",
+      "choices": [
+        { "id": "a", "text": "Ligne 1 : il manque l'attribut muted, nécessaire pour que la plupart des navigateurs autorisent la lecture automatique.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Le code ne contient aucune erreur, ce comportement est normal.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 1 contient bien autoplay et loop, mais il manque l'attribut muted. Sans lui, la plupart des navigateurs modernes bloquent silencieusement la lecture automatique, car ils supposent qu'elle pourrait produire du son sans le consentement explicite de l'utilisateur. Ajouter muted à côté d'autoplay résout généralement ce blocage pour une vidéo de fond purement visuelle.",
+      "wrong_answer_explanations": {
+        "b": "La balise <source> avec son attribut src et type est correctement définie.",
+        "c": "La fermeture de la balise <video> est correctement placée.",
+        "d": "Ce comportement (blocage de l'autoplay) est justement un problème réel et fréquent, dont la cause précise est l'absence de l'attribut muted, une erreur à corriger."
+      },
+      "memory_tip": "Sans muted, autoplay est généralement bloqué par le navigateur, même combiné à loop.",
+      "concept_tested": "blocage_autoplay_sans_muted"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "<video>",
+      "short_definition": "Balise HTML qui intègre un fichier vidéo directement dans la page, avec des commandes natives possibles.",
+      "concrete_example": "<video controls><source src=\"film.mp4\" type=\"video/mp4\"></video> affiche un lecteur vidéo natif."
+    },
+    {
+      "term": "<audio>",
+      "short_definition": "Balise HTML qui intègre un fichier son directement dans la page, avec des commandes natives possibles.",
+      "concrete_example": "<audio controls><source src=\"musique.mp3\" type=\"audio/mpeg\"></audio> affiche un lecteur audio natif."
+    },
+    {
+      "term": "<source>",
+      "short_definition": "Balise utilisée à l'intérieur d'audio ou video pour proposer plusieurs formats du même contenu.",
+      "concrete_example": "Deux balises <source> avec mp4 et webm maximisent la compatibilité entre navigateurs."
+    },
+    {
+      "term": "<iframe>",
+      "short_definition": "Balise qui intègre le contenu d'une page web externe et indépendante à l'intérieur de la page actuelle.",
+      "concrete_example": "<iframe src=\"https://exemple.com\"></iframe> affiche une autre page web dans une zone définie."
+    },
+    {
+      "term": "controls",
+      "short_definition": "Attribut qui affiche l'interface de lecture native du navigateur sur un élément audio ou video.",
+      "concrete_example": "<video controls> affiche les boutons play, pause et le contrôle du volume."
+    },
+    {
+      "term": "autoplay",
+      "short_definition": "Attribut qui démarre automatiquement la lecture d'un élément audio ou video dès le chargement de la page.",
+      "concrete_example": "autoplay est souvent bloqué avec du son, sauf combiné à l'attribut muted."
+    },
+    {
+      "term": "sandbox",
+      "short_definition": "Attribut d'iframe qui restreint les capacités du contenu intégré pour renforcer la sécurité.",
+      "concrete_example": "<iframe sandbox src=\"...\"></iframe> désactive par défaut l'exécution de scripts dans le contenu intégré."
+    }
+  ]
+}

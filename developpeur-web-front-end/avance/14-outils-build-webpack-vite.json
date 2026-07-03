@@ -1,0 +1,366 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "Outils de build — Webpack et Vite",
+  "lesson": {
+    "title": "Préparer le code pour la production",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un outil de build (comme Webpack ou Vite) transforme les fichiers source d'un projet (JavaScript modulaire, Sass, TypeScript) en fichiers optimisés prêts pour la production : regroupés, minifiés, et compatibles avec un maximum de navigateurs."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Le bundling consiste à regrouper plusieurs fichiers JavaScript (souvent des dizaines de modules importés les uns dans les autres) en un seul ou quelques fichiers finaux, réduisant le nombre de requêtes réseau nécessaires pour charger l'application."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Le tree-shaking fonctionne comme un jardinier qui secoue un arbre pour faire tomber les feuilles mortes : le code exporté par un module mais jamais réellement importé ailleurs est retiré du fichier final, réduisant sa taille sans changer son comportement fonctionnel."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Vite se distingue par son serveur de développement quasi instantané, grâce à une approche différente de Webpack : il sert les modules ES natifs directement au navigateur pendant le développement, sans bundling complet préalable, et n'effectue un bundling optimisé qu'au moment de la compilation finale pour la production."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "outils-build-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Qu'est-ce que le bundling effectué par un outil de build comme Webpack ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "La compression d'images pour réduire leur poids avant l'envoi au navigateur.", "is_correct": false },
+        { "id": "b", "text": "La correction automatique des fautes de syntaxe dans le code source.", "is_correct": false },
+        { "id": "c", "text": "Le regroupement de plusieurs fichiers et modules JavaScript en un ou quelques fichiers finaux optimisés.", "is_correct": true },
+        { "id": "d", "text": "La traduction automatique des commentaires du code dans plusieurs langues.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le bundling analyse l'arbre complet des imports d'un projet (souvent des dizaines ou centaines de fichiers modulaires reliés entre eux) et les regroupe en un nombre réduit de fichiers finaux, généralement un seul fichier JavaScript principal. Cela réduit considérablement le nombre de requêtes réseau nécessaires pour charger l'application, un facteur important de performance, particulièrement sur des connexions plus lentes.",
+      "wrong_answer_explanations": {
+        "a": "La compression d'images relève d'autres processus d'optimisation, souvent gérés par des plugins spécifiques, distincts du bundling JavaScript lui-même.",
+        "b": "Un outil de build ne corrige jamais automatiquement les erreurs de syntaxe du code source ; il se contente de le transformer et de le regrouper, en signalant éventuellement des erreurs sans les corriger lui-même.",
+        "d": "Aucune traduction automatique n'est effectuée par un outil de build ; ce n'est absolument pas son rôle, qui reste centré sur la transformation et le regroupement du code."
+      },
+      "memory_tip": "Le bundling regroupe de nombreux fichiers modulaires en un nombre réduit de fichiers finaux, réduisant les requêtes réseau nécessaires.",
+      "concept_tested": "definition_bundling"
+    },
+    {
+      "id_temp": "outils-build-002",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le terme désignant la technique qui retire du fichier final le code exporté mais jamais réellement importé ailleurs.",
+      "code_snippet": "Le ___-shaking réduit la taille du fichier final en éliminant le code inutilisé.",
+      "choices": [
+        { "id": "a", "text": "leaf", "is_correct": false },
+        { "id": "b", "text": "branch", "is_correct": false },
+        { "id": "c", "text": "tree", "is_correct": true },
+        { "id": "d", "text": "root", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le tree-shaking (littéralement « secouer l'arbre ») analyse quels exports d'un module sont réellement utilisés ailleurs dans le projet, et retire du fichier final tout code exporté mais jamais réellement importé, réduisant ainsi la taille du bundle envoyé au navigateur. Cette technique s'appuie sur la structure statique et prévisible des imports/exports ES6, contrairement à d'anciens systèmes de modules plus dynamiques et donc plus difficiles à analyser de cette façon.",
+      "wrong_answer_explanations": {
+        "a": "leaf-shaking n'est pas le terme utilisé, même si l'analogie des feuilles qui tombent reste pertinente pour comprendre le concept.",
+        "b": "branch-shaking n'est pas non plus la terminologie standard utilisée dans ce contexte.",
+        "d": "root-shaking n'est pas le terme employé ; l'expression consacrée et universellement utilisée est tree-shaking."
+      },
+      "memory_tip": "tree-shaking = secouer l'arbre du code pour faire tomber (éliminer) les branches jamais utilisées.",
+      "concept_tested": "terme_tree_shaking"
+    },
+    {
+      "id_temp": "outils-build-003",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : la minification d'un fichier JavaScript change son comportement fonctionnel, en plus de réduire sa taille.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. La minification retire uniquement les éléments utiles à la lisibilité humaine du code (espaces, indentation, commentaires) et raccourcit souvent les noms de variables internes, sans jamais modifier le comportement fonctionnel réel du programme. Le fichier minifié produit exactement les mêmes résultats à l'exécution que sa version originale lisible, simplement avec un poids de fichier réduit.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse confondrait la minification (purement syntaxique et sans effet sur le comportement) avec une transformation qui changerait la logique du programme, ce qui n'est jamais son rôle."
+      },
+      "memory_tip": "La minification réduit uniquement la taille du fichier, sans jamais changer son comportement fonctionnel réel à l'exécution.",
+      "concept_tested": "minification_ne_change_pas_comportement"
+    },
+    {
+      "id_temp": "outils-build-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce projet n'obtient jamais les bénéfices du tree-shaking sur ce module utilitaire, malgré une configuration de build à jour. Sur quelle ligne se trouve la cause la plus probable ?",
+      "code_snippet": "1: // utils.js\n2: module.exports.formaterPrix = function (prix) { return `${prix} €`; };\n3: module.exports.formaterDate = function (date) { return date.toString(); };\n4: \n5: // main.js\n6: const utils = require(\"./utils.js\");\n7: console.log(utils.formaterPrix(10));",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 6 : l'utilisation de require() et module.exports (syntaxe CommonJS) empêche généralement une analyse fiable du tree-shaking, contrairement à import/export ES6.", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 7", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ce fichier utilise la syntaxe CommonJS (require() et module.exports), plus dynamique et donc plus difficile à analyser statiquement par les outils de build pour déterminer avec certitude quels exports sont réellement utilisés. Le tree-shaking fonctionne beaucoup plus fiablement avec la syntaxe des modules ES6 (import/export), dont la structure statique et prévisible permet une analyse précise avant même l'exécution du code. Pour bénéficier pleinement du tree-shaking, il faudrait migrer ce fichier vers la syntaxe import/export.",
+      "wrong_answer_explanations": {
+        "a": "La définition de formaterPrix suit une syntaxe CommonJS valide, même si elle limite l'efficacité du tree-shaking dans ce contexte.",
+        "c": "formaterDate est également définie correctement en syntaxe CommonJS ; le problème n'est pas cette définition individuelle mais le système de modules global utilisé.",
+        "d": "L'appel à formaterPrix est correct et fonctionnel ; ce n'est pas la source de la limitation du tree-shaking, qui vient du système de modules utilisé en amont."
+      },
+      "memory_tip": "Le tree-shaking fonctionne fiablement avec import/export ES6 ; la syntaxe CommonJS (require/module.exports) limite généralement son efficacité.",
+      "concept_tested": "limitation_tree_shaking_avec_commonjs"
+    },
+    {
+      "id_temp": "outils-build-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque concept d'outil de build à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Bundling", "right": "Regroupement de plusieurs fichiers modulaires en un ou quelques fichiers finaux" },
+        { "left": "Tree-shaking", "right": "Élimination du code exporté mais jamais réellement importé ailleurs" },
+        { "left": "Minification", "right": "Réduction de la taille d'un fichier en retirant espaces et commentaires, sans changer son comportement" },
+        { "left": "Hot Module Replacement (HMR)", "right": "Mise à jour des modules modifiés dans le navigateur sans recharger toute la page" }
+      ],
+      "correct_answer_explanation": "Ces quatre concepts forment ensemble le cœur des optimisations offertes par un outil de build moderne. Le bundling et le tree-shaking agissent sur la structure et le contenu du code final envoyé en production. La minification réduit le poids du fichier. HMR améliore spécifiquement l'expérience de développement, en permettant de voir les changements de code appliqués quasi instantanément dans le navigateur, sans perdre l'état actuel de l'application en cours de test.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Bundling regroupe, tree-shaking élimine l'inutile, minification compacte, HMR accélère le développement sans recharger toute la page.",
+      "concept_tested": "correspondance_concepts_outils_build"
+    },
+    {
+      "id_temp": "outils-build-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un développeur modifie une seule ligne de CSS dans son projet configuré avec Hot Module Replacement (HMR) actif. Que se passe-t-il dans le navigateur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Toute la page se recharge entièrement, perdant l'état actuel de l'application (comme le contenu d'un formulaire en cours de saisie).", "is_correct": false },
+        { "id": "b", "text": "Seul le module CSS modifié est mis à jour dans le navigateur, sans recharger toute la page ni perdre l'état JavaScript actuel de l'application.", "is_correct": true },
+        { "id": "c", "text": "Rien ne se passe tant que le développeur ne recharge pas manuellement la page.", "is_correct": false },
+        { "id": "d", "text": "Une erreur de compilation bloque tout le processus de développement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "HMR (Hot Module Replacement) permet de mettre à jour uniquement le module modifié directement dans le navigateur, sans recharger l'intégralité de la page. Pour un simple changement de CSS, cela signifie que le nouveau style s'applique quasi instantanément, tout en préservant l'état actuel de l'application JavaScript (comme le contenu déjà saisi dans un formulaire, ou l'état d'un composant), ce qui accélère considérablement le cycle de développement et d'itération visuelle.",
+      "wrong_answer_explanations": {
+        "a": "C'est précisément ce que HMR permet d'éviter ; sans HMR, un rechargement classique perdrait effectivement l'état de l'application, mais ce n'est pas le comportement recherché ni obtenu ici.",
+        "c": "HMR détecte automatiquement les changements de fichiers surveillés et les applique sans intervention manuelle du développeur pour recharger la page.",
+        "d": "Une simple modification de CSS ne provoque généralement aucune erreur de compilation ; le processus de mise à jour se déroule normalement et rapidement."
+      },
+      "memory_tip": "HMR met à jour uniquement le module modifié dans le navigateur, préservant l'état de l'application, sans rechargement complet de la page.",
+      "concept_tested": "comportement_hmr_mise_a_jour_ciblee"
+    },
+    {
+      "id_temp": "outils-build-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi Vite offre-t-il un démarrage de serveur de développement nettement plus rapide que Webpack pour de gros projets ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vite sert les modules ES natifs directement au navigateur pendant le développement, sans bundling complet préalable, contrairement à Webpack qui doit souvent traiter l'ensemble du projet avant de démarrer.", "is_correct": true },
+        { "id": "b", "text": "Vite n'effectue jamais aucune optimisation, même en production, contrairement à Webpack.", "is_correct": false },
+        { "id": "c", "text": "Vite ne fonctionne qu'avec des projets contenant moins de dix fichiers au total.", "is_correct": false },
+        { "id": "d", "text": "Vite désactive complètement le rechargement du navigateur pendant le développement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Vite exploite le support natif des modules ES6 directement dans le navigateur moderne : au lieu de regrouper tout le projet en un bundle avant de pouvoir démarrer le serveur de développement (l'approche historique de Webpack), Vite sert chaque module individuellement à la demande, quand le navigateur en a réellement besoin. Cela rend le démarrage initial quasi instantané, même sur de très gros projets, puisqu'aucun bundling complet préalable n'est nécessaire pendant cette phase de développement.",
+      "wrong_answer_explanations": {
+        "b": "Vite effectue bel et bien un bundling optimisé complet (avec tree-shaking et minification) lors de la compilation finale pour la production, seule sa phase de développement fonctionne différemment.",
+        "c": "Vite fonctionne parfaitement avec des projets de toute taille, petits comme très volumineux ; il n'existe aucune limite de ce type.",
+        "d": "Vite propose au contraire un rechargement très rapide et ciblé grâce à HMR, pas une désactivation du rechargement pendant le développement."
+      },
+      "memory_tip": "Vite sert les modules ES natifs à la demande en développement, évitant le bundling complet préalable requis historiquement par Webpack.",
+      "concept_tested": "avantage_vite_demarrage_rapide"
+    },
+    {
+      "id_temp": "outils-build-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces étapes dans l'ordre logique du processus de build d'un projet front-end typique pour la production.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Analyser l'arbre complet des imports/exports du projet." },
+        { "id": "b", "text": "Éliminer le code inutilisé grâce au tree-shaking." },
+        { "id": "c", "text": "Regrouper les fichiers restants en un ou quelques bundles finaux." },
+        { "id": "d", "text": "Minifier le résultat final pour réduire son poids avant déploiement." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Le processus de build typique commence par une analyse complète de la structure des dépendances du projet. Le tree-shaking élimine ensuite ce qui n'est jamais réellement utilisé. Les fichiers restants sont regroupés en bundles finaux optimisés. Enfin, une passe de minification compacte le résultat pour réduire au maximum le poids des fichiers effectivement envoyés au navigateur en production.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le build suit une logique : analyser les dépendances, éliminer l'inutile, regrouper, puis compacter le résultat final.",
+      "concept_tested": "ordre_etapes_processus_build_production"
+    },
+    {
+      "id_temp": "outils-build-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le terme désignant un petit module de code ajouté à un outil de build pour lui donner une capacité supplémentaire (comme optimiser des images).",
+      "code_snippet": "Un ___ Webpack étend les capacités de base de l'outil de build.",
+      "choices": [
+        { "id": "a", "text": "module", "is_correct": false },
+        { "id": "b", "text": "plugin", "is_correct": true },
+        { "id": "c", "text": "package", "is_correct": false },
+        { "id": "d", "text": "widget", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un plugin étend les capacités par défaut d'un outil de build comme Webpack, ajoutant des fonctionnalités spécifiques non incluses nativement, comme l'optimisation automatique d'images, la génération d'un fichier HTML final, ou l'analyse de la taille du bundle produit. Les plugins se configurent généralement dans le fichier de configuration principal de l'outil de build, aux côtés des autres réglages du projet.",
+      "wrong_answer_explanations": {
+        "a": "module désigne plutôt un fichier de code source du projet en cours de traitement, pas une extension des capacités de l'outil de build lui-même.",
+        "c": "package est un terme plus général désignant une bibliothèque installée via un gestionnaire de paquets, pas spécifiquement une extension configurée pour l'outil de build.",
+        "d": "widget n'est pas un terme utilisé dans ce contexte d'outils de build ; ce mot désigne plutôt un composant d'interface visuelle."
+      },
+      "memory_tip": "Un plugin ajoute des capacités supplémentaires à un outil de build, au-delà de ses fonctionnalités de base natives.",
+      "concept_tested": "terme_plugin_outil_build"
+    },
+    {
+      "id_temp": "outils-build-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : le code splitting permet de découper le bundle final en plusieurs morceaux, chargés uniquement quand ils sont réellement nécessaires, plutôt que de tout charger d'un coup au démarrage.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Le code splitting divise le bundle en plusieurs fichiers distincts, chargés à des moments différents selon les besoins réels de navigation de l'utilisateur, par exemple un morceau de code chargé uniquement quand l'utilisateur accède à une page précise de l'application. Cela réduit le poids initial nécessaire pour afficher la première page, améliorant le temps de chargement perçu, au prix de requêtes supplémentaires plus tard, au moment où ce code devient réellement nécessaire.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait précisément l'objectif principal du code splitting, qui est de répartir intelligemment le chargement du code dans le temps, plutôt que de tout charger d'un seul bloc au démarrage."
+      },
+      "memory_tip": "Le code splitting répartit le chargement du bundle dans le temps, réduisant le poids initial nécessaire pour le premier affichage de la page.",
+      "concept_tested": "definition_code_splitting"
+    },
+    {
+      "id_temp": "outils-build-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que représente concrètement un import() dynamique (avec des parenthèses, appelé comme une fonction) par rapport à un import classique en haut de fichier ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il fonctionne exactement comme un import classique, sans aucune différence de comportement.", "is_correct": false },
+        { "id": "b", "text": "Il importe uniquement des fichiers CSS, jamais du JavaScript.", "is_correct": false },
+        { "id": "c", "text": "Il empêche définitivement ce module d'être inclus dans le bundle final.", "is_correct": false },
+        { "id": "d", "text": "Il charge le module de façon asynchrone, renvoyant une Promise, souvent utilisé pour déclencher le code splitting à cet endroit précis du code.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "import(\"./module.js\") (avec parenthèses, contrairement à l'import statique classique en haut de fichier) renvoie une Promise résolue une fois le module chargé, permettant de charger ce code de façon asynchrone, potentiellement bien après le chargement initial de la page. Les outils de build modernes reconnaissent automatiquement cette syntaxe pour créer un point de découpage (code splitting), séparant ce module dans un fichier distinct chargé uniquement au moment de cet appel.",
+      "wrong_answer_explanations": {
+        "a": "Contrairement à l'import statique (toujours chargé immédiatement, en haut de fichier, de façon synchrone dans l'ordre du code), l'import dynamique est asynchrone et peut se produire n'importe où dans le code, à un moment choisi.",
+        "b": "import() dynamique peut charger n'importe quel module JavaScript, pas seulement des fichiers CSS ; ce n'est pas une restriction de ce type.",
+        "c": "Le module est bel et bien inclus dans le résultat final du build, mais dans un fichier séparé grâce au code splitting, pas exclu du tout."
+      },
+      "memory_tip": "import() dynamique charge un module de façon asynchrone et déclenche généralement un point de code splitting à cet endroit du code.",
+      "concept_tested": "import_dynamique_promise_code_splitting"
+    },
+    {
+      "id_temp": "outils-build-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un projet importe une bibliothèque entière avec import * as biblio from \"biblio-utilitaires\";, mais n'utilise en réalité qu'une seule fonction de cette bibliothèque. Quel est l'effet probable sur le tree-shaking ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le tree-shaking peut être moins efficace dans ce cas, car importer l'objet entier de cette façon rend plus difficile pour l'outil de build de déterminer précisément quelles parties sont réellement utilisées.", "is_correct": true },
+        { "id": "b", "text": "Le tree-shaking fonctionne toujours de façon identique, peu importe la syntaxe d'import utilisée.", "is_correct": false },
+        { "id": "c", "text": "Cette syntaxe d'import empêche complètement toute compilation du projet.", "is_correct": false },
+        { "id": "d", "text": "Le tree-shaking supprime automatiquement la bibliothèque entière dans ce cas, y compris la fonction réellement utilisée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Importer l'intégralité d'un module avec import * as nom regroupe tous ses exports dans un seul objet, ce qui peut rendre plus difficile pour l'outil de build d'analyser précisément et avec certitude quelles parties de cet objet sont effectivement utilisées ensuite dans le code, réduisant potentiellement l'efficacité du tree-shaking par rapport à un import nommé précis, comme import { fonctionPrecise } from \"biblio-utilitaires\";, qui cible explicitement l'export réellement nécessaire.",
+      "wrong_answer_explanations": {
+        "b": "La syntaxe d'import a bel et bien une influence réelle sur l'efficacité du tree-shaking ; un import nommé précis est généralement plus favorable qu'un import global regroupé de cette façon.",
+        "c": "Cette syntaxe d'import reste parfaitement valide et compile normalement ; elle a seulement un effet potentiel sur l'efficacité de l'optimisation, pas sur la validité de la compilation elle-même.",
+        "d": "Le tree-shaking ne supprime jamais une fonction réellement utilisée dans le code ; il ne retire que ce qui n'est effectivement jamais utilisé, même si son efficacité peut être réduite dans ce cas précis."
+      },
+      "memory_tip": "Un import nommé précis (import { x }) favorise généralement un tree-shaking plus efficace qu'un import global regroupé (import * as nom).",
+      "concept_tested": "impact_syntaxe_import_sur_tree_shaking"
+    },
+    {
+      "id_temp": "outils-build-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi analyse-t-on parfois la taille du bundle final d'un projet avec un outil dédié (comme un analyseur de bundle) avant de le déployer en production ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour corriger automatiquement toutes les erreurs de code présentes dans le projet.", "is_correct": false },
+        { "id": "b", "text": "Pour traduire automatiquement le contenu du bundle dans plusieurs langues avant le déploiement.", "is_correct": false },
+        { "id": "c", "text": "Pour supprimer automatiquement toutes les images du projet et les remplacer par des versions plus légères.", "is_correct": false },
+        { "id": "d", "text": "Pour identifier visuellement quelles bibliothèques ou modules occupent le plus d'espace dans le bundle final, et repérer d'éventuelles inclusions inutiles ou trop volumineuses à optimiser.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un analyseur de bundle produit généralement une visualisation (souvent un graphique en rectangles proportionnels) montrant précisément quelle partie du code final provient de quelle bibliothèque ou module, révélant parfois des surprises, comme une bibliothèque entière importée pour une seule petite fonction utilisée, ou une dépendance en double incluse par erreur. Cette analyse aide à prendre des décisions éclairées pour réduire le poids final envoyé aux utilisateurs, un facteur direct de performance perçue.",
+      "wrong_answer_explanations": {
+        "a": "Un analyseur de bundle se contente d'observer et de visualiser la composition du fichier final ; il ne corrige jamais automatiquement les erreurs de code présentes dans le projet.",
+        "b": "Aucune traduction automatique n'est effectuée par ce type d'outil ; son rôle est purement analytique, centré sur la taille et la composition du bundle.",
+        "c": "Aucune suppression ou remplacement automatique d'images n'est effectué par un simple analyseur de bundle ; cette tâche relèverait d'un outil ou plugin d'optimisation d'images distinct."
+      },
+      "memory_tip": "Un analyseur de bundle visualise la composition du fichier final, révélant les bibliothèques ou modules qui pèsent le plus lourd, pour cibler les optimisations.",
+      "concept_tested": "utilite_analyseur_bundle_avant_production"
+    },
+    {
+      "id_temp": "outils-build-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque situation à la technique d'optimisation de build la plus appropriée.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Réduire le nombre de requêtes réseau nécessaires au chargement initial", "right": "Bundling" },
+        { "left": "Retirer une fonction utilitaire exportée mais jamais utilisée dans le projet", "right": "Tree-shaking" },
+        { "left": "Charger le code d'une page secondaire uniquement quand l'utilisateur y accède", "right": "Code splitting avec import() dynamique" },
+        { "left": "Réduire le poids du fichier JavaScript final en production", "right": "Minification" }
+      ],
+      "correct_answer_explanation": "Chaque technique répond à un objectif d'optimisation différent et complémentaire. Le bundling regroupe pour réduire les requêtes. Le tree-shaking élimine le code mort. Le code splitting répartit intelligemment le chargement dans le temps selon les besoins réels de navigation. La minification compacte le résultat final. Ces techniques se combinent généralement toutes ensemble dans un processus de build de production moderne bien configuré.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ces quatre techniques d'optimisation se combinent généralement toutes ensemble dans un processus de build de production bien configuré.",
+      "concept_tested": "synthese_techniques_optimisation_build"
+    },
+    {
+      "id_temp": "outils-build-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce projet charge une bibliothèque de graphiques volumineuse dès le premier chargement, même sur des pages qui n'affichent jamais de graphique. Sur quelle ligne se trouve la cause probable de ce problème de performance ?",
+      "code_snippet": "1: import { creerGraphique } from \"bibliotheque-graphiques\";\n2: \n3: function afficherPageAccueil() {\n4:   console.log(\"Bienvenue sur la page d'accueil\");\n5: }\n6: \n7: function afficherPageStatistiques() {\n8:   creerGraphique(document.querySelector(\"#graphique\"));\n9: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1 : la bibliothèque est importée statiquement en haut du fichier, donc incluse dans le bundle principal chargé partout, même sur des pages qui n'utilisent jamais creerGraphique().", "is_correct": true },
+        { "id": "b", "text": "Ligne 4", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 8", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'import statique à la ligne 1 est toujours inclus dans le bundle principal, quel que soit l'usage réel de creerGraphique() ailleurs dans le code, y compris sur des pages comme afficherPageAccueil() qui ne l'utilisent jamais. Pour ne charger cette bibliothèque volumineuse que lorsque réellement nécessaire (sur la page statistiques), il faudrait utiliser un import dynamique à l'intérieur de afficherPageStatistiques(), comme const { creerGraphique } = await import(\"bibliotheque-graphiques\");, permettant au code splitting de séparer ce module dans un fichier distinct chargé à la demande.",
+      "wrong_answer_explanations": {
+        "b": "afficherPageAccueil() est une fonction simple sans rapport avec la bibliothèque de graphiques ; le problème n'est pas ici mais dans la façon dont cette bibliothèque est importée en amont.",
+        "c": "Cette ligne fait simplement partie du contexte de la fonction afficherPageAccueil ; elle n'est pas la cause du problème de chargement.",
+        "d": "L'utilisation de creerGraphique() dans cette fonction est correcte en elle-même ; le problème vient uniquement de la méthode d'import choisie en amont, à la ligne 1."
+      },
+      "memory_tip": "Un import statique en haut de fichier est toujours inclus dans le bundle principal ; utilise un import dynamique pour charger une dépendance lourde uniquement quand elle est réellement nécessaire.",
+      "concept_tested": "import_statique_charge_partout_meme_si_inutile"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Bundling",
+      "short_definition": "Regroupement de plusieurs fichiers et modules JavaScript en un ou quelques fichiers finaux optimisés.",
+      "concrete_example": "Webpack regroupe des dizaines de fichiers modulaires en un seul bundle.js final."
+    },
+    {
+      "term": "Tree-shaking",
+      "short_definition": "Élimination du code exporté mais jamais réellement importé ailleurs, réduisant la taille du bundle final.",
+      "concrete_example": "Une fonction exportée mais jamais utilisée est retirée automatiquement du fichier final."
+    },
+    {
+      "term": "Minification",
+      "short_definition": "Réduction de la taille d'un fichier en retirant espaces, commentaires et en raccourcissant les noms internes.",
+      "concrete_example": "Un fichier style.css minifié pèse généralement moins lourd que sa version lisible d'origine."
+    },
+    {
+      "term": "Hot Module Replacement (HMR)",
+      "short_definition": "Mécanisme qui met à jour un module modifié directement dans le navigateur, sans recharger toute la page.",
+      "concrete_example": "Modifier une couleur en CSS s'applique instantanément sans perdre l'état du formulaire en cours de saisie."
+    },
+    {
+      "term": "Code splitting",
+      "short_definition": "Division du bundle final en plusieurs morceaux, chargés uniquement quand ils deviennent réellement nécessaires.",
+      "concrete_example": "Le code d'une page secondaire n'est chargé que lorsque l'utilisateur y accède réellement."
+    },
+    {
+      "term": "import() dynamique",
+      "short_definition": "Syntaxe d'import asynchrone renvoyant une Promise, déclenchant généralement un point de code splitting.",
+      "concrete_example": "const module = await import(\"./module.js\"); charge ce module seulement à cet instant précis."
+    },
+    {
+      "term": "Vite",
+      "short_definition": "Outil de build offrant un serveur de développement rapide en servant les modules ES natifs directement au navigateur.",
+      "concrete_example": "Vite démarre quasi instantanément, même sur un projet volumineux, contrairement à un bundling complet préalable."
+    }
+  ]
+}

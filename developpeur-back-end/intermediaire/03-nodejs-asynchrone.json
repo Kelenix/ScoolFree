@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "intermediaire",
+  "module": "Node.js — Asynchrone (callbacks, promesses, async/await)",
+  "lesson": {
+    "title": "Gérer les opérations qui prennent du temps",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "De nombreuses opérations back-end (lire un fichier, interroger une base de données, appeler une autre API) prennent un temps variable et imprévisible. Node.js gère cela de façon asynchrone, sans bloquer le thread principal pendant l'attente."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un callback est une fonction passée en argument à une autre fonction, appelée une fois l'opération asynchrone terminée. Historiquement très utilisé, il peut mener à un empilement de callbacks imbriqués difficile à lire, familièrement appelé 'callback hell'."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Une Promise représente une valeur qui sera disponible plus tard (ou une erreur qui surviendra plus tard), avec trois états possibles : en attente (pending), tenue (fulfilled), ou rejetée (rejected). async/await est une syntaxe plus lisible construite par-dessus les promesses."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Une Promise fonctionne comme un ticket de retrait donné dans un pressing : on ne récupère pas le vêtement immédiatement, mais le ticket garantit qu'on pourra le récupérer plus tard (la promesse tenue), ou qu'on sera informé d'un problème (la promesse rejetée, comme un vêtement perdu)."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "nodejs-async-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que représente un objet Promise en JavaScript ?",
+      "code_snippet": "const promesse = new Promise((resolve, reject) => {\n  setTimeout(() => resolve(\"Terminé\"), 1000);\n});",
+      "choices": [
+        { "id": "a", "text": "Une valeur qui sera disponible plus tard (ou une erreur qui surviendra plus tard), avec un état pending, fulfilled ou rejected.", "is_correct": true },
+        { "id": "b", "text": "Une fonction exécutée immédiatement et de façon strictement synchrone, sans aucun délai.", "is_correct": false },
+        { "id": "c", "text": "Un type de base de données spécialisé dans le stockage temporaire de données.", "is_correct": false },
+        { "id": "d", "text": "Une méthode remplaçant complètement le besoin d'utiliser des fonctions en JavaScript.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une Promise représente le résultat éventuel d'une opération asynchrone : elle commence dans l'état pending (en attente), puis passe à fulfilled (tenue, avec une valeur de succès) via resolve(), ou à rejected (rejetée, avec une raison d'échec) via reject(). Ce mécanisme permet de manipuler une valeur qui n'existe pas encore au moment où on écrit le code, mais qui sera disponible une fois l'opération terminée, sans bloquer le thread principal pendant l'attente.",
+      "wrong_answer_explanations": {
+        "b": "Une Promise représente précisément une opération dont le résultat n'est pas immédiatement disponible ; son exécutif interne (comme setTimeout ici) est généralement asynchrone, pas strictement synchrone et instantané.",
+        "c": "Une Promise est un objet JavaScript représentant un état d'avancement d'une opération, sans aucun rapport avec le stockage de données dans une base de données.",
+        "d": "Une Promise complète l'utilisation des fonctions JavaScript pour gérer l'asynchrone ; elle ne remplace en rien le concept général de fonction, qui reste omniprésent dans tout code JavaScript."
+      },
+      "memory_tip": "Une Promise passe par les états pending, puis fulfilled ou rejected, représentant un résultat disponible plus tard.",
+      "concept_tested": "definition_promise"
+    },
+    {
+      "id_temp": "nodejs-async-002",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : le mot-clé await ne peut être utilisé qu'à l'intérieur d'une fonction déclarée avec le mot-clé async.",
+      "code_snippet": "async function recupererDonnees() {\n  const resultat = await fetchDonnees();\n  return resultat;\n}",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie (en dehors du cas particulier du top-level await, une fonctionnalité plus récente et limitée à certains contextes de modules). En règle générale, await ne peut être utilisé qu'à l'intérieur d'une fonction déclarée avec async, car il a besoin du contexte spécial que ce mot-clé établit pour suspendre l'exécution de la fonction jusqu'à ce que la Promise concernée soit résolue, sans bloquer le reste du programme pendant cette attente.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la règle générale d'utilisation d'await, qui nécessite le contexte d'une fonction async pour fonctionner correctement dans la plupart des cas standards."
+      },
+      "memory_tip": "await nécessite généralement le contexte d'une fonction async pour suspendre son exécution jusqu'à la résolution d'une Promise.",
+      "concept_tested": "regle_await_dans_async"
+    },
+    {
+      "id_temp": "nodejs-async-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le mot-clé permettant de marquer une fonction comme asynchrone, autorisant l'utilisation d'await à l'intérieur de son corps.",
+      "code_snippet": "___ function chargerUtilisateur() {\n  const utilisateur = await baseDeDonnees.trouverParId(1);\n  return utilisateur;\n}",
+      "choices": [
+        { "id": "a", "text": "static", "is_correct": false },
+        { "id": "b", "text": "async", "is_correct": true },
+        { "id": "c", "text": "await", "is_correct": false },
+        { "id": "d", "text": "promise", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le mot-clé async, placé avant function (ou avant les parenthèses d'une fonction fléchée), marque une fonction comme asynchrone, ce qui a deux effets : elle renvoie toujours implicitement une Promise, et elle autorise l'utilisation du mot-clé await à l'intérieur de son corps pour suspendre son exécution en attendant la résolution d'une autre Promise.",
+      "wrong_answer_explanations": {
+        "a": "static est un mot-clé utilisé dans les classes JavaScript pour définir des méthodes ou propriétés statiques, sans rapport avec l'asynchronisme d'une fonction.",
+        "c": "await est le mot-clé utilisé à l'intérieur d'une fonction async pour attendre une Promise, mais ce n'est pas lui qui déclare la fonction elle-même comme asynchrone.",
+        "d": "'promise' n'est pas un mot-clé réservé de JavaScript ; Promise (avec une majuscule) est le nom du constructeur d'objet, mais ce n'est pas lui qui marque une fonction comme asynchrone."
+      },
+      "memory_tip": "async avant une fonction la rend asynchrone, autorisant await dans son corps.",
+      "concept_tested": "mot_cle_async"
+    },
+    {
+      "id_temp": "nodejs-async-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Dans quel ordre ces messages s'affichent-ils dans la console ?",
+      "code_snippet": "console.log(\"Début\");\nsetTimeout(() => console.log(\"Timeout\"), 0);\nconsole.log(\"Fin\");",
+      "choices": [
+        { "id": "a", "text": "\"Début\", \"Timeout\", \"Fin\", dans cet ordre exact.", "is_correct": false },
+        { "id": "b", "text": "\"Début\", \"Fin\", \"Timeout\", car setTimeout place son callback dans la file d'attente, exécutée seulement après tout le code synchrone en cours.", "is_correct": true },
+        { "id": "c", "text": "\"Timeout\", \"Début\", \"Fin\", car setTimeout(..., 0) s'exécute toujours immédiatement en priorité.", "is_correct": false },
+        { "id": "d", "text": "Seulement \"Début\" et \"Fin\", car un délai de 0 empêche techniquement le callback de s'exécuter.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Même avec un délai de 0, setTimeout ne place jamais son callback en exécution immédiate : il place la fonction fournie dans une file d'attente, qui n'est traitée par Node.js qu'une fois que tout le code synchrone actuellement en cours d'exécution s'est terminé. Les deux console.log() synchrones ('Début' et 'Fin') s'exécutent donc en premier, dans leur ordre d'écriture, et 'Timeout' ne s'affiche qu'ensuite, une fois la pile d'exécution synchrone vidée.",
+      "wrong_answer_explanations": {
+        "a": "Le callback de setTimeout n'est jamais exécuté au milieu du code synchrone qui l'entoure ; il est toujours différé après la fin de ce code synchrone, même avec un délai de 0.",
+        "c": "Un délai de 0 ne donne aucune priorité immédiate au callback ; il signifie seulement 'exécuter dès que possible après le code synchrone actuel', pas 'exécuter avant tout le reste'.",
+        "d": "Un délai de 0 est parfaitement valide et déclenche bien l'exécution du callback, simplement différée après le code synchrone en cours, pas empêchée."
+      },
+      "memory_tip": "setTimeout, même avec un délai de 0, s'exécute toujours après tout le code synchrone actuellement en cours.",
+      "concept_tested": "ordre_execution_settimeout_synchrone"
+    },
+    {
+      "id_temp": "nodejs-async-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque terme lié à l'asynchrone en JavaScript à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Callback", "right": "Fonction passée en argument, appelée une fois une opération terminée" },
+        { "left": "Promise", "right": "Objet représentant un résultat futur, avec un état pending, fulfilled ou rejected" },
+        { "left": "async / await", "right": "Syntaxe plus lisible pour manipuler des promesses, construite par-dessus elles" },
+        { "left": "Callback hell", "right": "Empilement de callbacks imbriqués rendant le code difficile à lire" }
+      ],
+      "correct_answer_explanation": "Ces quatre notions retracent l'évolution de la gestion de l'asynchrone en JavaScript. Les callbacks, historiquement premiers, peuvent s'imbriquer profondément (callback hell) dès que plusieurs opérations asynchrones s'enchaînent. Les Promises ont ensuite apporté une structure plus claire pour représenter un résultat futur. Et async/await a finalement apporté une syntaxe encore plus proche du code synchrone classique, tout en s'appuyant en interne sur les mêmes promesses.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Callbacks, puis Promises, puis async/await : l'évolution historique de la gestion de l'asynchrone en JavaScript.",
+      "concept_tested": "vocabulaire_evolution_asynchrone"
+    },
+    {
+      "id_temp": "nodejs-async-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi async/await est-il souvent préféré aux promesses enchaînées avec .then() pour des opérations asynchrones successives ?",
+      "code_snippet": "async function traiterCommande() {\n  const utilisateur = await recupererUtilisateur();\n  const commande = await creerCommande(utilisateur);\n  return commande;\n}",
+      "choices": [
+        { "id": "a", "text": "async/await rend le code séquentiel plus lisible, ressemblant à du code synchrone classique, plutôt que d'enchaîner de multiples appels .then() imbriqués ou chaînés.", "is_correct": true },
+        { "id": "b", "text": "async/await est techniquement plus rapide à l'exécution que .then(), car il n'utilise pas du tout de Promise en interne.", "is_correct": false },
+        { "id": "c", "text": "async/await élimine complètement le besoin de gérer les erreurs dans du code asynchrone.", "is_correct": false },
+        { "id": "d", "text": ".then() est une syntaxe obsolète, totalement retirée des versions récentes de JavaScript.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "async/await permet d'écrire du code asynchrone qui se lit presque comme du code synchrone séquentiel, une ligne après l'autre, plutôt que d'enchaîner des appels .then() qui peuvent devenir difficiles à suivre dès que plusieurs étapes dépendantes s'accumulent. En interne, async/await utilise exactement le même mécanisme de Promise que .then() ; ce n'est qu'une syntaxe alternative plus lisible, pas un mécanisme d'exécution différent.",
+      "wrong_answer_explanations": {
+        "b": "async/await est construit par-dessus les Promises et les utilise en interne exactement de la même façon que .then() ; il n'y a aucune différence de performance mesurable entre les deux approches.",
+        "c": "async/await ne dispense jamais de gérer les erreurs ; il faut toujours prévoir un mécanisme de gestion d'erreur, généralement avec un bloc try/catch autour du code utilisant await.",
+        "d": ".then() reste une syntaxe parfaitement valide et largement utilisée en JavaScript moderne ; elle n'a jamais été retirée, async/await n'en est qu'une alternative syntaxique, pas un remplacement obligatoire."
+      },
+      "memory_tip": "async/await et .then() utilisent le même mécanisme de Promise en interne ; async/await n'est qu'une syntaxe plus lisible pour l'exprimer.",
+      "concept_tested": "avantage_async_await_vs_then"
+    },
+    {
+      "id_temp": "nodejs-async-007",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette fonction censée gérer une erreur potentielle lors d'un appel asynchrone ne l'intercepte jamais, laissant l'exception non gérée. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: async function chargerDonnees() {\n2:   const donnees = await fetchDonnees();\n3:   return donnees;\n4: }\n5:\n6: try {\n7:   chargerDonnees();\n8: } catch (erreur) {\n9:   console.log(\"Erreur interceptée :\", erreur.message);\n10: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 9", "is_correct": false },
+        { "id": "d", "text": "Ligne 7 : chargerDonnees() étant une fonction async, elle renvoie une Promise immédiatement, sans attendre son résultat ; sans await devant cet appel, une erreur survenant à l'intérieur de la fonction ne sera jamais interceptée par ce try/catch synchrone.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une fonction async renvoie toujours une Promise, immédiatement, avant même que son contenu asynchrone ne soit terminé. Sans le mot-clé await devant chargerDonnees() à la ligne 7, le bloc try/catch environnant ne surveille en réalité que l'appel synchrone de la fonction elle-même (qui réussit toujours immédiatement en renvoyant une Promise), pas ce qui se passe ensuite à l'intérieur de cette Promise. Si fetchDonnees() échoue plus tard, cette erreur serait plutôt une 'unhandled promise rejection', jamais interceptée par ce try/catch. Il faudrait écrire await chargerDonnees(); à la ligne 7 pour que le try/catch puisse réellement intercepter une erreur survenant à l'intérieur.",
+      "wrong_answer_explanations": {
+        "a": "L'utilisation d'await à l'intérieur de la fonction chargerDonnees elle-même est correcte ; le problème se situe dans la façon dont cette fonction est appelée à l'extérieur, sans await.",
+        "b": "La déclaration de la fonction avec async est syntaxiquement correcte et nécessaire pour utiliser await dans son corps.",
+        "c": "Le bloc catch lui-même est syntaxiquement correct ; le problème est qu'il n'a simplement jamais l'occasion d'intercepter une erreur, faute d'await devant l'appel de la fonction."
+      },
+      "memory_tip": "Appeler une fonction async sans await devant elle empêche un try/catch environnant d'intercepter une erreur survenant à l'intérieur.",
+      "concept_tested": "erreur_oubli_await_devant_appel_async"
+    },
+    {
+      "id_temp": "nodejs-async-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes de gestion propre d'une opération asynchrone avec async/await et try/catch.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Déclarer la fonction avec le mot-clé async." },
+        { "id": "b", "text": "Entourer l'appel asynchrone d'un bloc try." },
+        { "id": "c", "text": "Utiliser await devant l'appel de la fonction retournant une Promise." },
+        { "id": "d", "text": "Ajouter un bloc catch pour intercepter une éventuelle erreur survenue pendant l'attente." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Gérer proprement une opération asynchrone suit cette progression logique : déclarer d'abord la fonction englobante comme async, entourer ensuite l'appel risqué d'un bloc try, utiliser await devant cet appel pour que le bloc try puisse réellement surveiller son déroulement complet (pas seulement son lancement immédiat), et ajouter enfin un bloc catch pour intercepter toute erreur survenant pendant cette attente, qu'il s'agisse d'un rejet de Promise ou d'une exception classique.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "async déclare, try entoure, await surveille réellement l'opération, catch intercepte l'erreur éventuelle.",
+      "concept_tested": "etapes_gestion_propre_async_await"
+    },
+    {
+      "id_temp": "nodejs-async-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Promise.all() permet d'exécuter plusieurs opérations asynchrones en parallèle et d'attendre que toutes soient terminées avant de continuer, plutôt que de les attendre une par une de façon séquentielle.",
+      "code_snippet": "const [utilisateurs, produits] = await Promise.all([\n  recupererUtilisateurs(),\n  recupererProduits()\n]);",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Promise.all() prend un tableau de promesses et renvoie une nouvelle Promise qui se résout lorsque toutes les promesses fournies sont résolues, avec un tableau contenant leurs résultats respectifs dans le même ordre. Cela permet de lancer plusieurs opérations indépendantes en parallèle (comme récupérer des utilisateurs et des produits simultanément) plutôt que d'attendre chaque opération l'une après l'autre de façon séquentielle avec plusieurs await successifs, réduisant ainsi le temps total d'attente lorsque les opérations sont réellement indépendantes.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le comportement précis de Promise.all(), justement conçu pour paralléliser plusieurs opérations asynchrones indépendantes plutôt que de les enchaîner séquentiellement."
+      },
+      "memory_tip": "Promise.all() lance plusieurs opérations en parallèle, réduisant le temps total par rapport à des await séquentiels.",
+      "concept_tested": "role_promise_all"
+    },
+    {
+      "id_temp": "nodejs-async-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la fonction permettant à une Promise en cours de construction de signaler son succès, avec une valeur associée.",
+      "code_snippet": "const promesse = new Promise((resolve, reject) => {\n  const succes = true;\n  if (succes) {\n    ___(\"Opération réussie\");\n  } else {\n    reject(new Error(\"Échec\"));\n  }\n});",
+      "choices": [
+        { "id": "a", "text": "reject", "is_correct": false },
+        { "id": "b", "text": "resolve", "is_correct": true },
+        { "id": "c", "text": "return", "is_correct": false },
+        { "id": "d", "text": "await", "is_correct": false }
+      ],
+      "correct_answer_explanation": "resolve() est la fonction fournie automatiquement à l'intérieur du constructeur de Promise, permettant de signaler que l'opération a réussi, avec la valeur fournie en argument devenant le résultat accessible via .then() ou await une fois la promesse tenue (fulfilled). reject(), utilisée dans l'autre branche, signale au contraire un échec, avec une raison associée, généralement une instance d'Error.",
+      "wrong_answer_explanations": {
+        "a": "reject() signale un échec de la Promise, l'opération inverse de resolve() qui signale un succès ; ce n'est pas la fonction appropriée dans la branche où succes vaut true.",
+        "c": "return à l'intérieur de l'exécuteur d'une Promise n'a pas d'effet sur son état (résolue ou rejetée) ; seules resolve() et reject() déterminent l'issue de la Promise.",
+        "d": "await est utilisé pour attendre une Promise déjà existante depuis du code extérieur, pas pour signaler la résolution d'une Promise en cours de construction depuis l'intérieur de son exécuteur."
+      },
+      "memory_tip": "resolve() signale le succès d'une Promise avec une valeur ; reject() signale son échec avec une raison.",
+      "concept_tested": "fonction_resolve_promise"
+    },
+    {
+      "id_temp": "nodejs-async-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il si une Promise est rejetée (reject()) mais qu'aucun .catch() ni bloc try/catch autour d'un await ne gère cette situation ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le rejet est ignoré silencieusement, sans aucune conséquence ni trace visible.", "is_correct": false },
+        { "id": "b", "text": "Node.js convertit automatiquement le rejet en une valeur résolue par défaut, poursuivant l'exécution normalement.", "is_correct": false },
+        { "id": "c", "text": "Un rejet de Promise non géré ('unhandled promise rejection') est généralement signalé, et peut, selon la configuration, entraîner l'arrêt du processus Node.js dans les versions récentes.", "is_correct": true },
+        { "id": "d", "text": "La Promise concernée est automatiquement relancée indéfiniment jusqu'à ce qu'elle réussisse.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un rejet de Promise sans gestionnaire associé (ni .catch(), ni try/catch autour d'un await correspondant) est appelé 'unhandled promise rejection'. Node.js signale généralement cette situation dans la console (souvent avec un avertissement détaillé), et dans les versions récentes de Node.js, ce type de rejet non géré peut même entraîner l'arrêt complet du processus, considérant qu'une erreur silencieusement ignorée représente un risque sérieux pour la fiabilité de l'application.",
+      "wrong_answer_explanations": {
+        "a": "Un rejet non géré n'est jamais totalement silencieux dans du code Node.js moderne ; il est signalé, et peut avoir des conséquences réelles allant jusqu'à l'arrêt du processus selon la version et la configuration.",
+        "b": "Node.js ne convertit jamais automatiquement un rejet en une valeur de succès arbitraire ; l'échec reste un échec, sans transformation silencieuse en réussite.",
+        "d": "Une Promise rejetée n'est jamais automatiquement relancée par le moteur JavaScript lui-même ; toute nouvelle tentative devrait être explicitement codée par le développeur, ce n'est pas un comportement automatique."
+      },
+      "memory_tip": "Un rejet de Promise non géré est signalé et peut, dans les versions récentes de Node.js, arrêter le processus entier.",
+      "concept_tested": "consequence_unhandled_promise_rejection"
+    },
+    {
+      "id_temp": "nodejs-async-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code une fois exécuté ?",
+      "code_snippet": "async function verifierAge(age) {\n  if (age < 18) {\n    throw new Error(\"Âge insuffisant\");\n  }\n  return \"Accès autorisé\";\n}\n\nasync function executer() {\n  try {\n    const resultat = await verifierAge(15);\n    console.log(resultat);\n  } catch (erreur) {\n    console.log(\"Erreur :\", erreur.message);\n  }\n}\n\nexecuter();",
+      "choices": [
+        { "id": "a", "text": "\"Accès autorisé\", car verifierAge() réussit toujours, quelle que soit la valeur de age.", "is_correct": false },
+        { "id": "b", "text": "Un plantage complet du programme, car throw à l'intérieur d'une fonction async n'est jamais interceptable.", "is_correct": false },
+        { "id": "c", "text": "\"Erreur : Âge insuffisant\", car throw à l'intérieur d'une fonction async rejette la Promise renvoyée, interceptée ici par le bloc catch grâce à await.", "is_correct": true },
+        { "id": "d", "text": "Rien ne s'affiche du tout, car les deux fonctions async s'annulent mutuellement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Dans une fonction async, un throw ne provoque pas un plantage classique : il rejette automatiquement la Promise renvoyée par cette fonction, avec l'erreur levée comme raison du rejet. Ici, verifierAge(15) rejette sa Promise avec l'erreur 'Âge insuffisant', et grâce à await placé devant cet appel dans un bloc try, cette Promise rejetée est correctement interceptée par le bloc catch correspondant, affichant 'Erreur : Âge insuffisant' dans la console.",
+      "wrong_answer_explanations": {
+        "a": "La condition if (age < 18) est vraie pour age = 15, déclenchant donc le throw et le rejet de la Promise, pas un succès automatique de la fonction.",
+        "b": "throw à l'intérieur d'une fonction async est parfaitement interceptable, précisément grâce à await combiné à un bloc try/catch, comme illustré dans ce code.",
+        "d": "Les deux fonctions async ne s'annulent jamais mutuellement ; executer() attend le résultat de verifierAge() via await, et affiche bien un message selon que cette dernière réussit ou échoue."
+      },
+      "memory_tip": "throw dans une fonction async rejette sa Promise, interceptable via try/catch combiné à await lors de l'appel.",
+      "concept_tested": "throw_dans_fonction_async_rejette_promise"
+    },
+    {
+      "id_temp": "nodejs-async-013",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette fonction censée récupérer utilisateurs et produits en parallèle les récupère en réalité de façon séquentielle, plus lentement que nécessaire. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: async function chargerTout() {\n2:   const utilisateurs = await recupererUtilisateurs();\n3:   const produits = await recupererProduits();\n4:   return { utilisateurs, produits };\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 4", "is_correct": false },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Lignes 2 et 3 : chaque await attend la fin complète de l'opération précédente avant de lancer la suivante, alors que recupererUtilisateurs() et recupererProduits() sont indépendantes et pourraient être lancées simultanément avec Promise.all().", "is_correct": true },
+        { "id": "d", "text": "Aucune ligne ne pose problème, ce code est déjà aussi rapide que possible.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Écrire deux await consécutifs, comme aux lignes 2 et 3, exécute les opérations de façon strictement séquentielle : recupererProduits() n'est même lancée qu'après que recupererUtilisateurs() soit entièrement terminée, alors que ces deux opérations sont indépendantes l'une de l'autre. En utilisant Promise.all([recupererUtilisateurs(), recupererProduits()]), les deux opérations seraient lancées simultanément, réduisant le temps total d'attente à la durée de la plus longue des deux, plutôt qu'à la somme des deux durées.",
+      "wrong_answer_explanations": {
+        "a": "Le retour de l'objet combiné est syntaxiquement correct ; le problème de performance se situe dans la façon dont les deux opérations précédentes sont enchaînées.",
+        "b": "La déclaration de la fonction avec async est nécessaire et correcte pour utiliser await dans son corps.",
+        "d": "Ce code fonctionne correctement, mais n'est pas aussi rapide que possible : lancer les deux opérations en parallèle avec Promise.all() réduirait significativement le temps total d'attente."
+      },
+      "memory_tip": "Des await consécutifs sur des opérations indépendantes les exécutent séquentiellement ; Promise.all() les paralléliserait pour gagner du temps.",
+      "concept_tested": "inefficacite_await_sequentiel_evitable"
+    },
+    {
+      "id_temp": "nodejs-async-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque situation liée à l'asynchrone à son comportement ou sa bonne pratique correspondante.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Appeler une fonction async sans await", "right": "Le try/catch environnant ne surveille pas son exécution interne complète" },
+        { "left": "Deux opérations indépendantes avec await consécutifs", "right": "Exécution séquentielle plus lente qu'une exécution parallèle possible" },
+        { "left": "throw à l'intérieur d'une fonction async", "right": "Rejette automatiquement la Promise renvoyée par cette fonction" },
+        { "left": "Rejet de Promise sans .catch() ni try/catch", "right": "Unhandled promise rejection, potentiellement fatale selon la version de Node.js" }
+      ],
+      "correct_answer_explanation": "Ces quatre situations couvrent des pièges et comportements essentiels à comprendre pour manipuler correctement l'asynchrone en JavaScript. Elles illustrent toutes une même idée centrale : une Promise doit toujours être correctement attendue (await) et sa possible erreur toujours gérée (try/catch ou .catch()), sous peine de comportements inattendus ou d'erreurs silencieusement ignorées jusqu'à ce qu'elles deviennent visibles, parfois de façon fatale.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Une Promise doit toujours être attendue et sa possible erreur gérée, sous peine de comportements inattendus ou silencieux.",
+      "concept_tested": "synthese_pieges_asynchrone"
+    },
+    {
+      "id_temp": "nodejs-async-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi Promise.all() rejette-t-elle immédiatement dès qu'une seule des promesses fournies échoue, même si les autres sont encore en cours ou réussissent finalement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Promise.all() ignore silencieusement les promesses qui échouent, en ne renvoyant que celles qui réussissent.", "is_correct": false },
+        { "id": "b", "text": "Promise.all() relance automatiquement toutes les promesses depuis le début dès qu'une seule échoue.", "is_correct": false },
+        { "id": "c", "text": "Promise.all() attend systématiquement que toutes les promesses se terminent, qu'elles réussissent ou échouent, avant de renvoyer un résultat combiné incluant à la fois les succès et les échecs.", "is_correct": false },
+        { "id": "d", "text": "Promise.all() est conçue pour représenter la réussite conjointe de toutes les opérations fournies ; si l'une d'elles échoue, le résultat global ne peut logiquement plus être considéré comme un succès complet, donc elle rejette immédiatement avec la raison du premier échec rencontré.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Promise.all() est sémantiquement conçue pour représenter 'toutes ces opérations doivent réussir ensemble'. Dès qu'une seule des promesses fournies est rejetée, la Promise globale renvoyée par Promise.all() est immédiatement rejetée avec la raison de ce premier échec, sans attendre que les autres promesses se terminent, car le résultat global ne peut de toute façon plus représenter un succès complet. Pour un comportement différent, qui attend la fin de toutes les promesses quel que soit leur résultat individuel, il existe Promise.allSettled(), un concept complémentaire.",
+      "wrong_answer_explanations": {
+        "a": "Promise.all() ne filtre jamais silencieusement les échecs ; au contraire, un seul échec parmi les promesses fournies provoque le rejet immédiat de l'ensemble de Promise.all().",
+        "b": "Promise.all() ne relance jamais automatiquement aucune promesse ; un nouvel essai devrait être explicitement codé par le développeur, ce n'est pas un comportement automatique de cette fonction.",
+        "c": "Ce comportement décrit plutôt Promise.allSettled(), qui attend effectivement la fin de toutes les promesses quel que soit leur résultat ; Promise.all() rejette dès le premier échec rencontré, sans attendre les autres."
+      },
+      "memory_tip": "Promise.all() rejette dès le premier échec rencontré ; Promise.allSettled() attend la fin de toutes les promesses quel que soit leur résultat.",
+      "concept_tested": "comportement_echec_rapide_promise_all"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Callback",
+      "short_definition": "Fonction passée en argument à une autre fonction, appelée une fois une opération terminée.",
+      "concrete_example": "fs.readFile('fichier.txt', (erreur, contenu) => { ... }); utilise un callback."
+    },
+    {
+      "term": "Promise",
+      "short_definition": "Objet représentant un résultat futur, avec un état pending, fulfilled ou rejected.",
+      "concrete_example": "new Promise((resolve, reject) => { ... }) crée une nouvelle Promise."
+    },
+    {
+      "term": "async / await",
+      "short_definition": "Syntaxe permettant d'écrire du code asynchrone de façon plus lisible, comme du code synchrone.",
+      "concrete_example": "const resultat = await fetchDonnees(); attend la résolution de la Promise."
+    },
+    {
+      "term": "Promise.all()",
+      "short_definition": "Fonction exécutant plusieurs promesses en parallèle, résolue quand toutes réussissent.",
+      "concrete_example": "await Promise.all([tache1(), tache2()]); lance les deux tâches simultanément."
+    },
+    {
+      "term": "Unhandled promise rejection",
+      "short_definition": "Rejet de Promise sans gestionnaire associé, signalé et potentiellement fatal pour le processus.",
+      "concrete_example": "Un appel async sans await ni .catch() peut provoquer ce type de rejet non géré."
+    }
+  ]
+}

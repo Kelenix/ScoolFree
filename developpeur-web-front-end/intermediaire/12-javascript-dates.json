@@ -1,0 +1,366 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "JavaScript — Dates",
+  "lesson": {
+    "title": "Manipuler le temps dans une application",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "L'objet Date représente un instant précis dans le temps. new Date() crée un objet correspondant à la date et l'heure actuelles, tandis que new Date(2026, 6, 1) crée une date précise (attention, les mois sont indexés à partir de 0, donc 6 correspond à juillet)."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Des méthodes comme getFullYear(), getMonth(), getDate() ou getDay() extraient des informations précises d'un objet Date : respectivement l'année complète, le mois (indexé à partir de 0), le jour du mois, et le jour de la semaine (0 pour dimanche)."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Un objet Date est comme une horloge figée à un instant précis, stockée en interne sous forme d'un nombre de millisecondes écoulées depuis le 1er janvier 1970. Les méthodes get... sont des cadrans différents qui lisent cette même horloge sous un angle particulier : année, mois, jour, heure."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Pour comparer deux dates ou calculer une durée entre elles, on convertit généralement chaque date en nombre de millisecondes avec getTime(), puis on soustrait ces deux nombres, avant de diviser le résultat pour obtenir des secondes, minutes, heures ou jours selon le besoin."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-dates-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quel piège classique faut-il connaître concernant la méthode getMonth() d'un objet Date ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle renvoie le mois indexé à partir de 0, donc janvier vaut 0 et décembre vaut 11.", "is_correct": true },
+        { "id": "b", "text": "Elle renvoie toujours le mois en cours, peu importe la date de l'objet Date.", "is_correct": false },
+        { "id": "c", "text": "Elle renvoie le nom du mois écrit en toutes lettres, comme \"Janvier\".", "is_correct": false },
+        { "id": "d", "text": "Elle ne fonctionne que pour les douze premiers jours de chaque mois.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Contrairement à l'intuition, getMonth() indexe les mois à partir de 0 : janvier vaut 0, février vaut 1, et ainsi de suite jusqu'à décembre qui vaut 11. C'est une source d'erreur très fréquente chez les débutants, qui oublient d'ajouter 1 pour afficher le mois dans un format lisible pour un humain, ou qui se trompent en créant une date avec new Date(annee, mois, jour).",
+      "wrong_answer_explanations": {
+        "b": "getMonth() renvoie le mois précis stocké dans l'objet Date sur lequel elle est appelée, pas nécessairement le mois actuel du calendrier réel.",
+        "c": "getMonth() renvoie toujours un nombre entre 0 et 11, jamais le nom du mois en toutes lettres ; il faudrait une conversion manuelle ou une bibliothèque pour obtenir un nom lisible.",
+        "d": "getMonth() n'a aucun rapport avec le jour du mois ; elle fonctionne de façon identique quel que soit le jour précis de la date concernée."
+      },
+      "memory_tip": "getMonth() : janvier = 0, décembre = 11. Toujours ajouter 1 pour afficher un numéro de mois lisible par un humain.",
+      "concept_tested": "piege_getmonth_indexe_zero"
+    },
+    {
+      "id_temp": "js-dates-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la méthode qui renvoie l'année complète d'un objet Date.",
+      "code_snippet": "const maintenant = new Date();\nconsole.log(maintenant.___());",
+      "choices": [
+        { "id": "a", "text": "getFullYear", "is_correct": true },
+        { "id": "b", "text": "getYear", "is_correct": false },
+        { "id": "c", "text": "year", "is_correct": false },
+        { "id": "d", "text": "getAnnee", "is_correct": false }
+      ],
+      "correct_answer_explanation": "getFullYear() renvoie l'année complète sur quatre chiffres, comme 2026. C'est la méthode recommandée, contrairement à l'ancienne méthode getYear() (dépréciée), qui renvoyait un résultat calculé différemment et pouvait produire des valeurs incohérentes selon les navigateurs pour les années après 1900.",
+      "wrong_answer_explanations": {
+        "b": "getYear() existe mais est une méthode dépréciée et déconseillée, à cause de son comportement historique incohérent ; getFullYear() est la méthode moderne à privilégier.",
+        "c": "year n'est pas une méthode reconnue sur un objet Date en JavaScript.",
+        "d": "getAnnee n'existe pas ; les méthodes natives de Date restent toujours en anglais, peu importe la langue du projet."
+      },
+      "memory_tip": "getFullYear() pour l'année complète et fiable ; évite getYear(), dépréciée et historiquement incohérente.",
+      "concept_tested": "methode_getfullyear"
+    },
+    {
+      "id_temp": "js-dates-003",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : un objet Date stocke en interne le nombre de millisecondes écoulées depuis le 1er janvier 1970 à minuit UTC.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. En interne, JavaScript représente chaque date comme un simple nombre de millisecondes écoulées depuis une référence commune appelée « epoch Unix », fixée au 1er janvier 1970 à minuit UTC. Toutes les méthodes comme getFullYear() ou getMonth() ne sont que des façons de lire et d'interpréter ce nombre unique selon différents angles (année, mois, jour...).",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le mécanisme interne réel de représentation des dates en JavaScript, basé sur ce nombre unique de millisecondes depuis une référence commune."
+      },
+      "memory_tip": "Toute date JavaScript se réduit en interne à un simple nombre de millisecondes depuis le 1er janvier 1970 (epoch Unix).",
+      "concept_tested": "representation_interne_date_millisecondes"
+    },
+    {
+      "id_temp": "js-dates-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette fonction censée créer une date pour le 1er juillet 2026 crée en réalité une date en août. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: function creerDateEvenement() {\n2:   const date = new Date(2026, 7, 1);\n3:   return date;\n4: }\n5: console.log(creerDateEvenement());",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : le mois 7 correspond à août, pas juillet, à cause de l'indexation à partir de 0.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le constructor new Date(annee, mois, jour) indexe aussi le mois à partir de 0 : janvier vaut 0, et donc juillet, septième mois de l'année, vaut 6, pas 7. En écrivant new Date(2026, 7, 1), on crée en réalité une date au 1er août 2026 (le huitième mois, indexé 7), pas juillet. La correction consiste à écrire new Date(2026, 6, 1) pour obtenir réellement le 1er juillet.",
+      "wrong_answer_explanations": {
+        "b": "La déclaration de la fonction elle-même est correcte, ce n'est pas la source du problème.",
+        "c": "Le retour de la date créée est correct ; le problème se situe dans la construction de cette date à la ligne précédente.",
+        "d": "L'appel et l'affichage de la fonction sont corrects ; ils révèlent simplement le résultat incorrect produit par l'erreur en amont."
+      },
+      "memory_tip": "Le constructor Date indexe aussi les mois à partir de 0 : pour juillet, il faut utiliser 6, pas 7.",
+      "concept_tested": "erreur_indexation_mois_constructor_date"
+    },
+    {
+      "id_temp": "js-dates-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque méthode de Date à l'information qu'elle renvoie.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "getFullYear()", "right": "L'année complète sur quatre chiffres" },
+        { "left": "getMonth()", "right": "Le mois, indexé de 0 (janvier) à 11 (décembre)" },
+        { "left": "getDate()", "right": "Le jour du mois, de 1 à 31" },
+        { "left": "getDay()", "right": "Le jour de la semaine, de 0 (dimanche) à 6 (samedi)" }
+      ],
+      "correct_answer_explanation": "Ces quatre méthodes permettent d'extraire précisément chaque composant d'une date. getFullYear() et getDate() renvoient des valeurs intuitives (année réelle, jour du mois réel), tandis que getMonth() et getDay() sont indexées à partir de 0, une source fréquente de confusion à bien retenir pour éviter des erreurs de décalage d'une unité.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "getFullYear et getDate sont intuitifs ; getMonth et getDay commencent à 0, attention aux décalages.",
+      "concept_tested": "correspondance_methodes_get_date"
+    },
+    {
+      "id_temp": "js-dates-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console, sachant que le 1er janvier 2026 tombe un jeudi ?",
+      "code_snippet": "const date = new Date(2026, 0, 1);\nconsole.log(date.getDay());",
+      "choices": [
+        { "id": "a", "text": "1", "is_correct": false },
+        { "id": "b", "text": "4", "is_correct": true },
+        { "id": "c", "text": "\"Jeudi\"", "is_correct": false },
+        { "id": "d", "text": "0", "is_correct": false }
+      ],
+      "correct_answer_explanation": "getDay() renvoie un nombre représentant le jour de la semaine, où 0 correspond à dimanche, 1 à lundi, 2 à mardi, 3 à mercredi, et 4 à jeudi. Puisque le 1er janvier 2026 tombe un jeudi, getDay() renvoie 4. Ce système d'indexation, différent de getDate() (le jour du mois), est une autre source classique de confusion à bien distinguer.",
+      "wrong_answer_explanations": {
+        "a": "1 correspondrait à lundi, pas jeudi ; l'indexation des jours de la semaine commence à 0 pour dimanche.",
+        "c": "getDay() renvoie toujours un nombre entre 0 et 6, jamais le nom du jour écrit en toutes lettres.",
+        "d": "0 correspondrait à dimanche, pas jeudi ; il ne faut pas confondre cette valeur avec le premier jour testé du mois."
+      },
+      "memory_tip": "getDay() donne le jour de la SEMAINE (0 à 6, dimanche à samedi) ; getDate() donne le jour du MOIS (1 à 31). Deux méthodes différentes.",
+      "concept_tested": "difference_getday_vs_getdate"
+    },
+    {
+      "id_temp": "js-dates-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Comment calcule-t-on généralement la différence en jours entre deux objets Date ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "En soustrayant directement date2 - date1, ce qui donne automatiquement un nombre de jours.", "is_correct": false },
+        { "id": "b", "text": "En convertissant chaque date en millisecondes avec getTime(), en soustrayant ces deux nombres, puis en divisant le résultat par le nombre de millisecondes dans un jour.", "is_correct": true },
+        { "id": "c", "text": "En utilisant uniquement getDate() sur chaque date et en soustrayant les deux résultats.", "is_correct": false },
+        { "id": "d", "text": "JavaScript ne permet pas de calculer une différence entre deux dates.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La méthode standard consiste à convertir chaque date en un nombre unique de millisecondes avec getTime(), à soustraire ces deux nombres pour obtenir une différence en millisecondes, puis à diviser ce résultat par 1000 (secondes), 60 (minutes), 60 (heures) et 24 (jours), soit un total de 86 400 000 millisecondes par jour, pour obtenir une différence exprimée en jours entiers.",
+      "wrong_answer_explanations": {
+        "a": "date2 - date1 fonctionne en réalité (JavaScript convertit implicitement les objets Date en nombre de millisecondes lors d'une soustraction), mais le résultat brut reste en millisecondes, pas directement en jours ; il faut encore diviser par le nombre de millisecondes dans un jour.",
+        "c": "getDate() ne renvoie que le jour du mois (1 à 31), une information insuffisante et trompeuse pour calculer une différence réelle entre deux dates qui pourraient être dans des mois ou années différents.",
+        "d": "JavaScript permet parfaitement de calculer des différences entre dates, via la conversion en millisecondes avec getTime() et une simple soustraction."
+      },
+      "memory_tip": "Pour comparer des dates : convertir en millisecondes avec getTime(), soustraire, puis diviser pour obtenir l'unité de temps voulue.",
+      "concept_tested": "calcul_difference_jours_entre_dates"
+    },
+    {
+      "id_temp": "js-dates-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces lignes dans l'ordre pour calculer le nombre de jours restants avant une date d'échéance.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "const aujourdhui = new Date();" },
+        { "id": "b", "text": "const echeance = new Date(2026, 11, 25);" },
+        { "id": "c", "text": "const differenceMs = echeance.getTime() - aujourdhui.getTime();" },
+        { "id": "d", "text": "const joursRestants = Math.ceil(differenceMs / (1000 * 60 * 60 * 24));" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "On récupère d'abord la date actuelle, puis on définit la date d'échéance souhaitée. On calcule ensuite la différence brute en millisecondes entre les deux, en convertissant chaque date avec getTime(). Enfin, on divise cette différence par le nombre de millisecondes dans une journée (1000 × 60 × 60 × 24) et on arrondit vers le haut avec Math.ceil() pour obtenir un nombre entier de jours restants.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "1000 (ms) × 60 (s) × 60 (min) × 24 (h) = nombre de millisecondes dans une journée complète, la base du calcul de durée en jours.",
+      "concept_tested": "construction_calcul_jours_restants"
+    },
+    {
+      "id_temp": "js-dates-009",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la méthode qui convertit un objet Date en nombre de millisecondes écoulées depuis le 1er janvier 1970.",
+      "code_snippet": "const date = new Date();\nconst millisecondes = date.___();",
+      "choices": [
+        { "id": "a", "text": "getTime", "is_correct": true },
+        { "id": "b", "text": "toNumber", "is_correct": false },
+        { "id": "c", "text": "valueOf", "is_correct": false },
+        { "id": "d", "text": "getMs", "is_correct": false }
+      ],
+      "correct_answer_explanation": "getTime() renvoie le nombre de millisecondes écoulées entre le 1er janvier 1970 (epoch Unix) et la date représentée par l'objet Date. Cette valeur numérique est très utile pour comparer deux dates entre elles ou calculer des durées, puisqu'il est beaucoup plus simple de soustraire deux nombres que de comparer directement deux objets Date complexes.",
+      "wrong_answer_explanations": {
+        "b": "toNumber n'est pas une méthode reconnue sur un objet Date en JavaScript.",
+        "c": "valueOf() existe et renvoie en réalité la même valeur que getTime() pour un objet Date, mais ce n'est pas la méthode conventionnelle et explicite recommandée pour cet usage précis.",
+        "d": "getMs n'existe pas comme méthode ; le nom officiel et complet de la méthode est getTime."
+      },
+      "memory_tip": "getTime() convertit une date en un simple nombre de millisecondes, facile à comparer ou à soustraire.",
+      "concept_tested": "methode_gettime_conversion_millisecondes"
+    },
+    {
+      "id_temp": "js-dates-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : new Date(\"2026-13-01\") crée automatiquement une date valide, en interprétant intelligemment le mois 13 comme janvier de l'année suivante.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Un mois invalide comme 13 dans une chaîne de date au format ISO (YYYY-MM-DD) produit généralement une date invalide, souvent représentée par \"Invalid Date\", plutôt qu'un ajustement intelligent et automatique vers l'année suivante. Ce comportement diffère de celui du constructor numérique new Date(annee, mois, jour), qui lui accepte effectivement des valeurs hors plage et les ajuste automatiquement (par exemple, le mois 12 devient janvier de l'année suivante).",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse confondrait le comportement du constructor avec chaîne de caractères (souvent strict et produisant \"Invalid Date\" pour des valeurs hors plage) avec celui du constructor numérique, qui lui ajuste effectivement les valeurs hors plage."
+      },
+      "memory_tip": "Une chaîne de date mal formée produit souvent \"Invalid Date\", contrairement au constructor numérique qui ajuste automatiquement les valeurs hors plage.",
+      "concept_tested": "comportement_date_invalide_chaine_iso"
+    },
+    {
+      "id_temp": "js-dates-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que renvoie new Date(2026, 12, 1) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "\"Invalid Date\", car 12 n'est pas un mois valide.", "is_correct": false },
+        { "id": "b", "text": "Une erreur JavaScript qui interrompt le script.", "is_correct": false },
+        { "id": "c", "text": "Le 1er décembre 2026.", "is_correct": false },
+        { "id": "d", "text": "Le 1er janvier 2027, car le constructor numérique ajuste automatiquement les valeurs hors plage.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le constructor numérique new Date(annee, mois, jour) ajuste automatiquement les valeurs qui dépassent la plage normale, plutôt que de générer une erreur. Comme les mois vont de 0 (janvier) à 11 (décembre), la valeur 12 dépasse d'une unité et « déborde » naturellement sur l'année suivante, produisant ainsi le 1er janvier 2027, exactement comme un compteur qui repart à zéro après avoir atteint sa limite.",
+      "wrong_answer_explanations": {
+        "a": "Le constructor numérique de Date, contrairement à certains formats de chaîne de caractères, ne produit pas \"Invalid Date\" pour une valeur de mois hors plage ; il ajuste intelligemment le résultat.",
+        "b": "Aucune erreur n'est levée dans ce cas ; c'est précisément cet ajustement automatique qui rend ce comportement parfois surprenant mais non bloquant.",
+        "c": "Cette réponse confondrait la valeur 12 avec l'indexation habituelle de décembre (11) ; 12 dépasse cette valeur d'une unité et bascule donc vers le mois suivant, janvier de l'année suivante."
+      },
+      "memory_tip": "Le constructor numérique de Date ajuste automatiquement les valeurs hors plage, sans jamais lever d'erreur, contrairement à ce qu'on pourrait attendre.",
+      "concept_tested": "ajustement_automatique_constructor_date_numerique"
+    },
+    {
+      "id_temp": "js-dates-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const anniversaire = new Date(2026, 6, 1);\nconsole.log(anniversaire.getMonth() + 1);",
+      "choices": [
+        { "id": "a", "text": "6", "is_correct": false },
+        { "id": "b", "text": "7", "is_correct": true },
+        { "id": "c", "text": "8", "is_correct": false },
+        { "id": "d", "text": "1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "getMonth() renvoie 6 pour cette date (car 6 correspond à juillet, le septième mois, indexé à partir de 0). Ajouter 1 manuellement à ce résultat donne 7, ce qui correspond au numéro de mois lisible pour un humain (juillet étant le septième mois de l'année). Cette technique d'ajout manuel de 1 est très courante pour afficher un mois de façon intuitive à l'utilisateur.",
+      "wrong_answer_explanations": {
+        "c": "8 correspondrait à getMonth() renvoyant 7 (août) avant l'ajout de 1, ce qui ne correspond pas à la date créée ici (mois 6, donc juillet).",
+        "d": "1 correspondrait à la valeur du jour (getDate()), pas à un calcul basé sur getMonth() + 1.",
+        "b": "7 est bien le résultat correct : getMonth() renvoie 6 pour juillet, et 6 + 1 = 7, le numéro de mois lisible pour un humain."
+      },
+      "memory_tip": "Toujours ajouter 1 au résultat de getMonth() pour obtenir un numéro de mois compréhensible par un humain (1 à 12).",
+      "concept_tested": "technique_ajout_un_getmonth_affichage"
+    },
+    {
+      "id_temp": "js-dates-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi utilise-t-on souvent une bibliothèque externe (comme date-fns ou Day.js) plutôt que l'objet Date natif pour des manipulations de dates complexes ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'objet Date natif ne peut techniquement pas être utilisé dans un navigateur, seulement côté serveur.", "is_correct": false },
+        { "id": "b", "text": "L'objet Date natif est plus rapide, mais illisible pour un humain.", "is_correct": false },
+        { "id": "c", "text": "Ces bibliothèques offrent des fonctions simplifiées pour le formatage, l'ajout de durées, ou le calcul de différences, évitant d'écrire manuellement des calculs sujets aux erreurs comme les décalages de fuseaux horaires.", "is_correct": true },
+        { "id": "d", "text": "Ces bibliothèques remplacent complètement le besoin de connaître l'objet Date natif.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'API native Date, bien que fonctionnelle, reste assez bas niveau pour des besoins courants comme formater une date de façon lisible, ajouter des jours ou des mois à une date existante, ou gérer proprement les fuseaux horaires. Des bibliothèques comme date-fns ou Day.js simplifient ces opérations avec des fonctions dédiées et testées, réduisant les risques d'erreurs subtiles liées aux calculs manuels de dates, particulièrement autour des changements de mois, d'années bissextiles, ou de fuseaux horaires.",
+      "wrong_answer_explanations": {
+        "a": "L'objet Date natif fonctionne parfaitement dans un navigateur ; il n'est absolument pas réservé à un usage côté serveur.",
+        "b": "L'objet Date natif produit un rendu par défaut peu lisible pour un humain, mais ce n'est pas une question de vitesse d'exécution qui justifie l'usage d'une bibliothèque externe.",
+        "d": "Ces bibliothèques s'appuient toujours sur l'objet Date natif en interne ; comprendre ses bases reste utile et nécessaire, même en utilisant une bibliothèque par-dessus."
+      },
+      "memory_tip": "Les bibliothèques de dates simplifient le formatage et les calculs complexes, en s'appuyant toujours sur l'objet Date natif en interne.",
+      "concept_tested": "raison_utilisation_bibliotheque_dates_externe"
+    },
+    {
+      "id_temp": "js-dates-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque expression à son résultat, en supposant const date = new Date(2026, 6, 1); (1er juillet 2026, un mercredi).",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "date.getFullYear()", "right": "2026" },
+        { "left": "date.getMonth()", "right": "6" },
+        { "left": "date.getDate()", "right": "1" },
+        { "left": "date.getDay()", "right": "3 (mercredi)" }
+      ],
+      "correct_answer_explanation": "Chaque méthode extrait une information précise et indépendante de l'objet Date. getFullYear() donne l'année réelle. getMonth() donne le mois indexé à partir de 0 (6 pour juillet). getDate() donne le jour du mois, ici 1. getDay() donne le jour de la semaine, où 3 correspond à mercredi (0 étant dimanche, 1 lundi, 2 mardi, 3 mercredi).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chaque méthode get... répond à une question précise et différente sur la même date : année, mois, jour du mois, ou jour de la semaine.",
+      "concept_tested": "synthese_methodes_get_date_exemple_complet"
+    },
+    {
+      "id_temp": "js-dates-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette fonction censée afficher la date au format JJ/MM/AAAA affiche un résultat avec un mois décalé d'une unité vers le bas. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: function formaterDate(date) {\n2:   const jour = date.getDate();\n3:   const mois = date.getMonth();\n4:   const annee = date.getFullYear();\n5:   return `${jour}/${mois}/${annee}`;\n6: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3 : il manque le + 1 après getMonth() pour obtenir un numéro de mois lisible.", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "getMonth() renvoie un mois indexé à partir de 0 (janvier = 0), pas le numéro de mois habituel qu'un humain attend (janvier = 1). Sans ajouter 1 au résultat à la ligne 3, un mois de juillet (getMonth() renvoie 6) s'afficherait comme \"6\" dans le format final, alors qu'un humain attend \"07\". La correction consiste à écrire const mois = date.getMonth() + 1;.",
+      "wrong_answer_explanations": {
+        "a": "getDate() renvoie correctement le jour du mois, sans décalage d'indexation à corriger.",
+        "c": "getFullYear() renvoie correctement l'année complète, sans aucun décalage à ajuster.",
+        "d": "Le template literal assemble correctement les trois valeurs ; le problème vient de la valeur de mois elle-même, calculée en amont, pas de son assemblage final."
+      },
+      "memory_tip": "N'importe quelle fonction d'affichage de date doit toujours ajouter 1 au résultat de getMonth() avant de le montrer à l'utilisateur.",
+      "concept_tested": "oubli_plus_un_formatage_date_affichage"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Date",
+      "short_definition": "Objet JavaScript natif représentant un instant précis dans le temps.",
+      "concrete_example": "new Date(2026, 6, 1) crée une date correspondant au 1er juillet 2026."
+    },
+    {
+      "term": "getFullYear()",
+      "short_definition": "Méthode qui renvoie l'année complète sur quatre chiffres d'un objet Date.",
+      "concrete_example": "new Date().getFullYear() renvoie l'année actuelle, comme 2026."
+    },
+    {
+      "term": "getMonth()",
+      "short_definition": "Méthode qui renvoie le mois d'un objet Date, indexé de 0 (janvier) à 11 (décembre).",
+      "concrete_example": "Pour une date en juillet, getMonth() renvoie 6, pas 7."
+    },
+    {
+      "term": "getDay()",
+      "short_definition": "Méthode qui renvoie le jour de la semaine d'un objet Date, de 0 (dimanche) à 6 (samedi).",
+      "concrete_example": "Un mercredi, getDay() renvoie 3."
+    },
+    {
+      "term": "getTime()",
+      "short_definition": "Méthode qui convertit un objet Date en nombre de millisecondes depuis le 1er janvier 1970.",
+      "concrete_example": "date2.getTime() - date1.getTime() calcule une différence en millisecondes entre deux dates."
+    },
+    {
+      "term": "Epoch Unix",
+      "short_definition": "Référence temporelle fixée au 1er janvier 1970 à minuit UTC, base interne de représentation des dates.",
+      "concrete_example": "Toute date JavaScript est en réalité un nombre de millisecondes écoulées depuis cette référence."
+    },
+    {
+      "term": "Ajustement automatique du constructor",
+      "short_definition": "Comportement du constructor numérique Date qui adapte automatiquement les valeurs hors plage (comme un mois 12) vers l'unité supérieure.",
+      "concrete_example": "new Date(2026, 12, 1) produit automatiquement le 1er janvier 2027."
+    }
+  ]
+}

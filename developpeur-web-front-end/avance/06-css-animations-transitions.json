@@ -1,0 +1,368 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "CSS — Animations et transitions",
+  "lesson": {
+    "title": "Donner du mouvement à l'interface",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une transition CSS anime le passage progressif d'une propriété d'une valeur à une autre, déclenché par un changement d'état comme :hover ou l'ajout d'une classe. Elle nécessite toujours un point de départ et un point d'arrivée, entre lesquels le navigateur interpole automatiquement."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "transition: propriete duree fonction-de-timing delai; regroupe quatre informations : quelle propriété animer, combien de temps dure l'animation, quelle courbe de vitesse utiliser (ease, linear...), et un éventuel délai avant de démarrer."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Une transition est comme un fondu entre deux photos : il faut une photo de départ et une photo d'arrivée pour que le fondu ait un sens. Une animation avec @keyframes, elle, ressemble plus à un film complet avec plusieurs images clés successives, pouvant se répéter en boucle sans dépendre d'un changement d'état déclencheur."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "@keyframes définit une séquence d'étapes (souvent en pourcentages, de 0% à 100%) que l'animation doit suivre. La propriété animation associe ensuite ces étapes à un élément, avec sa propre durée, son nombre de répétitions (animation-iteration-count), et son comportement final (animation-fill-mode)."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-anim-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que faut-il obligatoirement pour qu'une transition CSS produise un effet visible ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un changement réel de la valeur d'une propriété, déclenché par un événement comme :hover ou l'ajout d'une classe.", "is_correct": true },
+        { "id": "b", "text": "La présence obligatoire d'une image de fond sur l'élément.", "is_correct": false },
+        { "id": "c", "text": "L'utilisation exclusive de JavaScript pour déclencher la transition.", "is_correct": false },
+        { "id": "d", "text": "Un minimum de trois propriétés CSS différentes appliquées simultanément.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une transition n'anime que le passage d'une valeur de propriété à une autre valeur différente. Sans changement réel de valeur (par exemple si la couleur reste identique), il n'y a tout simplement rien à animer, peu importe si transition est bien définie en CSS. Ce changement est le plus souvent déclenché par une pseudo-classe comme :hover, :focus, ou par l'ajout dynamique d'une classe via JavaScript.",
+      "wrong_answer_explanations": {
+        "b": "Une transition peut animer n'importe quelle propriété compatible (couleur, taille, position...), sans aucun rapport obligatoire avec une image de fond.",
+        "c": "JavaScript peut déclencher un changement de classe qui provoque une transition, mais ce n'est absolument pas obligatoire ; une simple pseudo-classe CSS comme :hover suffit à elle seule.",
+        "d": "Une transition peut très bien n'animer qu'une seule propriété ; il n'existe aucune exigence de nombre minimum de propriétés impliquées."
+      },
+      "memory_tip": "Pas de changement de valeur = pas de transition visible, même si transition est bien déclarée en CSS.",
+      "concept_tested": "necessite_changement_valeur_pour_transition"
+    },
+    {
+      "id_temp": "css-anim-002",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la déclaration pour animer la couleur de fond sur 0.3 seconde lors du survol.",
+      "code_snippet": ".bouton {\n  background-color: blue;\n  ___: background-color 0.3s;\n}\n\n.bouton:hover {\n  background-color: darkblue;\n}",
+      "choices": [
+        { "id": "a", "text": "transition", "is_correct": true },
+        { "id": "b", "text": "animation", "is_correct": false },
+        { "id": "c", "text": "transform", "is_correct": false },
+        { "id": "d", "text": "duration", "is_correct": false }
+      ],
+      "correct_answer_explanation": "transition: background-color 0.3s; indique que tout changement de la propriété background-color doit s'animer progressivement sur 0.3 seconde, plutôt que de changer instantanément. Ici, quand l'utilisateur survole le bouton (:hover), la couleur passe en fondu de bleu à bleu foncé, au lieu de basculer brutalement.",
+      "wrong_answer_explanations": {
+        "b": "animation s'utilise avec des @keyframes pour des séquences plus complexes, indépendantes d'un simple changement d'état comme ici ; ce n'est pas la propriété adaptée pour une transition simple entre deux valeurs.",
+        "c": "transform modifie la position, la rotation ou l'échelle d'un élément, mais elle ne déclenche à elle seule aucune animation sans être combinée avec transition ou animation.",
+        "d": "duration n'est pas une propriété CSS autonome ; elle s'utilise comme partie de transition-duration ou animation-duration, jamais seule."
+      },
+      "memory_tip": "transition anime un changement d'état simple (comme :hover), en indiquant la propriété concernée et la durée.",
+      "concept_tested": "syntaxe_transition_de_base"
+    },
+    {
+      "id_temp": "css-anim-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : sans transition-duration défini (ou son équivalent dans le raccourci transition), un changement de propriété reste instantané, sans aucun effet d'animation visible.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. La valeur par défaut de transition-duration est 0 seconde, ce qui signifie que le changement de propriété se produit immédiatement, sans transition visible, même si une transition-property est définie par ailleurs. Il faut explicitement indiquer une durée supérieure à zéro pour que l'effet d'animation devienne perceptible.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait que la durée par défaut d'une transition est nulle, ce qui rend tout changement instantané tant qu'aucune durée explicite n'est précisée."
+      },
+      "memory_tip": "Sans durée précisée, une transition dure 0 seconde par défaut : le changement reste instantané, invisible à l'œil.",
+      "concept_tested": "duree_par_defaut_transition_zero"
+    },
+    {
+      "id_temp": "css-anim-004",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Le changement de couleur au survol reste instantané, sans aucun effet de fondu. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: .carte {\n2:   background-color: white;\n3:   transition: background-color;\n4: }\n5: \n6: .carte:hover {\n7:   background-color: lightgray;\n8: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": true },
+        { "id": "c", "text": "Ligne 7", "is_correct": false },
+        { "id": "d", "text": "Ligne 8", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 ne précise aucune durée pour la transition. Sans durée explicite, transition-duration reste à sa valeur par défaut de 0 seconde, donc le changement de couleur reste instantané malgré la présence de la propriété transition. Il faut ajouter une durée, par exemple transition: background-color 0.3s;, pour que l'effet de fondu devienne réellement visible.",
+      "wrong_answer_explanations": {
+        "a": "background-color: white; est une déclaration correcte pour l'état initial.",
+        "c": "background-color: lightgray; est correctement défini pour l'état survolé.",
+        "d": "L'accolade fermante est correctement placée, ce n'est pas la source du problème."
+      },
+      "memory_tip": "transition sans durée explicite ne produit aucun effet visible ; toujours ajouter un temps, comme 0.3s.",
+      "concept_tested": "transition_sans_duree_pas_effet"
+    },
+    {
+      "id_temp": "css-anim-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque sous-propriété de transition à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "transition-property", "right": "Quelle(s) propriété(s) CSS doivent être animées" },
+        { "left": "transition-duration", "right": "Combien de temps dure l'animation" },
+        { "left": "transition-timing-function", "right": "La courbe de vitesse de l'animation (constante, accélérée...)" },
+        { "left": "transition-delay", "right": "Le temps d'attente avant que l'animation ne démarre" }
+      ],
+      "correct_answer_explanation": "Ces quatre sous-propriétés composent le raccourci transition. transition-property cible la ou les propriétés concernées (ou all pour toutes). transition-duration fixe la durée totale de l'animation. transition-timing-function définit comment la vitesse évolue pendant cette durée (par exemple ease commence et termine plus doucement que linear, qui reste à vitesse constante). transition-delay retarde le déclenchement du début de l'animation après le changement d'état.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "property = quoi, duration = combien de temps, timing-function = comment (la courbe), delay = quand démarrer.",
+      "concept_tested": "sous_proprietes_transition_correspondance"
+    },
+    {
+      "id_temp": "css-anim-006",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quelle est la principale différence entre transition et animation (avec @keyframes) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "transition anime un changement entre deux états déclenché par un événement, animation peut définir une séquence complexe à plusieurs étapes, indépendante d'un déclencheur externe.", "is_correct": true },
+        { "id": "b", "text": "animation ne fonctionne que sur les images, transition fonctionne sur tous les éléments.", "is_correct": false },
+        { "id": "c", "text": "transition peut se répéter indéfiniment en boucle, ce qu'animation ne peut jamais faire.", "is_correct": false },
+        { "id": "d", "text": "Il n'existe aucune différence pratique entre les deux, ce sont deux noms pour le même mécanisme.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "transition se limite à un passage entre deux valeurs (avant et après), toujours déclenché par un changement d'état comme :hover ou une classe ajoutée. animation, combinée à @keyframes, permet de définir plusieurs étapes intermédiaires précises (0%, 50%, 100%...) et peut démarrer automatiquement dès le chargement de la page, sans avoir besoin d'un événement déclencheur, en plus de pouvoir se répéter en boucle grâce à animation-iteration-count.",
+      "wrong_answer_explanations": {
+        "b": "Les deux mécanismes fonctionnent sur n'importe quel élément HTML, sans restriction liée au type de contenu comme les images.",
+        "c": "C'est l'inverse : c'est animation, via animation-iteration-count: infinite, qui permet une répétition en boucle native ; transition ne se répète pas automatiquement d'elle-même.",
+        "d": "Ces deux mécanismes ont des usages et des capacités distinctes, transition pour les changements d'état simples, animation pour des séquences plus riches et autonomes."
+      },
+      "memory_tip": "transition = un changement simple entre deux états, déclenché de l'extérieur. animation = une séquence autonome à plusieurs étapes, pouvant boucler seule.",
+      "concept_tested": "difference_transition_vs_animation"
+    },
+    {
+      "id_temp": "css-anim-007",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec cette animation, que va-t-il se passer visuellement sur l'élément .logo ?",
+      "code_snippet": "@keyframes tourner {\n  from { transform: rotate(0deg); }\n  to { transform: rotate(360deg); }\n}\n\n.logo {\n  animation: tourner 2s linear infinite;\n}",
+      "choices": [
+        { "id": "a", "text": "Le logo tourne une seule fois sur lui-même en 2 secondes, puis s'arrête.", "is_correct": false },
+        { "id": "b", "text": "Le logo tourne continuellement sur lui-même, à vitesse constante, un tour complet toutes les 2 secondes, indéfiniment.", "is_correct": true },
+        { "id": "c", "text": "Le logo change de couleur toutes les 2 secondes.", "is_correct": false },
+        { "id": "d", "text": "Rien ne se passe, car il manque animation-name.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le raccourci animation: tourner 2s linear infinite; combine plusieurs informations : tourner est le nom des @keyframes à utiliser, 2s est la durée d'un cycle complet, linear signifie une vitesse constante sans accélération ni ralentissement, et infinite indique une répétition sans fin. Les @keyframes définissent une rotation de 0 à 360 degrés, donc le logo effectue un tour complet toutes les 2 secondes, en boucle continue, à vitesse régulière.",
+      "wrong_answer_explanations": {
+        "a": "infinite garantit justement une répétition sans fin de l'animation, contrairement à une exécution unique qui s'arrêterait après un seul cycle.",
+        "c": "Les @keyframes ne modifient ici que la propriété transform (rotation), sans toucher à la couleur de l'élément.",
+        "d": "tourner, le premier mot du raccourci animation, correspond bien au nom de l'animation (équivalent à animation-name: tourner;) ; il n'est pas manquant, simplement écrit sous forme abrégée."
+      },
+      "memory_tip": "Le raccourci animation regroupe nom, durée, timing-function et répétition, dans un ordre flexible mais généralement conventionnel.",
+      "concept_tested": "lecture_raccourci_animation_complet"
+    },
+    {
+      "id_temp": "css-anim-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces blocs dans l'ordre pour créer une animation de pulsation qui grossit légèrement puis revient à sa taille normale, en boucle.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "@keyframes pulsation {" },
+        { "id": "b", "text": "  0% { transform: scale(1); }" },
+        { "id": "c", "text": "  50% { transform: scale(1.1); }" },
+        { "id": "d", "text": "  100% { transform: scale(1); }" },
+        { "id": "e", "text": "}" },
+        { "id": "f", "text": ".bouton-notif { animation: pulsation 1s ease-in-out infinite; }" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e", "f"],
+      "correct_answer_explanation": "On définit d'abord les @keyframes nommées pulsation, avec trois étapes : taille normale au départ (0%), agrandissement à mi-parcours (50%), puis retour à la taille normale à la fin (100%), ce qui crée un effet de battement. On applique ensuite cette séquence à l'élément avec la propriété animation, en précisant sa durée (1s), sa courbe de vitesse (ease-in-out, plus douce aux extrémités) et sa répétition infinie.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Une pulsation typique va de la taille normale à un agrandissement, puis retour à la normale, répétée en boucle.",
+      "concept_tested": "construction_animation_pulsation_keyframes"
+    },
+    {
+      "id_temp": "css-anim-009",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la valeur qui fait répéter une animation indéfiniment, sans jamais s'arrêter.",
+      "code_snippet": ".chargement {\n  animation: rotation 1.5s linear ___;\n}",
+      "choices": [
+        { "id": "a", "text": "infinite", "is_correct": true },
+        { "id": "b", "text": "forever", "is_correct": false },
+        { "id": "c", "text": "loop", "is_correct": false },
+        { "id": "d", "text": "always", "is_correct": false }
+      ],
+      "correct_answer_explanation": "infinite est la valeur reconnue par animation-iteration-count pour indiquer une répétition sans fin de l'animation. Sans cette valeur, animation-iteration-count vaut 1 par défaut, ce qui signifie que l'animation ne se joue qu'une seule fois avant de s'arrêter à son état final.",
+      "wrong_answer_explanations": {
+        "b": "forever n'est pas une valeur CSS reconnue pour cette propriété, même si le mot anglais semble logique.",
+        "c": "loop n'est pas non plus une valeur CSS valide pour animation-iteration-count.",
+        "d": "always n'est pas reconnu comme valeur pour cette propriété en CSS."
+      },
+      "memory_tip": "infinite est la seule valeur mot-clé reconnue pour une répétition sans fin ; sinon, on peut aussi indiquer un nombre précis de répétitions.",
+      "concept_tested": "valeur_infinite_animation_iteration_count"
+    },
+    {
+      "id_temp": "css-anim-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : sans animation-fill-mode: forwards, un élément animé revient automatiquement à son état CSS d'origine une fois l'animation terminée, même si les @keyframes se terminaient sur un état visuel différent.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Par défaut, une fois qu'une animation non répétée se termine, l'élément retrouve son style CSS normal (celui défini en dehors de l'animation), même si les @keyframes se terminaient sur un état visuel très différent. animation-fill-mode: forwards; corrige ce comportement en conservant l'apparence définie par la dernière étape des @keyframes (100%) après la fin de l'animation, au lieu de revenir en arrière.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le comportement par défaut de CSS, qui restaure l'état initial de l'élément une fois l'animation terminée, sauf indication contraire explicite avec fill-mode."
+      },
+      "memory_tip": "forwards = garder l'état final de l'animation après qu'elle se termine, au lieu de revenir en arrière automatiquement.",
+      "concept_tested": "animation_fill_mode_forwards"
+    },
+    {
+      "id_temp": "css-anim-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence entre les fonctions de timing linear et ease pour une transition ou une animation ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "linear maintient une vitesse constante du début à la fin, ease commence et termine plus doucement, avec une accélération au milieu.", "is_correct": true },
+        { "id": "b", "text": "linear est plus rapide que ease sur la même durée totale.", "is_correct": false },
+        { "id": "c", "text": "ease ne fonctionne qu'avec les animations, jamais avec les transitions.", "is_correct": false },
+        { "id": "d", "text": "linear ne fonctionne qu'avec la propriété opacity.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "linear applique une vitesse parfaitement constante tout au long de la durée définie, ce qui peut paraître mécanique. ease, la valeur par défaut, produit un mouvement plus naturel : l'animation démarre doucement, accélère au milieu, puis ralentit à nouveau vers la fin, imitant un mouvement physique plus réaliste. D'autres valeurs comme ease-in, ease-out ou des courbes cubic-bezier personnalisées offrent un contrôle encore plus fin.",
+      "wrong_answer_explanations": {
+        "b": "Les deux fonctions de timing couvrent la même durée totale ; elles ne changent que la répartition de la vitesse à l'intérieur de cette durée, pas la durée globale elle-même.",
+        "c": "Les fonctions de timing comme ease ou linear s'appliquent aussi bien aux transitions qu'aux animations avec @keyframes, sans restriction d'usage.",
+        "d": "Ces fonctions de timing s'appliquent à n'importe quelle propriété animée ou transitionnée, pas uniquement à opacity."
+      },
+      "memory_tip": "linear = vitesse plate et constante. ease = démarrage et fin en douceur, comme un mouvement naturel.",
+      "concept_tested": "difference_linear_vs_ease"
+    },
+    {
+      "id_temp": "css-anim-012",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "L'animation ne se déclenche jamais sur l'élément. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: @keyframes apparition {\n2:   0% { opacity: 0; }\n3:   100% { opacity: 1; }\n4: }\n5: \n6: .message {\n7:   animation-name: apparation;\n8:   animation-duration: 1s;\n9: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 7", "is_correct": true },
+        { "id": "c", "text": "Ligne 8", "is_correct": false },
+        { "id": "d", "text": "Ligne 3", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 7 contient une faute de frappe : animation-name vaut \"apparation\" au lieu de \"apparition\", le nom réellement défini dans les @keyframes à la ligne 1. CSS ne trouve alors aucune séquence de keyframes correspondant à ce nom mal orthographié et n'applique donc aucune animation, sans lever d'erreur visible ni avertissement dans la console.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration des @keyframes nommées \"apparition\" est syntaxiquement correcte.",
+        "c": "animation-duration: 1s; est une déclaration valide, indépendante du problème de correspondance de nom.",
+        "d": "L'étape 100% { opacity: 1; } est correctement écrite à l'intérieur des @keyframes."
+      },
+      "memory_tip": "Le nom utilisé dans animation-name doit correspondre exactement, lettre pour lettre, au nom déclaré après @keyframes.",
+      "concept_tested": "faute_frappe_nom_keyframes"
+    },
+    {
+      "id_temp": "css-anim-013",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque sous-propriété du raccourci animation à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "animation-name", "right": "Le nom des @keyframes à utiliser" },
+        { "left": "animation-duration", "right": "La durée d'un cycle complet de l'animation" },
+        { "left": "animation-iteration-count", "right": "Le nombre de répétitions de l'animation" },
+        { "left": "animation-fill-mode", "right": "Le comportement visuel avant le début ou après la fin de l'animation" }
+      ],
+      "correct_answer_explanation": "Ces quatre sous-propriétés composent, avec quelques autres, le raccourci animation. animation-name relie l'élément à une séquence @keyframes précise. animation-duration fixe le temps d'un seul cycle. animation-iteration-count définit combien de fois ce cycle se répète (un nombre précis, ou infinite). animation-fill-mode contrôle si l'élément garde l'état de la première ou dernière étape avant ou après l'exécution de l'animation.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "name = quelles keyframes, duration = combien de temps par cycle, iteration-count = combien de cycles, fill-mode = état avant/après.",
+      "concept_tested": "sous_proprietes_animation_correspondance"
+    },
+    {
+      "id_temp": "css-anim-014",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi privilégier l'animation des propriétés transform et opacity plutôt que width, height ou margin pour une animation fluide ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'elles peuvent souvent être traitées par le navigateur sans déclencher de reflow coûteux, ce qui rend l'animation plus fluide, notamment sur des appareils moins puissants.", "is_correct": true },
+        { "id": "b", "text": "Parce que width, height et margin ne peuvent pas du tout être animées en CSS.", "is_correct": false },
+        { "id": "c", "text": "Parce que transform et opacity sont les seules propriétés reconnues par la règle @keyframes.", "is_correct": false },
+        { "id": "d", "text": "Parce que cela n'a aucune importance, toutes les propriétés s'animent avec un coût identique.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Comme évoqué pour la performance web en général, transform et opacity peuvent souvent être gérés par le navigateur sans recalcul complet de la mise en page (reflow), contrairement à des propriétés comme width, height ou margin qui affectent directement la position et la taille des éléments environnants. Ce choix technique est particulièrement important pour des animations fréquentes ou complexes, où chaque reflow évité représente un gain de fluidité perceptible, surtout sur des appareils aux ressources limitées.",
+      "wrong_answer_explanations": {
+        "b": "width, height et margin peuvent parfaitement être animées avec transition ou animation ; elles ne sont pas interdites, simplement plus coûteuses en termes de performance de rendu.",
+        "c": "@keyframes peut animer n'importe quelle propriété CSS animable, pas seulement transform et opacity ; ce n'est pas une limitation technique de la règle elle-même.",
+        "d": "Il existe bien une différence de coût réelle entre ces propriétés en termes de reflow et de repaint, ce qui justifie cette recommandation de bonne pratique."
+      },
+      "memory_tip": "Pour des animations fluides, privilégie transform et opacity : elles évitent généralement le reflow coûteux du navigateur.",
+      "concept_tested": "performance_animation_transform_opacity"
+    },
+    {
+      "id_temp": "css-anim-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que fait la propriété transition: all 0.3s; appliquée à un élément ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle applique une transition de 0.3 seconde à n'importe quelle propriété CSS animable qui viendrait à changer sur cet élément.", "is_correct": true },
+        { "id": "b", "text": "Elle applique une transition uniquement à la propriété nommée littéralement \"all\" dans la feuille de style.", "is_correct": false },
+        { "id": "c", "text": "Elle empêche toute modification future des styles de l'élément.", "is_correct": false },
+        { "id": "d", "text": "Elle applique la transition uniquement à la couleur de fond de l'élément.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La valeur all utilisée comme transition-property signifie que la transition s'applique à toute propriété CSS animable de l'élément, dès qu'elle change de valeur, sans avoir besoin de lister chaque propriété individuellement. C'est pratique pour prototyper rapidement, bien que dans un contexte de performance optimisée, cibler précisément les propriétés concernées (comme transform ou opacity) reste souvent préférable à un all trop général.",
+      "wrong_answer_explanations": {
+        "b": "all n'est pas le nom d'une propriété CSS réelle ; c'est un mot-clé spécial signifiant « toutes les propriétés animables », pas une propriété unique et littérale.",
+        "c": "transition ne bloque jamais les modifications de style ; elle se contente d'animer visuellement le passage entre les valeurs successives.",
+        "d": "all concerne bel et bien toutes les propriétés animables de l'élément, pas seulement la couleur de fond, qui n'est qu'un exemple parmi d'autres propriétés possibles."
+      },
+      "memory_tip": "all comme transition-property = surveille et anime n'importe quel changement de propriété sur cet élément.",
+      "concept_tested": "valeur_all_transition_property"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Transition",
+      "short_definition": "Animation d'un changement progressif entre deux valeurs d'une propriété CSS, déclenchée par un changement d'état.",
+      "concrete_example": "transition: background-color 0.3s; anime le changement de couleur de fond au survol."
+    },
+    {
+      "term": "@keyframes",
+      "short_definition": "Règle CSS qui définit les étapes successives d'une animation, généralement en pourcentages.",
+      "concrete_example": "@keyframes tourner { from {...} to {...} } définit une animation de rotation."
+    },
+    {
+      "term": "animation",
+      "short_definition": "Propriété qui applique une séquence de @keyframes à un élément, avec sa durée et son comportement de répétition.",
+      "concrete_example": "animation: tourner 2s linear infinite; fait tourner un élément indéfiniment."
+    },
+    {
+      "term": "transition-timing-function",
+      "short_definition": "Fonction qui définit la courbe de vitesse d'une transition ou animation, comme linear ou ease.",
+      "concrete_example": "ease produit un mouvement plus naturel que linear, qui reste à vitesse constante."
+    },
+    {
+      "term": "animation-iteration-count",
+      "short_definition": "Propriété qui définit le nombre de répétitions d'une animation, ou infinite pour une boucle sans fin.",
+      "concrete_example": "animation-iteration-count: infinite; fait répéter l'animation indéfiniment."
+    },
+    {
+      "term": "animation-fill-mode",
+      "short_definition": "Propriété qui définit l'apparence de l'élément avant le début ou après la fin d'une animation.",
+      "concrete_example": "animation-fill-mode: forwards; conserve l'état final de l'animation une fois terminée."
+    },
+    {
+      "term": "transform",
+      "short_definition": "Propriété CSS qui applique une transformation géométrique (rotation, échelle, déplacement) à un élément, souvent animée pour de meilleures performances.",
+      "concrete_example": "transform: scale(1.1); agrandit légèrement un élément sans déclencher de reflow coûteux."
+    }
+  ]
+}

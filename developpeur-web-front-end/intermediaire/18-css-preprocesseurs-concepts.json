@@ -1,0 +1,367 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "CSS — Préprocesseurs, concepts de base",
+  "lesson": {
+    "title": "Écrire du CSS plus puissant avant compilation",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un préprocesseur CSS, comme Sass, est un langage qui ajoute des fonctionnalités au CSS classique (variables, imbrication, fonctions), avant d'être compilé (transformé) en CSS standard, le seul format que les navigateurs comprennent réellement."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Les variables Sass se déclarent avec un symbole dollar, comme $couleur-principale: #3498db;, et existent uniquement au moment de la compilation : le fichier CSS final ne contient plus aucune trace de ces variables, seulement leurs valeurs déjà remplacées."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Un préprocesseur fonctionne comme une recette de cuisine écrite avec des raccourcis et des astuces (comme des variables ou des blocs imbriqués), qui est ensuite « traduite » en instructions basiques et détaillées compréhensibles par n'importe qui, exactement ce que fait la compilation avant que le navigateur ne lise le résultat final."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "L'imbrication (nesting) permet d'écrire des sélecteurs enfants directement à l'intérieur d'un sélecteur parent, reflétant visuellement la structure HTML. Un mixin est un bloc de styles réutilisable, semblable à une fonction, qu'on peut inclure dans plusieurs sélecteurs différents avec des valeurs paramétrées."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-preprocesseurs-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que signifie le terme « préprocesseur » appliqué à un langage comme Sass ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un outil qui optimise les images avant leur affichage.", "is_correct": false },
+        { "id": "b", "text": "Un langage qui étend les possibilités du CSS et doit être compilé (transformé) en CSS standard avant d'être utilisé par le navigateur.", "is_correct": true },
+        { "id": "c", "text": "Un langage qui remplace complètement JavaScript dans un projet web.", "is_correct": false },
+        { "id": "d", "text": "Un module intégré nativement à tous les navigateurs modernes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un préprocesseur CSS ajoute des fonctionnalités absentes du CSS natif (variables avancées, imbrication, fonctions, boucles), mais ces fichiers doivent être compilés en CSS standard avant d'être envoyés au navigateur, qui ne sait interpréter que du CSS classique, jamais la syntaxe Sass directement.",
+      "wrong_answer_explanations": {
+        "a": "L'optimisation d'images est une préoccupation totalement différente, gérée par d'autres outils spécialisés, sans rapport avec un préprocesseur CSS.",
+        "c": "Sass reste un langage dédié au style visuel (CSS étendu), sans aucun rapport avec la logique de programmation gérée par JavaScript.",
+        "d": "Aucun navigateur ne comprend nativement la syntaxe Sass ; une étape de compilation est toujours indispensable avant le déploiement."
+      },
+      "memory_tip": "Un préprocesseur CSS doit toujours être compilé en CSS standard ; aucun navigateur ne comprend directement sa syntaxe étendue.",
+      "concept_tested": "definition_preprocesseur_css"
+    },
+    {
+      "id_temp": "css-preprocesseurs-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le symbole qui précède le nom d'une variable Sass.",
+      "code_snippet": "___couleur-principale: #3498db;",
+      "choices": [
+        { "id": "a", "text": "--", "is_correct": false },
+        { "id": "b", "text": "@", "is_correct": false },
+        { "id": "c", "text": "$", "is_correct": true },
+        { "id": "d", "text": "%", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une variable Sass se déclare avec un symbole dollar $ devant son nom, contrairement aux variables CSS natives qui utilisent un double tiret --. $couleur-principale: #3498db; existe uniquement dans le fichier source Sass ; une fois compilée, cette variable disparaît complètement, remplacée par sa valeur littérale partout où elle était utilisée.",
+      "wrong_answer_explanations": {
+        "a": "Le double tiret -- est la syntaxe des variables CSS natives, un mécanisme différent qui, lui, reste vivant dans le navigateur après compilation, contrairement aux variables Sass.",
+        "b": "L'arobase @ introduit d'autres concepts Sass, comme les mixins (@mixin) ou les règles conditionnelles (@if), pas la déclaration d'une variable simple.",
+        "d": "Le symbole pourcentage % s'utilise en Sass pour les placeholders (%nom-placeholder), un concept différent des variables classiques."
+      },
+      "memory_tip": "Sass utilise $ pour ses variables ; CSS natif utilise -- pour les siennes. Deux syntaxes différentes, à ne pas confondre.",
+      "concept_tested": "symbole_dollar_variable_sass"
+    },
+    {
+      "id_temp": "css-preprocesseurs-003",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : une fois un fichier Sass compilé en CSS, le fichier final ne contient plus aucune trace des variables Sass utilisées, seulement leurs valeurs déjà substituées.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. La compilation Sass remplace chaque occurrence d'une variable par sa valeur littérale directement dans le fichier CSS final. Le navigateur ne reçoit donc jamais de trace du nom de la variable ; il ne voit que le résultat concret, comme #3498db à la place de $couleur-principale. C'est une différence fondamentale avec les variables CSS natives, qui elles restent bien présentes et vivantes dans le fichier final envoyé au navigateur.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse confondrait le comportement des variables Sass (qui disparaissent après compilation) avec celui des variables CSS natives (qui persistent dans le fichier final)."
+      },
+      "memory_tip": "Les variables Sass disparaissent après compilation, remplacées par leur valeur ; les variables CSS natives, elles, persistent dans le navigateur.",
+      "concept_tested": "disparition_variables_sass_apres_compilation"
+    },
+    {
+      "id_temp": "css-preprocesseurs-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce fichier Sass ne compile pas et génère une erreur. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: $couleur-texte: #333;\n2: .titre {\n3:   color: couleur-texte;\n4: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 3 : il manque le symbole $ devant couleur-texte pour utiliser la variable.", "is_correct": true },
+        { "id": "c", "text": "Ligne 2", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 utilise couleur-texte sans le symbole $ devant. Sass interprète alors ce mot comme une valeur de couleur littérale nommée (ce qui n'existe pas), plutôt que comme une référence à la variable déclarée à la ligne 1. Il fallait écrire color: $couleur-texte; pour que Sass reconnaisse et substitue correctement la valeur de cette variable lors de la compilation.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la variable $couleur-texte: #333; est correctement écrite, avec le symbole $ bien présent.",
+        "c": "Le sélecteur .titre est correctement défini.",
+        "d": "L'accolade fermante est correctement placée."
+      },
+      "memory_tip": "Le symbole $ doit toujours être présent à la fois lors de la déclaration ET lors de l'utilisation d'une variable Sass.",
+      "concept_tested": "oubli_symbole_dollar_utilisation_variable"
+    },
+    {
+      "id_temp": "css-preprocesseurs-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept Sass à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Variable ($nom)", "right": "Valeur réutilisable, remplacée par sa valeur littérale à la compilation" },
+        { "left": "Imbrication (nesting)", "right": "Écriture de sélecteurs enfants directement à l'intérieur d'un sélecteur parent" },
+        { "left": "Mixin (@mixin)", "right": "Bloc de styles réutilisable, semblable à une fonction, incluable dans plusieurs sélecteurs" },
+        { "left": "Compilation", "right": "Transformation du fichier Sass en fichier CSS standard, compréhensible par le navigateur" }
+      ],
+      "correct_answer_explanation": "Ces quatre concepts forment la base de la syntaxe Sass. Les variables centralisent des valeurs réutilisées. L'imbrication reflète visuellement la structure HTML dans l'écriture du CSS, réduisant la répétition de sélecteurs parents. Les mixins évitent de dupliquer des blocs de styles complexes utilisés à plusieurs endroits. La compilation est l'étape finale et obligatoire qui transforme tout ce langage étendu en CSS standard exploitable par le navigateur.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Variables, imbrication et mixins enrichissent l'écriture ; la compilation transforme toujours ce résultat en CSS standard final.",
+      "concept_tested": "correspondance_concepts_sass_base"
+    },
+    {
+      "id_temp": "css-preprocesseurs-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Ce code Sass imbriqué compile en quel CSS final ?",
+      "code_snippet": ".carte {\n  padding: 16px;\n  .titre {\n    font-weight: bold;\n  }\n}",
+      "choices": [
+        { "id": "a", "text": ".carte { padding: 16px; } .carte .titre { font-weight: bold; }", "is_correct": true },
+        { "id": "b", "text": ".carte.titre { padding: 16px; font-weight: bold; }", "is_correct": false },
+        { "id": "c", "text": ".titre { padding: 16px; font-weight: bold; }", "is_correct": false },
+        { "id": "d", "text": "Une erreur de compilation, l'imbrication n'est pas supportée par Sass.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'imbrication en Sass reflète la relation de descendance HTML : un sélecteur écrit à l'intérieur d'un autre devient, une fois compilé, un sélecteur descendant classique séparé par un espace. .titre imbriqué dans .carte devient donc .carte .titre en CSS final, exactement comme si on l'avait écrit manuellement de cette façon en CSS standard, sans imbrication.",
+      "wrong_answer_explanations": {
+        "b": ".carte.titre (collé, sans espace) signifierait un seul élément possédant les deux classes simultanément, ce qui n'est pas le résultat de l'imbrication Sass, qui produit une relation de descendance, pas de cumul de classes.",
+        "c": "Le sélecteur .carte n'est jamais perdu lors de la compilation ; les deux règles restent bien séparées et distinctes, chacune avec son sélecteur complet.",
+        "d": "L'imbrication est justement l'une des fonctionnalités phares et les plus utilisées de Sass, parfaitement supportée et largement répandue dans les projets réels."
+      },
+      "memory_tip": "L'imbrication Sass se compile en sélecteur descendant classique (avec un espace), reflétant la structure HTML imbriquée.",
+      "concept_tested": "compilation_imbrication_vers_selecteur_descendant"
+    },
+    {
+      "id_temp": "css-preprocesseurs-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quel est l'avantage principal d'un mixin Sass par rapport à la simple duplication d'un bloc de styles à plusieurs endroits ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un mixin s'exécute plus rapidement dans le navigateur qu'un style dupliqué classique.", "is_correct": false },
+        { "id": "b", "text": "Un mixin ne peut être utilisé qu'une seule fois par fichier Sass.", "is_correct": false },
+        { "id": "c", "text": "Un mixin remplace complètement le besoin d'écrire des sélecteurs CSS classiques.", "is_correct": false },
+        { "id": "d", "text": "Un mixin centralise un bloc de styles réutilisable, souvent paramétrable, qu'une seule modification suffit à répercuter partout où il est inclus.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un mixin regroupe un ensemble de déclarations CSS réutilisables (souvent avec des paramètres, comme une fonction), qu'on inclut ensuite avec @include partout où on en a besoin. Si ce bloc doit évoluer, une seule modification du mixin suffit à répercuter le changement partout, contrairement à une duplication manuelle du même bloc, qui obligerait à corriger chaque copie individuellement.",
+      "wrong_answer_explanations": {
+        "a": "Une fois compilé, le CSS produit par un mixin est strictement identique à du CSS écrit manuellement et dupliqué ; il n'existe aucune différence de performance d'exécution dans le navigateur.",
+        "b": "Un mixin peut au contraire être inclus (@include) autant de fois que nécessaire, dans autant de sélecteurs différents que voulu ; c'est même tout son intérêt.",
+        "c": "Un mixin reste toujours utilisé à l'intérieur de sélecteurs CSS classiques ; il ne les remplace jamais, il enrichit simplement leur contenu de façon réutilisable."
+      },
+      "memory_tip": "Un mixin centralise un bloc réutilisable : une seule modification suffit à la répercuter partout, contrairement à une duplication manuelle.",
+      "concept_tested": "avantage_mixin_vs_duplication"
+    },
+    {
+      "id_temp": "css-preprocesseurs-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces éléments dans l'ordre pour définir un mixin Sass paramétré et l'utiliser sur un bouton.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "@mixin bouton-colore($couleur) {" },
+        { "id": "b", "text": "  background-color: $couleur;" },
+        { "id": "c", "text": "  color: white;" },
+        { "id": "d", "text": "}" },
+        { "id": "e", "text": ".bouton-principal { @include bouton-colore(blue); }" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "On définit d'abord le mixin avec @mixin, en lui donnant un nom et un paramètre ($couleur), qui pourra varier à chaque inclusion. À l'intérieur, on écrit les déclarations CSS souhaitées, en utilisant le paramètre où nécessaire. Une fois le mixin complètement défini et fermé, on peut l'inclure dans n'importe quel sélecteur avec @include, en lui passant une valeur concrète pour le paramètre, ici blue.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "@mixin définit un bloc réutilisable et paramétrable ; @include l'insère avec des valeurs concrètes dans un sélecteur précis.",
+      "concept_tested": "construction_mixin_parametre_et_inclusion"
+    },
+    {
+      "id_temp": "css-preprocesseurs-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le mot-clé qui insère un mixin précédemment défini dans un sélecteur CSS.",
+      "code_snippet": ".bouton {\n  ___ bouton-colore(red);\n}",
+      "choices": [
+        { "id": "a", "text": "@use", "is_correct": false },
+        { "id": "b", "text": "@include", "is_correct": true },
+        { "id": "c", "text": "@apply", "is_correct": false },
+        { "id": "d", "text": "@import", "is_correct": false }
+      ],
+      "correct_answer_explanation": "@include insère le contenu d'un mixin précédemment défini avec @mixin, dans le sélecteur où il est appelé, en lui transmettant si besoin des valeurs concrètes pour ses paramètres. C'est le mot-clé dédié et systématique pour exploiter un mixin, quel que soit son contenu ou sa complexité.",
+      "wrong_answer_explanations": {
+        "a": "@use sert à importer un autre fichier Sass dans le fichier courant (un concept de modularité), pas à inclure un mixin précis dans un sélecteur.",
+        "c": "@apply n'est pas une règle Sass standard ; ce mot-clé existe dans d'autres contextes, comme certains frameworks CSS utilitaires, mais pas en Sass natif pour cet usage.",
+        "d": "@import sert historiquement à importer un fichier Sass externe entier, pas à inclure un mixin précis dans un sélecteur donné."
+      },
+      "memory_tip": "@mixin définit, @include utilise. Les deux mots-clés fonctionnent toujours ensemble, par paire.",
+      "concept_tested": "mot_cle_include_utilisation_mixin"
+    },
+    {
+      "id_temp": "css-preprocesseurs-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : contrairement aux variables CSS natives, les variables Sass ne peuvent jamais être modifiées dynamiquement depuis JavaScript après la compilation.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Une fois le fichier Sass compilé en CSS, les variables Sass ont déjà disparu, remplacées par leurs valeurs littérales figées dans le fichier final. Il n'existe donc plus rien à modifier dynamiquement en JavaScript à ce niveau : seules les variables CSS natives (avec le préfixe --) restent vivantes dans le navigateur et peuvent être manipulées avec setProperty(), ce qui constitue l'un des grands avantages pratiques des variables CSS natives pour des besoins dynamiques comme le changement de thème.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la différence fondamentale entre les deux systèmes : Sass compile ses variables en valeurs figées, tandis que CSS natif garde ses variables vivantes et modifiables en temps réel."
+      },
+      "memory_tip": "Pour du dynamique en temps réel via JavaScript, seules les variables CSS natives conviennent ; les variables Sass sont figées après compilation.",
+      "concept_tested": "variables_sass_non_modifiables_dynamiquement"
+    },
+    {
+      "id_temp": "css-preprocesseurs-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi doit-on faire attention à ne pas imbriquer trop de niveaux de sélecteurs en Sass (comme 5 ou 6 niveaux de profondeur) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Sass limite techniquement l'imbrication à deux niveaux maximum, au-delà une erreur de compilation se produit.", "is_correct": false },
+        { "id": "b", "text": "Une imbrication profonde ralentit directement l'affichage de la page dans le navigateur.", "is_correct": false },
+        { "id": "c", "text": "Une imbrication excessive génère des sélecteurs CSS finaux très longs et très spécifiques, rendant le style plus difficile à surcharger ou à maintenir par la suite.", "is_correct": true },
+        { "id": "d", "text": "Aucune raison particulière, une imbrication profonde est toujours recommandée en Sass.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque niveau d'imbrication ajoute un sélecteur supplémentaire dans la chaîne finale compilée, ce qui augmente la spécificité CSS résultante. Une spécificité trop élevée rend plus difficile la modification ou la surcharge de ce style ailleurs dans le projet, obligeant parfois à recourir à des sélecteurs encore plus complexes ou même à !important pour compenser, ce qui dégrade la maintenabilité générale de la feuille de style au fil du temps.",
+      "wrong_answer_explanations": {
+        "a": "Sass n'impose techniquement aucune limite stricte de deux niveaux d'imbrication ; on peut imbriquer beaucoup plus profondément, même si ce n'est pas recommandé pour les raisons de maintenabilité évoquées.",
+        "b": "Une fois compilé en CSS classique, le niveau d'imbrication d'origine en Sass n'a aucune incidence sur la vitesse de rendu du navigateur, qui ne voit que des sélecteurs CSS plats classiques.",
+        "d": "Une imbrication excessive est au contraire généralement déconseillée dans les bonnes pratiques Sass, précisément à cause du problème de spécificité croissante qu'elle engendre."
+      },
+      "memory_tip": "Une imbrication Sass trop profonde produit des sélecteurs CSS finaux très spécifiques, plus durs à surcharger ou maintenir ensuite.",
+      "concept_tested": "risque_imbrication_excessive_specificite"
+    },
+    {
+      "id_temp": "css-preprocesseurs-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec ce Sass, quelle sera la valeur finale de la propriété margin après compilation ?",
+      "code_snippet": "$espacement-base: 8px;\n.section {\n  margin: $espacement-base * 2;\n}",
+      "choices": [
+        { "id": "a", "text": "margin: 8px * 2;", "is_correct": false },
+        { "id": "b", "text": "margin: $espacement-base * 2;", "is_correct": false },
+        { "id": "c", "text": "Une erreur de compilation, Sass ne supporte pas les opérations mathématiques.", "is_correct": false },
+        { "id": "d", "text": "margin: 16px;", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Sass supporte nativement les opérations mathématiques simples sur ses variables. $espacement-base * 2 est calculé au moment de la compilation : 8px multiplié par 2 donne 16px, qui est la seule valeur écrite dans le fichier CSS final. Cette capacité de calcul est l'un des grands avantages des préprocesseurs par rapport au CSS natif, où de tels calculs directs dans une valeur ne sont possibles qu'avec la fonction calc().",
+      "wrong_answer_explanations": {
+        "a": "Sass calcule effectivement le résultat de l'opération avant de l'écrire dans le fichier final ; il n'écrit jamais l'opération littérale non résolue.",
+        "b": "La variable est toujours résolue en sa valeur finale avant l'écriture du CSS compilé ; son nom n'apparaît jamais tel quel dans le résultat.",
+        "c": "Sass supporte parfaitement les opérations mathématiques de base (addition, soustraction, multiplication, division) directement sur ses variables numériques."
+      },
+      "memory_tip": "Sass calcule les opérations mathématiques sur ses variables au moment de la compilation, écrivant directement le résultat final dans le CSS.",
+      "concept_tested": "calcul_mathematique_sass_a_la_compilation"
+    },
+    {
+      "id_temp": "css-preprocesseurs-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quelle est la différence principale entre un mixin Sass et une variable CSS native combinée à du CSS classique, pour partager des valeurs de style réutilisables ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un mixin peut regrouper plusieurs déclarations CSS entières (pas juste une valeur) et accepter plusieurs paramètres, tandis qu'une variable CSS ne stocke qu'une seule valeur.", "is_correct": true },
+        { "id": "b", "text": "Un mixin et une variable CSS native font exactement la même chose, sans aucune différence de capacité.", "is_correct": false },
+        { "id": "c", "text": "Une variable CSS native peut regrouper plusieurs propriétés CSS complètes, contrairement à un mixin qui n'en accepte qu'une seule.", "is_correct": false },
+        { "id": "d", "text": "Un mixin ne peut être utilisé qu'une seule fois par projet, contrairement à une variable CSS native.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un mixin Sass peut contenir un bloc entier de déclarations CSS (plusieurs propriétés à la fois), avec potentiellement plusieurs paramètres influençant différentes valeurs à l'intérieur, un peu comme une fonction complète. Une variable CSS native (ou Sass) ne stocke, elle, qu'une seule valeur simple (une couleur, une taille), utilisable dans une seule propriété à la fois via var() ou directement. Ce sont donc des outils complémentaires, pas interchangeables pour tous les besoins.",
+      "wrong_answer_explanations": {
+        "b": "Ces deux outils ont des capacités très différentes : un mixin regroupe des blocs entiers de styles, une variable ne stocke qu'une valeur unique.",
+        "c": "C'est l'inverse : une variable CSS ne stocke jamais plusieurs propriétés à la fois, c'est justement la spécificité et l'avantage d'un mixin de pouvoir le faire.",
+        "d": "Un mixin peut être inclus (@include) autant de fois que nécessaire dans un projet, sans aucune limite d'utilisation unique."
+      },
+      "memory_tip": "Un mixin regroupe un bloc entier de styles paramétrables ; une variable ne stocke qu'une seule valeur simple et réutilisable.",
+      "concept_tested": "difference_mixin_vs_variable_capacite"
+    },
+    {
+      "id_temp": "css-preprocesseurs-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque situation à l'outil Sass ou CSS natif le plus adapté.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Centraliser une couleur de marque utilisée à de nombreux endroits, sans besoin de la changer en temps réel", "right": "Variable Sass ($couleur)" },
+        { "left": "Permettre de changer un thème de couleurs dynamiquement via JavaScript, sans recompiler", "right": "Variable CSS native (--couleur)" },
+        { "left": "Réutiliser un bloc de styles complexe (comme une ombre et des coins arrondis combinés) à plusieurs endroits", "right": "Mixin Sass (@mixin)" },
+        { "left": "Refléter visuellement la structure HTML dans l'écriture du CSS", "right": "Imbrication Sass (nesting)" }
+      ],
+      "correct_answer_explanation": "Chaque situation appelle un outil différent selon le besoin réel. Les variables Sass conviennent pour des valeurs figées au moment du développement. Les variables CSS natives sont indispensables dès qu'un changement dynamique en temps réel est nécessaire. Les mixins regroupent des blocs de styles complexes et réutilisables. L'imbrication améliore la lisibilité en reflétant la hiérarchie HTML directement dans l'organisation du code CSS source.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Choisis Sass pour des besoins de développement statiques ; choisis CSS natif dès qu'un changement dynamique en temps réel est nécessaire.",
+      "concept_tested": "choix_outil_sass_vs_css_natif_selon_besoin"
+    },
+    {
+      "id_temp": "css-preprocesseurs-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce mixin ne compile pas correctement quand il est utilisé. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: @mixin texte-souligne($couleur) {\n2:   text-decoration: underline;\n3:   text-decoration-color: $couleur;\n4: }\n5: .lien-important {\n6:   @include texte-souligne;\n7: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 6 : le mixin attend un paramètre $couleur, mais aucune valeur ne lui est transmise lors de l'inclusion.", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 2", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le mixin texte-souligne est défini avec un paramètre obligatoire $couleur (sans valeur par défaut), mais la ligne 6 l'inclut sans lui fournir aucun argument entre parenthèses. Sass lève alors une erreur de compilation signalant qu'un argument requis est manquant. Il fallait écrire @include texte-souligne(red); (ou toute autre couleur), ou bien définir une valeur par défaut dans le mixin lui-même, comme @mixin texte-souligne($couleur: black).",
+      "wrong_answer_explanations": {
+        "a": "La déclaration du mixin avec son paramètre est syntaxiquement correcte en elle-même.",
+        "c": "text-decoration-color: $couleur; est une utilisation correcte du paramètre à l'intérieur du mixin, le problème vient de l'appel, pas de cette ligne.",
+        "d": "text-decoration: underline; est une déclaration CSS valide, sans lien avec le problème de paramètre manquant."
+      },
+      "memory_tip": "Un mixin avec un paramètre obligatoire (sans valeur par défaut) exige toujours qu'on lui transmette une valeur lors de son inclusion.",
+      "concept_tested": "erreur_parametre_manquant_include_mixin"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Préprocesseur CSS",
+      "short_definition": "Langage qui étend les possibilités du CSS et doit être compilé en CSS standard avant utilisation par le navigateur.",
+      "concrete_example": "Sass est le préprocesseur CSS le plus utilisé, ajoutant variables, imbrication et mixins."
+    },
+    {
+      "term": "Variable Sass",
+      "short_definition": "Valeur réutilisable déclarée avec le symbole $, remplacée par sa valeur littérale à la compilation.",
+      "concrete_example": "$couleur-principale: #3498db; disparaît du fichier CSS final, remplacée par cette valeur."
+    },
+    {
+      "term": "Imbrication (nesting)",
+      "short_definition": "Écriture de sélecteurs enfants directement à l'intérieur d'un sélecteur parent en Sass.",
+      "concrete_example": ".carte { .titre { ... } } compile en .carte .titre { ... } en CSS final."
+    },
+    {
+      "term": "Mixin",
+      "short_definition": "Bloc de styles réutilisable et paramétrable, défini avec @mixin et inclus avec @include.",
+      "concrete_example": "@mixin bouton-colore($couleur) { background-color: $couleur; } réutilisable sur plusieurs boutons."
+    },
+    {
+      "term": "Compilation",
+      "short_definition": "Étape de transformation d'un fichier Sass en fichier CSS standard, compréhensible par le navigateur.",
+      "concrete_example": "Un fichier style.scss est compilé en style.css avant d'être chargé par une page HTML."
+    },
+    {
+      "term": "@include",
+      "short_definition": "Mot-clé Sass qui insère le contenu d'un mixin précédemment défini dans un sélecteur.",
+      "concrete_example": ".bouton { @include bouton-colore(blue); } applique le mixin avec la couleur bleue."
+    },
+    {
+      "term": "Spécificité (CSS)",
+      "short_definition": "Poids d'un sélecteur qui détermine quelle règle l'emporte en cas de conflit ; augmente avec l'imbrication excessive.",
+      "concrete_example": "Une imbrication Sass profonde produit des sélecteurs très spécifiques, plus difficiles à surcharger ensuite."
+    }
+  ]
+}

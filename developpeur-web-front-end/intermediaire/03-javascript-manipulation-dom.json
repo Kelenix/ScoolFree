@@ -1,0 +1,366 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "JavaScript — Manipulation du DOM",
+  "lesson": {
+    "title": "Modifier la page depuis le code",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le DOM (Document Object Model) est la représentation en mémoire de la page HTML, sous forme d'arbre d'éléments. JavaScript peut lire et modifier cet arbre, ce qui change instantanément ce que l'utilisateur voit, sans recharger la page."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Pour sélectionner un élément, document.querySelector(\"sélecteur\") utilise exactement la même syntaxe que les sélecteurs CSS et renvoie le premier élément trouvé. document.querySelectorAll(\"sélecteur\") renvoie tous les éléments correspondants."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Pense au DOM comme à une maquette de maison en pièces détachées. querySelector va chercher une pièce précise. classList.add ou classList.remove, c'est comme ajouter ou retirer une étiquette de couleur sur cette pièce, ce qui change son apparence sans la reconstruire."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Pour créer du contenu dynamiquement, document.createElement(\"tag\") fabrique un nouvel élément en mémoire, qu'il faut ensuite insérer dans la page avec parent.appendChild(element). Tant qu'un élément créé n'est pas ajouté au DOM, il reste invisible à l'écran."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-dom-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que fait document.querySelector(\".carte\") ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il renvoie tous les éléments avec class=\"carte\" sous forme de tableau.", "is_correct": false },
+        { "id": "b", "text": "Il renvoie le premier élément trouvé avec class=\"carte\".", "is_correct": true },
+        { "id": "c", "text": "Il crée un nouvel élément avec class=\"carte\".", "is_correct": false },
+        { "id": "d", "text": "Il supprime tous les éléments avec class=\"carte\".", "is_correct": false }
+      ],
+      "correct_answer_explanation": "querySelector() utilise une syntaxe de sélecteur CSS et renvoie uniquement le premier élément du document qui correspond, même s'il en existe plusieurs. Pour récupérer tous les éléments correspondants, il faut utiliser querySelectorAll(), qui renvoie une NodeList contenant chaque correspondance.",
+      "wrong_answer_explanations": {
+        "a": "Renvoyer tous les éléments correspondants est le comportement de querySelectorAll(), pas de querySelector() qui s'arrête au premier trouvé.",
+        "c": "querySelector() lit le DOM existant, il ne crée jamais de nouvel élément. La création se fait avec document.createElement().",
+        "d": "querySelector() ne modifie ni ne supprime rien dans la page ; c'est une méthode de lecture, pas d'action."
+      },
+      "memory_tip": "querySelector = un seul résultat (le premier). querySelectorAll = tous les résultats.",
+      "concept_tested": "queryselector_premier_element"
+    },
+    {
+      "id_temp": "js-dom-002",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète l'instruction pour sélectionner l'élément dont l'id est \"titre-principal\".",
+      "code_snippet": "const titre = document.querySelector(\"___titre-principal\");",
+      "choices": [
+        { "id": "a", "text": "#", "is_correct": true },
+        { "id": "b", "text": ".", "is_correct": false },
+        { "id": "c", "text": "@", "is_correct": false },
+        { "id": "d", "text": "$", "is_correct": false }
+      ],
+      "correct_answer_explanation": "querySelector() accepte exactement la même syntaxe que les sélecteurs CSS. Pour cibler un id, on utilise le dièse #, donc \"#titre-principal\". C'est la même logique qu'en CSS : # pour un id unique, . pour une classe partagée par plusieurs éléments.",
+      "wrong_answer_explanations": {
+        "b": "Le point cible une classe (class=\"...\"), pas un id. Utiliser un point ici chercherait un élément avec class=\"titre-principal\" et non id=\"titre-principal\".",
+        "c": "L'arobase n'a aucune signification particulière dans les sélecteurs CSS ou dans querySelector().",
+        "d": "Le symbole dollar n'est pas un sélecteur CSS valide ; il est parfois associé à jQuery, une bibliothèque externe, mais pas au JavaScript natif."
+      },
+      "memory_tip": "querySelector parle CSS : # pour id, . pour classe, exactement comme dans une feuille de style.",
+      "concept_tested": "queryselector_syntaxe_id"
+    },
+    {
+      "id_temp": "js-dom-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : assigner du texte avec innerHTML interprète les balises HTML contenues dans la chaîne, contrairement à textContent qui les affiche telles quelles, comme du texte brut.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. element.innerHTML = \"<strong>Texte</strong>\" affiche réellement \"Texte\" en gras, car le navigateur interprète la balise. element.textContent = \"<strong>Texte</strong>\" affiche littéralement les chevrons et le mot strong comme du texte brut, sans aucune mise en forme. Cette différence a aussi une implication de sécurité : insérer du contenu utilisateur non vérifié avec innerHTML peut exposer à des failles d'injection de code, alors que textContent est toujours sûr pour du texte brut.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse inverserait le comportement réel des deux propriétés. innerHTML interprète bien le HTML, textContent ne le fait jamais."
+      },
+      "memory_tip": "innerHTML = lit le HTML (balises actives). textContent = lit le texte tel quel (balises neutralisées).",
+      "concept_tested": "difference_innerhtml_textcontent"
+    },
+    {
+      "id_temp": "js-dom-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code provoque une erreur à l'exécution : \"Cannot set properties of null\". Sur quelle ligne se trouve la cause la plus probable ?",
+      "code_snippet": "1: const titre = document.querySelector(\".titre-page\");\n2: titre.textContent = \"Bienvenue\";\n3: \n4: const bouton = document.querySelector(\"#bouton-valider\");\n5: bouton.addEventListener(\"click\", () => {});",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Si aucun élément de la page ne possède class=\"titre-page\", querySelector() renvoie null à la ligne 1, sans provoquer d'erreur immédiate. C'est seulement à la ligne 2, quand on essaie d'assigner textContent sur cette valeur null, que JavaScript échoue avec \"Cannot set properties of null\". C'est un piège très courant : l'erreur apparaît une ligne après sa véritable cause, qui est une sélection ayant échoué silencieusement.",
+      "wrong_answer_explanations": {
+        "a": "La sélection en elle-même ne provoque jamais d'erreur, même si aucun élément ne correspond ; elle renvoie simplement null.",
+        "c": "Cette ligne ne s'exécute jamais car le programme s'arrête déjà à la ligne 2 à cause de l'erreur précédente.",
+        "d": "Cette ligne ne s'exécute pas non plus, étant donné l'arrêt du script à la ligne 2."
+      },
+      "memory_tip": "Si querySelector ne trouve rien, il renvoie null. L'erreur apparaît seulement quand on essaie d'utiliser ce null comme un élément.",
+      "concept_tested": "erreur_selecteur_null_cannot_set"
+    },
+    {
+      "id_temp": "js-dom-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque méthode de classList à son effet.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "classList.add(\"actif\")", "right": "Ajoute la classe actif à l'élément" },
+        { "left": "classList.remove(\"actif\")", "right": "Retire la classe actif de l'élément" },
+        { "left": "classList.toggle(\"actif\")", "right": "Ajoute la classe si absente, la retire si présente" },
+        { "left": "classList.contains(\"actif\")", "right": "Renvoie true ou false selon la présence de la classe" }
+      ],
+      "correct_answer_explanation": "classList expose quatre méthodes essentielles pour manipuler les classes CSS d'un élément sans toucher directement à l'attribut class en texte brut. add() et remove() sont explicites, toggle() est très utile pour des interrupteurs visuels comme un menu qui s'ouvre et se ferme, et contains() permet de vérifier l'état actuel avant de prendre une décision dans le code.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "toggle = bascule, comme un interrupteur. Si la classe y est, elle part ; si elle n'y est pas, elle arrive.",
+      "concept_tested": "methodes_classlist_correspondance"
+    },
+    {
+      "id_temp": "js-dom-006",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Le bouton a initialement la classe \"inactif\" (pas de classe \"actif\"). Que se passe-t-il après l'exécution de ce code ?",
+      "code_snippet": "const bouton = document.querySelector(\"#mon-bouton\");\nbouton.classList.toggle(\"actif\");",
+      "choices": [
+        { "id": "a", "text": "La classe \"actif\" est ajoutée au bouton, en plus de \"inactif\".", "is_correct": true },
+        { "id": "b", "text": "La classe \"inactif\" est automatiquement retirée.", "is_correct": false },
+        { "id": "c", "text": "Une erreur se produit car \"actif\" n'existait pas avant.", "is_correct": false },
+        { "id": "d", "text": "Rien ne change, car toggle() nécessite un second argument.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "toggle() ajoute une classe si elle est absente, et la retire si elle est présente. Comme le bouton n'a pas la classe \"actif\" au départ, toggle() l'ajoute. La classe \"inactif\", elle, n'est pas concernée par cet appel et reste inchangée : toggle() ne gère que la classe précisée en argument, sans toucher aux autres classes de l'élément.",
+      "wrong_answer_explanations": {
+        "b": "classList.toggle(\"actif\") ne s'occupe que de la classe \"actif\". Il n'a aucun effet automatique sur d'autres classes comme \"inactif\".",
+        "c": "Appliquer toggle() sur une classe absente ne provoque jamais d'erreur ; c'est justement le cas normal où elle l'ajoute.",
+        "d": "toggle() fonctionne très bien avec un seul argument ; le second argument existe mais est optionnel, pour forcer l'ajout ou le retrait."
+      },
+      "memory_tip": "toggle() ne gère qu'une seule classe à la fois, sans effet de bord sur les autres classes présentes.",
+      "concept_tested": "toggle_classe_independante"
+    },
+    {
+      "id_temp": "js-dom-007",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour créer un nouvel élément <li>, lui donner du texte, et l'ajouter à une liste existante.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "const liste = document.querySelector(\"#ma-liste\");" },
+        { "id": "b", "text": "const nouvelElement = document.createElement(\"li\");" },
+        { "id": "c", "text": "nouvelElement.textContent = \"Nouvel élément\";" },
+        { "id": "d", "text": "liste.appendChild(nouvelElement);" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "On commence par récupérer le conteneur existant (la liste). Ensuite, on crée le nouvel élément en mémoire avec createElement(), qui n'est encore visible nulle part. On lui donne ensuite son contenu textuel. Enfin, appendChild() insère réellement cet élément dans le DOM, à l'intérieur de la liste, ce qui le rend visible à l'écran. Sans cette dernière étape, l'élément resterait invisible, créé mais jamais affiché.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "createElement crée en mémoire, invisible. appendChild rend visible en l'attachant au DOM.",
+      "concept_tested": "ordre_createelement_appendchild"
+    },
+    {
+      "id_temp": "js-dom-008",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il déconseillé d'utiliser innerHTML pour insérer du texte saisi par un utilisateur dans la page ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que innerHTML est plus lent que toutes les autres méthodes du DOM.", "is_correct": false },
+        { "id": "b", "text": "Parce que innerHTML interprète le contenu comme du HTML, ce qui peut exécuter du code malveillant inséré par l'utilisateur.", "is_correct": true },
+        { "id": "c", "text": "Parce que innerHTML ne fonctionne pas avec du texte contenant des espaces.", "is_correct": false },
+        { "id": "d", "text": "Parce que innerHTML ne peut être utilisé qu'une seule fois par page.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Si on insère directement une saisie utilisateur non filtrée avec innerHTML, et que cette saisie contient une balise <script> ou un attribut comme onerror, le navigateur peut exécuter ce code, ouvrant la porte à une faille appelée XSS (Cross-Site Scripting). textContent, lui, traite toujours le contenu comme du texte brut, sans jamais l'interpréter comme du HTML exécutable, ce qui le rend sûr pour afficher des données venant de l'utilisateur.",
+      "wrong_answer_explanations": {
+        "a": "La différence de performance entre innerHTML et les autres méthodes est négligeable pour des opérations courantes ; ce n'est pas la raison principale de la mise en garde.",
+        "c": "innerHTML fonctionne parfaitement avec des espaces et n'importe quel texte ; ce n'est pas une limitation technique de cette propriété.",
+        "d": "innerHTML peut être réassigné autant de fois que nécessaire sur le même élément, sans aucune restriction de ce type."
+      },
+      "memory_tip": "Donnée venant de l'utilisateur → textContent (sûr). Contenu HTML que tu contrôles toi-même → innerHTML possible.",
+      "concept_tested": "risque_securite_innerhtml_xss"
+    },
+    {
+      "id_temp": "js-dom-009",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la méthode qui retire un élément du DOM (le fait disparaître de la page).",
+      "code_snippet": "const message = document.querySelector(\".message-erreur\");\nmessage.___();",
+      "choices": [
+        { "id": "a", "text": "remove", "is_correct": true },
+        { "id": "b", "text": "delete", "is_correct": false },
+        { "id": "c", "text": "destroy", "is_correct": false },
+        { "id": "d", "text": "hide", "is_correct": false }
+      ],
+      "correct_answer_explanation": "remove() retire complètement l'élément du DOM : il disparaît de la page et n'existe plus dans l'arbre des éléments. C'est différent de masquer un élément avec du CSS (display: none), qui le rend invisible mais le laisse présent dans la structure de la page. Une fois supprimé avec remove(), l'élément doit être recréé pour réapparaître.",
+      "wrong_answer_explanations": {
+        "b": "delete est un mot-clé JavaScript utilisé pour supprimer une propriété d'un objet, pas une méthode pour retirer un élément du DOM.",
+        "c": "destroy n'existe pas comme méthode native sur les éléments du DOM en JavaScript.",
+        "d": "hide n'est pas une méthode JavaScript native du DOM ; masquer un élément se fait habituellement via une propriété CSS comme style.display."
+      },
+      "memory_tip": "remove() supprime réellement l'élément, contrairement à un simple style caché qui le garde présent.",
+      "concept_tested": "methode_remove_suppression_element"
+    },
+    {
+      "id_temp": "js-dom-010",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : document.getElementById(\"menu\") doit recevoir le nom de l'id sans le symbole dièse #.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Contrairement à querySelector() qui utilise une syntaxe CSS complète (avec # ou .), getElementById() attend uniquement le nom brut de l'id, sans aucun symbole devant. Écrire document.getElementById(\"#menu\") chercherait un id littéralement nommé \"#menu\", ce qui ne correspondrait à rien dans une page normale.",
+      "wrong_answer_explanations": {
+        "b": "Cette confusion vient du fait que querySelector(), une méthode différente, exige justement le dièse devant un id. Les deux méthodes ont des conventions différentes."
+      },
+      "memory_tip": "getElementById veut le nom seul, sans dièse. querySelector veut la syntaxe CSS complète, avec dièse.",
+      "concept_tested": "getelementbyid_sans_diese"
+    },
+    {
+      "id_temp": "js-dom-011",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "document.body.innerHTML = \"<p>Texte simple</p>\";\nconst paragraphe = document.querySelector(\"p\");\nconsole.log(paragraphe.textContent);",
+      "choices": [
+        { "id": "a", "text": "<p>Texte simple</p>", "is_correct": false },
+        { "id": "b", "text": "Texte simple", "is_correct": true },
+        { "id": "c", "text": "null", "is_correct": false },
+        { "id": "d", "text": "undefined", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La première ligne insère un véritable élément <p> dans la page grâce à innerHTML, qui interprète la balise. querySelector(\"p\") trouve ensuite cet élément réel. En lisant sa propriété textContent, on récupère uniquement le texte interne, sans les balises qui l'entourent : \"Texte simple\". textContent ne renvoie jamais les balises HTML, que ce soit en lecture ou en écriture.",
+      "wrong_answer_explanations": {
+        "a": "Les balises elles-mêmes ne font pas partie de la valeur de textContent ; elles ont servi à structurer le DOM mais ne sont pas du texte.",
+        "c": "Le paragraphe a bien été créé par innerHTML avant la sélection, donc querySelector(\"p\") le trouve sans problème.",
+        "d": "textContent renvoie toujours une chaîne de caractères pour un élément existant, jamais undefined."
+      },
+      "memory_tip": "innerHTML peut écrire des balises ; textContent, en lecture, ne renvoie jamais les balises, seulement le texte qu'elles contiennent.",
+      "concept_tested": "lecture_textcontent_apres_innerhtml"
+    },
+    {
+      "id_temp": "js-dom-012",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Le nouvel élément créé n'apparaît jamais sur la page. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: const conteneur = document.querySelector(\".liste-taches\");\n2: const tache = document.createElement(\"li\");\n3: tache.textContent = \"Nouvelle tâche\";\n4: console.log(tache);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le code crée correctement l'élément et lui donne du texte, mais il manque l'étape essentielle d'insertion dans le DOM avec conteneur.appendChild(tache). La ligne 4 se contente d'afficher l'élément dans la console (utile pour déboguer), ce qui ne l'ajoute jamais visuellement à la page. Un élément créé avec createElement() reste invisible tant qu'il n'est pas explicitement attaché à un élément déjà présent dans le DOM.",
+      "wrong_answer_explanations": {
+        "a": "La sélection du conteneur est correcte et nécessaire pour la suite, même si elle n'est jamais utilisée ensuite dans ce code incomplet.",
+        "b": "createElement(\"li\") crée bien l'élément en mémoire, ce qui est la première étape attendue.",
+        "c": "Donner du texte à l'élément avec textContent est correct et ne pose aucun problème en soi."
+      },
+      "memory_tip": "console.log() affiche dans la console pour déboguer, ça n'ajoute jamais rien à la page visible. Il faut appendChild() pour ça.",
+      "concept_tested": "oubli_appendchild_element_invisible"
+    },
+    {
+      "id_temp": "js-dom-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que fait l'instruction element.setAttribute(\"src\", \"photo.jpg\") sur une balise <img> ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle crée une nouvelle balise <img> avec cette source.", "is_correct": false },
+        { "id": "b", "text": "Elle modifie l'attribut src de l'élément existant pour qu'il pointe vers photo.jpg.", "is_correct": true },
+        { "id": "c", "text": "Elle supprime l'attribut src actuel sans le remplacer.", "is_correct": false },
+        { "id": "d", "text": "Elle vérifie si le fichier photo.jpg existe sur le serveur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "setAttribute(nom, valeur) modifie ou ajoute un attribut HTML sur un élément déjà sélectionné. Ici, elle change la valeur de l'attribut src de l'image existante, ce qui provoque immédiatement le chargement de la nouvelle image dans le navigateur. C'est une méthode générique qui fonctionne avec n'importe quel attribut HTML (href, alt, id, class...), pas seulement src.",
+      "wrong_answer_explanations": {
+        "a": "setAttribute() agit toujours sur un élément déjà sélectionné et existant ; elle ne crée jamais de nouvel élément dans le DOM.",
+        "c": "Cette méthode définit une nouvelle valeur, elle ne supprime jamais l'attribut sans la remplacer. Pour retirer un attribut, il existe removeAttribute().",
+        "d": "JavaScript ne vérifie pas automatiquement l'existence du fichier ; si photo.jpg n'existe pas, le navigateur affichera simplement une image cassée."
+      },
+      "memory_tip": "setAttribute(nom, valeur) fonctionne avec n'importe quel attribut HTML, pas seulement src.",
+      "concept_tested": "methode_setattribute_generique"
+    },
+    {
+      "id_temp": "js-dom-014",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque méthode ou propriété du DOM à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "document.querySelector()", "right": "Sélectionne le premier élément correspondant à un sélecteur CSS" },
+        { "left": "document.createElement()", "right": "Crée un nouvel élément en mémoire, non encore visible" },
+        { "left": "element.appendChild()", "right": "Insère un élément à l'intérieur d'un autre, dans le DOM" },
+        { "left": "element.remove()", "right": "Retire un élément du DOM" }
+      ],
+      "correct_answer_explanation": "Ces quatre opérations forment le cycle de vie typique d'un élément manipulé en JavaScript : on le sélectionne ou on le crée, on l'insère pour le rendre visible, et éventuellement on le retire plus tard. Comprendre cette séquence permet de construire des interfaces dynamiques sans recharger la page, comme ajouter une tâche à une liste ou retirer une notification après quelques secondes.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Sélectionner ou créer, puis insérer pour rendre visible, puis éventuellement retirer.",
+      "concept_tested": "cycle_vie_element_dom"
+    },
+    {
+      "id_temp": "js-dom-015",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const items = document.querySelectorAll(\".item\");\nconsole.log(items.length);\nconsole.log(Array.isArray(items));",
+      "choices": [
+        { "id": "a", "text": "Le nombre d'éléments trouvés, puis true.", "is_correct": false },
+        { "id": "b", "text": "Le nombre d'éléments trouvés, puis false.", "is_correct": true },
+        { "id": "c", "text": "Une erreur, car querySelectorAll() ne possède pas de propriété length.", "is_correct": false },
+        { "id": "d", "text": "undefined, puis false.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "querySelectorAll() renvoie une NodeList, une collection qui ressemble à un tableau et possède bien une propriété length, donc le nombre d'éléments correspondants s'affiche normalement. Cependant, une NodeList n'est pas un véritable Array JavaScript : Array.isArray() renvoie donc false. C'est un piège fréquent, car une NodeList n'a pas accès à toutes les méthodes de tableau comme map() ou filter() directement, sauf à la convertir avec Array.from() au préalable.",
+      "wrong_answer_explanations": {
+        "a": "Une NodeList ressemble à un tableau mais n'en est pas un au sens strict du langage ; Array.isArray() le confirme en renvoyant false.",
+        "c": "Une NodeList possède bel et bien une propriété length, exactement comme un tableau, ce qui ne provoque aucune erreur ici.",
+        "d": "length est correctement défini sur une NodeList, le nombre d'éléments trouvés s'affiche donc normalement, pas undefined."
+      },
+      "memory_tip": "querySelectorAll renvoie une NodeList : elle a un length comme un tableau, mais ce n'est pas un vrai Array.",
+      "concept_tested": "nodelist_vs_array_distinction"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "DOM",
+      "short_definition": "Représentation en mémoire de la page HTML sous forme d'arbre d'éléments, manipulable par JavaScript.",
+      "concrete_example": "Modifier le DOM avec JavaScript change la page affichée sans recharger le navigateur."
+    },
+    {
+      "term": "querySelector",
+      "short_definition": "Méthode qui renvoie le premier élément du DOM correspondant à un sélecteur CSS donné.",
+      "concrete_example": "document.querySelector(\".titre\") renvoie le premier élément avec class=\"titre\"."
+    },
+    {
+      "term": "textContent",
+      "short_definition": "Propriété qui lit ou modifie le texte brut d'un élément, sans interpréter de balises HTML.",
+      "concrete_example": "element.textContent = \"Bonjour\"; affiche littéralement le mot Bonjour."
+    },
+    {
+      "term": "innerHTML",
+      "short_definition": "Propriété qui lit ou modifie le contenu d'un élément en interprétant les balises HTML qu'il contient.",
+      "concrete_example": "element.innerHTML = \"<b>Bonjour</b>\"; affiche Bonjour en gras."
+    },
+    {
+      "term": "classList",
+      "short_definition": "Propriété qui permet d'ajouter, retirer ou basculer les classes CSS d'un élément.",
+      "concrete_example": "element.classList.toggle(\"actif\"); ajoute ou retire la classe actif selon son état actuel."
+    },
+    {
+      "term": "createElement",
+      "short_definition": "Méthode qui crée un nouvel élément HTML en mémoire, invisible tant qu'il n'est pas inséré dans le DOM.",
+      "concrete_example": "document.createElement(\"li\") crée un élément de liste, à insérer ensuite avec appendChild()."
+    },
+    {
+      "term": "appendChild",
+      "short_definition": "Méthode qui insère un élément comme dernier enfant d'un autre élément du DOM.",
+      "concrete_example": "liste.appendChild(nouvelElement); ajoute nouvelElement à la fin de liste, le rendant visible."
+    }
+  ]
+}

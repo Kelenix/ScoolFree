@@ -1,0 +1,369 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "JavaScript — Conditions et opérateurs",
+  "lesson": {
+    "title": "Faire des choix dans le code",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une condition permet à un programme d'exécuter un bloc de code seulement si une expression est vraie. La structure de base est if (condition) { ... }, à laquelle on peut ajouter else { ... } pour le cas contraire."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Pense à un panneau de signalisation avec embranchement : si la condition est vraie, tu prends le chemin du if ; sinon, tu prends celui du else. Le programme ne suit jamais les deux chemins à la fois, il choisit un seul embranchement à chaque exécution."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Les opérateurs de comparaison (===, !==, <, >, <=, >=) renvoient toujours un boolean (true ou false). Les opérateurs logiques combinent plusieurs conditions : && signifie « ET » (les deux doivent être vraies), || signifie « OU » (au moins une doit être vraie), et ! inverse une valeur (! true devient false)."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Quand plusieurs cas sont possibles, on peut enchaîner avec else if pour éviter d'empiler des if séparés. L'ordre des conditions compte : JavaScript s'arrête au premier bloc dont la condition est vraie et ignore le reste."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-conditions-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que représente la valeur renvoyée par une comparaison comme age >= 18 ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un nombre (number).", "is_correct": false },
+        { "id": "b", "text": "Un texte (string) contenant \"true\" ou \"false\".", "is_correct": false },
+        { "id": "c", "text": "Un boolean valant true ou false.", "is_correct": true },
+        { "id": "d", "text": "La valeur de age elle-même, inchangée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Toute expression de comparaison (>=, <=, ===, !==, <, >) produit obligatoirement un boolean : soit true, soit false. C'est cette valeur booléenne que le if utilise ensuite pour décider quel bloc de code exécuter. Comprendre que la comparaison « se transforme » en true ou false est la base pour écrire des conditions correctes.",
+      "wrong_answer_explanations": {
+        "a": "Une comparaison ne renvoie jamais un nombre, même si elle compare des nombres entre eux. Le résultat est toujours une réponse vrai/faux.",
+        "b": "true et false sont des valeurs booléennes, pas du texte. Il ne faut pas les confondre avec les chaînes \"true\" ou \"false\" écrites entre guillemets.",
+        "d": "La comparaison ne modifie ni ne retourne la variable d'origine ; elle produit un résultat totalement nouveau de type boolean."
+      },
+      "memory_tip": "Toute comparaison répond à une question fermée : la réponse est toujours true ou false.",
+      "concept_tested": "resultat_boolean_comparaison"
+    },
+    {
+      "id_temp": "js-conditions-002",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "let temperature = 15;\n\nif (temperature > 25) {\n  console.log(\"Il fait chaud\");\n} else {\n  console.log(\"Il fait frais\");\n}",
+      "choices": [
+        { "id": "a", "text": "Il fait chaud", "is_correct": false },
+        { "id": "b", "text": "Il fait frais", "is_correct": true },
+        { "id": "c", "text": "Les deux messages s'affichent.", "is_correct": false },
+        { "id": "d", "text": "Rien ne s'affiche.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "temperature vaut 15, donc la condition temperature > 25 est fausse (15 n'est pas supérieur à 25). Le programme exécute alors le bloc else, qui affiche \"Il fait frais\". Un if/else ne peut jamais exécuter les deux blocs : un seul des deux chemins est suivi à chaque exécution.",
+      "wrong_answer_explanations": {
+        "a": "Ce message ne s'affiche que si temperature était strictement supérieure à 25, ce qui n'est pas le cas avec 15.",
+        "c": "if et else sont mutuellement exclusifs : un seul des deux blocs s'exécute jamais, jamais les deux.",
+        "d": "Le programme exécute toujours l'un des deux blocs, jamais aucun, dès lors qu'un else est présent."
+      },
+      "memory_tip": "if/else, c'est l'un OU l'autre, jamais les deux en même temps.",
+      "concept_tested": "execution_if_else_exclusif"
+    },
+    {
+      "id_temp": "js-conditions-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète l'opérateur logique pour que ce message ne s'affiche que si l'utilisateur a un billet ET a plus de 18 ans.",
+      "code_snippet": "if (aUnBillet ___ age >= 18) {\n  console.log(\"Accès autorisé\");\n}",
+      "choices": [
+        { "id": "a", "text": "||", "is_correct": false },
+        { "id": "b", "text": "&&", "is_correct": true },
+        { "id": "c", "text": "!", "is_correct": false },
+        { "id": "d", "text": "==", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'opérateur && (ET logique) exige que les deux conditions soient vraies simultanément pour que l'ensemble soit vrai. Ici, il faut à la fois avoir un billet ET avoir 18 ans ou plus. Si l'une des deux conditions est fausse, tout le bloc if est ignoré, ce qui correspond exactement à la règle d'accès souhaitée.",
+      "wrong_answer_explanations": {
+        "a": "|| (OU logique) suffirait qu'une seule des deux conditions soit vraie, ce qui autoriserait par erreur un mineur avec billet, ou un majeur sans billet.",
+        "c": "! inverse une seule valeur booléenne, il ne combine pas deux conditions entre elles.",
+        "d": "== est un opérateur de comparaison d'égalité, pas un opérateur logique permettant de combiner deux conditions différentes."
+      },
+      "memory_tip": "&& = ET, les deux conditions doivent être vraies. || = OU, une seule suffit.",
+      "concept_tested": "operateur_logique_et"
+    },
+    {
+      "id_temp": "js-conditions-004",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : dans l'expression (5 > 3) || (2 > 10), le résultat global est true.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. L'opérateur || (OU logique) renvoie true dès qu'au moins une des deux conditions est vraie. Ici, 5 > 3 est vrai (même si 2 > 10 est faux), donc l'expression entière est true. Avec ||, il suffit qu'un seul côté soit vrai pour que tout le résultat le soit, contrairement à && qui exige que les deux le soient.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse confondrait || avec &&. Avec ||, une seule condition vraie suffit à rendre l'ensemble vrai."
+      },
+      "memory_tip": "|| (OU) : il suffit qu'une porte soit ouverte pour passer. && (ET) : toutes les portes doivent être ouvertes.",
+      "concept_tested": "operateur_logique_ou"
+    },
+    {
+      "id_temp": "js-conditions-005",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette condition se comporte de façon inattendue : elle est toujours vraie, même quand age vaut 10. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: let age = 10;\n2: \n3: if (age = 18) {\n4:   console.log(\"Majeur\");\n5: } else {\n6:   console.log(\"Mineur\");\n7: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 6", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 utilise un seul signe égal (=), qui est l'opérateur d'assignation, pas de comparaison. Au lieu de comparer age à 18, le code assigne la valeur 18 à age, puis évalue cette assignation comme vraie (car 18 est une valeur non nulle, donc « truthy »). Résultat : la condition est toujours vraie, peu importe l'âge initial. Il fallait écrire age === 18.",
+      "wrong_answer_explanations": {
+        "a": "let age = 10; est une déclaration normale, l'utilisation d'un seul égal y est correcte car c'est une assignation voulue.",
+        "c": "console.log(\"Majeur\"); ne fait qu'afficher du texte, il ne contient pas l'erreur logique.",
+        "d": "console.log(\"Mineur\"); est correct, mais ce bloc ne sera jamais exécuté à cause de l'erreur en amont."
+      },
+      "memory_tip": "Un seul = assigne une valeur. Deux ou trois (==, ===) comparent. Ne jamais confondre dans un if.",
+      "concept_tested": "confusion_assignation_vs_comparaison"
+    },
+    {
+      "id_temp": "js-conditions-006",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque opérateur à sa signification.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "&&", "right": "ET logique (les deux conditions doivent être vraies)" },
+        { "left": "||", "right": "OU logique (au moins une condition doit être vraie)" },
+        { "left": "!", "right": "NON logique (inverse une valeur booléenne)" },
+        { "left": "===", "right": "Égalité stricte (valeur et type identiques)" }
+      ],
+      "correct_answer_explanation": "Ces quatre opérateurs forment la base de toute logique conditionnelle en JavaScript. && et || combinent plusieurs conditions, ! inverse une seule valeur booléenne, et === compare deux valeurs en exigeant qu'elles aient le même type et la même valeur. Bien distinguer ces symboles évite des bugs logiques difficiles à repérer.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "&& = ET, || = OU, ! = NON, === = est strictement égal à.",
+      "concept_tested": "correspondance_operateurs_logiques"
+    },
+    {
+      "id_temp": "js-conditions-007",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "let note = 12;\n\nif (note >= 16) {\n  console.log(\"Très bien\");\n} else if (note >= 10) {\n  console.log(\"Admis\");\n} else {\n  console.log(\"Recalé\");\n}",
+      "choices": [
+        { "id": "a", "text": "Très bien", "is_correct": false },
+        { "id": "b", "text": "Admis", "is_correct": true },
+        { "id": "c", "text": "Recalé", "is_correct": false },
+        { "id": "d", "text": "Admis puis Recalé", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JavaScript évalue les conditions dans l'ordre et s'arrête à la première qui est vraie. note >= 16 est fausse (12 n'est pas ≥ 16), donc on passe à note >= 10, qui est vraie (12 ≥ 10). Le programme affiche \"Admis\" et ignore complètement le else final, même si celui-ci n'a jamais été évalué comme faux ou vrai : il est simplement sauté.",
+      "wrong_answer_explanations": {
+        "a": "12 n'est pas supérieur ou égal à 16, donc ce premier bloc n'est jamais atteint.",
+        "c": "Le bloc else ne s'exécute que si aucune des conditions précédentes n'est vraie. Ici, la deuxième condition (note >= 10) est vraie, donc le else est ignoré.",
+        "d": "Un seul bloc s'exécute par passage dans une chaîne if/else if/else, jamais plusieurs blocs à la suite."
+      },
+      "memory_tip": "Dans une chaîne else if, JavaScript s'arrête à la première condition vraie rencontrée et ignore tout le reste.",
+      "concept_tested": "chaine_else_if_premiere_condition_vraie"
+    },
+    {
+      "id_temp": "js-conditions-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour vérifier si un nombre est positif, négatif ou nul.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "} else if (nombre < 0) {" },
+        { "id": "b", "text": "if (nombre > 0) {" },
+        { "id": "c", "text": "console.log(\"Positif\");" },
+        { "id": "d", "text": "console.log(\"Négatif\");" },
+        { "id": "e", "text": "} else {" },
+        { "id": "f", "text": "console.log(\"Nul\");" },
+        { "id": "g", "text": "}" }
+      ],
+      "correct_order": ["b", "c", "a", "d", "e", "f", "g"],
+      "correct_answer_explanation": "La structure logique commence par if (nombre > 0) pour tester le cas positif, suivi de son bloc d'affichage. Vient ensuite else if (nombre < 0) pour le cas négatif, avec son propre bloc. Enfin, else couvre le dernier cas restant, forcément zéro, puisque ni positif ni négatif. La dernière accolade referme l'ensemble de la structure conditionnelle.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "if pour le premier cas, else if pour les cas intermédiaires, else pour tout ce qui reste.",
+      "concept_tested": "structure_if_elseif_else_complete"
+    },
+    {
+      "id_temp": "js-conditions-009",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que va retourner l'expression !(5 > 3) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "true", "is_correct": false },
+        { "id": "b", "text": "false", "is_correct": true },
+        { "id": "c", "text": "5", "is_correct": false },
+        { "id": "d", "text": "Une erreur de syntaxe.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "5 > 3 est évalué en premier et donne true. L'opérateur ! (NON logique) inverse ensuite cette valeur : ! true devient false. Le ! agit toujours sur le résultat global de ce qui se trouve entre parenthèses juste après lui, donc ici sur le résultat de la comparaison, pas sur un seul des deux nombres.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse oublierait l'effet du !, qui inverse la valeur booléenne obtenue. Sans le !, le résultat serait effectivement true.",
+        "c": "! ne renvoie jamais un nombre, c'est un opérateur logique qui ne fonctionne qu'avec des booleans (ou des valeurs converties en boolean).",
+        "d": "La syntaxe !(condition) est parfaitement valide en JavaScript, c'est une façon standard d'inverser un résultat."
+      },
+      "memory_tip": "! inverse toujours le résultat final : true devient false, et inversement.",
+      "concept_tested": "operateur_non_logique_inversion"
+    },
+    {
+      "id_temp": "js-conditions-010",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le mot-clé permettant d'ajouter un cas alternatif testé uniquement si le premier if est faux.",
+      "code_snippet": "if (heure < 12) {\n  console.log(\"Bonjour\");\n} ___ {\n  console.log(\"Bonsoir\");\n}",
+      "choices": [
+        { "id": "a", "text": "else", "is_correct": true },
+        { "id": "b", "text": "elseif", "is_correct": false },
+        { "id": "c", "text": "then", "is_correct": false },
+        { "id": "d", "text": "default", "is_correct": false }
+      ],
+      "correct_answer_explanation": "else introduit le bloc qui s'exécute uniquement lorsque la condition du if précédent est fausse. Ici, si heure n'est pas inférieure à 12, le programme affiche \"Bonsoir\" à la place de \"Bonjour\". else ne prend jamais de condition entre parenthèses : il s'agit du cas par défaut, qui couvre tout ce que le if n'a pas couvert.",
+      "wrong_answer_explanations": {
+        "b": "elseif (en un seul mot) n'est pas une syntaxe JavaScript valide. La bonne syntaxe pour un cas intermédiaire est else if (en deux mots).",
+        "c": "then n'existe pas comme mot-clé de structure conditionnelle en JavaScript ; il apparaît dans un tout autre contexte, celui des promesses (.then()).",
+        "d": "default est un mot-clé utilisé dans une structure switch, pas dans un if/else classique."
+      },
+      "memory_tip": "if pour la condition, else pour tout ce qui n'a pas été couvert par le if.",
+      "concept_tested": "mot_cle_else"
+    },
+    {
+      "id_temp": "js-conditions-011",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : en JavaScript, la valeur 0 est considérée comme \"falsy\" (équivalente à false) dans une condition if.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. JavaScript convertit automatiquement certaines valeurs en false quand elles sont placées dans une condition, même si elles ne sont pas littéralement le boolean false. Ces valeurs « falsy » incluent 0, la chaîne vide \"\", null, undefined, et NaN. Toute autre valeur, y compris les nombres négatifs ou les chaînes non vides, est considérée comme « truthy » (équivalente à true).",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignore le mécanisme de conversion implicite de JavaScript. if (0) ne déclenchera jamais son bloc, exactement comme if (false)."
+      },
+      "memory_tip": "Falsy à retenir : 0, \"\", null, undefined, NaN. Tout le reste est truthy, y compris \"0\" (texte) et [] (tableau vide).",
+      "concept_tested": "valeurs_falsy_truthy"
+    },
+    {
+      "id_temp": "js-conditions-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "let connecte = false;\nlet estAdmin = true;\n\nif (connecte && estAdmin) {\n  console.log(\"Tableau de bord admin\");\n} else {\n  console.log(\"Accès refusé\");\n}",
+      "choices": [
+        { "id": "a", "text": "Tableau de bord admin", "is_correct": false },
+        { "id": "b", "text": "Accès refusé", "is_correct": true },
+        { "id": "c", "text": "true", "is_correct": false },
+        { "id": "d", "text": "Une erreur, car estAdmin est true.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'opérateur && exige que les deux conditions soient vraies. Ici, connecte vaut false, donc même si estAdmin vaut true, l'expression globale connecte && estAdmin est false. Le programme exécute donc le bloc else et affiche \"Accès refusé\". Il suffit qu'une seule condition soit fausse pour qu'un && rende tout le résultat faux.",
+      "wrong_answer_explanations": {
+        "a": "Ce message nécessiterait que les deux variables soient true simultanément, ce qui n'est pas le cas puisque connecte est false.",
+        "c": "console.log affiche le résultat d'une instruction explicite, pas la valeur d'une variable booléenne isolée comme true.",
+        "d": "Le code est syntaxiquement et logiquement correct, aucune erreur ne se produit ici."
+      },
+      "memory_tip": "Avec &&, une seule condition fausse suffit à rendre tout le bloc faux, peu importe l'autre valeur.",
+      "concept_tested": "evaluation_et_logique_avec_false"
+    },
+    {
+      "id_temp": "js-conditions-013",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque expression à sa valeur (true ou false).",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "10 > 5", "right": "true" },
+        { "left": "10 === \"10\"", "right": "false" },
+        { "left": "5 !== 5", "right": "false" },
+        { "left": "!(false)", "right": "true" }
+      ],
+      "correct_answer_explanation": "Chaque expression s'évalue en suivant les règles strictes de JavaScript. 10 > 5 est vrai numériquement. 10 === \"10\" est faux car les types diffèrent (number contre string), malgré une valeur visuellement identique. 5 !== 5 est faux car les deux valeurs sont identiques en tout point. !(false) inverse false en true. S'entraîner à évaluer ces expressions mentalement est essentiel pour déboguer des conditions.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Évalue toujours de l'intérieur vers l'extérieur : d'abord la comparaison, puis l'opérateur logique éventuel.",
+      "concept_tested": "evaluation_expressions_booleennes"
+    },
+    {
+      "id_temp": "js-conditions-014",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette structure ne fonctionne pas comme prévu : le message \"Stock faible\" ne s'affiche jamais, même quand stock vaut 3. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: let stock = 3;\n2: \n3: if (stock > 0 && stock < 5) {\n4:   console.log(\"Stock faible\")\n5: } else if (stock = 0) {\n6:   console.log(\"Rupture de stock\");\n7: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": true }
+      ],
+      "correct_answer_explanation": "En réalité, avec stock = 3, la condition de la ligne 3 (stock > 0 && stock < 5) est vraie, donc \"Stock faible\" devrait s'afficher correctement. Mais la ligne 5 contient une erreur indépendante : stock = 0 est une assignation (un seul égal) et non une comparaison. Si jamais le else if était atteint pour une autre valeur de stock, cette ligne réassignerait silencieusement stock à 0 et évaluerait la condition comme fausse, ce qui casse la logique attendue pour les futurs appels de cette fonction si stock est réutilisé ensuite. Il fallait écrire stock === 0.",
+      "wrong_answer_explanations": {
+        "a": "let stock = 3; est une déclaration initiale correcte, l'utilisation du signe égal y est appropriée.",
+        "b": "La condition de la ligne 3 est correctement écrite avec une comparaison stricte et un opérateur && bien employé.",
+        "c": "console.log(\"Stock faible\") est valide, même sans point-virgule final (JavaScript tolère son absence dans la majorité des cas grâce à l'insertion automatique de point-virgule)."
+      },
+      "memory_tip": "Toujours utiliser === dans un if, jamais un simple =, même dans un else if.",
+      "concept_tested": "confusion_assignation_dans_else_if"
+    },
+    {
+      "id_temp": "js-conditions-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi recommande-t-on d'utiliser === plutôt que == dans la majorité des comparaisons en JavaScript ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que == n'existe plus dans les versions récentes de JavaScript.", "is_correct": false },
+        { "id": "b", "text": "Parce que == convertit automatiquement les types avant de comparer, ce qui peut produire des résultats inattendus.", "is_correct": true },
+        { "id": "c", "text": "Parce que === est plus rapide à l'exécution que ==.", "is_correct": false },
+        { "id": "d", "text": "Parce que == ne fonctionne qu'avec des nombres.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'opérateur == effectue une conversion de type avant de comparer les deux valeurs, ce qui peut donner des résultats surprenants : par exemple, 0 == \"\" renvoie true, alors que les deux valeurs semblent très différentes. === évite ce piège en exigeant que le type soit identique en plus de la valeur, ce qui rend le comportement du code beaucoup plus prévisible et facile à déboguer.",
+      "wrong_answer_explanations": {
+        "a": "== est toujours présent et utilisable en JavaScript moderne, il n'a pas été supprimé. Il est seulement déconseillé en pratique.",
+        "c": "La différence de performance entre == et === est négligeable dans la quasi-totalité des cas réels ; ce n'est pas la raison de la recommandation.",
+        "d": "== fonctionne avec tous les types de valeurs (nombres, chaînes, booleans), pas seulement les nombres."
+      },
+      "memory_tip": "== compare après conversion (imprévisible), === compare sans conversion (fiable). Toujours préférer ===.",
+      "concept_tested": "raison_preference_egalite_stricte"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Condition",
+      "short_definition": "Expression qui s'évalue en true ou false et détermine quel bloc de code s'exécute.",
+      "concrete_example": "if (age >= 18) exécute son bloc uniquement si age est supérieur ou égal à 18."
+    },
+    {
+      "term": "Opérateur logique",
+      "short_definition": "Symbole qui combine ou inverse des valeurs booléennes (&&, ||, !).",
+      "concrete_example": "estConnecte && estAdmin est vrai seulement si les deux variables valent true."
+    },
+    {
+      "term": "Valeur falsy",
+      "short_definition": "Valeur considérée comme équivalente à false dans une condition, sans être littéralement false.",
+      "concrete_example": "0, \"\", null, undefined et NaN sont tous des valeurs falsy."
+    },
+    {
+      "term": "Valeur truthy",
+      "short_definition": "Valeur considérée comme équivalente à true dans une condition, sans être littéralement true.",
+      "concrete_example": "Une chaîne non vide comme \"bonjour\" ou un nombre non nul comme 5 sont truthy."
+    },
+    {
+      "term": "else if",
+      "short_definition": "Bloc conditionnel intermédiaire testé uniquement si le if précédent était faux.",
+      "concrete_example": "if (note >= 16) { ... } else if (note >= 10) { ... } teste un second seuil si le premier échoue."
+    },
+    {
+      "term": "Assignation",
+      "short_definition": "Opération qui attribue une valeur à une variable, réalisée avec le signe =.",
+      "concrete_example": "let x = 5; assigne la valeur 5 à la variable x."
+    },
+    {
+      "term": "Comparaison",
+      "short_definition": "Opération qui évalue la relation entre deux valeurs et renvoie un boolean.",
+      "concrete_example": "x === 5 compare x à 5 et renvoie true ou false, sans modifier x."
+    }
+  ]
+}

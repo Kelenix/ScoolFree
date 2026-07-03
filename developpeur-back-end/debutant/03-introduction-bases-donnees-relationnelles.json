@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "debutant",
+  "module": "Introduction aux bases de données relationnelles",
+  "lesson": {
+    "title": "Organiser des données en tables reliées entre elles",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une base de données relationnelle organise les données en tables, chacune ressemblant à un tableau : les colonnes définissent le type d'information stockée (nom, email, âge), et chaque ligne représente une entrée individuelle, comme un utilisateur précis."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Ce qui distingue une base relationnelle d'un simple tableur, c'est la capacité à relier plusieurs tables entre elles, par exemple pour associer chaque commande à l'utilisateur qui l'a passée, sans dupliquer les informations de cet utilisateur dans chaque commande."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Une table ressemble à une fiche de contact standardisée dans un classeur : chaque fiche (ligne) suit le même modèle (les mêmes colonnes : nom, téléphone, email), et un identifiant unique sur chaque fiche permet de la retrouver et de la relier à d'autres classeurs sans confusion."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "La clé primaire est une colonne (ou un ensemble de colonnes) dont la valeur identifie de façon unique chaque ligne d'une table, un peu comme un numéro de sécurité sociale identifie une personne de façon unique dans un registre."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "bdd-relationnelle-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Comment une base de données relationnelle organise-t-elle fondamentalement ses données ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "En tables composées de lignes et de colonnes, avec la possibilité de relier plusieurs tables entre elles.", "is_correct": true },
+        { "id": "b", "text": "En un seul et unique gros fichier texte contenant toutes les informations pêle-mêle.", "is_correct": false },
+        { "id": "c", "text": "Exclusivement sous forme d'images stockant les données de façon visuelle.", "is_correct": false },
+        { "id": "d", "text": "En pages web individuelles, une par enregistrement stocké.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une base de données relationnelle structure les données en tables, chacune dédiée à un type d'entité (utilisateurs, commandes, produits). Chaque table est composée de colonnes (définissant le type d'information, comme le nom ou l'email) et de lignes (chaque ligne représentant une entrée individuelle, comme un utilisateur précis). La possibilité de relier ces tables entre elles, via des clés, est ce qui distingue fondamentalement ce modèle d'un simple tableur isolé.",
+      "wrong_answer_explanations": {
+        "b": "Un fichier texte unique sans structure ni organisation en colonnes rendrait très difficile la recherche, la mise à jour, et la mise en relation fiable des données ; ce n'est pas le modèle relationnel.",
+        "c": "Les bases de données relationnelles stockent des données structurées (texte, nombres, dates), pas des images représentant visuellement l'information.",
+        "d": "Une base de données relationnelle ne génère aucune page web ; elle stocke des données brutes structurées, que d'autres programmes (comme un serveur back-end) viendront ensuite interroger et présenter."
+      },
+      "memory_tip": "Une base relationnelle organise les données en tables reliées entre elles, pas en un simple tas de données isolées.",
+      "concept_tested": "definition_base_donnees_relationnelle"
+    },
+    {
+      "id_temp": "bdd-relationnelle-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : dans une table d'une base de données relationnelle, chaque ligne représente une entrée individuelle et distincte, comme un utilisateur précis parmi tous les utilisateurs enregistrés.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Dans une table 'utilisateurs', chaque ligne correspond à un utilisateur précis, avec ses propres valeurs pour chaque colonne définie (son nom, son email, sa date d'inscription). Deux lignes différentes représentent donc toujours deux entrées distinctes, même si certaines de leurs valeurs peuvent se ressembler (deux utilisateurs peuvent partager le même prénom, mais ils restent deux lignes séparées).",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le principe fondamental d'organisation d'une table relationnelle, où chaque ligne représente précisément une entrée individuelle distincte des autres."
+      },
+      "memory_tip": "Une ligne de table = une entrée individuelle distincte ; une colonne = un type d'information partagé par toutes les lignes.",
+      "concept_tested": "ligne_table_entree_individuelle"
+    },
+    {
+      "id_temp": "bdd-relationnelle-003",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque terme du vocabulaire des bases de données relationnelles à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Table", "right": "Ensemble structuré de données dédié à un type d'entité, comme les utilisateurs" },
+        { "left": "Ligne (enregistrement)", "right": "Une entrée individuelle et distincte au sein d'une table" },
+        { "left": "Colonne (champ)", "right": "Un type d'information partagé par toutes les lignes d'une table" },
+        { "left": "Clé primaire", "right": "Colonne dont la valeur identifie de façon unique chaque ligne d'une table" }
+      ],
+      "correct_answer_explanation": "Ces quatre notions constituent le vocabulaire fondamental de toute base de données relationnelle. Une table regroupe les données d'un même type d'entité. Chaque ligne de cette table représente une entrée précise. Chaque colonne définit un type d'information commun à toutes les lignes. Et la clé primaire garantit qu'aucune ligne ne peut être confondue avec une autre, même si certaines de leurs valeurs se ressemblent par ailleurs.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Table, ligne, colonne, clé primaire : le vocabulaire de base pour décrire n'importe quelle structure relationnelle.",
+      "concept_tested": "vocabulaire_base_relationnel"
+    },
+    {
+      "id_temp": "bdd-relationnelle-004",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le terme désignant la colonne dont la valeur identifie de façon unique chaque ligne d'une table.",
+      "code_snippet": "La clé ___ garantit qu'aucune ligne d'une table ne peut être confondue avec une autre.",
+      "choices": [
+        { "id": "a", "text": "étrangère", "is_correct": false },
+        { "id": "b", "text": "primaire", "is_correct": true },
+        { "id": "c", "text": "secondaire", "is_correct": false },
+        { "id": "d", "text": "temporaire", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La clé primaire est la colonne (ou l'ensemble de colonnes) dont chaque valeur est unique au sein d'une table, garantissant qu'aucune ligne ne peut être confondue avec une autre. C'est souvent un identifiant numérique auto-généré (comme un id incrémenté automatiquement à chaque nouvelle ligne), mais cela peut aussi être une autre valeur naturellement unique, comme un email dans certains contextes.",
+      "wrong_answer_explanations": {
+        "a": "Une clé étrangère est une colonne qui référence la clé primaire d'une autre table, établissant une relation entre deux tables, mais elle n'a pas vocation à être unique dans la table qui la contient.",
+        "c": "'Clé secondaire' n'est pas un terme standard du vocabulaire des bases de données relationnelles.",
+        "d": "'Clé temporaire' n'est pas un terme standard du vocabulaire des bases de données relationnelles ; les clés primaires sont conçues pour rester stables et permanentes, pas temporaires."
+      },
+      "memory_tip": "La clé primaire identifie chaque ligne de façon unique et permanente au sein de sa table.",
+      "concept_tested": "definition_cle_primaire"
+    },
+    {
+      "id_temp": "bdd-relationnelle-005",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Avec cette table 'utilisateurs', quelle valeur identifie de façon unique la ligne correspondant à l'utilisateur nommé Alex ?",
+      "code_snippet": "id | nom  | email\n1  | Alex | alex@exemple.com\n2  | Sam  | sam@exemple.com\n3  | Alex | alex2@exemple.com",
+      "choices": [
+        { "id": "a", "text": "Le nom 'Alex', car il apparaît deux fois dans la table et suffit donc à l'identifier.", "is_correct": false },
+        { "id": "b", "text": "L'email, car il est toujours identique pour tous les utilisateurs partageant le même nom.", "is_correct": false },
+        { "id": "c", "text": "La valeur de la colonne id (1 ou 3, selon la ligne concernée), car c'est la clé primaire de cette table, unique pour chaque ligne.", "is_correct": true },
+        { "id": "d", "text": "Aucune colonne ne permet d'identifier une ligne précise dans cette table.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le nom 'Alex' apparaît sur deux lignes différentes (id 1 et id 3), ce qui prouve que la colonne nom ne peut pas servir de clé primaire ici, puisqu'elle n'est pas unique. En revanche, la colonne id, avec ses valeurs 1, 2 et 3, est unique pour chaque ligne : c'est elle qui joue le rôle de clé primaire dans cette table, permettant de distinguer sans ambiguïté les deux utilisateurs nommés Alex.",
+      "wrong_answer_explanations": {
+        "a": "Le nom 'Alex' apparaît justement sur deux lignes différentes dans cette table, ce qui prouve qu'il ne peut pas servir à identifier une ligne précise et unique.",
+        "b": "Les emails sont différents (alex@exemple.com et alex2@exemple.com) même pour les deux utilisateurs nommés Alex ; ils ne sont donc jamais garantis identiques simplement parce que le nom se ressemble.",
+        "d": "La colonne id fournit précisément une valeur unique par ligne, permettant d'identifier n'importe quelle ligne de cette table sans ambiguïté."
+      },
+      "memory_tip": "La clé primaire (souvent une colonne id) reste toujours unique, même quand d'autres colonnes se répètent entre plusieurs lignes.",
+      "concept_tested": "identification_ligne_via_cle_primaire"
+    },
+    {
+      "id_temp": "bdd-relationnelle-006",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "À quoi sert une clé étrangère dans une base de données relationnelle ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle chiffre automatiquement toutes les données sensibles de la table qui la contient.", "is_correct": false },
+        { "id": "b", "text": "Elle supprime automatiquement les lignes en double d'une table.", "is_correct": false },
+        { "id": "c", "text": "Elle empêche définitivement toute modification des données d'une table.", "is_correct": false },
+        { "id": "d", "text": "Elle établit une relation entre deux tables, en référençant dans l'une la clé primaire d'une ligne existante dans l'autre.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une clé étrangère est une colonne dont la valeur correspond à la clé primaire d'une ligne existante dans une autre table, créant ainsi un lien explicite entre les deux. Par exemple, une table 'commandes' pourrait contenir une colonne utilisateur_id, faisant référence à l'id d'un utilisateur précis dans la table 'utilisateurs', permettant de savoir précisément quel utilisateur a passé chaque commande, sans dupliquer toutes ses informations dans la table des commandes.",
+      "wrong_answer_explanations": {
+        "a": "Une clé étrangère n'a aucun rapport avec le chiffrement des données ; elle sert uniquement à établir une relation logique entre deux tables.",
+        "b": "Une clé étrangère n'effectue aucune suppression automatique ; elle établit simplement une référence entre des lignes de tables différentes.",
+        "c": "Une clé étrangère n'empêche pas les modifications ; elle peut au contraire imposer certaines contraintes (comme interdire de référencer une ligne qui n'existe pas), sans bloquer toute modification légitime des données."
+      },
+      "memory_tip": "Une clé étrangère relie une ligne d'une table à une ligne précise d'une autre table, via sa clé primaire.",
+      "concept_tested": "role_cle_etrangere"
+    },
+    {
+      "id_temp": "bdd-relationnelle-007",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Cette table 'utilisateurs' viole le principe de clé primaire unique. Quelle ligne pose problème ?",
+      "code_snippet": "1: id | nom     | email\n2: 1  | Camille | camille@exemple.com\n3: 2  | Robin   | robin@exemple.com\n4: 2  | Morgan  | morgan@exemple.com",
+      "choices": [
+        { "id": "a", "text": "Ligne 4 : la valeur d'id (2) est identique à celle déjà utilisée en ligne 3, violant l'unicité attendue de la clé primaire.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La colonne id est censée être la clé primaire de cette table, donc chaque valeur doit être strictement unique. Or la ligne 4 réutilise la valeur 2 pour id, déjà attribuée à la ligne 3 (Robin), ce qui rend impossible de distinguer sans ambiguïté les utilisateurs Robin et Morgan à partir de cette colonne. Une base de données relationnelle bien configurée empêcherait techniquement cette duplication grâce à une contrainte d'unicité sur la clé primaire.",
+      "wrong_answer_explanations": {
+        "b": "La ligne 2 utilise la valeur d'id 1, qui n'est utilisée nulle part ailleurs dans cette table ; elle respecte donc l'unicité attendue.",
+        "c": "La ligne 3 utilise la valeur d'id 2 pour la première fois dans cette table ; le problème vient de sa réutilisation à la ligne suivante, pas de cette ligne elle-même.",
+        "d": "La ligne 1 est simplement l'en-tête des colonnes, sans donnée réelle ; elle ne peut pas violer une contrainte d'unicité."
+      },
+      "memory_tip": "Une clé primaire doit toujours avoir une valeur strictement unique sur chaque ligne d'une même table.",
+      "concept_tested": "violation_unicite_cle_primaire"
+    },
+    {
+      "id_temp": "bdd-relationnelle-008",
+      "format": "drag_drop",
+      "difficulty": "facile",
+      "question_text": "Remets dans l'ordre les étapes logiques de conception d'un schéma relationnel simple pour un système de commandes.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Identifier les entités principales du système (utilisateurs, commandes, produits)." },
+        { "id": "b", "text": "Définir les colonnes pertinentes pour chaque entité (comme nom et email pour un utilisateur)." },
+        { "id": "c", "text": "Attribuer une clé primaire unique à chaque table." },
+        { "id": "d", "text": "Ajouter des clés étrangères pour relier les tables entre elles (comme utilisateur_id dans la table commandes)." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Concevoir un schéma relationnel suit généralement cette progression logique : on identifie d'abord les entités principales du système à modéliser, on définit ensuite les colonnes pertinentes pour décrire chacune de ces entités, on attribue à chaque table une clé primaire garantissant l'unicité de ses lignes, puis on relie enfin les tables entre elles grâce à des clés étrangères, exprimant les relations réelles entre les entités (comme le fait qu'une commande appartienne à un utilisateur précis).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Identifier les entités, définir leurs colonnes, attribuer des clés primaires, puis relier les tables avec des clés étrangères.",
+      "concept_tested": "etapes_conception_schema_relationnel"
+    },
+    {
+      "id_temp": "bdd-relationnelle-009",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : dans une base de données relationnelle strictement typée, une même colonne peut librement contenir des valeurs de types complètement différents d'une ligne à l'autre (un texte sur une ligne, un nombre sur une autre).",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Dans une base de données relationnelle, chaque colonne est définie avec un type précis (texte, nombre entier, date, etc.) lors de la création de la table, et toutes les valeurs de cette colonne, pour toutes les lignes, doivent respecter ce même type. Cette contrainte garantit la cohérence des données et permet des opérations fiables (comme trier ou additionner une colonne numérique), contrairement à un tableur classique qui autorise souvent des types mélangés dans une même colonne sans contrainte stricte.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignorerait l'une des garanties fondamentales d'une base de données relationnelle bien conçue, où chaque colonne impose un type de données cohérent pour toutes ses valeurs."
+      },
+      "memory_tip": "Chaque colonne d'une table relationnelle impose un type unique et cohérent pour toutes ses valeurs.",
+      "concept_tested": "typage_strict_colonne_relationnelle"
+    },
+    {
+      "id_temp": "bdd-relationnelle-010",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le terme désignant l'ensemble structuré des tables et des relations qui les lient au sein d'une base de données.",
+      "code_snippet": "Le ___ d'une base de données décrit l'ensemble de ses tables, colonnes et relations.",
+      "choices": [
+        { "id": "a", "text": "cache", "is_correct": false },
+        { "id": "b", "text": "schéma", "is_correct": true },
+        { "id": "c", "text": "cookie", "is_correct": false },
+        { "id": "d", "text": "serveur", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le schéma d'une base de données relationnelle décrit sa structure complète : quelles tables existent, quelles colonnes chacune contient, quels types de données sont attendus, et comment les tables sont reliées entre elles via des clés primaires et étrangères. C'est un peu le plan d'architecte de la base de données, défini avant même d'y insérer la moindre donnée réelle.",
+      "wrong_answer_explanations": {
+        "a": "Un cache est un mécanisme de stockage temporaire de données pour accélérer des accès répétés, sans rapport avec la structure organisationnelle d'une base de données.",
+        "c": "Un cookie est une donnée stockée côté navigateur pour un site web, sans rapport avec la structure d'une base de données.",
+        "d": "Un serveur est la machine ou le programme qui héberge et fait tourner la base de données, mais ce n'est pas le terme désignant sa structure organisationnelle."
+      },
+      "memory_tip": "Le schéma décrit la structure d'une base de données : ses tables, colonnes, types et relations.",
+      "concept_tested": "definition_schema_base_donnees"
+    },
+    {
+      "id_temp": "bdd-relationnelle-011",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la principale différence entre une clé primaire et une clé étrangère ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il n'existe aucune différence ; ce sont deux noms différents pour désigner exactement la même notion.", "is_correct": false },
+        { "id": "b", "text": "Une clé étrangère doit toujours contenir uniquement du texte, alors qu'une clé primaire doit toujours être un nombre.", "is_correct": false },
+        { "id": "c", "text": "La clé primaire identifie de façon unique chaque ligne au sein de sa propre table, alors que la clé étrangère référence la clé primaire d'une ligne dans une autre table (ou parfois la même table).", "is_correct": true },
+        { "id": "d", "text": "Une clé étrangère ne peut exister que dans une base de données ne contenant qu'une seule table.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La clé primaire garantit l'unicité de chaque ligne au sein de sa propre table (aucune valeur ne peut s'y répéter). La clé étrangère, elle, vit dans une table et pointe vers la clé primaire d'une ligne d'une autre table (ou parfois de la même table, dans des relations plus complexes), établissant ainsi un lien logique entre deux enregistrements. Une même colonne ne peut donc pas jouer les deux rôles à la fois pour la même relation : l'une identifie, l'autre relie.",
+      "wrong_answer_explanations": {
+        "a": "Ces deux notions ont des rôles fondamentalement différents : l'une garantit l'unicité au sein d'une table, l'autre établit une relation entre deux tables distinctes.",
+        "b": "Ni la clé primaire ni la clé étrangère ne sont limitées à un type de données précis (texte ou nombre) ; leur type dépend simplement de celui de la colonne qu'elles utilisent, souvent un identifiant numérique par convention, mais pas obligatoirement.",
+        "d": "Une clé étrangère n'a de sens que s'il existe au moins deux tables à relier entre elles ; elle est même impossible à définir utilement dans une base ne contenant qu'une seule table."
+      },
+      "memory_tip": "La clé primaire identifie une ligne dans sa table ; la clé étrangère relie cette ligne à une autre table.",
+      "concept_tested": "difference_cle_primaire_etrangere"
+    },
+    {
+      "id_temp": "bdd-relationnelle-012",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Avec ces deux tables reliées, combien de commandes ont été passées par l'utilisateur ayant l'id 1 ?",
+      "code_snippet": "Table utilisateurs :\nid | nom\n1  | Dani\n2  | Sacha\n\nTable commandes :\nid | utilisateur_id | produit\n1  | 1              | Clavier\n2  | 2              | Souris\n3  | 1              | Écran",
+      "choices": [
+        { "id": "a", "text": "Une seule commande, car un utilisateur ne peut passer qu'une seule commande dans un système relationnel.", "is_correct": false },
+        { "id": "b", "text": "Aucune commande, car aucune colonne ne relie directement les deux tables.", "is_correct": false },
+        { "id": "c", "text": "Trois commandes, le nombre total de lignes dans la table commandes, sans distinction d'utilisateur.", "is_correct": false },
+        { "id": "d", "text": "Deux commandes (id 1 et id 3), identifiées en filtrant les lignes de la table commandes dont utilisateur_id vaut 1.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La colonne utilisateur_id dans la table commandes est une clé étrangère qui référence l'id de la table utilisateurs. En cherchant les lignes de commandes où utilisateur_id vaut 1 (celui de Dani), on trouve deux lignes correspondantes : la commande id 1 (Clavier) et la commande id 3 (Écran). Cette relation permet de répondre à des questions comme 'quelles commandes appartiennent à quel utilisateur' sans avoir à dupliquer les informations de l'utilisateur dans chaque ligne de commande.",
+      "wrong_answer_explanations": {
+        "a": "Un utilisateur peut tout à fait passer plusieurs commandes différentes ; une relation entre une table utilisateurs et une table commandes est même généralement conçue précisément pour permettre cela (relation 'un vers plusieurs').",
+        "b": "La colonne utilisateur_id de la table commandes relie explicitement chaque commande à un utilisateur précis via son id, ce qui constitue justement le lien recherché entre les deux tables.",
+        "c": "Le nombre total de lignes de la table commandes (trois) inclut aussi la commande de l'utilisateur Sacha (id 2) ; il faut filtrer précisément par utilisateur_id égal à 1 pour ne compter que les commandes de Dani."
+      },
+      "memory_tip": "Une clé étrangère permet de filtrer les lignes d'une table selon leur appartenance à une ligne précise d'une autre table.",
+      "concept_tested": "filtrage_relation_cle_etrangere"
+    },
+    {
+      "id_temp": "bdd-relationnelle-013",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Cette table 'commandes' référence un utilisateur qui n'existe pas dans la table 'utilisateurs'. Quelle ligne pose problème ?",
+      "code_snippet": "1: Table utilisateurs :\n2: id | nom\n3: 1  | Iris\n4: 2  | Noa\n5:\n6: Table commandes :\n7: id | utilisateur_id | produit\n8: 1  | 1              | Casque\n9: 2  | 3              | Tapis de souris",
+      "choices": [
+        { "id": "a", "text": "Ligne 8", "is_correct": false },
+        { "id": "b", "text": "Ligne 9 : utilisateur_id vaut 3, une valeur qui ne correspond à aucun id existant dans la table utilisateurs, rendant cette relation invalide.", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La table utilisateurs ne contient que deux lignes, avec les id 1 (Iris) et 2 (Noa). La ligne 9 de la table commandes référence utilisateur_id = 3, une valeur qui ne correspond à aucune ligne existante dans la table utilisateurs. Une base de données relationnelle bien configurée, avec une contrainte de clé étrangère active, empêcherait normalement l'insertion d'une telle ligne invalide, précisément pour garantir que toute référence pointe vers une donnée réellement existante.",
+      "wrong_answer_explanations": {
+        "a": "La ligne 8 référence utilisateur_id = 1, qui correspond bien à l'utilisateur Iris existant dans la table utilisateurs ; cette relation est valide.",
+        "c": "La ligne 3 définit correctement l'utilisateur Iris avec l'id 1, sans aucun problème.",
+        "d": "La ligne 4 définit correctement l'utilisateur Noa avec l'id 2, sans aucun problème."
+      },
+      "memory_tip": "Une clé étrangère doit toujours référencer une valeur qui existe réellement dans la table ciblée.",
+      "concept_tested": "violation_reference_cle_etrangere"
+    },
+    {
+      "id_temp": "bdd-relationnelle-014",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque type de contrainte ou d'élément de base de données à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Clé primaire", "right": "Identifie de façon unique chaque ligne d'une table" },
+        { "left": "Clé étrangère", "right": "Référence la clé primaire d'une ligne dans une autre table" },
+        { "left": "Contrainte d'unicité", "right": "Garantit qu'une colonne ne contient jamais deux fois la même valeur" },
+        { "left": "Index", "right": "Structure accélérant la recherche de lignes selon une colonne précise" }
+      ],
+      "correct_answer_explanation": "Ces quatre notions sont complémentaires dans la conception d'un schéma relationnel fiable et performant. La clé primaire garantit l'unicité au sein d'une table. La clé étrangère établit une relation valide entre deux tables. Une contrainte d'unicité peut s'appliquer à d'autres colonnes que la clé primaire, comme un email qui ne doit jamais être dupliqué. Et un index, sujet qui sera approfondi dans un module ultérieur du niveau avancé, accélère les recherches sur une colonne fréquemment interrogée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Clé primaire identifie, clé étrangère relie, contrainte d'unicité empêche les doublons, index accélère la recherche.",
+      "concept_tested": "notions_contraintes_base_relationnelle"
+    },
+    {
+      "id_temp": "bdd-relationnelle-015",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi préfère-t-on souvent une base de données relationnelle à un simple fichier tableur pour gérer les données d'une application avec de nombreux utilisateurs ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une base de données relationnelle permet de gérer efficacement les relations entre différents types de données, d'imposer des contraintes de cohérence, et de gérer un grand volume d'accès simultanés de façon fiable.", "is_correct": true },
+        { "id": "b", "text": "Un tableur est techniquement incapable de stocker plus de dix lignes de données.", "is_correct": false },
+        { "id": "c", "text": "Un tableur ne permet techniquement d'afficher aucune donnée sous forme de colonnes.", "is_correct": false },
+        { "id": "d", "text": "Une base de données relationnelle élimine complètement le besoin d'écrire du code back-end pour une application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une base de données relationnelle est conçue pour gérer efficacement des relations complexes entre différents types de données (utilisateurs, commandes, produits), imposer des contraintes garantissant la cohérence des données (comme l'unicité d'une clé primaire ou l'existence réelle d'une clé étrangère référencée), et gérer un grand nombre d'accès simultanés de façon fiable, sans corruption ni conflit, ce qu'un simple fichier tableur ne peut pas garantir à grande échelle, notamment lorsque plusieurs utilisateurs ou processus tentent de lire et modifier les mêmes données en même temps.",
+      "wrong_answer_explanations": {
+        "b": "Un tableur classique peut techniquement contenir des milliers, voire des millions de lignes ; la limitation n'est pas là, elle concerne plutôt la gestion des relations, des contraintes, et des accès concurrents à grande échelle.",
+        "c": "Un tableur affiche naturellement ses données sous forme de colonnes ; ce n'est pas une limitation technique de ce format, la vraie différence porte sur les relations et les contraintes de cohérence.",
+        "d": "Une base de données stocke et organise les données, mais ne remplace en rien le besoin d'un code back-end pour appliquer la logique métier, interroger la base, et exposer les résultats à une application cliente."
+      },
+      "memory_tip": "Une base relationnelle gère les relations entre données, impose des contraintes de cohérence, et supporte des accès simultanés fiables.",
+      "concept_tested": "avantage_base_relationnelle_vs_tableur"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Table",
+      "short_definition": "Ensemble structuré de données dédié à un type d'entité, organisé en lignes et colonnes.",
+      "concrete_example": "La table utilisateurs stocke une ligne par utilisateur enregistré."
+    },
+    {
+      "term": "Clé primaire",
+      "short_definition": "Colonne dont la valeur identifie de façon unique chaque ligne d'une table.",
+      "concrete_example": "La colonne id, incrémentée automatiquement, sert souvent de clé primaire."
+    },
+    {
+      "term": "Clé étrangère",
+      "short_definition": "Colonne référençant la clé primaire d'une ligne existante dans une autre table.",
+      "concrete_example": "utilisateur_id dans la table commandes référence l'id de la table utilisateurs."
+    },
+    {
+      "term": "Schéma",
+      "short_definition": "Structure complète d'une base de données : ses tables, colonnes, types et relations.",
+      "concrete_example": "Le schéma décrit que la table commandes est reliée à la table utilisateurs."
+    },
+    {
+      "term": "Contrainte d'unicité",
+      "short_definition": "Règle garantissant qu'une colonne ne contient jamais deux fois la même valeur.",
+      "concrete_example": "Une contrainte d'unicité sur la colonne email empêche deux comptes avec le même email."
+    }
+  ]
+}

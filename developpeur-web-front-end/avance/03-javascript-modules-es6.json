@@ -1,0 +1,365 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "JavaScript — Modules ES6",
+  "lesson": {
+    "title": "Organiser le code en fichiers séparés",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un module est un fichier JavaScript qui peut exposer certaines de ses variables ou fonctions à d'autres fichiers, grâce au mot-clé export, et en importer d'autres depuis ailleurs, grâce au mot-clé import. Cela permet de découper un gros projet en petits fichiers organisés par responsabilité."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Il existe deux types d'export : l'export nommé (export const x = ...), qui peut être répété plusieurs fois dans un même fichier, et l'export par défaut (export default ...), limité à un seul par fichier, généralement utilisé pour l'élément principal exporté."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Un module fonctionne comme un magasin avec sa propre réserve privée. export, c'est mettre certains produits en vitrine, accessibles aux autres magasins. Tout ce qui n'est pas exporté reste dans la réserve, invisible et inaccessible de l'extérieur, exactement comme une variable non exportée reste locale au fichier."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un export nommé s'importe avec des accolades et doit reprendre exactement le même nom (sauf renommage explicite avec as) : import { fonction } from \"./fichier.js\". Un export par défaut s'importe sans accolades et peut recevoir n'importe quel nom au moment de l'import : import maFonction from \"./fichier.js\"."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-modules-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la principale différence entre un export nommé et un export par défaut ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un fichier peut avoir plusieurs exports nommés, mais un seul export par défaut.", "is_correct": true },
+        { "id": "b", "text": "L'export par défaut ne peut exporter que des nombres.", "is_correct": false },
+        { "id": "c", "text": "L'export nommé ne fonctionne qu'avec des fonctions, jamais des variables.", "is_correct": false },
+        { "id": "d", "text": "Il n'y a aucune différence, ce sont deux syntaxes équivalentes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un fichier peut contenir autant d'exports nommés que nécessaire (export const a, export function b, etc.), chacun devant avoir un nom unique dans ce fichier. En revanche, un seul export default est autorisé par fichier, car il représente la valeur « principale » de ce module. Cette règle structure la façon dont on organise le contenu exporté d'un fichier.",
+      "wrong_answer_explanations": {
+        "b": "L'export par défaut peut exporter n'importe quel type de valeur : une fonction, une classe, un objet, un nombre, une chaîne, sans restriction de type.",
+        "c": "Un export nommé peut tout aussi bien exporter une variable, une constante, une fonction ou une classe ; il n'est pas limité aux fonctions.",
+        "d": "Les deux syntaxes ont des règles et des comportements d'import différents ; elles ne sont pas interchangeables sans conséquence."
+      },
+      "memory_tip": "Plusieurs exports nommés possibles, mais un seul export par défaut maximum par fichier.",
+      "concept_tested": "difference_export_nomme_vs_defaut"
+    },
+    {
+      "id_temp": "js-modules-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète l'export pour que cette fonction soit exportée comme export par défaut du fichier.",
+      "code_snippet": "export ___ function calculerTotal(prix, quantite) {\n  return prix * quantite;\n}",
+      "choices": [
+        { "id": "a", "text": "default", "is_correct": true },
+        { "id": "b", "text": "main", "is_correct": false },
+        { "id": "c", "text": "primary", "is_correct": false },
+        { "id": "d", "text": "*", "is_correct": false }
+      ],
+      "correct_answer_explanation": "export default désigne l'exportation principale d'un module. Un fichier ne peut avoir qu'un seul export default, ce qui en fait la valeur « attendue » quand on importe ce module sans utiliser d'accolades. C'est souvent utilisé pour exporter la fonction ou la classe centrale d'un fichier dédié à une seule responsabilité.",
+      "wrong_answer_explanations": {
+        "b": "main n'est pas un mot-clé reconnu par la syntaxe des modules ES6 pour désigner un export par défaut.",
+        "c": "primary n'existe pas non plus comme mot-clé JavaScript pour ce rôle.",
+        "d": "L'astérisque * est utilisé dans la syntaxe d'import (import * as nom), pas dans la déclaration d'un export par défaut."
+      },
+      "memory_tip": "export default = LA valeur principale exportée par ce fichier, une seule par fichier maximum.",
+      "concept_tested": "syntaxe_export_default"
+    },
+    {
+      "id_temp": "js-modules-003",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : un même fichier JavaScript peut contenir à la fois plusieurs exports nommés et un export par défaut.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Un fichier peut tout à fait combiner un export default (pour l'élément principal) avec plusieurs export nommés (pour des éléments secondaires ou complémentaires). Par exemple, un fichier peut exporter par défaut un composant principal, tout en exportant nommément quelques fonctions utilitaires liées à ce composant.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse imposerait une restriction qui n'existe pas réellement dans les modules ES6 ; les deux types d'export cohabitent très bien dans un même fichier."
+      },
+      "memory_tip": "Un fichier peut avoir jusqu'à un export default, plus autant d'exports nommés que nécessaire, sans conflit entre eux.",
+      "concept_tested": "combinaison_export_nomme_et_defaut"
+    },
+    {
+      "id_temp": "js-modules-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "L'import échoue avec une erreur indiquant que \"calculTVA\" n'est pas exporté. Sur quelle ligne se trouve la cause du problème, sachant que le fichier utils.js contient export function calculerTVA(montant) { ... } ?",
+      "code_snippet": "1: import { calculTVA } from \"./utils.js\";\n2: \n3: const resultat = calculTVA(100);\n4: console.log(resultat);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": true },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Aucune, le problème vient uniquement du fichier utils.js.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 1 importe calculTVA, mais le fichier utils.js exporte en réalité une fonction nommée calculerTVA (avec un « er » supplémentaire). Pour un export nommé, le nom utilisé à l'import doit correspondre exactement au nom utilisé à l'export (à l'orthographe près), sauf si on utilise explicitement un renommage avec as. Cette différence de frappe empêche JavaScript de retrouver l'élément demandé dans le module importé.",
+      "wrong_answer_explanations": {
+        "b": "L'appel calculTVA(100) serait correct si l'import fonctionnait, mais il échoue en amont à cause du nom mal orthographié dans l'import lui-même.",
+        "c": "console.log(resultat) est une instruction normale, indépendante du problème d'import.",
+        "d": "Le fichier utils.js exporte correctement sa fonction sous le nom calculerTVA ; le problème réside uniquement dans la faute d'orthographe côté import, pas côté export."
+      },
+      "memory_tip": "Le nom entre accolades à l'import doit correspondre exactement au nom déclaré à l'export nommé, lettre pour lettre.",
+      "concept_tested": "erreur_nom_import_nomme_incorrect"
+    },
+    {
+      "id_temp": "js-modules-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque syntaxe d'import à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "import { fonction } from \"./fichier.js\";", "right": "Importe un export nommé précis, avec accolades" },
+        { "left": "import maFonction from \"./fichier.js\";", "right": "Importe l'export par défaut, sans accolades, avec un nom libre" },
+        { "left": "import * as module from \"./fichier.js\";", "right": "Importe tous les exports nommés regroupés dans un seul objet" },
+        { "left": "import { fonction as f } from \"./fichier.js\";", "right": "Importe un export nommé en le renommant localement" }
+      ],
+      "correct_answer_explanation": "Ces quatre syntaxes couvrent la majorité des besoins d'import en JavaScript moderne. Les accolades signalent toujours un export nommé, dont le nom doit correspondre exactement (sauf renommage avec as). L'absence d'accolades signale un export par défaut, dont le nom local est totalement libre au moment de l'import. La syntaxe avec astérisque regroupe tous les exports nommés d'un module dans un seul objet accessible par ses propriétés.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Accolades = export nommé (nom fixe, sauf renommage avec as). Sans accolades = export par défaut (nom libre).",
+      "concept_tested": "syntaxes_import_correspondance"
+    },
+    {
+      "id_temp": "js-modules-006",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Le fichier math.js contient : export const PI = 3.14; export function carre(x) { return x * x; }. Que va afficher ce code qui l'importe ?",
+      "code_snippet": "import { PI as valeurPi, carre } from \"./math.js\";\n\nconsole.log(valeurPi);\nconsole.log(carre(4));",
+      "choices": [
+        { "id": "a", "text": "3.14 puis 16", "is_correct": true },
+        { "id": "b", "text": "undefined puis undefined", "is_correct": false },
+        { "id": "c", "text": "Une erreur, car PI a été renommé.", "is_correct": false },
+        { "id": "d", "text": "3.14 puis 8", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La syntaxe as permet de renommer un export nommé au moment de l'import, sans affecter son nom d'origine dans le fichier source. Ici, PI est importé sous le nom local valeurPi, qui contient donc bien 3.14. carre(4) fonctionne normalement, sans renommage, et renvoie 4 * 4 = 16. Le renommage avec as est utile pour éviter les conflits de noms entre plusieurs imports similaires venant de fichiers différents.",
+      "wrong_answer_explanations": {
+        "b": "Le renommage avec as ne casse jamais la valeur importée ; valeurPi contient bien la valeur réelle de PI, tout comme carre fonctionne normalement.",
+        "c": "Renommer un export à l'import avec as est une syntaxe parfaitement valide et ne provoque aucune erreur.",
+        "d": "carre(4) calcule 4 au carré, soit 4 * 4 = 16, et non 4 * 2 = 8 ; il ne faut pas confondre une fonction « carré » avec un doublement."
+      },
+      "memory_tip": "import { nomOriginal as nouveauNom } renomme localement un export nommé, sans toucher au fichier source.",
+      "concept_tested": "renommage_import_avec_as"
+    },
+    {
+      "id_temp": "js-modules-007",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces étapes dans l'ordre logique pour créer un module utilitaire et l'utiliser dans un autre fichier.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "// Dans utils.js : export function formaterPrix(prix) { return `${prix} €`; }" },
+        { "id": "b", "text": "// Dans main.js : import { formaterPrix } from \"./utils.js\";" },
+        { "id": "c", "text": "// Dans main.js : console.log(formaterPrix(25));" }
+      ],
+      "correct_order": ["a", "b", "c"],
+      "correct_answer_explanation": "On commence par écrire et exporter la fonction dans son propre fichier utilitaire (utils.js). Ensuite, dans le fichier qui souhaite l'utiliser (main.js), on l'importe explicitement avec son nom exact. Ce n'est qu'après cet import que la fonction devient utilisable dans ce fichier, comme n'importe quelle fonction locale. Sans l'étape d'export ou sans l'étape d'import, la fonction resterait invisible et inutilisable ailleurs.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Une fonction doit d'abord exister et être exportée avant de pouvoir être importée et utilisée ailleurs.",
+      "concept_tested": "ordre_export_puis_import_puis_usage"
+    },
+    {
+      "id_temp": "js-modules-008",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quel est l'un des principaux avantages d'organiser son code en modules plutôt que dans un seul gros fichier ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Chaque module a sa propre portée : les variables qui n'y sont pas exportées ne polluent jamais l'espace global.", "is_correct": true },
+        { "id": "b", "text": "Les modules s'exécutent automatiquement plus vite que du code dans un seul fichier.", "is_correct": false },
+        { "id": "c", "text": "Les modules suppriment définitivement le besoin de tester son code.", "is_correct": false },
+        { "id": "d", "text": "Un module ne peut être utilisé que par un seul autre fichier à la fois.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque module possède sa propre portée isolée : toute variable ou fonction qui n'est pas explicitement exportée reste strictement privée à ce fichier, sans jamais entrer en conflit avec une variable de même nom ailleurs dans le projet. C'est une amélioration majeure par rapport à l'ancien système de scripts classiques chargés successivement, où toutes les variables globales de chaque fichier se retrouvaient mélangées dans un même espace partagé.",
+      "wrong_answer_explanations": {
+        "b": "L'organisation en modules n'accélère pas intrinsèquement l'exécution du code ; son bénéfice concerne surtout l'organisation, la maintenabilité et l'isolation des variables.",
+        "c": "Les modules facilitent l'organisation du code pour les tests (chaque module peut être testé isolément), mais ils ne suppriment en rien le besoin de tester.",
+        "d": "Un même module exporté peut être importé et réutilisé par autant de fichiers différents que nécessaire dans un projet, sans aucune limite de ce type."
+      },
+      "memory_tip": "Modules = portée isolée par fichier. Ce qui n'est pas exporté ne fuit jamais vers l'extérieur.",
+      "concept_tested": "avantage_isolation_portee_modules"
+    },
+    {
+      "id_temp": "js-modules-009",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la syntaxe d'import pour récupérer un export nommé appelé formaterDate depuis le fichier ./dates.js.",
+      "code_snippet": "import ___ formaterDate ___ from \"./dates.js\";",
+      "choices": [
+        { "id": "a", "text": "{ } ", "is_correct": true },
+        { "id": "b", "text": "[ ]", "is_correct": false },
+        { "id": "c", "text": "( )", "is_correct": false },
+        { "id": "d", "text": "< >", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les accolades { } signalent qu'on importe un export nommé précis, en reprenant exactement le nom utilisé lors de l'export. La syntaxe complète est import { formaterDate } from \"./dates.js\";. Sans ces accolades, JavaScript chercherait plutôt l'export par défaut du fichier, ce qui provoquerait une erreur ou une valeur incorrecte si le fichier n'a pas d'export default nommé ainsi.",
+      "wrong_answer_explanations": {
+        "b": "Les crochets [ ] sont utilisés pour les tableaux ou les accès par index, jamais pour la syntaxe d'import de modules.",
+        "c": "Les parenthèses ( ) servent à l'appel de fonction, elles n'ont aucun rôle dans la syntaxe d'import.",
+        "d": "Les chevrons < > ne sont pas une syntaxe JavaScript standard ; ils sont parfois utilisés dans d'autres contextes comme JSX, un langage différent basé sur JavaScript."
+      },
+      "memory_tip": "Accolades autour du nom = export nommé. Toujours reprendre le nom exact utilisé à l'export.",
+      "concept_tested": "syntaxe_accolades_import_nomme"
+    },
+    {
+      "id_temp": "js-modules-010",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : pour utiliser les modules ES6 (import/export) directement dans le navigateur via une balise <script>, il faut ajouter l'attribut type=\"module\" à cette balise.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Sans <script type=\"module\" src=\"main.js\"></script>, le navigateur traite le fichier comme un script classique, où les mots-clés import et export ne sont pas reconnus et provoquent une erreur de syntaxe. L'attribut type=\"module\" indique explicitement au navigateur d'interpréter ce fichier selon les règles des modules ES6, avec leur portée isolée et leur système d'import/export.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une exigence technique réelle : sans cet attribut, les instructions import/export provoquent une erreur dans le navigateur."
+      },
+      "memory_tip": "Pas de type=\"module\" sur la balise script = pas d'import/export utilisables dans le navigateur.",
+      "concept_tested": "necessite_type_module_script_html"
+    },
+    {
+      "id_temp": "js-modules-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que fait précisément import * as maths from \"./maths.js\"; si maths.js contient plusieurs exports nommés ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Cela provoque une erreur, car * ne peut être utilisé qu'avec un export par défaut.", "is_correct": false },
+        { "id": "b", "text": "Cela regroupe tous les exports nommés du fichier dans un seul objet appelé maths, accessible via maths.nomExport.", "is_correct": true },
+        { "id": "c", "text": "Cela importe uniquement le premier export nommé du fichier.", "is_correct": false },
+        { "id": "d", "text": "Cela supprime tous les exports du fichier source.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La syntaxe import * as nom regroupe la totalité des exports nommés d'un module dans un seul objet, nommé ici maths. On accède ensuite à chaque export via une propriété de cet objet, par exemple maths.PI ou maths.carre(4). Cette approche est utile quand un module exporte beaucoup d'éléments et qu'on préfère les regrouper sous un espace de noms unique plutôt que de tous les importer individuellement avec des accolades.",
+      "wrong_answer_explanations": {
+        "a": "Cette syntaxe fonctionne précisément avec les exports nommés, en les regroupant tous ; elle n'est pas réservée à l'export par défaut, qui suit une syntaxe d'import différente.",
+        "c": "Tous les exports nommés sont importés et regroupés, pas seulement le premier ; chacun reste accessible via une propriété distincte de l'objet regroupé.",
+        "d": "Cette syntaxe n'a aucun effet sur le fichier source lui-même ; elle concerne uniquement la façon dont le fichier importateur récupère les exports existants."
+      },
+      "memory_tip": "import * as nom regroupe tous les exports nommés dans un seul objet, accessible via nom.export.",
+      "concept_tested": "import_etoile_as_regroupement"
+    },
+    {
+      "id_temp": "js-modules-012",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "L'import échoue avec une erreur de syntaxe. Le fichier config.js contient : export const API_URL = \"https://api.exemple.com\";. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: import API_URL from \"./config.js\";\n2: \n3: console.log(API_URL);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": true },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Aucune erreur, ce code fonctionne normalement.", "is_correct": false },
+        { "id": "d", "text": "L'erreur vient forcément du fichier config.js.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "config.js utilise export const, ce qui crée un export nommé, pas un export par défaut. Pour l'importer, il faut donc utiliser des accolades : import { API_URL } from \"./config.js\";. La ligne 1, écrite sans accolades, tente d'importer l'export par défaut du fichier, qui n'existe pas ici, ce qui provoque une erreur ou une valeur incorrecte selon l'environnement d'exécution.",
+      "wrong_answer_explanations": {
+        "b": "console.log(API_URL) serait correct si l'import fonctionnait, mais le problème se situe en amont, à l'import lui-même.",
+        "c": "Ce code ne fonctionne pas correctement, précisément à cause de l'absence des accolades nécessaires pour un export nommé.",
+        "d": "Le fichier config.js exporte correctement API_URL avec export const ; le problème vient uniquement de la syntaxe d'import utilisée dans l'autre fichier, pas du fichier source."
+      },
+      "memory_tip": "export const crée toujours un export nommé : n'oublie jamais les accolades à l'import correspondant.",
+      "concept_tested": "oubli_accolades_import_export_nomme"
+    },
+    {
+      "id_temp": "js-modules-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi peut-on donner n'importe quel nom local à un export par défaut lors de son import, contrairement à un export nommé ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un export par défaut n'a pas de nom propre associé dans le fichier source ; c'est simplement « la » valeur exportée par défaut de ce module.", "is_correct": true },
+        { "id": "b", "text": "Parce que les exports par défaut sont toujours des fonctions anonymes, sans exception.", "is_correct": false },
+        { "id": "c", "text": "Parce que JavaScript ignore complètement le nom donné à l'import, peu importe le type d'export.", "is_correct": false },
+        { "id": "d", "text": "Parce que les exports par défaut ne peuvent être importés qu'une seule fois dans tout le projet.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Contrairement à un export nommé, qui conserve un nom précis devant être respecté à l'import (sauf renommage explicite avec as), un export default représente simplement « la valeur principale » du module, sans nom associé formellement lié à cette exportation. C'est pourquoi chaque fichier qui l'importe peut librement choisir le nom local qu'il préfère, sans contrainte de correspondance exacte.",
+      "wrong_answer_explanations": {
+        "b": "Un export par défaut peut tout à fait être une fonction nommée, une classe, un objet ou une simple valeur ; rien n'oblige à utiliser une fonction anonyme.",
+        "c": "C'est faux uniquement pour l'export par défaut ; pour un export nommé, le nom compte réellement et doit correspondre, sauf renommage explicite avec as.",
+        "d": "Un export par défaut peut être importé autant de fois que nécessaire, dans autant de fichiers différents que souhaité, sans aucune limite de ce type."
+      },
+      "memory_tip": "Export par défaut = pas de nom fixe à respecter. Export nommé = nom fixe, sauf renommage explicite avec as.",
+      "concept_tested": "liberte_nommage_import_export_defaut"
+    },
+    {
+      "id_temp": "js-modules-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque déclaration d'export à sa validité et son explication.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "export const a = 1; export const b = 2;", "right": "Valide : plusieurs exports nommés dans un même fichier" },
+        { "left": "export default function() {} export default function() {}", "right": "Invalide : deux exports par défaut dans le même fichier" },
+        { "left": "export const x = 1; export default function() {}", "right": "Valide : un export nommé combiné à un export par défaut" },
+        { "left": "const y = 1; export { y };", "right": "Valide : export nommé regroupé après la déclaration" }
+      ],
+      "correct_answer_explanation": "Ces quatre cas illustrent les règles de validité des exports en JavaScript. Plusieurs exports nommés coexistent sans problème. Deux exports par défaut dans le même fichier provoquent une erreur de syntaxe, car un seul est autorisé. Combiner un export nommé et un export par défaut est parfaitement valide. Enfin, on peut aussi déclarer une variable normalement puis l'exporter séparément avec export { nom }, une syntaxe équivalente à export const directement, souvent utilisée pour regrouper plusieurs exports en fin de fichier.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Un seul export default par fichier maximum ; les exports nommés, eux, n'ont aucune limite de nombre.",
+      "concept_tested": "validite_combinaisons_exports"
+    },
+    {
+      "id_temp": "js-modules-015",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quel est l'un des avantages des modules ES6 pour la performance d'un site en production, grâce à une technique appelée le tree-shaking ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les outils de build peuvent analyser les imports/exports pour retirer du code final le code exporté mais jamais réellement importé nulle part.", "is_correct": true },
+        { "id": "b", "text": "Les modules ES6 compressent automatiquement toutes les images du projet.", "is_correct": false },
+        { "id": "c", "text": "Le tree-shaking accélère l'exécution de chaque fonction individuellement.", "is_correct": false },
+        { "id": "d", "text": "Les modules ES6 empêchent totalement l'utilisation d'outils de build comme Webpack ou Vite.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Grâce à la structure statique et prévisible des imports et exports ES6 (contrairement à d'anciens systèmes plus dynamiques), les outils de build modernes peuvent analyser précisément quelles parties d'un module sont réellement utilisées ailleurs dans le projet. Le code exporté mais jamais importé nulle part peut alors être automatiquement supprimé du fichier final envoyé au navigateur, ce qui réduit la taille du bundle final et améliore les temps de chargement.",
+      "wrong_answer_explanations": {
+        "b": "Le tree-shaking ne concerne que le code JavaScript inutilisé, jamais les fichiers image, qui suivent des processus d'optimisation totalement différents.",
+        "c": "Le tree-shaking retire du code inutilisé avant l'exécution ; il n'accélère pas l'exécution du code qui reste réellement utilisé, il en réduit simplement la quantité totale chargée.",
+        "d": "C'est l'inverse : les modules ES6 sont justement ce qui permet aux outils de build modernes comme Webpack ou Vite de fonctionner efficacement et d'appliquer des optimisations comme le tree-shaking."
+      },
+      "memory_tip": "Tree-shaking = « secouer l'arbre » pour faire tomber (supprimer) les branches de code jamais utilisées.",
+      "concept_tested": "avantage_tree_shaking_modules"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Module",
+      "short_definition": "Fichier JavaScript avec sa propre portée, qui peut exposer du contenu via export et en importer via import.",
+      "concrete_example": "Un fichier utils.js peut exporter des fonctions réutilisées dans plusieurs autres fichiers du projet."
+    },
+    {
+      "term": "Export nommé",
+      "short_definition": "Export identifié par un nom précis, pouvant être répété plusieurs fois dans un même fichier.",
+      "concrete_example": "export const PI = 3.14; crée un export nommé PI."
+    },
+    {
+      "term": "Export par défaut",
+      "short_definition": "Export unique par fichier, représentant l'élément principal exporté, importable sous n'importe quel nom.",
+      "concrete_example": "export default function App() { ... } exporte App comme valeur par défaut du fichier."
+    },
+    {
+      "term": "import",
+      "short_definition": "Mot-clé qui récupère du contenu exporté depuis un autre fichier module.",
+      "concrete_example": "import { formaterPrix } from \"./utils.js\"; importe un export nommé précis."
+    },
+    {
+      "term": "Renommage avec as",
+      "short_definition": "Syntaxe permettant de donner un nom local différent à un export nommé lors de son import.",
+      "concrete_example": "import { PI as valeurPi } from \"./math.js\"; renomme PI en valeurPi localement."
+    },
+    {
+      "term": "type=\"module\"",
+      "short_definition": "Attribut de balise <script> indiquant au navigateur d'interpréter le fichier avec les règles des modules ES6.",
+      "concrete_example": "<script type=\"module\" src=\"main.js\"></script> active l'usage d'import/export dans ce fichier."
+    },
+    {
+      "term": "Tree-shaking",
+      "short_definition": "Technique d'optimisation qui supprime, lors du build, le code exporté mais jamais réellement importé.",
+      "concrete_example": "Une fonction exportée mais inutilisée ailleurs peut être retirée du fichier final grâce au tree-shaking."
+    }
+  ]
+}

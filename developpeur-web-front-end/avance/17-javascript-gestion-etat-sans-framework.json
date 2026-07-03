@@ -1,0 +1,367 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "JavaScript — Gestion d'état sans framework",
+  "lesson": {
+    "title": "Centraliser les données partagées d'une application",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "La gestion d'état consiste à organiser les données partagées entre plusieurs parties d'une application, pour que chaque composant reste synchronisé avec la même source de vérité, plutôt que de dupliquer et désynchroniser ses propres copies de données."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un store simple centralise l'état dans un seul objet, accessible via une fonction de lecture, modifiable uniquement via une fonction dédiée, et capable de notifier tous les composants abonnés dès que cet état change, reproduisant les principes de base de bibliothèques comme Redux, mais en version minimaliste."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Un store centralisé fonctionne comme un tableau d'affichage unique dans un bureau partagé : tout le monde consulte et met à jour les informations au même endroit, plutôt que chacun ayant sa propre copie de notes qui risquerait de devenir incohérente avec celle des autres au fil du temps."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Le pattern pub/sub (publish/subscribe), déjà rencontré avec le pattern Observer, est au cœur de la plupart des solutions de gestion d'état : les composants s'abonnent aux changements d'état qui les concernent, et sont notifiés automatiquement dès qu'une mise à jour survient, sans avoir besoin de vérifier manuellement et répétitivement si quelque chose a changé."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "gestion-etat-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi centraliser l'état d'une application dans un store unique plutôt que de le disperser dans plusieurs variables indépendantes gérées séparément par chaque composant ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un store centralisé rend le code techniquement plus rapide à exécuter, sans exception.", "is_correct": false },
+        { "id": "b", "text": "Cela garantit une seule source de vérité cohérente, évitant que différentes parties de l'application affichent des informations désynchronisées ou contradictoires entre elles.", "is_correct": true },
+        { "id": "c", "text": "Un store centralisé élimine complètement le besoin d'écrire des tests pour l'application.", "is_correct": false },
+        { "id": "d", "text": "Un store centralisé empêche automatiquement toute erreur de programmation dans l'application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans centralisation, plusieurs composants pourraient chacun conserver leur propre copie d'une même donnée (comme le nombre d'articles dans un panier), avec un risque réel de désynchronisation si l'un des composants met à jour sa copie sans que les autres en soient informés. Un store unique garantit qu'il n'existe qu'une seule version de vérité pour chaque donnée partagée, à laquelle tous les composants font référence de façon cohérente.",
+      "wrong_answer_explanations": {
+        "a": "La centralisation de l'état n'a pas d'impact direct et systématique sur la vitesse d'exécution du code ; son bénéfice principal concerne la cohérence des données, pas la performance brute.",
+        "c": "Un store centralisé facilite plutôt l'écriture de tests (car l'état est prévisible et centralisé en un seul endroit), mais il n'élimine jamais le besoin réel de tester l'application.",
+        "d": "Aucune architecture de gestion d'état, aussi bien conçue soit-elle, n'élimine les erreurs de programmation possibles dans la logique métier de l'application."
+      },
+      "memory_tip": "Un store centralisé garantit une seule source de vérité cohérente, évitant la désynchronisation entre plusieurs copies indépendantes d'une même donnée.",
+      "concept_tested": "raison_centralisation_etat_source_verite"
+    },
+    {
+      "id_temp": "gestion-etat-002",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le terme désignant le pattern qui permet à plusieurs composants de s'abonner aux changements d'un état central et d'être notifiés automatiquement.",
+      "code_snippet": "Le pattern ___/subscribe est au cœur de la plupart des solutions de gestion d'état.",
+      "choices": [
+        { "id": "a", "text": "render", "is_correct": false },
+        { "id": "b", "text": "export", "is_correct": false },
+        { "id": "c", "text": "publish", "is_correct": true },
+        { "id": "d", "text": "compile", "is_correct": false }
+      ],
+      "correct_answer_explanation": "publish/subscribe (souvent abrégé pub/sub) décrit un mécanisme où des composants s'abonnent (subscribe) à des changements précis, et où une autre partie du code publie (publish) une notification lorsque ce changement survient réellement, déclenchant l'exécution des fonctions abonnées correspondantes. C'est ce même mécanisme, rencontré précédemment avec le pattern Observer, qui sert de fondation à la plupart des bibliothèques de gestion d'état modernes.",
+      "wrong_answer_explanations": {
+        "a": "render désigne l'affichage visuel d'un composant, un concept lié mais distinct du mécanisme de notification lui-même.",
+        "b": "export est un mot-clé lié aux modules JavaScript, sans rapport avec ce pattern de notification d'abonnement.",
+        "d": "compile désigne une étape de transformation de code, sans rapport avec ce pattern de communication entre composants et état partagé."
+      },
+      "memory_tip": "publish/subscribe (pub/sub) : les composants s'abonnent, et une notification est publiée dès qu'un changement survient réellement.",
+      "concept_tested": "pattern_publish_subscribe_gestion_etat"
+    },
+    {
+      "id_temp": "gestion-etat-003",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : dans un store simple bien conçu, l'état interne ne devrait jamais être modifié directement depuis l'extérieur, mais uniquement via une fonction dédiée prévue à cet effet.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Exposer directement l'état interne modifiable librement casserait le contrôle recherché : toute modification devrait passer par une fonction dédiée (souvent appelée dispatch ou setState), qui peut alors valider le changement, notifier tous les abonnés concernés, et garder une trace prévisible et centralisée de chaque évolution de l'état. Permettre une modification directe et non contrôlée rendrait le comportement de l'application beaucoup plus difficile à prévoir et à déboguer.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait un principe fondamental de conception d'un store bien architecturé, qui vise justement à canaliser toute modification par un point de passage unique et contrôlé."
+      },
+      "memory_tip": "Un bon store canalise toute modification par une fonction dédiée, jamais par un accès direct et non contrôlé à l'état interne.",
+      "concept_tested": "principe_modification_controlee_store"
+    },
+    {
+      "id_temp": "gestion-etat-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce store simple ne notifie jamais ses abonnés après une mise à jour. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: let etat = { compteur: 0 };\n2: const abonnes = [];\n3: function sabonner(callback) { abonnes.push(callback); }\n4: function incrementer() {\n5:   etat.compteur++;\n6: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 5 : la fonction incrementer modifie bien l'état, mais ne notifie jamais les abonnés stockés dans le tableau abonnes.", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 2", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction incrementer modifie correctement etat.compteur, mais elle ne parcourt et n'appelle jamais les fonctions stockées dans le tableau abonnes après cette modification. Aucun composant abonné ne sera donc jamais informé de ce changement d'état, même si l'état interne a bien été mis à jour en mémoire. Il faudrait ajouter, à la fin de incrementer, une boucle du type abonnes.forEach(cb => cb(etat));, pour notifier effectivement chaque abonné du nouvel état.",
+      "wrong_answer_explanations": {
+        "a": "L'initialisation de l'état avec une propriété compteur est correcte.",
+        "c": "La fonction sabonner ajoute correctement chaque nouveau callback au tableau des abonnés ; ce n'est pas la source du problème.",
+        "d": "La déclaration du tableau abonnes, initialement vide, est correcte."
+      },
+      "memory_tip": "Toute fonction qui modifie l'état d'un store doit systématiquement notifier ensuite tous les abonnés enregistrés, sinon la mise à jour reste invisible pour eux.",
+      "concept_tested": "oubli_notification_abonnes_apres_modification"
+    },
+    {
+      "id_temp": "gestion-etat-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque élément d'un store simple à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "État initial", "right": "Valeur de départ des données centralisées du store" },
+        { "left": "Fonction de lecture (getState)", "right": "Permet de consulter l'état actuel sans le modifier" },
+        { "left": "Fonction de modification (dispatch)", "right": "Seul point de passage autorisé pour changer l'état" },
+        { "left": "Liste des abonnés", "right": "Fonctions notifiées automatiquement à chaque changement d'état" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments forment l'architecture minimale d'un store de gestion d'état fonctionnel. L'état initial définit le point de départ. La fonction de lecture permet une consultation sûre, sans risque de modification accidentelle. La fonction de modification centralise et contrôle tout changement. La liste des abonnés permet de propager automatiquement chaque changement vers toutes les parties de l'application qui en ont besoin, sans qu'elles aient à vérifier manuellement et répétitivement si quelque chose a changé.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Un store minimal combine toujours ces quatre éléments : état initial, lecture sûre, modification contrôlée, et notification des abonnés.",
+      "concept_tested": "correspondance_elements_store_simple"
+    },
+    {
+      "id_temp": "gestion-etat-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce store complet, que va afficher la console après l'exécution de ce code ?",
+      "code_snippet": "let etat = { compteur: 0 };\nconst abonnes = [];\nfunction sabonner(cb) { abonnes.push(cb); }\nfunction incrementer() {\n  etat = { compteur: etat.compteur + 1 };\n  abonnes.forEach(cb => cb(etat));\n}\n\nsabonner((nouvelEtat) => console.log(\"Nouveau compteur :\", nouvelEtat.compteur));\nincrementer();\nincrementer();",
+      "choices": [
+        { "id": "a", "text": "\"Nouveau compteur : 1\" puis \"Nouveau compteur : 2\"", "is_correct": true },
+        { "id": "b", "text": "\"Nouveau compteur : 2\" une seule fois.", "is_correct": false },
+        { "id": "c", "text": "Rien ne s'affiche, car sabonner() ne stocke jamais réellement le callback.", "is_correct": false },
+        { "id": "d", "text": "\"Nouveau compteur : 0\" puis \"Nouveau compteur : 0\"", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque appel à incrementer() crée un nouvel objet état avec le compteur augmenté de 1, puis notifie immédiatement tous les abonnés avec ce nouvel état via forEach. Le premier appel affiche donc \"Nouveau compteur : 1\", et le second, exécuté juste après, affiche \"Nouveau compteur : 2\", chaque notification reflétant fidèlement l'état actualisé au moment précis de son déclenchement.",
+      "wrong_answer_explanations": {
+        "b": "Chaque appel à incrementer() déclenche sa propre notification immédiate ; les deux messages s'affichent donc bien séparément, pas seulement le résultat final combiné en un seul message.",
+        "c": "sabonner() stocke bien le callback fourni dans le tableau abonnes via push(), permettant sa notification effective à chaque appel de incrementer().",
+        "d": "L'état est bien incrémenté à chaque appel, passant de 0 à 1 puis à 2 ; les messages affichés reflètent ces valeurs réelles, pas une valeur figée à 0."
+      },
+      "memory_tip": "Chaque modification de l'état via une fonction de dispatch déclenche immédiatement sa propre notification à tous les abonnés, reflétant l'état au moment précis du changement.",
+      "concept_tested": "notification_immediate_apres_chaque_modification"
+    },
+    {
+      "id_temp": "gestion-etat-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi préfère-t-on souvent créer un tout nouvel objet état (comme etat = { ...etat, compteur: etat.compteur + 1 }) plutôt que de modifier directement l'objet existant (etat.compteur++) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Cette pratique n'a aucun avantage réel, ce n'est qu'une question de style d'écriture sans conséquence.", "is_correct": false },
+        { "id": "b", "text": "Modifier directement l'objet existant est techniquement interdit et provoque toujours une erreur en JavaScript.", "is_correct": false },
+        { "id": "c", "text": "Créer un nouvel objet à chaque changement est systématiquement plus rapide qu'une modification directe.", "is_correct": false },
+        { "id": "d", "text": "Créer un nouvel objet à chaque changement facilite la détection de modifications (par simple comparaison de référence) et évite des effets de bord inattendus si l'ancien état était encore référencé ailleurs.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "En créant un nouvel objet à chaque changement d'état (plutôt que de modifier l'existant en place), on peut détecter très simplement qu'un changement a eu lieu en comparant simplement si la référence de l'objet a changé (ancienEtat !== nouvelEtat), une vérification très rapide. Cela évite aussi des effets de bord subtils : si un composant avait gardé une référence vers l'ancien état pour une comparaison ou un affichage précédent, cette référence reste valide et non modifiée à son insu, contrairement à une modification directe qui affecterait silencieusement toute référence existante vers ce même objet.",
+      "wrong_answer_explanations": {
+        "a": "Cette pratique a un avantage réel et documenté, au-delà d'une simple question de style, notamment pour la détection de changement et la prévention d'effets de bord sur d'anciennes références.",
+        "b": "Modifier directement un objet existant (comme etat.compteur++) est parfaitement valide et autorisé en JavaScript ; ce n'est jamais interdit techniquement, seulement déconseillé pour cette raison de bonne pratique.",
+        "c": "Créer un nouvel objet a un léger coût de mémoire supplémentaire ; ce n'est pas systématiquement plus rapide qu'une modification directe, l'avantage recherché est ailleurs, dans la détectabilité et la sécurité des références."
+      },
+      "memory_tip": "Créer un nouvel objet état à chaque changement facilite la détection de modification (comparaison de référence) et évite des effets de bord sur d'anciennes références.",
+      "concept_tested": "avantage_immutabilite_nouvel_objet_etat"
+    },
+    {
+      "id_temp": "gestion-etat-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces lignes dans l'ordre pour construire un store simple complet, avec lecture, modification et abonnement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "let etat = { compteur: 0 };" },
+        { "id": "b", "text": "const abonnes = [];" },
+        { "id": "c", "text": "function getState() { return etat; }" },
+        { "id": "d", "text": "function sabonner(cb) { abonnes.push(cb); }" },
+        { "id": "e", "text": "function incrementer() { etat = { compteur: etat.compteur + 1 }; abonnes.forEach(cb => cb(etat)); }" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "On initialise d'abord l'état de départ, puis la liste des abonnés, initialement vide. On définit ensuite une fonction de lecture sûre, qui ne fait que renvoyer l'état sans jamais le modifier. On ajoute la fonction d'abonnement, qui enregistre de nouveaux callbacks. Enfin, on définit la fonction de modification, qui crée un nouvel état et notifie tous les abonnés enregistrés jusqu'ici. Cet ordre logique construit progressivement toutes les briques nécessaires à un store fonctionnel minimal.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Un store complet combine toujours : état initial, liste d'abonnés, lecture sûre, abonnement, et modification notifiante.",
+      "concept_tested": "construction_store_simple_complet"
+    },
+    {
+      "id_temp": "gestion-etat-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le mot-clé qui, ajouté au résultat de sabonner(), permettrait de retirer proprement un abonné devenu inutile.",
+      "code_snippet": "function sabonner(cb) {\n  abonnes.push(cb);\n  ___ () => {\n    const index = abonnes.indexOf(cb);\n    abonnes.splice(index, 1);\n  };\n}",
+      "choices": [
+        { "id": "a", "text": "return", "is_correct": true },
+        { "id": "b", "text": "yield", "is_correct": false },
+        { "id": "c", "text": "export", "is_correct": false },
+        { "id": "d", "text": "throw", "is_correct": false }
+      ],
+      "correct_answer_explanation": "return renvoie une fonction de désabonnement, que l'appelant peut ensuite invoquer quand il n'a plus besoin d'être notifié des changements d'état. Cette fonction retire précisément ce callback du tableau abonnes, évitant que des composants démontés ou inactifs continuent inutilement à recevoir des notifications, ce qui pourrait provoquer des erreurs ou des fuites de mémoire dans une application plus complexe.",
+      "wrong_answer_explanations": {
+        "b": "yield est un mot-clé réservé aux fonctions génératrices (function*), sans rapport avec le retour classique d'une fonction de désabonnement ici.",
+        "c": "export concerne l'exportation de modules JavaScript entre fichiers, sans rapport avec le retour d'une valeur depuis une fonction.",
+        "d": "throw lève une exception, ce qui interromprait l'exécution normale, un comportement totalement différent du retour attendu ici d'une fonction de désabonnement utilisable."
+      },
+      "memory_tip": "Une fonction d'abonnement bien conçue renvoie généralement une fonction de désabonnement, permettant de se retirer proprement plus tard.",
+      "concept_tested": "return_fonction_desabonnement"
+    },
+    {
+      "id_temp": "gestion-etat-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : les bibliothèques de gestion d'état comme Redux reposent sur des principes similaires à ceux d'un store simple fait maison, mais avec des fonctionnalités supplémentaires comme le débogage avancé ou la gestion de règles de modification plus complexes.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Des bibliothèques comme Redux formalisent et enrichissent les mêmes principes de base qu'un store simple fait maison (état centralisé, modification contrôlée, notification des abonnés), en ajoutant des fonctionnalités avancées comme des outils de débogage permettant de visualiser l'historique complet des changements d'état, un système de middleware pour intercepter les modifications, ou des conventions structurées (actions, reducers) pour organiser la logique de modification dans de très grandes applications.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la continuité conceptuelle réelle entre un store simple fait maison et des bibliothèques plus complètes comme Redux, qui reposent sur les mêmes fondations théoriques."
+      },
+      "memory_tip": "Comprendre un store simple fait maison aide à comprendre les principes fondamentaux de bibliothèques plus complètes comme Redux, qui les enrichissent sans les réinventer.",
+      "concept_tested": "lien_store_simple_et_bibliotheques_redux"
+    },
+    {
+      "id_temp": "gestion-etat-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il risqué d'exposer directement l'objet état d'un store, comme dans function getState() { return etat; }, si etat est un objet complexe ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Cela provoque systématiquement une erreur de syntaxe en JavaScript.", "is_correct": false },
+        { "id": "b", "text": "getState() ne peut techniquement jamais renvoyer un objet, seulement des valeurs simples comme des nombres.", "is_correct": false },
+        { "id": "c", "text": "Le code appelant reçoit une référence directe à l'objet interne, et pourrait le modifier directement sans passer par la fonction de modification prévue, cassant le contrôle centralisé recherché.", "is_correct": true },
+        { "id": "d", "text": "getState() ralentit automatiquement toute l'application de façon significative.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Renvoyer directement etat expose la référence réelle de l'objet interne du store. Un code extérieur pourrait alors modifier directement une propriété de cet objet (comme getState().compteur = 100;), contournant complètement la fonction de modification dédiée censée être le seul point de passage contrôlé, ce qui casse le contrôle et la prévisibilité recherchés par l'architecture du store. Pour éviter cela, on renvoie souvent une copie de l'état (par exemple avec { ...etat }) plutôt que la référence directe.",
+      "wrong_answer_explanations": {
+        "a": "Cette syntaxe est parfaitement valide en JavaScript, sans aucune erreur de syntaxe ; le risque est purement architectural, pas syntaxique.",
+        "b": "getState() peut parfaitement renvoyer un objet complexe, exactement comme n'importe quelle fonction JavaScript ; ce n'est pas une limitation technique.",
+        "d": "Renvoyer une référence d'objet est une opération quasi instantanée, sans impact mesurable sur la performance globale de l'application."
+      },
+      "memory_tip": "Exposer directement la référence de l'état interne permet de le modifier en contournant la fonction de modification prévue, cassant le contrôle centralisé recherché.",
+      "concept_tested": "risque_exposition_directe_reference_etat"
+    },
+    {
+      "id_temp": "gestion-etat-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Deux composants s'abonnent tous les deux au même store. Un troisième composant appelle la fonction de modification une seule fois. Combien de fois chaque abonné est-il notifié ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Aucun abonné n'est notifié, car la modification vient d'un composant tiers, pas des abonnés eux-mêmes.", "is_correct": false },
+        { "id": "b", "text": "Chaque abonné est notifié deux fois, une fois pour chaque abonné présent.", "is_correct": false },
+        { "id": "c", "text": "Seul le premier abonné inscrit est notifié, jamais le second.", "is_correct": false },
+        { "id": "d", "text": "Chaque abonné est notifié une seule fois, puisque la modification de l'état n'a été déclenchée qu'une seule fois.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La fonction de modification, une fois appelée, parcourt une seule fois la liste complète des abonnés enregistrés (via forEach ou une boucle équivalente) et notifie chacun d'eux une seule fois pour ce changement précis, peu importe combien d'abonnés au total sont enregistrés dans le store. Le nombre d'abonnés n'affecte donc pas le nombre de notifications reçues par chacun individuellement pour un seul changement donné, seulement le nombre total d'appels de fonction effectués globalement par le store lors de cette notification.",
+      "wrong_answer_explanations": {
+        "a": "Peu importe quel composant déclenche la modification de l'état, tous les abonnés enregistrés sont notifiés de la même façon, sans lien avec l'identité du composant à l'origine du changement.",
+        "b": "Chaque abonné reçoit une seule notification par changement d'état, peu importe le nombre total d'abonnés présents dans le store à ce moment-là.",
+        "c": "Tous les abonnés enregistrés sont notifiés lors d'un changement, sans distinction entre le premier inscrit et les suivants ; la boucle de notification parcourt l'intégralité de la liste."
+      },
+      "memory_tip": "Une seule modification de l'état déclenche une seule notification pour chaque abonné enregistré, peu importe qui a déclenché ce changement.",
+      "concept_tested": "notification_unique_par_modification_tous_abonnes"
+    },
+    {
+      "id_temp": "gestion-etat-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Dans quel contexte un simple store fait maison (sans bibliothèque externe) reste-t-il une approche raisonnable, plutôt que d'adopter directement une bibliothèque de gestion d'état complète ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un store fait maison est toujours strictement supérieur à n'importe quelle bibliothèque existante, quel que soit le contexte.", "is_correct": false },
+        { "id": "b", "text": "Pour une application relativement petite ou moyenne, avec des besoins de partage d'état simples, où l'ajout d'une bibliothèque externe complète apporterait une complexité disproportionnée par rapport au besoin réel.", "is_correct": true },
+        { "id": "c", "text": "Un store fait maison ne fonctionne techniquement qu'avec des nombres, jamais avec des objets complexes.", "is_correct": false },
+        { "id": "d", "text": "Un store fait maison est obligatoire dans tout projet n'utilisant pas de framework comme React ou Vue.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Pour des applications de taille modeste avec des besoins de gestion d'état relativement simples, construire un petit store fait maison (comme celui présenté dans ce module) peut suffire largement, sans avoir besoin d'introduire la complexité, la courbe d'apprentissage, et le poids supplémentaire d'une bibliothèque complète comme Redux, dont les fonctionnalités avancées (middleware, historique de débogage détaillé) ne seraient de toute façon pas exploitées dans ce contexte plus restreint.",
+      "wrong_answer_explanations": {
+        "a": "Chaque approche a ses avantages selon le contexte ; une bibliothèque complète reste souvent préférable pour de très grandes applications complexes, tandis qu'un store simple convient mieux à des besoins plus modestes.",
+        "c": "Un store fait maison peut parfaitement gérer des objets complexes de toute structure, exactement comme n'importe quelle bibliothèque de gestion d'état plus élaborée.",
+        "d": "Un store fait maison n'est jamais obligatoire ; c'est un choix architectural parmi d'autres possibles, même en dehors de tout framework, y compris ne rien centraliser du tout si les besoins réels de partage d'état sont minimes."
+      },
+      "memory_tip": "Un store fait maison convient bien aux besoins modestes ; une bibliothèque complète se justifie surtout pour des applications plus grandes et complexes.",
+      "concept_tested": "contexte_pertinent_store_maison_vs_bibliotheque"
+    },
+    {
+      "id_temp": "gestion-etat-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque bonne pratique de gestion d'état à sa justification.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Créer un nouvel objet à chaque modification plutôt que de muter l'existant", "right": "Facilite la détection de changement et évite des effets de bord sur d'anciennes références" },
+        { "left": "Renvoyer une copie de l'état plutôt que sa référence directe depuis getState()", "right": "Empêche une modification non contrôlée de l'état en dehors de la fonction dédiée" },
+        { "left": "Prévoir une fonction de désabonnement", "right": "Évite que des composants inactifs continuent à recevoir des notifications inutiles" },
+        { "left": "Centraliser toute modification via une seule fonction dédiée", "right": "Garantit un point de passage unique et prévisible pour tout changement d'état" }
+      ],
+      "correct_answer_explanation": "Ces quatre bonnes pratiques, bien que simples individuellement, forment ensemble une architecture de gestion d'état robuste et prévisible, même sans recourir à une bibliothèque externe complète. Elles partagent toutes le même objectif sous-jacent : garder le contrôle total et la prévisibilité de l'évolution de l'état d'une application, en évitant les modifications incontrôlées ou les notifications superflues qui compliqueraient le débogage et la maintenance.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ces bonnes pratiques partagent un objectif commun : garder le contrôle total et la prévisibilité de l'évolution de l'état d'une application.",
+      "concept_tested": "synthese_bonnes_pratiques_gestion_etat"
+    },
+    {
+      "id_temp": "gestion-etat-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce composant reçoit toujours l'ancienne valeur du compteur après une mise à jour, malgré un abonnement apparemment correct. Sur quelle ligne se trouve l'erreur la plus probable ?",
+      "code_snippet": "1: let etat = { compteur: 0 };\n2: const abonnes = [];\n3: function sabonner(cb) { abonnes.push(cb); }\n4: function incrementer() {\n5:   const nouvelEtat = { compteur: etat.compteur + 1 };\n6:   abonnes.forEach(cb => cb(etat));\n7: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 6 : la notification transmet l'ancien etat aux abonnés, au lieu du nouvelEtat fraîchement calculé, et l'état global n'est d'ailleurs jamais réassigné avec cette nouvelle valeur.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 5", "is_correct": false },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 5 calcule correctement nouvelEtat avec le compteur incrémenté, mais cette nouvelle valeur n'est jamais utilisée : ni pour réassigner la variable globale etat (il manque etat = nouvelEtat;), ni pour la notification à la ligne 6, qui transmet toujours l'ancien etat (non modifié) aux abonnés au lieu de nouvelEtat. Il fallait écrire etat = nouvelEtat; avant la boucle de notification, puis notifier avec cb(etat) (qui référencerait alors bien la valeur mise à jour).",
+      "wrong_answer_explanations": {
+        "b": "La fonction sabonner() enregistre correctement chaque nouveau callback dans le tableau abonnes.",
+        "c": "Le calcul de nouvelEtat lui-même est correct ; le problème est que cette valeur calculée n'est ensuite jamais réellement utilisée pour mettre à jour l'état global ni pour la notification.",
+        "d": "L'initialisation de l'état avec un compteur à 0 est correcte."
+      },
+      "memory_tip": "Calculer un nouvel état ne suffit pas : il faut aussi réassigner la variable d'état globale avec cette nouvelle valeur avant de notifier les abonnés.",
+      "concept_tested": "oubli_reassignation_etat_avant_notification"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Store",
+      "short_definition": "Objet centralisant l'état partagé d'une application, avec des fonctions dédiées de lecture et de modification.",
+      "concrete_example": "Un store simple expose getState(), une fonction de modification, et un mécanisme d'abonnement."
+    },
+    {
+      "term": "Source de vérité unique",
+      "short_definition": "Principe selon lequel une seule version centralisée d'une donnée doit exister, évitant la désynchronisation.",
+      "concrete_example": "Un store centralisé garantit que tous les composants consultent la même donnée à jour, sans copie divergente."
+    },
+    {
+      "term": "Pub/sub (publish/subscribe)",
+      "short_definition": "Pattern où des composants s'abonnent à des changements et sont notifiés automatiquement lors de leur survenue.",
+      "concrete_example": "sabonner(callback) enregistre un abonné, notifié dès qu'une modification de l'état est publiée."
+    },
+    {
+      "term": "Modification contrôlée",
+      "short_definition": "Principe consistant à canaliser toute modification d'état par une seule fonction dédiée, jamais par un accès direct.",
+      "concrete_example": "Seule la fonction incrementer() peut modifier l'état d'un store bien conçu, jamais un accès direct externe."
+    },
+    {
+      "term": "Immuabilité de l'état",
+      "short_definition": "Pratique consistant à créer un nouvel objet état à chaque changement, plutôt que de modifier l'existant en place.",
+      "concrete_example": "etat = { ...etat, compteur: etat.compteur + 1 }; crée un nouvel objet plutôt que de muter l'ancien."
+    },
+    {
+      "term": "Fonction de désabonnement",
+      "short_definition": "Fonction renvoyée par l'abonnement, permettant de retirer proprement un abonné devenu inutile.",
+      "concrete_example": "const desabonner = sabonner(cb); desabonner(); retire cet abonné du store."
+    },
+    {
+      "term": "Redux",
+      "short_definition": "Bibliothèque de gestion d'état populaire, formalisant les principes d'un store centralisé avec des fonctionnalités avancées.",
+      "concrete_example": "Redux ajoute des outils de débogage et un système d'actions/reducers par-dessus les principes d'un store simple."
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "CSS — Architecture et méthodologie",
+  "lesson": {
+    "title": "Structurer du CSS maintenable à grande échelle",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Sur un petit projet, une feuille de style désorganisée reste gérable. Mais sur un projet de grande taille, sans convention claire, le CSS devient rapidement une source de conflits de spécificité, de duplication, et de peur de modifier une règle existante de peur de casser autre chose ailleurs."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "BEM (Block Element Modifier) est une convention de nommage qui rend explicite la relation entre un composant (bloc), ses sous-parties (éléments), et ses variantes (modificateurs), réduisant le besoin de sélecteurs imbriqués complexes et donc les problèmes de spécificité qui en découlent."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "L'approche utility-first (popularisée par des frameworks comme Tailwind CSS) propose une philosophie différente : de nombreuses petites classes à responsabilité unique, combinées directement dans le HTML, plutôt que d'inventer un nom de classe sémantique pour chaque composant et chaque variante possible."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "ITCSS (Inverted Triangle CSS) organise le CSS comme un triangle inversé : les règles les plus générales et les moins spécifiques (variables, resets) se trouvent en haut, et les règles les plus ciblées et spécifiques (classes utilitaires) se trouvent en bas, garantissant qu'une règle plus bas dans la cascade puisse toujours surcharger facilement une règle plus générale placée au-dessus."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-arch-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi la convention de nommage BEM (Block__Element--Modifier) est-elle recommandée sur de grands projets CSS ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle rend la relation entre un bloc, ses éléments et ses variantes explicite dans le nom même de la classe, réduisant l'ambiguïté et le besoin de sélecteurs imbriqués complexes.", "is_correct": true },
+        { "id": "b", "text": "Elle rend le CSS incompatible avec JavaScript, empêchant toute manipulation dynamique des classes.", "is_correct": false },
+        { "id": "c", "text": "Elle impose d'utiliser uniquement des identifiants (id) plutôt que des classes pour styliser les éléments.", "is_correct": false },
+        { "id": "d", "text": "Elle remplace complètement le besoin d'écrire des feuilles de style, en générant le CSS automatiquement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En lisant simplement une classe comme .carte__titre--souligne, on comprend immédiatement qu'il s'agit de l'élément titre du bloc carte, dans sa variante soulignée, sans avoir besoin de consulter le HTML environnant ni la feuille de style. Cette lisibilité évite d'avoir recours à des sélecteurs imbriqués profonds (comme .carte .titre.souligne) pour exprimer la même relation, ce qui réduit d'autant les problèmes de spécificité qui rendent le CSS difficile à surcharger sur de grands projets.",
+      "wrong_answer_explanations": {
+        "b": "BEM est une simple convention de nommage de classes CSS ; elle n'a aucun impact sur la compatibilité avec JavaScript, qui peut manipuler des classes BEM exactement comme n'importe quelle autre classe.",
+        "c": "BEM repose entièrement sur des classes, jamais sur des identifiants (id) ; c'est même l'un de ses principes, les id ayant une spécificité trop élevée pour un système de nommage réutilisable.",
+        "d": "BEM est une convention de nommage, pas un outil de génération automatique de CSS ; les règles de style doivent toujours être écrites manuellement, seule leur organisation et leur nommage sont concernés."
+      },
+      "memory_tip": "BEM rend explicite, dans le nom même de la classe, la relation entre un bloc, ses éléments et ses variantes.",
+      "concept_tested": "raison_utilite_convention_bem"
+    },
+    {
+      "id_temp": "css-arch-002",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la syntaxe BEM correcte pour exprimer un modificateur (une variante) nommé 'desactive' sur le bloc bouton.",
+      "code_snippet": ".bouton___desactive { opacity: 0.5; }",
+      "choices": [
+        { "id": "a", "text": "__", "is_correct": false },
+        { "id": "b", "text": "--", "is_correct": true },
+        { "id": "c", "text": "::", "is_correct": false },
+        { "id": "d", "text": "##", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En BEM, le double trait d'union (--) précède le nom d'un modificateur, qui représente une variante ou un état d'un bloc ou d'un élément, comme .bouton--desactive. Le double underscore (__) est réservé à la relation entre un bloc et l'un de ses éléments, comme .bouton__icone. Cette distinction syntaxique claire permet, en lisant simplement le nom d'une classe, de savoir immédiatement s'il s'agit d'un bloc, d'un élément, ou d'une variante.",
+      "wrong_answer_explanations": {
+        "a": "Le double underscore (__) est réservé pour relier un bloc à l'un de ses éléments (comme .bouton__icone), pas pour exprimer une variante ou un état.",
+        "c": "Le double deux-points (::) est la syntaxe réservée aux pseudo-éléments CSS natifs (comme ::before), sans rapport avec la convention de nommage BEM.",
+        "d": "Le double dièse (##) n'est une syntaxe valide ni en CSS ni dans la convention BEM."
+      },
+      "memory_tip": "Double underscore (__) relie un bloc à un élément ; double trait d'union (--) exprime un modificateur.",
+      "concept_tested": "syntaxe_modificateur_bem"
+    },
+    {
+      "id_temp": "css-arch-003",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : la méthodologie BEM aide à limiter la profondeur des sélecteurs CSS imbriqués, réduisant ainsi les problèmes de spécificité qui rendent le CSS difficile à maintenir à grande échelle.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. En nommant explicitement chaque élément et modificateur à plat (comme .carte__titre plutôt que .carte .titre), BEM évite d'avoir à empiler plusieurs sélecteurs imbriqués pour cibler précisément une sous-partie d'un composant. Chaque classe BEM a généralement une spécificité équivalente (une seule classe), ce qui rend les styles beaucoup plus faciles à surcharger et à prévoir que des sélecteurs imbriqués à plusieurs niveaux dont la spécificité cumulée devient rapidement difficile à gérer.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait l'un des bénéfices centraux de BEM, précisément conçu pour éviter les sélecteurs imbriqués complexes et les problèmes de spécificité qu'ils entraînent."
+      },
+      "memory_tip": "BEM privilégie des classes à plat, à spécificité équivalente et prévisible, plutôt que des sélecteurs imbriqués complexes.",
+      "concept_tested": "bem_reduction_specificite"
+    },
+    {
+      "id_temp": "css-arch-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce CSS utilise des sélecteurs imbriqués très spécifiques qui rendent la surcharge de styles très difficile ailleurs dans le projet. Quelle ligne pose le plus de problème en termes de spécificité excessive ?",
+      "code_snippet": "1: .page .sidebar .widget .titre { font-size: 16px; }\n2: .widget-titre { font-size: 16px; }\n3: #sidebar div.widget h3.titre { color: red; }\n4: .titre { font-weight: bold; }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : combine un identifiant, un type d'élément et une classe imbriqués, générant une spécificité extrêmement élevée quasi impossible à surcharger sans recourir à un sélecteur encore plus spécifique ou à !important.", "is_correct": true },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un identifiant (id) possède un poids de spécificité bien plus élevé qu'une classe. En combinant un id (#sidebar), un sélecteur de type (div, h3) et une classe (.widget, .titre) dans un seul sélecteur imbriqué, la ligne 3 atteint une spécificité si élevée qu'aucune combinaison raisonnable de classes ne pourra la surcharger ailleurs dans le projet, obligeant souvent à dupliquer un id équivalent ou à recourir à !important, ce qui aggrave encore le problème pour les styles suivants.",
+      "wrong_answer_explanations": {
+        "a": "Bien qu'imbriqué sur quatre niveaux de classes, ce sélecteur reste composé uniquement de classes, avec une spécificité modérée et surchargeable par une seule classe équivalente bien choisie.",
+        "b": "Ce sélecteur à classe unique a une spécificité faible et facile à surcharger ; ce n'est pas la source du problème ici.",
+        "d": "Ce sélecteur à classe unique a une spécificité faible et facile à surcharger, sans difficulté particulière."
+      },
+      "memory_tip": "Combiner un id à des sélecteurs de type et de classe génère une spécificité extrême, quasi impossible à surcharger proprement.",
+      "concept_tested": "specificite_excessive_id_imbrique"
+    },
+    {
+      "id_temp": "css-arch-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque partie de la convention BEM à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Block", "right": "Composant autonome et réutilisable, comme .carte ou .bouton" },
+        { "left": "Element", "right": "Partie constitutive d'un bloc, qui n'a pas de sens seule, comme .carte__titre" },
+        { "left": "Modifier", "right": "Variante ou état d'un bloc ou d'un élément, comme .bouton--desactive" },
+        { "left": "Double trait d'union (--)", "right": "Symbole séparant un bloc ou un élément de son modificateur" }
+      ],
+      "correct_answer_explanation": "Ces quatre notions forment ensemble la grammaire complète de BEM. Le bloc représente un composant autonome et réutilisable. L'élément désigne une sous-partie de ce bloc qui n'a de sens que dans son contexte. Le modificateur exprime une variante visuelle ou un état particulier. Et le double trait d'union est le symbole syntaxique qui relie un bloc ou un élément à son modificateur, complétant ainsi le double underscore utilisé pour relier un bloc à ses éléments.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Block, Element, Modifier : un composant autonome, ses sous-parties, et leurs variantes ou états.",
+      "concept_tested": "correspondance_terminologie_bem"
+    },
+    {
+      "id_temp": "css-arch-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce CSS appliqué à un élément <p class=\"texte souligne\">, quelle couleur de texte sera affichée ?",
+      "code_snippet": ".texte { color: blue; }\n.souligne { color: green; }",
+      "choices": [
+        { "id": "a", "text": "blue, car .texte est déclaré en premier dans le fichier.", "is_correct": false },
+        { "id": "b", "text": "Une couleur mélangée, un dégradé entre blue et green.", "is_correct": false },
+        { "id": "c", "text": "Aucune couleur ne s'applique, car les deux classes entrent en conflit et s'annulent.", "is_correct": false },
+        { "id": "d", "text": "green, car les deux sélecteurs ont une spécificité égale (une seule classe chacun), et c'est donc la règle déclarée en dernier dans le fichier qui l'emporte.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Les sélecteurs .texte et .souligne ont exactement la même spécificité, chacun étant composé d'une seule classe. Lorsque deux règles de spécificité égale ciblent la même propriété sur le même élément, c'est l'ordre d'apparition dans le CSS qui départage : la règle déclarée en dernier (ici .souligne, avec color: green) l'emporte sur la précédente. Le texte s'affichera donc en vert, illustrant l'importance de l'ordre des règles lorsque les spécificités sont identiques.",
+      "wrong_answer_explanations": {
+        "a": "En cas de spécificité égale, c'est la dernière règle déclarée dans le fichier qui l'emporte, pas la première.",
+        "b": "CSS ne mélange jamais deux valeurs de couleur en conflit sur une même propriété ; une seule des deux déclarations s'applique effectivement, en fonction de la spécificité puis de l'ordre.",
+        "c": "Un conflit entre deux règles CSS ne provoque jamais une absence totale de style ; il se résout toujours de façon déterministe via la spécificité puis l'ordre d'apparition."
+      },
+      "memory_tip": "À spécificité égale, c'est toujours la règle déclarée en dernier dans le fichier qui l'emporte.",
+      "concept_tested": "resolution_conflit_specificite_egale"
+    },
+    {
+      "id_temp": "css-arch-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quelle est l'idée centrale de l'approche 'utility-first' (CSS utilitaire), popularisée par des frameworks comme Tailwind CSS ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Fournir un grand nombre de petites classes à responsabilité unique (comme .mt-4 ou .text-center), combinées directement dans le HTML, plutôt que d'écrire une classe sémantique personnalisée pour chaque composant.", "is_correct": true },
+        { "id": "b", "text": "Remplacer complètement le HTML par du CSS généré automatiquement.", "is_correct": false },
+        { "id": "c", "text": "Interdire l'utilisation de tout CSS personnalisé dans le projet, sous quelque forme que ce soit.", "is_correct": false },
+        { "id": "d", "text": "Fusionner CSS et JavaScript en un seul et même langage unifié.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'approche utility-first fournit une bibliothèque de classes très ciblées, chacune ne gérant généralement qu'une seule propriété ou un seul aspect visuel (comme une marge, une couleur de texte, ou un alignement). Ces classes sont combinées directement dans l'attribut class du HTML pour composer visuellement un élément, évitant d'avoir à inventer, nommer, documenter et maintenir une classe sémantique personnalisée pour chaque variante possible d'un composant, contrairement à une approche comme BEM.",
+      "wrong_answer_explanations": {
+        "b": "L'approche utility-first repose toujours sur du HTML classique, avec des classes CSS appliquées directement dedans ; elle ne génère ni ne remplace le HTML lui-même.",
+        "c": "L'approche utility-first n'interdit pas le CSS personnalisé ; elle le complète souvent pour des besoins spécifiques que les classes utilitaires ne couvrent pas nativement.",
+        "d": "CSS et JavaScript restent deux langages bien distincts dans l'approche utility-first, qui ne concerne que l'organisation des classes CSS, pas la fusion des langages."
+      },
+      "memory_tip": "Utility-first combine de nombreuses petites classes à responsabilité unique directement dans le HTML, plutôt que des classes sémantiques par composant.",
+      "concept_tested": "principe_utility_first"
+    },
+    {
+      "id_temp": "css-arch-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets dans l'ordre logique les étapes de construction d'un nom de classe BEM complet pour un bouton désactivé faisant partie d'un composant formulaire.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Identifier le bloc principal : formulaire" },
+        { "id": "b", "text": "Identifier l'élément concerné à l'intérieur du bloc : bouton, donnant formulaire__bouton" },
+        { "id": "c", "text": "Identifier la variante ou l'état à exprimer : désactivé" },
+        { "id": "d", "text": "Assembler le nom final avec le modificateur : formulaire__bouton--desactive" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Construire un nom de classe BEM suit toujours cette logique progressive : on part du bloc englobant (formulaire), on identifie ensuite l'élément concerné à l'intérieur de ce bloc (bouton), on détermine la variante ou l'état particulier à exprimer (désactivé), puis on assemble ces trois informations dans l'ordre attendu par la syntaxe BEM, donnant formulaire__bouton--desactive, un nom explicite qui décrit précisément le rôle et l'état de cet élément sans ambiguïté.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Bloc, puis élément, puis modificateur : formulaire__bouton--desactive suit toujours cet ordre logique.",
+      "concept_tested": "construction_nom_classe_bem_complet"
+    },
+    {
+      "id_temp": "css-arch-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le nom de la couche ITCSS qui contient les styles de base appliqués directement aux éléments HTML natifs, sans classe.",
+      "code_snippet": "La couche ITCSS ___ contient des règles comme 'a { text-decoration: underline; }', appliquées directement aux sélecteurs de type.",
+      "choices": [
+        { "id": "a", "text": "Settings", "is_correct": false },
+        { "id": "b", "text": "Elements", "is_correct": true },
+        { "id": "c", "text": "Components", "is_correct": false },
+        { "id": "d", "text": "Utilities", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La couche Elements d'ITCSS (Inverted Triangle CSS) regroupe les styles par défaut appliqués directement aux éléments HTML natifs, sans classe, comme la mise en forme de base des titres, paragraphes ou liens. Elle se situe relativement tôt dans la cascade ITCSS, avant les composants et les utilitaires, car ces styles très généraux doivent pouvoir être surchargés facilement par des règles plus spécifiques définies plus loin dans la feuille de style.",
+      "wrong_answer_explanations": {
+        "a": "Settings contient les variables globales (couleurs, tailles), sans générer directement de CSS appliqué à des sélecteurs.",
+        "c": "Components contient les styles des composants réutilisables concrets du projet (comme .carte ou .bouton), pas les styles par défaut des éléments HTML natifs.",
+        "d": "Utilities contient de petites classes utilitaires à responsabilité unique, appliquées en dernier dans la cascade, pas les styles de base des éléments natifs."
+      },
+      "memory_tip": "La couche Elements d'ITCSS stylise directement les éléments HTML natifs, sans classe, tôt dans la cascade.",
+      "concept_tested": "couche_elements_itcss"
+    },
+    {
+      "id_temp": "css-arch-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : les classes utilitaires (utility-first) rendent toujours le HTML illisible et impossible à maintenir sur le long terme, sans aucune exception.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Bien que l'approche utility-first ajoute davantage de classes dans le HTML, de nombreuses équipes la trouvent parfaitement maintenable à grande échelle, notamment parce qu'elle évite d'inventer et de documenter des noms de classes sémantiques pour chaque variante possible, et parce que des outils (comme des composants réutilisables dans les frameworks JS, ou des mécanismes de regroupement de classes) permettent d'éviter de dupliquer de longues combinaisons de classes utilitaires partout dans le HTML. Le choix entre BEM et utility-first dépend surtout du contexte et des préférences d'équipe, pas d'une supériorité universelle et absolue de l'une des deux approches.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignorerait que de nombreuses équipes et frameworks utilisent l'approche utility-first avec succès à grande échelle, en s'appuyant sur des outils qui limitent la répétition et préservent la lisibilité."
+      },
+      "memory_tip": "L'utility-first n'est pas intrinsèquement illisible ; sa maintenabilité dépend des outils et conventions mis en place autour d'elle.",
+      "concept_tested": "nuance_maintenabilite_utility_first"
+    },
+    {
+      "id_temp": "css-arch-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi l'utilisation excessive de !important est-elle généralement déconseillée dans une architecture CSS bien maintenue ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "!important est une syntaxe obsolète, retirée des spécifications CSS récentes.", "is_correct": false },
+        { "id": "b", "text": "!important ralentit toujours significativement le rendu de la page dans le navigateur.", "is_correct": false },
+        { "id": "c", "text": "!important court-circuite l'ordre normal de spécificité, rendant très difficile la prévision et la surcharge des styles, ce qui pousse souvent à empiler encore plus de !important pour corriger les conflits suivants.", "is_correct": true },
+        { "id": "d", "text": "!important ne fonctionne que sur les propriétés de couleur, jamais sur les autres propriétés CSS.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "!important donne à une déclaration une priorité qui dépasse le calcul normal de spécificité, quelle que soit la spécificité réelle du sélecteur qui la porte. Si un développeur veut ensuite surcharger cette règle ailleurs, il doit lui aussi recourir à !important (ou à un sélecteur encore plus spécifique), créant une escalade en cascade de plus en plus difficile à suivre et à déboguer, ce qui va à l'encontre de l'objectif même d'une architecture CSS prévisible et maintenable.",
+      "wrong_answer_explanations": {
+        "a": "!important reste une syntaxe parfaitement valide et largement supportée dans les spécifications CSS actuelles ; elle n'a jamais été retirée.",
+        "b": "!important n'a aucun impact mesurable sur la performance de rendu ; son effet est purement lié à l'ordre de priorité des déclarations, pas à la vitesse d'exécution.",
+        "d": "!important fonctionne sur n'importe quelle déclaration CSS valide, quelle que soit la propriété concernée, pas seulement sur les couleurs."
+      },
+      "memory_tip": "!important court-circuite la spécificité normale, provoquant souvent une escalade en cascade difficile à maintenir.",
+      "concept_tested": "risque_abus_important"
+    },
+    {
+      "id_temp": "css-arch-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce CSS, quelle taille de police sera appliquée à l'élément <p id=\"intro\" class=\"texte\">bonjour</p> ?",
+      "code_snippet": ".texte { font-size: 14px; }\n#intro { font-size: 20px !important; }\np { font-size: 12px; }",
+      "choices": [
+        { "id": "a", "text": "12px, car la règle sur l'élément p est déclarée en dernier.", "is_correct": false },
+        { "id": "b", "text": "14px, car .texte est jugé plus spécifique qu'un sélecteur de type.", "is_correct": false },
+        { "id": "c", "text": "Aucune taille ne s'applique, car !important annule toutes les règles CSS de la page entière.", "is_correct": false },
+        { "id": "d", "text": "20px, car !important sur #intro l'emporte sur toutes les autres règles, quelle que soit leur spécificité ou leur ordre d'apparition.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "!important donne à une déclaration une priorité qui outrepasse le calcul normal de spécificité : même si #intro (un id) a déjà une spécificité plus élevée que .texte (une classe) ou p (un sélecteur de type), l'ajout de !important renforce encore cette priorité au point de l'emporter sur toutes les autres règles ciblant la même propriété sur cet élément, peu importe leur ordre d'apparition dans le fichier. Le texte s'affichera donc à 20px.",
+      "wrong_answer_explanations": {
+        "a": "L'ordre d'apparition ne départage les règles qu'en cas de spécificité strictement égale ; ici, #intro avec !important l'emporte indépendamment de sa position dans le fichier.",
+        "b": "La comparaison de spécificité n'entre même pas en jeu ici, car !important sur #intro impose sa priorité avant toute considération de spécificité relative entre les autres règles.",
+        "c": "!important ne s'applique qu'à la déclaration précise sur laquelle il est écrit ; il n'a aucun effet sur les autres règles de la page qui ne le portent pas."
+      },
+      "memory_tip": "!important sur une déclaration l'emporte sur toutes les autres, indépendamment de la spécificité ou de l'ordre.",
+      "concept_tested": "priorite_important_sur_specificite"
+    },
+    {
+      "id_temp": "css-arch-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette règle CSS, censée ne cibler que les boutons désactivés d'un formulaire de contact précis, est si spécifique qu'elle devient impossible à surcharger ailleurs dans le projet. Quelle ligne pose le plus de problème ?",
+      "code_snippet": "1: form#contact-form div.champs button.bouton.desactive { opacity: 0.5; }\n2: .bouton--desactive { opacity: 0.5; }\n3: .bouton { cursor: pointer; }\n4: button { border: none; }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1 : combine un sélecteur de type, un identifiant, et plusieurs classes imbriquées sur quatre niveaux, générant une spécificité extrême quasi impossible à surcharger proprement ailleurs.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 1 combine un sélecteur de type (form), un identifiant (#contact-form) au poids de spécificité très élevé, un autre sélecteur de type (div, button), et deux classes (.champs, .bouton, .desactive) imbriqués sur quatre niveaux. Cette accumulation atteint une spécificité si élevée qu'il devient quasiment impossible de la surcharger avec une classe équivalente ailleurs dans le projet, contrairement à la ligne 2 qui exprime la même intention avec une seule classe BEM (.bouton--desactive), bien plus facile à maintenir et à surcharger si nécessaire.",
+      "wrong_answer_explanations": {
+        "b": "Ce sélecteur BEM à classe unique (.bouton--desactive) a une spécificité modérée et facilement surchargeable ; c'est justement l'alternative recommandée à la ligne 1.",
+        "c": "Ce sélecteur à classe unique a une spécificité faible et facile à surcharger ; ce n'est pas la source du problème ici.",
+        "d": "Ce sélecteur à type unique a une spécificité très faible et facile à surcharger, sans difficulté particulière."
+      },
+      "memory_tip": "Combiner id, sélecteurs de type et classes imbriquées sur plusieurs niveaux génère une spécificité extrême, difficile à surcharger.",
+      "concept_tested": "identification_selecteur_trop_specifique"
+    },
+    {
+      "id_temp": "css-arch-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque méthodologie CSS à sa préoccupation principale.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "BEM", "right": "Nommage clair des blocs, éléments et modificateurs pour éviter l'ambiguïté" },
+        { "left": "SMACSS", "right": "Catégoriser les styles en base, layout, module, état et thème" },
+        { "left": "OOCSS", "right": "Séparer la structure de l'apparence pour maximiser la réutilisation des styles" },
+        { "left": "ITCSS", "right": "Organiser les couches CSS de la plus générique à la plus spécifique pour contrôler la cascade" }
+      ],
+      "correct_answer_explanation": "Ces quatre méthodologies abordent la maintenabilité du CSS sous des angles complémentaires. BEM se concentre sur la clarté du nommage des classes. SMACSS propose une catégorisation des types de styles selon leur rôle. OOCSS vise la réutilisation maximale en séparant structure et apparence. ITCSS s'attaque à l'ordre d'apparition des règles dans la cascade, pour que les styles les plus généraux soient toujours facilement surchargeables par les plus spécifiques. Ces approches sont souvent combinées entre elles plutôt qu'utilisées isolément sur un même projet.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "BEM nomme, SMACSS catégorise, OOCSS sépare structure et apparence, ITCSS ordonne la cascade.",
+      "concept_tested": "distinction_methodologies_css"
+    },
+    {
+      "id_temp": "css-arch-015",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le terme désignant des valeurs de design réutilisables (couleurs, espacements, tailles), souvent centralisées sous forme de variables CSS.",
+      "code_snippet": "Les ___ de design, comme --couleur-primaire ou --espace-moyen, centralisent les valeurs réutilisables d'un système de design.",
+      "choices": [
+        { "id": "a", "text": "sélecteurs", "is_correct": false },
+        { "id": "b", "text": "tokens", "is_correct": true },
+        { "id": "c", "text": "media queries", "is_correct": false },
+        { "id": "d", "text": "keyframes", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les tokens de design (design tokens) sont des valeurs de design centralisées et nommées, souvent implémentées en CSS via des variables personnalisées comme --couleur-primaire: #0056b3;, qui permettent de réutiliser une même valeur cohérente à travers tout un projet, et de la modifier en un seul endroit si le design évolue, plutôt que de la dupliquer dans chaque fichier CSS concerné.",
+      "wrong_answer_explanations": {
+        "a": "Un sélecteur cible des éléments HTML pour leur appliquer des styles ; ce n'est pas la notion de valeur de design réutilisable décrite ici.",
+        "c": "Une media query applique des styles conditionnels selon les caractéristiques de l'écran, sans rapport avec la centralisation de valeurs réutilisables.",
+        "d": "Une règle keyframes définit les étapes d'une animation CSS, sans rapport avec la notion de token de design."
+      },
+      "memory_tip": "Les tokens de design centralisent des valeurs réutilisables (couleurs, espacements) souvent via des variables CSS personnalisées.",
+      "concept_tested": "definition_design_tokens"
+    },
+    {
+      "id_temp": "css-arch-016",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le CSS scoping par composant (comme les CSS Modules ou le style scoping des frameworks JS) aide-t-il à éviter les collisions de noms de classes sur de grands projets ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il interdit complètement l'utilisation de classes CSS dans tout le projet.", "is_correct": false },
+        { "id": "b", "text": "Il transforme automatiquement tout le CSS en JavaScript inline.", "is_correct": false },
+        { "id": "c", "text": "Il génère ou isole automatiquement des noms de classes uniques par composant, garantissant qu'un même nom de classe utilisé dans deux composants différents ne puisse jamais entrer en conflit.", "is_correct": true },
+        { "id": "d", "text": "Il empêche définitivement toute personnalisation visuelle des composants concernés.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec le CSS scoping, deux composants peuvent chacun définir une classe .titre sans jamais entrer en conflit, car l'outil de build (CSS Modules, ou le mécanisme de scoping d'un framework JS) génère automatiquement des noms de classes uniques en coulisses (comme .titre_a3f2b), ou isole autrement la portée de chaque règle au composant qui la définit. Cela élimine le besoin de préfixer manuellement chaque classe pour éviter les collisions, un problème fréquent sur les grands projets utilisant du CSS global classique.",
+      "wrong_answer_explanations": {
+        "a": "Le CSS scoping repose toujours sur des classes CSS classiques ; il ne les interdit pas, il isole simplement leur portée par composant.",
+        "b": "Le CSS scoping reste du CSS classique dans des fichiers dédiés (ou des blocs style de composants) ; il ne transforme pas le CSS en JavaScript inline.",
+        "d": "Le CSS scoping n'empêche aucune personnalisation visuelle ; il isole simplement la portée des noms de classes pour éviter les conflits accidentels entre composants."
+      },
+      "memory_tip": "Le CSS scoping isole ou génère des noms de classes uniques par composant, éliminant les collisions de noms sur de grands projets.",
+      "concept_tested": "avantage_css_scoping_composant"
+    },
+    {
+      "id_temp": "css-arch-017",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : centraliser les valeurs de design dans des variables CSS personnalisées (tokens) facilite la mise en place de thèmes (comme un mode sombre) sans dupliquer les règles de style à travers tout le projet.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Si toutes les couleurs et autres valeurs de design proviennent de variables CSS centralisées (comme --fond, --texte), mettre en place un thème sombre revient simplement à redéfinir ces variables dans un contexte donné (par exemple sur une classe .theme-sombre), sans avoir à réécrire ni dupliquer chaque règle CSS individuelle qui utilise déjà ces variables. Tous les éléments héritant de ces variables changent automatiquement d'apparence, ce qui rend la maintenance d'un système de thèmes beaucoup plus simple qu'en dupliquant des feuilles de style entières.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait l'un des principaux avantages pratiques des tokens de design centralisés, précisément conçus pour faciliter ce genre de changement global cohérent sans duplication."
+      },
+      "memory_tip": "Des tokens centralisés permettent de changer de thème en redéfinissant simplement les variables, sans dupliquer les règles de style.",
+      "concept_tested": "avantage_tokens_pour_theming"
+    },
+    {
+      "id_temp": "css-arch-018",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce CSS utilisant des variables personnalisées, quelle couleur de fond aura le bouton situé à l'intérieur de la section au thème sombre ?",
+      "code_snippet": ":root { --fond: white; }\n.theme-sombre { --fond: #1a1a1a; }\n.bouton { background-color: var(--fond); }\n\n<div class=\"theme-sombre\"><button class=\"bouton\">Valider</button></div>",
+      "choices": [
+        { "id": "a", "text": "white, car :root a toujours la priorité sur toute redéfinition ultérieure.", "is_correct": false },
+        { "id": "b", "text": "Aucune couleur ne s'applique, car une variable CSS ne peut être redéfinie qu'une seule fois par page.", "is_correct": false },
+        { "id": "c", "text": "Une erreur CSS est levée, car --fond est défini deux fois dans le même fichier.", "is_correct": false },
+        { "id": "d", "text": "#1a1a1a, car .theme-sombre redéfinit --fond dans son propre scope, et le bouton, étant un descendant de cet élément, hérite de cette valeur redéfinie plutôt que de celle de :root.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Les variables CSS personnalisées suivent les règles normales de cascade et d'héritage : une redéfinition de --fond sur .theme-sombre s'applique à cet élément et à tous ses descendants, sauf s'ils redéfinissent eux-mêmes cette variable. Le bouton, étant un descendant direct de l'élément portant la classe .theme-sombre, hérite donc de la valeur #1a1a1a plutôt que de la valeur white définie plus généralement sur :root, exactement comme n'importe quelle propriété CSS héritée redéfinie dans un contexte plus spécifique.",
+      "wrong_answer_explanations": {
+        "a": ":root définit une valeur par défaut globale, mais celle-ci peut toujours être redéfinie dans un contexte plus spécifique comme .theme-sombre, qui l'emporte alors pour tous ses descendants.",
+        "b": "Une variable CSS personnalisée peut être redéfinie autant de fois que nécessaire, dans différents contextes ou sélecteurs, sans aucune limite technique.",
+        "c": "Redéfinir une même variable CSS dans deux sélecteurs différents est parfaitement valide et ne provoque aucune erreur ; c'est même le mécanisme central permettant la gestion de thèmes."
+      },
+      "memory_tip": "Une variable CSS redéfinie dans un scope plus spécifique l'emporte pour tous les descendants de ce scope.",
+      "concept_tested": "heritage_variable_css_redefinie"
+    },
+    {
+      "id_temp": "css-arch-019",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que signifie le principe de 'responsabilité unique' appliqué aux classes CSS dans une architecture bien maintenue ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Chaque classe devrait avoir un rôle clair et limité (comme gérer uniquement une marge, ou uniquement une couleur de texte), plutôt que de mélanger de nombreuses responsabilités disparates dans une seule classe fourre-tout.", "is_correct": true },
+        { "id": "b", "text": "Chaque classe ne peut être utilisée que par un seul élément HTML dans toute la page.", "is_correct": false },
+        { "id": "c", "text": "Chaque fichier CSS ne peut contenir qu'une seule classe au total.", "is_correct": false },
+        { "id": "d", "text": "Chaque classe doit obligatoirement correspondre à un seul mot, sans tiret ni underscore.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une classe à responsabilité unique reste ciblée sur un rôle précis (par exemple .mt-4 ne gère que la marge du haut), ce qui la rend facilement réutilisable dans des contextes très différents, sans effet de bord inattendu. À l'inverse, une classe fourre-tout qui mélangerait marges, couleurs, polices et bordures en une seule règle devient difficile à réutiliser ailleurs sans hériter aussi de styles non désirés, et complique la maintenance dès qu'un seul de ces aspects doit changer.",
+      "wrong_answer_explanations": {
+        "b": "Une classe CSS peut être appliquée à autant d'éléments que nécessaire sur une page ; rien n'empêche sa réutilisation, bien au contraire, c'est même l'un des intérêts principaux d'une classe bien conçue.",
+        "c": "Un fichier CSS peut contenir autant de classes que nécessaire ; le principe de responsabilité unique concerne le rôle de chaque classe individuellement, pas le nombre de classes par fichier.",
+        "d": "La convention de nommage (un mot, un tiret, un underscore) est indépendante du principe de responsabilité unique, qui concerne le rôle fonctionnel de la classe, pas la forme de son nom."
+      },
+      "memory_tip": "Une classe à responsabilité unique gère un seul aspect visuel précis, la rendant réutilisable sans effet de bord.",
+      "concept_tested": "principe_responsabilite_unique_classe"
+    },
+    {
+      "id_temp": "css-arch-020",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets dans l'ordre les couches de la méthodologie ITCSS, de la plus générique (en haut de la cascade) à la plus spécifique (en bas de la cascade).",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Settings (variables globales, sans génération directe de CSS)" },
+        { "id": "b", "text": "Generic (reset et normalisation de base)" },
+        { "id": "c", "text": "Elements (styles par défaut des éléments HTML natifs)" },
+        { "id": "d", "text": "Components (styles des composants réutilisables du projet)" },
+        { "id": "e", "text": "Utilities (petites classes utilitaires à responsabilité unique, appliquées en dernier)" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "ITCSS (Inverted Triangle CSS) organise le CSS en couches de spécificité croissante : Settings définit les variables globales sans générer de CSS directement appliqué ; Generic applique les resets et normalisations très larges ; Elements stylise les éléments HTML natifs sans classe ; Components regroupe les styles des composants réutilisables du projet, plus spécifiques ; enfin Utilities contient de petites classes à responsabilité unique, volontairement placées en dernier pour pouvoir surcharger facilement tout le reste grâce à leur position tardive dans la cascade. Cet ordre croissant en spécificité limite fortement les conflits typiques des grands projets CSS.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "ITCSS ordonne le CSS du plus générique (Settings) au plus spécifique (Utilities), pour une cascade prévisible.",
+      "concept_tested": "ordre_couches_itcss"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "BEM (Block Element Modifier)",
+      "short_definition": "Convention de nommage rendant explicite la relation entre un bloc, ses éléments et ses variantes.",
+      "concrete_example": ".carte__titre--souligne désigne l'élément titre du bloc carte, dans sa variante soulignée."
+    },
+    {
+      "term": "Utility-first CSS",
+      "short_definition": "Approche combinant de nombreuses petites classes à responsabilité unique directement dans le HTML.",
+      "concrete_example": "class=\"mt-4 text-center text-blue-600\" combine trois classes utilitaires ciblées."
+    },
+    {
+      "term": "Spécificité CSS",
+      "short_definition": "Poids attribué à un sélecteur, déterminant quelle règle s'applique en cas de conflit sur une même propriété.",
+      "concrete_example": "#intro a une spécificité plus élevée que .texte, qui elle-même dépasse celle de p."
+    },
+    {
+      "term": "ITCSS (Inverted Triangle CSS)",
+      "short_definition": "Méthodologie organisant le CSS en couches, du plus générique au plus spécifique, pour contrôler la cascade.",
+      "concrete_example": "Settings, Generic, Elements, Components et Utilities forment les couches croissantes d'ITCSS."
+    },
+    {
+      "term": "Design token",
+      "short_definition": "Valeur de design centralisée et réutilisable, souvent implémentée via une variable CSS personnalisée.",
+      "concrete_example": "--couleur-primaire: #0056b3; centralise une couleur réutilisée dans tout le projet."
+    },
+    {
+      "term": "!important",
+      "short_definition": "Mot-clé CSS donnant à une déclaration une priorité qui dépasse le calcul normal de spécificité.",
+      "concrete_example": "color: red !important; l'emporte sur toute autre règle ciblant la couleur de cet élément."
+    },
+    {
+      "term": "CSS scoping",
+      "short_definition": "Isolation automatique de la portée des classes CSS à un composant, évitant les collisions de noms.",
+      "concrete_example": "Les CSS Modules génèrent des noms de classes uniques comme .titre_a3f2b pour chaque composant."
+    }
+  ]
+}

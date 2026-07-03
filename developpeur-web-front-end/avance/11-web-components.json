@@ -1,0 +1,368 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "Web Components — Custom Elements et Shadow DOM",
+  "lesson": {
+    "title": "Créer ses propres balises HTML réutilisables",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Les Web Components sont un ensemble de standards natifs du navigateur permettant de créer des éléments HTML personnalisés et réutilisables, encapsulés, sans dépendre d'un framework JavaScript externe comme React ou Vue."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "customElements.define(\"mon-composant\", MaClasse) enregistre un nouvel élément HTML personnalisé. Le nom doit obligatoirement contenir un tiret (comme mon-bouton), pour le distinguer des balises HTML natives actuelles et futures, qui n'en contiennent jamais."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Le Shadow DOM fonctionne comme une bulle isolée autour d'un composant : le CSS écrit à l'intérieur ne fuit jamais vers l'extérieur, et le CSS de la page principale n'affecte jamais accidentellement l'intérieur du composant, exactement comme une pièce insonorisée protège des bruits environnants dans les deux sens."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "connectedCallback() est une méthode spéciale automatiquement appelée quand l'élément personnalisé est inséré dans le DOM, souvent utilisée pour initialiser son contenu ou attacher des écouteurs d'événements, l'équivalent du montage d'un composant dans un framework moderne."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "web-components-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le nom d'un élément personnalisé doit-il obligatoirement contenir un tiret, comme mon-bouton ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour des raisons purement esthétiques, sans conséquence technique réelle.", "is_correct": false },
+        { "id": "b", "text": "Pour garantir qu'il ne puisse jamais entrer en conflit avec une balise HTML native actuelle ou future, qui n'en contient jamais.", "is_correct": true },
+        { "id": "c", "text": "Parce que le tiret améliore automatiquement les performances de rendu de l'élément.", "is_correct": false },
+        { "id": "d", "text": "Parce que customElements.define() refuse tout autre caractère que les lettres et le tiret.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La spécification des Web Components impose ce tiret comme règle de nommage stricte, précisément pour éviter toute collision avec une balise HTML native existante ou introduite dans une future version du standard, qui elle-même ne contiendra jamais de tiret dans son nom. Cette convention garantit une compatibilité future sans ambiguïté entre les éléments personnalisés créés par les développeurs et ceux définis par le standard HTML lui-même.",
+      "wrong_answer_explanations": {
+        "a": "Cette règle a une justification technique précise et documentée, pas seulement esthétique ou stylistique.",
+        "c": "Le tiret n'a aucun effet sur la performance de rendu de l'élément ; son rôle est uniquement de garantir l'absence de conflit de nommage.",
+        "d": "D'autres caractères sont autorisés dans le nom, comme des chiffres après le premier caractère ; la seule contrainte stricte est la présence obligatoire d'au moins un tiret."
+      },
+      "memory_tip": "Le tiret obligatoire dans le nom d'un élément personnalisé garantit qu'il n'entre jamais en conflit avec une balise HTML native, présente ou future.",
+      "concept_tested": "obligation_tiret_nom_element_personnalise"
+    },
+    {
+      "id_temp": "web-components-002",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la méthode qui enregistre un nouvel élément HTML personnalisé auprès du navigateur.",
+      "code_snippet": "customElements.___(\"mon-compteur\", CompteurPersonnalise);",
+      "choices": [
+        { "id": "a", "text": "register", "is_correct": false },
+        { "id": "b", "text": "create", "is_correct": false },
+        { "id": "c", "text": "define", "is_correct": true },
+        { "id": "d", "text": "add", "is_correct": false }
+      ],
+      "correct_answer_explanation": "customElements.define(nom, classe) enregistre officiellement un élément personnalisé auprès du navigateur, associant le nom de balise (contenant obligatoirement un tiret) à une classe JavaScript qui hérite de HTMLElement. Une fois enregistré, cet élément peut être utilisé directement dans le HTML de la page, comme <mon-compteur></mon-compteur>, exactement comme une balise native.",
+      "wrong_answer_explanations": {
+        "a": "register n'est pas la méthode correcte de l'API customElements ; le nom officiel et standard est define.",
+        "b": "create n'existe pas non plus comme méthode de customElements pour cet usage précis.",
+        "d": "add n'est pas la méthode reconnue ; l'API standard utilise systématiquement define pour enregistrer un nouvel élément personnalisé."
+      },
+      "memory_tip": "customElements.define(nom, classe) enregistre un élément personnalisé, avec un nom contenant obligatoirement un tiret.",
+      "concept_tested": "methode_customelements_define"
+    },
+    {
+      "id_temp": "web-components-003",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : le CSS déclaré à l'intérieur d'un Shadow DOM n'affecte jamais les éléments situés en dehors de ce Shadow DOM, et inversement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Le Shadow DOM crée une frontière d'encapsulation stricte pour le style : les règles CSS écrites à l'intérieur restent isolées et ne fuient jamais vers le reste de la page, tandis que le CSS global de la page n'affecte pas non plus, par défaut, le contenu à l'intérieur du Shadow DOM. Cette isolation bidirectionnelle est l'un des principaux avantages des Web Components pour créer des composants véritablement réutilisables, sans conflit de style imprévisible avec le reste d'une application.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait précisément l'objectif principal du Shadow DOM, qui est cette isolation stricte et bidirectionnelle du style, l'un de ses avantages les plus recherchés."
+      },
+      "memory_tip": "Le Shadow DOM isole le CSS dans les deux sens : rien ne fuit vers l'extérieur, rien ne s'infiltre depuis l'extérieur.",
+      "concept_tested": "isolation_css_bidirectionnelle_shadow_dom"
+    },
+    {
+      "id_temp": "web-components-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cet élément personnalisé provoque une erreur au moment de son enregistrement. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: class MonBadge extends HTMLElement {\n2:   connectedCallback() {\n3:     this.textContent = \"Nouveau\";\n4:   }\n5: }\n6: customElements.define(\"badge\", MonBadge);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 6 : le nom \"badge\" ne contient aucun tiret, ce qui est obligatoire pour un élément personnalisé.", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 2", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 6 tente d'enregistrer un élément nommé \"badge\", sans aucun tiret. Le navigateur refuse cet enregistrement et lève une erreur explicite, car la spécification exige strictement qu'un nom d'élément personnalisé contienne au moins un tiret, pour le distinguer sans ambiguïté des balises HTML natives. Il fallait choisir un nom comme \"mon-badge\" ou \"badge-notification\" pour respecter cette règle.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la classe MonBadge, héritant de HTMLElement, est correctement écrite.",
+        "c": "this.textContent = \"Nouveau\"; est une instruction correcte à l'intérieur de connectedCallback().",
+        "d": "connectedCallback() est correctement défini comme méthode spéciale de l'élément personnalisé."
+      },
+      "memory_tip": "Un nom d'élément personnalisé sans tiret provoque systématiquement une erreur lors de son enregistrement avec customElements.define().",
+      "concept_tested": "erreur_nom_sans_tiret_customelements"
+    },
+    {
+      "id_temp": "web-components-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque concept des Web Components à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Custom Elements", "right": "API permettant de définir de nouvelles balises HTML personnalisées" },
+        { "left": "Shadow DOM", "right": "Arbre DOM encapsulé, isolant le style et la structure d'un composant" },
+        { "left": "connectedCallback()", "right": "Méthode appelée automatiquement quand l'élément est inséré dans le DOM" },
+        { "left": "HTML Templates (<template>)", "right": "Balise contenant du HTML inerte, réutilisable pour cloner du contenu" }
+      ],
+      "correct_answer_explanation": "Ces quatre concepts forment ensemble la base des Web Components. Custom Elements définit la structure et le comportement JavaScript du composant. Shadow DOM assure son isolation visuelle et structurelle. connectedCallback() gère son cycle de vie au moment de son insertion réelle dans la page. <template> permet de définir à l'avance une structure HTML réutilisable, clonée dynamiquement à chaque instanciation du composant, sans être rendue tant qu'elle n'est pas explicitement utilisée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Custom Elements définit le comportement, Shadow DOM isole le style, connectedCallback gère l'insertion, template fournit une structure réutilisable.",
+      "concept_tested": "correspondance_concepts_web_components"
+    },
+    {
+      "id_temp": "web-components-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un développeur définit un style .titre { color: red; } dans le Shadow DOM d'un composant, et un style .titre { color: blue; } dans le CSS global de la page. Quelle couleur aura un élément .titre situé à l'intérieur de ce composant ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Rouge, car le style interne au Shadow DOM prévaut toujours pour le contenu qu'il encapsule, sans être affecté par le CSS externe de la page.", "is_correct": true },
+        { "id": "b", "text": "Bleu, car le CSS global de la page a toujours la priorité sur celui du Shadow DOM.", "is_correct": false },
+        { "id": "c", "text": "Une couleur mélangée entre le rouge et le bleu.", "is_correct": false },
+        { "id": "d", "text": "Aucune couleur, les deux styles s'annulant mutuellement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Grâce à l'isolation stricte du Shadow DOM, le CSS externe de la page (.titre { color: blue; }) ne pénètre jamais à l'intérieur du Shadow DOM du composant. Seul le style défini à l'intérieur de ce Shadow DOM s'applique à son propre contenu, donnant ainsi la couleur rouge à cet élément .titre précis, indépendamment de tout style global potentiellement conflictuel défini ailleurs dans la page.",
+      "wrong_answer_explanations": {
+        "b": "C'est l'inverse : le CSS global de la page n'a normalement aucune influence sur le contenu encapsulé à l'intérieur d'un Shadow DOM, précisément grâce à cette isolation stricte.",
+        "c": "CSS ne mélange jamais deux couleurs de cette façon ; une seule déclaration s'applique finalement, ici celle définie à l'intérieur du Shadow DOM.",
+        "d": "Les deux styles ne s'annulent jamais mutuellement ; celui du Shadow DOM prévaut simplement pour son propre contenu encapsulé, sans conflit réel avec l'extérieur."
+      },
+      "memory_tip": "Le style interne d'un Shadow DOM prévaut toujours pour son propre contenu, isolé du CSS global de la page, même en cas de sélecteurs identiques.",
+      "concept_tested": "priorite_style_shadow_dom_sur_css_global"
+    },
+    {
+      "id_temp": "web-components-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quel est l'un des principaux avantages des Web Components par rapport à des composants créés avec un framework comme React ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les Web Components s'exécutent toujours plus rapidement que n'importe quel composant React, sans exception.", "is_correct": false },
+        { "id": "b", "text": "Les Web Components ne peuvent contenir aucun état interne, contrairement aux composants React.", "is_correct": false },
+        { "id": "c", "text": "Les Web Components remplacent obligatoirement React dans tout projet qui les utilise.", "is_correct": false },
+        { "id": "d", "text": "Les Web Components sont nativement supportés par le navigateur, sans dépendre d'une bibliothèque externe, ce qui les rend réutilisables dans n'importe quel projet, quel que soit le framework utilisé ou son absence.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Les Web Components sont un standard natif du navigateur, ne nécessitant aucune bibliothèque ou framework externe pour fonctionner. Cela signifie qu'un composant créé avec cette technologie peut être utilisé dans un projet React, Vue, Angular, ou même un projet sans framework du tout, ce qui en fait une option particulièrement intéressante pour créer des composants d'interface partagés entre différentes équipes ou différents projets utilisant des technologies variées.",
+      "wrong_answer_explanations": {
+        "a": "La performance relative dépend fortement du contexte d'usage précis ; il n'existe aucune garantie générale et systématique que les Web Components soient toujours plus rapides que des composants React optimisés.",
+        "b": "Les Web Components peuvent parfaitement gérer un état interne, via des propriétés de leur classe JavaScript, exactement comme un composant React peut gérer son propre état.",
+        "c": "Les Web Components peuvent parfaitement coexister avec React dans un même projet, sans obligation de remplacement complet de l'un par l'autre."
+      },
+      "memory_tip": "Les Web Components sont nativement supportés par le navigateur, réutilisables dans n'importe quel projet, indépendamment du framework choisi.",
+      "concept_tested": "avantage_independance_framework_web_components"
+    },
+    {
+      "id_temp": "web-components-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces lignes dans l'ordre pour créer un élément personnalisé simple affichant un message de bienvenue.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "class MessageBienvenue extends HTMLElement {" },
+        { "id": "b", "text": "  connectedCallback() {" },
+        { "id": "c", "text": "    this.textContent = \"Bienvenue sur le site !\";" },
+        { "id": "d", "text": "  }" },
+        { "id": "e", "text": "}" },
+        { "id": "f", "text": "customElements.define(\"message-bienvenue\", MessageBienvenue);" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e", "f"],
+      "correct_answer_explanation": "On définit d'abord une classe qui hérite de HTMLElement, la classe de base pour tout élément personnalisé. À l'intérieur, connectedCallback() définit le contenu à afficher dès que l'élément est inséré dans le DOM de la page. Une fois la classe complètement définie et fermée, on l'enregistre avec customElements.define(), en lui donnant un nom valide contenant un tiret, avant de pouvoir l'utiliser comme <message-bienvenue></message-bienvenue> dans le HTML.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Une classe étend HTMLElement, connectedCallback définit son comportement à l'insertion, puis customElements.define() l'enregistre officiellement.",
+      "concept_tested": "construction_element_personnalise_simple"
+    },
+    {
+      "id_temp": "web-components-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la méthode appelée sur l'élément pour créer et attacher un Shadow DOM.",
+      "code_snippet": "class MonComposant extends HTMLElement {\n  constructor() {\n    super();\n    this.___({ mode: \"open\" });\n  }\n}",
+      "choices": [
+        { "id": "a", "text": "attachShadow", "is_correct": true },
+        { "id": "b", "text": "createShadow", "is_correct": false },
+        { "id": "c", "text": "shadowRoot", "is_correct": false },
+        { "id": "d", "text": "newShadow", "is_correct": false }
+      ],
+      "correct_answer_explanation": "this.attachShadow({ mode: \"open\" }) crée un Shadow DOM et l'attache à l'élément courant, renvoyant une racine (shadowRoot) sur laquelle on peut ensuite insérer du contenu HTML et des styles isolés. Le mode \"open\" permet d'accéder à ce Shadow DOM depuis l'extérieur via element.shadowRoot, tandis que \"closed\" le rendrait inaccessible depuis l'extérieur du composant.",
+      "wrong_answer_explanations": {
+        "b": "createShadow n'est pas la méthode reconnue ; l'API standard utilise attachShadow pour cet usage précis.",
+        "c": "shadowRoot est la propriété qui référence le Shadow DOM une fois créé, mais ce n'est pas la méthode utilisée pour le créer initialement.",
+        "d": "newShadow n'existe pas comme méthode standard des Web Components."
+      },
+      "memory_tip": "attachShadow({ mode: \"open\" }) crée et attache un Shadow DOM, accessible ensuite via la propriété shadowRoot.",
+      "concept_tested": "methode_attachshadow"
+    },
+    {
+      "id_temp": "web-components-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : le contenu d'une balise <template> est immédiatement rendu et visible dans la page dès son chargement, avant même d'être explicitement cloné en JavaScript.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Le contenu d'une balise <template> reste totalement inerte et invisible tant qu'il n'a pas été explicitement cloné (souvent avec template.content.cloneNode(true)) et inséré ailleurs dans le DOM actif de la page, par exemple à l'intérieur d'un Shadow DOM. C'est précisément l'intérêt de <template> : définir une structure HTML réutilisable à l'avance, sans qu'elle ne s'affiche ni ne s'exécute prématurément (les scripts et images à l'intérieur ne se chargent pas non plus tant que le contenu n'est pas cloné et inséré activement).",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignorerait précisément la nature inerte du contenu d'un <template>, conçu pour ne jamais s'afficher automatiquement avant un clonage et une insertion explicites en JavaScript."
+      },
+      "memory_tip": "Le contenu d'un <template> reste totalement inerte et invisible tant qu'il n'est pas explicitement cloné et inséré ailleurs dans le DOM.",
+      "concept_tested": "template_contenu_inerte_avant_clonage"
+    },
+    {
+      "id_temp": "web-components-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que fait la méthode disconnectedCallback() dans le cycle de vie d'un élément personnalisé ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle désactive complètement l'élément sans le retirer de la page.", "is_correct": false },
+        { "id": "b", "text": "Elle empêche l'élément d'être inséré une seconde fois dans le DOM.", "is_correct": false },
+        { "id": "c", "text": "Elle est appelée automatiquement quand l'élément est retiré du DOM, souvent utilisée pour nettoyer des écouteurs d'événements ou des ressources.", "is_correct": true },
+        { "id": "d", "text": "Elle est appelée uniquement lors du premier chargement de la page, jamais ensuite.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "disconnectedCallback() est l'opposé symétrique de connectedCallback() : elle se déclenche automatiquement quand l'élément personnalisé est retiré du DOM (par exemple via remove() ou lors du remplacement d'une portion de page). C'est le moment idéal pour nettoyer proprement des ressources associées à cet élément, comme retirer des écouteurs d'événements globaux ou arrêter un minuteur, évitant ainsi des fuites de mémoire.",
+      "wrong_answer_explanations": {
+        "a": "disconnectedCallback() ne désactive rien ; elle réagit à un retrait réel de l'élément du DOM, un événement de cycle de vie différent d'une simple désactivation visuelle.",
+        "b": "Aucun mécanisme de ce type n'est lié à disconnectedCallback() ; un élément retiré peut tout à fait être réinséré ultérieurement, ce qui redéclencherait alors connectedCallback().",
+        "d": "disconnectedCallback() peut se déclencher plusieurs fois au cours de la vie de la page, à chaque fois que l'élément est retiré du DOM, pas uniquement une seule fois au chargement initial."
+      },
+      "memory_tip": "disconnectedCallback() se déclenche à chaque retrait réel de l'élément du DOM, idéal pour nettoyer proprement les ressources associées.",
+      "concept_tested": "cycle_vie_disconnectedcallback"
+    },
+    {
+      "id_temp": "web-components-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un élément personnalisé <mon-compteur valeur-initiale=\"5\"> définit observedAttributes() renvoyant [\"valeur-initiale\"] et une méthode attributeChangedCallback(). Que se passe-t-il si on modifie cet attribut en JavaScript après le chargement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "attributeChangedCallback() est automatiquement appelée, recevant le nom de l'attribut, son ancienne valeur et sa nouvelle valeur.", "is_correct": true },
+        { "id": "b", "text": "Rien ne se passe, un attribut ne peut jamais être modifié après le chargement initial de la page.", "is_correct": false },
+        { "id": "c", "text": "L'élément entier est automatiquement supprimé et recréé depuis zéro.", "is_correct": false },
+        { "id": "d", "text": "connectedCallback() est appelée à nouveau à chaque changement d'attribut.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Quand un attribut listé dans observedAttributes() change de valeur (via setAttribute() ou une modification directe dans le HTML), le navigateur appelle automatiquement attributeChangedCallback(nomAttribut, ancienneValeur, nouvelleValeur), permettant au composant de réagir précisément à ce changement, par exemple en mettant à jour son affichage interne en conséquence, sans avoir besoin de recréer entièrement l'élément.",
+      "wrong_answer_explanations": {
+        "b": "Les attributs HTML restent parfaitement modifiables après le chargement initial, via setAttribute() ou une manipulation directe du DOM ; ce n'est pas une limitation de ce mécanisme.",
+        "c": "L'élément n'est jamais supprimé et recréé automatiquement lors d'un simple changement d'attribut ; seul attributeChangedCallback() est déclenché pour permettre une réaction ciblée.",
+        "d": "connectedCallback() ne se redéclenche pas à chaque changement d'attribut ; elle ne s'exécute qu'au moment précis de l'insertion de l'élément dans le DOM, un événement de cycle de vie différent."
+      },
+      "memory_tip": "attributeChangedCallback() se déclenche automatiquement pour tout attribut listé dans observedAttributes() qui change de valeur.",
+      "concept_tested": "attributechangedcallback_observedattributes"
+    },
+    {
+      "id_temp": "web-components-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi doit-on toujours appeler super() en tout premier dans le constructor d'une classe qui étend HTMLElement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que super() enregistre automatiquement l'élément auprès de customElements.define().", "is_correct": false },
+        { "id": "b", "text": "Parce que super() crée automatiquement le Shadow DOM de l'élément.", "is_correct": false },
+        { "id": "c", "text": "super() est optionnel et peut être omis sans conséquence dans une classe d'élément personnalisé.", "is_correct": false },
+        { "id": "d", "text": "Parce que super() initialise la partie native de l'élément héritée de HTMLElement, indispensable avant toute utilisation de this dans le constructor.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Exactement comme pour n'importe quelle classe JavaScript utilisant extends, super() doit être appelée en tout premier dans le constructor d'une classe héritant de HTMLElement, car elle initialise la partie de l'objet gérée nativement par le navigateur (représentant l'élément DOM lui-même). Utiliser this avant cet appel provoquerait une erreur, exactement comme pour toute autre relation d'héritage de classe en JavaScript.",
+      "wrong_answer_explanations": {
+        "a": "L'enregistrement auprès de customElements.define() est une étape totalement séparée, effectuée après la définition complète de la classe, sans rapport avec l'appel à super() dans le constructor.",
+        "b": "Le Shadow DOM doit être créé explicitement avec attachShadow(), une opération distincte qui n'est jamais effectuée automatiquement par le simple appel à super().",
+        "c": "super() est absolument obligatoire dans ce contexte ; l'omettre provoquerait une erreur bloquante, exactement comme pour n'importe quelle classe enfant qui utiliserait this sans l'avoir appelée au préalable."
+      },
+      "memory_tip": "super() reste toujours obligatoire en premier dans le constructor d'une classe étendant HTMLElement, comme pour toute relation d'héritage de classe.",
+      "concept_tested": "obligation_super_constructor_element_personnalise"
+    },
+    {
+      "id_temp": "web-components-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque méthode du cycle de vie d'un élément personnalisé à son moment de déclenchement.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "constructor()", "right": "Appelé à la création de l'instance, avant toute insertion dans le DOM" },
+        { "left": "connectedCallback()", "right": "Appelé quand l'élément est inséré dans le DOM" },
+        { "left": "disconnectedCallback()", "right": "Appelé quand l'élément est retiré du DOM" },
+        { "left": "attributeChangedCallback()", "right": "Appelé quand un attribut observé change de valeur" }
+      ],
+      "correct_answer_explanation": "Ces quatre méthodes forment le cycle de vie complet d'un élément personnalisé, permettant de réagir précisément à chaque étape de son existence : création, insertion réelle dans une page visible, retrait éventuel, et changements d'attributs en cours de vie. Bien organiser la logique entre ces différentes méthodes évite des comportements inattendus, comme tenter d'accéder au DOM environnant avant que l'élément n'y soit réellement inséré.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "constructor crée, connectedCallback insère, disconnectedCallback retire, attributeChangedCallback réagit aux changements d'attributs.",
+      "concept_tested": "synthese_cycle_vie_element_personnalise"
+    },
+    {
+      "id_temp": "web-components-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cet élément personnalisé ne réagit jamais aux changements de son attribut couleur, malgré la présence d'attributeChangedCallback(). Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: class MonBadge extends HTMLElement {\n2:   attributeChangedCallback(nom, ancienne, nouvelle) {\n3:     console.log(`${nom} a changé : ${ancienne} -> ${nouvelle}`);\n4:   }\n5: }\n6: customElements.define(\"mon-badge\", MonBadge);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1 : il manque la méthode statique observedAttributes() qui liste explicitement les attributs à surveiller, sans laquelle attributeChangedCallback() n'est jamais déclenchée.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 6", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Même si attributeChangedCallback() est correctement définie, elle ne se déclenche jamais tant que la classe ne définit pas aussi une méthode statique observedAttributes() (par exemple static get observedAttributes() { return [\"couleur\"]; }), qui liste explicitement quels attributs doivent être surveillés. Sans cette liste, le navigateur ignore silencieusement tous les changements d'attributs pour cet élément, aucune notification n'étant jamais déclenchée.",
+      "wrong_answer_explanations": {
+        "b": "La signature et le contenu de attributeChangedCallback() sont corrects en eux-mêmes ; le problème est qu'elle n'est jamais appelée, faute de la liste observedAttributes() manquante.",
+        "c": "Le message affiché serait correct si la méthode était effectivement appelée ; ce n'est pas la source du problème.",
+        "d": "L'enregistrement de l'élément avec customElements.define() est syntaxiquement correct."
+      },
+      "memory_tip": "Sans la méthode statique observedAttributes() listant les attributs surveillés, attributeChangedCallback() n'est jamais déclenchée, peu importe les changements réels.",
+      "concept_tested": "oubli_observedattributes_static"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Web Components",
+      "short_definition": "Ensemble de standards natifs du navigateur permettant de créer des éléments HTML personnalisés et réutilisables.",
+      "concrete_example": "Un composant <mon-bouton> créé avec les Web Components fonctionne dans n'importe quel projet, avec ou sans framework."
+    },
+    {
+      "term": "customElements.define()",
+      "short_definition": "Méthode qui enregistre un nouvel élément HTML personnalisé auprès du navigateur.",
+      "concrete_example": "customElements.define(\"mon-badge\", MonBadge); rend l'élément <mon-badge> utilisable dans le HTML."
+    },
+    {
+      "term": "Shadow DOM",
+      "short_definition": "Arbre DOM encapsulé et isolé, qui protège le style et la structure d'un composant des influences extérieures.",
+      "concrete_example": "this.attachShadow({ mode: \"open\" }); crée un Shadow DOM isolé pour un composant."
+    },
+    {
+      "term": "connectedCallback()",
+      "short_definition": "Méthode automatiquement appelée quand un élément personnalisé est inséré dans le DOM.",
+      "concrete_example": "connectedCallback() { this.textContent = \"Bienvenue\"; } initialise le contenu à l'insertion."
+    },
+    {
+      "term": "disconnectedCallback()",
+      "short_definition": "Méthode automatiquement appelée quand un élément personnalisé est retiré du DOM.",
+      "concrete_example": "disconnectedCallback() { clearInterval(this.minuteur); } nettoie une ressource au retrait."
+    },
+    {
+      "term": "observedAttributes()",
+      "short_definition": "Méthode statique listant les attributs dont les changements doivent déclencher attributeChangedCallback().",
+      "concrete_example": "static get observedAttributes() { return [\"couleur\"]; } surveille cet attribut précis."
+    },
+    {
+      "term": "<template>",
+      "short_definition": "Balise contenant du HTML inerte et réutilisable, cloné explicitement en JavaScript avant d'être inséré activement.",
+      "concrete_example": "template.content.cloneNode(true) clone le contenu d'un <template> pour l'insérer dans un Shadow DOM."
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "JavaScript — Fonctions",
+  "lesson": {
+    "title": "Regrouper du code réutilisable",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une fonction est un bloc de code réutilisable que l'on peut exécuter autant de fois que nécessaire, avec des valeurs différentes à chaque appel. On la déclare avec le mot-clé function, suivi d'un nom, de parenthèses contenant les paramètres, et d'accolades contenant les instructions."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Une fonction est comme une recette de cuisine. Les paramètres sont les ingrédients qu'on peut faire varier, le corps de la fonction est la suite d'étapes à suivre, et return correspond au plat final que la recette produit."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Le mot-clé return renvoie une valeur depuis la fonction vers l'endroit où elle a été appelée. Si une fonction n'a pas de return explicite, elle renvoie automatiquement undefined."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Les fonctions fléchées (arrow functions) sont une syntaxe plus courte introduite avec ES6 : const addition = (a, b) => a + b; Quand le corps tient en une seule expression, le return est implicite et les accolades peuvent être omises."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-fonctions-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la différence entre un paramètre et un argument dans une fonction ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un paramètre est le nom utilisé dans la définition de la fonction, un argument est la valeur réelle fournie lors de l'appel.", "is_correct": true },
+        { "id": "b", "text": "Un paramètre est obligatoire, un argument est toujours optionnel.", "is_correct": false },
+        { "id": "c", "text": "Un argument ne peut être qu'un nombre, un paramètre peut être de n'importe quel type.", "is_correct": false },
+        { "id": "d", "text": "Il n'y a aucune différence, les deux mots sont parfaitement interchangeables.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le paramètre est le nom de variable utilisé dans la définition de la fonction, par exemple function saluer(prenom) où prenom est un paramètre. L'argument est la valeur concrète passée lors de l'appel, par exemple saluer(\"Alex\") où \"Alex\" est l'argument. Cette distinction est utile pour communiquer précisément sur le code, même si dans la pratique quotidienne les deux mots sont parfois utilisés l'un pour l'autre.",
+      "wrong_answer_explanations": {
+        "b": "Ni le paramètre ni l'argument n'ont de caractère obligatoire ou optionnel par nature ; cela dépend de comment la fonction est écrite (avec ou sans valeur par défaut).",
+        "c": "Un argument peut être de n'importe quel type de donnée (string, number, boolean, objet, fonction...), exactement comme un paramètre.",
+        "d": "Bien que souvent confondus dans le langage courant, les deux termes désignent des concepts distincts : la définition contre l'appel."
+      },
+      "memory_tip": "Paramètre = nom dans la recette. Argument = ingrédient réellement utilisé ce jour-là.",
+      "concept_tested": "difference_parametre_argument"
+    },
+    {
+      "id_temp": "js-fonctions-002",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "function addition(a, b) {\n  a + b;\n}\n\nconsole.log(addition(3, 4));",
+      "choices": [
+        { "id": "a", "text": "7", "is_correct": false },
+        { "id": "b", "text": "undefined", "is_correct": true },
+        { "id": "c", "text": "NaN", "is_correct": false },
+        { "id": "d", "text": "Une erreur de syntaxe.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction calcule bien a + b, mais elle ne le renvoie jamais avec return. Sans return explicite, une fonction JavaScript renvoie automatiquement undefined, peu importe les calculs effectués à l'intérieur. C'est un piège fréquent : le calcul a lieu, mais son résultat n'est jamais transmis à l'extérieur de la fonction.",
+      "wrong_answer_explanations": {
+        "a": "7 serait le résultat si la ligne disait return a + b; au lieu de simplement a + b;. Sans ce mot-clé, le résultat du calcul est perdu.",
+        "c": "NaN apparaîtrait si l'un des arguments n'était pas un nombre valide, ce qui n'est pas le cas ici puisque 3 et 4 sont bien des nombres.",
+        "d": "Le code est syntaxiquement valide ; l'absence de return n'est pas une erreur de syntaxe, juste un comportement différent de celui attendu."
+      },
+      "memory_tip": "Pas de return = la fonction renvoie undefined, même si elle calcule quelque chose à l'intérieur.",
+      "concept_tested": "fonction_sans_return_undefined"
+    },
+    {
+      "id_temp": "js-fonctions-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le mot-clé manquant pour que cette fonction renvoie le résultat du calcul à l'appelant.",
+      "code_snippet": "function multiplier(a, b) {\n  ___ a * b;\n}",
+      "choices": [
+        { "id": "a", "text": "return", "is_correct": true },
+        { "id": "b", "text": "give", "is_correct": false },
+        { "id": "c", "text": "output", "is_correct": false },
+        { "id": "d", "text": "send", "is_correct": false }
+      ],
+      "correct_answer_explanation": "return est le mot-clé qui interrompt l'exécution de la fonction et renvoie une valeur à l'endroit où la fonction a été appelée. Sans lui, le résultat du calcul a * b serait évalué mais perdu, et la fonction renverrait undefined par défaut.",
+      "wrong_answer_explanations": {
+        "b": "give n'est pas un mot-clé JavaScript reconnu.",
+        "c": "output n'existe pas non plus comme mot-clé du langage pour renvoyer une valeur.",
+        "d": "send n'est pas un mot-clé JavaScript ; il pourrait évoquer l'envoi de données réseau, mais ce n'est pas lié au retour d'une fonction."
+      },
+      "memory_tip": "return = retourner la valeur à celui qui a appelé la fonction.",
+      "concept_tested": "mot_cle_return"
+    },
+    {
+      "id_temp": "js-fonctions-004",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : une fonction déclarée avec function nomFonction() {} peut être appelée avant sa déclaration dans le fichier, grâce au hoisting.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Les déclarations de fonction classiques (function nomFonction() {}) sont « hissées » (hoisted) en haut du fichier ou du bloc par le moteur JavaScript avant l'exécution du code. Cela signifie qu'on peut appeler la fonction plus haut dans le code que l'endroit où elle est écrite. Attention : ce comportement ne s'applique pas aux fonctions fléchées stockées dans une variable, qui suivent les règles de hoisting des variables (let, const).",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignore le mécanisme spécifique du hoisting des déclarations de fonction, propre à JavaScript et différent du hoisting des variables."
+      },
+      "memory_tip": "Les déclarations function sont hissées entièrement ; on peut les appeler avant leur ligne d'écriture dans le fichier.",
+      "concept_tested": "hoisting_function_declaration"
+    },
+    {
+      "id_temp": "js-fonctions-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque syntaxe de fonction à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "function carre(x) { return x * x; }", "right": "Déclaration de fonction classique" },
+        { "left": "const carre = function(x) { return x * x; };", "right": "Expression de fonction stockée dans une variable" },
+        { "left": "const carre = (x) => x * x;", "right": "Fonction fléchée avec retour implicite" },
+        { "left": "const carre = (x) => { return x * x; };", "right": "Fonction fléchée avec accolades et retour explicite" }
+      ],
+      "correct_answer_explanation": "JavaScript propose plusieurs syntaxes équivalentes en résultat mais différentes en forme. La déclaration classique est hissée et nommée directement. L'expression de fonction stocke une fonction anonyme dans une variable. La fonction fléchée courte sans accolades retourne implicitement le résultat de l'expression. La fonction fléchée avec accolades nécessite un return explicite, exactement comme une fonction classique.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Sans accolades sur une arrow function, le retour est automatique. Avec accolades, il faut écrire return.",
+      "concept_tested": "syntaxes_equivalentes_fonctions"
+    },
+    {
+      "id_temp": "js-fonctions-006",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const double = x => x * 2;\nconsole.log(double(5));",
+      "choices": [
+        { "id": "a", "text": "10", "is_correct": true },
+        { "id": "b", "text": "undefined", "is_correct": false },
+        { "id": "c", "text": "x * 2", "is_correct": false },
+        { "id": "d", "text": "Une erreur de syntaxe, car il manque des accolades.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cette fonction fléchée n'a pas d'accolades, ce qui signifie que le résultat de l'expression x * 2 est automatiquement retourné, sans avoir besoin d'écrire return. Avec x valant 5, le calcul donne 10, qui est bien la valeur renvoyée et affichée. C'est l'intérêt principal de cette syntaxe courte : moins de mots-clés pour un résultat identique.",
+      "wrong_answer_explanations": {
+        "b": "undefined serait le résultat seulement si la fonction n'avait pas de retour implicite ou explicite, ce qui n'est pas le cas ici.",
+        "c": "JavaScript évalue toujours les expressions plutôt que de les afficher telles quelles sous forme de texte.",
+        "d": "Les accolades sont facultatives pour une fonction fléchée à une seule expression de retour ; leur absence ne provoque aucune erreur."
+      },
+      "memory_tip": "Une seule ligne sans accolades dans une arrow function = retour automatique, pas d'erreur.",
+      "concept_tested": "retour_implicite_arrow_function"
+    },
+    {
+      "id_temp": "js-fonctions-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette fonction fléchée ne fonctionne pas comme prévu : elle renvoie toujours undefined au lieu du résultat attendu. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: const calculerTotal = (prix, quantite) => {\n2:   const total = prix * quantite;\n3: };\n4: \n5: console.log(calculerTotal(10, 3));",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Dès qu'une fonction fléchée utilise des accolades {}, le retour implicite est désactivé et il faut écrire return explicitement, exactement comme dans une fonction classique. À la ligne 2, le total est bien calculé et stocké dans une variable locale, mais jamais retourné avec return total;. La fonction se termine donc en renvoyant undefined par défaut, malgré le calcul effectué.",
+      "wrong_answer_explanations": {
+        "a": "La syntaxe de déclaration avec des accolades est correcte ; le problème n'est pas ici mais dans l'absence de return à l'intérieur.",
+        "c": "L'accolade fermante referme correctement le corps de la fonction.",
+        "d": "L'appel de la fonction est correctement écrit avec les deux arguments attendus."
+      },
+      "memory_tip": "Accolades sur une arrow function = retour implicite désactivé. Il faut alors écrire return comme d'habitude.",
+      "concept_tested": "absence_return_avec_accolades_arrow"
+    },
+    {
+      "id_temp": "js-fonctions-008",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "À quoi sert un paramètre par défaut dans une fonction JavaScript ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il empêche la fonction d'être appelée sans argument.", "is_correct": false },
+        { "id": "b", "text": "Il fournit une valeur automatique pour un paramètre si aucun argument n'est passé lors de l'appel.", "is_correct": true },
+        { "id": "c", "text": "Il transforme automatiquement le paramètre en constante non modifiable.", "is_correct": false },
+        { "id": "d", "text": "Il rend le paramètre obligatoire lors de l'appel.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un paramètre par défaut, écrit function saluer(nom = \"visiteur\") { ... }, fournit une valeur de secours utilisée uniquement si aucun argument n'est passé pour ce paramètre lors de l'appel, ou si l'argument vaut explicitement undefined. Cela évite d'avoir à vérifier manuellement si l'argument existe avant de l'utiliser, ce qui rend le code plus court et plus sûr.",
+      "wrong_answer_explanations": {
+        "a": "Au contraire, un paramètre par défaut permet justement d'appeler la fonction sans fournir cet argument, sans provoquer d'erreur.",
+        "c": "Les paramètres par défaut n'ont aucun effet sur la possibilité de modifier la variable à l'intérieur du corps de la fonction.",
+        "d": "C'est l'inverse : un paramètre par défaut rend l'argument optionnel, pas obligatoire."
+      },
+      "memory_tip": "Paramètre par défaut = filet de sécurité utilisé seulement si rien n'est fourni à l'appel.",
+      "concept_tested": "role_parametre_par_defaut"
+    },
+    {
+      "id_temp": "js-fonctions-009",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la syntaxe pour donner à quantite une valeur par défaut de 1 si aucun argument n'est fourni.",
+      "code_snippet": "function commander(produit, quantite ___ 1) {\n  return `${quantite} x ${produit}`;\n}",
+      "choices": [
+        { "id": "a", "text": "=", "is_correct": true },
+        { "id": "b", "text": ":", "is_correct": false },
+        { "id": "c", "text": "==", "is_correct": false },
+        { "id": "d", "text": "default", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le signe égal simple = est utilisé directement dans la liste des paramètres pour définir une valeur par défaut. Si commander(\"pomme\") est appelé sans deuxième argument, quantite prendra automatiquement la valeur 1. Cette syntaxe a été introduite avec ES6 et a remplacé les anciennes méthodes plus verbeuses de vérification manuelle à l'intérieur du corps de la fonction.",
+      "wrong_answer_explanations": {
+        "b": "Les deux-points sont utilisés en TypeScript pour annoter un type, mais pas en JavaScript standard pour définir une valeur par défaut.",
+        "c": "== est un opérateur de comparaison, il n'a aucun sens dans la déclaration des paramètres d'une fonction.",
+        "d": "default est un mot-clé utilisé dans une structure switch ou pour les exports de modules, pas dans la déclaration de paramètres."
+      },
+      "memory_tip": "Un seul = dans la liste des paramètres définit une valeur par défaut, comme une mini-assignation.",
+      "concept_tested": "syntaxe_parametre_par_defaut"
+    },
+    {
+      "id_temp": "js-fonctions-010",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour déclarer une fonction qui calcule une remise, l'appeler, puis afficher le résultat.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "console.log(resultat);" },
+        { "id": "b", "text": "function appliquerRemise(prix, pourcentage) {" },
+        { "id": "c", "text": "  return prix - (prix * pourcentage / 100);" },
+        { "id": "d", "text": "}" },
+        { "id": "e", "text": "const resultat = appliquerRemise(100, 20);" }
+      ],
+      "correct_order": ["b", "c", "d", "e", "a"],
+      "correct_answer_explanation": "On commence par déclarer la fonction avec ses paramètres, suivie de son corps contenant le calcul et le return, puis l'accolade fermante. Ensuite seulement, on peut appeler la fonction en lui passant des arguments concrets et stocker le résultat dans une variable. Enfin, on affiche cette variable. Une fonction doit toujours être définie avant qu'on puisse exploiter son résultat, même si avec une déclaration classique l'ordre d'écriture est plus flexible grâce au hoisting.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Définir la fonction, puis l'appeler, puis utiliser ou afficher ce qu'elle renvoie.",
+      "concept_tested": "ordre_definition_appel_utilisation_fonction"
+    },
+    {
+      "id_temp": "js-fonctions-011",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : une variable déclarée avec let à l'intérieur d'une fonction est accessible depuis l'extérieur de cette fonction.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Une variable déclarée à l'intérieur d'une fonction a une portée locale (function scope) : elle n'existe que pendant l'exécution de cette fonction et n'est pas visible depuis l'extérieur. Tenter d'y accéder en dehors provoque une erreur ReferenceError. C'est ce qui permet à plusieurs fonctions différentes de réutiliser les mêmes noms de variables sans conflit entre elles.",
+      "wrong_answer_explanations": {
+        "a": "Cette confusion vient peut-être des variables globales, déclarées en dehors de toute fonction, qui elles sont accessibles partout. Une variable locale à une fonction reste, elle, invisible de l'extérieur."
+      },
+      "memory_tip": "Ce qui est déclaré dans une fonction reste dans la fonction, comme un secret de famille qui ne sort pas de la maison.",
+      "concept_tested": "portee_locale_variable_fonction"
+    },
+    {
+      "id_temp": "js-fonctions-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "function executer(callback) {\n  return callback(10);\n}\n\nfunction doubler(n) {\n  return n * 2;\n}\n\nconsole.log(executer(doubler));",
+      "choices": [
+        { "id": "a", "text": "20", "is_correct": true },
+        { "id": "b", "text": "10", "is_correct": false },
+        { "id": "c", "text": "undefined", "is_correct": false },
+        { "id": "d", "text": "Une erreur, car une fonction ne peut pas être passée en argument.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En JavaScript, une fonction peut être passée comme argument à une autre fonction : on appelle cela un callback. Ici, doubler est passée (sans parenthèses, donc sans l'exécuter immédiatement) à executer, qui l'appelle ensuite avec callback(10). Cela revient à exécuter doubler(10), qui renvoie 20. Cette possibilité de manipuler les fonctions comme des valeurs est une caractéristique fondamentale de JavaScript.",
+      "wrong_answer_explanations": {
+        "b": "10 est l'argument transmis au callback, mais ce n'est pas le résultat final : doubler le multiplie par 2 avant de le renvoyer.",
+        "c": "executer renvoie bien le résultat de callback(10) grâce à son return, donc le résultat n'est pas perdu.",
+        "d": "En JavaScript, les fonctions sont des valeurs de première classe : elles peuvent être stockées dans des variables, passées en argument, et renvoyées par d'autres fonctions, sans aucune restriction particulière."
+      },
+      "memory_tip": "Une fonction passée sans parenthèses à une autre fonction s'appelle un callback ; elle est exécutée plus tard, à l'intérieur.",
+      "concept_tested": "fonction_callback_argument"
+    },
+    {
+      "id_temp": "js-fonctions-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle convention de nommage est recommandée pour les fonctions en JavaScript ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "snake_case, comme calculer_total", "is_correct": false },
+        { "id": "b", "text": "camelCase, comme calculerTotal", "is_correct": true },
+        { "id": "c", "text": "PascalCase, comme CalculerTotal", "is_correct": false },
+        { "id": "d", "text": "Tout en majuscules, comme CALCULERTOTAL", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La convention standard en JavaScript pour nommer les fonctions (et les variables) est le camelCase : la première lettre est en minuscule, et chaque nouveau mot commence par une majuscule, sans espace ni tiret. Cette convention améliore la lisibilité et est largement adoptée dans l'écosystème JavaScript, des projets open source aux guides de style des grandes entreprises.",
+      "wrong_answer_explanations": {
+        "a": "snake_case est plutôt la convention utilisée dans des langages comme Python ou Ruby, pas en JavaScript.",
+        "c": "PascalCase (majuscule au tout premier mot) est réservé en JavaScript aux noms de classes et de constructeurs, pas aux fonctions classiques.",
+        "d": "Écrire tout en majuscules est habituellement réservé aux constantes globales figées (comme MAX_UTILISATEURS), pas aux fonctions."
+      },
+      "memory_tip": "camelCase pour fonctions et variables, PascalCase pour les classes, MAJUSCULES pour les constantes fixes.",
+      "concept_tested": "convention_nommage_camelcase_fonction"
+    },
+    {
+      "id_temp": "js-fonctions-014",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque terme lié aux fonctions à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Paramètre", "right": "Nom de variable utilisé dans la définition de la fonction" },
+        { "left": "Argument", "right": "Valeur concrète passée lors de l'appel de la fonction" },
+        { "left": "return", "right": "Mot-clé qui renvoie une valeur et termine l'exécution de la fonction" },
+        { "left": "Callback", "right": "Fonction passée en argument à une autre fonction" }
+      ],
+      "correct_answer_explanation": "Ces quatre termes forment le vocabulaire de base pour parler des fonctions en JavaScript. Le paramètre existe dans la définition, l'argument existe lors de l'appel, return permet de transmettre un résultat vers l'extérieur, et un callback est une fonction traitée comme une simple valeur, passée à une autre fonction qui l'exécutera plus tard.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Définition = paramètre, appel = argument, sortie = return, fonction transmise = callback.",
+      "concept_tested": "vocabulaire_fonctions_base"
+    },
+    {
+      "id_temp": "js-fonctions-015",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette fonction provoque une erreur à l'appel. Sur quelle ligne se trouve la cause du problème ?",
+      "code_snippet": "1: const additionner = (a, b) => {\n2:   return a + b\n3: }\n4: \n5: console.log(additionner(5));",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": true }
+      ],
+      "correct_answer_explanation": "En réalité, ce code ne provoque aucune erreur en JavaScript : appeler additionner(5) sans fournir de second argument ne lève pas d'exception. Le paramètre b non fourni vaut simplement undefined, et a + b devient 5 + undefined, ce qui produit NaN (Not a Number) plutôt qu'une erreur stricte. La ligne 5 est donc la source du résultat inattendu : il manque un argument à l'appel, mais cela cause un résultat incorrect (NaN), pas un plantage du programme.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la fonction fléchée avec deux paramètres est syntaxiquement correcte.",
+        "b": "Le return a + b est valide ; l'absence de point-virgule est tolérée par l'insertion automatique de point-virgule de JavaScript.",
+        "c": "L'accolade fermante est correctement placée et referme bien le corps de la fonction."
+      },
+      "memory_tip": "JavaScript ne provoque pas d'erreur si tu oublies un argument : le paramètre manquant devient simplement undefined.",
+      "concept_tested": "appel_fonction_argument_manquant_nan"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Fonction",
+      "short_definition": "Bloc de code réutilisable qui peut recevoir des paramètres et renvoyer une valeur.",
+      "concrete_example": "function saluer(nom) { return `Bonjour ${nom}`; } peut être appelée avec différents noms."
+    },
+    {
+      "term": "Paramètre",
+      "short_definition": "Nom de variable utilisé dans la définition d'une fonction pour représenter une valeur future.",
+      "concrete_example": "Dans function addition(a, b), a et b sont des paramètres."
+    },
+    {
+      "term": "Argument",
+      "short_definition": "Valeur réelle transmise à une fonction au moment de son appel.",
+      "concrete_example": "Dans addition(3, 4), 3 et 4 sont des arguments."
+    },
+    {
+      "term": "return",
+      "short_definition": "Mot-clé qui renvoie une valeur depuis une fonction et arrête immédiatement son exécution.",
+      "concrete_example": "return total; transmet la valeur de total à l'endroit où la fonction a été appelée."
+    },
+    {
+      "term": "Fonction fléchée",
+      "short_definition": "Syntaxe courte de fonction introduite avec ES6, utilisant le symbole =>.",
+      "concrete_example": "const carre = x => x * x; est une fonction fléchée à retour implicite."
+    },
+    {
+      "term": "Callback",
+      "short_definition": "Fonction passée en argument à une autre fonction, pour être exécutée à un moment précis.",
+      "concrete_example": "executer(doubler) passe la fonction doubler comme callback à executer."
+    },
+    {
+      "term": "Paramètre par défaut",
+      "short_definition": "Valeur automatiquement utilisée pour un paramètre si aucun argument n'est fourni lors de l'appel.",
+      "concrete_example": "function saluer(nom = \"visiteur\") utilise \"visiteur\" si aucun nom n'est passé."
+    }
+  ]
+}

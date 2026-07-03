@@ -1,0 +1,269 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "JavaScript — Asynchrone de base",
+  "lesson": {
+    "title": "Attendre sans bloquer le programme",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Certaines opérations prennent du temps : récupérer des données depuis un serveur, lire un fichier. JavaScript ne bloque pas le programme en attendant : il utilise des Promises, des objets qui représentent un résultat futur, soit réussi, soit en échec."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Une Promise est comme un ticket de retrait donné en boutique : tu ne repars pas avec ton colis immédiatement, mais avec une promesse qu'il sera prêt plus tard. Tu peux dire « quand ce sera prêt, fais ceci » (then), ou « si ça échoue, fais cela » (catch)."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "fetch(url) est une fonction native qui envoie une requête réseau et renvoie une Promise. La syntaxe async/await permet d'écrire du code asynchrone qui se lit presque comme du code séquentiel classique : on place await devant un appel qui renvoie une Promise, à l'intérieur d'une fonction marquée async."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Pour gérer les erreurs avec async/await, on utilise un bloc try/catch classique : le code à risque est placé dans try, et les erreurs éventuelles sont récupérées dans catch, exactement comme la méthode .catch() le fait pour une Promise classique avec .then()."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-async-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Qu'est-ce qu'une Promise en JavaScript ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un objet qui représente un résultat futur, soit réussi, soit en échec.", "is_correct": true },
+        { "id": "b", "text": "Une fonction qui s'exécute obligatoirement avant toutes les autres.", "is_correct": false },
+        { "id": "c", "text": "Une variable qui ne peut contenir que des nombres.", "is_correct": false },
+        { "id": "d", "text": "Un type de boucle utilisé pour répéter une action.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une Promise représente le résultat éventuel d'une opération asynchrone, comme une requête réseau. Elle peut se trouver dans trois états : en attente (pending), résolue avec succès (fulfilled), ou rejetée en cas d'échec (rejected). On utilise .then() pour réagir au succès et .catch() pour réagir à un échec, sans bloquer le reste du programme pendant l'attente.",
+      "wrong_answer_explanations": {
+        "b": "Une Promise ne force aucun ordre d'exécution global ; elle gère seulement le moment où son propre résultat devient disponible, de façon asynchrone.",
+        "c": "Une Promise est un type d'objet à part entière, totalement différent d'une variable numérique ; elle peut éventuellement se résoudre avec n'importe quel type de valeur.",
+        "d": "Les boucles (for, while) sont des structures de répétition séquentielles, sans rapport avec la gestion d'opérations asynchrones."
+      },
+      "memory_tip": "Promise = ticket de retrait pour un résultat qui arrivera plus tard, avec succès ou échec.",
+      "concept_tested": "definition_promise"
+    },
+    {
+      "id_temp": "js-async-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : la fonction fetch() renvoie une Promise.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. fetch(url) envoie une requête réseau et renvoie immédiatement une Promise, qui se résoudra plus tard avec la réponse du serveur une fois celle-ci arrivée. C'est précisément parce que fetch() renvoie une Promise qu'on peut utiliser .then() ou await pour récupérer le résultat une fois disponible, sans bloquer l'exécution du reste du script en attendant.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la nature fondamentalement asynchrone de fetch(), conçue précisément pour renvoyer une Promise plutôt qu'un résultat immédiat."
+      },
+      "memory_tip": "fetch() ne renvoie jamais directement la donnée : elle renvoie toujours une Promise qui contiendra la donnée plus tard.",
+      "concept_tested": "fetch_renvoie_promise"
+    },
+    {
+      "id_temp": "js-async-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le mot-clé qui doit précéder le mot function pour pouvoir utiliser await à l'intérieur.",
+      "code_snippet": "___ function recupererDonnees() {\n  const reponse = await fetch(\"https://api.exemple.com/data\");\n}",
+      "choices": [
+        { "id": "a", "text": "async", "is_correct": true },
+        { "id": "b", "text": "await", "is_correct": false },
+        { "id": "c", "text": "promise", "is_correct": false },
+        { "id": "d", "text": "wait", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le mot-clé async, placé avant function, transforme une fonction en fonction asynchrone, ce qui autorise l'utilisation du mot-clé await à l'intérieur de son corps. Sans ce async devant la déclaration, utiliser await provoquerait une erreur de syntaxe, car await n'est valide qu'à l'intérieur d'une fonction explicitement marquée comme asynchrone.",
+      "wrong_answer_explanations": {
+        "b": "await s'utilise à l'intérieur du corps de la fonction, devant un appel qui renvoie une Promise, mais il ne remplace jamais le mot-clé async devant function.",
+        "c": "promise n'est pas un mot-clé du langage JavaScript, c'est seulement le nom du type d'objet manipulé.",
+        "d": "wait n'existe pas comme mot-clé JavaScript ; le mot-clé correct est await, avec un a au début."
+      },
+      "memory_tip": "async devant function autorise l'utilisation d'await à l'intérieur. Les deux mots-clés vont toujours ensemble.",
+      "concept_tested": "mot_cle_async_fonction"
+    },
+    {
+      "id_temp": "js-async-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code affiche un objet Promise au lieu des données attendues. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: async function recupererUtilisateur() {\n2:   const reponse = fetch(\"https://api.exemple.com/utilisateur\");\n3:   const donnees = await reponse.json();\n4:   console.log(donnees);\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 2 oublie le mot-clé await devant fetch(...). Sans lui, reponse contient directement l'objet Promise non résolu, pas la réponse réelle du serveur. À la ligne 3, appeler .json() sur cette Promise non résolue provoque une erreur, car .json() est une méthode disponible sur l'objet Response final, pas sur une Promise en attente. Il fallait écrire const reponse = await fetch(...); pour attendre la résolution avant de continuer.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la fonction avec async est correcte et nécessaire pour utiliser await plus loin.",
+        "c": "L'utilisation d'await ici est dans l'esprit correct, mais elle échoue à cause de l'erreur précédente : reponse n'est pas encore l'objet attendu par la méthode .json().",
+        "d": "console.log(donnees) est une instruction valide ; elle ne s'exécute simplement jamais correctement à cause de l'erreur en amont."
+      },
+      "memory_tip": "Chaque appel qui renvoie une Promise (fetch, .json()) a besoin de son propre await pour être réellement résolu.",
+      "concept_tested": "oubli_await_resultat_promise"
+    },
+    {
+      "id_temp": "js-async-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément lié à l'asynchrone à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": ".then()", "right": "Exécute du code quand la Promise est résolue avec succès" },
+        { "left": ".catch()", "right": "Exécute du code si la Promise est rejetée (erreur)" },
+        { "left": "async", "right": "Transforme une fonction pour qu'elle puisse utiliser await" },
+        { "left": "await", "right": "Met en pause la fonction jusqu'à ce que la Promise se résolve" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments forment les deux façons équivalentes de gérer l'asynchrone en JavaScript. .then() et .catch() représentent le style historique basé sur les Promises directement. async et await représentent le style plus récent et plus lisible, qui fait la même chose mais avec une syntaxe qui ressemble à du code synchrone classique. Les deux styles peuvent être mélangés, mais on évite généralement de combiner await avec .then() sur la même Promise.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "then/catch et async/await font la même chose : gérer le succès et l'échec d'une opération asynchrone, avec une syntaxe différente.",
+      "concept_tested": "correspondance_then_catch_async_await"
+    },
+    {
+      "id_temp": "js-async-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Dans quel ordre ces messages vont-ils s'afficher dans la console ?",
+      "code_snippet": "console.log(\"Début\");\n\nsetTimeout(() => {\n  console.log(\"Tâche différée\");\n}, 0);\n\nconsole.log(\"Fin\");",
+      "choices": [
+        { "id": "a", "text": "Début, Tâche différée, Fin", "is_correct": false },
+        { "id": "b", "text": "Début, Fin, Tâche différée", "is_correct": true },
+        { "id": "c", "text": "Tâche différée, Début, Fin", "is_correct": false },
+        { "id": "d", "text": "Fin, Début, Tâche différée", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Même avec un délai de 0 milliseconde, setTimeout() place toujours sa fonction dans une file d'attente asynchrone, qui ne s'exécute qu'une fois que tout le code synchrone en cours s'est terminé. JavaScript exécute donc d'abord console.log(\"Début\"), puis console.log(\"Fin\") (toutes les deux synchrones et immédiates), et seulement ensuite la fonction différée par setTimeout, même si son délai est nul. Cela illustre que le code asynchrone passe toujours après le code synchrone, peu importe le délai affiché.",
+      "wrong_answer_explanations": {
+        "a": "Ce résultat supposerait que setTimeout(..., 0) s'exécute immédiatement entre les deux autres lignes, ce qui ne correspond pas au fonctionnement réel de la boucle d'événements de JavaScript.",
+        "c": "Le code à l'intérieur de setTimeout n'est jamais exécuté en premier, même avec un délai de 0 ; il est toujours placé en attente après le code synchrone.",
+        "d": "Le code synchrone s'exécute toujours dans son ordre d'écriture naturel ; \"Début\" précède donc forcément \"Fin\" dans tous les cas."
+      },
+      "memory_tip": "Le code synchrone s'exécute toujours en entier avant le code asynchrone, même avec un délai de 0 milliseconde.",
+      "concept_tested": "ordre_execution_synchrone_avant_asynchrone"
+    },
+    {
+      "id_temp": "js-async-007",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour récupérer des données avec fetch en utilisant la syntaxe .then()/.catch().",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "fetch(\"https://api.exemple.com/produits\")" },
+        { "id": "b", "text": "  .then(reponse => reponse.json())" },
+        { "id": "c", "text": "  .then(donnees => console.log(donnees))" },
+        { "id": "d", "text": "  .catch(erreur => console.log(erreur));" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "La chaîne commence par l'appel fetch(), qui renvoie une Promise résolue avec un objet Response. Le premier .then() extrait les données réelles au format JSON, ce qui renvoie lui-même une nouvelle Promise. Le second .then() reçoit ces données enfin exploitables et les affiche. Enfin, .catch() intercepte toute erreur survenue à n'importe quelle étape de la chaîne, que ce soit un problème réseau ou une erreur de format des données.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "fetch renvoie la réponse brute, un premier .then() extrait les données en JSON, un second .then() les utilise, .catch() intercepte les erreurs.",
+      "concept_tested": "chainage_then_catch_fetch"
+    },
+    {
+      "id_temp": "js-async-008",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quelle est la relation entre async/await et les Promises ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "async/await est une syntaxe alternative qui repose toujours sur des Promises en arrière-plan.", "is_correct": true },
+        { "id": "b", "text": "async/await remplace complètement les Promises, qui n'existent plus en JavaScript moderne.", "is_correct": false },
+        { "id": "c", "text": "async/await fonctionne uniquement avec des boucles, jamais avec des appels réseau.", "is_correct": false },
+        { "id": "d", "text": "Une fonction async ne peut jamais renvoyer de Promise.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "async/await est ce qu'on appelle du « sucre syntaxique » : une façon plus lisible d'écrire du code qui, en arrière-plan, fonctionne toujours avec des Promises. Une fonction marquée async renvoie d'ailleurs toujours elle-même une Promise, et le mot-clé await ne fait qu'attendre la résolution d'une Promise existante. Les deux syntaxes (then/catch et async/await) coexistent et peuvent même être combinées dans un même projet.",
+      "wrong_answer_explanations": {
+        "b": "Les Promises restent le mécanisme fondamental ; async/await s'appuie entièrement dessus et ne les remplace pas, il les rend simplement plus faciles à lire.",
+        "c": "async/await s'utilise précisément pour des opérations asynchrones comme les appels réseau (fetch), sans aucun lien obligatoire avec les boucles.",
+        "d": "C'est l'inverse : toute fonction déclarée avec async renvoie automatiquement une Promise, même si elle ne contient pas de return explicite."
+      },
+      "memory_tip": "async/await est une façon plus lisible d'écrire des Promises, pas un remplacement total du mécanisme.",
+      "concept_tested": "relation_async_await_et_promises"
+    },
+    {
+      "id_temp": "js-async-009",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le mot-clé qui met en pause l'exécution de la fonction jusqu'à ce que la Promise se résolve.",
+      "code_snippet": "async function chargerProfil() {\n  const reponse = ___ fetch(\"https://api.exemple.com/profil\");\n  const donnees = await reponse.json();\n  return donnees;\n}",
+      "choices": [
+        { "id": "a", "text": "await", "is_correct": true },
+        { "id": "b", "text": "pause", "is_correct": false },
+        { "id": "c", "text": "yield", "is_correct": false },
+        { "id": "d", "text": "stop", "is_correct": false }
+      ],
+      "correct_answer_explanation": "await suspend l'exécution de la fonction asynchrone à cet endroit précis, jusqu'à ce que la Promise placée juste après se résolve (avec succès ou en erreur). Le reste du programme, lui, continue de s'exécuter normalement pendant cette attente : seule la fonction qui contient le await est mise en pause, pas l'ensemble du script.",
+      "wrong_answer_explanations": {
+        "b": "pause n'est pas un mot-clé JavaScript reconnu pour cet usage.",
+        "c": "yield est un mot-clé réservé aux fonctions génératrices (function*), un concept différent et non lié directement à la gestion des Promises classiques.",
+        "d": "stop n'existe pas comme mot-clé JavaScript pour suspendre l'exécution d'une fonction asynchrone."
+      },
+      "memory_tip": "await = attendre ici, sans bloquer le reste du programme, seulement cette fonction précise.",
+      "concept_tested": "mot_cle_await_attente"
+    },
+    {
+      "id_temp": "js-async-010",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Comment gère-t-on une erreur potentielle dans une fonction utilisant async/await ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Avec un bloc try/catch entourant le code contenant await.", "is_correct": true },
+        { "id": "b", "text": "Les erreurs sont impossibles avec async/await, contrairement aux Promises classiques.", "is_correct": false },
+        { "id": "c", "text": "En ajoutant un .catch() directement après le mot-clé await.", "is_correct": false },
+        { "id": "d", "text": "En utilisant uniquement des if pour vérifier chaque étape manuellement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec async/await, on utilise un bloc try/catch classique : le code susceptible d'échouer (comme un appel fetch qui peut échouer pour des raisons réseau) est placé dans try, et si une erreur survient, l'exécution saute directement dans le bloc catch correspondant. C'est l'équivalent direct du .catch() utilisé avec la syntaxe .then(), mais avec une structure plus familière, proche de la gestion d'erreurs synchrone classique.",
+      "wrong_answer_explanations": {
+        "b": "Les erreurs restent tout à fait possibles avec async/await : un problème réseau, une réponse invalide ou toute autre exception peut survenir, exactement comme avec les Promises classiques.",
+        "c": "La syntaxe .catch() s'attache à une Promise, pas directement après le mot-clé await à l'intérieur du code ; ce n'est pas une syntaxe valide en JavaScript.",
+        "d": "Des vérifications manuelles avec if peuvent compléter la logique métier, mais elles ne remplacent pas le mécanisme natif de capture d'erreurs qu'offre try/catch pour les exceptions inattendues."
+      },
+      "memory_tip": "async/await + gestion d'erreur = try/catch, exactement comme pour du code synchrone classique.",
+      "concept_tested": "try_catch_async_await_gestion_erreur"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Promise",
+      "short_definition": "Objet JavaScript représentant le résultat futur d'une opération asynchrone, réussi ou en échec.",
+      "concrete_example": "fetch(url) renvoie une Promise qui se résoudra avec la réponse du serveur."
+    },
+    {
+      "term": "fetch",
+      "short_definition": "Fonction native qui envoie une requête réseau et renvoie une Promise.",
+      "concrete_example": "fetch(\"https://api.exemple.com/data\") lance une requête vers cette adresse."
+    },
+    {
+      "term": "async",
+      "short_definition": "Mot-clé placé avant function pour déclarer une fonction asynchrone, autorisant l'usage de await à l'intérieur.",
+      "concrete_example": "async function charger() { ... } peut utiliser await dans son corps."
+    },
+    {
+      "term": "await",
+      "short_definition": "Mot-clé qui met en pause une fonction asynchrone jusqu'à la résolution de la Promise qui le suit.",
+      "concrete_example": "const reponse = await fetch(url); attend la réponse avant de continuer."
+    },
+    {
+      "term": ".then()",
+      "short_definition": "Méthode d'une Promise qui exécute une fonction lorsque celle-ci se résout avec succès.",
+      "concrete_example": "fetch(url).then(reponse => reponse.json()); traite la réponse une fois reçue."
+    },
+    {
+      "term": ".catch()",
+      "short_definition": "Méthode d'une Promise qui exécute une fonction lorsque celle-ci est rejetée (erreur).",
+      "concrete_example": "fetch(url).catch(erreur => console.log(erreur)); capture une erreur réseau éventuelle."
+    },
+    {
+      "term": "try/catch",
+      "short_definition": "Structure qui exécute du code à risque dans try et gère les erreurs éventuelles dans catch.",
+      "concrete_example": "try { await fetch(url); } catch (erreur) { console.log(erreur); } gère une erreur asynchrone."
+    }
+  ]
+}

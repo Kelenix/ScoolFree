@@ -1,0 +1,269 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "CSS — Couleurs, texte et Flexbox de base",
+  "lesson": {
+    "title": "Habiller le texte et aligner les blocs",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "CSS permet de définir la couleur du texte avec color, et la couleur de fond avec background-color. Les couleurs peuvent s'écrire par nom (red), en hexadécimal (#ff0000), ou avec la fonction rgb(255, 0, 0)."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Pour le texte, font-size règle la taille, font-weight le poids (normal ou bold pour le gras), et text-align l'alignement horizontal (left, center, right, justify)."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Flexbox fonctionne comme une étagère flexible. Tu dis au conteneur display: flex, et tous ses enfants directs s'alignent automatiquement sur une ligne (ou une colonne), prêts à être espacés et alignés sans calculs manuels de marges."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Une fois display: flex appliqué à un conteneur, justify-content contrôle l'alignement horizontal des enfants (au début, au centre, à la fin, ou espacés), et align-items contrôle leur alignement vertical dans le conteneur."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-flexbox-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle propriété CSS change la couleur du texte d'un élément ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "background-color", "is_correct": false },
+        { "id": "b", "text": "color", "is_correct": true },
+        { "id": "c", "text": "text-color", "is_correct": false },
+        { "id": "d", "text": "font-color", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La propriété color s'applique directement à la couleur du texte d'un élément. C'est l'une des toutes premières propriétés CSS qu'on apprend, et son nom est volontairement court car elle ne concerne que le texte (contrairement à background-color qui concerne le fond).",
+      "wrong_answer_explanations": {
+        "a": "background-color change la couleur de l'arrière-plan de la boîte, pas celle du texte lui-même.",
+        "c": "text-color n'existe pas en CSS ; cette confusion vient d'autres langages ou frameworks qui utilisent parfois ce nom, mais ce n'est pas du CSS standard.",
+        "d": "font-color n'est pas non plus une propriété CSS reconnue, malgré une logique de nommage qui semble cohérente."
+      },
+      "memory_tip": "color tout seul = couleur du texte. background-color = couleur du fond.",
+      "concept_tested": "propriete_color_texte"
+    },
+    {
+      "id_temp": "css-flexbox-002",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la propriété qui transforme ce conteneur en conteneur Flexbox.",
+      "code_snippet": ".conteneur {\n  ___: flex;\n}",
+      "choices": [
+        { "id": "a", "text": "position", "is_correct": false },
+        { "id": "b", "text": "display", "is_correct": true },
+        { "id": "c", "text": "layout", "is_correct": false },
+        { "id": "d", "text": "flex", "is_correct": false }
+      ],
+      "correct_answer_explanation": "display: flex; transforme l'élément en conteneur flexible. Tous ses enfants directs deviennent alors des « éléments flex » qui s'organisent automatiquement en ligne (par défaut) et peuvent être alignés avec justify-content et align-items. C'est la propriété qui active tout le système Flexbox.",
+      "wrong_answer_explanations": {
+        "a": "position contrôle comment un élément est positionné (statique, relatif, absolu...), pas comment ses enfants s'organisent entre eux.",
+        "c": "layout n'est pas une propriété CSS reconnue.",
+        "d": "flex est une propriété qui s'applique aux enfants d'un conteneur flex pour contrôler leur taille, pas au conteneur lui-même pour l'activer."
+      },
+      "memory_tip": "display: flex active Flexbox sur le conteneur. Sans cette ligne, rien d'autre ne fonctionne.",
+      "concept_tested": "activation_display_flex"
+    },
+    {
+      "id_temp": "css-flexbox-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la propriété justify-content s'applique sur les enfants d'un conteneur flex, pas sur le conteneur lui-même.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. justify-content s'applique sur le conteneur flex lui-même (l'élément qui a display: flex), pas sur ses enfants. C'est le conteneur qui décide comment répartir l'espace disponible entre ses enfants horizontalement. Les propriétés qui s'appliquent aux enfants individuels sont différentes, comme flex-grow ou align-self.",
+      "wrong_answer_explanations": {
+        "a": "Cette confusion est fréquente, mais justify-content se pose toujours sur le parent flex, jamais sur les éléments enfants eux-mêmes."
+      },
+      "memory_tip": "justify-content et align-items se posent sur le parent flex (le chef d'orchestre), pas sur les enfants.",
+      "concept_tested": "justify_content_sur_parent"
+    },
+    {
+      "id_temp": "css-flexbox-004",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque valeur de justify-content à son effet sur l'alignement horizontal des enfants.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "flex-start", "right": "Aligne les enfants au début du conteneur" },
+        { "left": "center", "right": "Centre les enfants horizontalement" },
+        { "left": "flex-end", "right": "Aligne les enfants à la fin du conteneur" },
+        { "left": "space-between", "right": "Répartit l'espace restant entre les enfants, sans espace aux extrémités" }
+      ],
+      "correct_answer_explanation": "justify-content contrôle comment l'espace disponible est réparti horizontalement (par défaut) entre les enfants d'un conteneur flex. flex-start les regroupe au début, flex-end à la fin, center les regroupe au milieu, et space-between étale l'espace uniquement entre les éléments, collant le premier et le dernier contre les bords du conteneur.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "flex-start = début, flex-end = fin, center = milieu, space-between = espace réparti entre eux seulement.",
+      "concept_tested": "valeurs_justify_content"
+    },
+    {
+      "id_temp": "css-flexbox-005",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec ce CSS, comment les trois boîtes seront-elles disposées dans le conteneur ?",
+      "code_snippet": ".conteneur {\n  display: flex;\n  justify-content: center;\n}",
+      "choices": [
+        { "id": "a", "text": "Collées au bord gauche du conteneur.", "is_correct": false },
+        { "id": "b", "text": "Groupées toutes ensemble au centre horizontal du conteneur.", "is_correct": true },
+        { "id": "c", "text": "Empilées verticalement les unes sous les autres.", "is_correct": false },
+        { "id": "d", "text": "Réparties avec un espace égal entre chacune.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "display: flex aligne par défaut les enfants en ligne horizontale, et justify-content: center les regroupe ensemble au centre de cette ligne, avec un espace vide réparti également à gauche et à droite du groupe. Les boîtes restent collées les unes aux autres, seul le bloc entier est centré.",
+      "wrong_answer_explanations": {
+        "a": "Cet alignement correspondrait à justify-content: flex-start, qui est en réalité la valeur par défaut sans cette ligne de code.",
+        "c": "L'empilement vertical se produirait avec flex-direction: column, mais aucune valeur de ce type n'est précisée ici. Par défaut, flex-direction vaut row (ligne horizontale).",
+        "d": "Un espace égal entre chaque boîte correspondrait à justify-content: space-between ou space-around, pas à center."
+      },
+      "memory_tip": "justify-content: center regroupe les enfants ensemble au milieu, ce n'est pas une répartition d'espace entre eux.",
+      "concept_tested": "rendu_justify_content_center"
+    },
+    {
+      "id_temp": "css-flexbox-006",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Les éléments ne s'alignent pas en Flexbox comme prévu. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: .menu {\n2:   dispaly: flex;\n3:   justify-content: space-between;\n4:   align-items: center;\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": true },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 2 contient une faute de frappe : dispaly au lieu de display. Le navigateur ne reconnaît pas cette propriété mal orthographiée et l'ignore silencieusement, donc le conteneur ne devient jamais flex. Sans display: flex correctement écrit, toutes les autres propriétés flex (justify-content, align-items) restent sans effet.",
+      "wrong_answer_explanations": {
+        "b": "justify-content: space-between; est syntaxiquement valide.",
+        "c": "align-items: center; est aussi correctement écrit.",
+        "d": "L'accolade fermante est bien placée."
+      },
+      "memory_tip": "Si justify-content ou align-items ne font rien, vérifie d'abord l'orthographe de display: flex.",
+      "concept_tested": "faute_frappe_display_flex"
+    },
+    {
+      "id_temp": "css-flexbox-007",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle propriété CSS permet de mettre un texte en gras ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "text-style: bold;", "is_correct": false },
+        { "id": "b", "text": "font-weight: bold;", "is_correct": true },
+        { "id": "c", "text": "font-style: bold;", "is_correct": false },
+        { "id": "d", "text": "text-weight: bold;", "is_correct": false }
+      ],
+      "correct_answer_explanation": "font-weight contrôle l'épaisseur du texte. La valeur bold le met en gras, tandis que normal correspond au poids standard. On peut aussi utiliser des valeurs numériques (100 à 900) pour un contrôle plus fin si la police le supporte. C'est une propriété distincte de font-style, qui elle gère l'italique (font-style: italic).",
+      "wrong_answer_explanations": {
+        "a": "text-style n'est pas une propriété CSS reconnue.",
+        "c": "font-style gère l'inclinaison du texte (normal, italic, oblique), pas son épaisseur. C'est une confusion fréquente entre style et weight.",
+        "d": "text-weight n'existe pas ; le mot-clé correct combine font (pour la police) et weight (pour le poids)."
+      },
+      "memory_tip": "font-weight = épaisseur (gras), font-style = inclinaison (italique). Ne pas confondre weight et style.",
+      "concept_tested": "propriete_font_weight_gras"
+    },
+    {
+      "id_temp": "css-flexbox-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces déclarations dans l'ordre logique pour créer une barre de navigation Flexbox qui espace ses liens également et les centre verticalement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "align-items: center;" },
+        { "id": "b", "text": "display: flex;" },
+        { "id": "c", "text": "justify-content: space-around;" },
+        { "id": "d", "text": "height: 60px;" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "L'ordre des propriétés en CSS n'a pas d'incidence sur le résultat (contrairement à l'ordre des sélecteurs), mais une progression logique de réflexion consiste à activer display: flex en premier, fixer une height pour avoir un espace vertical à exploiter, puis justify-content pour l'espacement horizontal, et enfin align-items pour le centrage vertical à l'intérieur de cette hauteur. C'est cette logique de construction qui est testée ici.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Active flex en premier, donne de la place avec height, puis aligne horizontalement et verticalement.",
+      "concept_tested": "construction_logique_navbar_flexbox"
+    },
+    {
+      "id_temp": "css-flexbox-009",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la propriété qui centre verticalement les enfants d'un conteneur flex (alignement sur l'axe perpendiculaire à la ligne).",
+      "code_snippet": ".conteneur {\n  display: flex;\n  ___: center;\n}",
+      "choices": [
+        { "id": "a", "text": "justify-content", "is_correct": false },
+        { "id": "b", "text": "align-items", "is_correct": true },
+        { "id": "c", "text": "text-align", "is_correct": false },
+        { "id": "d", "text": "vertical-align", "is_correct": false }
+      ],
+      "correct_answer_explanation": "align-items contrôle l'alignement des enfants sur l'axe perpendiculaire à la direction principale du flex (par défaut, l'axe vertical puisque la direction principale est horizontale). align-items: center centre donc les enfants verticalement à l'intérieur du conteneur. C'est le complément exact de justify-content, qui lui gère l'axe principal (horizontal par défaut).",
+      "wrong_answer_explanations": {
+        "a": "justify-content agit sur l'axe principal, horizontal par défaut, pas sur l'axe perpendiculaire (vertical).",
+        "c": "text-align gère l'alignement du texte à l'intérieur d'un bloc, pas l'alignement des enfants flex entre eux.",
+        "d": "vertical-align est une ancienne propriété utilisée surtout pour les éléments inline ou les cellules de tableau, elle n'a pas d'effet sur les enfants d'un conteneur flex."
+      },
+      "memory_tip": "justify-content = axe principal (horizontal par défaut), align-items = axe perpendiculaire (vertical par défaut).",
+      "concept_tested": "propriete_align_items_centrage_vertical"
+    },
+    {
+      "id_temp": "css-flexbox-010",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Par défaut, dans quelle direction un conteneur display: flex aligne-t-il ses enfants ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "En colonne, de haut en bas.", "is_correct": false },
+        { "id": "b", "text": "En ligne, de gauche à droite.", "is_correct": true },
+        { "id": "c", "text": "En grille, sur plusieurs lignes et colonnes.", "is_correct": false },
+        { "id": "d", "text": "Aucune direction par défaut, il faut toujours préciser flex-direction.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Par défaut, la propriété flex-direction vaut row, ce qui place les enfants les uns à côté des autres horizontalement, de gauche à droite. Pour empiler les enfants verticalement à la place, il faut explicitement ajouter flex-direction: column. Cette valeur par défaut explique pourquoi un simple display: flex aligne déjà les éléments en ligne sans configuration supplémentaire.",
+      "wrong_answer_explanations": {
+        "a": "L'alignement en colonne nécessite d'ajouter explicitement flex-direction: column, ce n'est pas le comportement par défaut.",
+        "c": "L'organisation en grille à deux dimensions est la spécialité de CSS Grid (display: grid), pas du comportement par défaut de Flexbox.",
+        "d": "flex-direction a bien une valeur par défaut (row), il n'est donc pas obligatoire de la préciser pour obtenir un alignement en ligne."
+      },
+      "memory_tip": "Flexbox par défaut = ligne horizontale (row), comme lire une phrase de gauche à droite.",
+      "concept_tested": "valeur_par_defaut_flex_direction"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "color",
+      "short_definition": "Propriété CSS qui définit la couleur du texte d'un élément.",
+      "concrete_example": "color: blue; affiche le texte en bleu."
+    },
+    {
+      "term": "Flexbox",
+      "short_definition": "Modèle de mise en page CSS qui organise les enfants d'un conteneur en ligne ou en colonne avec un alignement flexible.",
+      "concrete_example": "display: flex; transforme un conteneur en conteneur Flexbox, alignant automatiquement ses enfants."
+    },
+    {
+      "term": "justify-content",
+      "short_definition": "Propriété qui contrôle l'alignement des enfants d'un conteneur flex sur l'axe principal.",
+      "concrete_example": "justify-content: space-between; répartit l'espace entre les enfants, sans marge aux extrémités."
+    },
+    {
+      "term": "align-items",
+      "short_definition": "Propriété qui contrôle l'alignement des enfants d'un conteneur flex sur l'axe perpendiculaire.",
+      "concrete_example": "align-items: center; centre verticalement les enfants dans un conteneur flex en ligne."
+    },
+    {
+      "term": "flex-direction",
+      "short_definition": "Propriété qui définit la direction principale d'un conteneur flex (ligne ou colonne).",
+      "concrete_example": "flex-direction: column; empile les enfants verticalement au lieu de les aligner horizontalement."
+    },
+    {
+      "term": "font-weight",
+      "short_definition": "Propriété CSS qui contrôle l'épaisseur (le poids visuel) d'un texte.",
+      "concrete_example": "font-weight: bold; affiche le texte en gras."
+    },
+    {
+      "term": "background-color",
+      "short_definition": "Propriété CSS qui définit la couleur d'arrière-plan d'un élément.",
+      "concrete_example": "background-color: #f0f0f0; donne un fond gris clair à l'élément."
+    }
+  ]
+}

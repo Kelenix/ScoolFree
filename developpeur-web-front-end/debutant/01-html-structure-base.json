@@ -1,0 +1,366 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "HTML — Structure de base",
+  "lesson": {
+    "title": "Le squelette d'une page web",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "HTML (HyperText Markup Language) est le langage qui décrit la structure d'une page web. Il ne sert pas à programmer un comportement, mais à dire au navigateur ce que chaque morceau de contenu représente : un titre, un paragraphe, une image, un lien."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Imagine HTML comme le squelette d'une maison en construction. Les murs portent les pièces, mais il n'y a ni peinture ni meubles. Le CSS apportera plus tard la décoration, et le JavaScript ajoutera les portes qui s'ouvrent et la lumière qui s'allume."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un document HTML commence toujours par <!DOCTYPE html>, suivi d'une balise <html> qui contient deux grandes sections : <head> (les informations invisibles comme le titre de l'onglet ou l'encodage) et <body> (tout ce que l'utilisateur voit à l'écran)."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Le contenu est délimité par des balises. La plupart vont par paires : une balise ouvrante <p> et une balise fermante </p>. Quelques balises sont auto-fermantes et ne contiennent rien, comme <img> ou <br>."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "html-structure-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que signifie la déclaration <!DOCTYPE html> placée tout en haut d'un fichier HTML ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle importe une bibliothèque externe nécessaire au fonctionnement de la page.", "is_correct": false },
+        { "id": "b", "text": "Elle indique au navigateur que le document utilise la version HTML5.", "is_correct": true },
+        { "id": "c", "text": "Elle affiche un titre par défaut dans l'onglet du navigateur.", "is_correct": false },
+        { "id": "d", "text": "Elle est obligatoire uniquement pour pouvoir exécuter du JavaScript.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "<!DOCTYPE html> est une instruction destinée au navigateur, pas une balise HTML classique. Elle lui dit comment interpréter le document : ici, comme du HTML5, la version moderne du langage. Sans cette ligne, certains navigateurs basculent en mode de compatibilité ancienne et le rendu de la page devient imprévisible. C'est pourquoi elle doit toujours figurer en première ligne, avant même la balise <html>.",
+      "wrong_answer_explanations": {
+        "a": "Aucune bibliothèque n'est importée par cette ligne. L'import de ressources externes se fait avec <link> pour le CSS ou <script src=\"...\"> pour le JavaScript, à l'intérieur du document.",
+        "c": "Le titre de l'onglet est défini par la balise <title> à l'intérieur de <head>, pas par <!DOCTYPE>.",
+        "d": "JavaScript fonctionne indépendamment de <!DOCTYPE>. Cette confusion vient du fait que les deux apparaissent en haut d'un fichier, mais leurs rôles sont distincts."
+      },
+      "memory_tip": "DOCTYPE = « document type ». Tu dis au navigateur : « ce document est de type HTML5, lis-le avec les règles modernes ».",
+      "concept_tested": "doctype_html5"
+    },
+    {
+      "id_temp": "html-structure-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : tout le contenu visible par l'utilisateur sur la page doit être placé à l'intérieur de la balise <head>.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. La balise <head> ne contient que des informations sur la page : le titre de l'onglet, l'encodage, les feuilles de style à charger, des métadonnées pour les moteurs de recherche. Tout ce que l'utilisateur voit réellement à l'écran (titres, paragraphes, images, boutons) se place dans <body>. Il ne faut pas confondre la « tête » du document, qui décrit la page, avec son « corps », qui est la page.",
+      "wrong_answer_explanations": {
+        "a": "Choisir Vrai vient souvent d'une confusion avec le mot « head » qu'on associe à « ce qui apparaît en premier ». En HTML, <head> est invisible pour l'utilisateur."
+      },
+      "memory_tip": "head = la carte d'identité de la page (invisible), body = la page elle-même (visible).",
+      "concept_tested": "role_balise_head_vs_body"
+    },
+    {
+      "id_temp": "html-structure-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète l'attribut manquant pour rendre cette image accessible aux lecteurs d'écran et fournir un texte de remplacement si l'image ne se charge pas.",
+      "code_snippet": "<img src=\"logo.png\" ___=\"Logo de l'entreprise\">",
+      "choices": [
+        { "id": "a", "text": "alt", "is_correct": true },
+        { "id": "b", "text": "title", "is_correct": false },
+        { "id": "c", "text": "name", "is_correct": false },
+        { "id": "d", "text": "label", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'attribut alt (pour « alternative text ») fournit une description textuelle de l'image. Il est lu à voix haute par les lecteurs d'écran pour les personnes malvoyantes, et il s'affiche aussi à la place de l'image si celle-ci ne charge pas. C'est un attribut essentiel pour l'accessibilité et le référencement, considéré comme obligatoire en bonne pratique.",
+      "wrong_answer_explanations": {
+        "b": "title affiche une infobulle au survol de la souris, mais ne remplace pas l'image si elle ne charge pas et n'est pas systématiquement lu par les lecteurs d'écran.",
+        "c": "name était utilisé dans des contextes historiques (formulaires, frames) mais n'a aucun rôle de description pour une image.",
+        "d": "label existe en HTML mais sert à associer un texte à un champ de formulaire (<label for=\"...\">), pas à décrire une image."
+      },
+      "memory_tip": "alt = alternative. Si l'image disparaît, ce texte prend sa place.",
+      "concept_tested": "attribut_alt_image"
+    },
+    {
+      "id_temp": "html-structure-004",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Une erreur de structure s'est glissée dans ce code HTML. Sur quelle ligne se trouve-t-elle ?",
+      "code_snippet": "1: <body>\n2:   <h1>Bienvenue</h1>\n3:   <p>Voici un paragraphe d'introduction.\n4:   <p>Voici un deuxième paragraphe.</p>\n5: </body>",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": true },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 ouvre un paragraphe avec <p> mais ne le referme jamais avec </p>. Quand la ligne 4 ouvre un nouveau <p>, le navigateur peut afficher la page malgré tout, mais la structure HTML n'est plus valide. Une balise paire doit toujours être refermée avant qu'on en ouvre une nouvelle du même type au même niveau.",
+      "wrong_answer_explanations": {
+        "a": "<body> est correctement ouverte ligne 1 et refermée ligne 5, aucune erreur ici.",
+        "b": "<h1>Bienvenue</h1> est complète : balise ouvrante, contenu, balise fermante.",
+        "d": "</body> ferme correctement le corps du document à la fin."
+      },
+      "memory_tip": "Chaque balise paire est comme une parenthèse : si tu en ouvres une, tu dois la refermer.",
+      "concept_tested": "fermeture_balise_paragraphe"
+    },
+    {
+      "id_temp": "html-structure-005",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque balise HTML à son rôle principal.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "<h1>", "right": "Titre principal de la page" },
+        { "left": "<p>", "right": "Paragraphe de texte" },
+        { "left": "<a>", "right": "Lien hypertexte vers une autre page" },
+        { "left": "<img>", "right": "Image affichée dans la page" },
+        { "left": "<body>", "right": "Conteneur de tout le contenu visible" }
+      ],
+      "correct_answer_explanation": "Chaque balise HTML a un rôle sémantique précis. <h1> marque le titre le plus important, <p> délimite un paragraphe, <a> (anchor) crée un lien cliquable grâce à son attribut href, <img> insère une image via son attribut src, et <body> contient tout ce que l'utilisateur voit. Apprendre ces correspondances est la base pour lire et écrire du HTML sans hésitation.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "h = heading (titre), p = paragraph, a = anchor (ancre/lien), img = image, body = corps de la page.",
+      "concept_tested": "role_balises_structurelles_principales"
+    },
+    {
+      "id_temp": "html-structure-006",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Que va afficher ce code HTML dans le navigateur ?",
+      "code_snippet": "<h1>Bonjour</h1>\n<p>Comment allez-vous ?</p>",
+      "choices": [
+        { "id": "a", "text": "« Bonjour Comment allez-vous ? » sur une seule ligne, sans distinction de taille.", "is_correct": false },
+        { "id": "b", "text": "« Bonjour » affiché en grand titre, suivi en dessous de « Comment allez-vous ? » en taille normale.", "is_correct": true },
+        { "id": "c", "text": "Un message d'erreur car la structure est incomplète.", "is_correct": false },
+        { "id": "d", "text": "Rien ne s'affiche, le contenu est masqué par défaut.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "<h1> est une balise de bloc qui affiche son contenu en grand et en gras, et qui force un retour à la ligne. <p> est aussi une balise de bloc et apparaît donc sur sa propre ligne, en taille de texte normale. Le résultat est donc « Bonjour » bien visible en haut, puis « Comment allez-vous ? » juste en dessous.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignore que <h1> et <p> sont des balises de bloc qui imposent chacune un retour à la ligne et un style propre.",
+        "c": "Le code est valide en tant que fragment. Même hors d'un document complet, un navigateur l'affiche sans erreur.",
+        "d": "Aucune balise ici ne masque le contenu. Pour cacher du texte, il faudrait du CSS ou l'attribut hidden."
+      },
+      "memory_tip": "h1 = grand, p = normal. Chaque balise de bloc prend sa propre ligne.",
+      "concept_tested": "rendu_titre_et_paragraphe"
+    },
+    {
+      "id_temp": "html-structure-007",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour former un document HTML valide.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "</html>" },
+        { "id": "b", "text": "<html>" },
+        { "id": "c", "text": "<head><title>Ma page</title></head>" },
+        { "id": "d", "text": "<body><h1>Bonjour</h1></body>" },
+        { "id": "e", "text": "<!DOCTYPE html>" }
+      ],
+      "correct_order": ["e", "b", "c", "d", "a"],
+      "correct_answer_explanation": "Un document HTML valide commence toujours par <!DOCTYPE html> pour annoncer la version. Vient ensuite <html> qui englobe tout le document. À l'intérieur, on trouve d'abord <head> (les métadonnées) puis <body> (le contenu visible). Enfin, </html> referme le document. Cet ordre est invariable : sans lui, le navigateur ne sait plus comment structurer la page.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "DOCTYPE, puis html, puis head, puis body, puis on referme. C'est toujours dans cet ordre.",
+      "concept_tested": "ordre_structure_document_html"
+    },
+    {
+      "id_temp": "html-structure-008",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la différence entre les balises <h1> et <h6> en HTML ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "<h1> est le titre de plus haut niveau (le plus important), <h6> celui du plus bas niveau.", "is_correct": true },
+        { "id": "b", "text": "<h1> sert pour les en-têtes de page, <h6> pour les pieds de page.", "is_correct": false },
+        { "id": "c", "text": "<h1> est obsolète, il faut désormais utiliser <h6> à sa place.", "is_correct": false },
+        { "id": "d", "text": "Les deux sont identiques, seule la couleur du texte change.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "HTML propose six niveaux de titres, de <h1> à <h6>, classés par ordre d'importance décroissante. <h1> représente le titre principal de la page (un seul par page en bonne pratique), <h2> les grandes sections, <h3> les sous-sections, et ainsi de suite jusqu'à <h6> pour les titres les plus secondaires. Cette hiérarchie est essentielle pour le référencement et pour les lecteurs d'écran qui s'en servent pour naviguer.",
+      "wrong_answer_explanations": {
+        "b": "Confusion fréquente avec le vocabulaire « header/footer ». Les pieds de page utilisent la balise <footer>, pas <h6>.",
+        "c": "<h1> est totalement à jour. Aucune balise de la famille <h1> à <h6> n'est obsolète.",
+        "d": "La taille et le style par défaut diffèrent, mais surtout le sens est différent : c'est une hiérarchie, pas un choix esthétique."
+      },
+      "memory_tip": "Plus le chiffre est petit, plus le titre est important. h1 = chapitre, h6 = note de bas de page.",
+      "concept_tested": "hierarchie_titres_h1_h6"
+    },
+    {
+      "id_temp": "html-structure-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la balise <br>, utilisée pour insérer un saut de ligne, doit obligatoirement être refermée par une balise </br>.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. <br> est une balise dite « auto-fermante » (ou « vide ») : elle ne contient aucun contenu et n'a donc pas besoin de balise de fermeture. On l'écrit simplement <br>. D'autres balises de cette famille sont <img>, <hr>, <input> ou <meta>. Écrire </br> est inutile et serait une erreur de syntaxe en HTML strict.",
+      "wrong_answer_explanations": {
+        "a": "Cette idée vient souvent de la règle générale « toute balise ouverte doit être fermée », mais les balises auto-fermantes sont précisément l'exception. Elles n'ont rien à entourer."
+      },
+      "memory_tip": "Si une balise n'entoure aucun contenu (br, img, hr, input), elle n'a pas besoin d'être refermée.",
+      "concept_tested": "balise_auto_fermante_br"
+    },
+    {
+      "id_temp": "html-structure-010",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète l'attribut qui indique l'adresse de destination de ce lien.",
+      "code_snippet": "<a ___=\"https://example.com\">Cliquez ici</a>",
+      "choices": [
+        { "id": "a", "text": "href", "is_correct": true },
+        { "id": "b", "text": "src", "is_correct": false },
+        { "id": "c", "text": "link", "is_correct": false },
+        { "id": "d", "text": "url", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'attribut href (pour « hypertext reference ») contient l'URL vers laquelle le lien redirige quand on clique dessus. C'est l'attribut essentiel de la balise <a>. Sans href, le lien existe mais ne mène nulle part. La valeur peut être une URL complète, un chemin relatif vers un autre fichier du site, ou un identifiant interne à la page (#section).",
+      "wrong_answer_explanations": {
+        "b": "src est utilisé pour indiquer la source d'un fichier intégré, comme une image (<img src=\"...\">) ou un script. Pas pour un lien.",
+        "c": "link existe comme balise (<link>) pour charger une feuille de style, mais pas comme attribut de <a>.",
+        "d": "url est un mot courant pour désigner une adresse web, mais il n'est pas reconnu comme attribut HTML standard."
+      },
+      "memory_tip": "a = anchor (ancre), href = hypertext reference. L'ancre pointe vers une référence.",
+      "concept_tested": "attribut_href_lien"
+    },
+    {
+      "id_temp": "html-structure-011",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "L'image ne s'affiche pas dans le navigateur. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: <body>\n2:   <h1>Galerie photo</h1>\n3:   <img source=\"chat.jpg\" alt=\"Un chat\">\n4:   <p>Voici notre chat.</p>\n5: </body>",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 utilise l'attribut source au lieu de src. C'est une confusion fréquente : le mot anglais « source » paraît logique, mais l'attribut officiel pour pointer vers le fichier image est src (abréviation de « source »). Le navigateur ne reconnaît pas source comme attribut valide pour <img>, donc il ignore la consigne et n'affiche aucune image.",
+      "wrong_answer_explanations": {
+        "a": "Le titre <h1>Galerie photo</h1> est syntaxiquement correct.",
+        "c": "Le paragraphe est bien formé : balise ouvrante, contenu, balise fermante.",
+        "d": "</body> referme correctement le corps du document."
+      },
+      "memory_tip": "Pour une image : src, pas source. Trois lettres, faciles à retenir.",
+      "concept_tested": "attribut_src_image"
+    },
+    {
+      "id_temp": "html-structure-012",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque attribut HTML à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "href", "right": "Adresse de destination d'un lien" },
+        { "left": "src", "right": "Chemin vers le fichier source d'une image" },
+        { "left": "alt", "right": "Texte alternatif décrivant une image" },
+        { "left": "charset", "right": "Encodage des caractères du document" }
+      ],
+      "correct_answer_explanation": "Les attributs ajoutent des informations à une balise. href se met sur <a> pour la cible du lien, src se met sur <img> pour le fichier à afficher, alt se met aussi sur <img> pour décrire l'image, et charset se met sur <meta> pour préciser comment lire les caractères du document. Maîtriser ces quatre attributs couvre la majorité des besoins de base en HTML.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Lien → href, Image → src + alt, Document → charset.",
+      "concept_tested": "correspondance_attributs_balises"
+    },
+    {
+      "id_temp": "html-structure-013",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Que va afficher ce code dans le navigateur ?",
+      "code_snippet": "<p>Bonjour <strong>Marie</strong>, bienvenue.</p>",
+      "choices": [
+        { "id": "a", "text": "« Bonjour Marie, bienvenue. » avec le mot « Marie » affiché en gras.", "is_correct": true },
+        { "id": "b", "text": "« Bonjour », puis un saut de ligne, puis « Marie, bienvenue. ».", "is_correct": false },
+        { "id": "c", "text": "« Bonjour strong Marie strong, bienvenue. » avec les balises affichées comme texte.", "is_correct": false },
+        { "id": "d", "text": "Seul le mot « Marie » est affiché, le reste est ignoré.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La balise <strong> est une balise « en ligne » (inline) qui met en valeur son contenu, généralement affiché en gras par défaut. Elle ne provoque pas de retour à la ligne et s'intègre dans le flux du paragraphe. Le résultat est donc une phrase continue, avec uniquement le mot « Marie » mis en évidence visuellement.",
+      "wrong_answer_explanations": {
+        "b": "<strong> n'est pas une balise de bloc, elle ne crée pas de retour à la ligne. Pour cela, il faudrait utiliser <br> ou un nouveau <p>.",
+        "c": "Le navigateur interprète toujours les balises comme des instructions, jamais comme du texte à afficher. Pour afficher les caractères < et >, il faudrait utiliser des entités HTML.",
+        "d": "Toutes les balises et leur contenu sont rendus. <strong> ne supprime rien autour."
+      },
+      "memory_tip": "strong = renforcer. La balise renforce visuellement (gras) sans interrompre la phrase.",
+      "concept_tested": "balise_strong_inline_emphase"
+    },
+    {
+      "id_temp": "html-structure-014",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "À quoi sert la balise <meta charset=\"UTF-8\"> placée dans la section <head> du document ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle définit la couleur de fond par défaut de la page.", "is_correct": false },
+        { "id": "b", "text": "Elle indique au navigateur quel encodage utiliser pour lire les caractères du document.", "is_correct": true },
+        { "id": "c", "text": "Elle charge automatiquement une feuille de style externe.", "is_correct": false },
+        { "id": "d", "text": "Elle protège la page contre les tentatives d'intrusion.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "<meta charset=\"UTF-8\"> précise au navigateur que le document utilise l'encodage UTF-8, qui couvre la quasi-totalité des caractères du monde (accents, caractères spéciaux, alphabets non latins, emojis). Sans cette déclaration, les caractères accentués comme « é » ou « à » peuvent s'afficher de façon corrompue (par exemple « Ã© »). C'est la première balise à mettre dans <head>, juste après son ouverture.",
+      "wrong_answer_explanations": {
+        "a": "Aucune couleur n'est définie ici. Pour la couleur de fond, on utilise du CSS avec la propriété background-color.",
+        "c": "Les feuilles de style externes sont chargées avec <link rel=\"stylesheet\" href=\"...\">, pas avec <meta>.",
+        "d": "La sécurité d'une page web repose sur des en-têtes HTTP côté serveur et sur d'autres mécanismes, pas sur cette balise."
+      },
+      "memory_tip": "charset = character set (jeu de caractères). UTF-8 = le jeu universel qui gère toutes les langues.",
+      "concept_tested": "role_meta_charset"
+    },
+    {
+      "id_temp": "html-structure-015",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour obtenir un article correctement structuré, avec son titre, son image et son texte.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "<h2>Mon chien</h2>" },
+        { "id": "b", "text": "</article>" },
+        { "id": "c", "text": "<p>Voici une photo de mon chien.</p>" },
+        { "id": "d", "text": "<article>" },
+        { "id": "e", "text": "<img src=\"chien.jpg\" alt=\"Mon chien Rex\">" }
+      ],
+      "correct_order": ["d", "a", "e", "c", "b"],
+      "correct_answer_explanation": "On commence par ouvrir le conteneur sémantique <article>, qui regroupe tout ce qui appartient au contenu. À l'intérieur, on place d'abord le titre <h2>, puis l'image avec <img>, puis le paragraphe <p> qui décrit l'image. Enfin, on referme avec </article>. La logique est toujours la même : ouvrir le conteneur, mettre le contenu dans un ordre lisible (titre, visuel, texte), refermer.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "On ouvre, on remplit (du plus important au plus secondaire), on referme.",
+      "concept_tested": "ordre_article_titre_image_texte"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "HTML",
+      "short_definition": "Langage de balisage qui décrit la structure et le contenu d'une page web.",
+      "concrete_example": "Un fichier .html contient des balises comme <h1> ou <p> que le navigateur transforme en page visible."
+    },
+    {
+      "term": "Balise",
+      "short_definition": "Mot-clé entouré de chevrons qui indique au navigateur le rôle d'un morceau de contenu.",
+      "concrete_example": "<p>Bonjour</p> contient deux balises : une ouvrante <p> et une fermante </p>."
+    },
+    {
+      "term": "Attribut",
+      "short_definition": "Information supplémentaire ajoutée à une balise pour préciser son comportement.",
+      "concrete_example": "Dans <a href=\"https://example.com\">, href est un attribut qui donne l'adresse du lien."
+    },
+    {
+      "term": "Élément",
+      "short_definition": "Ensemble formé par une balise ouvrante, son contenu et sa balise fermante.",
+      "concrete_example": "<h1>Bienvenue</h1> est un élément h1 dont le contenu est le mot « Bienvenue »."
+    },
+    {
+      "term": "DOCTYPE",
+      "short_definition": "Déclaration en tête de fichier qui indique au navigateur la version de HTML utilisée.",
+      "concrete_example": "<!DOCTYPE html> signale que le document est écrit en HTML5."
+    },
+    {
+      "term": "Balise auto-fermante",
+      "short_definition": "Balise qui ne contient aucun contenu et n'a donc pas besoin de balise de fermeture.",
+      "concrete_example": "<br>, <img> et <hr> sont auto-fermantes et s'écrivent sans </...>."
+    },
+    {
+      "term": "Encodage de caractères",
+      "short_definition": "Système qui permet à l'ordinateur de stocker et d'afficher correctement les caractères.",
+      "concrete_example": "UTF-8, déclaré par <meta charset=\"UTF-8\">, gère les accents et les caractères du monde entier."
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "JavaScript — Design patterns front-end",
+  "lesson": {
+    "title": "Des solutions éprouvées à des problèmes récurrents",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un design pattern (patron de conception) est une solution générale et réutilisable à un problème récurrent de conception logicielle, pas du code prêt à copier-coller, mais une structure d'organisation éprouvée qu'on adapte à son contexte précis."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Le pattern Singleton garantit qu'une classe ou un module ne peut avoir qu'une seule instance dans toute l'application, avec un point d'accès global à cette instance unique, utile pour un gestionnaire de configuration ou une connexion partagée."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Le pattern Observer fonctionne comme un système d'abonnement à une newsletter : plusieurs abonnés (observateurs) s'inscrivent auprès d'un éditeur (le sujet observé), qui les notifie automatiquement dès qu'un événement précis se produit, sans que l'éditeur ait besoin de connaître les détails internes de chaque abonné."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Le Module Pattern encapsule des variables et fonctions privées à l'intérieur d'une fonction ou d'une IIFE, n'exposant volontairement qu'une interface publique limitée, ce qui protège l'état interne contre des modifications accidentelles depuis l'extérieur."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-design-patterns-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que garantit fondamentalement le pattern Singleton ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Que la classe concernée ne peut jamais être instanciée.", "is_correct": false },
+        { "id": "b", "text": "Qu'une seule instance de la classe ou du module existe dans toute l'application, avec un point d'accès global à cette instance unique.", "is_correct": true },
+        { "id": "c", "text": "Que toutes les propriétés de l'objet deviennent automatiquement en lecture seule.", "is_correct": false },
+        { "id": "d", "text": "Que la classe hérite automatiquement de toutes les autres classes du projet.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le Singleton s'assure qu'une seule et même instance existe et est partagée dans toute l'application, peu importe combien de fois on tente d'y accéder ou de la « créer » : chaque tentative renvoie toujours la même instance déjà existante, plutôt que d'en créer une nouvelle. C'est utile pour des ressources qui n'ont réellement de sens qu'en un seul exemplaire, comme une configuration globale ou un gestionnaire d'état central.",
+      "wrong_answer_explanations": {
+        "a": "Le Singleton autorise justement la création d'une instance, mais une seule ; il ne bloque pas complètement l'instanciation, il la limite à un seul exemplaire réutilisé.",
+        "c": "Le Singleton ne concerne pas la mutabilité des propriétés de l'objet ; il concerne uniquement le nombre d'instances existantes.",
+        "d": "Aucun mécanisme d'héritage automatique n'est lié au pattern Singleton ; c'est un concept totalement indépendant de l'héritage entre classes."
+      },
+      "memory_tip": "Singleton = une seule instance partagée par toute l'application, jamais recréée, toujours réutilisée.",
+      "concept_tested": "definition_pattern_singleton"
+    },
+    {
+      "id_temp": "js-design-patterns-002",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const CompteurGlobal = (function () {\n  let compte = 0;\n  return {\n    incrementer() { compte++; },\n    lire() { return compte; }\n  };\n})();\n\nCompteurGlobal.incrementer();\nCompteurGlobal.incrementer();\nconsole.log(CompteurGlobal.compte);",
+      "choices": [
+        { "id": "a", "text": "2", "is_correct": false },
+        { "id": "b", "text": "0", "is_correct": false },
+        { "id": "c", "text": "undefined", "is_correct": true },
+        { "id": "d", "text": "Une erreur, car compte n'existe pas.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ce code illustre le Module Pattern : la variable compte est privée, déclarée à l'intérieur de l'IIFE, et n'est jamais exposée directement dans l'objet renvoyé. Seules les méthodes incrementer() et lire() sont publiques et accessibles depuis l'extérieur. CompteurGlobal.compte tente d'accéder directement à cette variable privée, qui n'existe pas en tant que propriété de l'objet public, donc le résultat est undefined, pas une erreur ni la valeur réelle du compteur.",
+      "wrong_answer_explanations": {
+        "a": "2 serait le résultat de CompteurGlobal.lire(), la méthode publique dédiée à la lecture de cette valeur privée, pas d'un accès direct à .compte qui n'existe pas publiquement.",
+        "b": "0 ne correspond à aucune valeur réelle ici ; compte vaut bien 2 en interne après les deux incrémentations, mais cette valeur n'est simplement pas exposée directement sous ce nom.",
+        "d": "Accéder à une propriété inexistante d'un objet ne provoque jamais d'erreur en JavaScript ; cela renvoie simplement undefined, sans interrompre l'exécution."
+      },
+      "memory_tip": "Le Module Pattern encapsule un état privé (via closure) ; seules les méthodes explicitement exposées permettent d'interagir avec cet état.",
+      "concept_tested": "module_pattern_encapsulation_privee"
+    },
+    {
+      "id_temp": "js-design-patterns-003",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le terme désignant les fonctions qui s'abonnent pour être notifiées des changements d'un sujet observé, dans le pattern Observer.",
+      "code_snippet": "sujet.___(fonction => console.log(\"Notifié !\"));",
+      "choices": [
+        { "id": "a", "text": "subscribe", "is_correct": true },
+        { "id": "b", "text": "publish", "is_correct": false },
+        { "id": "c", "text": "emit", "is_correct": false },
+        { "id": "d", "text": "trigger", "is_correct": false }
+      ],
+      "correct_answer_explanation": "subscribe() (ou une méthode similaire comme on()) permet à un observateur de s'inscrire auprès d'un sujet observé, pour être notifié automatiquement lors d'événements précis. Le sujet maintient une liste de ces observateurs abonnés, et les notifie tous (souvent en appelant une fonction callback fournie lors de l'abonnement) dès qu'un changement pertinent se produit.",
+      "wrong_answer_explanations": {
+        "b": "publish() (ou notify()) correspond plutôt à l'action du sujet lui-même, qui diffuse une notification à tous ses abonnés, pas à l'action de s'abonner en tant qu'observateur.",
+        "c": "emit() est également une action de diffusion d'événement, souvent utilisée côté sujet, pas côté abonnement d'un observateur.",
+        "d": "trigger() correspond aussi généralement au déclenchement d'un événement par le sujet, pas à l'inscription d'un nouvel observateur."
+      },
+      "memory_tip": "subscribe (ou on) pour s'abonner ; publish/emit/notify (côté sujet) pour diffuser une notification à tous les abonnés inscrits.",
+      "concept_tested": "methode_subscribe_pattern_observer"
+    },
+    {
+      "id_temp": "js-design-patterns-004",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : dans le pattern Observer, le sujet observé n'a pas besoin de connaître les détails internes de chaque observateur abonné pour pouvoir les notifier.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Le sujet observé se contente généralement d'appeler une fonction callback fournie par chaque observateur lors de son abonnement, sans jamais avoir besoin de connaître ce que fait cette fonction en interne, ni les détails de l'objet ou du composant qui l'a fournie. Ce découplage est l'un des grands avantages du pattern Observer : le sujet et les observateurs restent largement indépendants l'un de l'autre, communiquant uniquement via ce mécanisme de notification standardisé.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait précisément l'avantage principal du découplage apporté par le pattern Observer, qui évite justement une dépendance étroite entre le sujet et le détail interne de chaque observateur."
+      },
+      "memory_tip": "Le pattern Observer découple le sujet et ses observateurs : le sujet notifie sans jamais connaître les détails internes de chacun.",
+      "concept_tested": "decouplage_sujet_observateurs"
+    },
+    {
+      "id_temp": "js-design-patterns-005",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette implémentation censée garantir un Singleton échoue à respecter cette contrainte. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: class Configuration {\n2:   constructor() {\n3:     this.theme = \"clair\";\n4:   }\n5: }\n6: const config1 = new Configuration();\n7: const config2 = new Configuration();\n8: console.log(config1 === config2);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2 : le constructor ne vérifie jamais si une instance existe déjà avant d'en créer une nouvelle.", "is_correct": true },
+        { "id": "c", "text": "Ligne 6", "is_correct": false },
+        { "id": "d", "text": "Ligne 7", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cette classe Configuration ne met en place aucune logique de Singleton : chaque appel à new Configuration() crée une toute nouvelle instance indépendante, sans vérifier si une instance existait déjà. Pour un vrai Singleton, il faudrait stocker la première instance créée (souvent dans une variable statique ou un module), et faire en sorte que le constructor renvoie cette instance existante plutôt que d'en créer une nouvelle à chaque appel, ou empêcher explicitement une seconde instanciation.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la classe elle-même n'est pas fautive en soi ; le problème est l'absence de logique de contrôle du nombre d'instances.",
+        "c": "Créer la première instance avec new Configuration() est une opération normale et attendue, ce n'est pas la source du problème.",
+        "d": "Le problème réel est que cette seconde création réussit sans aucune vérification, produisant une instance distincte, ce qui viole la contrainte de Singleton recherchée."
+      },
+      "memory_tip": "Un vrai Singleton doit vérifier explicitement si une instance existe déjà, et la réutiliser plutôt que d'en créer une nouvelle à chaque appel.",
+      "concept_tested": "singleton_non_implemente_deux_instances_distinctes"
+    },
+    {
+      "id_temp": "js-design-patterns-006",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque design pattern à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Singleton", "right": "Garantit une seule instance partagée dans toute l'application" },
+        { "left": "Observer", "right": "Permet à plusieurs abonnés d'être notifiés automatiquement des changements d'un sujet" },
+        { "left": "Module Pattern", "right": "Encapsule un état privé, n'exposant qu'une interface publique limitée" },
+        { "left": "Factory", "right": "Centralise la création d'objets similaires dans une fonction dédiée" }
+      ],
+      "correct_answer_explanation": "Ces quatre patterns répondent chacun à un problème d'organisation différent et récurrent. Singleton contrôle le nombre d'instances. Observer gère la communication découplée entre plusieurs parties d'une application. Module Pattern protège un état interne contre les accès non contrôlés. Factory centralise et uniformise la logique de création d'objets similaires, évitant de répéter cette logique à chaque endroit où un nouvel objet est nécessaire.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chaque pattern répond à un problème précis d'organisation : nombre d'instances, communication, encapsulation, ou création d'objets.",
+      "concept_tested": "correspondance_design_patterns_courants"
+    },
+    {
+      "id_temp": "js-design-patterns-007",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce pattern Observer simplifié, que va afficher la console après l'exécution complète ?",
+      "code_snippet": "const abonnes = [];\nfunction sabonner(callback) { abonnes.push(callback); }\nfunction notifier(donnee) { abonnes.forEach(cb => cb(donnee)); }\n\nsabonner(donnee => console.log(\"Abonné A reçoit :\", donnee));\nsabonner(donnee => console.log(\"Abonné B reçoit :\", donnee));\nnotifier(\"Nouvelle donnée\");",
+      "choices": [
+        { "id": "a", "text": "Uniquement \"Abonné A reçoit : Nouvelle donnée\"", "is_correct": false },
+        { "id": "b", "text": "\"Abonné A reçoit : Nouvelle donnée\" puis \"Abonné B reçoit : Nouvelle donnée\"", "is_correct": true },
+        { "id": "c", "text": "Rien, car sabonner() ne stocke jamais réellement les callbacks.", "is_correct": false },
+        { "id": "d", "text": "Une erreur, car deux fonctions ne peuvent pas s'abonner au même sujet.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "sabonner() ajoute chaque callback fourni au tableau abonnes. notifier(\"Nouvelle donnée\") parcourt ensuite ce tableau et appelle chaque callback abonné avec cette donnée en argument. Les deux abonnés (A et B) ont été ajoutés dans cet ordre, donc leurs messages s'affichent successivement dans cet ordre exact, chacun recevant la même donnée transmise.",
+      "wrong_answer_explanations": {
+        "a": "Les deux abonnés sont bien notifiés, pas seulement le premier ; forEach() parcourt l'intégralité du tableau des abonnés.",
+        "c": "sabonner() stocke bien chaque callback dans le tableau abonnes via push(), ce qui permet ensuite leur notification effective.",
+        "d": "Rien n'empêche plusieurs fonctions différentes de s'abonner au même sujet ; c'est même l'intérêt principal du pattern Observer, qui gère nativement plusieurs abonnés simultanés."
+      },
+      "memory_tip": "notifier() parcourt tous les abonnés stockés et les appelle un par un, dans l'ordre où ils se sont abonnés.",
+      "concept_tested": "fonctionnement_observer_simplifie_plusieurs_abonnes"
+    },
+    {
+      "id_temp": "js-design-patterns-008",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le Module Pattern est-il utile pour protéger l'état interne d'une partie du code ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il rend techniquement impossible toute erreur de programmation dans le reste du code.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'il chiffre automatiquement toutes les données sensibles qu'il contient.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'il empêche complètement toute modification de l'état interne, même via les fonctions exposées.", "is_correct": false },
+        { "id": "d", "text": "Parce que les variables déclarées à l'intérieur restent privées grâce à une closure, inaccessibles directement depuis l'extérieur, seules les fonctions explicitement exposées permettent d'interagir avec cet état.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le Module Pattern s'appuie sur le mécanisme de closure : les variables déclarées à l'intérieur de la fonction (souvent une IIFE) restent inaccessibles directement depuis l'extérieur, protégées par la portée lexicale de cette fonction. Seules les méthodes explicitement retournées dans l'objet public permettent d'interagir avec cet état interne, de façon contrôlée et prévisible, évitant des modifications accidentelles ou non maîtrisées depuis n'importe quel autre endroit du code.",
+      "wrong_answer_explanations": {
+        "a": "Le Module Pattern n'élimine aucune catégorie générale d'erreur de programmation ; il protège seulement l'accès direct à un état interne précis.",
+        "b": "Aucun chiffrement réel n'est effectué par ce pattern ; la protection vient uniquement de l'absence d'accès direct possible depuis l'extérieur de la fonction, pas d'un mécanisme cryptographique.",
+        "c": "L'état interne reste tout à fait modifiable, mais uniquement via les fonctions explicitement exposées et conçues à cet effet, pas de façon totalement figée et immuable."
+      },
+      "memory_tip": "Le Module Pattern protège un état interne via closure, en n'exposant qu'une interface publique contrôlée pour interagir avec.",
+      "concept_tested": "raison_protection_module_pattern"
+    },
+    {
+      "id_temp": "js-design-patterns-009",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces lignes dans l'ordre pour implémenter un Singleton simple avec une fonction factory et une variable partagée.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "let instance = null;" },
+        { "id": "b", "text": "function obtenirConfiguration() {" },
+        { "id": "c", "text": "  if (instance === null) {" },
+        { "id": "d", "text": "    instance = { theme: \"clair\" };" },
+        { "id": "e", "text": "  }" },
+        { "id": "f", "text": "  return instance;" },
+        { "id": "g", "text": "}" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e", "f", "g"],
+      "correct_answer_explanation": "On déclare d'abord une variable instance, initialement vide, destinée à stocker l'unique exemplaire une fois créé. La fonction obtenirConfiguration() vérifie ensuite si cette instance existe déjà : si ce n'est pas le cas, elle la crée une seule fois. Dans tous les cas, elle renvoie toujours cette même instance partagée, garantissant qu'aucun appel supplémentaire ne crée jamais une seconde instance distincte.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Un Singleton fonctionnel vérifie toujours si une instance existe déjà avant d'en créer une, renvoyant systématiquement la même par la suite.",
+      "concept_tested": "construction_singleton_fonction_factory"
+    },
+    {
+      "id_temp": "js-design-patterns-010",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le terme désignant une fonction dédiée qui centralise la création d'objets similaires, évitant de répéter cette logique partout dans le code.",
+      "code_snippet": "function ___Utilisateur(nom, role) {\n  return { nom, role, actif: true };\n}",
+      "choices": [
+        { "id": "a", "text": "creer", "is_correct": true },
+        { "id": "b", "text": "singleton", "is_correct": false },
+        { "id": "c", "text": "observer", "is_correct": false },
+        { "id": "d", "text": "module", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cette fonction correspond au pattern Factory (fabrique), souvent nommée avec un préfixe comme creer... : elle centralise la logique de création d'un type d'objet, en garantissant une structure cohérente (ici toujours avec nom, role et actif) à chaque appel, sans avoir à répéter manuellement cette construction à chaque endroit du code où un nouvel utilisateur est nécessaire.",
+      "wrong_answer_explanations": {
+        "b": "singleton désigne un pattern différent, garantissant une seule instance partagée, pas une fonction de création répétable d'objets multiples et distincts.",
+        "c": "observer désigne le pattern de notification entre un sujet et ses abonnés, sans rapport avec la création centralisée d'objets.",
+        "d": "module désigne le pattern d'encapsulation d'un état privé, un concept différent de la simple création répétée d'objets similaires."
+      },
+      "memory_tip": "Une fonction factory centralise la création d'objets similaires, garantissant une structure cohérente à chaque appel.",
+      "concept_tested": "pattern_factory_fonction_creation"
+    },
+    {
+      "id_temp": "js-design-patterns-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quel risque potentiel est souvent associé à un usage excessif du pattern Singleton dans une application ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un état global partagé peut créer des dépendances cachées entre des parties du code qui semblent indépendantes, rendant les tests et la maintenance plus difficiles.", "is_correct": true },
+        { "id": "b", "text": "Un Singleton consomme systématiquement beaucoup plus de mémoire que plusieurs instances séparées.", "is_correct": false },
+        { "id": "c", "text": "Un Singleton ne peut techniquement contenir aucune méthode, seulement des données statiques.", "is_correct": false },
+        { "id": "d", "text": "Un Singleton empêche complètement l'utilisation de tout autre design pattern dans la même application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Comme un Singleton représente un état partagé et global accessible depuis n'importe où dans l'application, un usage excessif peut créer des couplages cachés et difficiles à tracer entre des modules qui semblent, à première vue, complètement indépendants les uns des autres. Cela complique notamment les tests unitaires, car l'état de ce Singleton peut persister entre différents tests s'il n'est pas soigneusement réinitialisé, provoquant des résultats de test dépendants de l'ordre d'exécution.",
+      "wrong_answer_explanations": {
+        "b": "Un Singleton consomme généralement moins de mémoire, puisqu'une seule instance existe, plutôt que d'en créer plusieurs séparées ; ce n'est donc pas le risque principal associé à ce pattern.",
+        "c": "Un Singleton peut parfaitement contenir des méthodes, exactement comme n'importe quel autre objet ou instance de classe.",
+        "d": "Un Singleton peut parfaitement coexister avec d'autres design patterns dans la même application, sans aucune incompatibilité de ce type."
+      },
+      "memory_tip": "Un usage excessif de Singleton crée des dépendances cachées via un état global, compliquant les tests et la maintenance à long terme.",
+      "concept_tested": "risque_usage_excessif_singleton"
+    },
+    {
+      "id_temp": "js-design-patterns-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un composant A s'abonne à un sujet, puis se désabonne avant qu'une notification ne soit émise. Que se passe-t-il lors de l'émission de cette notification ?",
+      "code_snippet": "const abonnes = [];\nfunction sabonner(cb) { abonnes.push(cb); return () => {\n  const index = abonnes.indexOf(cb);\n  abonnes.splice(index, 1);\n}; }\n\nconst desabonner = sabonner(() => console.log(\"Composant A notifié\"));\ndesabonner();\nabonnes.forEach(cb => cb());",
+      "choices": [
+        { "id": "a", "text": "\"Composant A notifié\" s'affiche normalement, malgré le désabonnement.", "is_correct": false },
+        { "id": "b", "text": "Rien ne s'affiche, car le composant A a été retiré du tableau abonnes avant la notification.", "is_correct": true },
+        { "id": "c", "text": "Une erreur se produit, car desabonner() n'est pas une fonction valide.", "is_correct": false },
+        { "id": "d", "text": "Le message s'affiche deux fois, une fois avant et une fois après le désabonnement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "sabonner() renvoie une fonction de désabonnement qui retire précisément ce callback du tableau abonnes, en utilisant indexOf() pour le localiser puis splice() pour le retirer. Une fois desabonner() appelée, ce callback n'est plus dans le tableau, donc le forEach() suivant, qui parcourt les abonnés restants, ne le trouve plus et ne l'exécute jamais. Aucun message ne s'affiche donc dans la console.",
+      "wrong_answer_explanations": {
+        "a": "Le composant A a bien été retiré du tableau avant la notification finale ; son callback n'est donc jamais exécuté par le forEach() qui suit.",
+        "c": "sabonner() renvoie effectivement une fonction (via l'expression fléchée après return), une syntaxe parfaitement valide en JavaScript.",
+        "d": "Le message ne s'affiche jamais dans ce scénario précis, ni une fois ni deux fois, car le désabonnement intervient avant toute notification, retirant le callback à temps."
+      },
+      "memory_tip": "Un mécanisme de désabonnement propre retire l'observateur de la liste, empêchant toute notification ultérieure pour ce callback précis.",
+      "concept_tested": "desabonnement_avant_notification_observer"
+    },
+    {
+      "id_temp": "js-design-patterns-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "En quoi le pattern Observer est-il conceptuellement proche du mécanisme addEventListener() natif du DOM ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "addEventListener() ne fonctionne qu'avec un seul écouteur à la fois, contrairement au pattern Observer qui en accepte plusieurs.", "is_correct": false },
+        { "id": "b", "text": "addEventListener() est une implémentation du pattern Singleton, pas du pattern Observer.", "is_correct": false },
+        { "id": "c", "text": "Il n'existe aucun lien conceptuel entre addEventListener() et le pattern Observer.", "is_correct": false },
+        { "id": "d", "text": "addEventListener() permet à une ou plusieurs fonctions de s'abonner à un événement précis d'un élément, exactement comme des observateurs s'abonnent à un sujet dans le pattern Observer.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "addEventListener() illustre en réalité une implémentation concrète et native du pattern Observer directement intégrée au navigateur : un élément DOM (le sujet observé) peut avoir plusieurs écouteurs (observateurs) abonnés à un même événement, chacun étant notifié (appelé) automatiquement dès que cet événement se produit, sans que l'élément DOM n'ait besoin de connaître les détails internes de chaque fonction écoutée.",
+      "wrong_answer_explanations": {
+        "a": "addEventListener() accepte au contraire plusieurs écouteurs sur le même événement du même élément, exactement comme le pattern Observer permet plusieurs abonnés simultanés à un même sujet.",
+        "b": "addEventListener() ne garantit aucune unicité d'instance ; ce mécanisme correspond bien davantage au pattern Observer, basé sur l'abonnement et la notification multiple.",
+        "c": "Il existe au contraire un lien conceptuel direct et bien documenté entre ces deux mécanismes, qui reposent sur le même principe d'abonnement et de notification."
+      },
+      "memory_tip": "addEventListener() est une implémentation native et concrète du pattern Observer, directement intégrée au DOM du navigateur.",
+      "concept_tested": "addeventlistener_implementation_observer"
+    },
+    {
+      "id_temp": "js-design-patterns-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque situation concrète à un design pattern approprié pour la résoudre.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Une seule instance de gestionnaire de configuration partagée par toute l'application", "right": "Singleton" },
+        { "left": "Plusieurs composants de l'interface doivent réagir au changement d'un état central partagé", "right": "Observer" },
+        { "left": "Créer facilement de nombreux objets \"produit\" avec une structure cohérente", "right": "Factory" },
+        { "left": "Protéger un compteur interne, accessible uniquement via des méthodes précises", "right": "Module Pattern" }
+      ],
+      "correct_answer_explanation": "Chaque situation correspond à un besoin d'organisation précis, que ces patterns permettent de résoudre de façon éprouvée et reconnue. Reconnaître quelle situation appelle quel pattern est une compétence clé pour concevoir un code front-end organisé, maintenable et compréhensible par d'autres développeurs familiers de ces mêmes conventions.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chaque design pattern répond à un besoin d'organisation précis : identifier ce besoin oriente naturellement vers le bon pattern à utiliser.",
+      "concept_tested": "synthese_choix_pattern_selon_situation"
+    },
+    {
+      "id_temp": "js-design-patterns-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce Module Pattern expose accidentellement son état interne, cassant l'encapsulation recherchée. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: const Panier = (function () {\n2:   let articles = [];\n3:   return {\n4:     ajouter(article) { articles.push(article); },\n5:     articles: articles\n6:   };\n7: })();",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 4", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : la propriété articles expose directement la référence au tableau privé, permettant de le modifier de l'extérieur sans passer par ajouter().", "is_correct": true },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 5 expose directement articles comme propriété de l'objet public renvoyé, ce qui donne accès à la référence réelle du tableau privé. N'importe quel code extérieur pourrait alors faire Panier.articles.push(...) ou même Panier.articles = [] directement, contournant complètement la méthode ajouter() et brisant l'encapsulation recherchée par le Module Pattern. Pour éviter cela, il faudrait exposer au maximum une copie du tableau (via une méthode comme obtenirArticles() renvoyant [...articles]) plutôt que la référence directe.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la variable privée articles est correcte en elle-même ; le problème est son exposition directe plus loin dans le code.",
+        "b": "La méthode ajouter() est correctement définie et constitue justement la façon prévue et contrôlée d'interagir avec le tableau privé.",
+        "d": "La déclaration de l'IIFE elle-même est correcte ; ce n'est pas la source de la fuite d'encapsulation."
+      },
+      "memory_tip": "Exposer directement une référence à un tableau ou objet privé casse l'encapsulation : préfère exposer une copie ou des méthodes contrôlées.",
+      "concept_tested": "fuite_encapsulation_reference_directe_tableau"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Design pattern",
+      "short_definition": "Solution générale et réutilisable à un problème récurrent de conception logicielle.",
+      "concrete_example": "Singleton, Observer et Module Pattern sont des design patterns courants en JavaScript."
+    },
+    {
+      "term": "Singleton",
+      "short_definition": "Pattern garantissant qu'une seule instance d'une classe ou d'un module existe dans toute l'application.",
+      "concrete_example": "Un gestionnaire de configuration global est souvent implémenté comme un Singleton."
+    },
+    {
+      "term": "Observer",
+      "short_definition": "Pattern permettant à plusieurs abonnés d'être notifiés automatiquement des changements d'un sujet observé.",
+      "concrete_example": "addEventListener() est une implémentation native du pattern Observer dans le navigateur."
+    },
+    {
+      "term": "Module Pattern",
+      "short_definition": "Pattern qui encapsule un état privé via une closure, n'exposant qu'une interface publique limitée.",
+      "concrete_example": "Une IIFE renvoyant un objet avec seulement quelques méthodes publiques illustre le Module Pattern."
+    },
+    {
+      "term": "Factory",
+      "short_definition": "Pattern qui centralise la création d'objets similaires dans une fonction dédiée.",
+      "concrete_example": "function creerUtilisateur(nom, role) { return { nom, role }; } est une fonction factory simple."
+    },
+    {
+      "term": "Découplage",
+      "short_definition": "Réduction des dépendances directes entre deux parties du code, facilitant leur évolution indépendante.",
+      "concrete_example": "Le pattern Observer découple le sujet de ses abonnés, qui n'ont pas besoin de se connaître mutuellement en détail."
+    },
+    {
+      "term": "Encapsulation",
+      "short_definition": "Principe consistant à protéger l'état interne d'un composant, en limitant son accès direct depuis l'extérieur.",
+      "concrete_example": "Exposer une copie d'un tableau privé plutôt que sa référence directe préserve l'encapsulation d'un module."
+    }
+  ]
+}

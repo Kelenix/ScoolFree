@@ -1,0 +1,366 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "Git — Bases du contrôle de version",
+  "lesson": {
+    "title": "Suivre l'historique de son code",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Git est un système de contrôle de version qui enregistre l'historique des modifications apportées à un projet. git init crée un nouveau dépôt Git dans un dossier, et chaque changement important est enregistré sous forme de commit, une photographie datée du projet à un instant précis."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "git add prépare les fichiers modifiés pour le prochain commit (on parle de zone de staging), et git commit -m \"message\" enregistre officiellement ces changements dans l'historique, avec un message décrivant ce qui a été fait."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Git fonctionne comme une série de sauvegardes photo d'un projet en construction : chaque commit est une photo prise à un instant précis, avec une légende expliquant ce qui a changé depuis la photo précédente. On peut toujours revenir consulter une ancienne photo, ou comparer deux photos pour voir précisément ce qui a évolué entre elles."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Une branche (branch) permet de développer une fonctionnalité en parallèle, sans affecter le code principal. git branch nouvelle-fonctionnalite crée une nouvelle branche, git checkout ou git switch permet de basculer entre les branches, et git merge fusionne les changements d'une branche dans une autre."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "git-bases-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence entre git add et git commit ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "git add supprime des fichiers, git commit les restaure.", "is_correct": false },
+        { "id": "b", "text": "git add crée une nouvelle branche, git commit la fusionne.", "is_correct": false },
+        { "id": "c", "text": "git add prépare les modifications dans la zone de staging, git commit les enregistre officiellement dans l'historique avec un message.", "is_correct": true },
+        { "id": "d", "text": "Il n'existe aucune différence, ce sont deux commandes strictement équivalentes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "git add sélectionne quels changements précis seront inclus dans le prochain commit, en les plaçant dans une zone intermédiaire appelée « staging area » (zone de préparation). git commit -m \"message\" enregistre ensuite ces changements sélectionnés de façon permanente dans l'historique du projet, avec une description de ce qui a été modifié. Cette séparation en deux étapes permet de choisir précisément quels fichiers inclure dans chaque commit, même si plusieurs fichiers ont été modifiés.",
+      "wrong_answer_explanations": {
+        "a": "Ni git add ni git commit ne suppriment ou ne restaurent des fichiers ; ce sont des commandes de suivi et d'enregistrement de modifications, pas de suppression.",
+        "b": "La création et la fusion de branches se font avec des commandes distinctes, git branch et git merge, sans rapport avec add ou commit.",
+        "d": "Ces deux commandes ont des rôles bien distincts et complémentaires dans le processus d'enregistrement d'un changement, elles ne sont jamais interchangeables."
+      },
+      "memory_tip": "git add prépare (staging), git commit enregistre officiellement dans l'historique, avec un message descriptif.",
+      "concept_tested": "difference_git_add_vs_commit"
+    },
+    {
+      "id_temp": "git-bases-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la commande qui crée un nouveau dépôt Git dans le dossier courant.",
+      "code_snippet": "git ___",
+      "choices": [
+        { "id": "a", "text": "init", "is_correct": true },
+        { "id": "b", "text": "start", "is_correct": false },
+        { "id": "c", "text": "new", "is_correct": false },
+        { "id": "d", "text": "create", "is_correct": false }
+      ],
+      "correct_answer_explanation": "git init initialise un nouveau dépôt Git dans le dossier courant, en créant un sous-dossier caché .git qui stocke tout l'historique et la configuration du suivi de version. C'est la toute première commande à exécuter pour commencer à versionner un projet qui n'était pas encore suivi par Git.",
+      "wrong_answer_explanations": {
+        "b": "start n'est pas une commande Git reconnue pour initialiser un dépôt.",
+        "c": "new n'existe pas non plus comme commande Git pour cet usage.",
+        "d": "create n'est pas la commande officielle ; le mot-clé standard et universellement utilisé est init."
+      },
+      "memory_tip": "git init crée le dossier caché .git qui stockera tout l'historique du projet à partir de maintenant.",
+      "concept_tested": "commande_git_init"
+    },
+    {
+      "id_temp": "git-bases-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : un commit Git conserve une trace permanente de l'état du projet à un instant précis, consultable à tout moment plus tard.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Chaque commit capture une photographie complète de l'état du projet à ce moment précis, accompagnée d'un message descriptif, d'un auteur et d'une date. On peut consulter l'historique complet avec git log, revenir à un commit précédent, ou comparer deux commits entre eux pour voir précisément ce qui a changé, même longtemps après leur création.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le principe fondamental même de Git, qui est justement de conserver un historique permanent et consultable de chaque état enregistré du projet."
+      },
+      "memory_tip": "Un commit est une photographie permanente et datée du projet, consultable indéfiniment via l'historique Git.",
+      "concept_tested": "commit_trace_permanente_projet"
+    },
+    {
+      "id_temp": "git-bases-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette séquence de commandes échoue à la dernière étape. Sur quelle ligne se trouve la cause la plus probable ?",
+      "code_snippet": "1: git add index.html\n2: git commit \"Ajout de la page d'accueil\"\n3: git push",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2 : il manque l'option -m avant le message du commit.", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Aucune ligne, cette séquence est entièrement correcte.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 2 oublie l'option -m avant le message du commit. Sans elle, Git interprète \"Ajout de la page d'accueil\" comme un argument différent (potentiellement un nom de fichier à committer) plutôt que comme le message du commit, ce qui provoque généralement une erreur ou un comportement inattendu. La syntaxe correcte est git commit -m \"Ajout de la page d'accueil\".",
+      "wrong_answer_explanations": {
+        "a": "git add index.html est une syntaxe parfaitement correcte pour préparer ce fichier précis.",
+        "c": "git push est correctement écrit ; le problème survient avant, empêchant probablement même d'atteindre cette étape avec un commit réellement créé.",
+        "d": "Cette séquence contient bien une erreur de syntaxe à la ligne 2, l'absence de l'option -m nécessaire avant le message du commit."
+      },
+      "memory_tip": "git commit exige toujours l'option -m avant le message entre guillemets, sinon la commande échoue ou se comporte de façon inattendue.",
+      "concept_tested": "oubli_option_m_git_commit"
+    },
+    {
+      "id_temp": "git-bases-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque commande Git à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "git init", "right": "Crée un nouveau dépôt Git dans le dossier courant" },
+        { "left": "git add", "right": "Prépare les modifications pour le prochain commit" },
+        { "left": "git commit", "right": "Enregistre officiellement les changements préparés, avec un message" },
+        { "left": "git push", "right": "Envoie les commits locaux vers un dépôt distant" }
+      ],
+      "correct_answer_explanation": "Ces quatre commandes forment le cycle de travail Git le plus fondamental. On initialise le suivi une seule fois par projet. On prépare et on enregistre les changements à chaque étape significative du développement. On envoie ensuite ces commits vers un dépôt distant (comme GitHub) pour les partager avec d'autres personnes ou les sauvegarder en dehors de la machine locale.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "init une fois, puis add et commit à chaque étape de travail, puis push pour partager avec le dépôt distant.",
+      "concept_tested": "correspondance_commandes_git_base"
+    },
+    {
+      "id_temp": "git-bases-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un développeur exécute git status après avoir modifié un fichier existant, sans avoir encore exécuté git add. Que va indiquer git status pour ce fichier ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une erreur s'affiche, car git status nécessite que git add ait déjà été exécuté.", "is_correct": false },
+        { "id": "b", "text": "Le fichier n'apparaît nulle part, car git ne détecte que les fichiers déjà ajoutés.", "is_correct": false },
+        { "id": "c", "text": "Le fichier apparaît comme prêt à être poussé vers le dépôt distant.", "is_correct": false },
+        { "id": "d", "text": "Le fichier apparaît comme modifié mais non indexé (\"not staged for commit\").", "is_correct": true }
+      ],
+      "correct_answer_explanation": "git status affiche l'état actuel de tous les fichiers suivis par Git, y compris ceux qui ont été modifiés mais pas encore ajoutés à la zone de staging avec git add. Ce fichier apparaît donc dans une section signalant qu'il a été modifié mais n'est pas encore prêt pour le prochain commit (« Changes not staged for commit »), invitant explicitement à utiliser git add pour l'inclure.",
+      "wrong_answer_explanations": {
+        "a": "git status fonctionne à tout moment, sans nécessiter aucune commande préalable ; c'est justement une commande d'information libre d'utilisation.",
+        "b": "git status détecte activement tous les changements sur les fichiers déjà suivis par le dépôt, qu'ils soient indexés ou non ; il ne se limite jamais aux seuls fichiers déjà ajoutés.",
+        "c": "Un fichier n'est prêt à être poussé qu'après avoir été ajouté (git add) ET committé (git commit) ; une simple modification non indexée ne suffit pas pour cela."
+      },
+      "memory_tip": "git status distingue toujours les fichiers modifiés non indexés de ceux déjà ajoutés (staged), pour guider les prochaines étapes.",
+      "concept_tested": "comportement_git_status_fichier_non_indexe"
+    },
+    {
+      "id_temp": "git-bases-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi crée-t-on souvent une nouvelle branche avant de commencer à développer une fonctionnalité ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour isoler le développement en cours du code principal stable, sans risquer de le perturber tant que la fonctionnalité n'est pas terminée et validée.", "is_correct": true },
+        { "id": "b", "text": "Une branche est obligatoire pour pouvoir modifier n'importe quel fichier du projet.", "is_correct": false },
+        { "id": "c", "text": "Créer une branche supprime automatiquement l'historique précédent du projet.", "is_correct": false },
+        { "id": "d", "text": "Les branches ne servent qu'à sauvegarder une copie de secours en cas de panne matérielle.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Travailler sur une branche séparée permet de développer, tester, voire faire échouer temporairement une fonctionnalité en cours, sans jamais affecter la branche principale (souvent appelée main ou master), qui reste stable et déployable à tout moment. Une fois la fonctionnalité terminée et validée, on fusionne (merge) cette branche dans la branche principale, intégrant alors proprement le travail accompli.",
+      "wrong_answer_explanations": {
+        "b": "On peut modifier des fichiers directement sur la branche principale sans créer de branche séparée ; ce n'est jamais une obligation technique, seulement une bonne pratique recommandée.",
+        "c": "Créer une nouvelle branche n'efface jamais l'historique existant ; elle part au contraire du même historique que la branche d'origine, en lui ajoutant simplement de nouveaux commits séparés.",
+        "d": "Les branches ne sont pas destinées à servir de simples sauvegardes de secours ; leur rôle est d'isoler des lignes de développement parallèles et distinctes."
+      },
+      "memory_tip": "Une branche isole un développement en cours, protégeant la branche principale stable jusqu'à ce que le travail soit prêt à être fusionné.",
+      "concept_tested": "raison_creation_branche_isolation"
+    },
+    {
+      "id_temp": "git-bases-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces commandes dans l'ordre logique pour créer une branche, y basculer, puis y committer un changement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "git branch nouvelle-fonctionnalite" },
+        { "id": "b", "text": "git checkout nouvelle-fonctionnalite" },
+        { "id": "c", "text": "git add fichier.js" },
+        { "id": "d", "text": "git commit -m \"Ajout de la fonctionnalité\"" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "On crée d'abord la nouvelle branche avec git branch, ce qui ne bascule pas encore dessus automatiquement. On y bascule ensuite explicitement avec git checkout (ou git switch, la commande plus récente et recommandée pour cet usage précis). On peut ensuite travailler normalement sur cette branche : préparer les modifications avec git add, puis les enregistrer avec git commit, exactement comme sur n'importe quelle autre branche.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "git branch crée sans basculer ; git checkout (ou switch) bascule effectivement sur la branche choisie.",
+      "concept_tested": "ordre_creation_branche_checkout_commit"
+    },
+    {
+      "id_temp": "git-bases-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la commande qui fusionne les changements de la branche nouvelle-fonctionnalite dans la branche actuelle.",
+      "code_snippet": "git ___ nouvelle-fonctionnalite",
+      "choices": [
+        { "id": "a", "text": "combine", "is_correct": false },
+        { "id": "b", "text": "join", "is_correct": false },
+        { "id": "c", "text": "merge", "is_correct": true },
+        { "id": "d", "text": "fusion", "is_correct": false }
+      ],
+      "correct_answer_explanation": "git merge nouvelle-fonctionnalite intègre les commits de la branche nouvelle-fonctionnalite dans la branche actuellement active (celle sur laquelle on se trouve au moment d'exécuter cette commande). Si les modifications ne se chevauchent pas avec la branche actuelle, la fusion se fait automatiquement ; en cas de modifications conflictuelles sur les mêmes lignes, Git signale un conflit à résoudre manuellement avant de finaliser la fusion.",
+      "wrong_answer_explanations": {
+        "a": "combine n'est pas une commande Git reconnue.",
+        "b": "join n'existe pas comme commande Git pour cet usage.",
+        "d": "fusion n'est pas non plus une commande Git valide ; le mot-clé officiel reste en anglais, merge."
+      },
+      "memory_tip": "git merge intègre les commits d'une branche dans la branche actuellement active, pas l'inverse.",
+      "concept_tested": "commande_git_merge"
+    },
+    {
+      "id_temp": "git-bases-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : un fichier listé dans .gitignore n'est jamais suivi par Git, même si on tente explicitement de l'ajouter avec git add.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie, dans le cas général. .gitignore liste des motifs de fichiers ou dossiers que Git doit ignorer systématiquement (comme node_modules ou des fichiers de configuration locaux contenant des secrets), et ces fichiers ne sont normalement jamais suivis, même avec une tentative explicite de git add. Il existe cependant une exception technique avec l'option git add -f (force), qui permet de forcer l'ajout d'un fichier normalement ignoré, mais ce n'est pas le comportement par défaut.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le rôle même de .gitignore, qui est précisément d'exclure ces fichiers du suivi normal de Git par défaut."
+      },
+      "memory_tip": ".gitignore exclut des fichiers du suivi normal de Git, comme node_modules ou des fichiers contenant des informations sensibles.",
+      "concept_tested": "role_gitignore_fichiers_exclus"
+    },
+    {
+      "id_temp": "git-bases-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il recommandé d'écrire des messages de commit clairs et descriptifs, plutôt que des messages génériques comme \"fix\" ou \"update\" ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Git refuse techniquement d'enregistrer un commit avec un message trop court.", "is_correct": false },
+        { "id": "b", "text": "Un message clair facilite la compréhension de l'historique du projet, notamment pour retrouver rapidement quand et pourquoi un changement précis a été effectué.", "is_correct": true },
+        { "id": "c", "text": "Les messages de commit génériques ralentissent techniquement l'exécution de git push.", "is_correct": false },
+        { "id": "d", "text": "Seuls les messages de commit en anglais sont acceptés par Git.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'historique Git devient rapidement un outil précieux pour comprendre l'évolution d'un projet, notamment quand on cherche à identifier quand un bug a été introduit ou pourquoi une décision technique a été prise. Un message comme \"fix\" ou \"update\" n'apporte aucune information utile des mois plus tard, tandis qu'un message décrivant précisément le changement (« Corrige le calcul du total dans le panier lors d'une remise ») rend l'historique beaucoup plus exploitable pour toute l'équipe, y compris son auteur d'origine.",
+      "wrong_answer_explanations": {
+        "a": "Git accepte techniquement n'importe quel message de commit, y compris très court ou générique ; il n'existe aucune contrainte technique de longueur minimale imposée par défaut.",
+        "c": "La longueur ou la clarté du message n'a strictement aucun impact sur la vitesse d'exécution de git push, qui dépend uniquement du volume de données à transférer.",
+        "d": "Git n'impose aucune langue particulière pour les messages de commit ; ils peuvent être écrits dans n'importe quelle langue, français inclus."
+      },
+      "memory_tip": "Un bon message de commit explique le pourquoi du changement, utile pour soi-même et pour l'équipe, des mois ou des années plus tard.",
+      "concept_tested": "importance_message_commit_descriptif"
+    },
+    {
+      "id_temp": "git-bases-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Après avoir exécuté git log dans un projet ayant trois commits, que va afficher cette commande ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Uniquement le tout dernier commit effectué.", "is_correct": false },
+        { "id": "b", "text": "La liste des trois commits, généralement du plus récent au plus ancien, avec leur auteur, leur date et leur message.", "is_correct": true },
+        { "id": "c", "text": "La liste des fichiers actuellement modifiés mais pas encore committés.", "is_correct": false },
+        { "id": "d", "text": "Uniquement les noms des branches existantes dans le dépôt.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "git log affiche l'historique complet des commits du dépôt (ou de la branche courante), généralement du plus récent au plus ancien, avec pour chacun un identifiant unique, l'auteur, la date, et le message associé. C'est la commande de référence pour explorer et comprendre l'évolution passée d'un projet, bien plus détaillée qu'un simple aperçu du dernier commit.",
+      "wrong_answer_explanations": {
+        "a": "git log affiche l'historique complet des commits, pas seulement le dernier ; pour ne voir que le dernier, on utiliserait une option supplémentaire comme -1.",
+        "c": "Les fichiers modifiés mais non committés s'affichent avec git status, pas avec git log, qui concerne l'historique déjà enregistré.",
+        "d": "La liste des branches s'obtient avec git branch, pas avec git log, qui se concentre sur l'historique des commits."
+      },
+      "memory_tip": "git log affiche l'historique complet des commits ; git status affiche l'état actuel des fichiers non encore committés.",
+      "concept_tested": "commande_git_log_historique_commits"
+    },
+    {
+      "id_temp": "git-bases-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que se passe-t-il si deux branches modifient les mêmes lignes d'un même fichier et qu'on tente de les fusionner avec git merge ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Git choisit automatiquement et silencieusement la version la plus récente, sans intervention nécessaire.", "is_correct": false },
+        { "id": "b", "text": "Git signale un conflit de fusion et demande de choisir manuellement quelle version conserver avant de finaliser la fusion.", "is_correct": true },
+        { "id": "c", "text": "La fusion échoue définitivement et il devient impossible de fusionner ces deux branches, même après correction.", "is_correct": false },
+        { "id": "d", "text": "Git supprime automatiquement l'une des deux branches en conflit.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Quand Git ne peut pas déterminer automatiquement comment combiner deux modifications concurrentes sur les mêmes lignes, il signale un conflit de fusion (« merge conflict »). Le fichier concerné contient alors des marqueurs spéciaux délimitant les deux versions en conflit, et il revient au développeur de choisir manuellement laquelle garder (ou de les combiner), avant de marquer le conflit comme résolu et de finaliser la fusion avec un nouveau commit.",
+      "wrong_answer_explanations": {
+        "a": "Git ne choisit jamais automatiquement et silencieusement entre deux versions conflictuelles sur les mêmes lignes ; il s'arrête toujours pour demander une résolution manuelle dans ce cas précis.",
+        "c": "Une fois le conflit résolu manuellement par le développeur, la fusion peut parfaitement être finalisée et menée à son terme ; ce n'est jamais un blocage définitif et irréversible.",
+        "d": "Git ne supprime jamais automatiquement une branche à cause d'un conflit ; les deux branches restent intactes, seule la fusion elle-même est mise en pause en attendant une résolution."
+      },
+      "memory_tip": "Un conflit de fusion demande une intervention manuelle pour choisir ou combiner les versions concurrentes, avant de finaliser la fusion.",
+      "concept_tested": "comportement_conflit_fusion_git_merge"
+    },
+    {
+      "id_temp": "git-bases-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque situation à la commande Git appropriée.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Voir quels fichiers ont été modifiés depuis le dernier commit", "right": "git status" },
+        { "left": "Créer une copie locale d'un dépôt distant", "right": "git clone" },
+        { "left": "Récupérer les derniers changements d'un dépôt distant", "right": "git pull" },
+        { "left": "Envoyer ses commits locaux vers un dépôt distant", "right": "git push" }
+      ],
+      "correct_answer_explanation": "Ces quatre commandes couvrent les interactions les plus courantes avec un dépôt, en local comme à distance. git status donne un aperçu immédiat de l'état local. git clone copie un dépôt distant existant pour la première fois. git pull synchronise le dépôt local avec les changements effectués ailleurs par d'autres personnes. git push partage ses propres commits locaux vers ce même dépôt distant, un flux de travail essentiel en équipe.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "clone pour démarrer, pull pour récupérer les nouveautés des autres, push pour partager les siennes.",
+      "concept_tested": "correspondance_commandes_git_distant"
+    },
+    {
+      "id_temp": "git-bases-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Un développeur exécute cette séquence et se retrouve avec ses modifications de fichier.js totalement perdues. Sur quelle ligne se trouve l'action destructrice qui explique cette perte ?",
+      "code_snippet": "1: // fichier.js modifié localement, mais pas encore ajouté avec git add\n2: git status\n3: git checkout -- fichier.js\n4: git status",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3 : cette commande annule les modifications non indexées, restaurant le fichier à sa dernière version committée.", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Aucune ligne, les modifications ne peuvent techniquement pas être perdues avec Git.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "git checkout -- fichier.js annule toutes les modifications non indexées (pas encore ajoutées avec git add) sur ce fichier précis, en le restaurant à l'état de son dernier commit enregistré. Comme le fichier n'avait pas encore été ajouté à la zone de staging, ses modifications récentes n'existaient nulle part ailleurs dans Git, et cette commande les efface donc définitivement et irréversiblement.",
+      "wrong_answer_explanations": {
+        "a": "git status est une commande purement informative, qui ne modifie jamais aucun fichier ; elle ne peut pas être la cause d'une perte de données.",
+        "c": "Le second git status ne fait qu'afficher l'état résultant après la perte déjà survenue à la ligne précédente ; il n'est pas lui-même la cause du problème.",
+        "d": "Certaines commandes Git, comme git checkout -- sur un fichier non indexé, peuvent effectivement provoquer une perte de données irréversible ; il faut donc les utiliser avec prudence, surtout sur des modifications non sauvegardées ailleurs."
+      },
+      "memory_tip": "git checkout -- fichier annule les modifications non indexées de façon irréversible ; toujours vérifier git status avant de l'utiliser.",
+      "concept_tested": "perte_modifications_checkout_non_indexees"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Commit",
+      "short_definition": "Enregistrement permanent et daté de l'état du projet à un instant précis, avec un message descriptif.",
+      "concrete_example": "git commit -m \"Ajout du formulaire de contact\" crée un nouveau commit dans l'historique."
+    },
+    {
+      "term": "Zone de staging",
+      "short_definition": "Espace intermédiaire où l'on prépare les modifications avant de les enregistrer dans un commit.",
+      "concrete_example": "git add fichier.js place ce fichier dans la zone de staging, prêt pour le prochain commit."
+    },
+    {
+      "term": "Branche",
+      "short_definition": "Ligne de développement parallèle et isolée, permettant de travailler sans affecter le code principal.",
+      "concrete_example": "git branch nouvelle-fonctionnalite crée une branche séparée pour développer une fonctionnalité."
+    },
+    {
+      "term": "git merge",
+      "short_definition": "Commande qui fusionne les commits d'une branche dans la branche actuellement active.",
+      "concrete_example": "git merge nouvelle-fonctionnalite intègre les changements de cette branche dans la branche courante."
+    },
+    {
+      "term": "Conflit de fusion",
+      "short_definition": "Situation où Git ne peut pas combiner automatiquement deux modifications concurrentes sur les mêmes lignes.",
+      "concrete_example": "Un conflit de fusion nécessite une résolution manuelle avant de finaliser un git merge."
+    },
+    {
+      "term": ".gitignore",
+      "short_definition": "Fichier qui liste les motifs de fichiers ou dossiers que Git doit ignorer et ne jamais suivre.",
+      "concrete_example": "Ajouter node_modules à .gitignore évite de suivre ce dossier volumineux dans l'historique."
+    },
+    {
+      "term": "git log",
+      "short_definition": "Commande qui affiche l'historique complet des commits d'un dépôt ou d'une branche.",
+      "concrete_example": "git log affiche chaque commit avec son auteur, sa date et son message, du plus récent au plus ancien."
+    }
+  ]
+}

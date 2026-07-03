@@ -1,0 +1,357 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "debutant",
+  "module": "Introduction aux API REST",
+  "lesson": {
+    "title": "Exposer des données via une API structurée",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une API (Application Programming Interface) est un ensemble de règles permettant à deux programmes de communiquer entre eux. Une API REST expose des ressources (utilisateurs, produits, commandes) accessibles via des URL précises et des méthodes HTTP standard."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Dans une API REST, chaque ressource est généralement représentée par une URL (comme /utilisateurs ou /utilisateurs/5), et l'action à effectuer sur cette ressource est déterminée par la méthode HTTP utilisée : GET pour lire, POST pour créer, PUT ou PATCH pour modifier, DELETE pour supprimer."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Une API REST fonctionne comme un menu de restaurant standardisé : chaque plat (ressource) a un nom précis sur le menu, et le client précise l'action souhaitée (commander, modifier sa commande, l'annuler) selon des règles bien définies, sans avoir besoin de connaître le fonctionnement interne de la cuisine."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Les données échangées avec une API REST sont très souvent au format JSON, un format texte structuré facile à lire aussi bien par des humains que par des programmes, quel que soit le langage utilisé de chaque côté de l'échange."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "api-rest-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que désigne le terme 'ressource' dans le contexte d'une API REST ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une entité ou un ensemble de données manipulable via l'API, comme un utilisateur, un produit, ou une commande, généralement accessible via une URL précise.", "is_correct": true },
+        { "id": "b", "text": "Un fichier de configuration nécessaire uniquement au démarrage du serveur.", "is_correct": false },
+        { "id": "c", "text": "Un mot de passe utilisé pour s'authentifier auprès de l'API.", "is_correct": false },
+        { "id": "d", "text": "Une bibliothèque JavaScript spécifique utilisée uniquement pour construire des API REST.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une ressource représente une entité manipulable au sein d'une API REST, comme un utilisateur, un produit, ou une commande. Chaque ressource est généralement identifiée par une URL précise (comme /utilisateurs pour l'ensemble des utilisateurs, ou /utilisateurs/5 pour l'utilisateur ayant l'id 5), sur laquelle on peut effectuer différentes actions (lire, créer, modifier, supprimer) selon la méthode HTTP utilisée.",
+      "wrong_answer_explanations": {
+        "b": "Un fichier de configuration est un élément technique du projet, sans rapport direct avec le concept de ressource exposée par une API, qui désigne plutôt les données métier manipulées.",
+        "c": "Un mot de passe est une information d'authentification, pas une entité de données exposée et manipulable par l'API elle-même.",
+        "d": "REST est un style architectural, pas une bibliothèque ou un outil spécifique ; il peut être implémenté avec de nombreux frameworks différents, dans des langages variés."
+      },
+      "memory_tip": "Une ressource REST est une entité de données identifiée par une URL, comme /utilisateurs ou /produits.",
+      "concept_tested": "definition_ressource_api_rest"
+    },
+    {
+      "id_temp": "api-rest-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : dans une API REST bien conçue, la méthode HTTP GET est utilisée pour récupérer des données, sans jamais modifier l'état du serveur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Par convention REST, GET est une méthode 'sûre' (safe), destinée uniquement à la lecture de données, sans jamais provoquer d'effet de bord ni modifier l'état du serveur. Utiliser GET pour supprimer ou modifier une ressource serait considéré comme une mauvaise pratique, car cela romprait les attentes des clients (navigateurs, outils de cache) qui considèrent qu'une requête GET peut être répétée sans risque, ou même mise en cache.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une convention fondamentale de REST, où GET est strictement réservée à la lecture de données, sans jamais modifier l'état du serveur."
+      },
+      "memory_tip": "GET lit sans jamais modifier ; toute modification doit passer par POST, PUT, PATCH ou DELETE.",
+      "concept_tested": "convention_get_lecture_seule"
+    },
+    {
+      "id_temp": "api-rest-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la méthode HTTP conventionnellement utilisée pour supprimer une ressource précise via une API REST.",
+      "code_snippet": "___ /utilisateurs/5 HTTP/1.1",
+      "choices": [
+        { "id": "a", "text": "GET", "is_correct": false },
+        { "id": "b", "text": "DELETE", "is_correct": true },
+        { "id": "c", "text": "POST", "is_correct": false },
+        { "id": "d", "text": "OPTIONS", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La méthode DELETE est conventionnellement utilisée pour supprimer la ressource précisément identifiée par l'URL, ici l'utilisateur ayant l'id 5. Après l'exécution réussie de cette requête, la ressource /utilisateurs/5 ne devrait plus exister, et une requête GET ultérieure vers cette même URL renverrait typiquement un code de statut 404 (Not Found).",
+      "wrong_answer_explanations": {
+        "a": "GET est utilisée pour récupérer une ressource existante, sans jamais la supprimer ni modifier l'état du serveur.",
+        "c": "POST est conventionnellement utilisée pour créer une nouvelle ressource, l'opération inverse de la suppression.",
+        "d": "OPTIONS est utilisée pour demander quelles méthodes HTTP sont supportées par une ressource donnée, sans effectuer d'action de suppression."
+      },
+      "memory_tip": "DELETE /ressource/id supprime précisément la ressource identifiée par cet id.",
+      "concept_tested": "methode_delete_ressource_precise"
+    },
+    {
+      "id_temp": "api-rest-004",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Un client envoie une requête GET /produits/42 vers une API REST, mais aucun produit avec l'id 42 n'existe. Quel code de statut HTTP l'API devrait-elle renvoyer, par convention ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "200 (OK), avec un corps de réponse vide, sans autre indication.", "is_correct": false },
+        { "id": "b", "text": "500 (Internal Server Error), car l'absence de la ressource est toujours une erreur du serveur.", "is_correct": false },
+        { "id": "c", "text": "201 (Created), car l'API crée automatiquement le produit manquant à la demande.", "is_correct": false },
+        { "id": "d", "text": "404 (Not Found), indiquant que la ressource demandée n'existe pas sur le serveur.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Lorsqu'un client demande une ressource précise qui n'existe pas (ici, le produit avec l'id 42), la convention REST est de renvoyer le code de statut 404 (Not Found), indiquant clairement au client que la ressource demandée est introuvable, sans qu'il s'agisse d'une erreur du côté du serveur lui-même, ni d'un succès de la requête.",
+      "wrong_answer_explanations": {
+        "a": "Renvoyer 200 (OK) suggérerait à tort que la ressource a bien été trouvée et renvoyée, ce qui induirait le client en erreur sur l'état réel de sa demande.",
+        "b": "Un code 500 indiquerait une erreur interne inattendue du serveur, ce qui n'est pas le cas ici : le serveur fonctionne normalement, il constate simplement que la ressource demandée n'existe pas.",
+        "c": "GET est une méthode de lecture qui ne doit jamais créer de nouvelle ressource ; créer automatiquement une ressource manquante en réponse à un GET romprait les conventions REST et la prévisibilité de l'API."
+      },
+      "memory_tip": "404 signale qu'une ressource précise demandée n'existe pas, sans que ce soit une erreur du serveur lui-même.",
+      "concept_tested": "code_statut_404_ressource_absente"
+    },
+    {
+      "id_temp": "api-rest-005",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque méthode HTTP à l'action REST conventionnelle qu'elle représente.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "GET", "right": "Lire une ou plusieurs ressources existantes" },
+        { "left": "POST", "right": "Créer une nouvelle ressource" },
+        { "left": "PUT / PATCH", "right": "Modifier une ressource existante" },
+        { "left": "DELETE", "right": "Supprimer une ressource existante" }
+      ],
+      "correct_answer_explanation": "Ces quatre méthodes HTTP forment le socle conventionnel d'une API REST, correspondant directement aux opérations CRUD vues précédemment avec SQL : GET pour lire, POST pour créer, PUT ou PATCH pour modifier, et DELETE pour supprimer. Respecter ces conventions rend une API prévisible et facile à utiliser pour n'importe quel développeur familier avec REST, sans avoir besoin de lire une documentation détaillée pour deviner le comportement de base de chaque endpoint.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "GET lit, POST crée, PUT/PATCH modifie, DELETE supprime : les quatre verbes REST correspondant à CRUD.",
+      "concept_tested": "correspondance_methodes_http_actions_rest"
+    },
+    {
+      "id_temp": "api-rest-006",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi le format JSON est-il si largement utilisé pour échanger des données avec une API REST ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "JSON est un format binaire compressé, illisible sans outil spécialisé.", "is_correct": false },
+        { "id": "b", "text": "JSON n'est compatible qu'avec le langage JavaScript, ce qui simplifie son adoption.", "is_correct": false },
+        { "id": "c", "text": "JSON est un format texte structuré, facile à lire pour un humain et facile à interpréter par la quasi-totalité des langages de programmation modernes.", "is_correct": true },
+        { "id": "d", "text": "JSON remplace complètement le besoin d'utiliser HTTP pour transmettre des données.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JSON (JavaScript Object Notation) est un format texte structuré, organisé en paires clé-valeur et en listes, à la fois simple à lire pour un humain et facile à analyser (parser) par la quasi-totalité des langages de programmation modernes, qu'il s'agisse de JavaScript, Python, Java, ou tout autre langage back-end. Cette universalité en fait un choix naturel pour l'échange de données entre systèmes potentiellement écrits dans des langages différents.",
+      "wrong_answer_explanations": {
+        "a": "JSON est un format texte lisible directement, pas un format binaire compressé ; c'est justement cette lisibilité qui facilite son adoption et son débogage.",
+        "b": "Bien que JSON partage sa syntaxe avec les objets JavaScript (d'où son nom), il est largement supporté et interprété nativement par pratiquement tous les langages de programmation modernes, pas seulement JavaScript.",
+        "d": "JSON est un format de représentation de données ; il est transmis via un protocole de transport comme HTTP, il ne le remplace en aucun cas."
+      },
+      "memory_tip": "JSON est un format texte structuré, universellement lisible par la plupart des langages de programmation modernes.",
+      "concept_tested": "raison_popularite_json_api"
+    },
+    {
+      "id_temp": "api-rest-007",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Cette conception d'API REST viole une convention importante concernant l'usage des méthodes HTTP. Quelle ligne pose problème ?",
+      "code_snippet": "1: GET /utilisateurs -> renvoie la liste des utilisateurs\n2: POST /utilisateurs -> crée un nouvel utilisateur\n3: GET /utilisateurs/5/supprimer -> supprime l'utilisateur ayant l'id 5\n4: DELETE /utilisateurs/5 -> supprime l'utilisateur ayant l'id 5",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : utiliser GET pour déclencher une suppression viole la convention selon laquelle GET doit rester une méthode de lecture seule, sans effet de bord.", "is_correct": true },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 utilise GET pour supprimer un utilisateur, ce qui viole la convention REST fondamentale selon laquelle GET doit rester une méthode 'sûre', réservée à la lecture, sans jamais produire d'effet de bord comme une suppression. C'est risqué en pratique : certains outils (robots d'indexation, préchargeurs de liens dans un navigateur) peuvent déclencher des requêtes GET automatiquement, provoquant des suppressions accidentelles et non désirées. La ligne 4, qui utilise DELETE pour la même action, respecte correctement la convention REST attendue.",
+      "wrong_answer_explanations": {
+        "a": "GET /utilisateurs pour lister les utilisateurs respecte parfaitement la convention REST d'une méthode de lecture.",
+        "b": "POST /utilisateurs pour créer un nouvel utilisateur respecte parfaitement la convention REST de création via POST.",
+        "d": "DELETE /utilisateurs/5 pour supprimer un utilisateur précis respecte parfaitement la convention REST de suppression via DELETE."
+      },
+      "memory_tip": "GET ne devrait jamais provoquer d'effet de bord comme une suppression ou une modification ; ces actions doivent passer par DELETE, POST, PUT ou PATCH.",
+      "concept_tested": "violation_convention_get_effet_de_bord"
+    },
+    {
+      "id_temp": "api-rest-008",
+      "format": "drag_drop",
+      "difficulty": "facile",
+      "question_text": "Remets dans l'ordre les étapes d'un échange typique entre un client et une API REST pour récupérer la liste des produits.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le client envoie une requête GET vers l'URL /produits." },
+        { "id": "b", "text": "Le serveur reçoit la requête et interroge la base de données pour récupérer les produits." },
+        { "id": "c", "text": "Le serveur formate les résultats obtenus en JSON." },
+        { "id": "d", "text": "Le serveur renvoie une réponse HTTP contenant ce JSON, avec un code de statut 200." },
+        { "id": "e", "text": "Le client reçoit la réponse et traite les données JSON reçues." }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "Ce cycle illustre le déroulement typique d'une requête vers une API REST : le client envoie sa requête vers l'URL de la ressource souhaitée, le serveur traite cette requête en interrogeant sa base de données, formate ensuite les résultats obtenus dans un format d'échange standard comme JSON, renvoie une réponse HTTP avec un code de statut approprié, et le client final reçoit et traite ces données pour les utiliser dans son propre contexte (affichage, calcul, stockage local).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Requête du client, traitement serveur, formatage en JSON, réponse HTTP, puis traitement côté client : le cycle complet d'un appel API REST.",
+      "concept_tested": "cycle_complet_appel_api_rest"
+    },
+    {
+      "id_temp": "api-rest-009",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : dans une API REST, l'URL /utilisateurs/5 et l'URL /utilisateurs?id=5 sont strictement identiques et interchangeables dans toutes les conventions REST.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Par convention REST, /utilisateurs/5 est la forme privilégiée pour désigner une ressource précise et unique (l'utilisateur avec l'id 5) directement dans le chemin de l'URL. La forme /utilisateurs?id=5, utilisant un paramètre de requête, est plutôt réservée à des filtres ou options sur une collection (comme /utilisateurs?ville=Lyon pour filtrer une liste), pas à l'identification directe d'une ressource unique. Bien que techniquement les deux formes puissent parfois fonctionner selon l'implémentation, elles ne respectent pas la même convention sémantique REST.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignorerait la distinction conventionnelle REST entre l'identification directe d'une ressource unique dans le chemin (/utilisateurs/5) et l'utilisation de paramètres de requête pour filtrer une collection (/utilisateurs?ville=Lyon)."
+      },
+      "memory_tip": "Le chemin de l'URL identifie une ressource précise ; les paramètres de requête filtrent ou modifient une collection.",
+      "concept_tested": "distinction_chemin_parametre_requete"
+    },
+    {
+      "id_temp": "api-rest-010",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom du format texte structuré le plus couramment utilisé pour échanger des données avec une API REST.",
+      "code_snippet": "Une API REST renvoie très souvent ses données au format ___.",
+      "choices": [
+        { "id": "a", "text": "CSS", "is_correct": false },
+        { "id": "b", "text": "JSON", "is_correct": true },
+        { "id": "c", "text": "HTML", "is_correct": false },
+        { "id": "d", "text": "SQL", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JSON (JavaScript Object Notation) est le format texte structuré le plus couramment utilisé pour échanger des données entre un client et une API REST, grâce à sa simplicité de lecture et son support natif par la quasi-totalité des langages de programmation modernes, permettant une interopérabilité fluide entre systèmes potentiellement très différents.",
+      "wrong_answer_explanations": {
+        "a": "CSS est un langage de mise en forme visuelle utilisé côté front-end, sans rapport avec l'échange structuré de données via une API.",
+        "c": "HTML structure le contenu visuel d'une page web ; il est parfois renvoyé par un serveur, mais ce n'est pas le format privilégié pour les échanges de données d'une API REST moderne.",
+        "d": "SQL est un langage d'interrogation de bases de données, pas un format d'échange de données entre un client et une API."
+      },
+      "memory_tip": "JSON est le format d'échange privilégié des API REST modernes, lisible et supporté par la plupart des langages.",
+      "concept_tested": "format_json_echange_api"
+    },
+    {
+      "id_temp": "api-rest-011",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la différence conventionnelle entre PUT et PATCH pour modifier une ressource via une API REST ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "PUT remplace généralement la ressource entière avec les nouvelles données fournies, alors que PATCH applique une modification partielle, ne touchant que les champs précisés.", "is_correct": true },
+        { "id": "b", "text": "PUT est utilisé pour créer une ressource, PATCH uniquement pour la supprimer.", "is_correct": false },
+        { "id": "c", "text": "PUT et PATCH sont strictement identiques, ce sont juste deux noms différents pour la même opération.", "is_correct": false },
+        { "id": "d", "text": "PUT ne peut être utilisé qu'avec des données au format XML, jamais avec du JSON.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Par convention, PUT est utilisé pour remplacer entièrement une ressource existante avec les nouvelles données fournies dans la requête (les champs non précisés pouvant être réinitialisés ou considérés comme absents), alors que PATCH applique une modification partielle, ne touchant que les champs explicitement précisés dans la requête, laissant les autres champs de la ressource inchangés. Choisir entre les deux dépend du besoin réel : remplacer entièrement une ressource, ou n'en modifier qu'une partie précise.",
+      "wrong_answer_explanations": {
+        "b": "Ni PUT ni PATCH ne sont conventionnellement utilisés pour créer ou supprimer une ressource ; ces deux méthodes sont dédiées à la modification d'une ressource déjà existante.",
+        "c": "PUT et PATCH ont des sémantiques différentes concernant l'étendue de la modification appliquée (remplacement complet contre modification partielle), ce ne sont pas de simples synonymes interchangeables.",
+        "d": "PUT, comme PATCH, peut parfaitement être utilisé avec des données au format JSON, XML, ou tout autre format pris en charge par l'API ; ce n'est pas une contrainte propre à cette méthode."
+      },
+      "memory_tip": "PUT remplace la ressource entière ; PATCH ne modifie que les champs précisés, laissant le reste inchangé.",
+      "concept_tested": "difference_put_patch"
+    },
+    {
+      "id_temp": "api-rest-012",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Un client envoie une requête POST /utilisateurs avec un corps JSON valide, et la création réussit. Quel code de statut HTTP est conventionnellement renvoyé dans ce cas ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "200 (OK), le code générique utilisé pour absolument toutes les réussites, quelle que soit l'action réalisée.", "is_correct": false },
+        { "id": "b", "text": "204 (No Content), indiquant qu'aucune donnée n'a été traitée par le serveur.", "is_correct": false },
+        { "id": "c", "text": "201 (Created), indiquant précisément qu'une nouvelle ressource a bien été créée avec succès.", "is_correct": true },
+        { "id": "d", "text": "404 (Not Found), car la ressource nouvellement créée n'existait pas avant la requête.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Par convention REST, le code 201 (Created) est spécifiquement utilisé pour indiquer qu'une requête POST a abouti à la création réussie d'une nouvelle ressource. C'est plus précis que le code générique 200 (OK), et permet au client de savoir sans ambiguïté qu'une nouvelle ressource a bien été créée, souvent accompagné d'un en-tête Location indiquant l'URL de cette nouvelle ressource.",
+      "wrong_answer_explanations": {
+        "a": "200 (OK) reste un code de succès valide, mais 201 (Created) est plus précis et conventionnellement préféré spécifiquement pour signaler la création réussie d'une nouvelle ressource via POST.",
+        "b": "204 (No Content) indique qu'une requête a réussi mais qu'aucun contenu n'est renvoyé dans la réponse, ce qui n'est généralement pas adapté à une création, où l'on souhaite souvent renvoyer la ressource nouvellement créée.",
+        "d": "404 (Not Found) signale qu'une ressource demandée est introuvable ; il n'a aucun sens ici puisque la requête a justement pour but de créer une nouvelle ressource avec succès."
+      },
+      "memory_tip": "201 (Created) signale précisément la création réussie d'une nouvelle ressource via POST.",
+      "concept_tested": "code_statut_201_creation"
+    },
+    {
+      "id_temp": "api-rest-013",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Cette conception d'endpoints REST mélange les conventions de nommage de façon incohérente. Quelle ligne s'écarte de la convention attendue ?",
+      "code_snippet": "1: GET /produits -> liste tous les produits\n2: GET /produits/12 -> détail du produit 12\n3: POST /produits -> crée un nouveau produit\n4: POST /supprimerProduit?id=12 -> supprime le produit 12",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : au lieu d'utiliser DELETE /produits/12, l'endpoint utilise POST avec un nom d'action dans l'URL (/supprimerProduit), ce qui s'écarte de la convention REST orientée ressources et méthodes HTTP.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Les lignes 1 à 3 suivent correctement la convention REST orientée ressources : l'URL désigne la ressource (/produits), et la méthode HTTP précise l'action (GET pour lire, POST pour créer). La ligne 4, en revanche, encode l'action directement dans l'URL (/supprimerProduit) plutôt que d'utiliser la méthode DELETE sur l'URL de la ressource elle-même (DELETE /produits/12), ce qui s'écarte de la philosophie REST et rend l'API moins prévisible pour quiconque connaît déjà ses conventions.",
+      "wrong_answer_explanations": {
+        "a": "GET /produits pour lister toutes les ressources respecte parfaitement la convention REST.",
+        "b": "GET /produits/12 pour récupérer le détail d'une ressource précise respecte parfaitement la convention REST.",
+        "c": "POST /produits pour créer une nouvelle ressource respecte parfaitement la convention REST."
+      },
+      "memory_tip": "En REST, l'URL désigne toujours une ressource, et la méthode HTTP précise l'action ; encoder l'action dans l'URL s'écarte de cette convention.",
+      "concept_tested": "violation_convention_nommage_rest"
+    },
+    {
+      "id_temp": "api-rest-014",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque code de statut HTTP courant en contexte API REST à sa signification.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "200", "right": "La requête a été traitée avec succès (lecture ou modification réussie)" },
+        { "left": "201", "right": "Une nouvelle ressource a été créée avec succès" },
+        { "left": "404", "right": "La ressource demandée n'existe pas sur le serveur" },
+        { "left": "400", "right": "La requête envoyée par le client est mal formée ou invalide" }
+      ],
+      "correct_answer_explanation": "Ces codes de statut permettent à une API REST de communiquer précisément le résultat de chaque requête. 200 signale un succès général. 201 signale spécifiquement la création réussie d'une ressource. 404 signale qu'une ressource précise est introuvable. Et 400 (Bad Request) signale que la requête elle-même contient une erreur, comme un JSON mal formé ou un champ obligatoire manquant, avant même que le serveur ne tente de traiter la logique métier de la requête.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "200 succès général, 201 création réussie, 404 ressource introuvable, 400 requête invalide côté client.",
+      "concept_tested": "correspondance_codes_statut_api_rest"
+    },
+    {
+      "id_temp": "api-rest-015",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi dit-on qu'une API REST est généralement 'stateless' (sans état), dans la continuité du caractère stateless de HTTP déjà vu précédemment ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une API REST ne peut jamais stocker de données dans une base de données persistante.", "is_correct": false },
+        { "id": "b", "text": "Parce que chaque requête vers une API REST doit contenir toutes les informations nécessaires à son traitement, sans que le serveur ne s'appuie sur un état conservé en mémoire d'une requête précédente du même client.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une API REST ne peut traiter qu'une seule requête à la fois, jamais plusieurs simultanément.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une API REST n'accepte jamais de données envoyées par le client dans le corps d'une requête.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Dans une API REST stateless, chaque requête doit être autonome et contenir toutes les informations nécessaires à son traitement (comme un token d'authentification renvoyé à chaque appel), sans que le serveur n'ait besoin de se souvenir d'un contexte laissé par une requête précédente du même client. Cela facilite grandement la scalabilité, car n'importe quel serveur, parmi plusieurs disponibles, peut traiter n'importe quelle requête sans avoir besoin d'accéder à une mémoire partagée d'état de session propre à un serveur précis.",
+      "wrong_answer_explanations": {
+        "a": "Le caractère stateless d'une API concerne l'absence de mémoire automatique entre requêtes HTTP successives, pas sa capacité à stocker des données de façon persistante dans une base de données, qui reste entière et indépendante.",
+        "c": "Le caractère stateless n'a aucun rapport avec la capacité à traiter plusieurs requêtes simultanément ; un serveur stateless peut très bien gérer de nombreuses requêtes en parallèle, précisément parce qu'aucune d'elles ne dépend d'un état partagé fragile.",
+        "d": "Une API REST accepte très couramment des données dans le corps d'une requête (notamment pour POST, PUT, PATCH) ; le caractère stateless ne concerne pas le contenu des requêtes individuelles, mais l'absence de mémoire entre elles."
+      },
+      "memory_tip": "Stateless signifie que chaque requête doit être autonome, sans dépendre d'un état mémorisé d'une requête précédente.",
+      "concept_tested": "caractere_stateless_api_rest"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "API",
+      "short_definition": "Ensemble de règles permettant à deux programmes de communiquer entre eux.",
+      "concrete_example": "Une API REST permet à une application mobile de récupérer des données depuis un serveur."
+    },
+    {
+      "term": "Ressource",
+      "short_definition": "Entité de données manipulable via une API, identifiée par une URL précise.",
+      "concrete_example": "/utilisateurs/5 désigne la ressource représentant l'utilisateur avec l'id 5."
+    },
+    {
+      "term": "JSON",
+      "short_definition": "Format texte structuré largement utilisé pour échanger des données entre systèmes.",
+      "concrete_example": "{ \"nom\": \"Alex\", \"age\": 25 } est un objet JSON représentant un utilisateur."
+    },
+    {
+      "term": "Endpoint",
+      "short_definition": "URL précise exposée par une API, associée à une ou plusieurs méthodes HTTP.",
+      "concrete_example": "GET /produits est un endpoint permettant de récupérer la liste des produits."
+    },
+    {
+      "term": "Code de statut HTTP",
+      "short_definition": "Nombre renvoyé par le serveur indiquant le résultat du traitement d'une requête API.",
+      "concrete_example": "201 indique qu'une nouvelle ressource a été créée avec succès via POST."
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "CSS — Variables CSS",
+  "lesson": {
+    "title": "Centraliser les valeurs réutilisables",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une variable CSS (ou custom property) stocke une valeur réutilisable partout dans la feuille de style. Elle se déclare avec deux tirets, comme --couleur-principale: #3498db;, et s'utilise avec la fonction var(--couleur-principale)."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Une variable CSS fonctionne comme un post-it collé sur un pot de peinture précis dans un atelier. Au lieu de redire la référence exacte de la couleur à chaque fois, tu pointes simplement vers le post-it, et si tu changes la couleur du pot, tous les endroits qui pointent vers ce post-it changent automatiquement."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Les variables sont généralement déclarées sur :root, un sélecteur qui cible l'élément racine du document (équivalent à <html>), ce qui les rend accessibles à toute la page. Elles peuvent aussi être redéfinies localement à l'intérieur d'un sélecteur précis, pour n'affecter que cette zone."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Contrairement aux préprocesseurs comme Sass, les variables CSS natives sont dynamiques : elles peuvent être modifiées en temps réel via JavaScript, et leur valeur peut changer selon le contexte (comme un thème sombre activé par une classe), sans recompilation nécessaire."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-variables-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Comment déclare-t-on une variable CSS nommée couleur-principale ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "$couleur-principale: #3498db;", "is_correct": false },
+        { "id": "b", "text": "var couleur-principale = #3498db;", "is_correct": false },
+        { "id": "c", "text": "@couleur-principale: #3498db;", "is_correct": false },
+        { "id": "d", "text": "--couleur-principale: #3498db;", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une variable CSS native se déclare avec un double tiret devant son nom, suivi de deux-points et de sa valeur, exactement comme une propriété CSS classique. --couleur-principale: #3498db; définit cette variable, généralement à l'intérieur d'un sélecteur comme :root pour la rendre accessible globalement.",
+      "wrong_answer_explanations": {
+        "a": "Le symbole dollar $ est utilisé pour les variables dans le préprocesseur Sass, pas pour les variables CSS natives, qui utilisent le double tiret.",
+        "b": "Cette syntaxe ressemble à une déclaration de variable JavaScript, pas à la syntaxe CSS native, qui n'utilise jamais le mot-clé var pour la déclaration elle-même.",
+        "c": "L'arobase @ introduit des règles spéciales comme @media ou @keyframes en CSS, pas la déclaration d'une variable native."
+      },
+      "memory_tip": "Une variable CSS native se déclare toujours avec un double tiret devant son nom : --nom-variable.",
+      "concept_tested": "syntaxe_declaration_variable_css"
+    },
+    {
+      "id_temp": "css-variables-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la fonction qui permet d'utiliser la valeur d'une variable CSS précédemment déclarée.",
+      "code_snippet": ".bouton {\n  background-color: ___(--couleur-principale);\n}",
+      "choices": [
+        { "id": "a", "text": "get", "is_correct": false },
+        { "id": "b", "text": "var", "is_correct": true },
+        { "id": "c", "text": "value", "is_correct": false },
+        { "id": "d", "text": "use", "is_correct": false }
+      ],
+      "correct_answer_explanation": "var(--nom-variable) est la fonction CSS native qui récupère la valeur d'une variable déjà déclarée ailleurs dans la feuille de style. Si la variable --couleur-principale a été définie sur :root, cette déclaration applique automatiquement sa valeur au fond du bouton, et toute modification ultérieure de la variable se répercute partout où var() est utilisée.",
+      "wrong_answer_explanations": {
+        "a": "get n'est pas une fonction CSS reconnue pour cet usage.",
+        "c": "value n'existe pas non plus comme fonction CSS pour récupérer une variable.",
+        "d": "use n'est pas une fonction CSS standard ; la fonction officielle et unique pour cet usage est var()."
+      },
+      "memory_tip": "var(--nom-variable) récupère la valeur d'une variable CSS déclarée ailleurs, généralement sur :root.",
+      "concept_tested": "fonction_var_utilisation_variable"
+    },
+    {
+      "id_temp": "css-variables-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : les variables CSS natives peuvent être modifiées dynamiquement via JavaScript, sans recharger la page.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Contrairement aux variables d'un préprocesseur comme Sass, qui sont figées une fois le fichier compilé, les variables CSS natives restent vivantes dans le navigateur et peuvent être lues ou modifiées à tout moment via JavaScript, par exemple avec element.style.setProperty('--couleur-principale', 'red');. Cela permet des changements dynamiques, comme un bouton de bascule entre thème clair et thème sombre, sans avoir besoin de recharger la page ni de recompiler quoi que ce soit.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait l'un des avantages majeurs des variables CSS natives par rapport aux variables de préprocesseur : leur capacité à être modifiées dynamiquement en temps réel dans le navigateur."
+      },
+      "memory_tip": "Les variables CSS natives sont dynamiques et modifiables en JavaScript, contrairement aux variables Sass, figées après compilation.",
+      "concept_tested": "modification_dynamique_variable_css_js"
+    },
+    {
+      "id_temp": "css-variables-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Le bouton ne reçoit jamais la couleur définie par la variable. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: :root {\n2:   --couleur-accent: #e74c3c;\n3: }\n4: .bouton {\n5:   background-color: var(couleur-accent);\n6: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 5 : il manque le double tiret devant couleur-accent à l'intérieur de var().", "is_correct": true },
+        { "id": "c", "text": "Ligne 1", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 5 écrit var(couleur-accent) sans le double tiret devant le nom de la variable. Or, le nom fourni à var() doit toujours inclure ce préfixe --, exactement comme lors de sa déclaration. Sans lui, le navigateur ne reconnaît pas de variable valide et ignore la déclaration, laissant le bouton sans couleur de fond définie. La correction est var(--couleur-accent).",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la variable --couleur-accent: #e74c3c; est correcte, avec le double tiret bien présent.",
+        "c": "Le sélecteur :root est correctement utilisé pour déclarer une variable accessible globalement.",
+        "d": "Le sélecteur .bouton est correctement défini ; le problème se situe uniquement dans l'appel à var() à l'intérieur."
+      },
+      "memory_tip": "Le double tiret doit toujours être présent à la fois lors de la déclaration ET lors de l'utilisation avec var().",
+      "concept_tested": "oubli_double_tiret_dans_var"
+    },
+    {
+      "id_temp": "css-variables-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément lié aux variables CSS à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": ":root", "right": "Sélecteur ciblant l'élément racine, souvent utilisé pour déclarer des variables globales" },
+        { "left": "--nom-variable", "right": "Syntaxe de déclaration d'une variable CSS native" },
+        { "left": "var(--nom-variable)", "right": "Syntaxe pour récupérer la valeur d'une variable CSS déclarée" },
+        { "left": "setProperty()", "right": "Méthode JavaScript pour modifier dynamiquement une variable CSS" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments forment le cycle complet d'utilisation des variables CSS natives. :root sert de point de déclaration global, --nom-variable est la syntaxe de déclaration, var() récupère la valeur pour l'utiliser dans une propriété, et setProperty() permet une modification dynamique depuis JavaScript, complétant ainsi tout le système, de la déclaration statique à la manipulation en temps réel.",
+      "wrong_answer_explanations": {},
+      "memory_tip": ":root déclare, var() utilise, setProperty() modifie dynamiquement depuis JavaScript.",
+      "concept_tested": "cycle_complet_variables_css"
+    },
+    {
+      "id_temp": "css-variables-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce CSS, quelle couleur de texte aura le paragraphe à l'intérieur de .encart, sachant que .encart redéfinit localement la variable ?",
+      "code_snippet": ":root {\n  --couleur-texte: black;\n}\n\n.encart {\n  --couleur-texte: white;\n  background-color: navy;\n}\n\np {\n  color: var(--couleur-texte);\n}",
+      "choices": [
+        { "id": "a", "text": "Tous les paragraphes de la page, y compris ceux dans .encart, auront un texte noir.", "is_correct": false },
+        { "id": "b", "text": "Le paragraphe à l'intérieur de .encart aura un texte blanc, tandis que les autres paragraphes de la page resteront noirs.", "is_correct": true },
+        { "id": "c", "text": "Tous les paragraphes de la page auront un texte blanc.", "is_correct": false },
+        { "id": "d", "text": "Une erreur se produit, car une variable ne peut pas être redéfinie deux fois.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les variables CSS suivent les règles normales de cascade et d'héritage. --couleur-texte vaut black au niveau global (:root), mais .encart la redéfinit localement à white pour tout son contenu descendant. Un <p> à l'intérieur de .encart hérite donc de cette valeur locale (white), tandis qu'un <p> ailleurs dans la page, en dehors de .encart, continue d'utiliser la valeur globale (black) définie sur :root.",
+      "wrong_answer_explanations": {
+        "a": "La redéfinition locale dans .encart prend bien effet pour son contenu descendant, ce qui donne un texte blanc pour ce paragraphe précis, pas noir.",
+        "c": "Seuls les paragraphes à l'intérieur de .encart héritent de la valeur redéfinie ; ceux situés ailleurs dans la page continuent d'utiliser la valeur globale définie sur :root.",
+        "d": "Redéfinir une variable CSS dans un sélecteur plus spécifique est parfaitement valide et courant ; cela ne provoque jamais d'erreur, seulement un changement de valeur limité à ce contexte."
+      },
+      "memory_tip": "Une variable CSS peut être redéfinie localement dans un sélecteur précis, affectant uniquement son contenu descendant, sans toucher le reste de la page.",
+      "concept_tested": "redefinition_locale_variable_css_cascade"
+    },
+    {
+      "id_temp": "css-variables-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quel est l'un des principaux avantages des variables CSS pour la maintenance d'un projet ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les variables CSS rendent le fichier CSS plus léger à télécharger que n'importe quelle autre approche.", "is_correct": false },
+        { "id": "b", "text": "Les variables CSS empêchent totalement les erreurs de syntaxe dans la feuille de style.", "is_correct": false },
+        { "id": "c", "text": "Modifier une seule déclaration de variable suffit à changer une valeur partout où elle est utilisée dans la feuille de style, sans chercher et remplacer manuellement.", "is_correct": true },
+        { "id": "d", "text": "Les variables CSS ne peuvent être utilisées que pour des couleurs, jamais pour d'autres valeurs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En centralisant une valeur réutilisée à de nombreux endroits (comme une couleur de marque, un espacement standard, ou une police) dans une seule variable, on évite d'avoir à chercher et remplacer manuellement cette valeur partout dans le fichier CSS en cas de changement. Modifier une seule ligne de déclaration de la variable suffit à répercuter le changement partout où var() est utilisée, réduisant les risques d'oubli ou d'incohérence.",
+      "wrong_answer_explanations": {
+        "a": "Le poids du fichier CSS n'est pas significativement affecté par l'usage de variables ; leur bénéfice est organisationnel et de maintenabilité, pas une optimisation de taille de fichier.",
+        "b": "Les variables CSS n'empêchent aucune erreur de syntaxe générale dans le fichier ; elles réduisent seulement la duplication de valeurs répétées.",
+        "d": "Les variables CSS peuvent stocker n'importe quel type de valeur CSS valide : couleurs, tailles, polices, durées d'animation, et bien plus encore, sans restriction de type."
+      },
+      "memory_tip": "Les variables CSS centralisent une valeur réutilisée : un seul changement se répercute automatiquement partout où elle est utilisée.",
+      "concept_tested": "avantage_maintenance_variables_css"
+    },
+    {
+      "id_temp": "css-variables-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces déclarations dans l'ordre pour définir une variable d'espacement globale et l'utiliser dans deux endroits différents.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": ":root { --espacement-standard: 16px; }" },
+        { "id": "b", "text": ".carte { padding: var(--espacement-standard); }" },
+        { "id": "c", "text": ".section { margin-bottom: var(--espacement-standard); }" }
+      ],
+      "correct_order": ["a", "b", "c"],
+      "correct_answer_explanation": "On déclare d'abord la variable globale sur :root, une seule fois. On peut ensuite l'utiliser autant de fois que nécessaire dans différents sélecteurs, ici pour le padding d'une carte et la marge basse d'une section, garantissant une cohérence d'espacement dans toute l'interface, avec un seul point de modification si cette valeur doit changer plus tard.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Déclarer une variable une seule fois sur :root permet de la réutiliser de façon cohérente dans autant de sélecteurs que nécessaire.",
+      "concept_tested": "construction_variable_espacement_reutilisee"
+    },
+    {
+      "id_temp": "css-variables-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la fonction var() pour qu'elle utilise 10px comme valeur de secours si --espacement n'est pas définie.",
+      "code_snippet": ".carte {\n  padding: var(--espacement, ___);\n}",
+      "choices": [
+        { "id": "a", "text": "\"10px\"", "is_correct": false },
+        { "id": "b", "text": "default: 10px", "is_correct": false },
+        { "id": "c", "text": "or 10px", "is_correct": false },
+        { "id": "d", "text": "10px", "is_correct": true }
+      ],
+      "correct_answer_explanation": "var() accepte un second argument optionnel, séparé par une virgule, qui sert de valeur de secours si la variable indiquée en premier argument n'est pas définie ou n'est pas accessible dans ce contexte. var(--espacement, 10px) utilise donc 10px si --espacement n'existe pas, évitant que la propriété padding reste sans valeur du tout.",
+      "wrong_answer_explanations": {
+        "a": "Les guillemets ne sont pas nécessaires ni appropriés autour d'une valeur de longueur comme 10px dans ce contexte CSS.",
+        "b": "La syntaxe default: n'existe pas dans var() ; il suffit d'indiquer directement la valeur de secours après la virgule, sans mot-clé supplémentaire.",
+        "c": "Le mot or n'est pas une syntaxe CSS reconnue à l'intérieur de var() ; seule une virgule sépare la variable de sa valeur de secours."
+      },
+      "memory_tip": "var(--variable, valeurDeSecours) fournit une valeur de repli si la variable n'est pas définie, séparée par une simple virgule.",
+      "concept_tested": "valeur_secours_var_second_argument"
+    },
+    {
+      "id_temp": "css-variables-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : les variables CSS natives sont sensibles à la casse, ce qui signifie que --Couleur et --couleur sont deux variables totalement différentes.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Contrairement aux noms de propriétés CSS standards (comme background-color, insensibles à la casse), les noms de variables CSS personnalisées sont sensibles à la casse. --Couleur et --couleur sont donc considérées comme deux variables distinctes par le navigateur, ce qui peut créer des bugs discrets si l'orthographe n'est pas rigoureusement identique entre la déclaration et l'utilisation.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une particularité réelle des variables CSS natives, qui les distingue des propriétés CSS classiques sur ce point précis de la sensibilité à la casse."
+      },
+      "memory_tip": "Contrairement aux propriétés CSS standards, les noms de variables CSS personnalisées sont sensibles à la casse : orthographie-les toujours de façon identique.",
+      "concept_tested": "sensibilite_casse_nom_variable_css"
+    },
+    {
+      "id_temp": "css-variables-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi les variables CSS sont-elles particulièrement adaptées à l'implémentation d'un changement de thème (clair/sombre) sur un site ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les variables CSS changent automatiquement de valeur selon l'heure de la journée.", "is_correct": false },
+        { "id": "b", "text": "Il suffit de redéfinir les variables de couleurs dans un sélecteur associé à une classe de thème (comme .theme-sombre), sans réécrire chaque propriété de couleur individuellement.", "is_correct": true },
+        { "id": "c", "text": "Un thème sombre nécessite obligatoirement des variables CSS, aucune autre technique n'est possible.", "is_correct": false },
+        { "id": "d", "text": "Les variables CSS ne fonctionnent qu'avec des thèmes sombres, jamais avec des thèmes clairs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En définissant toutes les couleurs de l'interface via des variables CSS (comme --couleur-fond, --couleur-texte), on peut ensuite redéfinir ces mêmes variables à l'intérieur d'un sélecteur de thème, par exemple .theme-sombre { --couleur-fond: black; --couleur-texte: white; }. Basculer entre thèmes revient alors simplement à ajouter ou retirer cette classe sur l'élément racine, sans avoir à réécrire individuellement chaque propriété de couleur dans toute la feuille de style.",
+      "wrong_answer_explanations": {
+        "a": "Les variables CSS ne changent jamais automatiquement selon l'heure ; toute logique de ce type nécessiterait du JavaScript pour détecter l'heure et modifier la variable ou la classe en conséquence.",
+        "c": "D'autres techniques existent pour gérer des thèmes (comme dupliquer des feuilles de style entières ou utiliser un préprocesseur), mais les variables CSS natives rendent cette approche beaucoup plus simple et dynamique.",
+        "d": "Les variables CSS fonctionnent de façon identique pour n'importe quel thème, clair, sombre, ou toute autre variation de couleurs souhaitée ; elles ne sont pas limitées aux thèmes sombres."
+      },
+      "memory_tip": "Les variables CSS permettent de changer un thème entier en redéfinissant seulement quelques variables dans un sélecteur de classe, sans dupliquer tout le CSS.",
+      "concept_tested": "avantage_variables_css_theme_clair_sombre"
+    },
+    {
+      "id_temp": "css-variables-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher le fond de la page après l'exécution de ce script JavaScript ?",
+      "code_snippet": "// CSS : :root { --couleur-fond: white; } body { background-color: var(--couleur-fond); }\n\n// JavaScript\ndocument.documentElement.style.setProperty(\"--couleur-fond\", \"lightblue\");",
+      "choices": [
+        { "id": "a", "text": "Le fond reste blanc, JavaScript ne peut pas modifier une variable CSS.", "is_correct": false },
+        { "id": "b", "text": "Une erreur se produit, car setProperty() n'existe pas.", "is_correct": false },
+        { "id": "c", "text": "Le fond de la page devient bleu clair, la nouvelle valeur de la variable étant appliquée immédiatement.", "is_correct": true },
+        { "id": "d", "text": "Le fond devient transparent.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "document.documentElement représente l'élément <html>, correspondant au sélecteur :root en CSS. setProperty(\"--couleur-fond\", \"lightblue\") modifie directement la valeur de cette variable CSS depuis JavaScript. Comme body utilise var(--couleur-fond) pour sa couleur de fond, ce changement se répercute immédiatement et visuellement, sans recharger la page, transformant le fond blanc en bleu clair.",
+      "wrong_answer_explanations": {
+        "a": "C'est précisément l'un des grands avantages des variables CSS natives : elles sont modifiables dynamiquement depuis JavaScript, contrairement aux variables de préprocesseurs comme Sass.",
+        "b": "setProperty() est une méthode bien réelle et standard de l'API CSSStyleDeclaration, disponible sur n'importe quel élément du DOM.",
+        "d": "Aucune transparence n'est demandée dans ce code ; la nouvelle valeur \"lightblue\" est une couleur opaque classique, pas une valeur transparente."
+      },
+      "memory_tip": "element.style.setProperty(\"--nom-variable\", \"valeur\") modifie une variable CSS depuis JavaScript, avec effet visuel immédiat.",
+      "concept_tested": "setproperty_modification_js_immediate"
+    },
+    {
+      "id_temp": "css-variables-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il si on utilise var(--variable-inexistante) sans second argument de secours, et que cette variable n'a jamais été déclarée ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le navigateur applique automatiquement la valeur 0 par défaut.", "is_correct": false },
+        { "id": "b", "text": "Toute la feuille de style CSS est ignorée à cause de cette erreur.", "is_correct": false },
+        { "id": "c", "text": "Le navigateur affiche un message d'erreur bloquant dans la page.", "is_correct": false },
+        { "id": "d", "text": "La propriété CSS concernée n'obtient aucune valeur, comme si elle n'avait jamais été déclarée du tout.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Si var() référence une variable non déclarée et qu'aucune valeur de secours n'est fournie en second argument, la propriété CSS qui utilise cette fonction reste sans valeur effective, comme si elle n'avait jamais été écrite. Cela peut provoquer un rendu visuel incorrect (comme un fond sans couleur), mais cela n'invalide jamais le reste des règles CSS environnantes ni ne provoque de blocage.",
+      "wrong_answer_explanations": {
+        "a": "Aucune valeur par défaut générique comme 0 n'est appliquée automatiquement ; la propriété reste simplement sans valeur effective, ce qui dépend du type de propriété concernée.",
+        "b": "Une variable non définie n'invalide jamais l'ensemble de la feuille de style ; seule la déclaration précise utilisant cette variable est affectée.",
+        "c": "CSS ne génère jamais de message d'erreur bloquant visible pour l'utilisateur ; les erreurs de ce type sont silencieuses et n'interrompent jamais le rendu de la page."
+      },
+      "memory_tip": "Sans valeur de secours, var() sur une variable non déclarée laisse simplement la propriété sans valeur effective, sans erreur bloquante ni valeur par défaut générique.",
+      "concept_tested": "comportement_var_sans_secours_variable_absente"
+    },
+    {
+      "id_temp": "css-variables-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque caractéristique à variables CSS natives ou variables Sass (préprocesseur), selon celle qui correspond le mieux.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Modifiable dynamiquement via JavaScript", "right": "Variables CSS natives" },
+        { "left": "Nécessite une étape de compilation avant d'être utilisable dans le navigateur", "right": "Variables Sass" },
+        { "left": "Respecte les règles de cascade et peut être redéfinie localement dans un sélecteur", "right": "Variables CSS natives" },
+        { "left": "N'existe plus une fois le fichier final généré, remplacée directement par sa valeur", "right": "Variables Sass" }
+      ],
+      "correct_answer_explanation": "Ces quatre caractéristiques distinguent clairement les deux approches. Les variables CSS natives restent vivantes dans le navigateur, suivent la cascade CSS normale, et sont manipulables en JavaScript. Les variables Sass, elles, n'existent qu'au moment de la compilation : le préprocesseur remplace chaque occurrence par sa valeur littérale dans le fichier CSS final, qui ne contient donc plus aucune trace de ces variables une fois généré.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Les variables CSS natives vivent dans le navigateur (dynamiques, cascade). Les variables Sass disparaissent après compilation (remplacées par leur valeur).",
+      "concept_tested": "difference_variables_css_natives_vs_sass"
+    },
+    {
+      "id_temp": "css-variables-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "La variable définie localement dans .carte-speciale ne semble jamais s'appliquer, la couleur reste toujours celle de :root. Sur quelle ligne se trouve la cause la plus probable ?",
+      "code_snippet": "1: :root {\n2:   --couleur-titre: navy;\n3: }\n4: .carte-speciale h2 {\n5:   --couleur-titre: darkred;\n6: }\n7: h2 {\n8:   color: var(--couleur-titre);\n9: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 4 : la variable est redéfinie sur le sélecteur h2 lui-même, pas sur son parent .carte-speciale, ce qui peut créer une confusion mais reste syntaxiquement correct ; le vrai problème est ailleurs.", "is_correct": false },
+        { "id": "b", "text": "Aucune ligne : ce code devrait fonctionner correctement, le h2 à l'intérieur de .carte-speciale devrait bien afficher darkred.", "is_correct": true },
+        { "id": "c", "text": "Ligne 2", "is_correct": false },
+        { "id": "d", "text": "Ligne 8", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En réalité, ce code est correct et devrait fonctionner comme prévu. La règle .carte-speciale h2 redéfinit --couleur-titre à darkred spécifiquement pour les éléments h2 descendants de .carte-speciale, tandis que h2 { color: var(--couleur-titre); } lit cette variable au moment de son application. Grâce à la cascade CSS, un h2 à l'intérieur de .carte-speciale reçoit bien darkred, tandis qu'un h2 ailleurs reçoit navy. Si le problème persiste malgré ce code correct, il faudrait vérifier l'ordre réel des règles dans le fichier ou d'éventuels conflits de spécificité avec d'autres sélecteurs non montrés ici.",
+      "wrong_answer_explanations": {
+        "a": "Cibler h2 directement à l'intérieur de .carte-speciale (via le sélecteur descendant .carte-speciale h2) est une approche valide et fonctionnelle pour redéfinir la variable seulement dans ce contexte précis.",
+        "c": "La déclaration globale sur :root est correcte et sert de valeur par défaut pour tout le reste de la page.",
+        "d": "La lecture de la variable avec var(--couleur-titre) sur h2 est correcte et nécessaire pour que la couleur s'applique réellement."
+      },
+      "memory_tip": "Avant de chercher un bug complexe, vérifie toujours si le code affiché est réellement fautif : parfois, la cause est ailleurs dans le fichier complet.",
+      "concept_tested": "verification_code_deja_fonctionnel_cascade"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Variable CSS (custom property)",
+      "short_definition": "Valeur réutilisable stockée sous un nom personnalisé, déclarée avec un double tiret.",
+      "concrete_example": "--couleur-principale: #3498db; déclare une variable CSS nommée couleur-principale."
+    },
+    {
+      "term": "var()",
+      "short_definition": "Fonction CSS qui récupère la valeur d'une variable CSS précédemment déclarée.",
+      "concrete_example": "background-color: var(--couleur-principale); applique la valeur de cette variable."
+    },
+    {
+      "term": ":root",
+      "short_definition": "Sélecteur CSS ciblant l'élément racine du document, souvent utilisé pour déclarer des variables globales.",
+      "concrete_example": ":root { --espacement: 16px; } rend cette variable accessible à toute la page."
+    },
+    {
+      "term": "setProperty()",
+      "short_definition": "Méthode JavaScript qui modifie dynamiquement la valeur d'une variable CSS.",
+      "concrete_example": "document.documentElement.style.setProperty('--couleur-fond', 'black'); change la variable en temps réel."
+    },
+    {
+      "term": "Valeur de secours (fallback)",
+      "short_definition": "Second argument optionnel de var(), utilisé si la variable indiquée n'est pas définie.",
+      "concrete_example": "var(--espacement, 10px) utilise 10px si --espacement n'existe pas."
+    },
+    {
+      "term": "Redéfinition locale",
+      "short_definition": "Nouvelle valeur donnée à une variable CSS dans un sélecteur précis, affectant uniquement son contenu descendant.",
+      "concrete_example": ".encart { --couleur-texte: white; } redéfinit cette variable uniquement pour le contenu de .encart."
+    },
+    {
+      "term": "Sensibilité à la casse",
+      "short_definition": "Caractéristique des noms de variables CSS, qui distingue les majuscules des minuscules, contrairement aux propriétés standards.",
+      "concrete_example": "--Couleur et --couleur sont considérées comme deux variables CSS totalement différentes."
+    }
+  ]
+}

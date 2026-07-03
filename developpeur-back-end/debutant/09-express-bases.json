@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "debutant",
+  "module": "Express — bases, routes et middleware simple",
+  "lesson": {
+    "title": "Simplifier la création de routes avec Express",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Express est un framework Node.js qui simplifie considérablement la création de serveurs web et d'API, en fournissant une syntaxe concise pour définir des routes, sans avoir à écrire manuellement de longues chaînes de conditions sur req.url et req.method."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Avec Express, une route se déclare avec app.get(), app.post(), app.put() ou app.delete(), suivie du chemin concerné et d'une fonction de traitement recevant req et res, exactement comme avec le module http natif, mais avec beaucoup moins de code répétitif."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un middleware est une fonction qui s'exécute entre la réception d'une requête et la réponse finale, capable d'inspecter ou de modifier la requête, avant de passer la main au traitement suivant grâce à la fonction next()."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Un middleware fonctionne comme un contrôle de sécurité à l'entrée d'un bâtiment : chaque visiteur (requête) passe par ce contrôle avant d'accéder à sa destination finale, et le garde peut soit le laisser continuer (next()), soit l'arrêter immédiatement en renvoyant une réponse."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "express-bases-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'apporte principalement Express par rapport au module http natif de Node.js ?",
+      "code_snippet": "const express = require(\"express\");\nconst app = express();\n\napp.get(\"/produits\", (req, res) => {\n  res.send(\"Liste des produits\");\n});",
+      "choices": [
+        { "id": "a", "text": "Une syntaxe simplifiée et concise pour définir des routes, sans avoir à écrire manuellement des conditions sur req.url et req.method.", "is_correct": true },
+        { "id": "b", "text": "Un nouveau langage de programmation remplaçant complètement JavaScript pour le back-end.", "is_correct": false },
+        { "id": "c", "text": "Une base de données intégrée, fournie automatiquement avec chaque projet Express.", "is_correct": false },
+        { "id": "d", "text": "Un navigateur web spécialisé pour tester des API plus rapidement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Express fournit une syntaxe dédiée et concise, comme app.get('/produits', ...), pour associer directement une URL et une méthode HTTP à une fonction de traitement, évitant d'écrire manuellement de longues chaînes de conditions if / else if comme cela serait nécessaire avec le seul module http natif. Cela rend le code plus lisible et plus facile à maintenir, surtout dès qu'une API compte de nombreuses routes différentes.",
+      "wrong_answer_explanations": {
+        "b": "Express est une bibliothèque JavaScript, utilisée avec Node.js ; il ne remplace en rien le langage JavaScript lui-même, il s'appuie dessus.",
+        "c": "Express ne fournit aucune base de données ; il permet en revanche de se connecter facilement à des bases de données externes via des bibliothèques dédiées, comme vu dans un module ultérieur sur les ORM.",
+        "d": "Express est une bibliothèque back-end exécutée côté serveur ; ce n'est ni un navigateur, ni un outil de test, bien qu'il facilite la construction d'API que d'autres outils pourront ensuite tester."
+      },
+      "memory_tip": "Express simplifie la définition de routes, évitant les longues conditions manuelles sur req.url et req.method.",
+      "concept_tested": "apport_principal_express"
+    },
+    {
+      "id_temp": "express-bases-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : avec Express, la méthode app.get() associe une fonction de traitement à une URL précise, uniquement pour les requêtes utilisant la méthode HTTP GET.",
+      "code_snippet": "app.get(\"/utilisateurs\", (req, res) => {\n  res.send(\"Liste des utilisateurs\");\n});",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. app.get() enregistre une route qui ne répond qu'aux requêtes utilisant précisément la méthode HTTP GET vers l'URL indiquée. Une requête POST vers la même URL /utilisateurs ne déclencherait pas cette fonction, mais nécessiterait une route distincte définie avec app.post(), permettant de gérer différemment la lecture et la création sur une même URL de base.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la spécificité d'app.get(), qui ne répond justement qu'aux requêtes GET, laissant les autres méthodes HTTP être gérées par des routes distinctes comme app.post() ou app.put()."
+      },
+      "memory_tip": "app.get(), app.post(), app.put(), app.delete() ne répondent chacune qu'à leur méthode HTTP précise.",
+      "concept_tested": "specificite_methode_app_get"
+    },
+    {
+      "id_temp": "express-bases-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la méthode Express permettant de définir une route répondant aux requêtes POST envoyées vers /produits.",
+      "code_snippet": "app.___(\"/produits\", (req, res) => {\n  res.send(\"Produit créé\");\n});",
+      "choices": [
+        { "id": "a", "text": "get", "is_correct": false },
+        { "id": "b", "text": "post", "is_correct": true },
+        { "id": "c", "text": "listen", "is_correct": false },
+        { "id": "d", "text": "use", "is_correct": false }
+      ],
+      "correct_answer_explanation": "app.post() enregistre une route qui répond spécifiquement aux requêtes utilisant la méthode HTTP POST vers l'URL précisée, généralement destinée à la création d'une nouvelle ressource, en cohérence avec les conventions REST vues dans un module précédent.",
+      "wrong_answer_explanations": {
+        "a": "app.get() répondrait aux requêtes GET, pas aux requêtes POST ; ce n'est pas la méthode appropriée pour une création de ressource.",
+        "c": "app.listen() démarre l'écoute du serveur sur un port précis ; ce n'est pas une méthode de définition de route liée à une méthode HTTP particulière.",
+        "d": "app.use() enregistre un middleware, applicable à toutes les méthodes HTTP par défaut, pas une route spécifiquement liée à POST."
+      },
+      "memory_tip": "app.post() traite les requêtes POST ; app.get(), app.put(), app.delete() traitent respectivement GET, PUT, DELETE.",
+      "concept_tested": "syntaxe_app_post"
+    },
+    {
+      "id_temp": "express-bases-004",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Avec ce serveur Express, que reçoit un client envoyant une requête GET vers /produits/7 ?",
+      "code_snippet": "app.get(\"/produits/:id\", (req, res) => {\n  res.send(\"Produit numéro \" + req.params.id);\n});",
+      "choices": [
+        { "id": "a", "text": "\"Produit numéro :id\", le texte littéral du paramètre non résolu.", "is_correct": false },
+        { "id": "b", "text": "\"Produit numéro 7\", req.params.id contenant la valeur réelle extraite de l'URL.", "is_correct": true },
+        { "id": "c", "text": "Une erreur, car Express ne permet pas de paramètres dynamiques dans une URL.", "is_correct": false },
+        { "id": "d", "text": "\"Produit numéro undefined\", car req.params ne fonctionne qu'avec des requêtes POST.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La syntaxe :id dans le chemin de la route (/produits/:id) déclare un paramètre dynamique nommé id. Express extrait automatiquement la valeur réelle présente dans l'URL de la requête reçue (ici '7') et la rend accessible via req.params.id. La réponse construite avec la concaténation devient donc 'Produit numéro 7', la valeur réelle remplaçant le paramètre nommé.",
+      "wrong_answer_explanations": {
+        "a": "Express résout automatiquement le paramètre nommé :id avec la valeur réelle présente dans l'URL demandée ; le texte littéral ':id' n'apparaît jamais dans req.params.id une fois la requête traitée.",
+        "c": "Les paramètres dynamiques dans une URL (comme :id) sont une fonctionnalité centrale et très courante d'Express, permettant justement de créer des routes génériques pour des ressources identifiées individuellement.",
+        "d": "req.params fonctionne avec n'importe quelle méthode HTTP définie sur une route contenant des paramètres dynamiques, pas seulement POST ; ici, c'est bien une requête GET qui est traitée."
+      },
+      "memory_tip": "Un segment d'URL comme :id devient un paramètre dynamique, accessible via req.params.id une fois résolu par Express.",
+      "concept_tested": "parametre_dynamique_req_params"
+    },
+    {
+      "id_temp": "express-bases-005",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque méthode ou concept Express à sa fonction.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "app.get() / app.post()", "right": "Définit une route associée à une méthode HTTP précise" },
+        { "left": "req.params", "right": "Contient les valeurs des paramètres dynamiques extraits de l'URL" },
+        { "left": "res.send()", "right": "Envoie une réponse au client, en déterminant automatiquement certains en-têtes" },
+        { "left": "app.use()", "right": "Enregistre un middleware, exécuté pour toutes les requêtes concernées" }
+      ],
+      "correct_answer_explanation": "Ces éléments forment les briques de base d'une application Express. Les méthodes comme app.get() définissent des routes précises. req.params permet de récupérer des valeurs dynamiques directement depuis l'URL. res.send() simplifie l'envoi d'une réponse par rapport au module http natif, en détectant par exemple automatiquement le type de contenu selon la valeur fournie. Et app.use() enregistre un middleware, une fonction intermédiaire exécutée avant d'atteindre la route finale.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "app.get/post définit une route, req.params extrait des valeurs d'URL, res.send() répond, app.use() enregistre un middleware.",
+      "concept_tested": "elements_base_express"
+    },
+    {
+      "id_temp": "express-bases-006",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce qu'un middleware dans le contexte d'Express ?",
+      "code_snippet": "app.use((req, res, next) => {\n  console.log(\"Requête reçue :\", req.method, req.url);\n  next();\n});",
+      "choices": [
+        { "id": "a", "text": "Un type de base de données spécifique utilisé uniquement par les applications Express.", "is_correct": false },
+        { "id": "b", "text": "Une méthode qui remplace complètement le besoin de définir des routes avec app.get() ou app.post().", "is_correct": false },
+        { "id": "c", "text": "Un fichier de configuration obligatoire présent dans chaque projet Express.", "is_correct": false },
+        { "id": "d", "text": "Une fonction exécutée entre la réception d'une requête et la réponse finale, capable d'inspecter ou de modifier la requête avant de passer la main avec next().", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un middleware est une fonction qui reçoit req, res, et une troisième fonction appelée next. Il peut effectuer une action (comme journaliser la requête, vérifier une authentification, ou modifier req), puis appeler next() pour transmettre le contrôle à la fonction suivante dans la chaîne de traitement (un autre middleware, ou finalement la route ciblée). Sans appel à next() (ou à une méthode terminant la réponse comme res.send()), la requête resterait bloquée, sans jamais atteindre son traitement final.",
+      "wrong_answer_explanations": {
+        "a": "Un middleware est une fonction de traitement intermédiaire, sans aucun rapport avec un type de base de données particulier.",
+        "b": "Un middleware complète les routes définies avec app.get() ou app.post() ; il ne les remplace jamais, il s'exécute généralement avant elles dans la chaîne de traitement d'une requête.",
+        "c": "Un middleware est du code JavaScript défini directement dans l'application, pas un fichier de configuration obligatoire ; son usage est optionnel et dépend des besoins du projet."
+      },
+      "memory_tip": "Un middleware s'exécute entre la requête et la réponse finale, et doit appeler next() pour laisser la requête continuer son chemin.",
+      "concept_tested": "definition_middleware_express"
+    },
+    {
+      "id_temp": "express-bases-007",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Ce middleware bloque toutes les requêtes de l'application, qui ne reçoivent jamais aucune réponse. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: app.use((req, res, next) => {\n2:   console.log(\"Nouvelle requête reçue\");\n3: });\n4:\n5: app.get(\"/accueil\", (req, res) => {\n6:   res.send(\"Bienvenue\");\n7: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 6", "is_correct": false },
+        { "id": "b", "text": "Ligne 5", "is_correct": false },
+        { "id": "c", "text": "Lignes 1 à 3 : le middleware n'appelle jamais next(), donc la requête ne peut jamais atteindre la route /accueil définie ensuite, quelle que soit l'URL demandée.", "is_correct": true },
+        { "id": "d", "text": "Ligne 2", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le middleware défini avec app.use() affiche bien un message dans la console, mais n'appelle jamais next(). Sans cet appel, la chaîne de traitement de la requête s'arrête à ce middleware, empêchant toute route définie ensuite (comme /accueil) d'être jamais atteinte, quelle que soit l'URL réellement demandée par le client. Il faudrait ajouter next(); à la fin du middleware pour que le traitement puisse continuer normalement vers la route correspondante.",
+      "wrong_answer_explanations": {
+        "a": "res.send(\"Bienvenue\") serait exécuté correctement si cette route était atteinte ; le problème est qu'elle n'est jamais atteinte à cause du middleware précédent.",
+        "b": "La définition de la route app.get(\"/accueil\", ...) est syntaxiquement correcte ; le problème vient du middleware défini avant elle, qui bloque toute la chaîne de traitement.",
+        "d": "console.log(\"Nouvelle requête reçue\"); est syntaxiquement correct et s'exécute bien ; ce n'est pas la source du blocage, qui vient de l'absence d'appel à next() après cette ligne."
+      },
+      "memory_tip": "Un middleware qui n'appelle jamais next() (ni ne termine la réponse) bloque définitivement toute la chaîne de traitement de la requête.",
+      "concept_tested": "oubli_next_middleware_bloque"
+    },
+    {
+      "id_temp": "express-bases-008",
+      "format": "drag_drop",
+      "difficulty": "facile",
+      "question_text": "Remets dans l'ordre les étapes de création d'une petite application Express avec une route et un démarrage du serveur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Importer Express avec const express = require(\"express\");" },
+        { "id": "b", "text": "Créer l'application avec const app = express();" },
+        { "id": "c", "text": "Définir une route avec app.get(\"/\", (req, res) => { res.send(\"Accueil\"); });" },
+        { "id": "d", "text": "Démarrer le serveur avec app.listen(3000);" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Créer une application Express suit cette progression logique : on importe d'abord la bibliothèque Express, on crée ensuite l'objet application avec express(), on définit une ou plusieurs routes associant des URLs et méthodes HTTP à des fonctions de traitement, puis on démarre enfin le serveur avec app.listen(port), rendant l'application accessible et prête à recevoir des requêtes réelles.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Importer Express, créer l'app, définir les routes, puis démarrer l'écoute avec listen() : la structure de base de toute application Express.",
+      "concept_tested": "etapes_creation_application_express"
+    },
+    {
+      "id_temp": "express-bases-009",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : un middleware enregistré avec app.use(), sans URL précisée, s'applique par défaut à toutes les requêtes reçues par l'application, quelle que soit leur URL.",
+      "code_snippet": "app.use((req, res, next) => {\n  console.log(\"Requête reçue pour :\", req.url);\n  next();\n});",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Lorsqu'aucune URL n'est précisée en premier argument d'app.use(), le middleware fourni s'applique à absolument toutes les requêtes reçues par l'application, quelle que soit leur URL ou leur méthode HTTP. C'est très utile pour des tâches globales comme la journalisation de chaque requête, ou l'analyse automatique du corps des requêtes JSON, qui doivent s'appliquer uniformément à toute l'application.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le comportement par défaut d'app.use() sans URL précisée, qui applique justement le middleware à toutes les requêtes, sans restriction particulière."
+      },
+      "memory_tip": "app.use() sans URL précisée s'applique à toutes les requêtes de l'application, quelle que soit leur URL.",
+      "concept_tested": "portee_middleware_sans_url"
+    },
+    {
+      "id_temp": "express-bases-010",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la fonction qu'un middleware doit appeler pour transmettre le traitement de la requête à la suite de la chaîne.",
+      "code_snippet": "app.use((req, res, next) => {\n  console.log(\"Middleware exécuté\");\n  ___();\n});",
+      "choices": [
+        { "id": "a", "text": "next", "is_correct": true },
+        { "id": "b", "text": "continue", "is_correct": false },
+        { "id": "c", "text": "resume", "is_correct": false },
+        { "id": "d", "text": "forward", "is_correct": false }
+      ],
+      "correct_answer_explanation": "next() est la fonction fournie automatiquement par Express à chaque middleware, permettant de transmettre explicitement le contrôle de la requête au middleware suivant dans la chaîne, ou à la route finale si aucun autre middleware n'est enregistré. Sans cet appel, la requête reste bloquée à ce middleware, comme vu dans une question précédente.",
+      "wrong_answer_explanations": {
+        "b": "'continue' est un mot-clé réservé aux boucles en JavaScript, pas une fonction fournie par Express aux middlewares.",
+        "c": "'resume' n'est pas une fonction standard fournie aux middlewares Express pour transmettre le contrôle de la requête.",
+        "d": "'forward' n'est pas une fonction standard fournie aux middlewares Express ; le nom conventionnel et attendu est next()."
+      },
+      "memory_tip": "next() transmet le contrôle de la requête au middleware suivant, ou à la route finale.",
+      "concept_tested": "fonction_next_middleware"
+    },
+    {
+      "id_temp": "express-bases-011",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi utilise-t-on souvent le middleware intégré express.json() dans une application Express traitant des requêtes POST avec un corps JSON ?",
+      "code_snippet": "app.use(express.json());\n\napp.post(\"/utilisateurs\", (req, res) => {\n  console.log(req.body);\n  res.send(\"Utilisateur reçu\");\n});",
+      "choices": [
+        { "id": "a", "text": "Ce middleware convertit automatiquement toutes les réponses de l'application en JSON, quel que soit leur contenu original.", "is_correct": false },
+        { "id": "b", "text": "Ce middleware chiffre automatiquement les données sensibles contenues dans le corps de la requête.", "is_correct": false },
+        { "id": "c", "text": "Ce middleware est requis uniquement pour les requêtes GET, jamais pour les requêtes POST.", "is_correct": false },
+        { "id": "d", "text": "Ce middleware analyse automatiquement le corps JSON de la requête entrante et le rend accessible via req.body, sans quoi cette propriété resterait vide ou indéfinie.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "express.json() est un middleware intégré à Express qui analyse automatiquement le corps d'une requête entrante lorsqu'il est au format JSON, puis expose le résultat de cette analyse via req.body, prêt à être utilisé directement dans la fonction de traitement de la route. Sans ce middleware, req.body resterait undefined pour une requête POST avec un corps JSON, empêchant tout accès direct aux données envoyées par le client sans un traitement manuel supplémentaire.",
+      "wrong_answer_explanations": {
+        "a": "express.json() traite le corps entrant d'une requête, pas la réponse sortante ; il n'a aucun effet sur le format des réponses envoyées par l'application.",
+        "b": "express.json() se limite à l'analyse syntaxique du texte JSON reçu ; il n'effectue aucun chiffrement des données, une préoccupation de sécurité distincte, abordée dans un module ultérieur.",
+        "c": "express.json() est surtout utile pour les requêtes qui transmettent un corps, comme POST, PUT ou PATCH ; une requête GET classique ne transmet généralement pas de corps à analyser de cette façon."
+      },
+      "memory_tip": "express.json() analyse automatiquement le corps JSON d'une requête entrante, le rendant accessible via req.body.",
+      "concept_tested": "role_middleware_express_json"
+    },
+    {
+      "id_temp": "express-bases-012",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Avec cette application Express, que reçoit un client envoyant une requête GET vers /statut ?",
+      "code_snippet": "app.get(\"/statut\", (req, res) => {\n  res.status(503).send(\"Service temporairement indisponible\");\n});",
+      "choices": [
+        { "id": "a", "text": "Le texte 'Service temporairement indisponible', avec un code de statut HTTP 200 par défaut, ignorant res.status(503).", "is_correct": false },
+        { "id": "b", "text": "Une erreur de syntaxe, car res.status() et res.send() ne peuvent pas être chaînés ainsi.", "is_correct": false },
+        { "id": "c", "text": "Le texte 'Service temporairement indisponible', avec le code de statut HTTP 503 explicitement défini avant l'envoi de la réponse.", "is_correct": true },
+        { "id": "d", "text": "Uniquement le code de statut 503, sans aucun contenu textuel dans le corps de la réponse.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "res.status(503) définit explicitement le code de statut de la réponse à 503, puis .send(\"...\") envoie le contenu textuel fourni comme corps de cette même réponse. Express permet de chaîner ces deux appels, car res.status() renvoie l'objet res lui-même, permettant d'enchaîner directement .send() dessus. Le client reçoit donc bien le texte avec le code de statut 503 correctement appliqué, signalant explicitement une indisponibilité du service.",
+      "wrong_answer_explanations": {
+        "a": "res.status(503) modifie explicitement le code de statut de la réponse avant son envoi ; ce changement n'est jamais ignoré, contrairement à ce que suggère cette réponse.",
+        "b": "Chaîner res.status().send() est une syntaxe parfaitement valide et très courante en Express, permise par le fait que res.status() renvoie l'objet res lui-même.",
+        "d": "res.send(\"Service temporairement indisponible\") envoie bien ce texte comme corps de la réponse, en plus du code de statut 503 ; le contenu textuel n'est jamais omis par cet enchaînement."
+      },
+      "memory_tip": "res.status(code).send(contenu) définit à la fois le code de statut et le contenu de la réponse, dans un seul enchaînement.",
+      "concept_tested": "chainage_res_status_send"
+    },
+    {
+      "id_temp": "express-bases-013",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Cette application Express provoque une erreur au démarrage. Quelle ligne pose problème ?",
+      "code_snippet": "1: const express = require(\"express\");\n2: const app = express();\n3:\n4: app.get(\"/accueil\" (req, res) => {\n5:   res.send(\"Bienvenue\");\n6: });\n7:\n8: app.listen(3000);",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 8", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : il manque une virgule entre \"/accueil\" et la fonction de traitement (req, res) => { ... }, provoquant une erreur de syntaxe.", "is_correct": true },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "app.get() attend deux arguments séparés par une virgule : l'URL de la route, puis la fonction de traitement. La ligne 4 écrit app.get(\"/accueil\" (req, res) => {...}), oubliant la virgule entre ces deux arguments, ce qui provoque une erreur de syntaxe JavaScript, le moteur ne pouvant pas interpréter correctement cette suite de tokens. Il faudrait corriger en app.get(\"/accueil\", (req, res) => {...}).",
+      "wrong_answer_explanations": {
+        "a": "const app = express(); est syntaxiquement correct pour créer l'application Express.",
+        "b": "app.listen(3000); est syntaxiquement correct pour démarrer l'écoute du serveur sur le port 3000.",
+        "d": "const express = require(\"express\"); est syntaxiquement correct pour importer la bibliothèque Express."
+      },
+      "memory_tip": "app.get(url, fonction) exige toujours une virgule entre l'URL et la fonction de traitement fournie.",
+      "concept_tested": "erreur_virgule_manquante_app_get"
+    },
+    {
+      "id_temp": "express-bases-014",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque situation à son comportement attendu en Express.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Middleware sans appel à next()", "right": "Bloque toute la chaîne de traitement de la requête" },
+        { "left": "Route avec un paramètre dynamique (:id)", "right": "Extrait la valeur réelle de l'URL et la rend accessible via req.params" },
+        { "left": "express.json() enregistré via app.use()", "right": "Analyse le corps JSON entrant et le rend accessible via req.body" },
+        { "left": "res.status(code).send(contenu)", "right": "Définit le code de statut de la réponse avant d'envoyer son contenu" }
+      ],
+      "correct_answer_explanation": "Ces quatre comportements couvrent les mécanismes essentiels d'une application Express typique. L'absence de next() bloque toute progression de la requête. Les paramètres dynamiques permettent des routes génériques réutilisables pour différentes ressources. express.json() rend exploitable le corps JSON d'une requête entrante. Et l'enchaînement status().send() permet de construire une réponse précise, avec un code de statut adapté à la situation réelle.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ces comportements combinés permettent de construire des routes Express robustes et prévisibles.",
+      "concept_tested": "synthese_comportements_express"
+    },
+    {
+      "id_temp": "express-bases-015",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Dans quel ordre Express exécute-t-il les middlewares et les routes déclarés dans une application, lorsqu'une requête entrante correspond à plusieurs d'entre eux ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Dans un ordre aléatoire, différent à chaque requête reçue par le serveur.", "is_correct": false },
+        { "id": "b", "text": "Dans l'ordre exact où ils ont été déclarés dans le code, chacun transmettant la main au suivant via next() (ou en terminant la réponse).", "is_correct": true },
+        { "id": "c", "text": "Toujours en commençant par la dernière route déclarée dans le fichier, puis en remontant vers la première.", "is_correct": false },
+        { "id": "d", "text": "Uniquement le premier middleware ou la première route correspondante est exécuté, tous les suivants sont systématiquement ignorés.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Express exécute les middlewares et les routes dans l'ordre exact de leur déclaration dans le code, du premier au dernier. Chaque middleware doit explicitement appeler next() pour transmettre le contrôle au suivant ; sans cet appel, l'exécution s'arrête à ce point, comme vu précédemment. C'est pourquoi l'ordre de déclaration a une réelle importance en Express : un middleware de journalisation global doit généralement être déclaré avant les routes spécifiques, pour s'appliquer à toutes les requêtes qui les concernent.",
+      "wrong_answer_explanations": {
+        "a": "L'ordre d'exécution des middlewares et routes Express est parfaitement déterministe et suit toujours l'ordre de déclaration dans le code, jamais un ordre aléatoire.",
+        "c": "Express exécute les middlewares et routes dans l'ordre de leur déclaration, du premier au dernier, jamais en commençant par le dernier déclaré.",
+        "d": "Plusieurs middlewares peuvent s'enchaîner successivement pour une même requête, tant que chacun appelle next() ; ce n'est que lorsqu'une réponse est effectivement envoyée (via send(), end(), ou équivalent) que la chaîne s'arrête, pas après le premier middleware correspondant systématiquement."
+      },
+      "memory_tip": "Express exécute middlewares et routes dans l'ordre exact de leur déclaration, chacun devant appeler next() pour continuer la chaîne.",
+      "concept_tested": "ordre_execution_middlewares_routes"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Express",
+      "short_definition": "Framework Node.js simplifiant la création de serveurs web et d'API avec une syntaxe de routes concise.",
+      "concrete_example": "app.get('/produits', (req, res) => { res.send('Liste'); }); définit une route simplement."
+    },
+    {
+      "term": "Middleware",
+      "short_definition": "Fonction s'exécutant entre la réception d'une requête et la réponse finale, appelant next() pour continuer.",
+      "concrete_example": "app.use((req, res, next) => { console.log(req.url); next(); }); journalise chaque requête."
+    },
+    {
+      "term": "req.params",
+      "short_definition": "Objet contenant les valeurs des paramètres dynamiques extraits de l'URL d'une route.",
+      "concrete_example": "Pour la route /produits/:id, req.params.id contient la valeur réelle de l'URL demandée."
+    },
+    {
+      "term": "req.body",
+      "short_definition": "Objet contenant le corps de la requête analysé, rendu disponible grâce à un middleware comme express.json().",
+      "concrete_example": "Après express.json(), req.body contient les données JSON envoyées par le client."
+    },
+    {
+      "term": "next()",
+      "short_definition": "Fonction transmettant le contrôle de la requête au middleware suivant ou à la route finale.",
+      "concrete_example": "Sans appel à next(), un middleware bloque toute la chaîne de traitement de la requête."
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "CSS — Pseudo-classes de formulaire",
+  "lesson": {
+    "title": "Styliser les états des champs de formulaire",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Les champs de formulaire possèdent des états précis que CSS peut cibler directement, sans JavaScript : :checked pour une case cochée, :disabled pour un champ désactivé, :invalid pour un champ ne respectant pas ses contraintes de validation."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": ":focus-visible est une évolution de :focus qui n'applique un style de mise en évidence que lorsque le focus provient réellement d'une navigation au clavier, évitant d'afficher ce contour visuel lors d'un simple clic de souris, où il est souvent jugé inesthétique et moins nécessaire."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": ":focus-visible agit comme un videur intelligent qui n'affiche l'anneau lumineux de mise en évidence que pour les visiteurs arrivés à pied (clavier), pas pour ceux arrivés en voiture (souris), tout en laissant les deux entrer normalement dans le bâtiment."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Combiner ces pseudo-classes avec le sélecteur combinateur général ~ permet des interactions purement CSS, comme afficher ou masquer un contenu selon qu'une case à cocher est cochée, sans écrire la moindre ligne de JavaScript pour ce comportement."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-pseudo-formulaire-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle pseudo-classe permet de cibler une case à cocher actuellement cochée par l'utilisateur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": ":selected", "is_correct": false },
+        { "id": "b", "text": ":checked", "is_correct": true },
+        { "id": "c", "text": ":active", "is_correct": false },
+        { "id": "d", "text": ":toggled", "is_correct": false }
+      ],
+      "correct_answer_explanation": ":checked cible tout élément d'entrée pouvant être coché ou sélectionné qui se trouve actuellement dans cet état : case à cocher cochée, bouton radio sélectionné, ou option de <select> choisie. C'est très utile pour styliser visuellement l'état actif d'un champ, ou même pour créer des interactions purement CSS avec le sélecteur combinateur général.",
+      "wrong_answer_explanations": {
+        "a": ":selected n'est pas une pseudo-classe CSS reconnue ; le mot correct pour cet état est :checked.",
+        "c": ":active cible un élément pendant qu'il est activement cliqué (entre l'appui et le relâchement de la souris), sans rapport avec l'état coché d'une case.",
+        "d": ":toggled n'existe pas comme pseudo-classe CSS standard."
+      },
+      "memory_tip": ":checked cible les cases cochées, boutons radio sélectionnés, ou options choisies dans un select.",
+      "concept_tested": "pseudo_classe_checked"
+    },
+    {
+      "id_temp": "css-pseudo-formulaire-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la pseudo-classe qui cible un champ de formulaire désactivé, généralement grisé automatiquement par le navigateur.",
+      "code_snippet": "input___ {\n  cursor: not-allowed;\n}",
+      "choices": [
+        { "id": "a", "text": ":invalid", "is_correct": false },
+        { "id": "b", "text": ":readonly", "is_correct": false },
+        { "id": "c", "text": ":required", "is_correct": false },
+        { "id": "d", "text": ":disabled", "is_correct": true }
+      ],
+      "correct_answer_explanation": ":disabled cible tout champ portant l'attribut HTML disabled, qui devient alors non interactif et généralement grisé par défaut. Ajouter cursor: not-allowed; renforce visuellement cet état, indiquant clairement à l'utilisateur qu'il ne peut pas interagir avec ce champ pour le moment.",
+      "wrong_answer_explanations": {
+        "a": ":invalid cible un champ dont la valeur ne respecte pas ses contraintes de validation, un état complètement différent de la désactivation.",
+        "b": ":readonly cible un champ en lecture seule, qui reste sélectionnable (on peut mettre le focus dessus et copier son contenu) mais pas modifiable, contrairement à disabled qui empêche toute interaction, y compris le focus.",
+        "c": ":required cible un champ obligatoire (marqué avec l'attribut HTML required), sans rapport avec son état activé ou désactivé."
+      },
+      "memory_tip": ":disabled cible les champs avec l'attribut disabled, totalement non interactifs, contrairement à :readonly qui reste sélectionnable.",
+      "concept_tested": "pseudo_classe_disabled"
+    },
+    {
+      "id_temp": "css-pseudo-formulaire-003",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : :focus-visible applique généralement son style uniquement lors d'une navigation au clavier, pas lors d'un simple clic de souris sur l'élément.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Le navigateur détermine intelligemment si l'utilisateur navigue au clavier ou à la souris, et n'applique le style de :focus-visible que dans le premier cas, où le contour de focus est réellement utile pour se repérer visuellement. Un clic de souris sur un bouton, par exemple, ne déclenche généralement pas ce style, car l'utilisateur voit déjà où il vient de cliquer.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait précisément la valeur ajoutée de :focus-visible par rapport à :focus classique, qui lui s'applique dans tous les cas, y compris après un simple clic de souris."
+      },
+      "memory_tip": ":focus-visible est plus intelligent que :focus : il réserve son style au clavier, là où il est réellement utile pour se repérer.",
+      "concept_tested": "comportement_focus_visible_intelligent"
+    },
+    {
+      "id_temp": "css-pseudo-formulaire-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce champ email censé apparaître en rouge quand il est invalide reste toujours avec sa bordure grise par défaut. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: <input type=\"email\" id=\"email\">\n2: <style>\n3:   #email:invalide {\n4:     border-color: red;\n5:   }\n6: </style>",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 3 : la pseudo-classe s'écrit \":invalid\", pas \":invalide\".", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 contient une faute de frappe : :invalide (avec un « e » final, la forme francisée du mot) au lieu de :invalid, la pseudo-classe CSS correcte en anglais. Le navigateur ne reconnaît pas :invalide comme une pseudo-classe valide et ignore silencieusement cette règle, laissant le champ avec son style par défaut, peu importe son état de validation réel.",
+      "wrong_answer_explanations": {
+        "a": "<input type=\"email\" id=\"email\"> est correctement défini ; type=\"email\" active d'ailleurs automatiquement la validation de format nécessaire pour que :invalid puisse s'appliquer.",
+        "c": "border-color: red; est une déclaration CSS parfaitement valide, qui s'appliquerait si la pseudo-classe était correctement orthographiée.",
+        "d": "L'accolade fermante est correctement placée, ce n'est pas la source du problème."
+      },
+      "memory_tip": "Les pseudo-classes CSS restent toujours en anglais, même dans un projet francophone : :invalid, jamais :invalide.",
+      "concept_tested": "faute_frappe_pseudo_classe_invalid"
+    },
+    {
+      "id_temp": "css-pseudo-formulaire-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque pseudo-classe de formulaire à l'état qu'elle cible.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": ":checked", "right": "Case cochée, bouton radio sélectionné ou option choisie" },
+        { "left": ":disabled", "right": "Champ désactivé, non interactif" },
+        { "left": ":invalid", "right": "Champ ne respectant pas ses contraintes de validation" },
+        { "left": ":required", "right": "Champ marqué comme obligatoire" }
+      ],
+      "correct_answer_explanation": "Ces quatre pseudo-classes permettent de styliser dynamiquement un formulaire selon l'état réel de chaque champ, sans JavaScript. Elles réagissent automatiquement aux attributs HTML natifs (checked, disabled, required) ou à l'état de validation calculé par le navigateur (invalid), offrant un retour visuel immédiat et cohérent à l'utilisateur.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ces pseudo-classes réagissent automatiquement aux attributs HTML natifs ou à l'état de validation, sans JavaScript nécessaire.",
+      "concept_tested": "correspondance_pseudo_classes_formulaire"
+    },
+    {
+      "id_temp": "css-pseudo-formulaire-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce CSS, que se passe-t-il visuellement quand l'utilisateur coche la case à cocher ?",
+      "code_snippet": ".case-a-cocher:checked ~ .details {\n  display: block;\n}\n.details {\n  display: none;\n}",
+      "choices": [
+        { "id": "a", "text": "La case à cocher elle-même disparaît une fois cochée.", "is_correct": false },
+        { "id": "b", "text": "Rien ne se passe, ce CSS ne peut pas réagir à une case cochée.", "is_correct": false },
+        { "id": "c", "text": "Tous les éléments .details de la page deviennent visibles, peu importe leur position.", "is_correct": false },
+        { "id": "d", "text": "L'élément .details, initialement caché, devient visible dès que la case précédente dans le même parent est cochée.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le combinateur général ~ sélectionne tous les frères suivants de .case-a-cocher qui partagent le même parent direct. Tant que la case n'est pas cochée, .details reste masqué par la règle générale display: none;. Dès qu'elle est cochée, la règle plus spécifique .case-a-cocher:checked ~ .details { display: block; } s'applique et rend l'élément visible, créant une interaction purement CSS sans JavaScript.",
+      "wrong_answer_explanations": {
+        "a": "Aucune règle ne cible ni ne masque la case à cocher elle-même ; seul l'élément .details est concerné par ce changement d'affichage.",
+        "b": "C'est précisément ce que permet cette combinaison de :checked et du combinateur général ~ : réagir à un changement d'état sans aucun JavaScript.",
+        "c": "Le combinateur ~ ne cible que les frères suivants partageant le même parent que la case cochée, pas tous les éléments .details de la page entière, où qu'ils se trouvent."
+      },
+      "memory_tip": ":checked combiné au combinateur ~ permet des interactions purement CSS, comme afficher un contenu masqué selon l'état d'une case.",
+      "concept_tested": "combinaison_checked_combinateur_general"
+    },
+    {
+      "id_temp": "css-pseudo-formulaire-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence entre :disabled et :readonly sur un champ de formulaire ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": ":readonly grise systématiquement l'apparence du champ, contrairement à :disabled.", "is_correct": false },
+        { "id": "b", "text": ":disabled empêche toute interaction, y compris le focus et la sélection du texte ; :readonly empêche seulement la modification, mais le champ reste focusable et son contenu reste sélectionnable.", "is_correct": true },
+        { "id": "c", "text": ":disabled et :readonly sont deux noms strictement équivalents pour le même état.", "is_correct": false },
+        { "id": "d", "text": ":readonly empêche l'envoi de la valeur du champ avec le formulaire, contrairement à :disabled.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un champ disabled est totalement inerte : impossible d'y mettre le focus, de sélectionner son texte, ou d'inclure sa valeur lors de la soumission du formulaire. Un champ readonly reste focusable et son texte reste sélectionnable (utile pour copier une valeur, comme un code de confirmation), il empêche seulement la modification de son contenu, et sa valeur est bien envoyée avec le formulaire lors de la soumission.",
+      "wrong_answer_explanations": {
+        "a": "Le style grisé par défaut est généralement associé à disabled dans la plupart des navigateurs ; readonly conserve souvent une apparence plus proche d'un champ normal, bien que cela reste personnalisable en CSS.",
+        "c": "Ces deux états ont un comportement fonctionnel réellement différent, notamment concernant le focus, la sélection de texte, et l'envoi de la valeur avec le formulaire.",
+        "d": "C'est l'inverse : c'est disabled qui empêche l'envoi de la valeur du champ, alors que readonly l'inclut normalement dans les données soumises."
+      },
+      "memory_tip": "disabled = totalement inerte, valeur non envoyée. readonly = focusable et sélectionnable, valeur envoyée, juste non modifiable.",
+      "concept_tested": "difference_disabled_vs_readonly"
+    },
+    {
+      "id_temp": "css-pseudo-formulaire-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces déclarations dans l'ordre pour styliser un champ selon sa validité, en rouge si invalide et vert si valide (une fois que l'utilisateur a interagi).",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "input {" },
+        { "id": "b", "text": "  border: 2px solid gray;" },
+        { "id": "c", "text": "}" },
+        { "id": "d", "text": "input:invalid { border-color: red; }" },
+        { "id": "e", "text": "input:valid { border-color: green; }" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "On définit d'abord le style de base neutre pour tous les champs input, avec une bordure grise par défaut. On ajoute ensuite les règles spécifiques :invalid et :valid, qui s'appliqueront automatiquement selon l'état de validation calculé par le navigateur pour chaque champ, sans qu'aucune classe JavaScript ne soit nécessaire pour détecter et appliquer cet état.",
+      "wrong_answer_explanations": {},
+      "memory_tip": ":valid et :invalid réagissent automatiquement aux contraintes HTML natives du champ, sans JavaScript pour détecter l'état.",
+      "concept_tested": "construction_style_valid_invalid_input"
+    },
+    {
+      "id_temp": "css-pseudo-formulaire-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la pseudo-classe qui cible un champ obligatoire, marqué avec l'attribut HTML required.",
+      "code_snippet": "input___ {\n  border-left: 3px solid orange;\n}",
+      "choices": [
+        { "id": "a", "text": ":optional", "is_correct": false },
+        { "id": "b", "text": ":mandatory", "is_correct": false },
+        { "id": "c", "text": ":required", "is_correct": true },
+        { "id": "d", "text": ":must", "is_correct": false }
+      ],
+      "correct_answer_explanation": ":required cible tout champ possédant l'attribut HTML required, permettant de le mettre en valeur visuellement (par exemple avec une bordure colorée signalant son caractère obligatoire) sans avoir besoin d'ajouter une classe CSS manuellement en plus de l'attribut HTML déjà présent.",
+      "wrong_answer_explanations": {
+        "a": ":optional cible au contraire les champs qui n'ont PAS l'attribut required, l'exact opposé de ce qui est recherché ici.",
+        "b": ":mandatory n'est pas une pseudo-classe CSS reconnue.",
+        "d": ":must n'existe pas non plus comme pseudo-classe CSS standard."
+      },
+      "memory_tip": ":required cible les champs obligatoires, :optional cible ceux qui ne le sont pas, deux pseudo-classes complémentaires.",
+      "concept_tested": "pseudo_classe_required"
+    },
+    {
+      "id_temp": "css-pseudo-formulaire-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : la pseudo-classe :valid s'applique aussi à un champ qui n'a aucune contrainte de validation définie, comme un simple <input type=\"text\"> sans required ni pattern.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Un champ sans aucune contrainte de validation particulière est considéré par défaut comme valide, puisqu'il n'existe aucune règle qu'il pourrait enfreindre. :valid s'applique donc à ce champ, même vide, tant qu'aucune règle de validation explicite (comme required, pattern, ou un type spécifique comme email) n'est violée.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse supposerait à tort qu'un champ doit remplir une condition active pour être valide, alors qu'en l'absence de toute contrainte définie, l'état par défaut est justement considéré comme valide."
+      },
+      "memory_tip": "Sans contrainte de validation définie, un champ est valide par défaut : il n'y a simplement rien à enfreindre.",
+      "concept_tested": "valid_par_defaut_sans_contrainte"
+    },
+    {
+      "id_temp": "css-pseudo-formulaire-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi préfère-t-on souvent :focus-visible à :focus pour styliser l'indicateur de focus sur des boutons dans une interface moderne ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": ":focus-visible évite d'afficher un contour de focus disgracieux après un simple clic de souris, tout en le conservant pour les utilisateurs naviguant réellement au clavier.", "is_correct": true },
+        { "id": "b", "text": ":focus ne fonctionne plus du tout dans les navigateurs modernes.", "is_correct": false },
+        { "id": "c", "text": ":focus-visible s'applique uniquement aux liens, jamais aux boutons.", "is_correct": false },
+        { "id": "d", "text": ":focus-visible supprime complètement toute possibilité de focus sur l'élément.", "is_correct": false }
+      ],
+      "correct_answer_explanation": ":focus s'applique systématiquement dès qu'un élément reçoit le focus, y compris après un simple clic de souris, ce qui peut donner un contour visuel jugé inesthétique dans ce contexte précis. :focus-visible, plus intelligent, ne déclenche ce style que lorsque le navigateur estime que l'utilisateur navigue réellement au clavier, préservant ainsi à la fois l'esthétique pour les utilisateurs de souris et l'accessibilité indispensable pour les utilisateurs de clavier.",
+      "wrong_answer_explanations": {
+        "b": ":focus reste parfaitement fonctionnel et supporté dans tous les navigateurs modernes ; ce n'est jamais la raison de préférer :focus-visible.",
+        "c": ":focus-visible s'applique à n'importe quel élément focusable, boutons, liens, champs de formulaire, sans restriction de ce type.",
+        "d": ":focus-visible ne supprime jamais la capacité de focus de l'élément ; elle contrôle seulement quand le style visuel associé doit s'appliquer."
+      },
+      "memory_tip": ":focus-visible réserve le contour de focus visible à la navigation clavier, évitant qu'il apparaisse après un simple clic de souris.",
+      "concept_tested": "raison_preference_focus_visible"
+    },
+    {
+      "id_temp": "css-pseudo-formulaire-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Un bouton radio nommé \"taille\" a trois options : S, M, L. L'utilisateur sélectionne M. Que cible :checked dans ce groupe ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les trois boutons radio du groupe simultanément.", "is_correct": false },
+        { "id": "b", "text": "Aucun bouton, car :checked ne fonctionne pas avec les boutons radio.", "is_correct": false },
+        { "id": "c", "text": "Uniquement le bouton radio correspondant à l'option M, celui actuellement sélectionné.", "is_correct": true },
+        { "id": "d", "text": "Uniquement le premier bouton radio du groupe, peu importe la sélection réelle.", "is_correct": false }
+      ],
+      "correct_answer_explanation": ":checked cible précisément l'élément qui se trouve actuellement dans l'état coché ou sélectionné. Dans un groupe de boutons radio partageant le même name, un seul peut être sélectionné à la fois (c'est le principe même des boutons radio). Ici, seul le bouton correspondant à M est actuellement sélectionné, donc :checked ne cible que celui-ci, pas les deux autres non sélectionnés.",
+      "wrong_answer_explanations": {
+        "a": "Un seul bouton radio peut être sélectionné à la fois dans un même groupe (même name) ; :checked ne cible donc jamais plusieurs boutons radio du même groupe simultanément.",
+        "b": ":checked fonctionne parfaitement avec les boutons radio, tout comme avec les cases à cocher et les options de liste déroulante.",
+        "d": ":checked réagit dynamiquement à l'état réel de sélection, pas à la position du bouton dans le code ; il cible toujours celui réellement sélectionné, quel qu'il soit."
+      },
+      "memory_tip": "Dans un groupe de boutons radio, :checked ne cible jamais qu'un seul élément à la fois, celui réellement sélectionné par l'utilisateur.",
+      "concept_tested": "checked_groupe_radio_un_seul_actif"
+    },
+    {
+      "id_temp": "css-pseudo-formulaire-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il si on applique un style avec :hover sur un élément qui possède aussi :disabled ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": ":disabled empêche systématiquement tout style :hover de s'appliquer, quel que soit le navigateur.", "is_correct": false },
+        { "id": "b", "text": "Le style de :hover s'applique généralement quand même, car :disabled n'empêche pas techniquement le survol de la souris.", "is_correct": true },
+        { "id": "c", "text": "Une erreur CSS se produit quand ces deux pseudo-classes sont combinées sur le même élément.", "is_correct": false },
+        { "id": "d", "text": ":hover et :disabled ne peuvent jamais coexister dans la même feuille de style.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Bien qu'un champ disabled n'accepte pas les interactions comme le clic ou la saisie, le simple survol par la souris reste généralement détecté par le navigateur, donc un style :hover défini séparément peut techniquement s'appliquer. C'est pourquoi il est recommandé, en pratique, de neutraliser explicitement les styles de survol pour les éléments désactivés (par exemple avec un sélecteur combiné comme button:disabled:hover) afin d'éviter une confusion visuelle qui laisserait croire à tort que l'élément reste interactif.",
+      "wrong_answer_explanations": {
+        "a": "Le comportement du survol lui-même n'est pas techniquement bloqué par disabled ; c'est une idée reçue fréquente, mais la vigilance du développeur reste nécessaire pour neutraliser ce style si besoin.",
+        "c": "Combiner ces deux pseudo-classes, ou même les utiliser séparément sur le même sélecteur, ne provoque jamais d'erreur CSS.",
+        "d": "Ces deux pseudo-classes peuvent parfaitement coexister dans une même feuille de style, sur des sélecteurs identiques ou différents, sans aucune restriction technique."
+      },
+      "memory_tip": ":disabled n'empêche pas automatiquement :hover de s'appliquer visuellement ; il faut souvent neutraliser ce style explicitement si besoin.",
+      "concept_tested": "interaction_hover_avec_disabled"
+    },
+    {
+      "id_temp": "css-pseudo-formulaire-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque situation à la pseudo-classe la plus adaptée pour la cibler en CSS.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Mettre en évidence un contour de focus uniquement pour la navigation clavier", "right": ":focus-visible" },
+        { "left": "Afficher une icône de coche à côté d'une case cochée", "right": ":checked" },
+        { "left": "Griser visuellement un bouton pendant un chargement", "right": ":disabled" },
+        { "left": "Signaler visuellement un champ email mal formaté", "right": ":invalid" }
+      ],
+      "correct_answer_explanation": "Chaque situation correspond à une pseudo-classe précise, permettant de réagir dynamiquement à l'état réel du champ ou de l'interaction utilisateur, sans JavaScript pour ces cas simples. Combiner ces pseudo-classes avec des transitions CSS permet de créer des retours visuels fluides et immédiats, essentiels pour une expérience utilisateur de formulaire agréable et compréhensible.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chaque état d'interaction ou de validation d'un champ a généralement sa propre pseudo-classe CSS dédiée, sans JavaScript nécessaire.",
+      "concept_tested": "synthese_choix_pseudo_classe_selon_situation"
+    },
+    {
+      "id_temp": "css-pseudo-formulaire-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Le contenu masqué ne s'affiche jamais, même quand la case à cocher est cochée. Sur quelle ligne se trouve l'erreur la plus probable ?",
+      "code_snippet": "1: <input type=\"checkbox\" class=\"toggle\">\n2: <div class=\"contenu-cache\">Texte à révéler</div>\n3: <style>\n4:   .contenu-cache { display: none; }\n5:   .toggle:checked .contenu-cache { display: block; }\n6: </style>",
+      "choices": [
+        { "id": "a", "text": "Ligne 5 : le sélecteur utilise un espace (descendant) au lieu du combinateur général ~, alors que .contenu-cache n'est pas un descendant de .toggle mais son frère suivant.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 2", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 5 utilise un espace entre .toggle:checked et .contenu-cache, ce qui exprime une relation de descendance (« à l'intérieur de »). Or, .contenu-cache n'est pas un enfant de la case à cocher dans le HTML : c'est un élément frère qui la suit. Le sélecteur correct devrait utiliser le combinateur général ~ (ou + s'il est immédiatement suivant) : .toggle:checked ~ .contenu-cache { display: block; }, pour cibler correctement cette relation de fraternité.",
+      "wrong_answer_explanations": {
+        "b": "La case à cocher est correctement définie avec sa classe .toggle.",
+        "c": "L'élément .contenu-cache est correctement défini dans le HTML, avec la bonne classe ciblée par le CSS.",
+        "d": "La règle de base .contenu-cache { display: none; } est correcte et nécessaire pour masquer initialement le contenu."
+      },
+      "memory_tip": "Un espace en CSS signifie « descendant » ; pour cibler un frère suivant, il faut utiliser + (frère immédiat) ou ~ (tous les frères suivants).",
+      "concept_tested": "erreur_selecteur_descendant_au_lieu_frere"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": ":checked",
+      "short_definition": "Pseudo-classe qui cible une case à cocher, un bouton radio ou une option actuellement sélectionnée.",
+      "concrete_example": "input:checked { border-color: blue; } stylise uniquement les cases actuellement cochées."
+    },
+    {
+      "term": ":disabled",
+      "short_definition": "Pseudo-classe qui cible un champ désactivé, totalement non interactif, dont la valeur n'est pas envoyée avec le formulaire.",
+      "concrete_example": "button:disabled { opacity: 0.5; } grise visuellement un bouton désactivé."
+    },
+    {
+      "term": ":invalid / :valid",
+      "short_definition": "Pseudo-classes qui ciblent un champ selon qu'il respecte ou non ses contraintes de validation HTML.",
+      "concrete_example": "input:invalid { border-color: red; } signale visuellement un champ mal rempli."
+    },
+    {
+      "term": ":focus-visible",
+      "short_definition": "Pseudo-classe qui applique un style de focus uniquement lors d'une navigation réelle au clavier.",
+      "concrete_example": "button:focus-visible { outline: 2px solid blue; } évite ce contour lors d'un simple clic de souris."
+    },
+    {
+      "term": ":readonly",
+      "short_definition": "Pseudo-classe ciblant un champ en lecture seule, focusable et sélectionnable mais non modifiable.",
+      "concrete_example": "input:readonly { background-color: #f0f0f0; } grise légèrement un champ non modifiable."
+    },
+    {
+      "term": "Combinateur général (~)",
+      "short_definition": "Symbole CSS qui cible tous les frères suivants d'un élément, partageant le même parent.",
+      "concrete_example": ".case:checked ~ .details cible .details uniquement si .case (juste avant) est cochée."
+    },
+    {
+      "term": ":required / :optional",
+      "short_definition": "Pseudo-classes complémentaires ciblant respectivement les champs obligatoires et les champs facultatifs.",
+      "concrete_example": "input:required { border-left: 3px solid orange; } met en valeur les champs obligatoires."
+    }
+  ]
+}

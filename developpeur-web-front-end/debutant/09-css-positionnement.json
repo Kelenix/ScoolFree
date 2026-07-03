@@ -1,0 +1,365 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "CSS — Positionnement",
+  "lesson": {
+    "title": "Placer précisément les éléments",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "La propriété position détermine comment un élément est placé sur la page. Sa valeur par défaut, static, suit le flux normal du document. Les autres valeurs (relative, absolute, fixed, sticky) permettent un contrôle plus précis de l'emplacement."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "position: relative déplace l'élément par rapport à sa position d'origine, sans affecter les autres éléments autour. position: absolute retire l'élément du flux normal et le positionne par rapport à son ancêtre positionné le plus proche (ou par rapport à la page si aucun ancêtre n'est positionné)."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "position: static, c'est rester à sa place dans une file d'attente normale. position: relative, c'est faire un pas de côté sans quitter la file, laissant un vide à l'endroit d'origine. position: absolute, c'est sortir complètement de la file et se placer où on veut, sans laisser de trace ni gêner les autres."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "position: fixed fixe l'élément par rapport à la fenêtre du navigateur, il reste visible même en défilant la page. position: sticky combine les deux comportements : l'élément suit le flux normal jusqu'à un certain seuil de défilement, puis se fige comme fixed. Les propriétés top, right, bottom et left définissent le décalage précis une fois le positionnement activé."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-position-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la valeur par défaut de la propriété position pour tout élément HTML ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "relative", "is_correct": false },
+        { "id": "b", "text": "static", "is_correct": true },
+        { "id": "c", "text": "absolute", "is_correct": false },
+        { "id": "d", "text": "fixed", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Par défaut, tout élément a position: static, ce qui signifie qu'il suit simplement le flux normal du document, dans l'ordre où il apparaît dans le HTML. Avec cette valeur, les propriétés top, right, bottom et left n'ont aucun effet : elles ne s'activent qu'avec les autres valeurs de position.",
+      "wrong_answer_explanations": {
+        "a": "relative doit être explicitement déclarée ; ce n'est jamais la valeur par défaut d'un élément.",
+        "c": "absolute doit également être déclarée explicitement pour être active ; aucun élément n'en hérite par défaut.",
+        "d": "fixed nécessite aussi une déclaration explicite en CSS ; ce n'est pas non plus un comportement automatique."
+      },
+      "memory_tip": "static = comportement normal, par défaut, sans aucun positionnement spécial.",
+      "concept_tested": "position_static_valeur_par_defaut"
+    },
+    {
+      "id_temp": "css-position-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la valeur qui déplace un élément par rapport à sa position d'origine, sans affecter la disposition des autres éléments autour.",
+      "code_snippet": ".boite {\n  position: ___;\n  top: 10px;\n  left: 20px;\n}",
+      "choices": [
+        { "id": "a", "text": "relative", "is_correct": true },
+        { "id": "b", "text": "static", "is_correct": false },
+        { "id": "c", "text": "none", "is_correct": false },
+        { "id": "d", "text": "auto", "is_correct": false }
+      ],
+      "correct_answer_explanation": "position: relative déplace visuellement l'élément par rapport à l'endroit où il se trouverait normalement, en utilisant top, left, right ou bottom. Contrairement à absolute, l'espace d'origine de l'élément reste réservé : les autres éléments du flux ne bougent pas pour combler ce décalage, ce qui peut créer un chevauchement visuel intentionnel.",
+      "wrong_answer_explanations": {
+        "b": "Avec position: static, les propriétés top et left n'ont aucun effet ; l'élément reste figé dans le flux normal, sans décalage possible.",
+        "c": "none n'est pas une valeur reconnue pour la propriété position en CSS.",
+        "d": "auto n'est pas non plus une valeur valide pour position ; elle s'utilise pour d'autres propriétés comme margin ou width."
+      },
+      "memory_tip": "relative = décalage visuel par rapport à sa propre position d'origine, en laissant un vide à cet endroit.",
+      "concept_tested": "position_relative_decalage_origine"
+    },
+    {
+      "id_temp": "css-position-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : un élément en position: absolute est retiré du flux normal du document, ce qui signifie que les autres éléments se comportent comme s'il n'existait plus à cet endroit.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Un élément en position: absolute sort complètement du flux normal de la page : il ne réserve plus d'espace à son emplacement d'origine, et les éléments environnants se réorganisent comme s'il n'était plus là. Il se positionne ensuite librement grâce à top, right, bottom et left, par rapport à son ancêtre positionné le plus proche.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse confondrait absolute avec relative, qui elle conserve l'espace d'origine de l'élément dans le flux normal."
+      },
+      "memory_tip": "absolute retire l'élément du flux : les autres éléments se réorganisent comme s'il n'était jamais là.",
+      "concept_tested": "position_absolute_retrait_du_flux"
+    },
+    {
+      "id_temp": "css-position-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "L'élément .badge devrait se positionner dans le coin supérieur droit de .carte, mais il se retrouve positionné par rapport à toute la page. Sur quelle ligne se trouve la cause du problème ?",
+      "code_snippet": "1: .carte {\n2:   width: 300px;\n3:   padding: 20px;\n4: }\n5: .badge {\n6:   position: absolute;\n7:   top: 0;\n8:   right: 0;\n9: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2 : .carte n'a pas de position définie, donc elle ne sert pas de référence pour .badge.", "is_correct": true },
+        { "id": "c", "text": "Ligne 6", "is_correct": false },
+        { "id": "d", "text": "Ligne 8", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un élément en position: absolute se positionne par rapport à son ancêtre positionné le plus proche, c'est-à-dire un ancêtre ayant une position autre que static (relative, absolute, fixed ou sticky). Ici, .carte n'a aucune position définie, donc elle reste static par défaut et ne peut pas servir de référence. .badge remonte alors jusqu'à trouver un ancêtre positionné, ou par défaut jusqu'à la page entière. La correction consiste à ajouter position: relative; sur .carte, pour qu'elle devienne le point de référence de .badge.",
+      "wrong_answer_explanations": {
+        "a": "width: 300px; n'a aucun rapport avec le mécanisme de référencement de position.",
+        "c": "position: absolute; est correctement déclaré sur .badge ; le problème est l'absence de référence positionnée sur le parent, pas cette déclaration elle-même.",
+        "d": "right: 0; est une valeur cohérente avec l'objectif recherché ; le problème n'est pas dans cette valeur mais dans l'absence de contexte de positionnement du parent."
+      },
+      "memory_tip": "Pour qu'un enfant en absolute se positionne par rapport à son parent, ce parent doit avoir au minimum position: relative.",
+      "concept_tested": "necessite_parent_positionne_pour_absolute"
+    },
+    {
+      "id_temp": "css-position-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque valeur de position à son comportement.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "static", "right": "Comportement par défaut, suit le flux normal du document" },
+        { "left": "relative", "right": "Décalé par rapport à sa position d'origine, sans quitter le flux" },
+        { "left": "absolute", "right": "Retiré du flux, positionné par rapport à son ancêtre positionné" },
+        { "left": "fixed", "right": "Fixé par rapport à la fenêtre du navigateur, reste visible au défilement" }
+      ],
+      "correct_answer_explanation": "Ces quatre valeurs de position couvrent la majorité des besoins de placement en CSS. static est le comportement neutre par défaut. relative permet un léger ajustement local. absolute permet un placement précis et libre par rapport à un parent positionné. fixed ancre l'élément à la fenêtre elle-même, utile pour des barres de navigation qui restent toujours visibles, même en faisant défiler une longue page.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "static = normal, relative = léger décalage local, absolute = libre par rapport au parent, fixed = ancré à l'écran.",
+      "concept_tested": "correspondance_valeurs_position"
+    },
+    {
+      "id_temp": "css-position-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce CSS, où le petit cercle .point apparaîtra-t-il visuellement par rapport à .conteneur ?",
+      "code_snippet": ".conteneur {\n  position: relative;\n  width: 200px;\n  height: 200px;\n}\n\n.point {\n  position: absolute;\n  bottom: 0;\n  right: 0;\n}",
+      "choices": [
+        { "id": "a", "text": "Dans le coin supérieur gauche de .conteneur.", "is_correct": false },
+        { "id": "b", "text": "Au centre exact de .conteneur.", "is_correct": false },
+        { "id": "c", "text": "Dans le coin inférieur droit de .conteneur.", "is_correct": true },
+        { "id": "d", "text": "Dans le coin inférieur droit de la page entière, en ignorant .conteneur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": ".conteneur a position: relative, ce qui en fait un contexte de positionnement valide pour ses enfants en absolute. .point, avec bottom: 0 et right: 0, se colle donc au bord inférieur droit de .conteneur, et non de la page entière. C'est exactement le mécanisme recherché pour placer un badge ou une icône dans un coin précis d'une carte ou d'un bouton.",
+      "wrong_answer_explanations": {
+        "a": "bottom: 0 et right: 0 positionnent l'élément en bas à droite, pas en haut à gauche, qui correspondrait plutôt à top: 0 et left: 0.",
+        "b": "Aucun mécanisme de centrage n'est utilisé ici ; bottom et right collent précisément l'élément aux bords indiqués, pas au centre.",
+        "d": "Puisque .conteneur possède position: relative, il devient bien la référence pour .point, qui ne remonte donc pas jusqu'à la page entière."
+      },
+      "memory_tip": "Un parent en relative + un enfant en absolute avec bottom/right = positionnement précis dans un coin du parent.",
+      "concept_tested": "positionnement_coin_avec_parent_relative"
+    },
+    {
+      "id_temp": "css-position-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi utilise-t-on souvent position: fixed pour un menu de navigation qu'on veut toujours visible en haut de l'écran ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que fixed est la seule valeur qui permet d'afficher du texte en gras.", "is_correct": false },
+        { "id": "b", "text": "Parce que fixed empêche l'utilisateur de faire défiler la page.", "is_correct": false },
+        { "id": "c", "text": "Parce que fixed centre automatiquement l'élément horizontalement.", "is_correct": false },
+        { "id": "d", "text": "Parce que fixed ancre l'élément à la fenêtre du navigateur, il reste donc à la même place visuelle même si l'utilisateur fait défiler la page.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "position: fixed positionne l'élément par rapport à la fenêtre visible du navigateur (le viewport), et non par rapport à la page entière ou à un parent. Résultat : même si le contenu de la page défile, l'élément fixé reste visuellement à la même position à l'écran, ce qui en fait le choix naturel pour une barre de navigation, un bouton d'action flottant, ou une bannière de cookies toujours visible.",
+      "wrong_answer_explanations": {
+        "a": "La mise en gras du texte n'a aucun rapport avec la propriété position ; elle se gère avec font-weight, indépendamment du positionnement.",
+        "b": "fixed n'empêche jamais le défilement de la page ; le contenu continue de défiler normalement, seul l'élément fixé reste immobile à l'écran.",
+        "c": "fixed ne centre rien automatiquement ; il faut combiner cette propriété avec d'autres techniques (comme margin: auto ou transform) pour obtenir un centrage horizontal."
+      },
+      "memory_tip": "fixed = ancré à la fenêtre du navigateur elle-même, pas à la page ou à un parent : il ne bouge jamais au défilement.",
+      "concept_tested": "usage_position_fixed_menu_navigation"
+    },
+    {
+      "id_temp": "css-position-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces déclarations dans l'ordre logique pour créer un badge positionné dans le coin d'une carte.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": ".carte { position: relative; }" },
+        { "id": "b", "text": ".badge { position: absolute; }" },
+        { "id": "c", "text": ".badge { top: -10px; right: -10px; }" }
+      ],
+      "correct_order": ["a", "b", "c"],
+      "correct_answer_explanation": "On établit d'abord le contexte de positionnement en donnant position: relative au parent (.carte), même sans aucun décalage visuel apparent pour lui-même. Ensuite, on positionne l'enfant (.badge) en absolute, ce qui le retire du flux normal. Enfin, on ajuste précisément sa position avec top et right, ici avec des valeurs négatives pour le faire légèrement déborder du coin de la carte, un effet visuel courant pour les badges de notification.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Toujours établir le parent positionné (relative) avant de positionner l'enfant en absolute par rapport à lui.",
+      "concept_tested": "ordre_construction_badge_positionne"
+    },
+    {
+      "id_temp": "css-position-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la valeur de position qui fait qu'un élément suit le flux normal jusqu'à un certain seuil de défilement, puis se fige comme s'il était fixed.",
+      "code_snippet": ".sommaire {\n  position: ___;\n  top: 20px;\n}",
+      "choices": [
+        { "id": "a", "text": "fixed", "is_correct": false },
+        { "id": "b", "text": "sticky", "is_correct": true },
+        { "id": "c", "text": "relative", "is_correct": false },
+        { "id": "d", "text": "static", "is_correct": false }
+      ],
+      "correct_answer_explanation": "position: sticky combine le comportement de relative et de fixed : l'élément se comporte normalement dans le flux du document jusqu'à ce que le défilement atteigne le seuil défini par top (ici 20px du haut de la fenêtre visible), moment à partir duquel il se fige à cette position, comme s'il devenait fixed, tant qu'il reste dans son conteneur parent.",
+      "wrong_answer_explanations": {
+        "a": "fixed fige l'élément dès le départ par rapport à la fenêtre, sans jamais suivre le flux normal au préalable, contrairement à sticky.",
+        "c": "relative ne fige jamais l'élément au défilement ; il reste simplement décalé de sa position d'origine, sans comportement de fixation.",
+        "d": "static ne permet aucun comportement de fixation au défilement ; l'élément suit uniquement le flux normal, sans jamais se figer."
+      },
+      "memory_tip": "sticky = relative jusqu'à un seuil, puis fixed une fois ce seuil de défilement atteint.",
+      "concept_tested": "position_sticky_comportement_hybride"
+    },
+    {
+      "id_temp": "css-position-010",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : les propriétés top, right, bottom et left n'ont aucun effet visible tant que la propriété position vaut static.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Les propriétés de décalage top, right, bottom et left ne s'activent qu'avec une valeur de position autre que static (relative, absolute, fixed ou sticky). Sur un élément en position: static, ces propriétés sont totalement ignorées par le navigateur, quelle que soit la valeur qu'on leur donne.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la condition nécessaire à l'activation de ces propriétés, qui n'ont aucun effet tant que position reste à sa valeur par défaut static."
+      },
+      "memory_tip": "top/right/bottom/left ne fonctionnent qu'avec une position autre que static ; sinon, ils sont simplement ignorés.",
+      "concept_tested": "inefficacite_decalages_avec_position_static"
+    },
+    {
+      "id_temp": "css-position-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "À quoi sert la propriété z-index sur des éléments positionnés ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle définit la largeur maximale que peut atteindre un élément.", "is_correct": false },
+        { "id": "b", "text": "Elle compte le nombre d'éléments enfants à l'intérieur d'un conteneur.", "is_correct": false },
+        { "id": "c", "text": "Elle détermine l'ordre d'empilement vertical (lequel apparaît devant l'autre) quand des éléments se chevauchent visuellement.", "is_correct": true },
+        { "id": "d", "text": "Elle indique la position horizontale exacte d'un élément en pixels.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "z-index contrôle l'ordre d'empilement des éléments positionnés (autres que static) sur un axe imaginaire de profondeur : plus la valeur est élevée, plus l'élément apparaît « au-dessus » des autres en cas de chevauchement visuel. C'est essentiel pour gérer des éléments comme des popups, des menus déroulants ou des modales, qui doivent apparaître par-dessus le reste du contenu.",
+      "wrong_answer_explanations": {
+        "a": "La largeur maximale se contrôle avec max-width, sans aucun rapport avec z-index, qui concerne uniquement l'ordre d'empilement visuel.",
+        "b": "z-index n'a aucune fonction de comptage ; il s'agit uniquement d'une valeur numérique d'ordre d'affichage.",
+        "d": "La position horizontale précise se contrôle avec left ou right, pas avec z-index, qui gère la profondeur, pas la position dans le plan horizontal ou vertical."
+      },
+      "memory_tip": "z-index = profondeur d'empilement. Plus le nombre est grand, plus l'élément se rapproche du dessus visuellement.",
+      "concept_tested": "role_z_index_ordre_empilement"
+    },
+    {
+      "id_temp": "css-position-012",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Le menu déroulant reste caché derrière une autre section de la page malgré un z-index élevé. Sur quelle ligne se trouve la cause la plus probable ?",
+      "code_snippet": "1: .menu-deroulant {\n2:   z-index: 999;\n3:   background-color: white;\n4: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Aucune ligne visible : il manque une déclaration position sur .menu-deroulant.", "is_correct": true },
+        { "id": "d", "text": "z-index ne fonctionne jamais sur des menus déroulants.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "z-index n'a d'effet que sur des éléments positionnés, c'est-à-dire ayant une valeur de position différente de static (relative, absolute, fixed ou sticky). Sans cette déclaration, .menu-deroulant reste en position: static par défaut, et z-index est alors totalement ignoré par le navigateur, peu importe sa valeur. Il faut ajouter, par exemple, position: relative; ou position: absolute; pour que z-index prenne effet.",
+      "wrong_answer_explanations": {
+        "a": "La valeur 999 est parfaitement valide et suffisamment élevée ; le problème n'est pas la valeur elle-même mais l'absence d'activation de z-index par une position adaptée.",
+        "b": "background-color: white; n'a aucun rapport avec le mécanisme d'empilement visuel.",
+        "d": "z-index fonctionne parfaitement sur des menus déroulants, à condition que la propriété position soit correctement définie sur l'élément concerné."
+      },
+      "memory_tip": "z-index reste sans effet sur un élément en position: static ; il faut d'abord activer un positionnement (relative, absolute...).",
+      "concept_tested": "necessite_position_pour_z_index"
+    },
+    {
+      "id_temp": "css-position-013",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque scénario à la valeur de position la plus adaptée.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Un badge de notification dans le coin d'une icône", "right": "absolute" },
+        { "left": "Un bouton \"retour en haut\" toujours visible à l'écran", "right": "fixed" },
+        { "left": "Un en-tête de tableau qui reste visible en haut pendant le défilement du tableau", "right": "sticky" },
+        { "left": "Un léger décalage visuel d'une icône par rapport à sa place normale", "right": "relative" }
+      ],
+      "correct_answer_explanation": "Chaque situation appelle une valeur de position différente selon le comportement recherché. Un badge se positionne précisément dans un coin grâce à absolute couplé à un parent relative. Un bouton toujours visible utilise fixed, ancré à la fenêtre. Un en-tête de tableau qui reste visible seulement pendant qu'on parcourt ce tableau utilise sticky, un compromis entre suivre le flux et se figer temporairement. Un simple ajustement local d'un élément utilise relative.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Choisis la valeur de position selon le comportement voulu : coin précis (absolute), toujours visible (fixed), visible pendant une zone de défilement (sticky), léger ajustement (relative).",
+      "concept_tested": "choix_valeur_position_selon_scenario"
+    },
+    {
+      "id_temp": "css-position-014",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Un élément a position: relative; top: 20px; left: 10px;. Que se passe-t-il visuellement par rapport à sa position d'origine ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il se déplace de 20 pixels vers le haut et de 10 pixels vers la gauche.", "is_correct": false },
+        { "id": "b", "text": "Il ne bouge pas du tout, car relative ignore top et left.", "is_correct": false },
+        { "id": "c", "text": "Il disparaît complètement de la page.", "is_correct": false },
+        { "id": "d", "text": "Il se déplace de 20 pixels vers le bas et de 10 pixels vers la droite, en laissant un espace vide à son emplacement d'origine.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Avec position: relative, top: 20px pousse l'élément de 20 pixels vers le bas par rapport à sa position d'origine (top signifie « distance depuis le haut », donc une valeur positive éloigne l'élément du haut, donc vers le bas), et left: 10px le pousse de 10 pixels vers la droite (en s'éloignant du bord gauche). L'espace d'origine reste réservé dans le flux, créant un vide visible à l'endroit où l'élément se trouvait avant ce décalage.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse inverserait le sens du décalage : avec des valeurs positives, top et left éloignent l'élément de ces bords respectifs, ce qui le pousse vers le bas et vers la droite, pas l'inverse.",
+        "b": "relative active justement l'effet de top et left, contrairement à static qui les ignore complètement.",
+        "c": "L'élément reste parfaitement visible ; il se déplace simplement visuellement, sans jamais disparaître du rendu de la page."
+      },
+      "memory_tip": "Avec top et left positifs, l'élément s'éloigne de ces bords : il descend et se décale vers la droite.",
+      "concept_tested": "sens_decalage_top_left_relative"
+    },
+    {
+      "id_temp": "css-position-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi position: sticky peut-elle parfois ne pas fonctionner comme prévu si son élément parent a un overflow: hidden ou une hauteur mal définie ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que sticky reste contraint à la zone visible de son conteneur parent ; si ce parent limite ou coupe cet espace, l'effet de fixation peut être empêché ou raccourci.", "is_correct": true },
+        { "id": "b", "text": "Parce que sticky ne fonctionne que sur les éléments <div>.", "is_correct": false },
+        { "id": "c", "text": "Parce que sticky nécessite obligatoirement un z-index négatif pour s'activer.", "is_correct": false },
+        { "id": "d", "text": "Parce que sticky est une propriété expérimentale non supportée par les navigateurs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un élément en sticky reste toujours limité par les dimensions de son conteneur parent direct : il ne peut se figer que tant qu'il reste visuellement à l'intérieur de cet espace. Si le parent a un overflow: hidden, ou si sa hauteur est trop petite pour permettre le défilement recherché, le comportement de fixation peut être interrompu prématurément ou ne jamais se déclencher, ce qui est une source fréquente de confusion en pratique.",
+      "wrong_answer_explanations": {
+        "b": "sticky fonctionne sur n'importe quel élément HTML, sans restriction de type de balise particulière comme <div>.",
+        "c": "Aucun z-index n'est requis pour que sticky fonctionne ; z-index concerne uniquement l'ordre d'empilement visuel, pas l'activation du comportement sticky lui-même.",
+        "d": "sticky est une valeur standard et largement supportée par les navigateurs modernes ; ce n'est plus une fonctionnalité expérimentale."
+      },
+      "memory_tip": "sticky reste toujours limité par l'espace disponible dans son conteneur parent direct ; un parent trop restreint peut casser l'effet.",
+      "concept_tested": "limitation_sticky_par_conteneur_parent"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "position: static",
+      "short_definition": "Valeur par défaut de la propriété position, suivant le flux normal du document, sans décalage possible.",
+      "concrete_example": "Un élément sans position déclarée reste en static, ignorant top, left, right et bottom."
+    },
+    {
+      "term": "position: relative",
+      "short_definition": "Décale un élément par rapport à sa position d'origine, sans le retirer du flux normal.",
+      "concrete_example": "position: relative; top: 10px; déplace l'élément de 10px vers le bas, en laissant un vide à sa place d'origine."
+    },
+    {
+      "term": "position: absolute",
+      "short_definition": "Retire un élément du flux normal et le positionne par rapport à son ancêtre positionné le plus proche.",
+      "concrete_example": "Un badge en position: absolute se place dans un coin précis d'une carte parente en position: relative."
+    },
+    {
+      "term": "position: fixed",
+      "short_definition": "Ancre un élément par rapport à la fenêtre du navigateur, qui reste visible même en défilant la page.",
+      "concrete_example": "Une barre de navigation en position: fixed reste toujours en haut de l'écran."
+    },
+    {
+      "term": "position: sticky",
+      "short_definition": "Comportement hybride qui suit le flux normal jusqu'à un seuil de défilement, puis se fige comme fixed.",
+      "concrete_example": "Un en-tête de section en sticky reste visible en haut de l'écran pendant qu'on parcourt son contenu."
+    },
+    {
+      "term": "z-index",
+      "short_definition": "Propriété qui définit l'ordre d'empilement visuel des éléments positionnés qui se chevauchent.",
+      "concrete_example": "Une modale avec z-index: 1000 s'affiche par-dessus le reste du contenu de la page."
+    },
+    {
+      "term": "Ancêtre positionné",
+      "short_definition": "Élément parent ayant une valeur de position autre que static, servant de référence à ses enfants en absolute.",
+      "concrete_example": "Un .conteneur en position: relative devient l'ancêtre positionné pour ses enfants en position: absolute."
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "JavaScript — Introduction aux fonctions",
+  "lesson": {
+    "title": "Regrouper des instructions réutilisables",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une fonction est un bloc d'instructions regroupées sous un nom, qu'on peut exécuter (appeler) autant de fois que nécessaire. Elle se déclare avec le mot-clé function, suivi d'un nom, de parenthèses, et d'accolades contenant le code à exécuter."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Une fonction est comme une recette de cuisine écrite une fois pour toutes. Tant qu'on ne la suit pas (qu'on ne l'appelle pas), rien ne se passe. Dès qu'on décide de la suivre (function()), toutes les étapes qu'elle contient s'exécutent."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Une fonction peut recevoir des paramètres entre ses parenthèses, qui deviennent des variables utilisables à l'intérieur de son corps. Ces paramètres reçoivent une valeur concrète (un argument) au moment de l'appel de la fonction."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Le mot-clé return renvoie une valeur depuis la fonction. Une fonction sans return n'affiche rien automatiquement : elle doit être combinée avec console.log() pour voir un résultat dans la console, ou son retour doit être utilisé ailleurs dans le code."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-intro-fonctions-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quel mot-clé permet de déclarer une fonction classique en JavaScript ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "def", "is_correct": false },
+        { "id": "b", "text": "function", "is_correct": true },
+        { "id": "c", "text": "method", "is_correct": false },
+        { "id": "d", "text": "func", "is_correct": false }
+      ],
+      "correct_answer_explanation": "function est le mot-clé standard pour déclarer une fonction classique en JavaScript, suivi d'un nom, de parenthèses pour les paramètres éventuels, puis d'accolades contenant les instructions. C'est l'une des toutes premières syntaxes à apprendre pour organiser du code réutilisable.",
+      "wrong_answer_explanations": {
+        "a": "def est le mot-clé utilisé en Python pour déclarer une fonction, pas en JavaScript.",
+        "c": "method n'est pas un mot-clé JavaScript ; on parle de « méthode » quand une fonction appartient à un objet, mais ce n'est pas un mot-clé de déclaration.",
+        "d": "func n'est pas non plus reconnu en JavaScript comme mot-clé de déclaration de fonction ; c'est le mot complet function qui est requis."
+      },
+      "memory_tip": "function, en toutes lettres, est le mot-clé pour déclarer une fonction classique en JavaScript.",
+      "concept_tested": "mot_cle_function_declaration"
+    },
+    {
+      "id_temp": "js-intro-fonctions-002",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "function direBonjour() {\n  console.log(\"Bonjour !\");\n}\n\ndireBonjour();",
+      "choices": [
+        { "id": "a", "text": "direBonjour", "is_correct": false },
+        { "id": "b", "text": "Rien, car la fonction n'est jamais appelée.", "is_correct": false },
+        { "id": "c", "text": "Bonjour !", "is_correct": true },
+        { "id": "d", "text": "Une erreur de syntaxe.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction direBonjour est d'abord déclarée, ce qui ne l'exécute pas encore. C'est la ligne direBonjour(); (avec les parenthèses) qui l'appelle réellement, déclenchant l'exécution de son contenu, ici console.log(\"Bonjour !\");, ce qui affiche le message dans la console.",
+      "wrong_answer_explanations": {
+        "a": "Écrire le nom de la fonction sans parenthèses ne l'exécute jamais ; il faut toujours ajouter () pour déclencher son appel.",
+        "b": "La fonction est bel et bien appelée à la dernière ligne grâce aux parenthèses ; son contenu s'exécute donc normalement.",
+        "d": "Le code est syntaxiquement correct : une déclaration de fonction suivie d'un appel est une structure JavaScript tout à fait valide."
+      },
+      "memory_tip": "Déclarer une fonction ne l'exécute pas. Il faut l'appeler avec des parenthèses pour que son contenu s'exécute.",
+      "concept_tested": "declaration_vs_appel_fonction"
+    },
+    {
+      "id_temp": "js-intro-fonctions-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la déclaration de fonction qui prend un paramètre nommé prenom.",
+      "code_snippet": "function saluer(___) {\n  console.log(`Bonjour ${prenom}`);\n}\n\nsaluer(\"Lina\");",
+      "choices": [
+        { "id": "a", "text": "prenom", "is_correct": true },
+        { "id": "b", "text": "\"prenom\"", "is_correct": false },
+        { "id": "c", "text": "let prenom", "is_correct": false },
+        { "id": "d", "text": "prenom = ", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un paramètre s'écrit simplement par son nom, sans guillemets ni mot-clé de déclaration supplémentaire, directement entre les parenthèses de la fonction. Ici, prenom devient une variable disponible uniquement à l'intérieur du corps de la fonction saluer, et reçoit la valeur \"Lina\" au moment de l'appel saluer(\"Lina\").",
+      "wrong_answer_explanations": {
+        "b": "Mettre des guillemets autour de prenom en ferait une chaîne de caractères littérale nommée « prenom », pas un nom de paramètre valide.",
+        "c": "Il ne faut pas utiliser let devant un paramètre ; les paramètres sont automatiquement déclarés par leur simple présence entre les parenthèses de la fonction.",
+        "d": "Ajouter un signe égal ici créerait une syntaxe de paramètre par défaut incomplète et invalide, sans valeur après le signe égal."
+      },
+      "memory_tip": "Un paramètre est juste un nom entre les parenthèses de la fonction, sans guillemets ni mot-clé let ou const devant.",
+      "concept_tested": "syntaxe_parametre_fonction_simple"
+    },
+    {
+      "id_temp": "js-intro-fonctions-004",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : une fonction qui contient console.log() à l'intérieur affiche automatiquement quelque chose dans la console dès qu'elle est déclarée, même sans être appelée.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Déclarer une fonction ne fait qu'enregistrer son code pour un usage futur ; aucune instruction à l'intérieur ne s'exécute tant que la fonction n'est pas explicitement appelée avec des parenthèses. Le console.log() à l'intérieur ne se déclenchera que lorsque la fonction sera réellement invoquée quelque part dans le code.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse confondrait déclaration et exécution ; une fonction ne s'exécute jamais toute seule simplement parce qu'elle a été écrite dans le code."
+      },
+      "memory_tip": "Écrire une fonction, ce n'est pas l'exécuter. Rien ne se passe tant qu'on ne l'appelle pas explicitement.",
+      "concept_tested": "fonction_declaree_ne_sexecute_pas_seule"
+    },
+    {
+      "id_temp": "js-intro-fonctions-005",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Ce code provoque une erreur à l'exécution. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: function additionner(a, b) {\n2:   return a + b;\n3: }\n4: \n5: console.log(additioner(2, 3));",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 5", "is_correct": true },
+        { "id": "d", "text": "Ligne 3", "is_correct": false }
+      ],
+      "correct_answer_explanation": "À la ligne 5, la fonction est appelée sous le nom additioner, alors qu'elle a été déclarée sous le nom additionner (avec deux « n »). JavaScript ne reconnaît pas ce nom mal orthographié et lève une erreur du type \"additioner is not defined\", car aucune fonction portant exactement ce nom n'existe.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la fonction additionner, avec son orthographe correcte, ne pose aucun problème.",
+        "b": "return a + b; est une instruction correcte et fonctionnerait parfaitement si la fonction était appelée avec le bon nom.",
+        "d": "L'accolade fermante est correctement placée."
+      },
+      "memory_tip": "Le nom utilisé pour appeler une fonction doit correspondre exactement, lettre pour lettre, à son nom de déclaration.",
+      "concept_tested": "erreur_nom_fonction_mal_orthographie"
+    },
+    {
+      "id_temp": "js-intro-fonctions-006",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque terme lié aux fonctions à sa définition simple.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Fonction", "right": "Bloc d'instructions regroupées sous un nom, réutilisable" },
+        { "left": "Paramètre", "right": "Nom de variable utilisé dans la définition de la fonction" },
+        { "left": "Argument", "right": "Valeur réelle transmise lors de l'appel de la fonction" },
+        { "left": "return", "right": "Mot-clé qui renvoie une valeur depuis la fonction" }
+      ],
+      "correct_answer_explanation": "Ces quatre notions forment le vocabulaire minimal pour comprendre et écrire des fonctions en JavaScript. Une fonction regroupe du code réutilisable. Un paramètre est le nom utilisé à l'intérieur de la fonction pour représenter une valeur qui variera à chaque appel. Un argument est la valeur concrète fournie à cet appel précis. return permet de récupérer un résultat calculé à l'intérieur de la fonction.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Fonction = la recette entière. Paramètre = le nom de l'ingrédient dans la recette. Argument = l'ingrédient réel utilisé. return = le plat obtenu à la fin.",
+      "concept_tested": "vocabulaire_fonctions_de_base"
+    },
+    {
+      "id_temp": "js-intro-fonctions-007",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "function multiplier(a, b) {\n  return a * b;\n}\n\nconsole.log(multiplier(4, 5));\nconsole.log(multiplier(2, 10));",
+      "choices": [
+        { "id": "a", "text": "9 puis 12", "is_correct": false },
+        { "id": "b", "text": "undefined puis undefined", "is_correct": false },
+        { "id": "c", "text": "20", "is_correct": false },
+        { "id": "d", "text": "20 puis 20", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La fonction multiplier renvoie le produit de ses deux paramètres. multiplier(4, 5) calcule 4 * 5, soit 20. multiplier(2, 10) calcule 2 * 10, qui vaut également 20. Chaque appel est totalement indépendant et utilise ses propres arguments, ce qui produit ici deux résultats identiques par coïncidence, mais issus de calculs différents.",
+      "wrong_answer_explanations": {
+        "a": "9 et 12 correspondraient à une addition (a + b), pas à une multiplication (a * b), qui est l'opération réellement utilisée dans cette fonction.",
+        "b": "La fonction contient bien return a * b;, donc elle renvoie effectivement un résultat calculé, jamais undefined dans ce cas.",
+        "c": "Les deux appels à console.log() s'exécutent chacun séparément et affichent chacun leur propre résultat ; le second appel ne disparaît pas."
+      },
+      "memory_tip": "Chaque appel de fonction est indépendant : il utilise uniquement les arguments qui lui sont passés à ce moment précis.",
+      "concept_tested": "appels_multiples_fonction_independants"
+    },
+    {
+      "id_temp": "js-intro-fonctions-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour déclarer une fonction qui calcule l'aire d'un rectangle, puis afficher le résultat.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "function calculerAire(largeur, hauteur) {" },
+        { "id": "b", "text": "  return largeur * hauteur;" },
+        { "id": "c", "text": "}" },
+        { "id": "d", "text": "console.log(calculerAire(5, 3));" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "On commence par déclarer la fonction avec ses deux paramètres, largeur et hauteur. À l'intérieur, on calcule et on renvoie leur produit avec return. On referme ensuite la fonction avec l'accolade. Ce n'est qu'après cette déclaration complète qu'on peut appeler la fonction avec des valeurs concrètes et afficher son résultat, ici 5 * 3 = 15.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Une fonction doit être entièrement déclarée (ouverte, corps, fermée) avant de pouvoir être appelée ailleurs dans le code.",
+      "concept_tested": "ordre_declaration_complete_puis_appel"
+    },
+    {
+      "id_temp": "js-intro-fonctions-009",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il si on appelle une fonction avec moins d'arguments qu'elle n'a de paramètres déclarés ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "JavaScript lève systématiquement une erreur bloquant l'exécution du programme.", "is_correct": false },
+        { "id": "b", "text": "La fonction refuse de s'exécuter et ne fait rien du tout.", "is_correct": false },
+        { "id": "c", "text": "Le ou les paramètres manquants prennent la valeur undefined, sans provoquer d'erreur.", "is_correct": true },
+        { "id": "d", "text": "Le paramètre manquant prend automatiquement la valeur 0.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JavaScript est tolérant sur le nombre d'arguments fournis à une fonction. Si un paramètre déclaré ne reçoit aucun argument correspondant lors de l'appel, il prend simplement la valeur undefined à l'intérieur de la fonction, sans provoquer d'erreur ni bloquer l'exécution. Cela peut cependant provoquer des résultats inattendus si le code suppose que ce paramètre contient toujours une valeur définie.",
+      "wrong_answer_explanations": {
+        "a": "Aucune erreur n'est levée dans ce cas précis ; JavaScript continue simplement l'exécution avec undefined pour le paramètre non fourni.",
+        "b": "La fonction s'exécute normalement, avec le paramètre manquant valant undefined ; elle ne refuse jamais de s'exécuter pour cette seule raison.",
+        "d": "Aucune valeur par défaut automatique comme 0 n'est appliquée, sauf si on l'a explicitement définie soi-même avec la syntaxe des paramètres par défaut."
+      },
+      "memory_tip": "Un paramètre sans argument correspondant devient simplement undefined, sans bloquer l'exécution de la fonction.",
+      "concept_tested": "argument_manquant_devient_undefined"
+    },
+    {
+      "id_temp": "js-intro-fonctions-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le mot-clé qui manque pour que cette fonction renvoie réellement son résultat, au lieu de renvoyer undefined.",
+      "code_snippet": "function estMajeur(age) {\n  ___ age >= 18;\n}\n\nconsole.log(estMajeur(20));",
+      "choices": [
+        { "id": "a", "text": "give", "is_correct": false },
+        { "id": "b", "text": "return", "is_correct": true },
+        { "id": "c", "text": "result", "is_correct": false },
+        { "id": "d", "text": "print", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans return, la fonction calcule bien l'expression age >= 18, mais ce résultat n'est jamais transmis à l'extérieur : la fonction renvoie undefined par défaut. Ajouter return devant transmet la valeur booléenne calculée (ici true, puisque 20 >= 18) à l'endroit où la fonction est appelée, permettant à console.log() de l'afficher correctement.",
+      "wrong_answer_explanations": {
+        "a": "give n'est pas un mot-clé JavaScript reconnu.",
+        "c": "result n'est pas non plus un mot-clé du langage ; ce n'est qu'un nom de variable possible, pas une instruction de retour.",
+        "d": "print n'existe pas comme mot-clé JavaScript pour renvoyer une valeur depuis une fonction ; console.log() sert à afficher, pas à retourner une valeur depuis une fonction."
+      },
+      "memory_tip": "Sans return, le calcul se fait mais se perd : la fonction renvoie undefined par défaut, peu importe ce qu'elle calcule à l'intérieur.",
+      "concept_tested": "oubli_return_fonction_debutant"
+    },
+    {
+      "id_temp": "js-intro-fonctions-011",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : une même fonction peut être appelée plusieurs fois de suite dans un programme, avec des arguments différents à chaque appel.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Une fonction déclarée une seule fois peut être appelée autant de fois que nécessaire dans le programme, avec des arguments différents à chaque appel. C'est précisément l'intérêt principal des fonctions : éviter de réécrire plusieurs fois le même code pour des valeurs différentes, en centralisant la logique une seule fois.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait l'un des principaux avantages des fonctions, qui est justement leur réutilisabilité avec des valeurs d'entrée différentes à chaque appel."
+      },
+      "memory_tip": "Une fonction n'est écrite qu'une fois, mais peut être appelée autant de fois que nécessaire, avec des valeurs différentes.",
+      "concept_tested": "reutilisabilite_fonction_appels_multiples"
+    },
+    {
+      "id_temp": "js-intro-fonctions-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "function saluer(prenom) {\n  console.log(`Bonjour ${prenom}`);\n  return prenom;\n}\n\nconst resultat = saluer(\"Malo\");\nconsole.log(resultat);",
+      "choices": [
+        { "id": "a", "text": "Bonjour Malo, puis undefined", "is_correct": false },
+        { "id": "b", "text": "Malo, puis Bonjour Malo", "is_correct": false },
+        { "id": "c", "text": "Bonjour Malo", "is_correct": false },
+        { "id": "d", "text": "Bonjour Malo, puis Malo", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'appel saluer(\"Malo\") exécute d'abord console.log(`Bonjour ${prenom}`), ce qui affiche \"Bonjour Malo\" immédiatement. Ensuite, la fonction renvoie prenom (\"Malo\") grâce à return, valeur qui est stockée dans resultat. Le second console.log(resultat) affiche donc ensuite \"Malo\" séparément. Les deux affichages se produisent bien, dans cet ordre précis.",
+      "wrong_answer_explanations": {
+        "a": "resultat contient bien la valeur \"Malo\", renvoyée explicitement par return prenom; ; ce n'est donc pas undefined.",
+        "b": "Le premier console.log() à l'intérieur de la fonction s'exécute avant le return, donc \"Bonjour Malo\" s'affiche en premier, pas en second.",
+        "c": "Le second console.log(resultat), en dehors de la fonction, s'exécute bien lui aussi et affiche une seconde ligne dans la console."
+      },
+      "memory_tip": "Les instructions à l'intérieur d'une fonction s'exécutent dans l'ordre où elles sont écrites, avant que la fonction ne renvoie sa valeur finale.",
+      "concept_tested": "ordre_execution_instructions_et_return"
+    },
+    {
+      "id_temp": "js-intro-fonctions-013",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quel est l'intérêt principal d'utiliser une fonction plutôt que de répéter le même code plusieurs fois ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Cela évite la duplication de code et centralise la logique en un seul endroit, plus facile à corriger ou modifier.", "is_correct": true },
+        { "id": "b", "text": "Cela rend le programme automatiquement plus rapide à exécuter.", "is_correct": false },
+        { "id": "c", "text": "Cela empêche totalement les erreurs de survenir dans le code.", "is_correct": false },
+        { "id": "d", "text": "Cela transforme automatiquement le code en HTML.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Écrire une fonction une seule fois puis l'appeler à chaque fois qu'on en a besoin évite de dupliquer le même bloc de code à plusieurs endroits. Si un bug est découvert ou qu'une amélioration doit être apportée, une seule modification dans la fonction suffit, au lieu de devoir corriger chaque copie répétée du code dans tout le programme.",
+      "wrong_answer_explanations": {
+        "b": "L'usage de fonctions n'accélère pas intrinsèquement l'exécution du programme ; son bénéfice principal est organisationnel et concerne la maintenabilité du code.",
+        "c": "Les fonctions n'empêchent pas les erreurs de logique ; elles facilitent seulement leur correction en centralisant le code concerné à un seul endroit.",
+        "d": "JavaScript et HTML restent deux langages distincts ; les fonctions JavaScript ne génèrent ni ne transforment automatiquement du HTML sans instruction explicite pour le faire."
+      },
+      "memory_tip": "Une fonction centralise la logique : une seule modification suffit, au lieu de corriger chaque copie du même code partout.",
+      "concept_tested": "interet_reutilisation_fonction_maintenabilite"
+    },
+    {
+      "id_temp": "js-intro-fonctions-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque appel de fonction à son résultat, en supposant function carre(x) { return x * x; }.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "carre(2)", "right": "4" },
+        { "left": "carre(5)", "right": "25" },
+        { "left": "carre(0)", "right": "0" },
+        { "left": "carre(10)", "right": "100" }
+      ],
+      "correct_answer_explanation": "La fonction carre renvoie le carré (x multiplié par lui-même) de la valeur passée en argument. carre(2) donne 2 * 2 = 4, carre(5) donne 5 * 5 = 25, carre(0) donne 0 * 0 = 0, et carre(10) donne 10 * 10 = 100. Chaque appel utilise la même logique de calcul, appliquée à un argument différent à chaque fois.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le carré d'un nombre, c'est ce nombre multiplié par lui-même. La même fonction s'applique de façon identique à chaque argument différent.",
+      "concept_tested": "calcul_resultats_appels_fonction_carre"
+    },
+    {
+      "id_temp": "js-intro-fonctions-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette fonction est censée vérifier si un nombre est pair, mais elle affiche toujours le même résultat, peu importe le nombre testé. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: function estPair(nombre) {\n2:   return nombre % 2 == 0;\n3: }\n4: \n5: console.log(estPair(4));\n6: console.log(estPair(7));",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Aucune erreur : le code fonctionne correctement et affiche deux résultats différents.", "is_correct": true },
+        { "id": "d", "text": "Ligne 6", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ce code ne contient en réalité aucune erreur. La fonction estPair utilise l'opérateur modulo % pour vérifier le reste de la division par 2 : si ce reste vaut 0, le nombre est pair. estPair(4) renvoie true (4 % 2 vaut 0), tandis que estPair(7) renvoie false (7 % 2 vaut 1). Les deux appels affichent donc bien des résultats différents, correctement calculés selon la logique de la fonction.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la fonction est syntaxiquement et logiquement correcte.",
+        "b": "L'utilisation de l'opérateur modulo % et de la comparaison == 0 est appropriée pour tester la parité d'un nombre.",
+        "d": "L'appel estPair(7) est correctement écrit et produit bien le résultat attendu (false), différent de celui de estPair(4)."
+      },
+      "memory_tip": "L'opérateur modulo % donne le reste d'une division. Un reste de 0 après division par 2 signifie que le nombre est pair.",
+      "concept_tested": "verification_absence_bug_fonction_parite"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Fonction",
+      "short_definition": "Bloc d'instructions regroupées sous un nom, réutilisable à volonté par un simple appel.",
+      "concrete_example": "function saluer() { console.log(\"Bonjour\"); } peut être appelée plusieurs fois avec saluer()."
+    },
+    {
+      "term": "Appel de fonction",
+      "short_definition": "Action de déclencher l'exécution d'une fonction en écrivant son nom suivi de parenthèses.",
+      "concrete_example": "saluer(); exécute le contenu de la fonction saluer précédemment déclarée."
+    },
+    {
+      "term": "Paramètre",
+      "short_definition": "Nom de variable utilisé dans la définition d'une fonction, entre ses parenthèses.",
+      "concrete_example": "Dans function additionner(a, b), a et b sont des paramètres."
+    },
+    {
+      "term": "Argument",
+      "short_definition": "Valeur concrète transmise à une fonction au moment de son appel.",
+      "concrete_example": "Dans additionner(2, 3), 2 et 3 sont les arguments transmis."
+    },
+    {
+      "term": "return",
+      "short_definition": "Mot-clé qui renvoie une valeur calculée depuis l'intérieur d'une fonction.",
+      "concrete_example": "return a + b; transmet le résultat de l'addition à l'endroit où la fonction est appelée."
+    },
+    {
+      "term": "undefined",
+      "short_definition": "Valeur par défaut renvoyée par une fonction qui ne contient aucun return explicite.",
+      "concrete_example": "Une fonction sans return renvoie toujours undefined, même si elle effectue un calcul interne."
+    },
+    {
+      "term": "Opérateur modulo (%)",
+      "short_definition": "Opérateur qui renvoie le reste d'une division entre deux nombres.",
+      "concrete_example": "7 % 2 vaut 1, car 7 divisé par 2 laisse un reste de 1."
+    }
+  ]
+}

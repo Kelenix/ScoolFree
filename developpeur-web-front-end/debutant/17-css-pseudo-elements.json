@@ -1,0 +1,367 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "CSS — Pseudo-éléments",
+  "lesson": {
+    "title": "Ajouter du contenu généré par CSS",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un pseudo-élément cible une partie spécifique d'un élément, ou insère du contenu généré, sans avoir besoin d'ajouter une balise HTML supplémentaire. Il s'écrit avec deux deux-points, comme ::before ou ::after."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "::before insère du contenu juste avant le contenu réel d'un élément, ::after l'insère juste après. Dans les deux cas, la propriété content est obligatoire pour que quelque chose s'affiche réellement, même si sa valeur est une chaîne vide \"\"."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "::before et ::after fonctionnent comme des autocollants ajoutés juste avant ou juste après un objet, sans modifier l'objet original lui-même. Ils sont purement décoratifs et n'existent que visuellement, jamais dans le code HTML réel de la page."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Ces pseudo-éléments sont très utilisés pour des décorations purement visuelles : une puce personnalisée, une icône décorative, un guillemet stylisé, ou une petite forme géométrique, sans polluer le HTML avec des balises supplémentaires qui n'auraient aucun sens sémantique."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-pseudo-elements-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle propriété est absolument obligatoire pour qu'un pseudo-élément ::before affiche réellement quelque chose ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "display", "is_correct": false },
+        { "id": "b", "text": "position", "is_correct": false },
+        { "id": "c", "text": "content", "is_correct": true },
+        { "id": "d", "text": "color", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans la propriété content, un pseudo-élément ::before ou ::after ne s'affiche tout simplement pas, même si d'autres propriétés comme background-color ou width sont définies. content peut contenir du texte entre guillemets, une chaîne vide \"\" (souvent utilisée uniquement pour des décorations visuelles sans texte), ou même une image via url().",
+      "wrong_answer_explanations": {
+        "a": "display peut modifier le comportement d'affichage du pseudo-élément, mais sans content, il n'existe simplement pas, peu importe la valeur de display.",
+        "b": "position permet de positionner le pseudo-élément une fois qu'il existe, mais ne suffit pas à le faire apparaître sans content.",
+        "d": "color définit la couleur du texte du pseudo-élément, mais n'a aucun effet si celui-ci n'existe pas faute de propriété content."
+      },
+      "memory_tip": "Sans content, ::before et ::after restent invisibles, peu importe les autres styles appliqués.",
+      "concept_tested": "necessite_propriete_content"
+    },
+    {
+      "id_temp": "css-pseudo-elements-002",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le pseudo-élément qui insère du contenu juste après le contenu réel d'un élément.",
+      "code_snippet": ".carte___ {\n  content: \" ★\";\n}",
+      "choices": [
+        { "id": "a", "text": "::before", "is_correct": false },
+        { "id": "b", "text": "::after", "is_correct": true },
+        { "id": "c", "text": ":hover", "is_correct": false },
+        { "id": "d", "text": "::first-line", "is_correct": false }
+      ],
+      "correct_answer_explanation": "::after insère du contenu généré juste après le contenu réel de l'élément ciblé. Ici, cela ajouterait une étoile après le texte existant de .carte, par exemple pour signaler un élément mis en favori, sans avoir besoin d'ajouter cette étoile directement dans le HTML.",
+      "wrong_answer_explanations": {
+        "a": "::before insérerait ce contenu avant le texte existant, pas après, ce qui donnerait un résultat visuel différent de celui recherché ici.",
+        "c": ":hover est une pseudo-classe qui réagit à un état (le survol de la souris), pas un pseudo-élément qui insère du contenu.",
+        "d": "::first-line cible la première ligne visuelle du texte existant pour la styliser, mais n'insère aucun contenu supplémentaire."
+      },
+      "memory_tip": "::before = avant le contenu existant. ::after = après le contenu existant.",
+      "concept_tested": "pseudo_element_after"
+    },
+    {
+      "id_temp": "css-pseudo-elements-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : le contenu inséré par ::before ou ::after apparaît visuellement dans le navigateur mais n'existe jamais dans le code source HTML de la page.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. ::before et ::after génèrent du contenu purement visuel, géré entièrement par le CSS, sans jamais modifier ni ajouter de balise dans le HTML réel. Ce contenu n'est ni sélectionnable pour un copier-coller classique dans certains navigateurs, ni lu de la même façon par tous les lecteurs d'écran, ce qui en fait un choix approprié uniquement pour du contenu purement décoratif, jamais pour de l'information essentielle.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la nature purement visuelle et générée de ces pseudo-éléments, qui n'ont aucune existence réelle dans la structure HTML du document."
+      },
+      "memory_tip": "::before et ::after sont du contenu généré par le CSS, invisible dans le code source HTML, réservé au purement décoratif.",
+      "concept_tested": "contenu_genere_absent_du_html_source"
+    },
+    {
+      "id_temp": "css-pseudo-elements-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette décoration ne s'affiche jamais, malgré une déclaration qui semble correcte. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: .titre::before {\n2:   color: gold;\n3:   font-size: 20px;\n4: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1 : il manque la propriété content, indispensable pour afficher quoi que ce soit.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Aucune erreur, ce code devrait fonctionner normalement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le bloc de règles pour .titre::before ne contient aucune déclaration content. Sans elle, le pseudo-élément n'existe tout simplement pas visuellement, peu importe les autres propriétés déclarées comme color ou font-size, qui restent alors sans effet puisqu'il n'y a rien à styliser. Il faudrait ajouter, par exemple, content: \"★\"; pour que quelque chose s'affiche réellement.",
+      "wrong_answer_explanations": {
+        "b": "color: gold; est syntaxiquement correct, mais reste sans effet tant que le pseudo-élément lui-même n'existe pas faute de content.",
+        "c": "font-size: 20px; est également correct, mais tout aussi inutile sans la propriété content pour faire exister le pseudo-élément.",
+        "d": "Ce code contient bien une erreur d'omission critique : sans content, aucun ::before ou ::after ne peut s'afficher, quelles que soient les autres propriétés déclarées."
+      },
+      "memory_tip": "Toujours vérifier en premier la présence de content quand un ::before ou ::after ne s'affiche pas comme prévu.",
+      "concept_tested": "oubli_content_pseudo_element_invisible"
+    },
+    {
+      "id_temp": "css-pseudo-elements-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque pseudo-élément à sa cible.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "::before", "right": "Contenu inséré juste avant le contenu réel de l'élément" },
+        { "left": "::after", "right": "Contenu inséré juste après le contenu réel de l'élément" },
+        { "left": "::first-line", "right": "La première ligne visuelle du texte de l'élément" },
+        { "left": "::first-letter", "right": "La première lettre du texte de l'élément" }
+      ],
+      "correct_answer_explanation": "Ces quatre pseudo-éléments permettent de cibler des parties précises d'un contenu sans avoir besoin de balises HTML supplémentaires. ::before et ::after génèrent du contenu additionnel. ::first-line et ::first-letter, eux, ne génèrent rien de nouveau mais permettent de styliser différemment une portion précise du texte existant, comme une lettrine en début de paragraphe.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "::before/::after ajoutent du contenu. ::first-line/::first-letter stylisent une portion du texte déjà existant.",
+      "concept_tested": "correspondance_pseudo_elements_cibles"
+    },
+    {
+      "id_temp": "css-pseudo-elements-006",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec ce CSS et ce HTML, que va afficher le navigateur ?",
+      "code_snippet": "/* CSS */\n.produit::after {\n  content: \" (nouveau)\";\n  color: red;\n}\n\n<!-- HTML -->\n<span class=\"produit\">Casque audio</span>",
+      "choices": [
+        { "id": "a", "text": "Casque audio (nouveau), avec \" (nouveau)\" affiché en rouge.", "is_correct": true },
+        { "id": "b", "text": "(nouveau) Casque audio, avec le texte ajouté avant.", "is_correct": false },
+        { "id": "c", "text": "Casque audio uniquement, sans aucun ajout visible.", "is_correct": false },
+        { "id": "d", "text": "(nouveau) uniquement, remplaçant le texte original.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "::after insère le contenu défini (\" (nouveau)\") juste après le texte réel de l'élément .produit, ici \"Casque audio\". Le résultat visuel est donc \"Casque audio (nouveau)\", avec la partie ajoutée affichée en rouge selon la déclaration color: red;, tandis que \"Casque audio\" garde sa couleur par défaut, non affectée par ce style qui ne cible que le pseudo-élément.",
+      "wrong_answer_explanations": {
+        "b": "::after insère le contenu après le texte existant, pas avant ; ce résultat correspondrait plutôt à l'utilisation de ::before.",
+        "c": "Le pseudo-élément ::after possède bien une propriété content définie, donc il s'affiche normalement, en plus du texte original.",
+        "d": "::after ajoute du contenu supplémentaire, il ne remplace jamais le contenu réel existant de l'élément ciblé."
+      },
+      "memory_tip": "::after ajoute, il ne remplace jamais le contenu original ; le texte original reste toujours affiché en plus.",
+      "concept_tested": "rendu_after_ajout_apres_contenu"
+    },
+    {
+      "id_temp": "css-pseudo-elements-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi utilise-t-on souvent content: \"\"; (une chaîne vide) avec ::before ou ::after, plutôt qu'un texte visible ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une chaîne vide provoque toujours une erreur en CSS, il faut l'éviter absolument.", "is_correct": false },
+        { "id": "b", "text": "Cela supprime automatiquement l'élément ciblé de la page.", "is_correct": false },
+        { "id": "c", "text": "Cela transforme le pseudo-élément en pseudo-classe.", "is_correct": false },
+        { "id": "d", "text": "Pour créer un élément purement visuel et décoratif (comme une forme géométrique via background ou border), sans afficher de texte réel.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "content: \"\"; crée un pseudo-élément vide de texte, mais qui existe bel et bien visuellement dès lors qu'on lui applique d'autres propriétés comme width, height, background-color ou border. C'est une technique très courante pour créer de petites formes décoratives (triangles, puces personnalisées, séparateurs visuels) sans avoir besoin d'afficher le moindre caractère de texte.",
+      "wrong_answer_explanations": {
+        "a": "Une chaîne vide est une valeur parfaitement valide pour content ; elle ne provoque aucune erreur, c'est même un usage très répandu et volontaire.",
+        "b": "content: \"\"; ne supprime jamais l'élément réel ; il concerne uniquement le pseudo-élément généré, qui reste distinct de l'élément ciblé lui-même.",
+        "c": "Un pseudo-élément reste un pseudo-élément, peu importe la valeur de sa propriété content ; il ne se transforme jamais en pseudo-classe, qui est un concept totalement différent."
+      },
+      "memory_tip": "content: \"\" crée un pseudo-élément vide de texte mais visuellement stylisable, idéal pour des formes ou décorations pures.",
+      "concept_tested": "usage_content_vide_decoration_pure"
+    },
+    {
+      "id_temp": "css-pseudo-elements-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces déclarations dans l'ordre pour créer une puce personnalisée en forme d'étoile avant chaque élément de liste.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "li { list-style: none; }" },
+        { "id": "b", "text": "li::before {" },
+        { "id": "c", "text": "  content: \"★ \";" },
+        { "id": "d", "text": "  color: gold;" },
+        { "id": "e", "text": "}" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "On commence par retirer la puce par défaut du navigateur avec list-style: none;, pour éviter d'avoir deux puces superposées. On cible ensuite ::before sur chaque <li> pour insérer une nouvelle puce personnalisée, ici une étoile via content. On peut ensuite styliser cette puce personnalisée indépendamment, par exemple avec une couleur dorée, sans affecter le reste du texte de l'élément de liste.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Retire d'abord la puce native (list-style: none), puis crée ta propre puce personnalisée avec ::before.",
+      "concept_tested": "construction_puce_personnalisee_before"
+    },
+    {
+      "id_temp": "css-pseudo-elements-009",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le pseudo-élément qui permet de styliser uniquement la première lettre d'un paragraphe, comme une lettrine.",
+      "code_snippet": "p___ {\n  font-size: 40px;\n  font-weight: bold;\n}",
+      "choices": [
+        { "id": "a", "text": "::first-child", "is_correct": false },
+        { "id": "b", "text": "::before", "is_correct": false },
+        { "id": "c", "text": "::first-letter", "is_correct": true },
+        { "id": "d", "text": ":first", "is_correct": false }
+      ],
+      "correct_answer_explanation": "::first-letter cible spécifiquement la première lettre du texte d'un élément, permettant de lui appliquer un style distinct, comme une taille plus grande ou un poids différent, technique classique pour créer une lettrine décorative en début de paragraphe.",
+      "wrong_answer_explanations": {
+        "a": "::first-child est une pseudo-classe qui cible le premier élément enfant parmi une fratrie d'éléments, sans rapport avec une lettre précise à l'intérieur d'un texte.",
+        "b": "::before insérerait un nouveau contenu avant le texte, il ne stylise pas une lettre déjà existante du texte réel.",
+        "d": ":first n'est pas un sélecteur CSS standard reconnu pour cet usage."
+      },
+      "memory_tip": "::first-letter stylise la première lettre du texte existant, sans en ajouter de nouvelle.",
+      "concept_tested": "pseudo_element_first_letter"
+    },
+    {
+      "id_temp": "css-pseudo-elements-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : un pseudo-élément comme ::before nécessite généralement que la propriété display de l'élément parent ne soit pas display: none, sinon rien n'apparaît, y compris le contenu généré.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Un pseudo-élément est toujours rattaché à un élément réel du DOM ; si cet élément parent est complètement masqué avec display: none, aucun de ses enfants ni pseudo-éléments ne peut s'afficher, puisque l'élément entier est retiré du rendu visuel de la page. Le pseudo-élément dépend donc entièrement de la visibilité de son élément hôte.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la dépendance totale d'un pseudo-élément envers la visibilité de son élément parent réel ; sans cet élément visible, le pseudo-élément ne peut exister visuellement."
+      },
+      "memory_tip": "Un pseudo-élément reste toujours dépendant de la visibilité de son élément hôte réel ; display: none sur le parent masque tout, y compris les pseudo-éléments.",
+      "concept_tested": "dependance_pseudo_element_display_parent"
+    },
+    {
+      "id_temp": "css-pseudo-elements-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la principale différence entre une pseudo-classe (comme :hover) et un pseudo-élément (comme ::before) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une pseudo-classe s'écrit toujours avec deux deux-points, un pseudo-élément avec un seul.", "is_correct": false },
+        { "id": "b", "text": "Une pseudo-classe cible un état particulier d'un élément existant, un pseudo-élément cible ou génère une partie spécifique du contenu.", "is_correct": true },
+        { "id": "c", "text": "Un pseudo-élément ne peut jamais recevoir de couleur.", "is_correct": false },
+        { "id": "d", "text": "Il n'existe aucune différence réelle, ce sont deux noms pour le même concept.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une pseudo-classe comme :hover ou :focus décrit un état particulier que peut prendre un élément déjà existant (survolé, actif, en focus...). Un pseudo-élément comme ::before, ::after ou ::first-letter cible ou génère une partie spécifique du contenu de cet élément, sans rapport avec un état d'interaction. La convention moderne utilise un seul deux-points pour les pseudo-classes et deux deux-points pour les pseudo-éléments, bien qu'un seul deux-points reste toléré par certains navigateurs pour compatibilité historique.",
+      "wrong_answer_explanations": {
+        "a": "C'est l'inverse de la convention moderne : les pseudo-classes utilisent un seul deux-points (:hover), les pseudo-éléments en utilisent deux (::before).",
+        "c": "Un pseudo-élément peut recevoir n'importe quelle propriété CSS applicable, y compris une couleur, une fois qu'il existe grâce à content.",
+        "d": "Ces deux concepts sont bien distincts, avec des rôles différents : décrire un état contre générer ou cibler une partie de contenu."
+      },
+      "memory_tip": "Pseudo-classe = un état (:hover). Pseudo-élément = une partie de contenu (::before). Deux points pour un pseudo-élément moderne.",
+      "concept_tested": "difference_pseudo_classe_vs_pseudo_element"
+    },
+    {
+      "id_temp": "css-pseudo-elements-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce CSS, quel élément visuel apparaît devant chaque lien externe ?",
+      "code_snippet": "a[href^=\"http\"]::after {\n  content: \" ↗\";\n}",
+      "choices": [
+        { "id": "a", "text": "Tous les liens de la page, peu importe leur adresse, affichent cette flèche.", "is_correct": false },
+        { "id": "b", "text": "La flèche remplace complètement le texte du lien.", "is_correct": false },
+        { "id": "c", "text": "Rien ne s'affiche, car les sélecteurs d'attribut ne peuvent pas être combinés avec ::after.", "is_correct": false },
+        { "id": "d", "text": "Une petite flèche diagonale s'affiche juste après le texte de chaque lien dont l'attribut href commence par \"http\".", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le sélecteur a[href^=\"http\"] cible uniquement les liens dont l'attribut href commence par \"http\" (souvent utilisé pour repérer les liens externes, par opposition aux liens relatifs internes au site). ::after ajoute ensuite une flèche diagonale juste après le texte de ces liens spécifiques, une technique courante pour signaler visuellement qu'un lien mène vers un site externe.",
+      "wrong_answer_explanations": {
+        "a": "Seuls les liens correspondant précisément au sélecteur d'attribut (href commençant par \"http\") sont concernés, pas l'ensemble de tous les liens de la page.",
+        "b": "::after ajoute du contenu après le texte existant, il ne remplace jamais ce texte original.",
+        "c": "Les sélecteurs d'attribut se combinent parfaitement avec les pseudo-éléments comme ::after ; cette combinaison est une pratique CSS tout à fait valide et courante."
+      },
+      "memory_tip": "Un sélecteur d'attribut peut être combiné avec un pseudo-élément pour cibler précisément certains liens et leur ajouter une décoration.",
+      "concept_tested": "combinaison_selecteur_attribut_et_after"
+    },
+    {
+      "id_temp": "css-pseudo-elements-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il déconseillé de placer une information essentielle et unique (comme un numéro de téléphone important) uniquement dans le content d'un ::before ou ::after ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que content ne peut techniquement pas contenir de chiffres.", "is_correct": false },
+        { "id": "b", "text": "Parce que ce contenu n'existe pas réellement dans le HTML, ce qui pose des problèmes d'accessibilité, de sélection de texte et d'indexation par les moteurs de recherche.", "is_correct": true },
+        { "id": "c", "text": "Parce que cela ralentit fortement le chargement de la page.", "is_correct": false },
+        { "id": "d", "text": "Parce que ::before et ::after sont des fonctionnalités expérimentales non supportées par les navigateurs modernes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le contenu généré par CSS reste purement visuel et n'existe pas dans la structure réelle du document HTML. Cela signifie qu'un lecteur d'écran peut ne pas l'annoncer de la même façon qu'un texte réel, qu'un utilisateur ne peut généralement pas le sélectionner facilement pour le copier, et qu'un moteur de recherche ne l'indexe pas comme du contenu textuel classique de la page. Toute information essentielle doit donc rester dans le HTML réel, réservant ::before et ::after au purement décoratif.",
+      "wrong_answer_explanations": {
+        "a": "content peut parfaitement contenir des chiffres, des lettres, ou presque n'importe quel caractère entre guillemets ; ce n'est pas une limitation technique.",
+        "c": "L'impact sur la performance de chargement d'un simple contenu généré par CSS est totalement négligeable ; ce n'est pas la raison de cette recommandation.",
+        "d": "::before et ::after sont des fonctionnalités CSS matures et largement supportées depuis longtemps par tous les navigateurs modernes, pas des fonctionnalités expérimentales."
+      },
+      "memory_tip": "Contenu essentiel → toujours dans le HTML réel. Contenu purement décoratif → peut aller dans ::before/::after.",
+      "concept_tested": "risque_information_essentielle_dans_pseudo_element"
+    },
+    {
+      "id_temp": "css-pseudo-elements-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque usage courant à la technique CSS correspondante.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Icône décorative avant un titre de section", "right": "::before avec content et une image ou un caractère" },
+        { "left": "Petit triangle décoratif façon infobulle", "right": "::after avec content: \"\" et des bordures transparentes" },
+        { "left": "Lettrine en début d'article", "right": "::first-letter avec un font-size agrandi" },
+        { "left": "Marquer visuellement les liens externes", "right": "::after combiné à un sélecteur d'attribut sur href" }
+      ],
+      "correct_answer_explanation": "Ces quatre techniques illustrent des usages très concrets des pseudo-éléments en développement front-end. Elles permettent d'enrichir visuellement une interface sans surcharger le HTML de balises purement décoratives, en gardant le code source HTML centré sur le contenu réellement significatif, et en laissant le CSS gérer l'aspect purement esthétique.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Les pseudo-éléments permettent d'enrichir visuellement une page sans ajouter de balises HTML superflues et purement décoratives.",
+      "concept_tested": "usages_pratiques_pseudo_elements"
+    },
+    {
+      "id_temp": "css-pseudo-elements-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Le triangle décoratif censé apparaître après la bulle de dialogue ne s'affiche jamais. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: .bulle {\n2:   position: relative;\n3:   background-color: white;\n4: }\n5: .bulle:after {\n6:   width: 0;\n7:   height: 0;\n8:   border: 10px solid transparent;\n9: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 5 : il manque la déclaration content, indispensable pour faire exister le pseudo-élément.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 6", "is_correct": false },
+        { "id": "d", "text": "Ligne 8", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le bloc de règles pour .bulle:after (équivalent à .bulle::after) ne contient aucune déclaration content. Même avec width, height et border correctement définis, le pseudo-élément n'existe pas visuellement sans cette propriété obligatoire. Il faudrait ajouter content: \"\"; pour que le triangle, construit uniquement à partir de bordures transparentes et colorées, devienne enfin visible.",
+      "wrong_answer_explanations": {
+        "b": "position: relative; sur .bulle est correct et nécessaire pour positionner ensuite le triangle avec précision par rapport à la bulle.",
+        "c": "width: 0; height: 0; est la technique standard pour créer une forme géométrique uniquement à partir des bordures, ce n'est pas une erreur.",
+        "d": "border: 10px solid transparent; est également correct dans cette technique de création de triangle par bordures ; le problème reste l'absence de content."
+      },
+      "memory_tip": "Même avec width, height et border bien définis, un pseudo-élément reste invisible sans la propriété content.",
+      "concept_tested": "oubli_content_triangle_bordures"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Pseudo-élément",
+      "short_definition": "Sélecteur CSS qui cible ou génère une partie spécifique du contenu d'un élément, sans balise HTML supplémentaire.",
+      "concrete_example": "::before et ::after génèrent du contenu visuel non présent dans le HTML."
+    },
+    {
+      "term": "content",
+      "short_definition": "Propriété obligatoire pour qu'un pseudo-élément ::before ou ::after affiche quelque chose.",
+      "concrete_example": "content: \"★\"; affiche une étoile générée par le pseudo-élément."
+    },
+    {
+      "term": "::before",
+      "short_definition": "Pseudo-élément qui insère du contenu généré juste avant le contenu réel d'un élément.",
+      "concrete_example": ".titre::before { content: \"» \"; } ajoute un chevron avant chaque titre."
+    },
+    {
+      "term": "::after",
+      "short_definition": "Pseudo-élément qui insère du contenu généré juste après le contenu réel d'un élément.",
+      "concrete_example": ".produit::after { content: \" (nouveau)\"; } ajoute un texte après le contenu du produit."
+    },
+    {
+      "term": "::first-letter",
+      "short_definition": "Pseudo-élément qui cible la première lettre du texte réel d'un élément, pour la styliser différemment.",
+      "concrete_example": "p::first-letter { font-size: 40px; } agrandit uniquement la première lettre d'un paragraphe."
+    },
+    {
+      "term": "Pseudo-classe",
+      "short_definition": "Sélecteur CSS qui cible un état particulier d'un élément existant, comme :hover ou :focus.",
+      "concrete_example": "a:hover applique un style uniquement quand le lien est survolé par la souris."
+    },
+    {
+      "term": "Contenu généré",
+      "short_definition": "Contenu créé entièrement par CSS via content, invisible dans le code source HTML réel de la page.",
+      "concrete_example": "Une puce personnalisée créée avec ::before n'apparaît jamais dans le HTML source de la page."
+    }
+  ]
+}

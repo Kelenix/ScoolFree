@@ -1,0 +1,355 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "debutant",
+  "module": "SQL — Insertion, mise à jour, suppression",
+  "lesson": {
+    "title": "Modifier les données d'une base avec SQL",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Au-delà de la lecture avec SELECT, SQL permet aussi de modifier les données : INSERT ajoute une nouvelle ligne dans une table, UPDATE modifie une ou plusieurs lignes existantes, et DELETE supprime des lignes existantes."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "UPDATE et DELETE utilisent presque toujours une clause WHERE pour cibler précisément les lignes concernées : sans elle, ces instructions s'appliqueraient à absolument toutes les lignes de la table, souvent avec des conséquences désastreuses et irréversibles."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "INSERT, UPDATE et DELETE fonctionnent comme les trois actions possibles sur une fiche dans un classeur papier : ajouter une nouvelle fiche (INSERT), corriger une information sur une fiche existante (UPDATE), ou retirer définitivement une fiche du classeur (DELETE)."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Ces trois instructions, avec SELECT, forment ce qu'on appelle les opérations CRUD (Create, Read, Update, Delete), les quatre actions de base que presque toute application back-end effectue sur ses données."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "sql-cud-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que fait cette instruction SQL : INSERT INTO utilisateurs (nom, email) VALUES ('Robin', 'robin@exemple.com'); ?",
+      "code_snippet": "INSERT INTO utilisateurs (nom, email) VALUES ('Robin', 'robin@exemple.com');",
+      "choices": [
+        { "id": "a", "text": "Elle ajoute une nouvelle ligne à la table utilisateurs, avec 'Robin' comme nom et 'robin@exemple.com' comme email.", "is_correct": true },
+        { "id": "b", "text": "Elle modifie le nom et l'email d'un utilisateur déjà existant.", "is_correct": false },
+        { "id": "c", "text": "Elle supprime tous les utilisateurs nommés Robin de la table.", "is_correct": false },
+        { "id": "d", "text": "Elle crée une nouvelle colonne nom et une nouvelle colonne email dans la table.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "INSERT INTO table (colonnes) VALUES (valeurs) ajoute une toute nouvelle ligne à la table indiquée, en assignant les valeurs précisées aux colonnes correspondantes, dans le même ordre. Ici, une nouvelle ligne est créée dans la table utilisateurs, avec 'Robin' assigné à la colonne nom et 'robin@exemple.com' assigné à la colonne email, laissant les autres colonnes éventuelles (comme un id auto-généré) être remplies automatiquement ou rester vides selon la configuration de la table.",
+      "wrong_answer_explanations": {
+        "b": "INSERT crée toujours une toute nouvelle ligne ; il ne modifie jamais une ligne déjà existante, contrairement à UPDATE qui sert précisément à cela.",
+        "c": "INSERT ajoute des données, il n'en supprime jamais ; la suppression se ferait avec l'instruction DELETE, une opération totalement distincte.",
+        "d": "INSERT ajoute une ligne de données dans des colonnes déjà existantes ; il ne crée jamais de nouvelles colonnes, cela relèverait d'une instruction de modification de structure comme ALTER TABLE."
+      },
+      "memory_tip": "INSERT INTO table (colonnes) VALUES (valeurs) crée toujours une toute nouvelle ligne, jamais une modification d'une ligne existante.",
+      "concept_tested": "syntaxe_insert_into"
+    },
+    {
+      "id_temp": "sql-cud-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : exécuter une instruction UPDATE sans clause WHERE modifie la colonne concernée pour absolument toutes les lignes de la table ciblée.",
+      "code_snippet": "UPDATE utilisateurs SET statut = 'inactif';",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie, et c'est l'une des erreurs les plus dangereuses et fréquentes en SQL. Sans clause WHERE pour restreindre les lignes concernées, UPDATE utilisateurs SET statut = 'inactif'; applique ce changement à absolument toutes les lignes de la table utilisateurs, remplaçant leur statut existant par 'inactif', même pour des utilisateurs qui ne devaient pas être concernés par ce changement. C'est pour cette raison qu'il est essentiel de toujours vérifier la clause WHERE (voire de tester d'abord avec un SELECT équivalent) avant d'exécuter un UPDATE en production.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse sous-estimerait un danger réel et bien documenté de SQL : sans clause WHERE, UPDATE s'applique bien à l'intégralité des lignes de la table ciblée, sans aucune exception."
+      },
+      "memory_tip": "Un UPDATE sans clause WHERE modifie absolument toutes les lignes de la table, un piège classique et dangereux.",
+      "concept_tested": "danger_update_sans_where"
+    },
+    {
+      "id_temp": "sql-cud-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète l'instruction SQL permettant de modifier le prix du produit ayant l'id 3.",
+      "code_snippet": "___ produits SET prix = 30 WHERE id = 3;",
+      "choices": [
+        { "id": "a", "text": "UPDATE", "is_correct": true },
+        { "id": "b", "text": "INSERT", "is_correct": false },
+        { "id": "c", "text": "DELETE", "is_correct": false },
+        { "id": "d", "text": "SELECT", "is_correct": false }
+      ],
+      "correct_answer_explanation": "UPDATE table SET colonne = nouvelle_valeur WHERE condition; modifie la valeur d'une ou plusieurs colonnes pour les lignes existantes qui respectent la condition précisée dans WHERE. Ici, UPDATE produits SET prix = 30 WHERE id = 3; ne modifie que la ligne dont l'id vaut 3, en lui assignant un nouveau prix de 30, laissant toutes les autres lignes de la table produits totalement inchangées.",
+      "wrong_answer_explanations": {
+        "b": "INSERT crée une toute nouvelle ligne ; il ne peut pas modifier la valeur d'une colonne pour une ligne déjà existante identifiée par son id.",
+        "c": "DELETE supprime une ligne entière ; il ne modifie jamais la valeur d'une colonne sur une ligne qui doit continuer d'exister.",
+        "d": "SELECT lit et renvoie des données, mais ne modifie jamais leur valeur dans la base de données."
+      },
+      "memory_tip": "UPDATE table SET colonne = valeur WHERE condition; modifie une colonne précise sur les lignes ciblées, sans en créer ni supprimer.",
+      "concept_tested": "syntaxe_update_set_where"
+    },
+    {
+      "id_temp": "sql-cud-004",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Avec cette table 'produits', quel est l'état de la table après l'exécution de cette instruction ?",
+      "code_snippet": "Table produits (avant) :\nid | nom     | prix\n1  | Clavier | 25\n2  | Souris  | 15\n\nDELETE FROM produits WHERE prix < 20;",
+      "choices": [
+        { "id": "a", "text": "La colonne prix est supprimée de la table, mais les lignes restent intactes.", "is_correct": false },
+        { "id": "b", "text": "La table est entièrement vide, toutes les lignes ayant été supprimées.", "is_correct": false },
+        { "id": "c", "text": "La table reste inchangée, car DELETE ne peut pas être combiné avec une clause WHERE.", "is_correct": false },
+        { "id": "d", "text": "La table ne contient plus que la ligne Clavier (id 1) ; la ligne Souris (id 2) a été supprimée car son prix (15) est inférieur à 20.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "DELETE FROM table WHERE condition; supprime uniquement les lignes qui respectent la condition précisée, laissant les autres lignes totalement intactes. Ici, seule la ligne Souris (prix 15, inférieur à 20) est supprimée ; la ligne Clavier (prix 25, non inférieur à 20) reste présente dans la table après l'exécution de cette instruction.",
+      "wrong_answer_explanations": {
+        "a": "DELETE supprime des lignes entières d'une table, jamais une colonne précise ; la suppression d'une colonne relèverait d'une instruction de modification de structure comme ALTER TABLE.",
+        "b": "DELETE avec une clause WHERE ne supprime que les lignes respectant la condition précisée, pas l'intégralité de la table ; pour vider complètement une table, il faudrait omettre WHERE, ce qui n'est pas le cas ici.",
+        "c": "DELETE se combine très fréquemment avec une clause WHERE, précisément pour cibler les lignes à supprimer sans affecter les autres."
+      },
+      "memory_tip": "DELETE FROM table WHERE condition; ne supprime que les lignes respectant la condition, laissant les autres intactes.",
+      "concept_tested": "delete_avec_where_cible"
+    },
+    {
+      "id_temp": "sql-cud-005",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque instruction SQL à son effet sur les données d'une table.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "INSERT INTO", "right": "Ajoute une nouvelle ligne à une table" },
+        { "left": "UPDATE ... SET", "right": "Modifie la valeur d'une ou plusieurs colonnes sur des lignes existantes" },
+        { "left": "DELETE FROM", "right": "Supprime une ou plusieurs lignes existantes d'une table" },
+        { "left": "SELECT", "right": "Lit des données sans jamais les modifier" }
+      ],
+      "correct_answer_explanation": "Ces quatre instructions forment les opérations CRUD de base (Create, Read, Update, Delete) réalisées sur les données d'une base relationnelle. INSERT crée de nouvelles lignes. SELECT lit des données existantes sans les altérer. UPDATE modifie des valeurs sur des lignes déjà présentes. Et DELETE retire des lignes entières de la table. Une application back-end typique combine ces quatre opérations pour gérer l'ensemble du cycle de vie de ses données.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "INSERT crée, SELECT lit, UPDATE modifie, DELETE supprime : les quatre opérations CRUD de base.",
+      "concept_tested": "correspondance_instructions_crud"
+    },
+    {
+      "id_temp": "sql-cud-006",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi est-il fortement recommandé de tester la clause WHERE d'un UPDATE ou d'un DELETE avec un SELECT équivalent avant de l'exécuter réellement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "SELECT est syntaxiquement obligatoire avant toute instruction UPDATE ou DELETE dans SQL.", "is_correct": false },
+        { "id": "b", "text": "Le SELECT équivalent permet de vérifier précisément quelles lignes seraient concernées, avant d'appliquer une modification ou une suppression potentiellement irréversible.", "is_correct": true },
+        { "id": "c", "text": "SELECT accélère techniquement l'exécution de l'UPDATE ou du DELETE qui suivrait.", "is_correct": false },
+        { "id": "d", "text": "SELECT convertit automatiquement l'instruction suivante en une opération réversible.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En exécutant d'abord SELECT * FROM table WHERE (la même condition que celle prévue pour l'UPDATE ou le DELETE), on peut visualiser précisément quelles lignes seraient affectées avant d'appliquer un changement potentiellement irréversible. Si le résultat du SELECT contient des lignes inattendues (trop nombreuses, ou les mauvaises lignes), cela permet de corriger la condition avant qu'une modification ou une suppression réelle et parfois irréversible ne soit appliquée à la base de données.",
+      "wrong_answer_explanations": {
+        "a": "SELECT n'est jamais syntaxiquement obligatoire avant UPDATE ou DELETE ; c'est une bonne pratique de prudence recommandée, pas une contrainte imposée par le langage SQL lui-même.",
+        "c": "SELECT est une requête totalement indépendante ; l'exécuter avant n'accélère ni ne ralentit l'exécution d'une instruction UPDATE ou DELETE suivante.",
+        "d": "Aucune requête SELECT ne peut rendre réversible une opération UPDATE ou DELETE ; sans sauvegarde préalable ou mécanisme de transaction, ces opérations restent généralement irréversibles une fois exécutées."
+      },
+      "memory_tip": "Tester la condition avec un SELECT avant un UPDATE ou un DELETE permet de vérifier les lignes concernées avant un changement irréversible.",
+      "concept_tested": "bonne_pratique_tester_avec_select"
+    },
+    {
+      "id_temp": "sql-cud-007",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Cette instruction censée ne supprimer qu'un seul produit précis risque en réalité de supprimer bien plus de lignes que prévu. Quelle ligne pose problème ?",
+      "code_snippet": "1: DELETE FROM produits\n2: WHERE prix > 0;",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2 : la condition prix > 0 est presque toujours vraie pour tous les produits, supprimant ainsi la quasi-totalité de la table plutôt qu'une seule ligne précise.", "is_correct": true },
+        { "id": "c", "text": "Aucune ligne ne pose problème, la requête ne supprime qu'un seul produit comme prévu.", "is_correct": false },
+        { "id": "d", "text": "La requête ne compile pas du tout, ce n'est pas une question de logique mais de syntaxe.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La condition WHERE prix > 0 est vraie pour pratiquement tous les produits d'une table (à moins qu'un produit ait un prix nul ou négatif), ce qui signifie que cette instruction supprimerait la quasi-totalité des lignes de la table produits, au lieu de cibler un seul produit précis comme sans doute prévu. Pour ne supprimer qu'un produit précis, il faudrait une condition ciblée comme WHERE id = 7, basée sur un identifiant unique plutôt que sur une condition presque toujours vraie.",
+      "wrong_answer_explanations": {
+        "a": "La clause DELETE FROM produits est syntaxiquement correcte ; le problème ne vient pas de cette ligne, mais de la condition de filtrage qui suit.",
+        "c": "La condition prix > 0 est bien trop large pour ne cibler qu'un seul produit ; elle correspond en réalité à presque toutes les lignes de la table, un danger réel malgré une syntaxe valide.",
+        "d": "La requête est parfaitement valide syntaxiquement et s'exécuterait sans erreur ; le problème est purement logique (une condition de filtrage trop large), pas syntaxique."
+      },
+      "memory_tip": "Une condition WHERE trop large dans un DELETE peut supprimer bien plus de lignes que prévu, même sans erreur de syntaxe.",
+      "concept_tested": "danger_condition_where_trop_large"
+    },
+    {
+      "id_temp": "sql-cud-008",
+      "format": "drag_drop",
+      "difficulty": "facile",
+      "question_text": "Remets dans l'ordre les mots-clés pour former une instruction UPDATE valide, ciblant une ligne précise.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "UPDATE utilisateurs" },
+        { "id": "b", "text": "SET email = 'nouveau@exemple.com'" },
+        { "id": "c", "text": "WHERE id = 12;" }
+      ],
+      "correct_order": ["a", "b", "c"],
+      "correct_answer_explanation": "Une instruction UPDATE suit toujours cet ordre syntaxique : UPDATE précise la table concernée, SET précise la ou les colonnes à modifier et leur nouvelle valeur, puis WHERE précise quelle(s) ligne(s) exactement doivent être affectées par ce changement. Omettre le WHERE, comme vu dans une question précédente, appliquerait le changement à toutes les lignes de la table, un risque à éviter systématiquement.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "UPDATE table SET colonne = valeur WHERE condition; suit toujours cet ordre syntaxique précis.",
+      "concept_tested": "ordre_syntaxique_update"
+    },
+    {
+      "id_temp": "sql-cud-009",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : une instruction INSERT peut être utilisée pour ajouter plusieurs nouvelles lignes à une table en une seule exécution, en listant plusieurs ensembles de valeurs après VALUES.",
+      "code_snippet": "INSERT INTO produits (nom, prix) VALUES ('Stylo', 2), ('Cahier', 3);",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. En listant plusieurs ensembles de valeurs séparés par des virgules après VALUES, comme ('Stylo', 2), ('Cahier', 3), une seule instruction INSERT peut ajouter plusieurs nouvelles lignes à la table produits en une seule exécution, ce qui est souvent plus efficace que d'exécuter une instruction INSERT séparée pour chaque ligne, notamment lors de l'insertion d'un grand nombre de données.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une fonctionnalité standard et très utile de SQL, permettant justement d'insérer plusieurs lignes en une seule instruction, en listant plusieurs ensembles de valeurs après VALUES."
+      },
+      "memory_tip": "VALUES peut contenir plusieurs ensembles de valeurs séparés par des virgules, insérant ainsi plusieurs lignes en une seule instruction.",
+      "concept_tested": "insertion_multiple_lignes"
+    },
+    {
+      "id_temp": "sql-cud-010",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète l'instruction SQL permettant de supprimer le produit dont l'id vaut 5.",
+      "code_snippet": "DELETE FROM produits ___ id = 5;",
+      "choices": [
+        { "id": "a", "text": "SET", "is_correct": false },
+        { "id": "b", "text": "WHERE", "is_correct": true },
+        { "id": "c", "text": "VALUES", "is_correct": false },
+        { "id": "d", "text": "ORDER BY", "is_correct": false }
+      ],
+      "correct_answer_explanation": "WHERE cible précisément la ou les lignes concernées par une instruction DELETE. Ici, DELETE FROM produits WHERE id = 5; ne supprime que la ligne dont la valeur d'id est exactement 5, laissant toutes les autres lignes de la table produits totalement intactes.",
+      "wrong_answer_explanations": {
+        "a": "SET est utilisé avec UPDATE pour préciser une nouvelle valeur de colonne, pas avec DELETE, qui supprime des lignes entières sans modifier de valeur précise.",
+        "c": "VALUES est utilisé avec INSERT pour préciser les valeurs d'une nouvelle ligne, sans rapport avec le ciblage de lignes à supprimer.",
+        "d": "ORDER BY trie des résultats, une opération de lecture ; il n'a aucun rôle dans le ciblage des lignes à supprimer par DELETE."
+      },
+      "memory_tip": "DELETE FROM table WHERE condition; cible précisément les lignes à supprimer, exactement comme pour un SELECT ou un UPDATE filtré.",
+      "concept_tested": "syntaxe_delete_where"
+    },
+    {
+      "id_temp": "sql-cud-011",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que se passe-t-il si l'on tente d'insérer une ligne avec INSERT en omettant une colonne définie comme obligatoire (NOT NULL) dans le schéma de la table, sans lui fournir de valeur par défaut ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "La base de données insère automatiquement la valeur 0 ou une chaîne vide pour cette colonne, sans jamais provoquer d'erreur.", "is_correct": false },
+        { "id": "b", "text": "La ligne est insérée normalement, mais la colonne manquante restera invisible pour toute requête future.", "is_correct": false },
+        { "id": "c", "text": "La base de données refuse l'insertion et renvoie une erreur, car une contrainte NOT NULL exige une valeur explicite pour cette colonne.", "is_correct": true },
+        { "id": "d", "text": "Toute la table est automatiquement supprimée en réaction à cette tentative d'insertion incomplète.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une contrainte NOT NULL sur une colonne impose qu'une valeur explicite lui soit fournie à chaque insertion (sauf si une valeur par défaut a été définie dans le schéma de la table). Si l'INSERT omet cette colonne sans qu'aucune valeur par défaut ne soit configurée, la base de données refuse l'opération et renvoie une erreur de contrainte violée, empêchant l'insertion d'une ligne incomplète qui pourrait ensuite causer des problèmes lors de l'utilisation de cette donnée manquante ailleurs dans l'application.",
+      "wrong_answer_explanations": {
+        "a": "Une base de données n'invente jamais silencieusement une valeur par défaut arbitraire (comme 0 ou une chaîne vide) pour une colonne NOT NULL sans valeur par défaut explicitement configurée ; elle refuse l'insertion avec une erreur.",
+        "b": "Si l'insertion échoue à cause d'une contrainte NOT NULL violée, aucune ligne n'est créée du tout ; il n'y a donc pas de colonne 'invisible' dans une ligne qui n'existe simplement pas.",
+        "d": "Une tentative d'insertion invalide provoque uniquement le refus de cette insertion précise, avec un message d'erreur ; elle n'a aucun effet destructeur sur le reste de la table ou ses autres lignes."
+      },
+      "memory_tip": "Une contrainte NOT NULL sans valeur par défaut exige une valeur explicite à l'insertion, sinon la base refuse l'opération avec une erreur.",
+      "concept_tested": "contrainte_not_null_insertion"
+    },
+    {
+      "id_temp": "sql-cud-012",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Avec cette table 'produits', quel est le prix du produit Souris après l'exécution de cette instruction ?",
+      "code_snippet": "Table produits (avant) :\nid | nom     | prix\n1  | Clavier | 25\n2  | Souris  | 15\n\nUPDATE produits SET prix = prix + 5 WHERE nom = 'Souris';",
+      "choices": [
+        { "id": "a", "text": "5, car la colonne prix est directement remplacée par la valeur 5.", "is_correct": false },
+        { "id": "b", "text": "15, car UPDATE ne peut pas utiliser la valeur actuelle d'une colonne dans son propre calcul.", "is_correct": false },
+        { "id": "c", "text": "20, car la nouvelle valeur est calculée à partir de l'ancienne valeur de prix (15) additionnée de 5.", "is_correct": true },
+        { "id": "d", "text": "25, car la ligne Clavier est modifiée à la place de la ligne Souris.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'expression prix + 5 dans la clause SET utilise la valeur actuelle de la colonne prix pour calculer la nouvelle valeur à lui assigner. Pour la ligne Souris, dont le prix actuel est 15, le nouveau prix devient 15 + 5 = 20. La clause WHERE nom = 'Souris' garantit que seule cette ligne est concernée par cette modification, laissant la ligne Clavier totalement inchangée.",
+      "wrong_answer_explanations": {
+        "a": "L'expression prix + 5 additionne la valeur actuelle du prix avec 5, elle ne remplace pas directement la colonne par la valeur littérale 5.",
+        "b": "SQL permet parfaitement d'utiliser la valeur actuelle d'une colonne dans le calcul de sa propre nouvelle valeur au sein d'une même instruction UPDATE, comme c'est le cas ici.",
+        "d": "La clause WHERE nom = 'Souris' cible précisément la ligne Souris, pas la ligne Clavier, qui reste donc totalement inchangée par cette instruction."
+      },
+      "memory_tip": "UPDATE peut utiliser la valeur actuelle d'une colonne (comme prix + 5) pour calculer sa nouvelle valeur.",
+      "concept_tested": "update_calcul_valeur_existante"
+    },
+    {
+      "id_temp": "sql-cud-013",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Cette instruction censée insérer un nouveau produit provoque une erreur car le nombre de valeurs ne correspond pas au nombre de colonnes précisées. Quelle ligne pose problème ?",
+      "code_snippet": "1: INSERT INTO produits (nom, prix)\n2: VALUES ('Casque', 45, 'électronique');",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Aucune ligne ne pose problème, les deux lignes correspondent parfaitement.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : trois valeurs sont fournies ('Casque', 45, 'électronique') alors que seulement deux colonnes (nom, prix) ont été précisées à la ligne 1.", "is_correct": true },
+        { "id": "d", "text": "La requête échoue à cause d'une erreur de guillemets autour de 'Casque'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 1 précise explicitement deux colonnes cibles : nom et prix. Mais la ligne 2 fournit trois valeurs : 'Casque', 45, et 'électronique'. Ce déséquilibre entre le nombre de colonnes précisées et le nombre de valeurs fournies provoque une erreur, car SQL ne sait pas à quelle colonne assigner cette troisième valeur excédentaire. Il faudrait soit ajouter une troisième colonne à la liste (si elle existe dans la table, comme categorie), soit retirer cette valeur en trop de VALUES.",
+      "wrong_answer_explanations": {
+        "a": "La liste de colonnes (nom, prix) à la ligne 1 est syntaxiquement correcte en elle-même ; le problème vient du déséquilibre avec le nombre de valeurs fournies ensuite.",
+        "b": "Il existe bien un déséquilibre entre deux colonnes précisées et trois valeurs fournies, ce qui rend cette instruction invalide, pas parfaitement correspondante.",
+        "d": "Les guillemets autour de 'Casque' et 'électronique' sont correctement utilisés pour délimiter des valeurs textuelles ; ce n'est pas la source du problème ici."
+      },
+      "memory_tip": "Le nombre de valeurs fournies dans VALUES doit toujours correspondre exactement au nombre de colonnes précisées dans INSERT INTO.",
+      "concept_tested": "erreur_nombre_valeurs_colonnes_insert"
+    },
+    {
+      "id_temp": "sql-cud-014",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque situation à risque à sa conséquence probable en SQL.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "UPDATE sans clause WHERE", "right": "Modifie la colonne concernée sur absolument toutes les lignes de la table" },
+        { "left": "DELETE sans clause WHERE", "right": "Supprime absolument toutes les lignes de la table" },
+        { "left": "INSERT omettant une colonne NOT NULL sans défaut", "right": "L'insertion est refusée par une erreur de contrainte" },
+        { "left": "Condition WHERE trop large (comme prix > 0)", "right": "Affecte bien plus de lignes que prévu initialement" }
+      ],
+      "correct_answer_explanation": "Ces quatre situations illustrent des pièges fréquents et souvent destructeurs en SQL. Omettre une clause WHERE sur UPDATE ou DELETE affecte l'intégralité d'une table. Omettre une valeur obligatoire à l'insertion est heureusement bloqué par la contrainte NOT NULL, contrairement aux deux premiers cas qui peuvent réellement modifier ou supprimer des données de façon irréversible. Et une condition WHERE mal calibrée, bien que présente, peut tout de même cibler beaucoup plus de lignes que prévu si elle n'est pas assez précise.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Toujours vérifier la clause WHERE d'un UPDATE ou DELETE avant exécution : son absence ou son imprécision peut affecter toute une table.",
+      "concept_tested": "synthese_risques_sql_cud"
+    },
+    {
+      "id_temp": "sql-cud-015",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que signifie l'acronyme CRUD, souvent utilisé pour décrire les opérations de base réalisées sur les données d'une application ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un protocole réseau spécifique utilisé uniquement pour sécuriser les connexions à une base de données.", "is_correct": false },
+        { "id": "b", "text": "Un langage de programmation alternatif à SQL pour manipuler des bases de données.", "is_correct": false },
+        { "id": "c", "text": "Un type de base de données spécialisée qui n'accepte que des données numériques.", "is_correct": false },
+        { "id": "d", "text": "Create, Read, Update, Delete : les quatre opérations fondamentales de création, lecture, modification et suppression de données.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "CRUD est l'acronyme de Create (créer, correspondant à INSERT en SQL), Read (lire, correspondant à SELECT), Update (modifier, correspondant à UPDATE), et Delete (supprimer, correspondant à DELETE). Ces quatre opérations représentent les actions de base que presque toute application effectue sur ses données, qu'il s'agisse d'une base de données relationnelle, NoSQL, ou de tout autre système de stockage persistant.",
+      "wrong_answer_explanations": {
+        "a": "CRUD ne désigne aucun protocole réseau ni mécanisme de sécurité ; c'est un acronyme conceptuel décrivant des catégories d'opérations sur des données.",
+        "b": "CRUD n'est pas un langage de programmation ; c'est un concept général qui s'applique à SQL, mais aussi à d'autres systèmes de stockage de données non-SQL.",
+        "c": "CRUD ne fait aucune référence à un type de données particulier (numérique ou autre) ; il décrit des catégories d'opérations, applicables à tout type de données."
+      },
+      "memory_tip": "CRUD = Create, Read, Update, Delete, les quatre opérations de base sur des données, quel que soit le système utilisé.",
+      "concept_tested": "definition_acronyme_crud"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "INSERT INTO",
+      "short_definition": "Instruction SQL ajoutant une nouvelle ligne à une table.",
+      "concrete_example": "INSERT INTO produits (nom, prix) VALUES ('Stylo', 2); ajoute un nouveau produit."
+    },
+    {
+      "term": "UPDATE",
+      "short_definition": "Instruction SQL modifiant la valeur d'une ou plusieurs colonnes sur des lignes existantes.",
+      "concrete_example": "UPDATE produits SET prix = 30 WHERE id = 3; modifie le prix du produit id 3."
+    },
+    {
+      "term": "DELETE",
+      "short_definition": "Instruction SQL supprimant une ou plusieurs lignes existantes d'une table.",
+      "concrete_example": "DELETE FROM produits WHERE id = 3; supprime le produit ayant l'id 3."
+    },
+    {
+      "term": "CRUD",
+      "short_definition": "Acronyme de Create, Read, Update, Delete, les quatre opérations de base sur des données.",
+      "concrete_example": "INSERT, SELECT, UPDATE et DELETE correspondent chacun à une lettre de CRUD."
+    },
+    {
+      "term": "Contrainte NOT NULL",
+      "short_definition": "Règle exigeant qu'une colonne reçoive toujours une valeur explicite lors de l'insertion.",
+      "concrete_example": "Une colonne email définie NOT NULL refuse toute insertion sans valeur d'email."
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "debutant",
+  "module": "JSON côté back-end",
+  "lesson": {
+    "title": "Lire et produire du JSON dans un serveur",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "JSON (JavaScript Object Notation) représente des données sous forme de paires clé-valeur, de listes, et de valeurs simples (texte, nombre, booléen, null), organisées de façon hiérarchique et lisible."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "En JavaScript, JSON.stringify() convertit un objet ou un tableau en une chaîne de caractères au format JSON, et JSON.parse() effectue l'opération inverse : transformer une chaîne JSON en objet ou tableau JavaScript utilisable."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un serveur back-end reçoit très souvent des données JSON dans le corps d'une requête (par exemple lors d'un POST), doit les analyser avec JSON.parse(), les traiter, puis renvoyer une réponse elle-même généralement construite avec JSON.stringify()."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "JSON.stringify() et JSON.parse() fonctionnent comme la mise sous enveloppe et l'ouverture d'un courrier : stringify emballe un objet JavaScript en un texte transportable (une chaîne), et parse déballe ce texte pour retrouver l'objet original exploitable dans le code."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "json-back-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que fait la fonction JSON.stringify() en JavaScript ?",
+      "code_snippet": "const utilisateur = { nom: \"Sam\", age: 30 };\nconst texte = JSON.stringify(utilisateur);",
+      "choices": [
+        { "id": "a", "text": "Elle convertit un objet ou un tableau JavaScript en une chaîne de caractères au format JSON.", "is_correct": true },
+        { "id": "b", "text": "Elle convertit une chaîne de caractères JSON en objet JavaScript utilisable.", "is_correct": false },
+        { "id": "c", "text": "Elle supprime toutes les propriétés numériques d'un objet JavaScript.", "is_correct": false },
+        { "id": "d", "text": "Elle envoie automatiquement une requête HTTP contenant l'objet fourni.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JSON.stringify() prend un objet ou un tableau JavaScript en entrée et produit en sortie une chaîne de caractères respectant le format texte JSON, prête à être transmise (par exemple dans le corps d'une réponse HTTP) ou stockée. Ici, l'objet utilisateur devient une chaîne comme '{\"nom\":\"Sam\",\"age\":30}', un texte qui peut être envoyé sur le réseau, contrairement à un objet JavaScript qui n'existe qu'en mémoire.",
+      "wrong_answer_explanations": {
+        "b": "L'opération inverse (transformer une chaîne JSON en objet JavaScript) est réalisée par JSON.parse(), pas par JSON.stringify(), qui fait exactement l'inverse.",
+        "c": "JSON.stringify() convertit toutes les propriétés compatibles de l'objet (nombres, texte, booléens, objets et tableaux imbriqués) en JSON ; elle ne supprime pas spécifiquement les propriétés numériques.",
+        "d": "JSON.stringify() se contente de produire une chaîne de caractères ; elle n'envoie elle-même aucune requête réseau, cette étape doit être réalisée séparément avec un outil dédié à cet effet."
+      },
+      "memory_tip": "JSON.stringify() transforme un objet JavaScript en texte JSON ; JSON.parse() fait l'inverse.",
+      "concept_tested": "fonction_json_stringify"
+    },
+    {
+      "id_temp": "json-back-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : JSON.parse() permet de transformer une chaîne de caractères respectant le format JSON en un objet ou un tableau JavaScript directement utilisable dans le code.",
+      "code_snippet": "const texte = '{\"nom\":\"Sam\",\"age\":30}';\nconst utilisateur = JSON.parse(texte);",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. JSON.parse() analyse une chaîne de caractères au format JSON et produit en retour un objet ou un tableau JavaScript équivalent, dont les propriétés deviennent directement accessibles (comme utilisateur.nom ou utilisateur.age). C'est l'opération inverse de JSON.stringify(), essentielle pour interpréter des données reçues sous forme de texte, par exemple dans le corps d'une requête HTTP entrante.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le rôle précis de JSON.parse(), justement conçu pour transformer une chaîne JSON en un objet ou tableau JavaScript directement manipulable dans le code."
+      },
+      "memory_tip": "JSON.parse() transforme un texte JSON en objet ou tableau JavaScript directement utilisable.",
+      "concept_tested": "fonction_json_parse"
+    },
+    {
+      "id_temp": "json-back-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la fonction permettant de transformer une chaîne JSON reçue en objet JavaScript exploitable.",
+      "code_snippet": "const donnees = JSON.___(corpsDeLaRequete);",
+      "choices": [
+        { "id": "a", "text": "stringify", "is_correct": false },
+        { "id": "b", "text": "parse", "is_correct": true },
+        { "id": "c", "text": "convert", "is_correct": false },
+        { "id": "d", "text": "read", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JSON.parse() est la fonction standard permettant de transformer une chaîne de caractères respectant le format JSON en un objet ou tableau JavaScript directement exploitable, avec des propriétés accessibles par point ou par crochets, exactement comme n'importe quel autre objet JavaScript créé directement dans le code.",
+      "wrong_answer_explanations": {
+        "a": "JSON.stringify() effectue l'opération inverse : elle transforme un objet JavaScript en chaîne de caractères JSON, pas l'inverse.",
+        "c": "'convert' n'est pas une méthode existante de l'objet global JSON en JavaScript.",
+        "d": "'read' n'est pas une méthode existante de l'objet global JSON en JavaScript."
+      },
+      "memory_tip": "JSON.parse() transforme une chaîne JSON reçue en objet ou tableau JavaScript directement exploitable.",
+      "concept_tested": "syntaxe_json_parse"
+    },
+    {
+      "id_temp": "json-back-004",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Que va afficher ce code une fois exécuté ?",
+      "code_snippet": "const texte = '{\"nom\":\"Iris\",\"actif\":true}';\nconst utilisateur = JSON.parse(texte);\nconsole.log(utilisateur.nom);",
+      "choices": [
+        { "id": "a", "text": "'{\"nom\":\"Iris\",\"actif\":true}', la chaîne JSON originale non transformée.", "is_correct": false },
+        { "id": "b", "text": "undefined, car JSON.parse() ne peut pas extraire une propriété individuelle après analyse.", "is_correct": false },
+        { "id": "c", "text": "\"Iris\"", "is_correct": true },
+        { "id": "d", "text": "Une erreur, car la valeur 'true' n'est pas entourée de guillemets dans le texte JSON.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JSON.parse(texte) transforme la chaîne JSON en un objet JavaScript réel, avec les propriétés nom (une chaîne \"Iris\") et actif (le booléen true, sans guillemets car JSON représente nativement les booléens ainsi). utilisateur.nom accède ensuite normalement à cette propriété, comme sur n'importe quel objet JavaScript, affichant \"Iris\" dans la console.",
+      "wrong_answer_explanations": {
+        "a": "JSON.parse() transforme bien la chaîne en un objet JavaScript réel et exploitable ; le résultat n'est plus une simple chaîne de caractères après cette transformation.",
+        "b": "Une fois l'objet obtenu via JSON.parse(), ses propriétés sont directement accessibles comme sur n'importe quel objet JavaScript classique, sans restriction particulière.",
+        "d": "En JSON, les valeurs booléennes (true ou false) s'écrivent sans guillemets, contrairement aux chaînes de caractères ; ce n'est donc pas une erreur, mais la syntaxe JSON correcte et attendue pour un booléen."
+      },
+      "memory_tip": "En JSON, les booléens (true/false) et les nombres s'écrivent sans guillemets, contrairement aux chaînes de caractères.",
+      "concept_tested": "acces_propriete_apres_json_parse"
+    },
+    {
+      "id_temp": "json-back-005",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque type de valeur JavaScript à sa représentation correspondante en JSON.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Chaîne de caractères", "right": "Entourée de guillemets doubles, comme \"Bonjour\"" },
+        { "left": "Nombre", "right": "Écrit directement sans guillemets, comme 42 ou 3.14" },
+        { "left": "Booléen", "right": "Écrit directement sans guillemets, true ou false" },
+        { "left": "Valeur absente", "right": "Représentée par null, sans guillemets" }
+      ],
+      "correct_answer_explanation": "JSON définit une représentation précise pour chaque type de valeur simple qu'il transporte. Les chaînes de caractères sont toujours entourées de guillemets doubles, jamais simples. Les nombres et les booléens s'écrivent directement, sans aucun guillemet. Et l'absence de valeur est représentée par le mot-clé null, distinct du undefined de JavaScript qui, lui, n'existe pas en JSON et est simplement omis lors de la conversion avec JSON.stringify().",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Guillemets doubles pour le texte, rien pour les nombres et booléens, null pour une valeur absente : la syntaxe JSON de base.",
+      "concept_tested": "representation_types_valeurs_json"
+    },
+    {
+      "id_temp": "json-back-006",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que se passe-t-il si l'on appelle JSON.parse() sur une chaîne de caractères qui ne respecte pas la syntaxe JSON valide (par exemple avec une virgule en trop) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "JSON.parse() ignore silencieusement l'erreur et renvoie un objet vide par défaut.", "is_correct": false },
+        { "id": "b", "text": "JSON.parse() renvoie systématiquement la valeur null sans jamais lever d'erreur, quelle que soit l'entrée fournie.", "is_correct": false },
+        { "id": "c", "text": "JSON.parse() lève une exception (une erreur), interrompant l'exécution normale du code si cette erreur n'est pas explicitement gérée.", "is_correct": true },
+        { "id": "d", "text": "JSON.parse() corrige automatiquement la syntaxe invalide avant de renvoyer un résultat.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Si la chaîne fournie à JSON.parse() ne respecte pas strictement la syntaxe JSON (comme une virgule superflue en fin de liste, des guillemets simples au lieu de doubles, ou une clé non entourée de guillemets), la fonction lève une exception de type SyntaxError. Sans un bloc try/catch pour intercepter cette erreur, le programme s'interromprait à cet endroit, ce qui rend essentiel d'entourer les appels à JSON.parse() sur des données externes (comme le corps d'une requête reçue) d'une gestion d'erreur appropriée.",
+      "wrong_answer_explanations": {
+        "a": "JSON.parse() ne renvoie jamais silencieusement un objet vide en cas d'erreur ; elle lève explicitement une exception, qu'il faut intercepter pour éviter une interruption du programme.",
+        "b": "JSON.parse() ne renvoie jamais null en cas d'erreur de syntaxe ; null est une valeur JSON valide en elle-même (résultat de JSON.parse('null')), pas un comportement de secours en cas d'échec.",
+        "d": "JSON.parse() n'effectue aucune correction automatique d'une syntaxe invalide ; elle attend un JSON strictement bien formé, sinon elle échoue avec une erreur."
+      },
+      "memory_tip": "JSON.parse() lève une exception sur une syntaxe invalide ; il faut prévoir un try/catch pour des données externes non fiables.",
+      "concept_tested": "gestion_erreur_json_parse_invalide"
+    },
+    {
+      "id_temp": "json-back-007",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Ce code provoque une erreur lors de son exécution. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: const texte = \"{ nom: 'Robin', age: 28 }\";\n2: const utilisateur = JSON.parse(texte);\n3: console.log(utilisateur.nom);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1 : la chaîne fournie n'est pas un JSON valide, car les clés (nom, age) et la valeur 'Robin' ne respectent pas la syntaxe JSON, qui exige des guillemets doubles pour les clés et les chaînes de caractères.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Aucune ligne ne pose problème, ce code s'exécute normalement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La chaîne fournie ressemble à un objet JavaScript littéral, mais pas à un JSON valide : en JSON strict, les clés (comme nom et age) doivent être entourées de guillemets doubles, et les chaînes de caractères également (comme \"Robin\" plutôt que 'Robin' avec des guillemets simples). Cette syntaxe invalide provoque une erreur (SyntaxError) lors de l'appel à JSON.parse() à la ligne 2, empêchant l'exécution d'atteindre la ligne 3.",
+      "wrong_answer_explanations": {
+        "b": "L'appel JSON.parse(texte) est syntaxiquement correct en lui-même ; c'est le contenu de la chaîne texte fournie en argument qui n'est pas un JSON valide.",
+        "c": "console.log(utilisateur.nom) serait correct si utilisateur avait été correctement créé ; mais l'exécution n'atteint jamais cette ligne à cause de l'erreur levée précédemment.",
+        "d": "Ce code provoque bien une erreur d'exécution, car la chaîne fournie à JSON.parse() ne respecte pas la syntaxe JSON stricte requise (guillemets doubles obligatoires pour les clés et les chaînes)."
+      },
+      "memory_tip": "JSON exige des guillemets doubles pour les clés et les chaînes de caractères, contrairement à la syntaxe plus permissive des objets littéraux JavaScript.",
+      "concept_tested": "erreur_syntaxe_json_invalide_guillemets"
+    },
+    {
+      "id_temp": "json-back-008",
+      "format": "drag_drop",
+      "difficulty": "facile",
+      "question_text": "Remets dans l'ordre les étapes typiques de traitement d'une requête POST contenant un corps JSON par un serveur back-end.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le serveur reçoit la requête, avec un corps contenant une chaîne au format JSON." },
+        { "id": "b", "text": "Le serveur analyse cette chaîne avec JSON.parse() pour obtenir un objet JavaScript exploitable." },
+        { "id": "c", "text": "Le serveur traite cet objet (validation, enregistrement en base de données)." },
+        { "id": "d", "text": "Le serveur construit une réponse sous forme d'objet JavaScript." },
+        { "id": "e", "text": "Le serveur convertit cet objet de réponse en chaîne JSON avec JSON.stringify(), puis l'envoie au client." }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "Ce cycle illustre le traitement typique d'une requête contenant des données JSON par un serveur back-end : réception du texte brut, analyse (parsing) pour obtenir un objet exploitable, traitement métier de cet objet, construction d'un objet de réponse, puis conversion finale de cet objet en texte JSON avant envoi au client, qui devra à son tour analyser cette réponse pour l'exploiter.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Réception du texte, parse en objet, traitement métier, construction de la réponse, puis stringify avant envoi : le cycle complet du JSON côté serveur.",
+      "concept_tested": "cycle_traitement_json_serveur"
+    },
+    {
+      "id_temp": "json-back-009",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : une fonction JavaScript ne peut jamais être correctement représentée par JSON.stringify(), car les fonctions ne font pas partie des types de données pris en charge par le format JSON.",
+      "code_snippet": "const objet = { nom: \"Test\", direBonjour: function() { return \"Bonjour\"; } };\nconsole.log(JSON.stringify(objet));",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. JSON ne prend en charge que des types de données simples (texte, nombre, booléen, null) et des structures (objets, tableaux) composées de ces types. Les fonctions ne font pas partie de ces types pris en charge : lorsqu'une propriété d'objet contient une fonction, JSON.stringify() l'ignore simplement, l'omettant du résultat final, plutôt que de provoquer une erreur. Ici, la propriété direBonjour serait totalement absente de la chaîne JSON produite, ne laissant que la propriété nom.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une limitation réelle et documentée du format JSON, qui ne peut représenter que des données simples et des structures, jamais du code exécutable comme une fonction."
+      },
+      "memory_tip": "JSON.stringify() ignore silencieusement les propriétés contenant des fonctions, car JSON ne représente que des données, jamais du code exécutable.",
+      "concept_tested": "limitation_json_stringify_fonctions"
+    },
+    {
+      "id_temp": "json-back-010",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le type de guillemets requis pour délimiter une chaîne de caractères ou une clé dans un JSON strictement valide.",
+      "code_snippet": "{ \"nom\": ___Camille___ }",
+      "choices": [
+        { "id": "a", "text": "guillemets simples ('...')", "is_correct": false },
+        { "id": "b", "text": "guillemets doubles (\"...\")", "is_correct": true },
+        { "id": "c", "text": "apostrophes inversées (`...`)", "is_correct": false },
+        { "id": "d", "text": "crochets ([...])", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La spécification stricte du format JSON exige que toutes les chaînes de caractères, y compris les clés d'un objet, soient entourées de guillemets doubles (\"...\"), jamais de guillemets simples ni d'apostrophes inversées, contrairement à la syntaxe plus souple des chaînes en JavaScript, qui accepte les trois formes. Un JSON utilisant des guillemets simples serait donc rejeté par JSON.parse() comme syntaxiquement invalide.",
+      "wrong_answer_explanations": {
+        "a": "Les guillemets simples sont autorisés pour délimiter une chaîne en JavaScript, mais pas dans un JSON strict, qui exige exclusivement des guillemets doubles.",
+        "c": "Les apostrophes inversées (template literals) sont une syntaxe JavaScript moderne permettant l'interpolation, mais elles ne sont jamais valides pour délimiter une chaîne en JSON strict.",
+        "d": "Les crochets délimitent un tableau en JSON, pas une chaîne de caractères individuelle."
+      },
+      "memory_tip": "Un JSON strictement valide exige des guillemets doubles pour toutes les chaînes de caractères et les clés, sans exception.",
+      "concept_tested": "exigence_guillemets_doubles_json"
+    },
+    {
+      "id_temp": "json-back-011",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Comment représenter une liste de plusieurs utilisateurs en JSON ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "En les séparant uniquement par des points-virgules, sans structure englobante particulière.", "is_correct": false },
+        { "id": "b", "text": "En les plaçant dans un tableau JSON, délimité par des crochets, chaque utilisateur étant un objet séparé par une virgule.", "is_correct": true },
+        { "id": "c", "text": "JSON ne permet pas de représenter plusieurs objets similaires dans une même structure.", "is_correct": false },
+        { "id": "d", "text": "En créant un objet unique où chaque utilisateur devient une clé numérotée manuellement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un tableau JSON, délimité par des crochets ([ ]), permet de représenter une liste ordonnée d'éléments, chacun séparé par une virgule. Pour une liste d'utilisateurs, chaque élément du tableau serait lui-même un objet JSON (délimité par des accolades), comme [{\"nom\":\"Alex\"},{\"nom\":\"Sam\"}], une structure bien plus naturelle et standard qu'un objet avec des clés numérotées manuellement.",
+      "wrong_answer_explanations": {
+        "a": "JSON n'utilise jamais de simples points-virgules pour séparer des éléments sans structure englobante ; une liste d'éléments doit toujours être placée dans un tableau délimité par des crochets.",
+        "c": "JSON représente très naturellement des listes d'objets similaires grâce aux tableaux, une structure prévue précisément pour ce cas d'usage très fréquent.",
+        "d": "Bien que techniquement possible, utiliser des clés numérotées manuellement (comme {\"0\": {...}, \"1\": {...}}) serait une pratique non conventionnelle et moins naturelle qu'un tableau JSON standard, prévu spécifiquement pour représenter des listes ordonnées."
+      },
+      "memory_tip": "Un tableau JSON ([ ]) représente naturellement une liste d'éléments, chacun pouvant être un objet séparé par une virgule.",
+      "concept_tested": "representation_liste_objets_json"
+    },
+    {
+      "id_temp": "json-back-012",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Que va afficher ce code une fois exécuté ?",
+      "code_snippet": "const produits = [{ nom: \"Clavier\" }, { nom: \"Souris\" }];\nconst texte = JSON.stringify(produits);\nconsole.log(texte);",
+      "choices": [
+        { "id": "a", "text": "'[object Object],[object Object]', une représentation générique sans détail des propriétés.", "is_correct": false },
+        { "id": "b", "text": "Une erreur, car JSON.stringify() ne peut pas être utilisé sur un tableau contenant plusieurs objets.", "is_correct": false },
+        { "id": "c", "text": "'[{\"nom\":\"Clavier\"},{\"nom\":\"Souris\"}]', la représentation JSON textuelle complète du tableau et de ses objets.", "is_correct": true },
+        { "id": "d", "text": "'{\"nom\":\"Clavier\"}', seul le premier objet du tableau étant converti.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JSON.stringify() convertit récursivement l'ensemble de la structure fournie, y compris un tableau contenant plusieurs objets imbriqués : chaque objet du tableau est transformé en sa représentation JSON, le tout encadré par les crochets du tableau englobant. Le résultat est donc la chaîne complète '[{\"nom\":\"Clavier\"},{\"nom\":\"Souris\"}]', préservant fidèlement la structure et le contenu de tous les éléments du tableau original.",
+      "wrong_answer_explanations": {
+        "a": "'[object Object]' serait le résultat d'une conversion implicite en chaîne via la concaténation (comme avec + ''), pas celui de JSON.stringify(), qui produit une représentation JSON détaillée et fidèle des propriétés.",
+        "b": "JSON.stringify() gère parfaitement les tableaux contenant plusieurs objets, quel que soit leur nombre ; ce n'est absolument pas une limitation de cette fonction.",
+        "d": "JSON.stringify() convertit l'intégralité du tableau fourni, tous ses éléments inclus, pas seulement le premier ; le résultat contient bien les deux objets Clavier et Souris."
+      },
+      "memory_tip": "JSON.stringify() convertit fidèlement toute la structure fournie, y compris les tableaux contenant plusieurs objets imbriqués.",
+      "concept_tested": "stringify_tableau_objets_multiples"
+    },
+    {
+      "id_temp": "json-back-013",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Ce serveur plante avec une erreur non gérée dès qu'un client envoie un corps de requête mal formé. Quelle ligne devrait être corrigée pour éviter ce plantage ?",
+      "code_snippet": "1: function traiterRequete(corpsBrut) {\n2:   const donnees = JSON.parse(corpsBrut);\n3:   console.log(\"Données reçues :\", donnees);\n4:   return donnees;\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 3", "is_correct": false },
+        { "id": "b", "text": "Ligne 4", "is_correct": false },
+        { "id": "c", "text": "Ligne 1", "is_correct": false },
+        { "id": "d", "text": "Ligne 2 : l'appel à JSON.parse() n'est entouré d'aucun bloc try/catch, donc une chaîne mal formée provoquerait une exception non interceptée, plantant potentiellement toute la fonction appelante.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Lorsqu'une donnée provient de l'extérieur (comme le corps d'une requête HTTP), il n'y a aucune garantie qu'elle respecte un JSON valide, notamment si le client envoie des données corrompues ou mal formées par erreur. Sans bloc try/catch autour de JSON.parse(corpsBrut), une telle chaîne invalide provoquerait une exception non gérée, qui pourrait interrompre le traitement en cours, voire faire planter tout le processus serveur dans certains contextes. Il serait plus sûr d'entourer cet appel d'un try/catch, pour renvoyer par exemple une erreur 400 (Bad Request) au client plutôt que de laisser l'exception se propager sans contrôle.",
+      "wrong_answer_explanations": {
+        "a": "console.log() n'est jamais atteint si JSON.parse() échoue à la ligne précédente ; le problème se situe avant, pas à cette ligne.",
+        "b": "return donnees; ne serait jamais exécuté si JSON.parse() échoue avant ; le problème se situe en amont, pas à cette ligne de retour.",
+        "c": "La déclaration de la fonction elle-même est syntaxiquement correcte ; le problème concerne l'absence de gestion d'erreur à l'intérieur de son corps, pas sa signature."
+      },
+      "memory_tip": "Toujours entourer JSON.parse() d'un try/catch lorsque la donnée provient d'une source externe non fiable, comme une requête reçue.",
+      "concept_tested": "absence_gestion_erreur_json_parse_serveur"
+    },
+    {
+      "id_temp": "json-back-014",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque situation à la bonne pratique JSON correspondante.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Recevoir un corps de requête potentiellement mal formé", "right": "Entourer JSON.parse() d'un bloc try/catch" },
+        { "left": "Envoyer une liste d'éléments similaires", "right": "Utiliser un tableau JSON délimité par des crochets" },
+        { "left": "Représenter une chaîne de caractères en JSON", "right": "L'entourer de guillemets doubles" },
+        { "left": "Convertir un objet contenant une fonction", "right": "S'attendre à ce que cette propriété soit omise du résultat" }
+      ],
+      "correct_answer_explanation": "Ces quatre bonnes pratiques et comportements attendus permettent d'utiliser JSON de façon fiable côté back-end. Anticiper les erreurs de format avec un try/catch évite les plantages inattendus. Les tableaux structurent naturellement des listes d'éléments similaires. Les guillemets doubles sont une exigence stricte de la syntaxe JSON. Et comprendre que les fonctions sont silencieusement omises par JSON.stringify() évite de mauvaises surprises lors du débogage d'une conversion inattendue.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "try/catch pour les données externes, tableaux pour les listes, guillemets doubles pour le texte, fonctions omises silencieusement.",
+      "concept_tested": "synthese_bonnes_pratiques_json"
+    },
+    {
+      "id_temp": "json-back-015",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi un serveur back-end doit-il généralement préciser l'en-tête Content-Type: application/json lorsqu'il renvoie une réponse contenant du JSON ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Cet en-tête est purement décoratif et n'a aucune influence sur le comportement du client recevant la réponse.", "is_correct": false },
+        { "id": "b", "text": "Sans cet en-tête, le contenu JSON serait automatiquement rejeté et remplacé par une page d'erreur.", "is_correct": false },
+        { "id": "c", "text": "Cet en-tête est obligatoire pour que JSON.stringify() fonctionne correctement côté serveur.", "is_correct": false },
+        { "id": "d", "text": "Cet en-tête informe explicitement le client que le corps de la réponse est au format JSON, lui permettant de l'analyser correctement (par exemple avec JSON.parse() ou une méthode équivalente) plutôt que de le traiter comme du texte brut ou du HTML.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'en-tête Content-Type: application/json indique explicitement au client (navigateur, application mobile, autre serveur) que le corps de la réponse doit être interprété comme du JSON. De nombreux outils et bibliothèques client (comme fetch dans un navigateur) s'appuient sur cet en-tête pour décider automatiquement comment traiter la réponse reçue, par exemple en appelant automatiquement une méthode d'analyse JSON plutôt que de renvoyer le texte brut tel quel.",
+      "wrong_answer_explanations": {
+        "a": "Cet en-tête a un rôle fonctionnel réel : il influence la façon dont de nombreux clients et bibliothèques interprètent et traitent automatiquement le corps de la réponse reçue.",
+        "b": "L'absence de cet en-tête ne provoque aucun rejet automatique du contenu par le protocole HTTP lui-même ; elle peut simplement amener certains clients à mal interpréter ou à ne pas analyser automatiquement le contenu comme du JSON.",
+        "c": "JSON.stringify() est une fonction JavaScript qui s'exécute indépendamment de tout en-tête HTTP ; elle produit une chaîne de caractères, peu importe comment cette chaîne sera ensuite transmise ou étiquetée dans la réponse."
+      },
+      "memory_tip": "Content-Type: application/json informe le client du format du contenu, lui permettant de l'analyser correctement.",
+      "concept_tested": "role_content_type_application_json"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "JSON.stringify()",
+      "short_definition": "Fonction convertissant un objet ou un tableau JavaScript en chaîne de caractères JSON.",
+      "concrete_example": "JSON.stringify({ nom: \"Sam\" }) produit la chaîne '{\"nom\":\"Sam\"}'."
+    },
+    {
+      "term": "JSON.parse()",
+      "short_definition": "Fonction convertissant une chaîne de caractères JSON en objet ou tableau JavaScript.",
+      "concrete_example": "JSON.parse('{\"nom\":\"Sam\"}') produit l'objet { nom: \"Sam\" }."
+    },
+    {
+      "term": "Content-Type",
+      "short_definition": "En-tête HTTP précisant le format du contenu transmis dans une requête ou une réponse.",
+      "concrete_example": "Content-Type: application/json indique que le corps est au format JSON."
+    },
+    {
+      "term": "SyntaxError",
+      "short_definition": "Erreur levée quand une chaîne fournie à JSON.parse() ne respecte pas la syntaxe JSON valide.",
+      "concrete_example": "JSON.parse(\"{ nom: 'Alex' }\") lève une SyntaxError, les guillemets simples étant invalides en JSON."
+    }
+  ]
+}

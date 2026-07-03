@@ -1,0 +1,367 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "HTML — Listes, tableaux et formulaires",
+  "lesson": {
+    "title": "Organiser et collecter l'information",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "HTML propose deux types de listes : <ul> pour une liste non ordonnée (à puces, quand l'ordre n'a pas d'importance) et <ol> pour une liste ordonnée (numérotée, quand l'ordre compte). Dans les deux cas, chaque élément de la liste s'écrit avec une balise <li>."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Une liste de courses où l'ordre n'importe pas est une <ul> : pommes, pain, lait, peu importe l'ordre d'achat. Une recette de cuisine étape par étape est une <ol> : il faut suivre l'ordre des numéros pour que ça fonctionne."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un tableau se construit avec <table>, qui contient des lignes <tr> (table row), chacune contenant des cellules : <th> pour un en-tête de colonne ou de ligne, <td> pour une cellule de donnée classique."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un formulaire commence par <form> et contient des champs comme <input> (texte, nombre, case à cocher...), <select> (liste déroulante), ou <textarea> (zone de texte multi-lignes). Chaque champ doit être associé à un <label> pour rester accessible et compréhensible."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "html-listes-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle balise utilise-t-on pour créer une liste à puces, dont l'ordre des éléments n'a pas d'importance ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "<ol>", "is_correct": false },
+        { "id": "b", "text": "<ul>", "is_correct": true },
+        { "id": "c", "text": "<list>", "is_correct": false },
+        { "id": "d", "text": "<li>", "is_correct": false }
+      ],
+      "correct_answer_explanation": "<ul> signifie « unordered list » (liste non ordonnée) et affiche ses éléments avec des puces, sans numérotation. C'est le bon choix dès que l'ordre de présentation n'a pas d'incidence sur le sens, par exemple une liste d'ingrédients ou de fonctionnalités. Chaque élément à l'intérieur s'écrit avec une balise <li>.",
+      "wrong_answer_explanations": {
+        "a": "<ol> signifie « ordered list » et affiche une numérotation, à utiliser quand l'ordre compte réellement, comme les étapes d'une recette.",
+        "c": "<list> n'est pas une balise HTML reconnue. Cette confusion vient du mot anglais « list » mais HTML utilise des abréviations précises (ul, ol).",
+        "d": "<li> représente un seul élément de la liste, pas le conteneur global de la liste entière."
+      },
+      "memory_tip": "ul = unordered (puces), ol = ordered (numéros). Les deux contiennent des <li>.",
+      "concept_tested": "balise_ul_liste_non_ordonnee"
+    },
+    {
+      "id_temp": "html-listes-002",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "La liste ne s'affiche pas correctement. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: <ul>\n2:   <li>Pomme</li>\n3:   <p>Banane</p>\n4:   <li>Cerise</li>\n5: </ul>",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 utilise <p> au lieu de <li> à l'intérieur de la liste. Une balise <ul> ne doit contenir que des éléments <li> comme enfants directs. Mettre une autre balise comme <p> casse la structure attendue et peut provoquer un rendu incohérent (Banane n'aura pas de puce, par exemple).",
+      "wrong_answer_explanations": {
+        "a": "<li>Pomme</li> est un élément de liste correctement formé.",
+        "c": "<li>Cerise</li> est aussi correctement formé.",
+        "d": "</ul> referme correctement la liste, ce n'est pas la source du problème."
+      },
+      "memory_tip": "Une <ul> ou une <ol> ne doit contenir que des <li>, rien d'autre directement à l'intérieur.",
+      "concept_tested": "structure_valide_liste_ul"
+    },
+    {
+      "id_temp": "html-listes-003",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque balise de tableau à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "<table>", "right": "Conteneur global du tableau" },
+        { "left": "<tr>", "right": "Une ligne du tableau" },
+        { "left": "<th>", "right": "Une cellule d'en-tête (titre de colonne)" },
+        { "left": "<td>", "right": "Une cellule de donnée classique" }
+      ],
+      "correct_answer_explanation": "<table> englobe tout le tableau. À l'intérieur, chaque <tr> (table row) représente une ligne. Dans chaque ligne, on trouve des cellules : <th> (table header) pour les titres de colonnes ou de lignes, généralement affichés en gras et centrés par défaut, et <td> (table data) pour les cellules de contenu normal. Cette hiérarchie table > tr > (th ou td) est systématique.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "table = le tableau entier, tr = une ligne (row), th = titre (header), td = donnée (data).",
+      "concept_tested": "correspondance_balises_tableau"
+    },
+    {
+      "id_temp": "html-listes-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Combien de lignes ce tableau HTML va-t-il afficher (en comptant la ligne d'en-tête) ?",
+      "code_snippet": "<table>\n  <tr>\n    <th>Nom</th>\n    <th>Âge</th>\n  </tr>\n  <tr>\n    <td>Lina</td>\n    <td>28</td>\n  </tr>\n  <tr>\n    <td>Sam</td>\n    <td>34</td>\n  </tr>\n</table>",
+      "choices": [
+        { "id": "a", "text": "2 lignes", "is_correct": false },
+        { "id": "b", "text": "3 lignes", "is_correct": true },
+        { "id": "c", "text": "4 lignes", "is_correct": false },
+        { "id": "d", "text": "6 lignes", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque balise <tr> représente une ligne du tableau, peu importe si elle contient des <th> ou des <td>. Il y a ici trois <tr> : une ligne d'en-tête (Nom, Âge) et deux lignes de données (Lina/28 et Sam/34). Le total est donc bien 3 lignes affichées verticalement.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignorerait l'une des lignes de données présentes dans le code.",
+        "c": "Il n'y a que trois balises <tr> dans ce code, pas quatre.",
+        "d": "6 correspondrait au nombre total de cellules (th + td), pas au nombre de lignes."
+      },
+      "memory_tip": "Compte les <tr> pour connaître le nombre de lignes, peu importe ce qu'il y a dedans (th ou td).",
+      "concept_tested": "comptage_lignes_tr_tableau"
+    },
+    {
+      "id_temp": "html-listes-005",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la balise qui associe un texte descriptif à un champ de formulaire, pour l'accessibilité.",
+      "code_snippet": "<___ for=\"email\">Adresse email :</___>\n<input type=\"email\" id=\"email\">",
+      "choices": [
+        { "id": "a", "text": "label", "is_correct": true },
+        { "id": "b", "text": "caption", "is_correct": false },
+        { "id": "c", "text": "title", "is_correct": false },
+        { "id": "d", "text": "legend", "is_correct": false }
+      ],
+      "correct_answer_explanation": "<label> associe un texte explicatif à un champ de formulaire grâce à l'attribut for, qui doit correspondre exactement à l'id du champ ciblé. Cette association permet à l'utilisateur de cliquer sur le texte pour activer le champ, et elle est indispensable pour les lecteurs d'écran qui annoncent le label avant de laisser l'utilisateur remplir le champ.",
+      "wrong_answer_explanations": {
+        "b": "<caption> sert à donner un titre à un tableau <table>, pas à associer un texte à un champ de formulaire.",
+        "c": "title est un attribut qui affiche une infobulle au survol, ce n'est pas la balise dédiée à l'accessibilité des formulaires.",
+        "d": "<legend> sert de titre à un groupe de champs encadré par <fieldset>, pas à un champ individuel."
+      },
+      "memory_tip": "label = étiquette. L'attribut for doit pointer vers l'id du champ qu'il décrit.",
+      "concept_tested": "balise_label_attribut_for"
+    },
+    {
+      "id_temp": "html-listes-006",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : l'attribut for de la balise <label> doit avoir la même valeur que l'attribut name du champ qu'il décrit.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. L'attribut for du <label> doit correspondre à l'attribut id du champ, pas à son name. id et name servent à des choses différentes : id identifie un élément unique dans la page (utile pour CSS, JavaScript et label), tandis que name identifie la donnée envoyée au serveur lors de la soumission du formulaire. Les deux peuvent avoir la même valeur par convention, mais ce n'est pas une obligation, et c'est l'id qui compte pour le label.",
+      "wrong_answer_explanations": {
+        "a": "Cette confusion entre id et name est fréquente car les deux ressemblent à des identifiants, mais seul id fait le lien avec for."
+      },
+      "memory_tip": "label for = pointe vers l'id, pas vers le name. id pour le lien visuel, name pour l'envoi des données.",
+      "concept_tested": "for_pointe_vers_id_pas_name"
+    },
+    {
+      "id_temp": "html-listes-007",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quel attribut de la balise <input> définit le type de champ (texte, email, mot de passe, case à cocher...) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "kind", "is_correct": false },
+        { "id": "b", "text": "type", "is_correct": true },
+        { "id": "c", "text": "format", "is_correct": false },
+        { "id": "d", "text": "input-type", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'attribut type détermine le comportement et l'apparence du champ <input>. Par exemple, type=\"text\" donne un champ de texte simple, type=\"email\" valide automatiquement le format d'une adresse email, type=\"password\" masque les caractères saisis, et type=\"checkbox\" affiche une case à cocher. C'est l'attribut le plus important de cette balise, car il en change radicalement le comportement.",
+      "wrong_answer_explanations": {
+        "a": "kind n'est pas un attribut HTML reconnu pour <input>.",
+        "c": "format n'existe pas comme attribut de <input> en HTML standard.",
+        "d": "input-type n'est pas la bonne syntaxe ; l'attribut s'appelle simplement type, sans préfixe."
+      },
+      "memory_tip": "type définit la nature du champ. Change juste cette valeur pour transformer complètement le champ.",
+      "concept_tested": "attribut_type_input"
+    },
+    {
+      "id_temp": "html-listes-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour former un formulaire valide avec un champ texte et un bouton d'envoi.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "</form>" },
+        { "id": "b", "text": "<form>" },
+        { "id": "c", "text": "<label for=\"nom\">Nom :</label>" },
+        { "id": "d", "text": "<input type=\"text\" id=\"nom\">" },
+        { "id": "e", "text": "<button type=\"submit\">Envoyer</button>" }
+      ],
+      "correct_order": ["b", "c", "d", "e", "a"],
+      "correct_answer_explanation": "On ouvre d'abord <form> pour créer le conteneur du formulaire. À l'intérieur, on place le <label> qui décrit le champ, suivi de l'<input> correspondant grâce à l'id partagé. Le <button type=\"submit\"> permet à l'utilisateur de valider et envoyer les données. Enfin, </form> referme le formulaire. L'ordre label puis input est une convention de lisibilité, même si certains placent l'input avant.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Un formulaire s'ouvre, contient ses champs avec leurs labels, propose un bouton d'envoi, puis se referme.",
+      "concept_tested": "structure_formulaire_complet"
+    },
+    {
+      "id_temp": "html-listes-009",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code HTML dans le navigateur ?",
+      "code_snippet": "<ol>\n  <li>Préchauffer le four</li>\n  <li>Mélanger les ingrédients</li>\n  <li>Enfourner 20 minutes</li>\n</ol>",
+      "choices": [
+        { "id": "a", "text": "Trois éléments avec des puces rondes, sans numéro.", "is_correct": false },
+        { "id": "b", "text": "Trois éléments numérotés 1, 2, 3.", "is_correct": true },
+        { "id": "c", "text": "Un seul long paragraphe sans séparation.", "is_correct": false },
+        { "id": "d", "text": "Une erreur car <ol> nécessite un attribut obligatoire.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "<ol> (ordered list) numérote automatiquement chaque <li> qu'elle contient, en commençant par 1 par défaut. Le résultat affiché sera donc « 1. Préchauffer le four », « 2. Mélanger les ingrédients », « 3. Enfourner 20 minutes », chacun sur sa propre ligne. La numérotation est gérée automatiquement par le navigateur, sans qu'on ait besoin de l'écrire soi-même dans le HTML.",
+      "wrong_answer_explanations": {
+        "a": "Les puces rondes sont l'affichage par défaut d'une <ul>, pas d'une <ol> qui affiche des numéros.",
+        "c": "Chaque <li> est un élément de bloc qui s'affiche sur sa propre ligne, jamais fusionné en un seul paragraphe.",
+        "d": "<ol> fonctionne très bien sans aucun attribut supplémentaire ; aucun attribut n'est obligatoire pour un usage basique."
+      },
+      "memory_tip": "ol = ordered = numéroté automatiquement par le navigateur, à partir de 1.",
+      "concept_tested": "rendu_liste_ordonnee_numerotation"
+    },
+    {
+      "id_temp": "html-listes-010",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle balise permet de créer une liste déroulante dans un formulaire, parmi laquelle l'utilisateur choisit une seule option ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "<dropdown>", "is_correct": false },
+        { "id": "b", "text": "<select>", "is_correct": true },
+        { "id": "c", "text": "<list>", "is_correct": false },
+        { "id": "d", "text": "<input type=\"dropdown\">", "is_correct": false }
+      ],
+      "correct_answer_explanation": "<select> crée une liste déroulante. À l'intérieur, chaque choix possible s'écrit avec une balise <option>. L'utilisateur clique sur le menu pour dérouler la liste et sélectionner une valeur. C'est l'élément adapté quand il y a plusieurs choix possibles mais qu'on ne veut afficher qu'une seule option à la fois pour économiser l'espace visuel.",
+      "wrong_answer_explanations": {
+        "a": "<dropdown> n'est pas une balise HTML reconnue, même si le mot anglais correspond au concept visuel recherché.",
+        "c": "<list> n'existe pas en HTML standard comme balise de formulaire.",
+        "d": "\"dropdown\" n'est pas une valeur valide pour l'attribut type de <input>. Les listes déroulantes utilisent une balise dédiée, <select>, pas <input>."
+      },
+      "memory_tip": "select = sélectionner dans une liste déroulante, avec des <option> à l'intérieur.",
+      "concept_tested": "balise_select_liste_deroulante"
+    },
+    {
+      "id_temp": "html-listes-011",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète l'attribut qui rend ce champ obligatoire avant l'envoi du formulaire.",
+      "code_snippet": "<input type=\"text\" id=\"nom\" ___>",
+      "choices": [
+        { "id": "a", "text": "required", "is_correct": true },
+        { "id": "b", "text": "mandatory", "is_correct": false },
+        { "id": "c", "text": "must", "is_correct": false },
+        { "id": "d", "text": "obligatoire", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'attribut required empêche la soumission du formulaire tant que ce champ n'est pas rempli. Le navigateur affiche automatiquement un message d'erreur natif si l'utilisateur tente d'envoyer le formulaire sans avoir complété le champ. C'est un attribut booléen : sa simple présence suffit, sans avoir besoin de lui donner une valeur (required=\"required\" fonctionne aussi mais required seul est suffisant).",
+      "wrong_answer_explanations": {
+        "b": "mandatory n'est pas un attribut HTML reconnu, même si le mot anglais évoque l'idée d'obligation.",
+        "c": "must n'existe pas comme attribut HTML standard.",
+        "d": "Les attributs HTML restent toujours en anglais, même dans un projet francophone. \"obligatoire\" ne serait pas reconnu par le navigateur."
+      },
+      "memory_tip": "required = obligatoire. Attribut booléen : sa simple présence active la règle.",
+      "concept_tested": "attribut_required_champ_obligatoire"
+    },
+    {
+      "id_temp": "html-listes-012",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Le label ne sélectionne pas le champ quand on clique dessus. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: <form>\n2:   <label for=\"newsletter\">S'abonner à la newsletter</label>\n3:   <input type=\"checkbox\" id=\"abonnement\">\n4:   <button type=\"submit\">Valider</button>\n5: </form>",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": true },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le for de la ligne 2 vaut \"newsletter\" alors que l'id du champ à la ligne 3 vaut \"abonnement\". Ces deux valeurs doivent être strictement identiques pour que le navigateur fasse le lien entre le label et le champ. À cause de cette différence, cliquer sur le texte du label n'active pas la case à cocher. Il faut corriger l'un des deux pour qu'ils correspondent.",
+      "wrong_answer_explanations": {
+        "b": "<input type=\"checkbox\" id=\"abonnement\"> est syntaxiquement correct ; le problème est la non-correspondance avec le for du label, pas une erreur de syntaxe sur cette ligne précise.",
+        "c": "Le bouton de soumission est correctement écrit.",
+        "d": "</form> referme correctement le formulaire."
+      },
+      "memory_tip": "for et id doivent être des copies exactes l'un de l'autre, lettre pour lettre.",
+      "concept_tested": "correspondance_for_id_exacte"
+    },
+    {
+      "id_temp": "html-listes-013",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque valeur de l'attribut type d'un <input> à son comportement.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "text", "right": "Champ de texte libre sur une ligne" },
+        { "left": "password", "right": "Champ de texte dont les caractères sont masqués" },
+        { "left": "checkbox", "right": "Case à cocher, plusieurs choix possibles" },
+        { "left": "radio", "right": "Bouton à sélectionner, un seul choix possible parmi un groupe" }
+      ],
+      "correct_answer_explanation": "Chaque valeur de type transforme l'apparence et le comportement de <input>. text accepte n'importe quel caractère visible. password masque la saisie avec des points ou astérisques pour la confidentialité. checkbox permet de cocher plusieurs cases indépendamment. radio, lui, n'autorise qu'un seul choix actif parmi un groupe de boutons partageant le même attribut name. Confondre checkbox et radio est une erreur fréquente chez les débutants.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "checkbox = plusieurs choix possibles, radio = un seul choix parmi le groupe.",
+      "concept_tested": "types_input_comportements"
+    },
+    {
+      "id_temp": "html-listes-014",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pour que plusieurs boutons radio appartiennent au même groupe (un seul sélectionnable à la fois), quel attribut doivent-ils partager ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "id", "is_correct": false },
+        { "id": "b", "text": "name", "is_correct": true },
+        { "id": "c", "text": "value", "is_correct": false },
+        { "id": "d", "text": "group", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les boutons radio doivent partager la même valeur d'attribut name pour être reconnus comme appartenant au même groupe exclusif. Sélectionner l'un d'eux désélectionne automatiquement les autres du même groupe. Chaque bouton garde un id différent (pour son label) mais doit avoir le même name pour fonctionner ensemble.",
+      "wrong_answer_explanations": {
+        "a": "id doit au contraire être unique pour chaque champ, jamais partagé entre plusieurs éléments de la page.",
+        "c": "value définit la donnée envoyée si ce bouton précis est sélectionné, elle est différente pour chaque option, pas partagée.",
+        "d": "group n'est pas un attribut HTML reconnu pour les boutons radio."
+      },
+      "memory_tip": "Même name = même groupe radio = un seul choix actif à la fois.",
+      "concept_tested": "attribut_name_groupe_radio"
+    },
+    {
+      "id_temp": "html-listes-015",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : la balise <textarea> permet à l'utilisateur de saisir un texte sur plusieurs lignes.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. <textarea> crée une zone de texte redimensionnable qui accepte plusieurs lignes, contrairement à <input type=\"text\"> qui ne propose qu'une seule ligne de saisie. <textarea> est idéal pour des champs comme un message, un commentaire ou une description longue. Sa taille de départ peut se régler avec les attributs rows et cols.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse confondrait <textarea> avec <input type=\"text\">, qui lui est bien limité à une seule ligne."
+      },
+      "memory_tip": "textarea = zone de texte étendue, sur plusieurs lignes. input text = une seule ligne.",
+      "concept_tested": "balise_textarea_multilignes"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Liste non ordonnée",
+      "short_definition": "Liste à puces créée avec <ul>, utilisée quand l'ordre des éléments n'a pas d'importance.",
+      "concrete_example": "<ul><li>Pomme</li><li>Pain</li></ul> affiche deux éléments avec des puces."
+    },
+    {
+      "term": "Liste ordonnée",
+      "short_definition": "Liste numérotée créée avec <ol>, utilisée quand l'ordre des éléments compte.",
+      "concrete_example": "<ol><li>Étape 1</li><li>Étape 2</li></ol> affiche une numérotation automatique."
+    },
+    {
+      "term": "Tableau HTML",
+      "short_definition": "Structure de données organisée en lignes et colonnes avec <table>, <tr>, <th> et <td>.",
+      "concrete_example": "Un tableau de prix avec une ligne d'en-tête (<th>) et plusieurs lignes de produits (<td>)."
+    },
+    {
+      "term": "Formulaire",
+      "short_definition": "Conteneur HTML <form> qui regroupe des champs de saisie pour collecter des informations de l'utilisateur.",
+      "concrete_example": "Un formulaire de contact avec un champ nom, un champ email et un bouton d'envoi."
+    },
+    {
+      "term": "label",
+      "short_definition": "Balise qui associe un texte descriptif à un champ de formulaire via l'attribut for.",
+      "concrete_example": "<label for=\"email\">Email :</label> relié à <input id=\"email\"> par la valeur partagée."
+    },
+    {
+      "term": "Attribut required",
+      "short_definition": "Attribut booléen qui rend un champ de formulaire obligatoire avant l'envoi.",
+      "concrete_example": "<input type=\"text\" required> empêche la soumission du formulaire si le champ est vide."
+    },
+    {
+      "term": "Bouton radio",
+      "short_definition": "Champ de type radio permettant de choisir une seule option parmi un groupe partageant le même name.",
+      "concrete_example": "Trois boutons radio avec name=\"taille\" permettent de choisir une seule taille parmi S, M ou L."
+    }
+  ]
+}

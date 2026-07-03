@@ -1,0 +1,366 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "CSS — Box-shadow et effets visuels",
+  "lesson": {
+    "title": "Ajouter du relief et de la douceur à l'interface",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "border-radius arrondit les coins d'un élément, de légèrement arrondi à complètement circulaire selon la valeur utilisée. box-shadow ajoute une ombre portée autour d'un élément, donnant une impression de profondeur ou de relief."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "box-shadow: decalage-x decalage-y flou etendue couleur; accepte jusqu'à cinq valeurs. decalage-x et decalage-y déplacent l'ombre horizontalement et verticalement, flou adoucit ses bords, etendue agrandit ou réduit sa taille, et couleur définit sa teinte."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Une box-shadow fonctionne comme la lumière du soleil projetant l'ombre d'un objet posé sur une table : le décalage indique la direction de la lumière, le flou indique à quel point les bords de l'ombre sont nets ou diffus, et la couleur est généralement une teinte sombre et semi-transparente."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "border-radius: 50%; appliqué à un élément parfaitement carré le transforme en cercle parfait. Sur un élément rectangulaire, la même valeur donne une ellipse. C'est une technique très utilisée pour créer des avatars ronds à partir d'images carrées."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-box-shadow-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle propriété CSS permet d'arrondir les coins d'un élément ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "corner-radius", "is_correct": false },
+        { "id": "b", "text": "border-radius", "is_correct": true },
+        { "id": "c", "text": "round-corners", "is_correct": false },
+        { "id": "d", "text": "box-radius", "is_correct": false }
+      ],
+      "correct_answer_explanation": "border-radius définit le rayon de courbure appliqué aux quatre coins d'un élément. Une petite valeur comme 4px donne des coins légèrement arrondis, tandis qu'une valeur élevée ou 50% peut transformer complètement la forme de l'élément, jusqu'à obtenir un cercle parfait sur un élément carré.",
+      "wrong_answer_explanations": {
+        "a": "corner-radius n'est pas une propriété CSS reconnue, même si le nom semble logique.",
+        "c": "round-corners n'existe pas non plus comme propriété CSS standard.",
+        "d": "box-radius n'est pas le nom correct ; la propriété officielle est border-radius, car elle s'applique techniquement au niveau de la bordure de la boîte."
+      },
+      "memory_tip": "border-radius arrondit les coins, de légèrement incurvés jusqu'au cercle parfait avec 50% sur un carré.",
+      "concept_tested": "propriete_border_radius"
+    },
+    {
+      "id_temp": "css-box-shadow-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la déclaration pour ajouter une ombre décalée de 4 pixels vers le bas et la droite, avec un flou de 8 pixels et une couleur grise semi-transparente.",
+      "code_snippet": ".carte {\n  ___: 4px 4px 8px rgba(0, 0, 0, 0.3);\n}",
+      "choices": [
+        { "id": "a", "text": "text-shadow", "is_correct": false },
+        { "id": "b", "text": "border-shadow", "is_correct": false },
+        { "id": "c", "text": "box-shadow", "is_correct": true },
+        { "id": "d", "text": "shadow", "is_correct": false }
+      ],
+      "correct_answer_explanation": "box-shadow ajoute une ombre portée autour de la boîte entière d'un élément. Ici, 4px 4px décale l'ombre de 4 pixels vers la droite et vers le bas, 8px adoucit ses bords avec du flou, et rgba(0, 0, 0, 0.3) lui donne une couleur noire semi-transparente, un choix courant pour un effet d'ombre naturel et discret.",
+      "wrong_answer_explanations": {
+        "a": "text-shadow applique une ombre uniquement au texte d'un élément, pas à sa boîte entière (fond, bordure inclus).",
+        "b": "border-shadow n'est pas une propriété CSS reconnue.",
+        "d": "shadow seul n'existe pas comme propriété CSS ; il faut toujours préciser box-shadow ou text-shadow selon le contexte."
+      },
+      "memory_tip": "box-shadow ombre toute la boîte de l'élément. text-shadow ombre uniquement le texte.",
+      "concept_tested": "propriete_box_shadow_syntaxe"
+    },
+    {
+      "id_temp": "css-box-shadow-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : appliquer border-radius: 50%; à un élément parfaitement carré le transforme en cercle parfait.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Quand la largeur et la hauteur d'un élément sont strictement identiques, appliquer border-radius: 50%; arrondit chaque coin exactement jusqu'au centre de chaque côté, ce qui produit un cercle parfait. C'est la technique standard pour transformer une image carrée en avatar rond, en combinant souvent cette propriété avec object-fit: cover; pour bien cadrer l'image à l'intérieur du cercle.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait ce comportement bien connu et largement utilisé de border-radius: 50%; sur un élément carré, qui produit effectivement un cercle parfait."
+      },
+      "memory_tip": "border-radius: 50% sur un carré = cercle parfait. Sur un rectangle, cela donnerait plutôt une ellipse.",
+      "concept_tested": "border_radius_50_pourcent_cercle"
+    },
+    {
+      "id_temp": "css-box-shadow-004",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "L'ombre de cette carte ne s'affiche pas du tout. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: .carte {\n2:   background-color: white;\n3:   box-shado: 0 2px 6px rgba(0, 0, 0, 0.2);\n4:   border-radius: 8px;\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3 : la propriété s'écrit \"box-shadow\", pas \"box-shado\".", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Aucune erreur, ce code est correct.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 contient une faute de frappe : box-shado au lieu de box-shadow (il manque le « w » final). Le navigateur ne reconnaît pas cette propriété mal orthographiée et l'ignore silencieusement, sans afficher aucune ombre ni générer d'erreur visible dans la page.",
+      "wrong_answer_explanations": {
+        "a": "background-color: white; est correctement écrit.",
+        "c": "border-radius: 8px; est également correct et fonctionne indépendamment de la propriété box-shadow.",
+        "d": "Ce code contient bien une faute de frappe qui empêche l'ombre de s'afficher, ce n'est pas un code sans erreur."
+      },
+      "memory_tip": "Une lettre manquante dans le nom d'une propriété CSS suffit à la rendre totalement invisible pour le navigateur, sans message d'erreur.",
+      "concept_tested": "faute_frappe_box_shadow"
+    },
+    {
+      "id_temp": "css-box-shadow-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque valeur de box-shadow: 4px 4px 8px 2px red; à son rôle, dans l'ordre.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Premier 4px", "right": "Décalage horizontal de l'ombre" },
+        { "left": "Second 4px", "right": "Décalage vertical de l'ombre" },
+        { "left": "8px", "right": "Flou appliqué aux bords de l'ombre" },
+        { "left": "2px", "right": "Étendue, qui agrandit ou réduit la taille de l'ombre" }
+      ],
+      "correct_answer_explanation": "box-shadow suit un ordre précis de valeurs : décalage horizontal, décalage vertical, flou, étendue (optionnelle), puis couleur. Le décalage horizontal positif pousse l'ombre vers la droite, le décalage vertical positif la pousse vers le bas. Le flou adoucit progressivement les bords de l'ombre, et l'étendue, moins utilisée mais utile, agrandit ou rétrécit uniformément la taille de l'ombre avant application du flou.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "box-shadow suit l'ordre : horizontal, vertical, flou, étendue (optionnelle), couleur. Toujours dans cet ordre précis.",
+      "concept_tested": "ordre_valeurs_box_shadow"
+    },
+    {
+      "id_temp": "css-box-shadow-006",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec box-shadow: -6px -6px 10px rgba(0,0,0,0.25);, dans quelle direction l'ombre apparaît-elle par rapport à l'élément ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "En bas à droite de l'élément.", "is_correct": false },
+        { "id": "b", "text": "En haut à gauche de l'élément.", "is_correct": true },
+        { "id": "c", "text": "Directement derrière l'élément, sans aucun décalage visible.", "is_correct": false },
+        { "id": "d", "text": "Tout autour de l'élément de façon parfaitement égale.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Des valeurs négatives pour le décalage horizontal (-6px) et vertical (-6px) déplacent l'ombre respectivement vers la gauche et vers le haut, à l'opposé des valeurs positives qui la pousseraient vers la droite et le bas. L'ombre apparaît donc visuellement en haut à gauche de l'élément, comme si la source de lumière venait d'en bas à droite.",
+      "wrong_answer_explanations": {
+        "a": "Cette direction correspondrait à des valeurs positives de décalage, pas négatives comme c'est le cas ici.",
+        "c": "Les valeurs de décalage non nulles déplacent toujours l'ombre visiblement dans une direction précise, elle n'apparaît jamais parfaitement centrée derrière l'élément dans ce cas.",
+        "d": "Une répartition égale tout autour nécessiterait des décalages horizontal et vertical à 0, avec seulement du flou, ce qui n'est pas le cas ici."
+      },
+      "memory_tip": "Des décalages négatifs déplacent l'ombre vers le haut et la gauche ; des décalages positifs la déplacent vers le bas et la droite.",
+      "concept_tested": "sens_decalage_negatif_box_shadow"
+    },
+    {
+      "id_temp": "css-box-shadow-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que fait le mot-clé inset ajouté au début d'une déclaration box-shadow, comme box-shadow: inset 0 0 10px black; ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il double automatiquement l'intensité de l'ombre.", "is_correct": false },
+        { "id": "b", "text": "Il rend l'ombre complètement invisible.", "is_correct": false },
+        { "id": "c", "text": "Il applique l'ombre uniquement au texte contenu dans l'élément.", "is_correct": false },
+        { "id": "d", "text": "Il transforme l'ombre portée externe en ombre intérieure, comme si l'élément était creusé plutôt qu'en relief.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Par défaut, box-shadow crée une ombre portée à l'extérieur de l'élément, donnant une impression de relief, comme si l'élément flottait au-dessus de la page. Ajouter inset inverse cet effet et place l'ombre à l'intérieur des bords de l'élément, créant une impression de creux ou d'enfoncement, une technique utilisée par exemple pour donner un effet « pressé » à un bouton actif.",
+      "wrong_answer_explanations": {
+        "a": "inset ne modifie jamais l'intensité de l'ombre, seulement sa position (à l'intérieur plutôt qu'à l'extérieur de l'élément).",
+        "b": "L'ombre reste parfaitement visible avec inset ; elle change simplement de position par rapport à l'élément, sans devenir invisible.",
+        "c": "L'ombre appliquée au texte uniquement relève de la propriété text-shadow, totalement distincte de box-shadow et de son option inset."
+      },
+      "memory_tip": "inset transforme une ombre en relief (par défaut) en une ombre en creux, à l'intérieur de l'élément.",
+      "concept_tested": "mot_cle_inset_box_shadow"
+    },
+    {
+      "id_temp": "css-box-shadow-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces déclarations dans l'ordre pour créer une carte avec coins arrondis et ombre légère.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": ".carte {" },
+        { "id": "b", "text": "  border-radius: 12px;" },
+        { "id": "c", "text": "  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);" },
+        { "id": "d", "text": "}" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "On ouvre le sélecteur, puis on peut déclarer border-radius et box-shadow dans n'importe quel ordre entre elles (l'ordre des propriétés CSS n'affecte pas le résultat, contrairement à l'ordre des sélecteurs), avant de refermer la règle. Ensemble, ces deux propriétés créent un effet de carte moderne très répandu dans les interfaces web actuelles, avec des coins doux et une légère élévation visuelle.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "border-radius et box-shadow se combinent souvent pour créer l'effet visuel classique d'une carte moderne.",
+      "concept_tested": "construction_carte_radius_et_shadow"
+    },
+    {
+      "id_temp": "css-box-shadow-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la syntaxe pour donner des coins arrondis différents sur chaque coin (haut-gauche 4px, haut-droit 8px, bas-droit 4px, bas-gauche 8px).",
+      "code_snippet": ".forme {\n  border-radius: 4px ___ 4px 8px;\n}",
+      "choices": [
+        { "id": "a", "text": "8px", "is_correct": true },
+        { "id": "b", "text": "4px", "is_correct": false },
+        { "id": "c", "text": "0", "is_correct": false },
+        { "id": "d", "text": "50%", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec quatre valeurs, border-radius suit l'ordre : haut-gauche, haut-droit, bas-droit, bas-gauche (sens horaire en partant du coin supérieur gauche). Pour obtenir 4px, 8px, 4px, 8px dans cet ordre, la deuxième valeur (haut-droit) doit être 8px, exactement comme la quatrième valeur (bas-gauche), ce qui donne l'alternance recherchée entre les coins.",
+      "wrong_answer_explanations": {
+        "b": "4px donnerait un rayon identique sur les quatre coins (puisque la première et troisième valeur sont déjà 4px), ce qui ne créerait pas l'alternance recherchée avec 8px sur les coins opposés.",
+        "c": "0 annulerait complètement l'arrondi du coin haut-droit, ce qui ne correspond pas à la valeur de 8px recherchée pour ce coin précis.",
+        "d": "50% est une valeur bien trop élevée pour cet effet ; elle transformerait ce coin en quart de cercle complet, très différent d'un léger arrondi de 8px."
+      },
+      "memory_tip": "border-radius avec quatre valeurs suit l'ordre : haut-gauche, haut-droit, bas-droit, bas-gauche, dans le sens horaire.",
+      "concept_tested": "border_radius_quatre_valeurs_ordre"
+    },
+    {
+      "id_temp": "css-box-shadow-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : on peut appliquer plusieurs ombres à un même élément en séparant chaque déclaration box-shadow par une virgule.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. box-shadow accepte plusieurs jeux de valeurs séparés par une virgule, chacun définissant une ombre distincte superposée aux autres. Par exemple, box-shadow: 0 1px 2px black, 0 4px 8px gray; applique deux ombres différentes simultanément sur le même élément, une technique utilisée pour créer des effets d'ombre plus riches et réalistes, combinant une ombre proche nette et une ombre plus éloignée et diffuse.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait cette capacité bien réelle de box-shadow à empiler plusieurs ombres distinctes via une simple séparation par virgule."
+      },
+      "memory_tip": "Une virgule dans box-shadow sépare plusieurs ombres superposées, chacune avec ses propres valeurs.",
+      "concept_tested": "box_shadow_multiples_ombres"
+    },
+    {
+      "id_temp": "css-box-shadow-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi utilise-t-on souvent une couleur avec transparence (comme rgba) plutôt qu'une couleur opaque pour une box-shadow ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une ombre opaque n'est techniquement pas prise en charge par les navigateurs.", "is_correct": false },
+        { "id": "b", "text": "La transparence est obligatoire dans la syntaxe de box-shadow.", "is_correct": false },
+        { "id": "c", "text": "Cela accélère le temps de rendu de la page par le navigateur.", "is_correct": false },
+        { "id": "d", "text": "Pour obtenir un effet d'ombre plus naturel et discret, qui se fond mieux avec le fond de la page derrière l'élément.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une ombre réelle projetée par la lumière n'est jamais totalement opaque et noire ; elle laisse toujours transparaître un peu de ce qui se trouve en dessous. Utiliser une couleur avec un canal alpha (comme rgba(0, 0, 0, 0.2)) imite ce comportement naturel, produisant un effet visuellement plus doux et réaliste qu'une ombre en noir plein, qui paraîtrait souvent trop dure et artificielle sur une interface moderne.",
+      "wrong_answer_explanations": {
+        "a": "Les navigateurs supportent parfaitement les couleurs opaques dans box-shadow ; ce n'est pas une limitation technique, seulement un choix esthétique.",
+        "b": "La transparence n'est jamais obligatoire dans la syntaxe de box-shadow ; une couleur opaque classique comme black reste tout à fait valide.",
+        "c": "Le niveau de transparence de la couleur n'a aucune incidence mesurable sur la vitesse de rendu de la page par le navigateur."
+      },
+      "memory_tip": "Une ombre semi-transparente imite le comportement naturel de la lumière, plus douce et réaliste qu'une ombre opaque.",
+      "concept_tested": "raison_transparence_box_shadow_naturelle"
+    },
+    {
+      "id_temp": "css-box-shadow-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un bouton a normalement box-shadow: 0 4px 6px rgba(0,0,0,0.2);. Au clic, une règle .bouton:active { box-shadow: none; } s'applique. Quel effet visuel cela produit-il ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le bouton semble s'enfoncer légèrement, car son ombre disparaît pendant le clic, donnant une impression de pression physique.", "is_correct": true },
+        { "id": "b", "text": "Le bouton devient complètement invisible pendant le clic.", "is_correct": false },
+        { "id": "c", "text": "Le bouton change de couleur de fond automatiquement.", "is_correct": false },
+        { "id": "d", "text": "Rien ne change visuellement, box-shadow: none n'a aucun effet une fois qu'une ombre existe déjà.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En supprimant l'ombre pendant l'état actif (:active, qui correspond au moment précis du clic), le bouton perd son impression de relief flottant et paraît visuellement plus « plat » ou enfoncé, imitant l'effet d'un vrai bouton physique pressé. C'est une technique d'interaction très utilisée pour donner un retour visuel immédiat et satisfaisant à l'utilisateur lors du clic.",
+      "wrong_answer_explanations": {
+        "b": "Retirer une ombre ne rend jamais un élément invisible ; seul l'effet de relief visuel disparaît, le bouton reste parfaitement visible.",
+        "c": "box-shadow: none; ne modifie en rien la couleur de fond de l'élément ; ce sont deux propriétés complètement indépendantes.",
+        "d": "box-shadow: none; annule parfaitement une ombre précédemment définie, y compris celle héritée de l'état normal du bouton ; l'effet visuel est donc bien réel et perceptible."
+      },
+      "memory_tip": "Retirer l'ombre à l'état :active donne une impression physique de bouton pressé, une technique d'interaction très courante.",
+      "concept_tested": "effet_box_shadow_none_etat_active"
+    },
+    {
+      "id_temp": "css-box-shadow-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence entre box-shadow et text-shadow ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "text-shadow applique une ombre uniquement au texte, box-shadow applique une ombre à la boîte entière de l'élément.", "is_correct": true },
+        { "id": "b", "text": "box-shadow ne fonctionne que sur des éléments contenant du texte.", "is_correct": false },
+        { "id": "c", "text": "text-shadow ne peut recevoir aucune couleur.", "is_correct": false },
+        { "id": "d", "text": "Il n'existe aucune différence, ce sont deux syntaxes strictement équivalentes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "box-shadow projette une ombre autour de la boîte complète de l'élément (son fond, sa bordure, sa forme globale), tandis que text-shadow projette une ombre uniquement autour des caractères du texte affiché à l'intérieur de l'élément, sans affecter le reste de la boîte. Les deux propriétés partagent une syntaxe de valeurs similaire (décalages, flou, couleur), mais s'appliquent à des éléments visuels différents.",
+      "wrong_answer_explanations": {
+        "b": "box-shadow fonctionne sur n'importe quel élément, avec ou sans texte à l'intérieur ; ce n'est pas une restriction liée au contenu textuel.",
+        "c": "text-shadow accepte parfaitement une couleur, exactement comme box-shadow, en dernier paramètre de sa déclaration.",
+        "d": "Bien que leur syntaxe se ressemble, ces deux propriétés ciblent des zones visuelles différentes de l'élément (sa boîte entière contre son texte uniquement)."
+      },
+      "memory_tip": "box-shadow = ombre de toute la boîte. text-shadow = ombre uniquement des lettres du texte.",
+      "concept_tested": "difference_box_shadow_vs_text_shadow"
+    },
+    {
+      "id_temp": "css-box-shadow-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque effet visuel recherché à la technique CSS correspondante.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Avatar rond à partir d'une image carrée", "right": "border-radius: 50% sur l'image" },
+        { "left": "Carte flottante avec relief léger", "right": "box-shadow avec un décalage positif et du flou" },
+        { "left": "Bouton qui semble s'enfoncer au clic", "right": "box-shadow: none ou réduite sur :active" },
+        { "left": "Champ de formulaire avec effet de creux", "right": "box-shadow avec le mot-clé inset" }
+      ],
+      "correct_answer_explanation": "Ces quatre techniques illustrent des usages très courants de border-radius et box-shadow dans des interfaces modernes. Elles permettent de créer de la profondeur, du relief ou des formes arrondies sans avoir besoin d'images ou d'éléments graphiques supplémentaires, uniquement avec des propriétés CSS natives et légères en termes de performance.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "border-radius façonne les formes, box-shadow ajoute la profondeur, inset inverse cette profondeur vers l'intérieur.",
+      "concept_tested": "usages_pratiques_radius_shadow"
+    },
+    {
+      "id_temp": "css-box-shadow-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "L'image censée devenir un avatar rond reste carrée, malgré la déclaration border-radius. Sur quelle ligne se trouve le problème le plus probable ?",
+      "code_snippet": "1: <img src=\"profil.jpg\" class=\"avatar\" width=\"100\" height=\"150\">\n2: \n3: .avatar {\n4:   border-radius: 50%;\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1 : la largeur (100) et la hauteur (150) de l'image ne sont pas égales, donc 50% produit une ellipse, pas un cercle.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : 50% n'est pas une valeur valide pour border-radius.", "is_correct": false },
+        { "id": "d", "text": "Aucune ligne, une image ne peut jamais recevoir de border-radius.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "border-radius: 50%; ne produit un cercle parfait que lorsque la largeur et la hauteur de l'élément sont strictement identiques. Ici, l'image fait 100 pixels de large pour 150 pixels de haut, ce qui donne une forme ovale (ellipse) plutôt qu'un cercle parfait. La correction consiste à donner des dimensions égales à l'image, par exemple width=\"100\" height=\"100\", éventuellement combinées à object-fit: cover; pour bien cadrer le contenu visuel.",
+      "wrong_answer_explanations": {
+        "b": "Le sélecteur .avatar est correctement écrit et cible bien l'image.",
+        "c": "50% est une valeur parfaitement valide pour border-radius ; le problème ne vient pas de cette valeur mais des dimensions inégales de l'élément.",
+        "d": "border-radius fonctionne parfaitement sur les balises <img>, exactement comme sur n'importe quel autre élément HTML."
+      },
+      "memory_tip": "border-radius: 50% ne donne un cercle parfait que si la largeur et la hauteur de l'élément sont strictement égales.",
+      "concept_tested": "erreur_dimensions_inegales_border_radius_50"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "border-radius",
+      "short_definition": "Propriété CSS qui arrondit les coins d'un élément, jusqu'au cercle parfait avec 50% sur un élément carré.",
+      "concrete_example": "border-radius: 50%; transforme une image carrée en cercle parfait."
+    },
+    {
+      "term": "box-shadow",
+      "short_definition": "Propriété CSS qui ajoute une ombre portée autour de la boîte entière d'un élément.",
+      "concrete_example": "box-shadow: 0 4px 8px rgba(0,0,0,0.2); crée une ombre douce sous l'élément."
+    },
+    {
+      "term": "text-shadow",
+      "short_definition": "Propriété CSS qui ajoute une ombre uniquement autour du texte d'un élément, pas de sa boîte entière.",
+      "concrete_example": "text-shadow: 1px 1px 2px black; donne un léger relief au texte affiché."
+    },
+    {
+      "term": "inset",
+      "short_definition": "Mot-clé de box-shadow qui transforme une ombre portée externe en ombre intérieure (effet de creux).",
+      "concrete_example": "box-shadow: inset 0 2px 4px black; donne un effet enfoncé, comme un champ de formulaire actif."
+    },
+    {
+      "term": "Décalage (offset)",
+      "short_definition": "Valeurs horizontale et verticale d'une box-shadow qui déterminent la direction de l'ombre.",
+      "concrete_example": "Un décalage de 4px 4px pousse l'ombre vers le bas et la droite de l'élément."
+    },
+    {
+      "term": "Flou (blur)",
+      "short_definition": "Troisième valeur de box-shadow qui adoucit les bords de l'ombre, la rendant plus ou moins diffuse.",
+      "concrete_example": "Un flou de 12px donne des bords d'ombre très doux, contre des bords nets avec un flou de 0."
+    },
+    {
+      "term": "Étendue (spread)",
+      "short_definition": "Quatrième valeur optionnelle de box-shadow qui agrandit ou réduit uniformément la taille de l'ombre.",
+      "concrete_example": "Une étendue positive de 2px rend l'ombre légèrement plus grande que l'élément lui-même."
+    }
+  ]
+}

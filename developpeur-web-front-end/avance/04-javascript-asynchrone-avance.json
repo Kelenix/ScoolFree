@@ -1,0 +1,373 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "JavaScript — Programmation asynchrone avancée",
+  "lesson": {
+    "title": "Gérer plusieurs opérations asynchrones à la fois",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Quand plusieurs opérations asynchrones indépendantes doivent s'exécuter, les attendre une par une avec await est souvent inutilement lent. Promise.all() permet de les lancer toutes en même temps et d'attendre qu'elles se terminent toutes."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Attendre plusieurs Promises avec await une par une, c'est comme faire chauffer trois plats l'un après l'autre au four. Promise.all(), c'est les mettre tous les trois en même temps : le temps total correspond au plus long des trois, pas à la somme de tous."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Promise.all() attend que toutes les Promises réussissent, et échoue immédiatement dès qu'une seule échoue (comportement « fail-fast »). Promise.allSettled(), à l'inverse, attend toujours que toutes les Promises se terminent, qu'elles réussissent ou échouent, et renvoie le détail de chacune sans jamais rejeter globalement."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Dans une chaîne de .then(), chaque bloc doit renvoyer une valeur (ou une nouvelle Promise) pour que le .then() suivant la reçoive correctement. Une erreur survenue n'importe où dans la chaîne remonte directement jusqu'au .catch() le plus proche, sans avoir besoin d'un catch après chaque étape individuelle."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-async-avance-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "À quoi sert Promise.all() ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "À exécuter plusieurs Promises en parallèle et à attendre qu'elles se résolvent toutes avant de continuer.", "is_correct": true },
+        { "id": "b", "text": "À exécuter des Promises les unes après les autres, dans un ordre strictement séquentiel.", "is_correct": false },
+        { "id": "c", "text": "À annuler toutes les Promises en cours d'exécution.", "is_correct": false },
+        { "id": "d", "text": "À transformer une fonction classique en fonction asynchrone.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Promise.all([promesse1, promesse2, promesse3]) lance toutes les Promises fournies en parallèle (elles démarrent quasiment en même temps) et renvoie une nouvelle Promise qui se résout seulement quand toutes les Promises d'origine ont réussi. Le résultat final est un tableau contenant les résultats, dans le même ordre que les Promises d'origine, peu importe l'ordre réel dans lequel elles se sont terminées.",
+      "wrong_answer_explanations": {
+        "b": "C'est l'inverse de l'intérêt principal de Promise.all() : elle exécute les opérations en parallèle, précisément pour éviter d'attendre chaque étape séquentiellement avec await un par un.",
+        "c": "Promise.all() n'a aucune capacité d'annulation ; elle se contente d'observer et de combiner le résultat de Promises déjà lancées.",
+        "d": "Cette transformation correspond au mot-clé async placé devant une déclaration de fonction, un concept totalement distinct de Promise.all()."
+      },
+      "memory_tip": "Promise.all = lancer plusieurs tâches en même temps et attendre que toutes soient terminées, comme plusieurs fours allumés simultanément.",
+      "concept_tested": "role_promise_all"
+    },
+    {
+      "id_temp": "js-async-avance-002",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console, en tenant compte des délais indiqués ?",
+      "code_snippet": "function attendre(valeur, delai) {\n  return new Promise(resolve => setTimeout(() => resolve(valeur), delai));\n}\n\nasync function executer() {\n  const resultats = await Promise.all([\n    attendre(\"A\", 300),\n    attendre(\"B\", 100),\n    attendre(\"C\", 200)\n  ]);\n  console.log(resultats);\n}\n\nexecuter();",
+      "choices": [
+        { "id": "a", "text": "[\"B\", \"C\", \"A\"] (dans l'ordre de résolution réel)", "is_correct": false },
+        { "id": "b", "text": "[\"A\", \"B\", \"C\"] (dans l'ordre d'origine du tableau)", "is_correct": true },
+        { "id": "c", "text": "\"A\"", "is_correct": false },
+        { "id": "d", "text": "Une erreur, car les délais sont différents.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Même si B se résout en premier (100ms), puis C (200ms), puis A (300ms), Promise.all() garantit que le tableau de résultats respecte toujours l'ordre d'origine des Promises fournies en argument, pas leur ordre réel de résolution. Le résultat final est donc [\"A\", \"B\", \"C\"], obtenu après environ 300ms (le délai du plus lent), une fois que toutes les Promises sont résolues.",
+      "wrong_answer_explanations": {
+        "a": "L'ordre de résolution réel (B, puis C, puis A) n'influence jamais l'ordre du tableau renvoyé par Promise.all(), qui reste toujours celui du tableau d'entrée.",
+        "c": "Promise.all() renvoie toujours un tableau contenant tous les résultats, jamais une seule valeur isolée.",
+        "d": "Des délais différents entre les Promises sont parfaitement normaux et attendus avec Promise.all() ; cela ne provoque aucune erreur, seulement un temps d'attente égal au délai le plus long."
+      },
+      "memory_tip": "Promise.all() respecte toujours l'ordre d'origine du tableau, jamais l'ordre réel de résolution des Promises.",
+      "concept_tested": "ordre_resultats_promise_all"
+    },
+    {
+      "id_temp": "js-async-avance-003",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : si une seule des Promises passées à Promise.all() est rejetée, l'ensemble de Promise.all() est immédiatement rejeté, même si les autres Promises n'ont pas encore terminé.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Promise.all() adopte un comportement dit « fail-fast » : dès qu'une seule des Promises fournies échoue, la Promise globale renvoyée par Promise.all() est immédiatement rejetée avec cette même erreur, sans attendre que les autres Promises se terminent. C'est pourquoi Promise.all() est adaptée uniquement quand on a besoin que TOUTES les opérations réussissent pour continuer ; sinon, Promise.allSettled() est plus appropriée.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse confondrait Promise.all() avec Promise.allSettled(), qui elle attend toujours que toutes les Promises se terminent, peu importe leur résultat individuel."
+      },
+      "memory_tip": "Promise.all() = un seul échec suffit à tout faire échouer immédiatement (fail-fast).",
+      "concept_tested": "comportement_fail_fast_promise_all"
+    },
+    {
+      "id_temp": "js-async-avance-004",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la syntaxe pour lancer trois requêtes fetch en parallèle et attendre qu'elles se terminent toutes.",
+      "code_snippet": "const [reponse1, reponse2, reponse3] = await Promise.___([\n  fetch(url1),\n  fetch(url2),\n  fetch(url3)\n]);",
+      "choices": [
+        { "id": "a", "text": "all", "is_correct": true },
+        { "id": "b", "text": "each", "is_correct": false },
+        { "id": "c", "text": "wait", "is_correct": false },
+        { "id": "d", "text": "group", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Promise.all() est la méthode statique conçue précisément pour ce cas d'usage : lancer plusieurs Promises en parallèle et récupérer tous leurs résultats une fois qu'elles ont toutes réussi. La déstructuration [reponse1, reponse2, reponse3] permet de récupérer directement chaque résultat dans une variable distincte, dans le même ordre que le tableau fourni.",
+      "wrong_answer_explanations": {
+        "b": "each n'est pas une méthode reconnue sur l'objet Promise en JavaScript standard.",
+        "c": "wait n'existe pas non plus comme méthode statique de Promise ; le mot-clé await est différent et s'utilise devant une expression, pas comme méthode de Promise.",
+        "d": "group n'est pas une méthode de l'objet Promise en JavaScript."
+      },
+      "memory_tip": "Promise.all() est la méthode à utiliser pour paralléliser plusieurs Promises et attendre qu'elles réussissent toutes.",
+      "concept_tested": "syntaxe_promise_all_destructuration"
+    },
+    {
+      "id_temp": "js-async-avance-005",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code met beaucoup plus de temps que nécessaire à s'exécuter, car les trois requêtes s'exécutent l'une après l'autre au lieu d'être parallélisées. Sur quelle ligne se trouve la cause de cette lenteur ?",
+      "code_snippet": "1: async function chargerDonnees() {\n2:   const utilisateurs = await fetch(\"/api/utilisateurs\");\n3:   const produits = await fetch(\"/api/produits\");\n4:   const commandes = await fetch(\"/api/commandes\");\n5:   return { utilisateurs, produits, commandes };\n6: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Lignes 2 à 4 (les trois await consécutifs)", "is_correct": true },
+        { "id": "c", "text": "Ligne 5", "is_correct": false },
+        { "id": "d", "text": "Ligne 6", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque await met en pause l'exécution jusqu'à la résolution complète de sa Promise avant de passer à la ligne suivante. Ici, la requête produits ne démarre même pas tant que utilisateurs n'est pas totalement terminée, et il en va de même pour commandes après produits. Les trois requêtes s'exécutent donc en série, ce qui additionne leurs durées, alors qu'elles sont indépendantes et pourraient démarrer toutes en même temps avec Promise.all(), ce qui réduirait le temps total au délai de la requête la plus lente seulement.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la fonction asynchrone en elle-même n'est pas responsable de cette lenteur ; c'est la façon d'enchaîner les await à l'intérieur qui pose problème.",
+        "c": "Le retour de l'objet combiné est correct et n'a aucune influence sur le temps d'exécution des requêtes précédentes.",
+        "d": "L'accolade fermante ne joue aucun rôle dans la performance du code."
+      },
+      "memory_tip": "Des await consécutifs sur des opérations indépendantes s'exécutent en série. Utilise Promise.all() pour les paralléliser quand c'est possible.",
+      "concept_tested": "lenteur_await_sequentiel_au_lieu_parallele"
+    },
+    {
+      "id_temp": "js-async-avance-006",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque méthode statique de Promise à son comportement.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Promise.all()", "right": "Se résout quand toutes réussissent, rejette dès qu'une seule échoue" },
+        { "left": "Promise.allSettled()", "right": "Attend toujours que toutes se terminent, réussite ou échec, sans jamais rejeter globalement" },
+        { "left": "Promise.race()", "right": "Se résout ou rejette dès que la première Promise se termine, peu importe le résultat" },
+        { "left": "Promise.any()", "right": "Se résout dès qu'une seule réussit, ignore les échecs sauf si toutes échouent" }
+      ],
+      "correct_answer_explanation": "Ces quatre méthodes couvrent des besoins différents de coordination entre plusieurs Promises. all() exige un succès total. allSettled() donne un rapport complet sans jamais échouer globalement, utile pour des opérations indépendantes dont certaines peuvent échouer sans bloquer les autres. race() ne s'intéresse qu'à la toute première Promise terminée, utile par exemple pour un timeout. any() cherche le premier succès, en ignorant les échecs individuels tant qu'au moins une Promise finit par réussir.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "all = tout doit réussir. allSettled = toujours un rapport complet. race = le premier arrivé, peu importe le résultat. any = le premier succès.",
+      "concept_tested": "correspondance_methodes_promise_statiques"
+    },
+    {
+      "id_temp": "js-async-avance-007",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "function rapide() {\n  return new Promise(resolve => setTimeout(() => resolve(\"Rapide\"), 100));\n}\nfunction lent() {\n  return new Promise(resolve => setTimeout(() => resolve(\"Lent\"), 500));\n}\n\nasync function executer() {\n  const resultat = await Promise.race([rapide(), lent()]);\n  console.log(resultat);\n}\n\nexecuter();",
+      "choices": [
+        { "id": "a", "text": "Rapide", "is_correct": true },
+        { "id": "b", "text": "Lent", "is_correct": false },
+        { "id": "c", "text": "[\"Rapide\", \"Lent\"]", "is_correct": false },
+        { "id": "d", "text": "Une erreur, car deux Promises ne peuvent pas être comparées.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Promise.race() se résout (ou se rejette) dès que la toute première des Promises fournies se termine, en ignorant complètement les autres une fois ce premier résultat obtenu. Ici, rapide() se termine après 100ms, avant lent() qui prend 500ms. Le résultat de Promise.race() est donc \"Rapide\", et la Promise lent(), bien qu'elle continue en coulisses, n'a plus aucune influence sur le résultat déjà déterminé.",
+      "wrong_answer_explanations": {
+        "b": "\"Lent\" ne peut pas être le résultat, car elle se termine après \"Rapide\", et Promise.race() retient uniquement la toute première résolution rencontrée.",
+        "c": "Promise.race() ne renvoie jamais un tableau regroupant tous les résultats ; c'est le comportement de Promise.all() ou Promise.allSettled(), pas de race().",
+        "d": "Comparer des Promises par leur vitesse de résolution est exactement le rôle prévu de Promise.race() ; ce n'est pas une opération invalide."
+      },
+      "memory_tip": "Promise.race() = la première Promise à franchir la ligne d'arrivée gagne, peu importe si c'est un succès ou un échec.",
+      "concept_tested": "comportement_promise_race"
+    },
+    {
+      "id_temp": "js-async-avance-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour charger en parallèle les données de deux API et les combiner dans un objet.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "async function chargerTout() {" },
+        { "id": "b", "text": "  const [utilisateurs, produits] = await Promise.all([" },
+        { "id": "c", "text": "    fetch(\"/api/utilisateurs\").then(r => r.json())," },
+        { "id": "d", "text": "    fetch(\"/api/produits\").then(r => r.json())" },
+        { "id": "e", "text": "  ]);" },
+        { "id": "f", "text": "  return { utilisateurs, produits };" },
+        { "id": "g", "text": "}" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e", "f", "g"],
+      "correct_answer_explanation": "On déclare d'abord la fonction asynchrone. À l'intérieur, Promise.all() reçoit un tableau de deux Promises (chacune combinant fetch et l'extraction du JSON via .then()), lancées en parallèle. Une fois toutes deux résolues, la déstructuration récupère chaque résultat séparément. Enfin, on renvoie un objet combinant ces deux résultats. Cette structure évite d'attendre séquentiellement chaque requête, ce qui serait plus lent.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Regrouper des appels indépendants dans Promise.all() permet de les lancer en parallèle plutôt que successivement.",
+      "concept_tested": "construction_chargement_parallele_fetch"
+    },
+    {
+      "id_temp": "js-async-avance-009",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi Promise.allSettled() est-elle préférable à Promise.all() quand on veut connaître le résultat de chaque opération, même si certaines échouent ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que Promise.allSettled() ne rejette jamais globalement : elle renvoie toujours un tableau détaillant le statut (réussi ou échoué) de chaque Promise individuellement.", "is_correct": true },
+        { "id": "b", "text": "Parce que Promise.allSettled() est plus rapide à exécuter que Promise.all().", "is_correct": false },
+        { "id": "c", "text": "Parce que Promise.all() ne peut recevoir que deux Promises maximum.", "is_correct": false },
+        { "id": "d", "text": "Parce que Promise.allSettled() ne fonctionne qu'avec des appels fetch.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec Promise.all(), un seul échec fait échouer immédiatement l'ensemble, et on perd toute information sur les Promises qui auraient pu réussir. Promise.allSettled() attend toujours que toutes les Promises se terminent, et renvoie un tableau d'objets détaillant pour chacune si elle a réussi (avec sa valeur) ou échoué (avec son erreur), sans jamais provoquer de rejet global. C'est l'outil adapté quand chaque opération est indépendante et qu'on veut un rapport complet, même partiel.",
+      "wrong_answer_explanations": {
+        "b": "La vitesse d'exécution entre les deux méthodes est équivalente dans la plupart des cas ; la différence porte sur la gestion des échecs, pas sur la performance brute.",
+        "c": "Promise.all() peut recevoir un tableau de n'importe quelle taille de Promises, sans limite de deux.",
+        "d": "Promise.allSettled() fonctionne avec n'importe quel type de Promise, pas seulement celles issues de fetch."
+      },
+      "memory_tip": "allSettled() donne toujours un rapport complet, même en cas d'échecs partiels ; all() abandonne tout dès le premier échec.",
+      "concept_tested": "avantage_allsettled_sur_all"
+    },
+    {
+      "id_temp": "js-async-avance-010",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : chaque appel .then() dans une chaîne renvoie une nouvelle Promise, ce qui permet d'enchaîner plusieurs .then() à la suite.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Chaque .then() renvoie systématiquement une nouvelle Promise, résolue avec la valeur renvoyée par la fonction passée à ce .then(). C'est précisément ce mécanisme qui rend possible l'enchaînement de plusieurs .then() à la suite : chacun reçoit le résultat renvoyé par celui qui le précède, formant une chaîne de transformations successives.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le mécanisme même qui permet le chaînage des .then() : sans cette nouvelle Promise à chaque étape, il serait impossible d'enchaîner plusieurs transformations à la suite."
+      },
+      "memory_tip": "Chaque .then() renvoie une nouvelle Promise, ce qui permet de chaîner autant de .then() que nécessaire à la suite.",
+      "concept_tested": "chainage_then_nouvelle_promise"
+    },
+    {
+      "id_temp": "js-async-avance-011",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "La donnée transmise au second .then() est undefined au lieu du résultat attendu. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: fetch(\"/api/produit/1\")\n2:   .then(reponse => {\n3:     reponse.json();\n4:   })\n5:   .then(donnees => {\n6:     console.log(donnees);\n7:   });",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": true },
+        { "id": "c", "text": "Ligne 5", "is_correct": false },
+        { "id": "d", "text": "Ligne 6", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 appelle reponse.json() sans utiliser return. Le premier .then() se termine donc en renvoyant undefined (la valeur par défaut d'une fonction sans retour explicite), au lieu de renvoyer la Promise produite par .json(). Le second .then() reçoit alors undefined dans donnees, au lieu des données JSON attendues. La correction consiste à écrire return reponse.json(); pour transmettre correctement la Promise suivante dans la chaîne.",
+      "wrong_answer_explanations": {
+        "a": "L'appel fetch(\"/api/produit/1\") est correctement écrit et démarre la chaîne normalement.",
+        "c": "Le second .then() est correctement écrit ; le problème est que la valeur qu'il reçoit est incorrecte à cause de l'absence de return à l'étape précédente.",
+        "d": "console.log(donnees) affiche fidèlement ce qu'il reçoit ; ce n'est pas la source du problème, seulement le symptôme visible."
+      },
+      "memory_tip": "Dans une chaîne de .then() avec des accolades, chaque étape doit explicitement return sa valeur (ou sa Promise) pour la transmettre à l'étape suivante.",
+      "concept_tested": "oubli_return_dans_chaine_then"
+    },
+    {
+      "id_temp": "js-async-avance-012",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi utiliser une boucle for...of avec await plutôt que forEach() quand on veut traiter des éléments de façon asynchrone, l'un après l'autre ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que forEach() n'attend jamais les Promises retournées par sa fonction de callback, contrairement à une boucle for...of qui respecte chaque await.", "is_correct": true },
+        { "id": "b", "text": "Parce que forEach() ne peut pas parcourir des tableaux de plus de dix éléments.", "is_correct": false },
+        { "id": "c", "text": "Parce que for...of s'exécute toujours plus vite que forEach(), peu importe le contexte.", "is_correct": false },
+        { "id": "d", "text": "Parce que forEach() ne fonctionne qu'avec des chaînes de caractères.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "forEach() ignore complètement la valeur de retour de sa fonction de callback, y compris si celle-ci est une Promise issue d'un await interne : elle lance simplement toutes les itérations les unes après les autres sans jamais attendre leur résolution. Une boucle for...of classique, elle, respecte chaque await à l'intérieur de son corps, ce qui permet un traitement réellement séquentiel et attendu, itération par itération, quand c'est le comportement recherché.",
+      "wrong_answer_explanations": {
+        "b": "forEach() peut parcourir des tableaux de n'importe quelle taille, sans limite artificielle de dix éléments.",
+        "c": "Aucune des deux structures n'est intrinsèquement plus rapide que l'autre pour du code synchrone classique ; la différence concerne uniquement leur comportement face à des opérations asynchrones internes.",
+        "d": "forEach() fonctionne avec des tableaux, pas directement avec des chaînes de caractères (qui nécessiteraient d'être converties en tableau au préalable)."
+      },
+      "memory_tip": "forEach() n'attend jamais les Promises internes. Utilise for...of pour un traitement asynchrone réellement séquentiel.",
+      "concept_tested": "piege_foreach_avec_async_await"
+    },
+    {
+      "id_temp": "js-async-avance-013",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la structure qui capture une erreur survenue à n'importe quelle étape d'un Promise.all(), quand on utilise async/await.",
+      "code_snippet": "async function chargerDonnees() {\n  ___ {\n    const resultats = await Promise.all([fetch(url1), fetch(url2)]);\n    console.log(resultats);\n  } catch (erreur) {\n    console.log(\"Une requête a échoué :\", erreur);\n  }\n}",
+      "choices": [
+        { "id": "a", "text": "try", "is_correct": true },
+        { "id": "b", "text": "attempt", "is_correct": false },
+        { "id": "c", "text": "safe", "is_correct": false },
+        { "id": "d", "text": "guard", "is_correct": false }
+      ],
+      "correct_answer_explanation": "try entoure le code potentiellement risqué, ici l'appel à Promise.all(). Si l'une des Promises échoue, Promise.all() rejette globalement, et cette erreur est immédiatement récupérée par le bloc catch correspondant, exactement comme n'importe quelle autre erreur survenant avec await. Cette structure classique fonctionne aussi bien pour un seul await que pour une combinaison de plusieurs Promises via Promise.all().",
+      "wrong_answer_explanations": {
+        "b": "attempt n'est pas un mot-clé JavaScript reconnu pour la gestion d'erreurs.",
+        "c": "safe n'existe pas non plus comme mot-clé du langage pour ce rôle.",
+        "d": "guard n'est pas un mot-clé JavaScript standard pour la gestion d'erreurs ; la syntaxe correcte est try/catch."
+      },
+      "memory_tip": "try/catch capture les erreurs de n'importe quel await à l'intérieur, y compris celles venant d'un Promise.all() combiné.",
+      "concept_tested": "try_catch_autour_promise_all"
+    },
+    {
+      "id_temp": "js-async-avance-014",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "fetch(\"/api/inexistant\")\n  .then(reponse => {\n    if (!reponse.ok) {\n      throw new Error(\"Requête échouée\");\n    }\n    return reponse.json();\n  })\n  .then(donnees => {\n    console.log(donnees);\n  })\n  .catch(erreur => {\n    console.log(\"Erreur interceptée :\", erreur.message);\n  });",
+      "choices": [
+        { "id": "a", "text": "Erreur interceptée : Requête échouée", "is_correct": true },
+        { "id": "b", "text": "undefined", "is_correct": false },
+        { "id": "c", "text": "Le programme s'arrête brutalement sans rien afficher.", "is_correct": false },
+        { "id": "d", "text": "Les deux .then() s'exécutent l'un après l'autre malgré l'erreur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Si la réponse n'est pas correcte (reponse.ok vaut false, par exemple pour une erreur 404), throw new Error(...) déclenche une erreur à l'intérieur du premier .then(). Cette erreur interrompt immédiatement la chaîne normale et saute directement au .catch() le plus proche, en ignorant tous les .then() intermédiaires, y compris celui qui affiche donnees. Le message \"Erreur interceptée : Requête échouée\" s'affiche donc, correspondant au message défini dans l'erreur levée.",
+      "wrong_answer_explanations": {
+        "b": "Le second .then() n'est jamais exécuté à cause de l'erreur levée avant lui ; donc console.log(donnees) ne s'exécute jamais, et rien de tel que undefined n'est affiché ici.",
+        "c": "Le .catch() intercepte proprement l'erreur, ce qui évite tout arrêt brutal du programme ; le message d'erreur choisi s'affiche normalement dans la console.",
+        "d": "Une erreur levée dans un .then() saute directement au .catch() le plus proche, sans exécuter les .then() intermédiaires restants."
+      },
+      "memory_tip": "throw à l'intérieur d'un .then() saute directement au .catch() suivant, en ignorant tous les .then() entre les deux.",
+      "concept_tested": "propagation_erreur_throw_vers_catch"
+    },
+    {
+      "id_temp": "js-async-avance-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quel est le principal bénéfice de performance apporté par Promise.all() par rapport à plusieurs await consécutifs sur des opérations indépendantes ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le temps total d'attente correspond au délai de l'opération la plus longue, au lieu de la somme des délais de toutes les opérations.", "is_correct": true },
+        { "id": "b", "text": "Chaque requête individuelle devient elle-même plus rapide à s'exécuter.", "is_correct": false },
+        { "id": "c", "text": "Le nombre de requêtes envoyées au serveur est automatiquement réduit.", "is_correct": false },
+        { "id": "d", "text": "Les erreurs deviennent impossibles grâce à Promise.all().", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En lançant toutes les opérations indépendantes en parallèle avec Promise.all(), le temps total d'attente correspond au délai de la plus lente d'entre elles, alors qu'avec des await consécutifs, les délais s'additionnent puisque chaque opération attend que la précédente soit entièrement terminée avant de démarrer. Sur trois requêtes de 300ms chacune, la version séquentielle prend environ 900ms, tandis que la version parallèle avec Promise.all() ne prend qu'environ 300ms.",
+      "wrong_answer_explanations": {
+        "b": "Promise.all() ne modifie en rien la vitesse d'exécution individuelle de chaque requête ; elle change uniquement la façon dont elles sont orchestrées ensemble, en parallèle plutôt qu'en série.",
+        "c": "Le nombre de requêtes envoyées reste strictement identique, que l'on utilise Promise.all() ou des await successifs ; seul le moment de leur déclenchement change.",
+        "d": "Les erreurs restent tout aussi possibles avec Promise.all() ; elle a même un comportement fail-fast qui rejette immédiatement dès la première erreur rencontrée."
+      },
+      "memory_tip": "Paralléliser des opérations indépendantes réduit le temps total au délai du plus lent, au lieu de l'additionner à tous les autres.",
+      "concept_tested": "benefice_performance_promise_all_parallele"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Promise.all()",
+      "short_definition": "Méthode qui exécute plusieurs Promises en parallèle et se résout quand toutes réussissent, ou rejette dès qu'une échoue.",
+      "concrete_example": "Promise.all([fetch(url1), fetch(url2)]) lance deux requêtes en même temps."
+    },
+    {
+      "term": "Promise.allSettled()",
+      "short_definition": "Méthode qui attend que toutes les Promises se terminent, réussite ou échec, sans jamais rejeter globalement.",
+      "concrete_example": "Promise.allSettled([p1, p2]) renvoie le statut détaillé de chaque Promise, même si l'une échoue."
+    },
+    {
+      "term": "Promise.race()",
+      "short_definition": "Méthode qui se résout ou rejette dès que la première Promise fournie se termine.",
+      "concrete_example": "Promise.race([requeteLente, timeout]) peut servir à limiter le temps d'attente d'une requête."
+    },
+    {
+      "term": "Fail-fast",
+      "short_definition": "Comportement qui interrompt immédiatement une opération dès la première erreur détectée.",
+      "concrete_example": "Promise.all() suit un comportement fail-fast : un seul échec suffit à rejeter l'ensemble."
+    },
+    {
+      "term": "Chaînage de .then()",
+      "short_definition": "Enchaînement de plusieurs .then() successifs, chacun recevant la valeur renvoyée par le précédent.",
+      "concrete_example": "fetch(url).then(r => r.json()).then(donnees => console.log(donnees)) chaîne deux transformations."
+    },
+    {
+      "term": "Propagation d'erreur",
+      "short_definition": "Mécanisme par lequel une erreur survenue dans une chaîne de Promises remonte directement au .catch() le plus proche.",
+      "concrete_example": "Une erreur levée dans le premier .then() saute directement au .catch() final, en ignorant les .then() intermédiaires."
+    },
+    {
+      "term": "for...of avec await",
+      "short_definition": "Structure de boucle qui respecte chaque await interne, contrairement à forEach() qui les ignore.",
+      "concrete_example": "for (const url of urls) { await fetch(url); } traite chaque requête l'une après l'autre, dans l'ordre."
+    }
+  ]
+}

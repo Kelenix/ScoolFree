@@ -1,0 +1,352 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "intermediaire",
+  "module": "Express — Middleware avancé et gestion des erreurs",
+  "lesson": {
+    "title": "Structurer la gestion d'erreur d'une application Express",
+    "duration_estimate_minutes": 7,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Express propose un type spécial de middleware, le middleware de gestion d'erreur, reconnaissable à sa signature à quatre paramètres (err, req, res, next), placé généralement tout à la fin de la chaîne de middlewares et de routes."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Pour transmettre une erreur à ce middleware spécial depuis une route ou un middleware normal, on appelle next(erreur) avec l'erreur en argument, plutôt que next() sans argument, qui continuerait simplement vers l'élément suivant."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Dans une route asynchrone (async), une erreur levée par une opération avec await n'est pas automatiquement transmise à next() par Express (dans ses versions classiques) : il faut explicitement l'intercepter avec try/catch et appeler next(erreur)."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Un middleware de gestion d'erreur fonctionne comme un service après-vente central : peu importe à quel stade du parcours (quel middleware ou quelle route) un problème survient, il est redirigé vers ce même point final unique, qui sait comment répondre de façon cohérente."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "express-erreurs-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Qu'est-ce qui distingue syntaxiquement un middleware de gestion d'erreur des autres middlewares en Express ?",
+      "code_snippet": "app.use((err, req, res, next) => {\n  console.error(err.stack);\n  res.status(500).send(\"Une erreur est survenue.\");\n});",
+      "choices": [
+        { "id": "a", "text": "Il possède quatre paramètres (err, req, res, next) au lieu des trois habituels (req, res, next), ce qui permet à Express de le reconnaître comme un middleware dédié à la gestion des erreurs.", "is_correct": true },
+        { "id": "b", "text": "Il doit obligatoirement être défini avant toutes les autres routes de l'application.", "is_correct": false },
+        { "id": "c", "text": "Il ne peut jamais être défini avec app.use(), contrairement aux autres middlewares.", "is_correct": false },
+        { "id": "d", "text": "Il doit obligatoirement porter le nom de fonction 'gestionErreur' pour être reconnu par Express.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Express identifie un middleware de gestion d'erreur uniquement par son nombre de paramètres : quatre (err, req, res, next), contrairement aux middlewares classiques qui n'en ont que trois (req, res, next). Cette signature particulière indique à Express que ce middleware ne doit être appelé que lorsqu'une erreur est explicitement transmise via next(erreur), pas lors du déroulement normal d'une requête sans erreur.",
+      "wrong_answer_explanations": {
+        "b": "Un middleware de gestion d'erreur est généralement placé à la fin de la chaîne (après toutes les routes), pas avant elles, précisément pour pouvoir intercepter les erreurs survenues n'importe où en amont.",
+        "c": "app.use() reste la méthode standard pour enregistrer un middleware de gestion d'erreur, exactement comme pour un middleware classique ; seule sa signature à quatre paramètres le distingue.",
+        "d": "Express ne se base sur aucun nom de fonction particulier pour reconnaître un middleware de gestion d'erreur ; seul le nombre de paramètres de la fonction (quatre) compte réellement."
+      },
+      "memory_tip": "Un middleware de gestion d'erreur se reconnaît uniquement à ses quatre paramètres (err, req, res, next), pas à son nom ni sa position déclarée avant les routes.",
+      "concept_tested": "signature_middleware_erreur"
+    },
+    {
+      "id_temp": "express-erreurs-002",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : appeler next(erreur), avec un argument, indique à Express de sauter directement au middleware de gestion d'erreur le plus proche, en ignorant les middlewares et routes normaux restants.",
+      "code_snippet": "app.get(\"/produits/:id\", (req, res, next) => {\n  const produit = trouverProduit(req.params.id);\n  if (!produit) {\n    return next(new Error(\"Produit introuvable\"));\n  }\n  res.send(produit);\n});",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Dès qu'un argument est passé à next() (comme next(new Error('...'))), Express comprend qu'une erreur s'est produite et saute directement au middleware de gestion d'erreur le plus proche, en ignorant tous les middlewares et routes normaux qui auraient autrement été exécutés ensuite. C'est différent d'un simple next() sans argument, qui continue normalement vers l'élément suivant de la chaîne.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le comportement précis de next() avec un argument, justement conçu pour signaler une erreur et rediriger directement vers la gestion d'erreur, en court-circuitant le reste de la chaîne normale."
+      },
+      "memory_tip": "next(erreur) avec un argument saute directement au middleware de gestion d'erreur, contournant le reste de la chaîne normale.",
+      "concept_tested": "comportement_next_avec_erreur"
+    },
+    {
+      "id_temp": "express-erreurs-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nombre de paramètres qu'un middleware de gestion d'erreur doit posséder pour être reconnu comme tel par Express.",
+      "code_snippet": "Un middleware de gestion d'erreur possède ___ paramètres : err, req, res, next.",
+      "choices": [
+        { "id": "a", "text": "trois", "is_correct": false },
+        { "id": "b", "text": "quatre", "is_correct": true },
+        { "id": "c", "text": "deux", "is_correct": false },
+        { "id": "d", "text": "cinq", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un middleware de gestion d'erreur possède exactement quatre paramètres : err (l'erreur transmise), req, res, et next. C'est ce nombre précis de paramètres qui permet à Express de le distinguer automatiquement d'un middleware classique (à trois paramètres) et de ne l'appeler que lorsqu'une erreur est explicitement signalée via next(erreur).",
+      "wrong_answer_explanations": {
+        "a": "Trois paramètres (req, res, next) caractérisent un middleware classique, pas un middleware de gestion d'erreur.",
+        "c": "Deux paramètres ne correspondent à aucune signature standard de middleware en Express, ni classique ni de gestion d'erreur.",
+        "d": "Cinq paramètres iraient au-delà de la signature attendue ; Express ne reconnaît un middleware de gestion d'erreur qu'avec exactement quatre paramètres."
+      },
+      "memory_tip": "err, req, res, next : exactement quatre paramètres pour qu'Express reconnaisse un middleware de gestion d'erreur.",
+      "concept_tested": "nombre_parametres_middleware_erreur"
+    },
+    {
+      "id_temp": "express-erreurs-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec cette application Express, que reçoit un client envoyant une requête GET vers /produits/999 (un id inexistant) ?",
+      "code_snippet": "app.get(\"/produits/:id\", (req, res, next) => {\n  const produit = null;\n  if (!produit) {\n    return next(new Error(\"Produit introuvable\"));\n  }\n  res.send(produit);\n});\n\napp.use((err, req, res, next) => {\n  res.status(404).send({ erreur: err.message });\n});",
+      "choices": [
+        { "id": "a", "text": "Un code de statut 200 avec un corps vide, car produit vaut null.", "is_correct": false },
+        { "id": "b", "text": "Un code de statut 404 avec le corps { erreur: \"Produit introuvable\" }, car next(erreur) transmet l'erreur au middleware de gestion d'erreur qui construit cette réponse.", "is_correct": true },
+        { "id": "c", "text": "Le serveur plante complètement, car next() ne peut jamais recevoir d'argument en Express.", "is_correct": false },
+        { "id": "d", "text": "Un code de statut 500 générique, sans aucun message d'erreur spécifique dans le corps de la réponse.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Puisque produit vaut null, la condition déclenche next(new Error(\"Produit introuvable\")), transmettant cette erreur au middleware de gestion d'erreur suivant (reconnu par ses quatre paramètres). Ce middleware construit alors explicitement une réponse avec le code de statut 404 et un corps JSON contenant le message de l'erreur (err.message), soit { erreur: \"Produit introuvable\" }, exactement le comportement voulu.",
+      "wrong_answer_explanations": {
+        "a": "La condition if (!produit) est vraie ici, déclenchant next(erreur) plutôt que res.send(produit), qui n'est donc jamais exécuté.",
+        "c": "next() peut parfaitement recevoir un argument (une erreur) en Express ; c'est même le mécanisme standard pour transmettre une erreur au middleware de gestion d'erreur dédié.",
+        "d": "Le middleware de gestion d'erreur défini ici construit explicitement une réponse avec le code 404 et un message précis tiré de err.message, pas un code 500 générique sans détail."
+      },
+      "memory_tip": "next(erreur) transmet l'erreur au middleware de gestion d'erreur, qui peut construire une réponse précise selon son contenu.",
+      "concept_tested": "flux_complet_next_erreur_middleware"
+    },
+    {
+      "id_temp": "express-erreurs-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément de la gestion d'erreur Express à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "next(erreur)", "right": "Transmet une erreur au middleware de gestion d'erreur le plus proche" },
+        { "left": "Middleware (err, req, res, next)", "right": "Reçoit et traite les erreurs transmises via next(erreur)" },
+        { "left": "try/catch dans une route async", "right": "Intercepte une exception avant de la transmettre explicitement via next(erreur)" },
+        { "left": "Position en fin de chaîne", "right": "Emplacement conventionnel du middleware de gestion d'erreur, après toutes les routes" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments travaillent ensemble pour former une gestion d'erreur cohérente dans une application Express. next(erreur) déclenche le mécanisme. Le middleware à quatre paramètres reçoit et traite l'erreur. try/catch est nécessaire dans les routes asynchrones pour intercepter une exception avant de la transmettre explicitement. Et la position en fin de chaîne garantit que ce middleware peut recevoir les erreurs provenant de n'importe quelle route ou middleware déclaré avant lui.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "next(erreur) transmet, le middleware à 4 paramètres traite, try/catch intercepte dans l'async, et la position en fin de chaîne centralise tout.",
+      "concept_tested": "synthese_elements_gestion_erreur_express"
+    },
+    {
+      "id_temp": "express-erreurs-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une erreur levée (throw) dans une route asynchrone Express (async) n'est-elle pas automatiquement transmise au middleware de gestion d'erreur, contrairement à une route synchrone classique dans les versions historiques d'Express ?",
+      "code_snippet": "app.get(\"/produits/:id\", async (req, res, next) => {\n  const produit = await baseDeDonnees.trouver(req.params.id);\n  if (!produit) {\n    throw new Error(\"Produit introuvable\");\n  }\n  res.send(produit);\n});",
+      "choices": [
+        { "id": "a", "text": "throw ne peut techniquement jamais être utilisé à l'intérieur d'une fonction async, quel que soit le contexte.", "is_correct": false },
+        { "id": "b", "text": "Une route asynchrone ne peut jamais recevoir le paramètre next, contrairement à une route synchrone.", "is_correct": false },
+        { "id": "c", "text": "Cette limitation ne concerne que les routes utilisant la méthode POST, jamais les routes GET.", "is_correct": false },
+        { "id": "d", "text": "Dans les versions historiques d'Express, une exception levée à l'intérieur d'une fonction async devient un rejet de la Promise renvoyée par cette route, qu'Express ne surveille pas automatiquement sans une gestion explicite ; il faut donc intercepter cette erreur avec try/catch et appeler next(erreur) soi-même.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une fonction async renvoie toujours une Promise ; lorsqu'elle lève une exception avec throw, cette Promise est rejetée plutôt que de faire planter directement le programme. Dans les versions historiques d'Express (avant la version 5, où ce comportement a été amélioré), Express n'attache pas automatiquement de gestionnaire à cette Promise rejetée, donc l'erreur ne remonte jamais toute seule jusqu'au middleware de gestion d'erreur : il faut explicitement l'intercepter avec un bloc try/catch et appeler next(erreur) dans le catch pour la transmettre correctement.",
+      "wrong_answer_explanations": {
+        "a": "throw fonctionne parfaitement à l'intérieur d'une fonction async, exactement comme dans du code synchrone ; il provoque simplement le rejet de la Promise renvoyée par la fonction, plutôt qu'un plantage immédiat.",
+        "b": "Une route asynchrone reçoit exactement les mêmes paramètres (req, res, next) qu'une route synchrone ; async ne modifie en rien la signature de la fonction de traitement.",
+        "c": "Cette limitation concerne toutes les méthodes HTTP de la même façon ; elle ne dépend pas de GET, POST, ou toute autre méthode utilisée pour la route."
+      },
+      "memory_tip": "Dans les versions historiques d'Express, une erreur dans une route async doit être explicitement transmise via try/catch et next(erreur).",
+      "concept_tested": "raison_erreur_async_non_automatique"
+    },
+    {
+      "id_temp": "express-erreurs-007",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette route asynchrone laisse une erreur potentielle totalement non gérée, sans jamais atteindre le middleware de gestion d'erreur. Quelle ligne devrait être ajoutée ou modifiée ?",
+      "code_snippet": "1: app.get(\"/produits/:id\", async (req, res, next) => {\n2:   const produit = await baseDeDonnees.trouver(req.params.id);\n3:   if (!produit) {\n4:     throw new Error(\"Produit introuvable\");\n5:   }\n6:   res.send(produit);\n7: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 6", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 1", "is_correct": false },
+        { "id": "d", "text": "Toute la fonction devrait être entourée d'un try/catch, avec un appel explicite à next(erreur) dans le bloc catch, plutôt que de simplement lever l'erreur avec throw sans capture, laissant la Promise rejetée sans gestionnaire.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Sans try/catch autour de cette logique, le throw à la ligne 4 rejette silencieusement la Promise renvoyée par cette route asynchrone, sans qu'Express (dans ses versions historiques) ne la transmette automatiquement au middleware de gestion d'erreur. Il faudrait réécrire la fonction avec try { ... } catch (erreur) { next(erreur); }, garantissant que toute exception survenant dans le bloc try (y compris un throw explicite) soit correctement transmise au bon endroit.",
+      "wrong_answer_explanations": {
+        "a": "res.send(produit) serait correctement exécuté si produit existait ; ce n'est pas la source du problème pour le scénario d'erreur décrit ici.",
+        "b": "L'appel await baseDeDonnees.trouver(...) est syntaxiquement correct ; le problème concerne l'absence de gestion de l'erreur potentiellement levée ensuite, pas cet appel lui-même.",
+        "c": "La déclaration de la route avec async est syntaxiquement correcte ; le problème est l'absence de try/catch à l'intérieur de son corps."
+      },
+      "memory_tip": "Toute route asynchrone Express devrait être entourée d'un try/catch, avec next(erreur) dans le catch, pour transmettre correctement les erreurs.",
+      "concept_tested": "necessite_try_catch_route_async_express"
+    },
+    {
+      "id_temp": "express-erreurs-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les éléments d'une route asynchrone Express gérant correctement une erreur potentielle.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "app.get(\"/produits/:id\", async (req, res, next) => {" },
+        { "id": "b", "text": "  try {" },
+        { "id": "c", "text": "    const produit = await baseDeDonnees.trouver(req.params.id);" },
+        { "id": "d", "text": "    if (!produit) throw new Error(\"Introuvable\");" },
+        { "id": "e", "text": "    res.send(produit);" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "Une route asynchrone bien construite suit cette structure : la déclaration de la route avec async, l'ouverture d'un bloc try englobant toute la logique risquée, l'appel await à l'opération asynchrone elle-même, la vérification et le déclenchement éventuel d'une erreur, puis l'envoi de la réponse en cas de succès. Un bloc catch (non inclus dans cette liste, mais indispensable) suivrait ensuite pour appeler next(erreur) en cas d'échec survenu n'importe où dans le bloc try.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Déclarer la route async, ouvrir un try, effectuer l'opération avec await, vérifier et lever si besoin, puis répondre en cas de succès.",
+      "concept_tested": "structure_route_async_bien_geree"
+    },
+    {
+      "id_temp": "express-erreurs-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : il est possible de définir plusieurs middlewares de gestion d'erreur successifs dans une application Express, chacun pouvant traiter certains types d'erreurs et transmettre les autres au suivant via next(erreur).",
+      "code_snippet": "app.use((err, req, res, next) => {\n  if (err.type === \"validation\") {\n    return res.status(400).send({ erreur: err.message });\n  }\n  next(err);\n});\n\napp.use((err, req, res, next) => {\n  res.status(500).send({ erreur: \"Erreur interne\" });\n});",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Express permet d'enchaîner plusieurs middlewares de gestion d'erreur, chacun pouvant traiter un type précis d'erreur (comme une erreur de validation) et renvoyer une réponse adaptée, ou bien transmettre l'erreur au suivant via next(err) si elle ne correspond pas à son domaine de responsabilité. Cela permet de structurer une gestion d'erreur modulaire, plutôt que de tout centraliser dans un unique middleware générique et complexe.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la possibilité, parfaitement valide en Express, d'enchaîner plusieurs middlewares de gestion d'erreur spécialisés, chacun transmettant au suivant ce qu'il ne prend pas explicitement en charge."
+      },
+      "memory_tip": "Plusieurs middlewares de gestion d'erreur peuvent s'enchaîner, chacun traitant un type précis et transmettant les autres via next(err).",
+      "concept_tested": "chainage_middlewares_erreur_specialises"
+    },
+    {
+      "id_temp": "express-erreurs-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète l'appel permettant de transmettre explicitement une erreur au middleware de gestion d'erreur depuis une route classique.",
+      "code_snippet": "if (!utilisateur) {\n  return ___(new Error(\"Utilisateur introuvable\"));\n}",
+      "choices": [
+        { "id": "a", "text": "next", "is_correct": true },
+        { "id": "b", "text": "throw", "is_correct": false },
+        { "id": "c", "text": "catch", "is_correct": false },
+        { "id": "d", "text": "resolve", "is_correct": false }
+      ],
+      "correct_answer_explanation": "next(erreur) est l'appel conventionnel pour transmettre explicitement une erreur au middleware de gestion d'erreur depuis une route ou un middleware classique (non asynchrone), en passant l'objet Error en argument. Express détecte cet argument et route automatiquement vers le middleware à quatre paramètres approprié.",
+      "wrong_answer_explanations": {
+        "b": "throw fonctionnerait dans une route strictement synchrone (Express l'interceptant automatiquement dans ce cas précis), mais next(erreur) reste l'appel conventionnel et explicite recommandé, en particulier pour la cohérence avec les routes asynchrones où throw seul ne suffit pas.",
+        "c": "'catch' n'est pas une fonction à appeler directement ; c'est un mot-clé de structure syntaxique (try/catch), pas un appel de fonction transmettant une erreur à Express.",
+        "d": "'resolve' est une fonction liée aux promesses, signalant un succès, pas un mécanisme de transmission d'erreur à un middleware Express."
+      },
+      "memory_tip": "next(erreur) est l'appel conventionnel pour transmettre explicitement une erreur au middleware de gestion d'erreur Express.",
+      "concept_tested": "appel_next_erreur_conventionnel"
+    },
+    {
+      "id_temp": "express-erreurs-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi place-t-on conventionnellement le middleware de gestion d'erreur tout à la fin de la chaîne, après toutes les routes de l'application ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Express l'exigerait techniquement pour des raisons de performance interne, sans rapport avec la logique de traitement des requêtes.", "is_correct": false },
+        { "id": "b", "text": "Un middleware de gestion d'erreur placé en fin de chaîne peut recevoir une erreur transmise depuis n'importe quelle route ou middleware déclaré avant lui, garantissant une couverture complète de l'application.", "is_correct": true },
+        { "id": "c", "text": "Un middleware de gestion d'erreur placé en fin de chaîne s'exécute systématiquement avant toutes les autres routes, quel que soit l'ordre déclaré.", "is_correct": false },
+        { "id": "d", "text": "Cette position n'a en réalité aucune importance ; le middleware de gestion d'erreur fonctionnerait identiquement placé n'importe où dans le fichier.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Express exécute les middlewares et routes dans l'ordre de leur déclaration. Si le middleware de gestion d'erreur était déclaré avant certaines routes, une erreur survenant dans ces routes-là ne pourrait jamais l'atteindre, puisqu'il aurait déjà été 'dépassé' dans l'ordre d'exécution normal. En le plaçant tout à la fin, après toutes les routes et middlewares classiques, on garantit qu'une erreur transmise depuis n'importe lequel d'entre eux pourra effectivement l'atteindre.",
+      "wrong_answer_explanations": {
+        "a": "Cette position n'a rien à voir avec une quelconque optimisation de performance interne ; elle est dictée par la logique séquentielle d'exécution des middlewares en Express.",
+        "c": "Un middleware, y compris de gestion d'erreur, s'exécute selon l'ordre de sa déclaration, pas avant tout le reste ; le placer en fin de chaîne signifie qu'il s'exécute en dernier dans le flux normal, mais peut être atteint directement en cas d'erreur transmise via next(erreur).",
+        "d": "La position a une importance réelle et déterminante : un middleware de gestion d'erreur placé trop tôt ne pourrait pas intercepter les erreurs survenant dans les routes déclarées après lui."
+      },
+      "memory_tip": "Placer le middleware de gestion d'erreur en fin de chaîne garantit qu'il peut recevoir les erreurs de toutes les routes déclarées avant lui.",
+      "concept_tested": "raison_position_fin_chaine_middleware_erreur"
+    },
+    {
+      "id_temp": "express-erreurs-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec cette application, que reçoit un client si baseDeDonnees.trouver() rejette avec une erreur, dans une version d'Express gérant automatiquement les rejets des routes async (Express 5 ou équivalent) ?",
+      "code_snippet": "app.get(\"/produits/:id\", async (req, res) => {\n  const produit = await baseDeDonnees.trouver(req.params.id);\n  res.send(produit);\n});\n\napp.use((err, req, res, next) => {\n  res.status(500).send({ erreur: err.message });\n});",
+      "choices": [
+        { "id": "a", "text": "Le serveur reste bloqué indéfiniment, sans jamais répondre au client.", "is_correct": false },
+        { "id": "b", "text": "Un code de statut 200 avec un corps vide, l'erreur étant simplement ignorée silencieusement.", "is_correct": false },
+        { "id": "c", "text": "Un code de statut 500 avec le message de l'erreur, car cette version d'Express transmet automatiquement le rejet de la Promise au middleware de gestion d'erreur, sans besoin explicite de try/catch.", "is_correct": true },
+        { "id": "d", "text": "Une erreur de syntaxe empêchant le démarrage complet du serveur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Dans les versions d'Express qui gèrent automatiquement les rejets de Promise des routes asynchrones, un rejet (comme celui provoqué par une erreur dans baseDeDonnees.trouver()) est automatiquement transmis au middleware de gestion d'erreur suivant, sans nécessiter de try/catch explicite dans la route elle-même. Le middleware défini ici construit une réponse avec le code 500 et le message de l'erreur, exactement comme il le ferait pour une erreur transmise manuellement via next(erreur).",
+      "wrong_answer_explanations": {
+        "a": "Le rejet de la Promise est correctement transmis au middleware de gestion d'erreur dans ce scénario, qui construit et envoie une réponse ; le client ne reste donc jamais bloqué indéfiniment.",
+        "b": "L'erreur n'est jamais ignorée silencieusement ; elle est explicitement transmise et traitée par le middleware de gestion d'erreur, qui construit une réponse reflétant cet échec.",
+        "d": "Ce code est syntaxiquement valide ; le comportement décrit ici concerne l'exécution à l'exécution (runtime), pas une erreur de syntaxe empêchant le démarrage du serveur."
+      },
+      "memory_tip": "Certaines versions récentes d'Express transmettent automatiquement le rejet d'une route async au middleware de gestion d'erreur, sans try/catch explicite nécessaire.",
+      "concept_tested": "gestion_automatique_rejet_express_recent"
+    },
+    {
+      "id_temp": "express-erreurs-013",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Ce middleware de gestion d'erreur n'est jamais appelé, même lorsqu'une route transmet explicitement une erreur. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: app.use((req, res, next) => {\n2:   res.status(500).send({ erreur: \"Erreur interne\" });\n3: });\n4:\n5: app.get(\"/produits/:id\", (req, res, next) => {\n6:   next(new Error(\"Produit introuvable\"));\n7: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 5", "is_correct": false },
+        { "id": "b", "text": "Ligne 6", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : ce middleware n'a que trois paramètres (req, res, next), il n'est donc pas reconnu par Express comme un middleware de gestion d'erreur, et ne recevra jamais l'erreur transmise via next(erreur).", "is_correct": true },
+        { "id": "d", "text": "Ligne 2", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Pour être reconnu comme middleware de gestion d'erreur, une fonction doit posséder exactement quatre paramètres (err, req, res, next). Ici, la ligne 1 n'en définit que trois (req, res, next), ce qui en fait un middleware classique aux yeux d'Express, jamais appelé en cas d'erreur transmise via next(erreur). Il faudrait réécrire cette signature en (err, req, res, next) pour que ce middleware soit correctement reconnu et invoqué lors d'une transmission d'erreur.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la route GET est syntaxiquement correcte.",
+        "b": "L'appel next(new Error(...)) est syntaxiquement correct et transmet bien une erreur ; le problème est qu'aucun middleware valide de gestion d'erreur n'est présent pour la recevoir.",
+        "d": "Le contenu de la réponse envoyée par ce middleware serait correct s'il était effectivement invoqué ; le problème est sa signature à trois paramètres, l'empêchant d'être reconnu comme gestionnaire d'erreur."
+      },
+      "memory_tip": "Un middleware avec seulement trois paramètres (req, res, next), même placé en fin de chaîne, n'est jamais reconnu comme gestionnaire d'erreur.",
+      "concept_tested": "erreur_signature_incorrecte_middleware_erreur"
+    },
+    {
+      "id_temp": "express-erreurs-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque erreur de conception à sa conséquence dans une application Express.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Middleware de gestion d'erreur avec seulement trois paramètres", "right": "N'est jamais reconnu ni appelé comme gestionnaire d'erreur" },
+        { "left": "throw sans try/catch dans une route async (Express classique)", "right": "Rejet de Promise non transmis automatiquement au middleware d'erreur" },
+        { "left": "Middleware de gestion d'erreur placé avant certaines routes", "right": "Ne peut pas intercepter les erreurs survenant dans ces routes déclarées après lui" },
+        { "left": "next() sans argument après une erreur détectée", "right": "Express continue normalement, sans jamais transmettre l'erreur au bon middleware" }
+      ],
+      "correct_answer_explanation": "Ces quatre erreurs de conception partagent un point commun : elles empêchent une erreur réelle d'atteindre le middleware censé la traiter, laissant potentiellement le client sans réponse adaptée, voire sans réponse du tout. Comprendre précisément ces pièges permet de construire une gestion d'erreur Express fiable et prévisible, couvrant l'ensemble de l'application.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ces erreurs de conception empêchent toutes qu'une erreur réelle atteigne le middleware censé la traiter correctement.",
+      "concept_tested": "synthese_erreurs_conception_gestion_erreur"
+    },
+    {
+      "id_temp": "express-erreurs-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il utile de créer des classes d'erreur personnalisées (comme ErreurValidation extends Error) plutôt que d'utiliser systématiquement la classe Error générique dans une application back-end structurée ?",
+      "code_snippet": "class ErreurValidation extends Error {\n  constructor(message) {\n    super(message);\n    this.type = \"validation\";\n    this.statusCode = 400;\n  }\n}",
+      "choices": [
+        { "id": "a", "text": "JavaScript interdit techniquement d'utiliser la classe Error générique plus d'une fois dans la même application.", "is_correct": false },
+        { "id": "b", "text": "Créer des classes d'erreur personnalisées est obligatoire depuis les versions récentes de JavaScript, une simple instance de Error générique n'étant plus valide.", "is_correct": false },
+        { "id": "c", "text": "Une classe d'erreur personnalisée peut porter des informations supplémentaires (comme un type ou un code de statut associé), permettant au middleware de gestion d'erreur de réagir différemment selon la nature précise de l'erreur reçue.", "is_correct": true },
+        { "id": "d", "text": "Une classe d'erreur personnalisée s'exécute systématiquement plus rapidement qu'une instance de la classe Error générique.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En étendant Error avec une classe personnalisée comme ErreurValidation, on peut y attacher des informations supplémentaires pertinentes (ici, this.type et this.statusCode), permettant au middleware de gestion d'erreur de distinguer précisément le type d'erreur reçue (par exemple avec if (err instanceof ErreurValidation) ou en vérifiant err.type) et de réagir en conséquence, avec le code de statut et le message appropriés à cette situation précise, plutôt que de traiter toutes les erreurs de façon identique et générique.",
+      "wrong_answer_explanations": {
+        "a": "La classe Error générique peut être instanciée autant de fois que nécessaire dans une application ; il n'existe aucune restriction technique de ce type en JavaScript.",
+        "b": "Utiliser directement la classe Error générique reste parfaitement valide en JavaScript moderne ; créer des classes personnalisées est une bonne pratique recommandée pour structurer la gestion d'erreur, pas une obligation technique du langage.",
+        "d": "Il n'y a aucune différence de performance mesurable entre une instance de Error générique et une instance d'une classe personnalisée qui l'étend ; le bénéfice est purement organisationnel, pas lié à la vitesse d'exécution."
+      },
+      "memory_tip": "Une classe d'erreur personnalisée peut porter des informations supplémentaires, permettant une gestion d'erreur plus précise et différenciée.",
+      "concept_tested": "avantage_classe_erreur_personnalisee"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Middleware de gestion d'erreur",
+      "short_definition": "Middleware Express à quatre paramètres (err, req, res, next), traitant les erreurs transmises.",
+      "concrete_example": "app.use((err, req, res, next) => { res.status(500).send(err.message); });"
+    },
+    {
+      "term": "next(erreur)",
+      "short_definition": "Appel transmettant explicitement une erreur au middleware de gestion d'erreur le plus proche.",
+      "concrete_example": "next(new Error(\"Introuvable\")); saute directement à la gestion d'erreur."
+    },
+    {
+      "term": "Rejet de Promise non géré",
+      "short_definition": "Situation où une erreur dans une route async n'est pas transmise faute de try/catch adapté.",
+      "concrete_example": "Un throw sans try/catch dans une route async classique peut ne jamais atteindre next(erreur)."
+    },
+    {
+      "term": "Classe d'erreur personnalisée",
+      "short_definition": "Classe étendant Error, portant des informations supplémentaires comme un type ou un code de statut.",
+      "concrete_example": "class ErreurValidation extends Error { constructor(m) { super(m); this.statusCode = 400; } }"
+    }
+  ]
+}

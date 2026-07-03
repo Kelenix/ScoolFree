@@ -1,0 +1,366 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "CSS — Flexbox avancé",
+  "lesson": {
+    "title": "Contrôler finement l'espace et la taille des éléments flexibles",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Par défaut, les enfants d'un conteneur flex tentent de tenir sur une seule ligne, quitte à rétrécir. flex-wrap: wrap; autorise ces enfants à passer à la ligne suivante quand l'espace horizontal devient insuffisant, plutôt que de les compresser indéfiniment."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "flex-grow, flex-shrink et flex-basis contrôlent individuellement chaque enfant flex. flex-grow définit sa capacité à grandir pour occuper l'espace restant, flex-shrink sa capacité à rétrécir si l'espace manque, et flex-basis sa taille de départ avant tout ajustement."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "flex-grow fonctionne comme des parts de gâteau à se répartir : si un enfant a flex-grow: 2 et un autre flex-grow: 1, le premier récupère deux fois plus de l'espace restant que le second, une fois que tous les enfants ont atteint leur taille de base."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "align-content contrôle l'espacement entre plusieurs lignes d'éléments flex (utile uniquement avec flex-wrap: wrap et plusieurs lignes). La propriété order permet de changer l'ordre d'affichage visuel d'un enfant flex, indépendamment de son ordre réel dans le code HTML."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-flexbox-avance-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que fait la propriété flex-wrap: wrap; appliquée à un conteneur flex ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle empêche définitivement les enfants de rétrécir.", "is_correct": false },
+        { "id": "b", "text": "Elle autorise les enfants à passer à la ligne suivante quand l'espace horizontal devient insuffisant, au lieu de les compresser.", "is_correct": true },
+        { "id": "c", "text": "Elle centre automatiquement tous les enfants du conteneur.", "is_correct": false },
+        { "id": "d", "text": "Elle inverse l'ordre d'affichage des enfants.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Par défaut (flex-wrap: nowrap), tous les enfants flex tentent de tenir sur une seule ligne, en rétrécissant si nécessaire pour y parvenir. flex-wrap: wrap; change ce comportement en autorisant les enfants qui ne tiennent plus à passer sur une nouvelle ligne, créant ainsi une disposition en plusieurs lignes plutôt qu'une compression excessive de chaque élément.",
+      "wrong_answer_explanations": {
+        "a": "flex-wrap ne contrôle pas la capacité à rétrécir des enfants ; c'est le rôle de flex-shrink, une propriété distincte.",
+        "c": "Le centrage des enfants se gère avec justify-content ou align-items, sans aucun rapport avec flex-wrap, qui concerne uniquement le passage à la ligne.",
+        "d": "L'inversion de l'ordre d'affichage se fait avec la propriété order sur chaque enfant, pas avec flex-wrap sur le conteneur."
+      },
+      "memory_tip": "flex-wrap: wrap autorise le passage à la ligne ; sans lui (nowrap par défaut), les enfants se compressent sur une seule ligne.",
+      "concept_tested": "role_flex_wrap"
+    },
+    {
+      "id_temp": "css-flexbox-avance-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la propriété qui permet à cet enfant flex de grandir deux fois plus que les autres pour occuper l'espace restant.",
+      "code_snippet": ".carte-principale {\n  ___: 2;\n}",
+      "choices": [
+        { "id": "a", "text": "flex-shrink", "is_correct": false },
+        { "id": "b", "text": "flex-basis", "is_correct": false },
+        { "id": "c", "text": "flex-grow", "is_correct": true },
+        { "id": "d", "text": "flex-order", "is_correct": false }
+      ],
+      "correct_answer_explanation": "flex-grow détermine la proportion d'espace restant qu'un enfant flex va s'approprier, une fois que tous les enfants ont atteint leur taille de base. Une valeur de 2 signifie que cet enfant récupère deux fois plus d'espace supplémentaire que les enfants voisins ayant flex-grow: 1 (la valeur par défaut étant 0, qui ne grandit pas du tout).",
+      "wrong_answer_explanations": {
+        "a": "flex-shrink contrôle la capacité de l'enfant à rétrécir si l'espace manque, pas sa capacité à grandir dans l'espace disponible.",
+        "b": "flex-basis définit la taille de départ de l'enfant avant tout ajustement, pas sa capacité à grandir davantage que les autres.",
+        "d": "flex-order n'est pas le nom correct de la propriété ; le nom exact est simplement order, sans le préfixe flex-."
+      },
+      "memory_tip": "flex-grow définit combien de parts d'espace restant un enfant récupère, proportionnellement aux autres enfants.",
+      "concept_tested": "propriete_flex_grow"
+    },
+    {
+      "id_temp": "css-flexbox-avance-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la propriété order modifie l'ordre réel des balises dans le fichier HTML, pas seulement leur ordre d'affichage visuel.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. order change uniquement l'ordre d'affichage visuel des enfants flex à l'écran, sans jamais toucher au code HTML source ni à l'ordre réel des éléments dans le DOM. C'est une propriété purement visuelle, ce qui signifie qu'un lecteur d'écran, lui, continuera de lire le contenu dans l'ordre du code HTML, pas dans l'ordre visuel défini par order, un point important pour l'accessibilité.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse confondrait un changement purement visuel (CSS) avec une modification réelle de la structure du document HTML, qui reste totalement inchangée par order."
+      },
+      "memory_tip": "order change seulement l'apparence visuelle, jamais l'ordre réel du code HTML ni la lecture par un lecteur d'écran.",
+      "concept_tested": "order_ne_modifie_pas_html_reel"
+    },
+    {
+      "id_temp": "css-flexbox-avance-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Les cartes de cette galerie restent toutes compressées sur une seule ligne au lieu de passer à la ligne suivante sur petit écran. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: .galerie {\n2:   display: flex;\n3:   gap: 16px;\n4: }\n5: .carte {\n6:   width: 200px;\n7: }",
+      "codesnippet_note": null,
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : il manque flex-wrap: wrap; sur le conteneur pour autoriser le passage à la ligne.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 6", "is_correct": false },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans flex-wrap: wrap; explicitement ajouté au conteneur .galerie, la valeur par défaut nowrap force tous les enfants à rester sur une seule ligne, en rétrécissant au besoin, même si l'espace horizontal devient insuffisant. Ajouter flex-wrap: wrap; à la ligne 2 permettrait aux cartes de passer naturellement à la ligne suivante dès que l'espace manque, un comportement essentiel pour une galerie responsive.",
+      "wrong_answer_explanations": {
+        "b": "gap: 16px; est une déclaration correcte qui gère l'espacement entre les cartes, sans rapport avec le passage à la ligne.",
+        "c": "width: 200px; fixe une taille de base cohérente pour chaque carte, ce n'est pas la source du problème de passage à la ligne.",
+        "d": "Le sélecteur .galerie est correctement défini, le problème vient du contenu manquant à l'intérieur de la déclaration, pas du sélecteur lui-même."
+      },
+      "memory_tip": "Sans flex-wrap: wrap, les enfants flex restent toujours sur une seule ligne, quitte à se comprimer excessivement.",
+      "concept_tested": "oubli_flex_wrap_compression_excessive"
+    },
+    {
+      "id_temp": "css-flexbox-avance-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque propriété flex individuelle à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "flex-grow", "right": "Capacité à grandir pour occuper l'espace restant" },
+        { "left": "flex-shrink", "right": "Capacité à rétrécir si l'espace manque" },
+        { "left": "flex-basis", "right": "Taille de départ avant tout ajustement de grow ou shrink" },
+        { "left": "order", "right": "Position d'affichage visuel parmi les autres enfants flex" }
+      ],
+      "correct_answer_explanation": "Ces quatre propriétés, appliquées individuellement à chaque enfant d'un conteneur flex, offrent un contrôle très précis de leur comportement. flex-grow et flex-shrink gèrent respectivement l'expansion et la compression face à l'espace disponible. flex-basis fixe le point de départ avant ces ajustements. order réorganise visuellement l'affichage, indépendamment de l'ordre du code source. Le raccourci flex combine souvent ces trois premières valeurs en une seule déclaration, comme flex: 1 1 200px;.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "grow = grandir, shrink = rétrécir, basis = taille de départ, order = position visuelle. Quatre leviers de contrôle individuel.",
+      "concept_tested": "correspondance_proprietes_flex_individuelles"
+    },
+    {
+      "id_temp": "css-flexbox-avance-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un conteneur flex fait 900 pixels de large et contient trois enfants avec flex-grow: 1, flex-grow: 2 et flex-grow: 1 respectivement, sans flex-basis défini (donc 0 par défaut ici). Comment l'espace se répartit-il ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "300px, 300px, 300px pour chaque enfant, en parts égales.", "is_correct": false },
+        { "id": "b", "text": "225px, 450px, 225px, proportionnellement aux valeurs de flex-grow (1, 2, 1).", "is_correct": true },
+        { "id": "c", "text": "900px pour le premier enfant, 0px pour les deux autres.", "is_correct": false },
+        { "id": "d", "text": "100px, 200px, 100px, sans lien avec la largeur totale du conteneur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le total des valeurs de flex-grow est 1 + 2 + 1 = 4 parts. Les 900 pixels disponibles sont donc divisés en 4 parts de 225px chacune. Le premier enfant (flex-grow: 1) reçoit une part (225px), le deuxième (flex-grow: 2) en reçoit deux (450px), et le troisième (flex-grow: 1) en reçoit une (225px), pour un total de 900px, exactement comme la répartition des valeurs fr en CSS Grid.",
+      "wrong_answer_explanations": {
+        "a": "Une répartition égale correspondrait à des valeurs de flex-grow identiques pour les trois enfants (par exemple 1, 1, 1), pas à 1, 2, 1 comme c'est le cas ici.",
+        "c": "flex-grow ne donne jamais tout l'espace à un seul enfant en ignorant les autres ; chacun reçoit une part proportionnelle à sa propre valeur.",
+        "d": "flex-grow répartit toujours l'espace disponible du conteneur ; le résultat dépend directement de la largeur totale disponible, pas d'une valeur fixe indépendante."
+      },
+      "memory_tip": "Additionne les valeurs de flex-grow pour connaître le nombre total de parts, puis répartis l'espace proportionnellement, comme avec fr en Grid.",
+      "concept_tested": "calcul_repartition_flex_grow"
+    },
+    {
+      "id_temp": "css-flexbox-avance-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Dans quel contexte la propriété align-content a-t-elle un effet visible ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Uniquement quand le conteneur flex contient plusieurs lignes d'enfants, généralement grâce à flex-wrap: wrap.", "is_correct": true },
+        { "id": "b", "text": "align-content fonctionne toujours, peu importe le nombre de lignes.", "is_correct": false },
+        { "id": "c", "text": "Uniquement sur les éléments de type texte.", "is_correct": false },
+        { "id": "d", "text": "Uniquement en combinaison avec CSS Grid, jamais avec Flexbox.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "align-content contrôle l'espacement entre plusieurs lignes d'éléments flex quand il y en a plusieurs (typiquement grâce à flex-wrap: wrap et un contenu qui déborde d'une seule ligne). Si tous les enfants tiennent sur une seule ligne, il n'y a qu'une seule ligne à positionner, donc align-content n'a alors aucun effet visible ; c'est align-items qui gère l'alignement vertical à l'intérieur d'une ligne unique.",
+      "wrong_answer_explanations": {
+        "b": "Sans plusieurs lignes réelles d'enfants flex, align-content n'a rien à répartir et reste donc sans effet visuel perceptible.",
+        "c": "align-content s'applique au conteneur flex lui-même, pas à un type de contenu particulier comme le texte.",
+        "d": "align-content existe bel et bien en Flexbox (pour gérer plusieurs lignes) tout comme en CSS Grid ; ce n'est pas une exclusivité de Grid."
+      },
+      "memory_tip": "align-content agit sur plusieurs lignes de contenu flex ; align-items agit sur une seule ligne, entre le haut et le bas.",
+      "concept_tested": "contexte_utilisation_align_content"
+    },
+    {
+      "id_temp": "css-flexbox-avance-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces déclarations dans l'ordre logique pour créer une galerie flex responsive qui passe à la ligne et espace ses cartes.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": ".galerie { display: flex; }" },
+        { "id": "b", "text": ".galerie { flex-wrap: wrap; }" },
+        { "id": "c", "text": ".galerie { gap: 20px; }" },
+        { "id": "d", "text": ".carte { flex: 1 1 250px; }" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "On active d'abord Flexbox sur le conteneur. On autorise ensuite le passage à la ligne avec flex-wrap: wrap, indispensable pour une disposition responsive. On ajoute un espacement cohérent entre les cartes avec gap. Enfin, on définit sur chaque carte une taille de base flexible avec le raccourci flex: 1 1 250px, qui combine grow, shrink et basis pour que chaque carte puisse grandir ou rétrécir autour d'une taille de départ de 250px.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Active flex, autorise le retour à la ligne, espace les éléments, puis définit leur comportement de taille individuel.",
+      "concept_tested": "construction_galerie_flex_responsive"
+    },
+    {
+      "id_temp": "css-flexbox-avance-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le raccourci flex qui combine grow à 1, shrink à 1 et basis à 200px.",
+      "code_snippet": ".element {\n  ___: 1 1 200px;\n}",
+      "choices": [
+        { "id": "a", "text": "flex", "is_correct": true },
+        { "id": "b", "text": "flex-all", "is_correct": false },
+        { "id": "c", "text": "flex-box", "is_correct": false },
+        { "id": "d", "text": "display", "is_correct": false }
+      ],
+      "correct_answer_explanation": "flex est le raccourci qui combine, dans cet ordre, flex-grow, flex-shrink et flex-basis en une seule déclaration. flex: 1 1 200px; équivaut à écrire flex-grow: 1; flex-shrink: 1; flex-basis: 200px; séparément, ce qui rend le code plus court et plus lisible pour un usage courant.",
+      "wrong_answer_explanations": {
+        "b": "flex-all n'est pas une propriété CSS reconnue.",
+        "c": "flex-box n'existe pas non plus comme propriété CSS ; le raccourci s'appelle simplement flex, sans suffixe.",
+        "d": "display sert à activer le mode flex sur un conteneur (display: flex), pas à définir le comportement individuel de taille d'un enfant."
+      },
+      "memory_tip": "flex (sans suffixe) est le raccourci pour grow, shrink et basis combinés, dans cet ordre précis.",
+      "concept_tested": "raccourci_flex_grow_shrink_basis"
+    },
+    {
+      "id_temp": "css-flexbox-avance-010",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : par défaut, sans déclaration explicite, flex-shrink vaut 1, ce qui signifie que tous les enfants flex peuvent rétrécir si l'espace manque.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. La valeur par défaut de flex-shrink est 1, ce qui autorise chaque enfant flex à rétrécir proportionnellement si l'espace total disponible dans le conteneur devient insuffisant pour tous les contenir à leur taille naturelle. Pour empêcher un enfant précis de rétrécir, il faut explicitement lui donner flex-shrink: 0;, ce qui le force à garder sa taille, quitte à déborder du conteneur.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la valeur par défaut réelle de flex-shrink, qui autorise bien le rétrécissement par défaut, contrairement à flex-grow qui vaut 0 par défaut (aucune croissance automatique sans déclaration explicite)."
+      },
+      "memory_tip": "flex-shrink vaut 1 par défaut (rétrécit si besoin), flex-grow vaut 0 par défaut (ne grandit pas sans déclaration explicite).",
+      "concept_tested": "valeur_par_defaut_flex_shrink"
+    },
+    {
+      "id_temp": "css-flexbox-avance-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que fait order: -1; appliqué à un seul enfant parmi plusieurs enfants flex sans order défini (donc à 0 par défaut) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il masque complètement cet enfant.", "is_correct": false },
+        { "id": "b", "text": "Il place visuellement cet enfant avant tous les autres, car une valeur négative le fait passer devant ceux à 0.", "is_correct": true },
+        { "id": "c", "text": "Il provoque une erreur, car order ne peut jamais être négatif.", "is_correct": false },
+        { "id": "d", "text": "Il place cet enfant tout à fait à la fin, après tous les autres.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "order accepte des valeurs négatives, positives ou nulles. Les enfants s'affichent visuellement du plus petit ordre au plus grand. Comme la valeur par défaut de order est 0 pour tous les enfants non modifiés, donner order: -1; à un enfant précis le fait passer devant tous les autres (dont l'ordre reste à 0), sans affecter l'ordre relatif des autres enfants entre eux.",
+      "wrong_answer_explanations": {
+        "a": "order ne masque jamais un élément ; il ne fait que réorganiser visuellement l'ordre d'affichage, sans effet sur la visibilité.",
+        "c": "order accepte parfaitement les valeurs négatives, positives et nulles ; il n'existe aucune restriction empêchant les valeurs négatives.",
+        "d": "Une valeur négative place l'élément plus tôt dans l'ordre d'affichage, pas plus tard ; c'est l'inverse de cette réponse qui se produit."
+      },
+      "memory_tip": "order accepte les valeurs négatives : plus la valeur est petite (même négative), plus l'élément s'affiche tôt visuellement.",
+      "concept_tested": "order_valeur_negative_priorite_affichage"
+    },
+    {
+      "id_temp": "css-flexbox-avance-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Un conteneur a display: flex; flex-wrap: wrap; align-content: center; et contient suffisamment d'enfants pour former deux lignes, dans un conteneur plus haut que nécessaire. Quel est l'effet d'align-content: center ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les deux lignes d'enfants se regroupent verticalement au centre du conteneur, avec de l'espace vide au-dessus et en dessous.", "is_correct": true },
+        { "id": "b", "text": "Chaque enfant individuel est centré horizontalement dans sa propre ligne.", "is_correct": false },
+        { "id": "c", "text": "Les deux lignes fusionnent en une seule ligne.", "is_correct": false },
+        { "id": "d", "text": "align-content n'a aucun effet ici, car il faudrait utiliser justify-content à la place.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "align-content: center regroupe l'ensemble des lignes générées par flex-wrap au centre vertical du conteneur, quand celui-ci est plus grand que nécessaire pour contenir tout le contenu. Cela crée un espace vide réparti également en haut et en bas du bloc de lignes, sans modifier l'alignement horizontal individuel de chaque enfant à l'intérieur de sa ligne, qui reste géré par justify-content.",
+      "wrong_answer_explanations": {
+        "b": "Le centrage horizontal individuel de chaque enfant dans sa ligne relève de justify-content, pas d'align-content, qui gère l'espacement entre les lignes elles-mêmes.",
+        "c": "align-content ne fusionne jamais les lignes ; elles restent bien distinctes, seul leur positionnement global vertical dans le conteneur change.",
+        "d": "align-content a bien un effet ici, précisément parce qu'il existe plusieurs lignes à repositionner verticalement dans un conteneur plus grand que leur contenu total."
+      },
+      "memory_tip": "align-content positionne le bloc entier des lignes verticalement ; justify-content positionne les enfants horizontalement à l'intérieur d'une ligne.",
+      "concept_tested": "effet_align_content_center_plusieurs_lignes"
+    },
+    {
+      "id_temp": "css-flexbox-avance-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi flex-basis: 0; combiné à flex-grow est-il souvent utilisé pour créer des colonnes de largeur strictement égale ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que partir d'une taille de base de 0 force la répartition à ne dépendre que des valeurs de flex-grow, sans influence du contenu initial de chaque enfant.", "is_correct": true },
+        { "id": "b", "text": "Parce que flex-basis: 0 rend l'élément invisible avant que flex-grow ne s'applique.", "is_correct": false },
+        { "id": "c", "text": "Parce que flex-basis: 0 est une valeur obligatoire pour que flex-grow fonctionne.", "is_correct": false },
+        { "id": "d", "text": "Parce que flex-basis: 0 empêche tout passage à la ligne suivante.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Si flex-basis n'est pas à 0, chaque enfant part avec une taille de base influencée par son propre contenu (comme la largeur naturelle de son texte), ce qui peut fausser une répartition censée être strictement égale. En fixant flex-basis: 0, tous les enfants partent d'une taille de base nulle et identique, laissant flex-grow répartir l'intégralité de l'espace disponible uniquement selon les proportions définies, indépendamment du contenu de chacun.",
+      "wrong_answer_explanations": {
+        "b": "flex-basis: 0 ne rend jamais un élément invisible ; il définit simplement sa taille de départ avant application de grow ou shrink, l'élément reste visible.",
+        "c": "flex-grow fonctionne parfaitement avec n'importe quelle valeur de flex-basis, y compris la valeur par défaut auto ; 0 n'est pas une condition obligatoire, seulement un choix pratique pour une égalité stricte.",
+        "d": "flex-basis n'a aucun rapport avec le passage à la ligne, qui est géré exclusivement par la propriété flex-wrap sur le conteneur."
+      },
+      "memory_tip": "flex-basis: 0 neutralise l'influence du contenu initial, laissant flex-grow répartir l'espace de façon purement proportionnelle.",
+      "concept_tested": "utilite_flex_basis_zero_colonnes_egales"
+    },
+    {
+      "id_temp": "css-flexbox-avance-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque valeur de flex-wrap à son comportement.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "nowrap", "right": "Comportement par défaut : tous les enfants restent sur une seule ligne, quitte à rétrécir" },
+        { "left": "wrap", "right": "Les enfants passent à la ligne suivante si l'espace manque" },
+        { "left": "wrap-reverse", "right": "Les enfants passent à la ligne suivante, mais les lignes s'empilent dans l'ordre inverse" }
+      ],
+      "correct_answer_explanation": "flex-wrap propose trois valeurs. nowrap, la valeur par défaut, force tout le contenu sur une seule ligne. wrap autorise plusieurs lignes, dans l'ordre normal de haut en bas. wrap-reverse autorise aussi plusieurs lignes, mais les empile dans l'ordre inverse, la première ligne générée se retrouvant en bas plutôt qu'en haut. Ce dernier cas reste plus rare en pratique, mais utile pour des mises en page spécifiques.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "nowrap = une seule ligne forcée. wrap = plusieurs lignes normales. wrap-reverse = plusieurs lignes empilées à l'envers.",
+      "concept_tested": "valeurs_flex_wrap_comportements"
+    },
+    {
+      "id_temp": "css-flexbox-avance-015",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Dans une galerie flex avec flex-wrap: wrap et des cartes en flex: 1 1 250px, que se passe-t-il si le conteneur ne peut accueillir que deux cartes et demie sur sa largeur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les trois premières cartes se compressent pour tenir toutes sur la même ligne.", "is_correct": false },
+        { "id": "b", "text": "Deux cartes tiennent sur la première ligne, la troisième passe à la ligne suivante.", "is_correct": true },
+        { "id": "c", "text": "La galerie entière disparaît, car l'espace est insuffisant.", "is_correct": false },
+        { "id": "d", "text": "Toutes les cartes s'empilent verticalement, une par ligne, peu importe l'espace disponible.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec flex-wrap: wrap, dès qu'un enfant flex ne peut plus tenir à sa taille de base (250px ici, ajustée par grow et shrink) sur la ligne en cours, il passe automatiquement à la ligne suivante plutôt que de forcer une compression excessive. Si l'espace ne permet que deux cartes et demie, les deux premières cartes occupent pleinement la première ligne (en grandissant légèrement grâce à flex-grow: 1 pour combler l'espace), et la troisième carte est repoussée sur une nouvelle ligne.",
+      "wrong_answer_explanations": {
+        "a": "flex-wrap: wrap empêche justement cette compression excessive en autorisant le passage à la ligne suivante dès que l'espace devient insuffisant.",
+        "c": "flex-wrap ne fait jamais disparaître le contenu ; il se contente de répartir les enfants sur plusieurs lignes selon l'espace réellement disponible.",
+        "d": "Un empilement systématique d'une carte par ligne se produirait uniquement si aucune carte ne pouvait tenir à côté d'une autre, ce qui n'est pas le cas ici avec de l'espace pour deux cartes complètes."
+      },
+      "memory_tip": "flex-wrap répartit dynamiquement selon l'espace réel disponible : autant d'enfants que possible par ligne, le reste passe à la suivante.",
+      "concept_tested": "comportement_wrap_avec_espace_partiel"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "flex-wrap",
+      "short_definition": "Propriété qui autorise les enfants d'un conteneur flex à passer à la ligne suivante si l'espace manque.",
+      "concrete_example": "flex-wrap: wrap; permet à une galerie de cartes de s'organiser sur plusieurs lignes."
+    },
+    {
+      "term": "flex-grow",
+      "short_definition": "Propriété qui définit la capacité d'un enfant flex à grandir pour occuper l'espace restant.",
+      "concrete_example": "flex-grow: 2; fait grandir un enfant deux fois plus qu'un voisin avec flex-grow: 1."
+    },
+    {
+      "term": "flex-shrink",
+      "short_definition": "Propriété qui définit la capacité d'un enfant flex à rétrécir si l'espace manque.",
+      "concrete_example": "flex-shrink: 0; empêche un enfant de rétrécir, quitte à déborder du conteneur."
+    },
+    {
+      "term": "flex-basis",
+      "short_definition": "Propriété qui définit la taille de départ d'un enfant flex, avant application de grow ou shrink.",
+      "concrete_example": "flex-basis: 200px; fixe une largeur de départ de 200 pixels avant ajustement."
+    },
+    {
+      "term": "order",
+      "short_definition": "Propriété qui change l'ordre d'affichage visuel d'un enfant flex, sans modifier le code HTML.",
+      "concrete_example": "order: -1; place un enfant visuellement avant les autres, qui restent à leur ordre par défaut de 0."
+    },
+    {
+      "term": "align-content",
+      "short_definition": "Propriété qui contrôle l'espacement entre plusieurs lignes d'un conteneur flex en wrap.",
+      "concrete_example": "align-content: center; regroupe plusieurs lignes de contenu au centre vertical d'un conteneur plus grand."
+    },
+    {
+      "term": "Raccourci flex",
+      "short_definition": "Propriété combinant flex-grow, flex-shrink et flex-basis en une seule déclaration.",
+      "concrete_example": "flex: 1 1 200px; équivaut à flex-grow: 1; flex-shrink: 1; flex-basis: 200px;."
+    }
+  ]
+}

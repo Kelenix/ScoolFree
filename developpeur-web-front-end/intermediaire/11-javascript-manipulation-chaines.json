@@ -1,0 +1,366 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "JavaScript — Manipulation de chaînes de caractères",
+  "lesson": {
+    "title": "Transformer et extraire du texte",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Les chaînes de caractères possèdent de nombreuses méthodes intégrées pour les transformer sans les modifier directement : toute méthode de chaîne renvoie toujours une nouvelle chaîne, l'originale reste inchangée, car les chaînes sont immuables en JavaScript."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "slice(debut, fin) extrait une portion de la chaîne entre deux index. split(separateur) découpe la chaîne en un tableau de morceaux selon un séparateur. includes(texte) vérifie si une sous-chaîne est présente, renvoyant un boolean. trim() retire les espaces inutiles au début et à la fin."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Manipuler une chaîne de caractères en JavaScript, c'est comme découper une photocopie d'un document : tu obtiens toujours une nouvelle feuille modifiée, le document original reste intact dans le tiroir, disponible si tu en as encore besoin sous sa forme initiale."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Les template literals, entourés de backticks, permettent d'insérer directement des variables dans une chaîne avec ${expression}, et de créer des chaînes multi-lignes sans caractères d'échappement spéciaux, contrairement aux guillemets classiques."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-chaines-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que renvoie \"Bonjour\".slice(0, 3) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "\"njou\"", "is_correct": false },
+        { "id": "b", "text": "\"Bon\"", "is_correct": true },
+        { "id": "c", "text": "\"jour\"", "is_correct": false },
+        { "id": "d", "text": "\"Bonjour\"", "is_correct": false }
+      ],
+      "correct_answer_explanation": "slice(debut, fin) extrait les caractères depuis l'index debut (inclus) jusqu'à l'index fin (exclu). slice(0, 3) prend donc les caractères aux index 0, 1 et 2, soit \"B\", \"o\" et \"n\", ce qui donne \"Bon\". L'index de fin n'est jamais inclus dans le résultat, une règle essentielle à retenir pour éviter les erreurs de calcul.",
+      "wrong_answer_explanations": {
+        "a": "Ce résultat correspondrait à une extraction commençant plus loin dans la chaîne, pas à partir de l'index 0 comme demandé ici.",
+        "c": "\"jour\" correspondrait plutôt à slice(3) ou slice(-4), pas à slice(0, 3), qui extrait le début de la chaîne, pas sa fin.",
+        "d": "La chaîne entière ne serait renvoyée que sans second argument, ou avec un second argument égal ou supérieur à la longueur totale de la chaîne."
+      },
+      "memory_tip": "slice(debut, fin) : l'index de fin n'est jamais inclus dans le résultat extrait.",
+      "concept_tested": "methode_slice_extraction_chaine"
+    },
+    {
+      "id_temp": "js-chaines-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la méthode qui découpe cette chaîne en un tableau de mots, séparés par des espaces.",
+      "code_snippet": "const phrase = \"un deux trois\";\nconst mots = phrase.___(\" \");\nconsole.log(mots);",
+      "choices": [
+        { "id": "a", "text": "split", "is_correct": true },
+        { "id": "b", "text": "divide", "is_correct": false },
+        { "id": "c", "text": "cut", "is_correct": false },
+        { "id": "d", "text": "separate", "is_correct": false }
+      ],
+      "correct_answer_explanation": "split(separateur) découpe une chaîne en un tableau de sous-chaînes, à chaque occurrence du séparateur indiqué. phrase.split(\" \") découpe \"un deux trois\" à chaque espace, produisant le tableau [\"un\", \"deux\", \"trois\"]. Cette méthode est l'inverse conceptuel de join(), qui recombine un tableau en une seule chaîne.",
+      "wrong_answer_explanations": {
+        "b": "divide n'est pas une méthode reconnue sur les chaînes de caractères en JavaScript.",
+        "c": "cut n'existe pas non plus comme méthode standard de chaîne en JavaScript.",
+        "d": "separate n'est pas une méthode JavaScript reconnue pour cet usage ; le nom officiel de la méthode est split."
+      },
+      "memory_tip": "split() découpe une chaîne en tableau selon un séparateur ; join() fait l'inverse, recombine un tableau en chaîne.",
+      "concept_tested": "methode_split_decoupage_chaine"
+    },
+    {
+      "id_temp": "js-chaines-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : les méthodes de chaîne comme slice() ou trim() modifient directement la chaîne d'origine, sans créer de nouvelle valeur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Les chaînes de caractères sont immuables en JavaScript : aucune méthode ne peut modifier directement la chaîne d'origine. Chaque méthode comme slice(), trim() ou toUpperCase() renvoie systématiquement une toute nouvelle chaîne, résultat de la transformation demandée, laissant la chaîne originale totalement intacte et inchangée en mémoire.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignorerait le principe fondamental d'immuabilité des chaînes de caractères en JavaScript, qui empêche toute modification directe de la valeur d'origine."
+      },
+      "memory_tip": "Les chaînes sont immuables : chaque méthode renvoie une nouvelle chaîne, l'originale reste toujours inchangée.",
+      "concept_tested": "immuabilite_chaines_caracteres"
+    },
+    {
+      "id_temp": "js-chaines-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code est censé nettoyer les espaces autour du texte saisi, mais la variable nomNettoye contient toujours les espaces. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: let nomSaisi = \"   Camille   \";\n2: nomSaisi.trim();\n3: const nomNettoye = nomSaisi;\n4: console.log(nomNettoye);",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2 : le résultat de trim() n'est jamais récupéré ni réassigné.", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "trim() ne modifie jamais nomSaisi directement, puisque les chaînes sont immuables. À la ligne 2, le résultat de trim() (la version nettoyée) est calculé mais jamais récupéré dans une variable, donc il est immédiatement perdu. nomSaisi conserve donc ses espaces d'origine. Il fallait écrire nomSaisi = nomSaisi.trim(); pour réassigner la variable avec le résultat de la méthode.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration initiale de nomSaisi, avec ses espaces, est parfaitement normale et correspond à une saisie utilisateur typique à nettoyer.",
+        "c": "nomNettoye reçoit fidèlement la valeur actuelle de nomSaisi ; le problème est que cette valeur n'a jamais été mise à jour à la ligne 2.",
+        "d": "console.log affiche fidèlement le contenu de nomNettoye ; ce n'est pas la source du problème, seulement le symptôme visible."
+      },
+      "memory_tip": "Le résultat d'une méthode de chaîne doit toujours être récupéré (via une réassignation ou une nouvelle variable), sinon il est perdu.",
+      "concept_tested": "oubli_recuperation_resultat_trim"
+    },
+    {
+      "id_temp": "js-chaines-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque méthode de chaîne à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "slice()", "right": "Extrait une portion de la chaîne entre deux index" },
+        { "left": "split()", "right": "Découpe la chaîne en un tableau de morceaux" },
+        { "left": "includes()", "right": "Vérifie si une sous-chaîne est présente, renvoie un boolean" },
+        { "left": "trim()", "right": "Retire les espaces inutiles au début et à la fin" }
+      ],
+      "correct_answer_explanation": "Ces quatre méthodes couvrent des besoins fréquents de manipulation de texte. slice() extrait un fragment précis. split() transforme une chaîne en tableau exploitable. includes() répond à une simple question de présence, utile pour une recherche rapide. trim() nettoie les espaces parasites, souvent utilisée sur des saisies utilisateur avant validation ou traitement.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "slice extrait, split découpe en tableau, includes vérifie une présence, trim nettoie les espaces superflus.",
+      "concept_tested": "correspondance_methodes_chaines_courantes"
+    },
+    {
+      "id_temp": "js-chaines-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const email = \"contact@exemple.com\";\nconst nomDomaine = email.split(\"@\")[1];\nconsole.log(nomDomaine);",
+      "choices": [
+        { "id": "a", "text": "\"contact\"", "is_correct": false },
+        { "id": "b", "text": "[\"contact\", \"exemple.com\"]", "is_correct": false },
+        { "id": "c", "text": "\"exemple.com\"", "is_correct": true },
+        { "id": "d", "text": "\"@\"", "is_correct": false }
+      ],
+      "correct_answer_explanation": "email.split(\"@\") découpe la chaîne à chaque occurrence du symbole @, produisant le tableau [\"contact\", \"exemple.com\"]. En accédant à l'index [1] de ce tableau, on récupère le second élément, \"exemple.com\", qui correspond au nom de domaine de l'adresse email. C'est une technique courante pour extraire une partie précise d'une chaîne structurée.",
+      "wrong_answer_explanations": {
+        "a": "\"contact\" correspond à l'index [0] du tableau résultant, la partie avant le @, pas après.",
+        "b": "split() renvoie bien ce tableau complet, mais le code accède ensuite à l'index [1] de ce tableau, ce qui extrait un seul élément précis, pas le tableau entier.",
+        "d": "Le symbole @ utilisé comme séparateur disparaît du résultat après le découpage ; il ne fait jamais partie des éléments du tableau produit par split()."
+      },
+      "memory_tip": "split(separateur)[index] est une technique courante pour extraire directement un fragment précis d'une chaîne structurée.",
+      "concept_tested": "extraction_domaine_email_split_index"
+    },
+    {
+      "id_temp": "js-chaines-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que renvoie \"Bonjour tout le monde\".includes(\"tout\") ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "\"tout\"", "is_correct": false },
+        { "id": "b", "text": "4", "is_correct": false },
+        { "id": "c", "text": "true", "is_correct": true },
+        { "id": "d", "text": "undefined", "is_correct": false }
+      ],
+      "correct_answer_explanation": "includes() vérifie si la sous-chaîne fournie est présente quelque part dans la chaîne appelante, et renvoie un simple boolean, sans donner de détail sur la position exacte. Ici, \"tout\" est bien présent dans \"Bonjour tout le monde\", donc includes() renvoie true.",
+      "wrong_answer_explanations": {
+        "a": "includes() ne renvoie jamais la sous-chaîne trouvée elle-même, seulement une confirmation booléenne de sa présence.",
+        "b": "Obtenir la position numérique d'une sous-chaîne est le rôle de la méthode indexOf(), pas de includes(), qui reste une réponse booléenne simple.",
+        "d": "includes() renvoie toujours explicitement true ou false, jamais undefined, quel que soit le résultat de la recherche."
+      },
+      "memory_tip": "includes() répond juste oui ou non (true/false) à la question de présence d'une sous-chaîne, sans détail de position.",
+      "concept_tested": "methode_includes_verification_sous_chaine"
+    },
+    {
+      "id_temp": "js-chaines-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour nettoyer une saisie utilisateur puis vérifier qu'elle n'est pas vide.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "let saisie = \"   \";" },
+        { "id": "b", "text": "saisie = saisie.trim();" },
+        { "id": "c", "text": "const estVide = saisie.length === 0;" },
+        { "id": "d", "text": "console.log(estVide);" }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "On part d'une saisie brute, potentiellement entourée d'espaces. On la nettoie avec trim(), en réassignant explicitement le résultat à la variable saisie (puisque trim() ne modifie jamais la chaîne d'origine). On peut ensuite vérifier si la chaîne nettoyée est vide en comparant sa longueur à 0. Enfin, on affiche ce résultat booléen.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Toujours nettoyer une saisie avec trim() avant de vérifier si elle est réellement vide, pour ignorer les espaces parasites.",
+      "concept_tested": "construction_nettoyage_verification_saisie"
+    },
+    {
+      "id_temp": "js-chaines-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la syntaxe du template literal pour insérer la valeur de la variable score directement dans le texte.",
+      "code_snippet": "const score = 42;\nconsole.log(`Votre score est ___score___`);",
+      "choices": [
+        { "id": "a", "text": "${ } ", "is_correct": true },
+        { "id": "b", "text": "#{ }", "is_correct": false },
+        { "id": "c", "text": "%{ }", "is_correct": false },
+        { "id": "d", "text": "{{ }}", "is_correct": false }
+      ],
+      "correct_answer_explanation": "${expression} est la syntaxe d'interpolation des template literals, qui doivent être entourés de backticks (`) plutôt que de guillemets classiques. `Votre score est ${score}` insère directement la valeur actuelle de score dans le texte, donnant \"Votre score est 42\", sans avoir besoin de concaténer manuellement avec l'opérateur +.",
+      "wrong_answer_explanations": {
+        "b": "#{ } est la syntaxe d'interpolation utilisée par Ruby, pas par JavaScript.",
+        "c": "%{ } n'est pas une syntaxe d'interpolation reconnue en JavaScript.",
+        "d": "{{ }} est une syntaxe utilisée par certains frameworks de templating (comme Vue.js dans son HTML), mais pas la syntaxe native des template literals JavaScript."
+      },
+      "memory_tip": "${expression} à l'intérieur de backticks insère directement une valeur dans le texte, sans concaténation manuelle.",
+      "concept_tested": "syntaxe_interpolation_template_literal"
+    },
+    {
+      "id_temp": "js-chaines-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : la méthode indexOf() renvoie -1 si la sous-chaîne recherchée n'est pas trouvée.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. indexOf() renvoie la position (l'index) de la première occurrence de la sous-chaîne recherchée, ou -1 si elle n'est trouvée nulle part dans la chaîne. C'est une valeur numérique spéciale à surveiller : tester simplement if (chaine.indexOf(\"texte\")) peut être trompeur, car une position de 0 (trouvé au tout début) est une valeur falsy en JavaScript, ce qui prête à confusion avec l'absence de résultat.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le comportement standard bien documenté d'indexOf(), qui utilise précisément -1 comme valeur signalant l'absence de correspondance."
+      },
+      "memory_tip": "indexOf() renvoie -1 en cas d'échec, jamais null ou undefined ; toujours comparer explicitement à -1 pour vérifier l'absence de résultat.",
+      "concept_tested": "indexof_renvoie_moins_un_si_absent"
+    },
+    {
+      "id_temp": "js-chaines-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le code chaine.toUpperCase() suivi de console.log(chaine) affiche-t-il toujours la chaîne en minuscules si elle l'était initialement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "toUpperCase() ne fonctionne que sur des chaînes contenant déjà des majuscules.", "is_correct": false },
+        { "id": "b", "text": "toUpperCase() renvoie une nouvelle chaîne en majuscules, mais ne modifie jamais la variable chaine elle-même, qui reste inchangée sans réassignation explicite.", "is_correct": true },
+        { "id": "c", "text": "console.log() affiche toujours la version originale d'une chaîne, jamais une version transformée.", "is_correct": false },
+        { "id": "d", "text": "C'est une erreur ; toUpperCase() modifie normalement la variable directement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En cohérence avec le principe d'immuabilité des chaînes en JavaScript, toUpperCase() calcule et renvoie une toute nouvelle chaîne en majuscules, sans jamais modifier la variable d'origine chaine. Si ce résultat n'est pas récupéré (par exemple avec chaine = chaine.toUpperCase();), il est simplement perdu, et chaine conserve sa valeur d'origine, ce qui explique l'affichage en minuscules.",
+      "wrong_answer_explanations": {
+        "a": "toUpperCase() fonctionne sur n'importe quelle chaîne, qu'elle contienne déjà des majuscules ou non ; elle transforme systématiquement toutes les lettres en majuscules.",
+        "c": "console.log() affiche fidèlement la valeur actuelle de la variable qu'on lui passe, quelle qu'elle soit ; ce n'est pas une limitation de cette fonction d'affichage.",
+        "d": "Ce n'est pas une erreur ni un bug : c'est le comportement normal et attendu de toUpperCase(), cohérent avec l'immuabilité de toutes les méthodes de chaîne en JavaScript."
+      },
+      "memory_tip": "Toute méthode de chaîne dont le résultat n'est pas récupéré via une réassignation laisse la variable d'origine parfaitement inchangée.",
+      "concept_tested": "raison_variable_inchangee_sans_reassignation"
+    },
+    {
+      "id_temp": "js-chaines-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const mots = [\"Le\", \"chat\", \"dort\"];\nconst phrase = mots.join(\" \");\nconsole.log(phrase);",
+      "choices": [
+        { "id": "a", "text": "[\"Le\", \"chat\", \"dort\"]", "is_correct": false },
+        { "id": "b", "text": "\"Le chat dort\"", "is_correct": true },
+        { "id": "c", "text": "\"Lechatdort\"", "is_correct": false },
+        { "id": "d", "text": "\"Le, chat, dort\"", "is_correct": false }
+      ],
+      "correct_answer_explanation": "join(separateur) est une méthode de tableau (pas de chaîne) qui recombine tous les éléments en une seule chaîne, en insérant le séparateur indiqué entre chaque élément. mots.join(\" \") insère un espace entre chaque mot, produisant \"Le chat dort\", exactement l'inverse de ce que ferait split(\" \") sur cette même phrase.",
+      "wrong_answer_explanations": {
+        "a": "join() transforme le tableau en une chaîne de caractères unique, il ne renvoie jamais le tableau d'origine tel quel.",
+        "c": "Sans argument ou avec un séparateur vide (\"\"), join() collerait les mots sans espace ; mais ici, \" \" est bien fourni comme séparateur, ce qui insère un espace entre chaque mot.",
+        "d": "Cette réponse correspondrait à mots.join(\", \") avec une virgule et un espace comme séparateur, pas à mots.join(\" \") avec un simple espace."
+      },
+      "memory_tip": "join() est une méthode de tableau qui recombine ses éléments en une chaîne ; c'est l'inverse conceptuel de split() sur une chaîne.",
+      "concept_tested": "methode_join_tableau_vers_chaine"
+    },
+    {
+      "id_temp": "js-chaines-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence entre slice() et substring() pour extraire une portion de chaîne ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "substring() n'accepte jamais d'index négatif, alors que slice() peut interpréter un index négatif comme un décompte depuis la fin de la chaîne.", "is_correct": true },
+        { "id": "b", "text": "slice() ne fonctionne que sur des tableaux, jamais sur des chaînes de caractères.", "is_correct": false },
+        { "id": "c", "text": "substring() modifie la chaîne d'origine, contrairement à slice().", "is_correct": false },
+        { "id": "d", "text": "Il n'existe aucune différence, ce sont deux noms strictement identiques pour la même méthode.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'une des différences notables entre ces deux méthodes très similaires concerne les index négatifs. slice(-3) extrait par exemple les trois derniers caractères, en comptant depuis la fin de la chaîne. substring(), elle, traite tout index négatif comme s'il valait 0, ce qui produit un résultat très différent dans ce cas. Pour cette raison, slice() est généralement préférée quand on doit manipuler des positions relatives à la fin de la chaîne.",
+      "wrong_answer_explanations": {
+        "b": "slice() existe à la fois comme méthode de tableau et comme méthode de chaîne de caractères ; elle fonctionne parfaitement sur les deux types de données.",
+        "c": "Ni slice() ni substring() ne modifient jamais la chaîne d'origine ; les deux méthodes renvoient toujours une nouvelle chaîne, conformément au principe d'immuabilité.",
+        "d": "Bien que très similaires dans leur usage courant, ces deux méthodes ont un comportement différent face aux index négatifs, ce qui les distingue dans certains cas précis."
+      },
+      "memory_tip": "slice() gère les index négatifs en comptant depuis la fin ; substring() traite tout index négatif comme 0.",
+      "concept_tested": "difference_slice_vs_substring"
+    },
+    {
+      "id_temp": "js-chaines-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque expression à son résultat, en supposant const texte = \"  Bonjour  \";",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "texte.trim()", "right": "\"Bonjour\" (sans les espaces)" },
+        { "left": "texte.length", "right": "11 (en comptant les espaces d'origine)" },
+        { "left": "texte.toUpperCase()", "right": "\"  BONJOUR  \" (majuscules, espaces conservés)" },
+        { "left": "texte.includes(\"jour\")", "right": "true" }
+      ],
+      "correct_answer_explanation": "Chaque méthode agit indépendamment sur la chaîne d'origine, sans jamais la modifier. trim() retire les espaces, mais length reflète toujours la longueur de la chaîne originale non modifiée (2 espaces + 7 lettres + 2 espaces = 11 caractères). toUpperCase() transforme la casse mais conserve les espaces existants. includes() confirme simplement la présence de \"jour\" dans le texte, peu importe les espaces environnants.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chaque appel de méthode part toujours de la chaîne originale intacte ; aucune méthode précédente n'affecte les appels suivants sur la même variable non réassignée.",
+      "concept_tested": "independance_appels_methodes_chaine_originale"
+    },
+    {
+      "id_temp": "js-chaines-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette fonction censée vérifier si un mot commence par une majuscule renvoie toujours false, même pour \"Bonjour\". Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: function commenceParMajuscule(mot) {\n2:   const premiereLettreoriginale = mot.slice(0, 1);\n3:   const premiereLettreMajuscule = premiereLettreoriginale.toUpperCase();\n4:   return premiereLettreoriginale = premiereLettreMajuscule;\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 4 : un seul signe égal est utilisé (assignation) au lieu d'une comparaison stricte ===.", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 4 utilise un seul signe égal, ce qui constitue une assignation plutôt qu'une comparaison. Elle réassigne premiereLettreoriginale avec la valeur de premiereLettreMajuscule (une opération d'ailleurs discutable en soi), puis renvoie cette valeur, qui est toujours une chaîne non vide (donc toujours truthy dans un contexte booléen), jamais littéralement false pour ce cas précis, mais la logique de comparaison recherchée est totalement absente. Il fallait écrire return premiereLettreoriginale === premiereLettreMajuscule; avec une triple égalité pour comparer réellement les deux valeurs.",
+      "wrong_answer_explanations": {
+        "a": "L'extraction de la première lettre avec slice(0, 1) est correcte.",
+        "c": "La conversion en majuscule avec toUpperCase() est également correcte et fonctionne comme prévu.",
+        "d": "La déclaration de la fonction avec son paramètre mot est syntaxiquement correcte."
+      },
+      "memory_tip": "Toujours utiliser === pour comparer deux valeurs, jamais un seul signe égal qui provoque une assignation silencieuse.",
+      "concept_tested": "confusion_assignation_comparaison_dans_return"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "slice()",
+      "short_definition": "Méthode qui extrait une portion d'une chaîne (ou d'un tableau) entre deux index, sans inclure l'index de fin.",
+      "concrete_example": "\"Bonjour\".slice(0, 3) renvoie \"Bon\"."
+    },
+    {
+      "term": "split()",
+      "short_definition": "Méthode qui découpe une chaîne en un tableau de morceaux, selon un séparateur donné.",
+      "concrete_example": "\"un-deux-trois\".split(\"-\") renvoie [\"un\", \"deux\", \"trois\"]."
+    },
+    {
+      "term": "join()",
+      "short_definition": "Méthode de tableau qui recombine ses éléments en une seule chaîne, séparés par une valeur donnée.",
+      "concrete_example": "[\"un\", \"deux\"].join(\"-\") renvoie \"un-deux\"."
+    },
+    {
+      "term": "includes()",
+      "short_definition": "Méthode qui vérifie si une sous-chaîne est présente dans une chaîne, renvoyant un boolean.",
+      "concrete_example": "\"Bonjour\".includes(\"jour\") renvoie true."
+    },
+    {
+      "term": "trim()",
+      "short_definition": "Méthode qui retire les espaces inutiles au début et à la fin d'une chaîne.",
+      "concrete_example": "\"  texte  \".trim() renvoie \"texte\", sans les espaces environnants."
+    },
+    {
+      "term": "Template literal",
+      "short_definition": "Chaîne de caractères délimitée par des backticks, permettant l'interpolation de variables avec ${}.",
+      "concrete_example": "`Score : ${score}` insère directement la valeur de la variable score dans le texte."
+    },
+    {
+      "term": "Immuabilité des chaînes",
+      "short_definition": "Principe selon lequel une chaîne de caractères ne peut jamais être modifiée directement ; chaque méthode en renvoie une nouvelle.",
+      "concrete_example": "chaine.toUpperCase() renvoie une nouvelle chaîne, sans jamais modifier la variable chaine d'origine."
+    }
+  ]
+}

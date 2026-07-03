@@ -1,0 +1,352 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "intermediaire",
+  "module": "SQL — Agrégations et GROUP BY",
+  "lesson": {
+    "title": "Résumer et regrouper des données avec SQL",
+    "duration_estimate_minutes": 7,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Les fonctions d'agrégation SQL (COUNT, SUM, AVG, MIN, MAX) calculent une valeur unique résumant un ensemble de lignes, comme le nombre total de commandes, la somme des prix, ou la moyenne d'une note."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "La clause GROUP BY regroupe les lignes partageant une même valeur pour une colonne donnée, permettant de calculer une agrégation séparément pour chaque groupe, comme le nombre de commandes par utilisateur plutôt qu'un total global unique."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "La clause HAVING filtre les groupes obtenus après un GROUP BY, selon une condition portant sur le résultat d'une agrégation, comme ne garder que les utilisateurs ayant passé plus de 3 commandes, une opération que WHERE ne peut pas réaliser."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "GROUP BY fonctionne comme trier des factures par client avant de calculer un total par pile : plutôt qu'un unique total général, chaque pile (chaque groupe) obtient son propre total, correspondant à un client précis."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "sql-agregations-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que fait cette requête SQL utilisant COUNT ?",
+      "code_snippet": "SELECT COUNT(*) FROM commandes;",
+      "choices": [
+        { "id": "a", "text": "Elle renvoie le nombre total de lignes présentes dans la table commandes.", "is_correct": true },
+        { "id": "b", "text": "Elle renvoie la somme des valeurs numériques de toutes les colonnes de la table commandes.", "is_correct": false },
+        { "id": "c", "text": "Elle supprime toutes les lignes de la table commandes après les avoir comptées.", "is_correct": false },
+        { "id": "d", "text": "Elle renvoie uniquement le nombre de colonnes définies dans le schéma de la table commandes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "COUNT(*) est une fonction d'agrégation qui compte le nombre total de lignes correspondant à la requête (ici, sans clause WHERE, toutes les lignes de la table commandes). Le résultat est une valeur unique, un nombre entier, résumant l'ensemble des lignes de la table, plutôt qu'une liste détaillée de chaque ligne individuelle.",
+      "wrong_answer_explanations": {
+        "b": "COUNT(*) compte simplement le nombre de lignes, sans effectuer aucune addition sur les valeurs des colonnes ; pour additionner des valeurs numériques, il faudrait utiliser la fonction SUM() sur une colonne précise.",
+        "c": "SELECT COUNT(*) est une opération de lecture pure ; elle ne modifie ni ne supprime jamais aucune donnée de la table concernée.",
+        "d": "COUNT(*) compte le nombre de lignes de données réellement présentes dans la table, pas le nombre de colonnes définies dans son schéma."
+      },
+      "memory_tip": "COUNT(*) compte le nombre de lignes correspondant à la requête, un résumé numérique unique.",
+      "concept_tested": "fonction_count"
+    },
+    {
+      "id_temp": "sql-agregations-002",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la clause GROUP BY permet de calculer une agrégation séparément pour chaque groupe de lignes partageant une même valeur, plutôt qu'une seule agrégation globale pour toute la table.",
+      "code_snippet": "SELECT utilisateur_id, COUNT(*) FROM commandes GROUP BY utilisateur_id;",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. GROUP BY utilisateur_id regroupe les lignes de la table commandes selon leur valeur d'utilisateur_id, puis COUNT(*) est calculé séparément pour chaque groupe ainsi formé, produisant une ligne de résultat par utilisateur distinct, avec le nombre de commandes propre à cet utilisateur, plutôt qu'un total unique combinant toutes les commandes de tous les utilisateurs ensemble.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le rôle fondamental de GROUP BY, précisément conçu pour calculer une agrégation séparément par groupe, plutôt qu'une seule valeur globale pour l'ensemble de la table."
+      },
+      "memory_tip": "GROUP BY calcule une agrégation séparément pour chaque groupe distinct, pas une seule valeur globale.",
+      "concept_tested": "role_group_by"
+    },
+    {
+      "id_temp": "sql-agregations-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la fonction d'agrégation permettant de calculer la moyenne des valeurs d'une colonne numérique.",
+      "code_snippet": "SELECT ___(prix) FROM produits;",
+      "choices": [
+        { "id": "a", "text": "COUNT", "is_correct": false },
+        { "id": "b", "text": "AVG", "is_correct": true },
+        { "id": "c", "text": "MAX", "is_correct": false },
+        { "id": "d", "text": "DISTINCT", "is_correct": false }
+      ],
+      "correct_answer_explanation": "AVG (average) calcule la moyenne arithmétique des valeurs numériques d'une colonne, sur l'ensemble des lignes correspondant à la requête (ou par groupe si combiné avec GROUP BY). AVG(prix) renvoie donc un nombre unique représentant le prix moyen de tous les produits concernés.",
+      "wrong_answer_explanations": {
+        "a": "COUNT compte le nombre de lignes, sans calculer de moyenne des valeurs d'une colonne numérique.",
+        "c": "MAX renvoie la valeur la plus élevée d'une colonne, pas la moyenne de l'ensemble des valeurs.",
+        "d": "DISTINCT n'est pas une fonction d'agrégation ; c'est un mot-clé permettant d'éliminer les doublons d'un résultat, un concept différent du calcul d'une moyenne."
+      },
+      "memory_tip": "AVG calcule la moyenne arithmétique des valeurs numériques d'une colonne.",
+      "concept_tested": "fonction_avg"
+    },
+    {
+      "id_temp": "sql-agregations-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec cette table, que renvoie cette requête utilisant GROUP BY et COUNT ?",
+      "code_snippet": "Table commandes :\nid | utilisateur_id | produit\n1  | 1              | Clavier\n2  | 1              | Souris\n3  | 2              | Écran\n\nSELECT utilisateur_id, COUNT(*) AS nombre\nFROM commandes\nGROUP BY utilisateur_id;",
+      "choices": [
+        { "id": "a", "text": "Une seule ligne avec le total général : 3 commandes, sans distinction d'utilisateur.", "is_correct": false },
+        { "id": "b", "text": "Deux lignes : utilisateur_id 1 avec nombre 2, et utilisateur_id 2 avec nombre 1, une ligne par groupe d'utilisateur distinct.", "is_correct": true },
+        { "id": "c", "text": "Trois lignes, une pour chaque commande individuelle, sans aucun regroupement réel.", "is_correct": false },
+        { "id": "d", "text": "Une erreur, car COUNT(*) ne peut pas être combiné avec GROUP BY.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "GROUP BY utilisateur_id regroupe les trois lignes de commandes en deux groupes distincts : celui de l'utilisateur 1 (deux commandes : Clavier et Souris) et celui de l'utilisateur 2 (une commande : Écran). COUNT(*) est ensuite calculé séparément pour chaque groupe, produisant deux lignes de résultat : (1, 2) et (2, 1), reflétant précisément le nombre de commandes par utilisateur.",
+      "wrong_answer_explanations": {
+        "a": "GROUP BY produit une ligne de résultat par groupe distinct, pas un total global unique combinant tous les utilisateurs ensemble ; ce comportement correspondrait à une requête sans GROUP BY.",
+        "c": "GROUP BY regroupe justement les lignes partageant une même valeur d'utilisateur_id en un seul groupe, réduisant le nombre de lignes du résultat par rapport au nombre de lignes individuelles de la table source.",
+        "d": "COUNT(*) est très couramment combiné avec GROUP BY, précisément pour compter le nombre de lignes par groupe distinct ; ce n'est absolument pas une combinaison invalide."
+      },
+      "memory_tip": "GROUP BY produit une ligne de résultat par valeur distincte du groupe, avec l'agrégation calculée séparément pour chacune.",
+      "concept_tested": "resultat_group_by_count"
+    },
+    {
+      "id_temp": "sql-agregations-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque fonction d'agrégation SQL à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "COUNT()", "right": "Compte le nombre de lignes correspondant à la requête" },
+        { "left": "SUM()", "right": "Additionne les valeurs numériques d'une colonne" },
+        { "left": "AVG()", "right": "Calcule la moyenne arithmétique des valeurs d'une colonne" },
+        { "left": "MAX() / MIN()", "right": "Renvoie respectivement la valeur la plus élevée ou la plus basse d'une colonne" }
+      ],
+      "correct_answer_explanation": "Ces fonctions d'agrégation SQL permettent de résumer un ensemble de lignes en une seule valeur (ou une valeur par groupe, combinées avec GROUP BY). COUNT dénombre, SUM additionne, AVG calcule une moyenne, et MAX/MIN identifient les extrêmes d'une colonne numérique ou même parfois textuelle (ordre alphabétique) ou de date (chronologique).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "COUNT compte, SUM additionne, AVG fait la moyenne, MAX/MIN trouvent les valeurs extrêmes.",
+      "concept_tested": "vocabulaire_fonctions_agregation"
+    },
+    {
+      "id_temp": "sql-agregations-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la clause WHERE ne peut-elle pas être utilisée pour filtrer un résultat selon la valeur d'une agrégation, comme ne garder que les groupes ayant plus de 3 commandes ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "WHERE est appliqué avant que les groupes et leurs agrégations ne soient calculés, donc il ne peut pas encore connaître le résultat d'une agrégation qui n'existe pas encore à ce stade du traitement.", "is_correct": true },
+        { "id": "b", "text": "WHERE est une clause obsolète, remplacée entièrement par GROUP BY dans les versions modernes de SQL.", "is_correct": false },
+        { "id": "c", "text": "WHERE ne peut être utilisé qu'avec des colonnes de type texte, jamais avec des valeurs numériques.", "is_correct": false },
+        { "id": "d", "text": "WHERE fonctionne uniquement en combinaison avec ORDER BY, jamais seul dans une requête.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "SQL traite une requête dans un ordre logique précis : WHERE filtre d'abord les lignes individuelles, avant que GROUP BY ne les regroupe et que les fonctions d'agrégation ne soient calculées sur ces groupes. Puisque WHERE s'exécute avant que les agrégations n'existent, il ne peut techniquement pas filtrer selon leur résultat. C'est pour cette raison que la clause HAVING existe séparément : elle s'applique après le calcul des agrégations, sur les groupes déjà formés.",
+      "wrong_answer_explanations": {
+        "b": "WHERE reste une clause parfaitement standard et largement utilisée en SQL moderne, pour filtrer des lignes individuelles ; elle n'a jamais été remplacée par GROUP BY, qui a un rôle totalement différent (regrouper, pas filtrer des lignes individuelles).",
+        "c": "WHERE fonctionne aussi bien avec des colonnes numériques que textuelles ou de date ; ce n'est pas une limitation liée au type de données.",
+        "d": "WHERE peut parfaitement être utilisé seul, sans ORDER BY, dans une requête SQL ; ce n'est pas une dépendance obligatoire entre ces deux clauses."
+      },
+      "memory_tip": "WHERE filtre les lignes avant le regroupement ; HAVING filtre les groupes après le calcul des agrégations.",
+      "concept_tested": "raison_limitation_where_agregation"
+    },
+    {
+      "id_temp": "sql-agregations-007",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette requête censée ne garder que les utilisateurs ayant plus de 2 commandes provoque une erreur. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: SELECT utilisateur_id, COUNT(*) AS nombre\n2: FROM commandes\n3: WHERE COUNT(*) > 2\n4: GROUP BY utilisateur_id;",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : WHERE ne peut pas filtrer selon le résultat d'une agrégation comme COUNT(*), car il s'exécute avant que les groupes et leurs agrégations ne soient calculés ; il faudrait utiliser HAVING à la place, après GROUP BY.", "is_correct": true },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "WHERE s'exécute avant le regroupement et le calcul des agrégations, il ne peut donc pas faire référence à COUNT(*), qui n'existe pas encore à ce stade du traitement de la requête. Il faudrait déplacer cette condition dans une clause HAVING, placée après GROUP BY, comme GROUP BY utilisateur_id HAVING COUNT(*) > 2, pour filtrer correctement les groupes selon le nombre de commandes qu'ils contiennent.",
+      "wrong_answer_explanations": {
+        "a": "La clause SELECT est syntaxiquement correcte, précisant les colonnes et l'agrégation à afficher.",
+        "b": "La clause FROM commandes est syntaxiquement correcte, précisant la table source.",
+        "d": "La clause GROUP BY utilisateur_id est syntaxiquement correcte en elle-même ; le problème vient de la tentative d'utiliser WHERE avec une agrégation avant ce regroupement."
+      },
+      "memory_tip": "Filtrer selon le résultat d'une agrégation nécessite HAVING, jamais WHERE, qui s'exécute trop tôt dans le traitement de la requête.",
+      "concept_tested": "erreur_where_sur_agregation"
+    },
+    {
+      "id_temp": "sql-agregations-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les clauses d'une requête combinant filtrage de lignes, regroupement, filtrage de groupes, et tri.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "SELECT utilisateur_id, COUNT(*) AS nombre" },
+        { "id": "b", "text": "FROM commandes" },
+        { "id": "c", "text": "WHERE produit != 'Annulé'" },
+        { "id": "d", "text": "GROUP BY utilisateur_id" },
+        { "id": "e", "text": "HAVING COUNT(*) > 1" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "L'ordre syntaxique correct d'une requête complète est : SELECT précise les colonnes et agrégations désirées, FROM indique la table source, WHERE filtre les lignes individuelles avant tout regroupement, GROUP BY regroupe ensuite les lignes restantes, et HAVING filtre enfin les groupes obtenus selon le résultat de leurs agrégations. Chaque clause s'appuie sur le résultat de la précédente, dans cet ordre logique et syntaxique fixe.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "SELECT, FROM, WHERE (filtre les lignes), GROUP BY (regroupe), HAVING (filtre les groupes) : l'ordre complet d'une requête d'agrégation filtrée.",
+      "concept_tested": "ordre_syntaxique_requete_agregation_complete"
+    },
+    {
+      "id_temp": "sql-agregations-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : dans une requête utilisant GROUP BY, toute colonne apparaissant dans la clause SELECT sans être enveloppée par une fonction d'agrégation doit généralement aussi apparaître dans la clause GROUP BY.",
+      "code_snippet": "SELECT utilisateur_id, COUNT(*) FROM commandes GROUP BY utilisateur_id;",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Une colonne non agrégée (comme utilisateur_id ici) doit apparaître dans GROUP BY, car SQL doit savoir comment cette colonne se comporte pour chaque groupe : puisque chaque groupe correspond justement à une valeur distincte d'utilisateur_id, cette valeur est bien définie et unique par groupe. Sans cela (comme sélectionner une colonne texte non agrégée et non présente dans GROUP BY), SQL ne saurait pas quelle valeur afficher pour cette colonne au sein d'un groupe potentiellement composé de plusieurs lignes différentes, ce qui est soit rejeté avec une erreur, soit source de résultats imprévisibles selon le système utilisé.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une règle importante de GROUP BY : toute colonne sélectionnée sans agrégation doit généralement figurer dans le regroupement, sous peine d'ambiguïté ou d'erreur selon le système de base de données utilisé."
+      },
+      "memory_tip": "Une colonne non agrégée dans SELECT doit généralement apparaître dans GROUP BY, pour éviter toute ambiguïté au sein d'un groupe.",
+      "concept_tested": "regle_colonne_non_agregee_group_by"
+    },
+    {
+      "id_temp": "sql-agregations-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la clause permettant de filtrer les groupes obtenus après un GROUP BY, selon le résultat d'une agrégation.",
+      "code_snippet": "SELECT utilisateur_id, COUNT(*) AS nombre\nFROM commandes\nGROUP BY utilisateur_id\n___ COUNT(*) > 3;",
+      "choices": [
+        { "id": "a", "text": "WHERE", "is_correct": false },
+        { "id": "b", "text": "HAVING", "is_correct": true },
+        { "id": "c", "text": "ORDER BY", "is_correct": false },
+        { "id": "d", "text": "LIMIT", "is_correct": false }
+      ],
+      "correct_answer_explanation": "HAVING filtre les groupes déjà formés par GROUP BY, selon une condition portant sur le résultat d'une agrégation, comme COUNT(*) > 3. Contrairement à WHERE, HAVING s'exécute après le regroupement et le calcul des agrégations, ce qui lui permet de faire référence à leur résultat dans sa condition de filtrage.",
+      "wrong_answer_explanations": {
+        "a": "WHERE s'exécute avant le regroupement, il ne peut donc pas faire référence au résultat d'une agrégation qui n'existe pas encore à ce stade.",
+        "c": "ORDER BY trie les résultats déjà obtenus ; il ne filtre aucune ligne ni aucun groupe selon une condition.",
+        "d": "LIMIT restreint le nombre de lignes renvoyées, sans rapport avec le filtrage des groupes selon une agrégation."
+      },
+      "memory_tip": "HAVING filtre les groupes selon le résultat de leurs agrégations, après GROUP BY.",
+      "concept_tested": "syntaxe_clause_having"
+    },
+    {
+      "id_temp": "sql-agregations-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que renvoie SELECT MAX(prix) FROM produits WHERE categorie = 'Électronique'; ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "La liste complète des prix de tous les produits de la catégorie Électronique, triés du plus élevé au plus bas.", "is_correct": false },
+        { "id": "b", "text": "Le nombre total de produits de la catégorie Électronique.", "is_correct": false },
+        { "id": "c", "text": "Le prix le plus élevé parmi les produits appartenant spécifiquement à la catégorie Électronique, une seule valeur numérique.", "is_correct": true },
+        { "id": "d", "text": "Une erreur, car MAX() ne peut pas être combiné avec une clause WHERE.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "WHERE categorie = 'Électronique' filtre d'abord les lignes pour ne conserver que les produits de cette catégorie précise, puis MAX(prix) calcule la valeur la plus élevée de la colonne prix parmi ces lignes filtrées. Le résultat est une seule valeur numérique, le prix maximum au sein de cette catégorie spécifique, pas une liste complète ni un décompte.",
+      "wrong_answer_explanations": {
+        "a": "MAX() renvoie une seule valeur résumant l'ensemble filtré, pas la liste complète et triée de tous les prix individuels ; pour cela, il faudrait une requête SELECT prix ... ORDER BY prix DESC, sans MAX().",
+        "b": "Compter le nombre de produits nécessiterait la fonction COUNT(*), pas MAX(), qui identifie la valeur la plus élevée d'une colonne, pas un décompte de lignes.",
+        "d": "MAX() se combine très naturellement avec une clause WHERE, qui filtre d'abord les lignes concernées avant que l'agrégation ne soit calculée sur ce sous-ensemble filtré."
+      },
+      "memory_tip": "WHERE filtre les lignes avant l'agrégation ; MAX() calcule ensuite la valeur la plus élevée parmi ces lignes filtrées.",
+      "concept_tested": "combinaison_where_max"
+    },
+    {
+      "id_temp": "sql-agregations-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec cette table, que renvoie cette requête combinant GROUP BY et HAVING ?",
+      "code_snippet": "Table commandes :\nid | utilisateur_id\n1  | 1\n2  | 1\n3  | 1\n4  | 2\n\nSELECT utilisateur_id, COUNT(*) AS nombre\nFROM commandes\nGROUP BY utilisateur_id\nHAVING COUNT(*) > 1;",
+      "choices": [
+        { "id": "a", "text": "Deux lignes, une pour chaque utilisateur distinct, quel que soit son nombre de commandes.", "is_correct": false },
+        { "id": "b", "text": "Aucune ligne, car HAVING ne peut jamais être combiné avec GROUP BY dans une même requête.", "is_correct": false },
+        { "id": "c", "text": "Quatre lignes, une pour chaque commande individuelle de la table.", "is_correct": false },
+        { "id": "d", "text": "Une seule ligne : utilisateur_id 1 avec nombre 3, car l'utilisateur 2 n'a qu'une seule commande et est donc exclu par la condition HAVING COUNT(*) > 1.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "GROUP BY utilisateur_id forme deux groupes : l'utilisateur 1 (trois commandes) et l'utilisateur 2 (une commande). HAVING COUNT(*) > 1 filtre ensuite ces groupes, ne conservant que ceux dont le nombre de commandes est strictement supérieur à 1. Seul le groupe de l'utilisateur 1 (avec 3 commandes) satisfait cette condition ; le groupe de l'utilisateur 2 (une seule commande) est exclu. Le résultat final contient donc une seule ligne.",
+      "wrong_answer_explanations": {
+        "a": "La clause HAVING filtre justement les groupes selon leur nombre de commandes ; l'utilisateur 2, avec une seule commande, ne satisfait pas la condition COUNT(*) > 1 et est donc exclu du résultat final.",
+        "b": "HAVING est très couramment combiné avec GROUP BY, précisément pour filtrer les groupes selon le résultat de leur agrégation ; ce n'est absolument pas une combinaison invalide.",
+        "c": "GROUP BY regroupe d'abord les lignes en deux groupes selon utilisateur_id, réduisant considérablement le nombre de lignes du résultat par rapport aux quatre lignes individuelles de la table source."
+      },
+      "memory_tip": "HAVING exclut les groupes ne satisfaisant pas sa condition, réduisant le résultat aux seuls groupes correspondants.",
+      "concept_tested": "resultat_group_by_having_filtrage"
+    },
+    {
+      "id_temp": "sql-agregations-013",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette requête censée afficher le nom de chaque utilisateur avec son nombre de commandes provoque une erreur ou un comportement imprévisible selon le système utilisé. Quelle ligne pose problème ?",
+      "code_snippet": "1: SELECT nom, email, COUNT(*) AS nombre\n2: FROM utilisateurs u\n3: INNER JOIN commandes c ON u.id = c.utilisateur_id\n4: GROUP BY nom;",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : la colonne email est sélectionnée sans être agrégée ni incluse dans le GROUP BY (qui ne regroupe que par nom), ce qui est ambigu si deux utilisateurs partagent le même nom mais ont des emails différents.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La clause GROUP BY nom (ligne 4) ne regroupe que par la colonne nom, mais la ligne 1 sélectionne aussi la colonne email, ni agrégée (comme avec MAX(email)) ni incluse dans le regroupement. Si deux utilisateurs partagent le même nom mais ont des emails différents, SQL ne saurait pas quel email afficher pour ce groupe, un comportement ambigu rejeté par de nombreux systèmes stricts, ou source de résultats imprévisibles sur d'autres. Il faudrait regrouper par une colonne réellement unique comme l'id, ou agréger explicitement la colonne email.",
+      "wrong_answer_explanations": {
+        "a": "La clause FROM utilisateurs u est syntaxiquement correcte, définissant l'alias u pour cette table.",
+        "b": "La clause INNER JOIN commandes c ON u.id = c.utilisateur_id est syntaxiquement correcte pour relier les deux tables.",
+        "c": "La clause GROUP BY nom est syntaxiquement valide en elle-même ; le problème vient de la sélection d'une colonne supplémentaire (email) non agrégée et non incluse dans ce regroupement."
+      },
+      "memory_tip": "Toute colonne non agrégée sélectionnée doit être incluse dans GROUP BY, sous peine d'ambiguïté au sein d'un groupe contenant plusieurs valeurs possibles.",
+      "concept_tested": "erreur_colonne_non_agregee_absente_group_by"
+    },
+    {
+      "id_temp": "sql-agregations-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque clause à sa place et son rôle dans le traitement logique d'une requête d'agrégation.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "WHERE", "right": "Filtre les lignes individuelles, avant tout regroupement" },
+        { "left": "GROUP BY", "right": "Regroupe les lignes restantes selon une ou plusieurs colonnes" },
+        { "left": "Fonctions d'agrégation (COUNT, SUM...)", "right": "Calculent une valeur résumée pour chaque groupe formé" },
+        { "left": "HAVING", "right": "Filtre les groupes déjà formés, selon le résultat de leur agrégation" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments s'exécutent dans cet ordre logique précis lors du traitement d'une requête SQL d'agrégation : WHERE filtre d'abord les lignes brutes, GROUP BY regroupe ensuite ce qui reste, les fonctions d'agrégation calculent une valeur par groupe, et HAVING filtre enfin ces groupes selon le résultat obtenu. Comprendre cet ordre explique pourquoi WHERE ne peut pas filtrer selon une agrégation, alors que HAVING le peut.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "WHERE filtre les lignes, GROUP BY regroupe, les agrégations résument, HAVING filtre les groupes : cet ordre logique explique leurs rôles respectifs.",
+      "concept_tested": "synthese_ordre_traitement_agregation"
+    },
+    {
+      "id_temp": "sql-agregations-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une requête combinant GROUP BY et HAVING est-elle souvent plus efficace pour identifier des tendances (comme les clients les plus actifs) que de récupérer toutes les lignes brutes et de les traiter manuellement dans le code de l'application ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "GROUP BY et HAVING ne peuvent techniquement être exécutés que sur des tables contenant moins de 100 lignes.", "is_correct": false },
+        { "id": "b", "text": "Traiter les données dans le code de l'application est toujours strictement interdit par les bonnes pratiques de développement back-end.", "is_correct": false },
+        { "id": "c", "text": "GROUP BY et HAVING remplacent complètement le besoin d'écrire la moindre logique métier dans le code de l'application.", "is_correct": false },
+        { "id": "d", "text": "Le calcul et le filtrage sont effectués directement par le moteur de base de données, souvent optimisé pour ce type d'opération, et seul le résultat déjà résumé est transmis à l'application, réduisant le volume de données transférées et le travail de traitement côté serveur applicatif.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Déléguer le regroupement et le filtrage au moteur de base de données permet d'exploiter des optimisations internes (comme des index) souvent bien plus efficaces que de récupérer l'intégralité des lignes brutes vers l'application pour les traiter ensuite en JavaScript. Cela réduit également le volume de données transférées sur le réseau entre la base de données et le serveur applicatif, puisque seul le résultat déjà résumé (une ligne par groupe) est transmis, plutôt que potentiellement des milliers de lignes individuelles à traiter manuellement.",
+      "wrong_answer_explanations": {
+        "a": "GROUP BY et HAVING fonctionnent sur des tables de toute taille, des plus petites aux plus volumineuses ; ce n'est absolument pas une limitation technique liée au nombre de lignes.",
+        "b": "Traiter certaines données dans le code de l'application reste parfaitement légitime selon le contexte ; ce n'est pas une pratique interdite, simplement souvent moins efficace que de déléguer un regroupement ou un filtrage simple à la base de données elle-même.",
+        "c": "GROUP BY et HAVING traitent uniquement l'agrégation et le filtrage de données ; ils ne remplacent en rien la logique métier plus large que l'application doit encore implémenter par ailleurs."
+      },
+      "memory_tip": "Déléguer regroupement et filtrage à la base de données réduit le volume de données transférées et exploite ses optimisations internes.",
+      "concept_tested": "avantage_agregation_cote_base_donnees"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "COUNT()",
+      "short_definition": "Fonction d'agrégation SQL comptant le nombre de lignes correspondant à la requête.",
+      "concrete_example": "SELECT COUNT(*) FROM commandes; renvoie le nombre total de commandes."
+    },
+    {
+      "term": "SUM() / AVG()",
+      "short_definition": "Fonctions d'agrégation calculant respectivement la somme ou la moyenne d'une colonne numérique.",
+      "concrete_example": "SELECT AVG(prix) FROM produits; renvoie le prix moyen des produits."
+    },
+    {
+      "term": "GROUP BY",
+      "short_definition": "Clause SQL regroupant les lignes partageant une même valeur pour une colonne donnée.",
+      "concrete_example": "GROUP BY utilisateur_id regroupe les commandes par utilisateur."
+    },
+    {
+      "term": "HAVING",
+      "short_definition": "Clause SQL filtrant les groupes obtenus après GROUP BY, selon le résultat d'une agrégation.",
+      "concrete_example": "HAVING COUNT(*) > 3 ne garde que les groupes ayant plus de 3 lignes."
+    }
+  ]
+}

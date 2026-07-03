@@ -1,0 +1,364 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "HTML — Formulaires avancés et validation",
+  "lesson": {
+    "title": "Collecter des données fiables",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Au-delà du texte simple, l'attribut type de <input> propose des variantes spécialisées : email (vérifie le format d'une adresse), number (n'accepte que des chiffres), date (affiche un sélecteur de date), et range (affiche un curseur glissant)."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Le navigateur peut valider automatiquement certains champs avant l'envoi du formulaire, sans JavaScript. required rend un champ obligatoire, pattern impose un format précis via une expression régulière, et min/max limitent une plage de valeurs acceptées."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "La validation native du navigateur agit comme un videur à l'entrée d'une salle : il vérifie certains critères de base (âge minimum, tenue correcte) avant de laisser entrer, sans avoir besoin d'un agent de sécurité supplémentaire (JavaScript) pour ces vérifications simples."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Si un champ ne respecte pas ses contraintes de validation, le navigateur empêche automatiquement la soumission du formulaire et affiche un message d'erreur natif, sans qu'aucune ligne de JavaScript ne soit nécessaire pour ce comportement basique."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "html-formulaires-avances-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quel type d'input doit-on utiliser pour un champ n'acceptant que des adresses email valides selon le format de base ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "type=\"text\"", "is_correct": false },
+        { "id": "b", "text": "type=\"mail\"", "is_correct": false },
+        { "id": "c", "text": "type=\"email\"", "is_correct": true },
+        { "id": "d", "text": "type=\"adresse\"", "is_correct": false }
+      ],
+      "correct_answer_explanation": "type=\"email\" indique au navigateur de vérifier automatiquement que la saisie respecte un format d'adresse email de base (présence d'un @ suivi d'un domaine), avant même l'envoi du formulaire. Sur mobile, ce type affiche aussi un clavier adapté, avec le symbole @ facilement accessible.",
+      "wrong_answer_explanations": {
+        "a": "type=\"text\" accepte n'importe quel texte sans aucune vérification de format, ce qui ne garantit pas une adresse email valide.",
+        "b": "mail n'est pas une valeur reconnue pour l'attribut type ; le mot correct en anglais est email, en un seul mot.",
+        "d": "adresse n'est pas une valeur HTML reconnue ; les valeurs de type restent toujours en anglais, standardisées."
+      },
+      "memory_tip": "type=\"email\" active à la fois la validation de format et un clavier mobile adapté.",
+      "concept_tested": "type_input_email"
+    },
+    {
+      "id_temp": "html-formulaires-avances-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète l'attribut qui limite la saisie de ce champ numérique à une valeur entre 1 et 10.",
+      "code_snippet": "<input type=\"number\" min=\"1\" ___=\"10\">",
+      "choices": [
+        { "id": "a", "text": "top", "is_correct": false },
+        { "id": "b", "text": "max", "is_correct": true },
+        { "id": "c", "text": "limit", "is_correct": false },
+        { "id": "d", "text": "ceiling", "is_correct": false }
+      ],
+      "correct_answer_explanation": "max définit la valeur maximale acceptée par un champ numérique, ici combinée à min pour créer une plage complète de 1 à 10. Si l'utilisateur tente de saisir une valeur en dehors de cette plage, le navigateur peut refuser la soumission du formulaire et signaler l'erreur.",
+      "wrong_answer_explanations": {
+        "a": "top n'est pas un attribut HTML reconnu pour les champs de formulaire ; c'est une propriété CSS liée au positionnement.",
+        "c": "limit n'existe pas comme attribut HTML standard pour cet usage.",
+        "d": "ceiling n'est pas non plus un attribut HTML reconnu."
+      },
+      "memory_tip": "min et max fonctionnent toujours ensemble pour délimiter une plage de valeurs acceptées.",
+      "concept_tested": "attribut_max_input_number"
+    },
+    {
+      "id_temp": "html-formulaires-avances-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la validation native du navigateur (via required, pattern, min, max) fonctionne sans qu'aucune ligne de JavaScript ne soit écrite.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Le navigateur intègre nativement un moteur de validation basique qui vérifie automatiquement les contraintes définies par des attributs HTML comme required, pattern, min, max ou type, sans avoir besoin d'écrire la moindre ligne de JavaScript. Si une contrainte n'est pas respectée, le navigateur empêche la soumission et affiche un message d'erreur natif, généralement en surbrillance sur le champ concerné.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait que HTML seul suffit pour ces validations de base ; JavaScript reste utile pour des règles plus complexes ou personnalisées, mais pas indispensable pour ces cas simples."
+      },
+      "memory_tip": "required, pattern, min, max fonctionnent en HTML pur : aucune ligne de JavaScript n'est nécessaire pour cette validation de base.",
+      "concept_tested": "validation_native_sans_javascript"
+    },
+    {
+      "id_temp": "html-formulaires-avances-004",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Ce champ numérique accepte des valeurs négatives, ce qui n'est pas souhaité pour un âge. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: <form>\n2:   <label for=\"age\">Âge :</label>\n3:   <input type=\"number\" id=\"age\" name=\"age\">\n4:   <button type=\"submit\">Valider</button>\n5: </form>",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3 : il manque l'attribut min pour empêcher les valeurs négatives.", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "type=\"number\" accepte par défaut n'importe quel nombre, y compris négatif, sans restriction. Pour empêcher les valeurs négatives dans un contexte comme l'âge, il faut ajouter explicitement min=\"0\" (ou une autre valeur minimale cohérente) sur la ligne 3. Sans cet attribut, rien n'empêche l'utilisateur de saisir -5, par exemple.",
+      "wrong_answer_explanations": {
+        "a": "Le label est correctement associé au champ via for=\"age\", ce n'est pas la source du problème.",
+        "c": "Le bouton de soumission est correctement défini, sans lien avec la validation numérique du champ âge.",
+        "d": "La fermeture du formulaire est correcte, ce n'est pas la cause du problème de validation."
+      },
+      "memory_tip": "type=\"number\" seul n'empêche jamais les valeurs négatives ; il faut ajouter min pour fixer une limite basse.",
+      "concept_tested": "oubli_attribut_min_valeurs_negatives"
+    },
+    {
+      "id_temp": "html-formulaires-avances-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque type d'input à son usage typique.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "type=\"date\"", "right": "Affiche un sélecteur de calendrier pour choisir une date" },
+        { "left": "type=\"range\"", "right": "Affiche un curseur glissant pour choisir une valeur dans une plage" },
+        { "left": "type=\"number\"", "right": "N'accepte que des valeurs numériques" },
+        { "left": "type=\"tel\"", "right": "Champ conçu pour un numéro de téléphone, avec clavier adapté sur mobile" }
+      ],
+      "correct_answer_explanation": "Chaque type d'input spécialisé propose une interface et une validation adaptées à son usage. date facilite la sélection d'une date via un widget natif du navigateur. range offre un contrôle visuel intuitif pour une valeur entre un minimum et un maximum. number restreint la saisie aux chiffres. tel n'impose pas de format strict (les numéros varient selon les pays) mais adapte le clavier affiché sur mobile pour faciliter la saisie.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chaque type d'input spécialisé adapte à la fois l'interface de saisie et, souvent, le clavier affiché sur mobile.",
+      "concept_tested": "types_input_specialises_usages"
+    },
+    {
+      "id_temp": "html-formulaires-avances-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un utilisateur clique sur le bouton d'envoi de ce formulaire sans avoir rempli le champ email, qui possède l'attribut required. Que se passe-t-il ?",
+      "code_snippet": "<form>\n  <input type=\"email\" required>\n  <button type=\"submit\">Envoyer</button>\n</form>",
+      "choices": [
+        { "id": "a", "text": "Le formulaire s'envoie quand même, avec un champ email vide.", "is_correct": false },
+        { "id": "b", "text": "Le navigateur bloque l'envoi et affiche un message natif demandant de remplir ce champ obligatoire.", "is_correct": true },
+        { "id": "c", "text": "La page se recharge instantanément sans aucun message.", "is_correct": false },
+        { "id": "d", "text": "Une erreur JavaScript apparaît dans la console du navigateur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'attribut required empêche la soumission du formulaire tant que le champ concerné reste vide. Le navigateur intercepte automatiquement la tentative d'envoi, affiche un message d'erreur natif (dont le texte varie selon le navigateur et la langue), et met en général le focus sur ce champ pour inviter l'utilisateur à le compléter, sans qu'aucune ligne de JavaScript ne soit nécessaire pour ce comportement.",
+      "wrong_answer_explanations": {
+        "a": "required empêche justement l'envoi du formulaire tant que ce champ obligatoire reste vide ; l'envoi est bloqué, pas autorisé.",
+        "c": "Le navigateur ne recharge jamais silencieusement la page dans ce cas ; il affiche activement un message natif d'invitation à compléter le champ.",
+        "d": "Aucune erreur JavaScript n'apparaît, car cette validation est entièrement gérée par le navigateur en HTML natif, sans exécution de script."
+      },
+      "memory_tip": "required bloque nativement la soumission et affiche un message d'erreur, sans besoin de JavaScript.",
+      "concept_tested": "comportement_required_bloque_soumission"
+    },
+    {
+      "id_temp": "html-formulaires-avances-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "À quoi sert l'attribut pattern sur un champ <input type=\"text\">?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il colore le fond du champ selon un motif visuel.", "is_correct": false },
+        { "id": "b", "text": "Il impose que la saisie respecte une expression régulière précise avant de pouvoir soumettre le formulaire.", "is_correct": true },
+        { "id": "c", "text": "Il limite le nombre maximal de caractères saisissables.", "is_correct": false },
+        { "id": "d", "text": "Il affiche automatiquement un exemple de saisie dans le champ.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "pattern reçoit une expression régulière que la valeur du champ doit respecter pour être considérée comme valide. Par exemple, pattern=\"[0-9]{5}\" exigerait exactement cinq chiffres, utile pour valider un code postal. Si la saisie ne correspond pas au motif, le navigateur empêche la soumission et affiche un message d'erreur natif.",
+      "wrong_answer_explanations": {
+        "a": "pattern n'a aucun effet visuel sur le champ ; c'est une contrainte de validation de format, sans lien avec l'apparence.",
+        "c": "La limite de caractères se contrôle avec l'attribut maxlength, pas avec pattern, qui vérifie un format précis, pas une longueur.",
+        "d": "Afficher un exemple de saisie est le rôle de l'attribut placeholder, un texte indicatif affiché en filigrane, pas de pattern."
+      },
+      "memory_tip": "pattern impose un format précis via une expression régulière ; maxlength limite le nombre de caractères ; placeholder affiche un exemple.",
+      "concept_tested": "attribut_pattern_expression_reguliere"
+    },
+    {
+      "id_temp": "html-formulaires-avances-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour créer un champ de sélection de date obligatoire, avec son label.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "<label for=\"date-naissance\">Date de naissance :</label>" },
+        { "id": "b", "text": "<input type=\"date\" id=\"date-naissance\" required>" }
+      ],
+      "correct_order": ["a", "b"],
+      "correct_answer_explanation": "Par convention de lisibilité et d'accessibilité, on place généralement le label avant le champ qu'il décrit. Le for=\"date-naissance\" du label correspond à l'id=\"date-naissance\" du champ, créant le lien nécessaire pour l'accessibilité. Le champ utilise type=\"date\" pour afficher un sélecteur de calendrier natif, et required le rend obligatoire avant soumission.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le label précède généralement son champ associé, relié par la correspondance for/id.",
+      "concept_tested": "ordre_label_avant_input_date"
+    },
+    {
+      "id_temp": "html-formulaires-avances-009",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète l'attribut qui affiche un texte indicatif à l'intérieur du champ, disparaissant dès que l'utilisateur commence à taper.",
+      "code_snippet": "<input type=\"text\" ___=\"Entrez votre nom\">",
+      "choices": [
+        { "id": "a", "text": "value", "is_correct": false },
+        { "id": "b", "text": "placeholder", "is_correct": true },
+        { "id": "c", "text": "hint", "is_correct": false },
+        { "id": "d", "text": "default", "is_correct": false }
+      ],
+      "correct_answer_explanation": "placeholder affiche un texte grisé à l'intérieur du champ vide, servant d'exemple ou d'indication sur le format attendu. Ce texte disparaît automatiquement dès que l'utilisateur commence à saisir du contenu, et il n'est jamais envoyé comme valeur réelle du champ si celui-ci reste vide.",
+      "wrong_answer_explanations": {
+        "a": "value définit la valeur réelle et initiale du champ, qui serait effectivement envoyée avec le formulaire, contrairement à un simple texte indicatif temporaire.",
+        "c": "hint n'est pas un attribut HTML reconnu pour cet usage.",
+        "d": "default n'existe pas non plus comme attribut HTML standard pour un champ de formulaire."
+      },
+      "memory_tip": "placeholder = texte d'exemple temporaire, jamais envoyé comme valeur réelle. value = la vraie valeur du champ.",
+      "concept_tested": "attribut_placeholder_texte_indicatif"
+    },
+    {
+      "id_temp": "html-formulaires-avances-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : la validation HTML native (required, pattern, min, max) suffit à elle seule pour garantir la sécurité des données envoyées à un serveur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. La validation HTML native s'exécute uniquement dans le navigateur de l'utilisateur, avant l'envoi. Un attaquant peut très facilement contourner cette validation, par exemple en envoyant directement une requête au serveur sans passer par le formulaire ni son navigateur. La validation côté client améliore l'expérience utilisateur, mais le serveur doit toujours revalider indépendamment toutes les données reçues, car il ne peut jamais faire confiance aveuglément aux données venant du client.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse créerait une fausse sécurité : la validation HTML native est facilement contournable et ne remplace jamais une validation côté serveur, indispensable pour la sécurité réelle des données."
+      },
+      "memory_tip": "La validation côté client améliore l'expérience utilisateur ; seule la validation côté serveur garantit réellement la sécurité des données.",
+      "concept_tested": "insuffisance_validation_native_pour_securite"
+    },
+    {
+      "id_temp": "html-formulaires-avances-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la particularité visuelle du champ <input type=\"range\">?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il affiche un curseur glissant que l'utilisateur peut faire varier entre une valeur minimale et une valeur maximale.", "is_correct": true },
+        { "id": "b", "text": "Il affiche un champ de texte classique, sans aucune particularité visuelle.", "is_correct": false },
+        { "id": "c", "text": "Il affiche automatiquement une case à cocher.", "is_correct": false },
+        { "id": "d", "text": "Il affiche un menu déroulant avec des options prédéfinies.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "type=\"range\" génère un curseur glissant (slider) que l'utilisateur peut déplacer avec la souris ou le doigt pour sélectionner une valeur numérique entre les bornes définies par min et max. C'est un choix visuel adapté quand la valeur précise importe moins que la position relative, comme un réglage de volume ou de luminosité.",
+      "wrong_answer_explanations": {
+        "b": "Contrairement à type=\"text\", range affiche une interface visuelle spécifique avec un curseur, pas un simple champ de saisie de texte.",
+        "c": "Une case à cocher correspond à type=\"checkbox\", un type d'input totalement différent de range.",
+        "d": "Un menu déroulant avec options prédéfinies correspond à la balise <select>, pas à un input de type range."
+      },
+      "memory_tip": "range = curseur glissant, contrôlé visuellement entre min et max, plutôt qu'une saisie de valeur exacte au clavier.",
+      "concept_tested": "particularite_visuelle_input_range"
+    },
+    {
+      "id_temp": "html-formulaires-avances-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Un champ possède l'attribut maxlength=\"5\". Que se passe-t-il si l'utilisateur essaie de taper un sixième caractère ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le sixième caractère est refusé et n'apparaît jamais dans le champ.", "is_correct": true },
+        { "id": "b", "text": "Le formulaire affiche une erreur bloquante immédiatement à la frappe.", "is_correct": false },
+        { "id": "c", "text": "Le champ efface tout son contenu précédent.", "is_correct": false },
+        { "id": "d", "text": "Rien ne se passe, maxlength ne limite rien tant que le formulaire n'est pas soumis.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "maxlength empêche activement, en temps réel pendant la frappe, la saisie de caractères au-delà de la limite définie. Contrairement à d'autres validations qui n'apparaissent qu'à la soumission, maxlength agit immédiatement : le sixième caractère n'est tout simplement jamais accepté dans le champ, sans qu'aucun message d'erreur ne soit nécessaire.",
+      "wrong_answer_explanations": {
+        "b": "Aucun message d'erreur n'apparaît dans ce cas ; le caractère en trop est simplement ignoré silencieusement, sans blocage visible du formulaire.",
+        "c": "maxlength n'efface jamais le contenu existant ; il empêche seulement l'ajout de caractères supplémentaires au-delà de la limite.",
+        "d": "maxlength agit dès la frappe, en temps réel, pas seulement au moment de la soumission du formulaire."
+      },
+      "memory_tip": "maxlength bloque la saisie en temps réel, dès la frappe, contrairement à d'autres validations qui n'apparaissent qu'à la soumission.",
+      "concept_tested": "comportement_maxlength_temps_reel"
+    },
+    {
+      "id_temp": "html-formulaires-avances-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il si on ajoute l'attribut disabled à un champ de formulaire ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le champ devient invisible dans la page.", "is_correct": false },
+        { "id": "b", "text": "Le champ est désactivé : l'utilisateur ne peut ni le modifier ni interagir avec, et sa valeur n'est pas envoyée avec le formulaire.", "is_correct": true },
+        { "id": "c", "text": "Le champ devient automatiquement obligatoire.", "is_correct": false },
+        { "id": "d", "text": "Le champ se remplit automatiquement avec une valeur par défaut.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "disabled grise visuellement le champ et empêche toute interaction de l'utilisateur avec (impossible d'y écrire, de le cocher ou de le sélectionner). De plus, un champ désactivé n'envoie pas sa valeur lors de la soumission du formulaire, contrairement à un champ en lecture seule (readonly), qui lui reste visible normalement et envoie tout de même sa valeur.",
+      "wrong_answer_explanations": {
+        "a": "Le champ reste parfaitement visible, mais grisé et non interactif ; il ne disparaît jamais de la page avec disabled.",
+        "c": "disabled n'a aucun rapport avec l'obligation de remplissage, qui se gère avec l'attribut required, totalement indépendant.",
+        "d": "disabled ne remplit rien automatiquement ; pour définir une valeur par défaut, il faut utiliser l'attribut value séparément."
+      },
+      "memory_tip": "disabled = non interactif ET non envoyé au formulaire. readonly = visible et envoyé, mais non modifiable.",
+      "concept_tested": "attribut_disabled_champ_formulaire"
+    },
+    {
+      "id_temp": "html-formulaires-avances-014",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Le formulaire se soumet toujours, même quand le champ code postal ne contient pas exactement cinq chiffres. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: <form>\n2:   <label for=\"cp\">Code postal :</label>\n3:   <input type=\"text\" id=\"cp\" patern=\"[0-9]{5}\">\n4:   <button type=\"submit\">Valider</button>\n5: </form>",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3 : l'attribut s'écrit \"pattern\", pas \"patern\".", "is_correct": true },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 contient une faute de frappe : patern au lieu de pattern (il manque un « t »). Le navigateur ne reconnaît pas cet attribut mal orthographié et l'ignore silencieusement comme un attribut personnalisé sans effet, donc aucune contrainte de format n'est réellement appliquée au champ, ce qui permet la soumission avec n'importe quelle saisie.",
+      "wrong_answer_explanations": {
+        "a": "Le label est correctement associé au champ via for=\"cp\".",
+        "c": "Le bouton de soumission est correctement défini.",
+        "d": "La fermeture du formulaire est correcte, ce n'est pas la source du problème de validation."
+      },
+      "memory_tip": "Une faute de frappe dans le nom d'un attribut HTML le rend invisible pour le navigateur, sans aucun message d'erreur.",
+      "concept_tested": "faute_frappe_attribut_pattern"
+    },
+    {
+      "id_temp": "html-formulaires-avances-015",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque attribut de validation à son effet précis.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "required", "right": "Rend le champ obligatoire avant soumission" },
+        { "left": "min / max", "right": "Définit une plage de valeurs numériques ou de dates acceptées" },
+        { "left": "maxlength", "right": "Limite le nombre de caractères saisissables, en temps réel" },
+        { "left": "pattern", "right": "Impose un format précis via une expression régulière" }
+      ],
+      "correct_answer_explanation": "Ces quatre attributs forment la boîte à outils de base de la validation HTML native. Chacun cible une contrainte différente : présence obligatoire, plage numérique, longueur de texte, ou format précis via une expression régulière. Les combiner permet de couvrir la majorité des besoins de validation simple sans écrire de JavaScript, réservant ce dernier aux règles plus complexes ou spécifiques à la logique métier.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "required = présence, min/max = plage, maxlength = longueur, pattern = format précis. Quatre contraintes complémentaires.",
+      "concept_tested": "synthese_attributs_validation_native"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "type=\"email\"",
+      "short_definition": "Type d'input qui vérifie automatiquement le format de base d'une adresse email.",
+      "concrete_example": "<input type=\"email\"> refuse une saisie sans symbole @ lors de la soumission."
+    },
+    {
+      "term": "required",
+      "short_definition": "Attribut qui rend un champ obligatoire avant que le formulaire puisse être soumis.",
+      "concrete_example": "<input type=\"text\" required> empêche l'envoi du formulaire si ce champ reste vide."
+    },
+    {
+      "term": "pattern",
+      "short_definition": "Attribut qui impose une expression régulière que la saisie doit respecter pour être valide.",
+      "concrete_example": "pattern=\"[0-9]{5}\" exige exactement cinq chiffres, comme pour un code postal."
+    },
+    {
+      "term": "min / max",
+      "short_definition": "Attributs qui définissent respectivement la valeur minimale et maximale acceptée par un champ numérique ou de date.",
+      "concrete_example": "<input type=\"number\" min=\"1\" max=\"10\"> limite la saisie entre 1 et 10."
+    },
+    {
+      "term": "placeholder",
+      "short_definition": "Attribut qui affiche un texte indicatif temporaire à l'intérieur d'un champ vide.",
+      "concrete_example": "placeholder=\"Entrez votre nom\" disparaît dès que l'utilisateur commence à taper."
+    },
+    {
+      "term": "disabled",
+      "short_definition": "Attribut qui désactive un champ, empêchant toute interaction et l'envoi de sa valeur.",
+      "concrete_example": "<input type=\"text\" disabled> apparaît grisé et non modifiable."
+    },
+    {
+      "term": "Validation côté client",
+      "short_definition": "Vérification effectuée dans le navigateur avant l'envoi des données, facilement contournable et à toujours doubler côté serveur.",
+      "concrete_example": "required et pattern sont des validations côté client, insuffisantes seules pour garantir la sécurité des données."
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "JavaScript — Boucles",
+  "lesson": {
+    "title": "Répéter des instructions automatiquement",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une boucle permet d'exécuter un même bloc d'instructions plusieurs fois, sans avoir à le copier-coller manuellement. La boucle for est la plus utilisée : elle définit un point de départ, une condition d'arrêt, et une façon de progresser à chaque tour."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "for (let i = 0; i < 5; i++) { ... } se lit ainsi : commence avec i à 0, continue tant que i est inférieur à 5, et augmente i de 1 à chaque tour. Le bloc entre accolades s'exécute une fois par valeur de i, donc 5 fois ici (0, 1, 2, 3, 4)."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "Une boucle for est comme monter un escalier en comptant les marches à voix haute : tu commences à un chiffre, tu t'arrêtes à un chiffre précis, et tu avances d'une marche à la fois. while ressemble plutôt à marcher tant qu'il fait jour, sans savoir à l'avance combien de pas cela prendra."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "while (condition) { ... } répète le bloc tant que la condition reste vraie, sans structure imposée pour la progression. break arrête complètement la boucle avant sa fin naturelle. continue saute directement au tour suivant, sans exécuter le reste du bloc pour ce tour précis."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-boucles-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que fait cette boucle : for (let i = 0; i < 3; i++) { console.log(i); } ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle affiche 1, puis 2, puis 3.", "is_correct": false },
+        { "id": "b", "text": "Elle affiche 0, puis 1, puis 2, dans la console.", "is_correct": true },
+        { "id": "c", "text": "Elle affiche uniquement 3.", "is_correct": false },
+        { "id": "d", "text": "Elle boucle indéfiniment, sans jamais s'arrêter.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La boucle commence avec i à 0, continue tant que i est strictement inférieur à 3, et incrémente i de 1 à chaque tour. Elle affiche donc successivement 0 (i < 3, vrai), 1 (i < 3, vrai), puis 2 (i < 3, vrai). Au tour suivant, i vaut 3, la condition i < 3 devient fausse, et la boucle s'arrête sans afficher 3.",
+      "wrong_answer_explanations": {
+        "a": "i commence bien à 0, pas à 1 ; cette réponse décalerait toutes les valeurs affichées d'une unité vers le haut.",
+        "c": "La boucle affiche chaque valeur de i à chaque tour, pas seulement la dernière valeur testée ; 3 n'est d'ailleurs jamais affiché car la condition s'arrête avant.",
+        "d": "La condition i < 3 finit par devenir fausse quand i atteint 3, ce qui arrête proprement la boucle après trois tours."
+      },
+      "memory_tip": "for (let i = 0; i < N; i++) affiche les valeurs de 0 à N-1, soit N tours au total.",
+      "concept_tested": "fonctionnement_boucle_for_basique"
+    },
+    {
+      "id_temp": "js-boucles-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette boucle for pour qu'elle affiche les nombres de 1 à 5 inclus.",
+      "code_snippet": "for (let i = 1; i ___ 5; i++) {\n  console.log(i);\n}",
+      "choices": [
+        { "id": "a", "text": "<=", "is_correct": true },
+        { "id": "b", "text": "<", "is_correct": false },
+        { "id": "c", "text": ">", "is_correct": false },
+        { "id": "d", "text": "==", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Pour inclure la valeur 5 dans l'affichage, la condition doit être i <= 5 (inférieur ou égal), et non i < 5 qui s'arrêterait à 4. Avec i <= 5, la boucle continue tant que i vaut 5 ou moins, donc elle affiche bien 1, 2, 3, 4, puis 5, avant que la condition ne devienne fausse au tour suivant (i vaudrait alors 6).",
+      "wrong_answer_explanations": {
+        "b": "i < 5 exclurait la valeur 5 elle-même, ce qui n'afficherait que 1, 2, 3 et 4, s'arrêtant un cran trop tôt.",
+        "c": "i > 5 inverserait complètement la logique de la boucle, qui ne s'exécuterait alors jamais, puisque i commence à 1, une valeur qui n'est pas supérieure à 5.",
+        "d": "i == 5 ne vérifierait que l'égalité stricte à 5, ce qui empêcherait la boucle de continuer dès que i vaudrait 2, car 2 == 5 est faux."
+      },
+      "memory_tip": "Pour inclure la dernière valeur dans une boucle croissante, utilise <= plutôt que <.",
+      "concept_tested": "condition_boucle_inclusive_avec_egal"
+    },
+    {
+      "id_temp": "js-boucles-003",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : une boucle while peut s'exécuter indéfiniment si sa condition ne devient jamais fausse.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Une boucle while continue de s'exécuter tant que sa condition reste vraie. Si rien à l'intérieur de la boucle ne modifie les variables impliquées dans cette condition, ou si la logique est mal conçue, la condition peut rester vraie indéfiniment, créant une boucle infinie qui bloque le programme (et souvent le navigateur). C'est pourquoi il est essentiel de toujours s'assurer qu'une variable de la condition évolue à chaque tour vers un état qui finira par arrêter la boucle.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait un risque réel et fréquent chez les débutants : oublier de faire évoluer la condition à l'intérieur d'une boucle while peut effectivement créer une boucle infinie."
+      },
+      "memory_tip": "Toujours vérifier qu'une boucle while modifie, à chaque tour, une variable qui finira par rendre sa condition fausse.",
+      "concept_tested": "risque_boucle_infinie_while"
+    },
+    {
+      "id_temp": "js-boucles-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette boucle ne s'arrête jamais et fait planter la page. Sur quelle ligne se trouve la cause du problème ?",
+      "code_snippet": "1: let compteur = 0;\n2: while (compteur < 5) {\n3:   console.log(compteur);\n4: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : il manque l'incrémentation de compteur à l'intérieur de la boucle.", "is_correct": true },
+        { "id": "d", "text": "Aucune, ce code est correct.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La condition compteur < 5 reste vraie indéfiniment, car compteur n'est jamais modifié à l'intérieur du corps de la boucle. Il manque une instruction comme compteur++; (ou compteur = compteur + 1;) pour faire progresser la variable vers la sortie de la condition. Sans cette progression, la boucle affiche 0 indéfiniment et ne s'arrête jamais, bloquant l'exécution du reste du script.",
+      "wrong_answer_explanations": {
+        "a": "let compteur = 0; est une initialisation correcte, indispensable au départ de la boucle.",
+        "b": "La condition while (compteur < 5) est correctement écrite ; le problème n'est pas la condition elle-même, mais l'absence de progression vers sa fausseté.",
+        "d": "Ce code contient bien une erreur critique : l'absence d'incrémentation de compteur crée une boucle infinie, un bug sérieux et fréquent chez les débutants."
+      },
+      "memory_tip": "Une boucle while a toujours besoin d'une instruction à l'intérieur qui fait évoluer la variable testée dans sa condition.",
+      "concept_tested": "oubli_incrementation_boucle_while_infinie"
+    },
+    {
+      "id_temp": "js-boucles-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque mot-clé lié aux boucles à son effet.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "break", "right": "Arrête complètement la boucle avant sa fin naturelle" },
+        { "left": "continue", "right": "Saute directement au tour suivant, sans exécuter le reste du bloc actuel" },
+        { "left": "for", "right": "Boucle avec point de départ, condition et progression définis en une ligne" },
+        { "left": "while", "right": "Boucle qui continue tant qu'une condition reste vraie, sans structure de progression imposée" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments couvrent les bases du contrôle des boucles en JavaScript. break interrompt totalement la boucle, utile par exemple pour arrêter une recherche dès qu'un élément est trouvé. continue passe simplement au tour suivant sans terminer le reste du code de l'itération actuelle, utile pour ignorer certains cas particuliers. for et while sont les deux structures de boucle les plus courantes, différant par leur syntaxe et leur usage typique.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "break = stop complet. continue = passe au tour suivant. for = boucle structurée. while = boucle conditionnelle libre.",
+      "concept_tested": "vocabulaire_controle_boucles"
+    },
+    {
+      "id_temp": "js-boucles-006",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "for (let i = 0; i < 5; i++) {\n  if (i === 3) {\n    break;\n  }\n  console.log(i);\n}",
+      "choices": [
+        { "id": "a", "text": "0, 1, 2, 3, 4", "is_correct": false },
+        { "id": "b", "text": "0, 1, 2, 4", "is_correct": false },
+        { "id": "c", "text": "0, 1, 2", "is_correct": true },
+        { "id": "d", "text": "3", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La boucle affiche 0, 1, puis 2 normalement. Quand i atteint 3, la condition if (i === 3) devient vraie, et break interrompt complètement la boucle avant même d'atteindre le console.log(i) de ce tour. La valeur 3 n'est donc jamais affichée, et la boucle ne continue pas non plus jusqu'à 4.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignorerait l'effet de break, qui arrête totalement la boucle dès que i atteint 3, empêchant l'affichage de 3 et des valeurs suivantes.",
+        "b": "break arrête complètement la boucle ; il ne se contente pas de sauter la valeur 3 pour continuer ensuite avec 4, contrairement à ce que ferait continue à la place.",
+        "d": "3 n'est jamais affiché, car break interrompt la boucle avant d'atteindre l'instruction console.log(i) pour cette valeur précise."
+      },
+      "memory_tip": "break arrête tout, immédiatement, dès qu'il est rencontré ; aucune valeur suivante n'est traitée.",
+      "concept_tested": "effet_break_dans_boucle_for"
+    },
+    {
+      "id_temp": "js-boucles-007",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "for (let i = 0; i < 5; i++) {\n  if (i === 2) {\n    continue;\n  }\n  console.log(i);\n}",
+      "choices": [
+        { "id": "a", "text": "0, 1, 2, 3, 4", "is_correct": false },
+        { "id": "b", "text": "0, 1", "is_correct": false },
+        { "id": "c", "text": "0, 1, 2", "is_correct": false },
+        { "id": "d", "text": "0, 1, 3, 4", "is_correct": true }
+      ],
+      "correct_answer_explanation": "continue ne saute que le tour actuel, sans arrêter toute la boucle : dès que i vaut 2, l'instruction continue passe directement au tour suivant, en ignorant le console.log(i) de ce tour précis pour la valeur 2. La boucle continue ensuite normalement avec i valant 3 puis 4, qui sont bien affichés. Le résultat final est donc 0, 1, 3, 4, avec seulement 2 manquant.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignorerait l'effet de continue, qui saute spécifiquement l'affichage de la valeur 2, sans quoi toutes les valeurs auraient été affichées normalement.",
+        "b": "continue ne stoppe pas la boucle entièrement, contrairement à break ; les valeurs 3 et 4 continuent d'être traitées et affichées après le saut de la valeur 2.",
+        "c": "La boucle continue bien après avoir sauté la valeur 2 ; elle ne s'arrête pas à ce moment-là comme le ferait break."
+      },
+      "memory_tip": "continue saute uniquement le tour en cours, la boucle reprend normalement au tour suivant. break, lui, arrête tout définitivement.",
+      "concept_tested": "effet_continue_dans_boucle_for"
+    },
+    {
+      "id_temp": "js-boucles-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces lignes dans l'ordre pour afficher la somme des nombres de 1 à 10 grâce à une boucle for.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "let somme = 0;" },
+        { "id": "b", "text": "for (let i = 1; i <= 10; i++) {" },
+        { "id": "c", "text": "  somme = somme + i;" },
+        { "id": "d", "text": "}" },
+        { "id": "e", "text": "console.log(somme);" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "On initialise d'abord une variable somme à 0, avant même de démarrer la boucle. La boucle for parcourt ensuite les valeurs de 1 à 10 inclus. À chaque tour, on ajoute la valeur actuelle de i à somme, ce qui l'accumule progressivement (1, puis 1+2=3, puis 3+3=6, et ainsi de suite jusqu'à 55). Une fois la boucle terminée, on affiche le résultat final accumulé.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Une variable accumulateur doit être initialisée avant la boucle, puis modifiée à chaque tour, et lue seulement après la fin de la boucle.",
+      "concept_tested": "pattern_accumulation_boucle_for"
+    },
+    {
+      "id_temp": "js-boucles-009",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence principale entre une boucle for et une boucle while ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "while ne peut jamais utiliser de variables numériques.", "is_correct": false },
+        { "id": "b", "text": "for ne peut s'exécuter qu'une seule fois maximum.", "is_correct": false },
+        { "id": "c", "text": "for regroupe l'initialisation, la condition et la progression en une seule ligne, while ne définit que la condition, laissant la progression libre à l'intérieur du bloc.", "is_correct": true },
+        { "id": "d", "text": "Il n'existe aucune différence, ce sont deux syntaxes strictement équivalentes dans tous les cas.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La boucle for est particulièrement adaptée quand on connaît à l'avance le nombre exact d'itérations ou une progression simple à effectuer, car elle regroupe tout (initialisation, condition, incrémentation) dans son en-tête. La boucle while est plus flexible : elle se contente d'une condition, et la logique de progression doit être gérée manuellement à l'intérieur du bloc, ce qui la rend adaptée à des situations où le nombre d'itérations n'est pas connu à l'avance.",
+      "wrong_answer_explanations": {
+        "a": "while fonctionne parfaitement avec des variables numériques, tout comme for ; il n'existe aucune restriction de ce type.",
+        "b": "for peut s'exécuter autant de fois que sa condition le permet, sans aucune limite d'un seul passage ; cette affirmation est incorrecte.",
+        "d": "Bien que les deux structures puissent souvent accomplir la même tâche, leur syntaxe et leur usage typique diffèrent, ce qui les rend plus ou moins adaptées selon le contexte."
+      },
+      "memory_tip": "for = tout regroupé en une ligne (init, condition, progression). while = seulement une condition, le reste est géré à la main.",
+      "concept_tested": "difference_for_vs_while"
+    },
+    {
+      "id_temp": "js-boucles-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète l'instruction qui permet de décompter de 5 à 1 dans une boucle for.",
+      "code_snippet": "for (let i = 5; i > 0; i___) {\n  console.log(i);\n}",
+      "choices": [
+        { "id": "a", "text": "++", "is_correct": false },
+        { "id": "b", "text": "--", "is_correct": true },
+        { "id": "c", "text": "+= 2", "is_correct": false },
+        { "id": "d", "text": "**", "is_correct": false }
+      ],
+      "correct_answer_explanation": "i-- décrémente i de 1 à chaque tour, ce qui permet de faire décroître le compteur de 5 vers 1. Combiné à la condition i > 0, la boucle affiche successivement 5, 4, 3, 2, puis 1, et s'arrête dès que i atteint 0, car la condition i > 0 devient alors fausse.",
+      "wrong_answer_explanations": {
+        "a": "i++ incrémenterait i au lieu de le décrémenter, ce qui ferait grandir i indéfiniment, la condition i > 0 restant toujours vraie, créant une boucle infinie.",
+        "c": "i += 2 ferait progresser i de 2 en 2 vers le haut (en s'éloignant de la condition d'arrêt), ce qui ne correspond pas à un décompte descendant.",
+        "d": "** est l'opérateur d'exponentiation en JavaScript, sans rapport avec l'incrémentation ou la décrémentation d'une variable dans une boucle."
+      },
+      "memory_tip": "-- décrémente (diminue de 1), ++ incrémente (augmente de 1). Pour un décompte, utilise --.",
+      "concept_tested": "operateur_decrementation_boucle_descendante"
+    },
+    {
+      "id_temp": "js-boucles-011",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : une boucle while peut ne jamais s'exécuter, pas même une seule fois, si sa condition est fausse dès le départ.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Avant chaque tour (y compris le tout premier), JavaScript vérifie la condition de la boucle while. Si cette condition est déjà fausse dès le départ, le corps de la boucle n'est exécuté aucune fois, contrairement à une boucle do...while qui, elle, garantit toujours au moins une exécution avant même de vérifier sa condition.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le fonctionnement même de while, qui vérifie sa condition avant chaque tour, y compris avant le premier, contrairement à do...while."
+      },
+      "memory_tip": "while vérifie sa condition AVANT d'exécuter, donc elle peut ne jamais s'exécuter. do...while exécute toujours au moins une fois avant de vérifier.",
+      "concept_tested": "while_peut_ne_jamais_sexecuter"
+    },
+    {
+      "id_temp": "js-boucles-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "let x = 10;\n\ndo {\n  console.log(x);\n  x++;\n} while (x < 5);",
+      "choices": [
+        { "id": "a", "text": "Rien du tout, car x n'est pas inférieur à 5 au départ.", "is_correct": false },
+        { "id": "b", "text": "10, 11, 12, 13...", "is_correct": false },
+        { "id": "c", "text": "Une erreur de syntaxe.", "is_correct": false },
+        { "id": "d", "text": "10", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La particularité de do...while est d'exécuter le bloc au moins une fois, AVANT même de vérifier sa condition. Ici, console.log(x) affiche donc 10 dès le premier passage, peu importe que la condition x < 5 soit déjà fausse. Ensuite, x devient 11, et la condition x < 5 est vérifiée : elle est fausse (11 n'est pas inférieur à 5), donc la boucle s'arrête après ce seul et unique tour.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse s'appliquerait à une boucle while classique, qui vérifie sa condition avant tout premier passage ; mais do...while garantit toujours au moins une exécution, peu importe la condition initiale.",
+        "b": "La boucle s'arrête après le premier tour, car la condition x < 5 devient fausse dès que x atteint 11 ; elle ne continue donc pas indéfiniment.",
+        "c": "La syntaxe do { ... } while (condition); est parfaitement valide en JavaScript, sans aucune erreur ici."
+      },
+      "memory_tip": "do...while exécute toujours au moins une fois, avant même de vérifier sa condition, contrairement à while classique.",
+      "concept_tested": "particularite_do_while_execution_garantie"
+    },
+    {
+      "id_temp": "js-boucles-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi utilise-t-on souvent let plutôt que var pour déclarer la variable de compteur dans une boucle for ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que let limite la variable de compteur à la portée de la boucle, évitant qu'elle interfère avec d'autres variables du même nom ailleurs dans le code.", "is_correct": true },
+        { "id": "b", "text": "Parce que var ne permet pas d'utiliser l'opérateur ++.", "is_correct": false },
+        { "id": "c", "text": "Parce que let rend la boucle plus rapide à exécuter.", "is_correct": false },
+        { "id": "d", "text": "Parce que var n'existe plus dans les versions récentes de JavaScript.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "let crée une variable limitée à la portée du bloc (ici, la boucle elle-même), ce qui évite les conflits avec une variable de même nom utilisée ailleurs dans le code, et empêche aussi son accès accidentel après la fin de la boucle. var, à l'inverse, n'a pas de portée de bloc, ce qui peut créer des comportements inattendus, notamment dans des situations impliquant des fonctions ou des délais asynchrones à l'intérieur de la boucle.",
+      "wrong_answer_explanations": {
+        "b": "var permet parfaitement d'utiliser l'opérateur ++ pour incrémenter une variable ; ce n'est pas une limitation technique de var.",
+        "c": "Le choix entre let et var n'a aucun impact mesurable sur la vitesse d'exécution d'une boucle simple ; la différence concerne la portée de la variable, pas la performance.",
+        "d": "var est toujours disponible et utilisable en JavaScript moderne ; elle n'a pas été supprimée, simplement dépréciée en faveur de let et const dans les bonnes pratiques actuelles."
+      },
+      "memory_tip": "let dans une boucle for limite proprement la variable de compteur à cette boucle uniquement, évitant les fuites vers l'extérieur.",
+      "concept_tested": "preference_let_pour_compteur_boucle"
+    },
+    {
+      "id_temp": "js-boucles-014",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette boucle affiche 10 fois le même message au lieu de compter jusqu'à 5. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: for (let i = 0; i < 5; i++) {\n2:   if (i = 3) {\n3:     console.log(\"On a atteint 3 !\");\n4:   }\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 2 utilise un seul signe égal (i = 3), qui est une assignation, pas une comparaison. Cela réassigne i à 3 à chaque tour, au lieu de vérifier si i vaut réellement 3, et l'expression est ensuite évaluée comme vraie (car 3 est une valeur non nulle). Cela provoque un comportement incorrect, potentiellement une boucle infinie ou un affichage répété, selon comment i est réinitialisée par la boucle for elle-même à chaque itération. Il fallait écrire i === 3 pour une comparaison stricte.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la boucle for elle-même est correcte, avec une initialisation, une condition et une incrémentation valides.",
+        "c": "console.log(\"On a atteint 3 !\"); est une instruction correcte, qui ne pose problème que parce qu'elle s'exécute dans de mauvaises conditions à cause de l'erreur précédente.",
+        "d": "L'accolade fermante de la boucle est correctement placée."
+      },
+      "memory_tip": "Un seul = dans un if est une assignation, pas une comparaison. Utilise toujours === pour comparer des valeurs.",
+      "concept_tested": "confusion_assignation_comparaison_dans_boucle"
+    },
+    {
+      "id_temp": "js-boucles-015",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Combien de fois le bloc de cette boucle va-t-il s'exécuter : for (let i = 0; i < 10; i += 2) { ... } ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "5 fois (0, 2, 4, 6, 8)", "is_correct": true },
+        { "id": "b", "text": "10 fois", "is_correct": false },
+        { "id": "c", "text": "2 fois", "is_correct": false },
+        { "id": "d", "text": "Indéfiniment", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec i += 2 comme progression, i augmente de 2 à chaque tour au lieu de 1. La boucle passe donc par les valeurs 0, 2, 4, 6, et 8, chacune inférieure à 10, ce qui donne 5 exécutions au total. Au tour suivant, i vaudrait 10, ce qui rend la condition i < 10 fausse, arrêtant la boucle avant ce sixième tour.",
+      "wrong_answer_explanations": {
+        "b": "10 fois correspondrait à une progression de 1 en 1 (i++), pas de 2 en 2 comme c'est le cas ici avec i += 2.",
+        "c": "2 fois serait beaucoup trop peu ; la boucle couvre bien cinq valeurs distinctes avant que sa condition ne devienne fausse.",
+        "d": "La condition i < 10 finit par devenir fausse dès que i atteint 10, ce qui arrête proprement la boucle ; elle n'est donc jamais infinie ici."
+      },
+      "memory_tip": "Le pas de progression (i++ ou i += 2) détermine combien de valeurs sont réellement parcourues avant d'atteindre la limite.",
+      "concept_tested": "comptage_iterations_avec_pas_different"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Boucle",
+      "short_definition": "Structure qui répète un bloc d'instructions plusieurs fois, sans duplication manuelle du code.",
+      "concrete_example": "for (let i = 0; i < 5; i++) { console.log(i); } répète l'affichage cinq fois."
+    },
+    {
+      "term": "for",
+      "short_definition": "Boucle qui regroupe initialisation, condition et progression en une seule ligne d'en-tête.",
+      "concrete_example": "for (let i = 0; i < 10; i++) { ... } parcourt les valeurs de 0 à 9."
+    },
+    {
+      "term": "while",
+      "short_definition": "Boucle qui répète un bloc tant qu'une condition reste vraie, sans structure de progression imposée.",
+      "concrete_example": "while (compteur < 5) { compteur++; } répète tant que compteur reste inférieur à 5."
+    },
+    {
+      "term": "do...while",
+      "short_definition": "Variante de while qui exécute toujours le bloc au moins une fois, avant de vérifier sa condition.",
+      "concrete_example": "do { console.log(x); } while (x < 5); affiche x au moins une fois, même si la condition est déjà fausse."
+    },
+    {
+      "term": "break",
+      "short_definition": "Instruction qui arrête complètement l'exécution d'une boucle avant sa fin naturelle.",
+      "concrete_example": "if (trouve) { break; } sort immédiatement de la boucle dès qu'un élément recherché est trouvé."
+    },
+    {
+      "term": "continue",
+      "short_definition": "Instruction qui saute directement au tour suivant d'une boucle, sans exécuter le reste du bloc actuel.",
+      "concrete_example": "if (i === 2) { continue; } saute l'affichage uniquement pour la valeur 2, la boucle continue ensuite normalement."
+    },
+    {
+      "term": "Boucle infinie",
+      "short_definition": "Boucle dont la condition ne devient jamais fausse, provoquant un blocage du programme.",
+      "concrete_example": "Oublier d'incrémenter la variable de condition dans une boucle while crée souvent une boucle infinie."
+    }
+  ]
+}

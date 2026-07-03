@@ -1,0 +1,367 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "debutant",
+  "module": "CSS — Les sélecteurs",
+  "lesson": {
+    "title": "Cibler les éléments à styliser",
+    "duration_estimate_minutes": 4,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un sélecteur CSS est la partie qui se trouve avant les accolades dans une règle. Il indique au navigateur quels éléments HTML doivent recevoir le style défini ensuite. Sans sélecteur précis, impossible de viser le bon morceau de la page."
+      },
+      {
+        "card_order": 2,
+        "type": "analogy",
+        "content": "Pense aux sélecteurs comme à l'adresse d'une lettre. Le nom de balise (h1) cible une catégorie large (« tous les habitants de la ville »), la classe (.titre) cible un groupe (« tous les habitants d'un quartier »), et l'id (#accueil) cible une seule personne précise."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Les trois sélecteurs de base sont : le sélecteur de type (h1, p, a) qui vise toutes les balises de ce nom, le sélecteur de classe (.maclasse) précédé d'un point, et le sélecteur d'id (#monid) précédé d'un dièse, réservé à un élément unique."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Les pseudo-classes comme :hover ou :focus permettent d'appliquer un style selon l'état de l'élément : quand la souris le survole, quand il a le focus du clavier, etc. On les colle directement au sélecteur, par exemple a:hover."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "css-selecteurs-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quel symbole précède un sélecteur de classe en CSS ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le dièse #", "is_correct": false },
+        { "id": "b", "text": "Le point .", "is_correct": true },
+        { "id": "c", "text": "L'arobase @", "is_correct": false },
+        { "id": "d", "text": "L'astérisque *", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un sélecteur de classe commence toujours par un point. Par exemple, .bouton vise tous les éléments HTML qui possèdent l'attribut class=\"bouton\". Cette syntaxe permet de réutiliser un même style sur plusieurs éléments différents de la page, ce qui est la raison d'être des classes.",
+      "wrong_answer_explanations": {
+        "a": "Le dièse # est réservé aux sélecteurs d'id, pas de classe. C'est l'inverse de ce qu'on cherche ici.",
+        "c": "L'arobase @ introduit des règles spéciales comme @media (pour le responsive) ou @import (pour charger un autre fichier CSS), mais pas une classe.",
+        "d": "L'astérisque * est le sélecteur universel : il cible tous les éléments de la page, pas une classe particulière."
+      },
+      "memory_tip": "Point = classe (plusieurs éléments), dièse = id (un seul élément).",
+      "concept_tested": "symbole_selecteur_classe"
+    },
+    {
+      "id_temp": "css-selecteurs-002",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le sélecteur CSS pour cibler l'élément dont l'attribut est id=\"header\".",
+      "code_snippet": "___header {\n  background-color: blue;\n}",
+      "choices": [
+        { "id": "a", "text": ".", "is_correct": false },
+        { "id": "b", "text": "#", "is_correct": true },
+        { "id": "c", "text": "@", "is_correct": false },
+        { "id": "d", "text": "&", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Pour cibler un élément par son id, on utilise le dièse # suivi du nom de l'id. Ici, #header vise l'unique élément de la page qui porte id=\"header\". Un id doit rester unique dans tout le document, à la différence d'une classe qui peut être réutilisée.",
+      "wrong_answer_explanations": {
+        "a": "Le point cible une classe, pas un id. Si tu écris .header, tu vises tous les éléments avec class=\"header\".",
+        "c": "L'arobase introduit des règles globales comme @media ou @keyframes, jamais un id.",
+        "d": "Le & est utilisé dans certains préprocesseurs (Sass), mais n'a aucun rôle en CSS standard pour cibler un élément."
+      },
+      "memory_tip": "# comme un hashtag : il marque quelque chose d'unique et identifiable.",
+      "concept_tested": "symbole_selecteur_id"
+    },
+    {
+      "id_temp": "css-selecteurs-003",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : un même id peut être utilisé sur plusieurs éléments HTML dans une même page.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Un id doit être unique dans toute la page : un seul élément peut le porter. Si tu as besoin d'appliquer le même style à plusieurs éléments, il faut utiliser une classe, qui peut être répétée autant de fois que tu veux. Cette règle d'unicité est importante aussi pour le JavaScript et pour les liens d'ancrage (#section).",
+      "wrong_answer_explanations": {
+        "a": "Penser que les id sont répétables vient souvent de la confusion avec les classes. La règle est stricte : un id, un seul élément."
+      },
+      "memory_tip": "id = identité unique. Comme un numéro de carte d'identité, deux personnes ne peuvent pas avoir le même.",
+      "concept_tested": "unicite_id_dans_page"
+    },
+    {
+      "id_temp": "css-selecteurs-004",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Le CSS ci-dessous est appliqué à ce HTML. Quel(s) élément(s) sera/seront en rouge ?",
+      "code_snippet": "/* CSS */\n.titre { color: red; }\n\n<!-- HTML -->\n<h1 class=\"titre\">Bienvenue</h1>\n<h2>Sous-titre</h2>\n<p class=\"titre\">Paragraphe d'intro</p>",
+      "choices": [
+        { "id": "a", "text": "Seul le <h1>, parce que .titre s'applique aux titres uniquement.", "is_correct": false },
+        { "id": "b", "text": "Le <h1> et le <p>, parce qu'ils portent tous les deux la classe titre.", "is_correct": true },
+        { "id": "c", "text": "Les trois éléments, parce que .titre s'applique partout.", "is_correct": false },
+        { "id": "d", "text": "Aucun, parce que la syntaxe est incorrecte.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le sélecteur .titre cible tous les éléments qui portent class=\"titre\", quel que soit leur type de balise. Le <h1> et le <p> ont cette classe, donc tous les deux reçoivent la couleur rouge. Le <h2> n'a pas la classe, il garde sa couleur par défaut. C'est exactement l'avantage des classes : appliquer un style cohérent à des éléments très différents.",
+      "wrong_answer_explanations": {
+        "a": "Le sélecteur .titre ne fait aucune distinction entre balises : il regarde uniquement l'attribut class. Un <p> avec class=\"titre\" est ciblé comme un <h1>.",
+        "c": "Le <h2> n'a pas l'attribut class=\"titre\", donc il n'est pas concerné. Pour cibler tous les éléments, il faudrait le sélecteur universel *.",
+        "d": "La syntaxe est correcte. Le point devant titre est obligatoire pour cibler une classe."
+      },
+      "memory_tip": "Classe = badge : tous ceux qui portent le badge sont concernés, peu importe leur fonction.",
+      "concept_tested": "cible_selecteur_classe_multi_elements"
+    },
+    {
+      "id_temp": "css-selecteurs-005",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque sélecteur CSS à ce qu'il cible.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "p", "right": "Tous les paragraphes de la page" },
+        { "left": ".note", "right": "Tous les éléments avec class=\"note\"" },
+        { "left": "#menu", "right": "L'unique élément avec id=\"menu\"" },
+        { "left": "*", "right": "Tous les éléments de la page" },
+        { "left": "a:hover", "right": "Un lien quand la souris le survole" }
+      ],
+      "correct_answer_explanation": "Chaque type de sélecteur a une portée différente. Le nom seul (p) vise toutes les balises de ce type. Le point (.note) vise une classe. Le dièse (#menu) vise un id unique. L'astérisque (*) vise absolument tout. Et la pseudo-classe :hover s'active dans un état particulier de l'élément. Maîtriser ces cinq cas couvre la majorité des situations de styling.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Nom = type, point = groupe, dièse = unique, étoile = tout, deux-points = état.",
+      "concept_tested": "correspondance_selecteurs_cibles"
+    },
+    {
+      "id_temp": "css-selecteurs-006",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Le bouton ne change pas de couleur alors qu'il porte bien class=\"bouton\". Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: bouton {\n2:   background-color: green;\n3:   color: white;\n4:   padding: 10px;\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 1 oublie le point devant bouton. Sans le point, CSS pense qu'on cible une balise HTML qui s'appellerait <bouton>, qui n'existe pas. La règle ne s'applique donc à rien. Il faut écrire .bouton { ... } pour cibler la classe.",
+      "wrong_answer_explanations": {
+        "b": "background-color: green; est syntaxiquement parfait, propriété et valeur valides.",
+        "c": "color: white; est correct.",
+        "d": "padding: 10px; est correct, l'unité px est valide."
+      },
+      "memory_tip": "Si rien ne change après ton CSS, vérifie d'abord le sélecteur : il manque souvent un point ou un dièse.",
+      "concept_tested": "oubli_point_devant_classe"
+    },
+    {
+      "id_temp": "css-selecteurs-007",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que fait la pseudo-classe :hover en CSS ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle applique le style quand l'élément est cliqué.", "is_correct": false },
+        { "id": "b", "text": "Elle applique le style en permanence dès le chargement de la page.", "is_correct": false },
+        { "id": "c", "text": "Elle applique le style quand la souris survole l'élément.", "is_correct": true },
+        { "id": "d", "text": "Elle masque l'élément jusqu'à ce qu'on le clique.", "is_correct": false }
+      ],
+      "correct_answer_explanation": ":hover déclenche le style uniquement quand le pointeur de la souris se trouve au-dessus de l'élément. Dès que la souris quitte la zone, le style disparaît et l'élément reprend son apparence normale. C'est la base des effets d'interactivité visuelle, par exemple changer la couleur d'un bouton ou souligner un lien au survol.",
+      "wrong_answer_explanations": {
+        "a": "Le style appliqué au clic relève de la pseudo-classe :active, déclenchée pendant le clic, ou d'autres techniques.",
+        "b": "Un style permanent s'écrit sans pseudo-classe, simplement avec le sélecteur normal.",
+        "d": "Aucune pseudo-classe ne masque par défaut. Pour cacher un élément, on utilise display: none ou visibility: hidden."
+      },
+      "memory_tip": "hover = planer (en anglais). La souris « plane » au-dessus de l'élément.",
+      "concept_tested": "pseudo_classe_hover"
+    },
+    {
+      "id_temp": "css-selecteurs-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les morceaux pour former un sélecteur qui cible tous les <li> situés à l'intérieur d'un élément avec class=\"menu\" quand la souris les survole.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": ":hover" },
+        { "id": "b", "text": "li" },
+        { "id": "c", "text": ".menu" },
+        { "id": "d", "text": " " }
+      ],
+      "correct_order": ["c", "d", "b", "a"],
+      "correct_answer_explanation": "Le sélecteur final est .menu li:hover. On commence par .menu pour viser le conteneur, on ajoute un espace pour exprimer la relation de descendance (« à l'intérieur de »), puis li pour viser les éléments de liste, et on colle :hover sans espace pour préciser l'état de survol. L'espace est crucial : il signifie « à l'intérieur de ».",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Espace = à l'intérieur de. Deux-points collés = état particulier.",
+      "concept_tested": "construction_selecteur_descendant_avec_hover"
+    },
+    {
+      "id_temp": "css-selecteurs-009",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la pseudo-classe qui s'active quand un champ de formulaire reçoit le focus (clic ou navigation au clavier).",
+      "code_snippet": "input___ {\n  border-color: blue;\n}",
+      "choices": [
+        { "id": "a", "text": ":hover", "is_correct": false },
+        { "id": "b", "text": ":focus", "is_correct": true },
+        { "id": "c", "text": ":active", "is_correct": false },
+        { "id": "d", "text": ":visited", "is_correct": false }
+      ],
+      "correct_answer_explanation": ":focus s'active quand un élément reçoit le focus, c'est-à-dire quand l'utilisateur clique dedans ou y arrive avec la touche Tab du clavier. C'est la pseudo-classe essentielle pour l'accessibilité, car elle signale visuellement aux utilisateurs au clavier où ils se trouvent dans la page.",
+      "wrong_answer_explanations": {
+        "a": ":hover ne fonctionne qu'avec la souris. Un utilisateur qui navigue au clavier ne déclencherait jamais ce style.",
+        "c": ":active s'active pendant le clic lui-même (entre l'appui et le relâchement), pas tant que le focus reste sur l'élément.",
+        "d": ":visited concerne uniquement les liens déjà visités par l'utilisateur, pas les champs de formulaire."
+      },
+      "memory_tip": "focus = mise au point. Quand l'élément est « le centre de l'attention » de l'utilisateur.",
+      "concept_tested": "pseudo_classe_focus"
+    },
+    {
+      "id_temp": "css-selecteurs-010",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : le sélecteur universel * cible absolument tous les éléments HTML de la page.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. L'astérisque * est le sélecteur universel : il s'applique à chaque élément HTML présent dans le document, sans exception. On l'utilise souvent en début de feuille de style pour appliquer une réinitialisation globale, par exemple * { margin: 0; padding: 0; } pour partir d'une base neutre. À utiliser avec parcimonie car il peut ralentir le rendu sur de grosses pages.",
+      "wrong_answer_explanations": {
+        "b": "Penser qu'il y a des exceptions vient peut-être de la confusion avec d'autres sélecteurs, mais * cible vraiment tout, du <html> jusqu'au plus petit <span>."
+      },
+      "memory_tip": "Étoile = jocker. Comme une carte qui prend toutes les valeurs au jeu.",
+      "concept_tested": "selecteur_universel_etoile"
+    },
+    {
+      "id_temp": "css-selecteurs-011",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Quel(s) élément(s) sera/seront affecté(s) par cette règle CSS ?",
+      "code_snippet": "/* CSS */\nul li { color: green; }\n\n<!-- HTML -->\n<ul>\n  <li>Pomme</li>\n  <li>Banane</li>\n</ul>\n<ol>\n  <li>Pain</li>\n</ol>",
+      "choices": [
+        { "id": "a", "text": "Tous les <li> de la page : Pomme, Banane et Pain.", "is_correct": false },
+        { "id": "b", "text": "Uniquement Pomme et Banane, car ils sont dans un <ul>.", "is_correct": true },
+        { "id": "c", "text": "Uniquement Pain, parce qu'il est dans une liste ordonnée.", "is_correct": false },
+        { "id": "d", "text": "Aucun, car la syntaxe ul li n'existe pas en CSS.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le sélecteur ul li est un sélecteur descendant : l'espace entre ul et li signifie « les <li> qui se trouvent à l'intérieur d'un <ul> ». Pomme et Banane sont bien dans <ul>, donc ils deviennent verts. Pain est dans un <ol>, pas dans un <ul>, donc il n'est pas concerné. C'est une façon précise de cibler sans avoir besoin de classes.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse oublie la portée du sélecteur descendant. ul li ne vise pas les <li> en général, seulement ceux qui descendent d'un <ul>.",
+        "c": "Pain est dans un <ol>, pas dans un <ul>. Donc il est exclu, pas inclus.",
+        "d": "ul li est une syntaxe parfaitement valide et très courante en CSS."
+      },
+      "memory_tip": "Espace entre deux sélecteurs = relation de descendance (à l'intérieur de).",
+      "concept_tested": "selecteur_descendant_ul_li"
+    },
+    {
+      "id_temp": "css-selecteurs-012",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la principale différence entre un sélecteur d'id (#monid) et un sélecteur de classe (.maclasse) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'id ne fonctionne qu'avec les titres, la classe avec les paragraphes.", "is_correct": false },
+        { "id": "b", "text": "L'id est unique dans la page, la classe peut être réutilisée plusieurs fois.", "is_correct": true },
+        { "id": "c", "text": "L'id s'écrit en majuscules, la classe en minuscules.", "is_correct": false },
+        { "id": "d", "text": "Il n'y a aucune différence, les deux font la même chose.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La différence fondamentale est l'unicité. Un id doit identifier un seul élément dans toute la page (comme une carte d'identité), alors qu'une classe peut être posée sur autant d'éléments qu'on veut (comme un badge porté par un groupe). En pratique, on utilise des classes pour styliser et des id surtout pour les liens d'ancrage ou pour cibler en JavaScript.",
+      "wrong_answer_explanations": {
+        "a": "Les deux fonctionnent avec n'importe quelle balise HTML, sans distinction.",
+        "c": "La casse n'a rien à voir : tu peux écrire en majuscules ou minuscules, mais c'est sensible à la casse (Header et header sont deux noms différents).",
+        "d": "Ils diffèrent par l'unicité et par leur poids (spécificité) dans les conflits de styles : un id est plus fort qu'une classe."
+      },
+      "memory_tip": "id = identité unique (une seule personne), classe = catégorie (un groupe).",
+      "concept_tested": "difference_id_vs_classe"
+    },
+    {
+      "id_temp": "css-selecteurs-013",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque sélecteur avancé à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "h1.titre", "right": "Les <h1> qui ont la classe titre" },
+        { "left": "div p", "right": "Les <p> situés à l'intérieur d'un <div>" },
+        { "left": "a:hover", "right": "Un lien quand la souris le survole" },
+        { "left": "input:focus", "right": "Un champ de saisie quand il a le focus" }
+      ],
+      "correct_answer_explanation": "Les sélecteurs peuvent se combiner pour gagner en précision. Coller deux sélecteurs (h1.titre, sans espace) signifie « les deux conditions à la fois ». Un espace (div p) signifie « à l'intérieur de ». Coller deux-points et un mot (:hover, :focus) précise un état. Combiner ces possibilités permet de cibler exactement ce qu'on veut sans avoir à ajouter des classes partout.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Collé = en même temps, espace = à l'intérieur de, deux-points = état.",
+      "concept_tested": "combinaisons_selecteurs_avances"
+    },
+    {
+      "id_temp": "css-selecteurs-014",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Le lien ne change pas de couleur au survol. Sur quelle ligne est l'erreur ?",
+      "code_snippet": "1: a:hovr {\n2:   color: red;\n3:   text-decoration: underline;\n4: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 1 contient une faute de frappe : :hovr au lieu de :hover. Le navigateur ne reconnaît pas cette pseudo-classe et ignore donc toute la règle. CSS ne signale pas l'erreur, il passe silencieusement à la suite, ce qui rend ce genre de bug particulièrement frustrant si on ne relit pas attentivement.",
+      "wrong_answer_explanations": {
+        "b": "color: red; est parfaitement écrit.",
+        "c": "text-decoration: underline; est une propriété et une valeur valides.",
+        "d": "L'accolade fermante est correctement placée."
+      },
+      "memory_tip": "Quand un style « ne fait rien », commence toujours par vérifier l'orthographe du sélecteur.",
+      "concept_tested": "faute_frappe_pseudo_classe_hover"
+    },
+    {
+      "id_temp": "css-selecteurs-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quel sélecteur permet de cibler uniquement les liens qui se trouvent dans un élément avec class=\"navigation\" ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": ".navigation, a", "is_correct": false },
+        { "id": "b", "text": ".navigation a", "is_correct": true },
+        { "id": "c", "text": ".navigation.a", "is_correct": false },
+        { "id": "d", "text": "a.navigation", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'espace entre .navigation et a exprime la relation de descendance : « les <a> qui se trouvent à l'intérieur d'un élément avec class=\"navigation\" ». C'est exactement ce qu'on veut. Les autres notations existent en CSS mais signifient des choses très différentes, ce qui en fait des pièges classiques.",
+      "wrong_answer_explanations": {
+        "a": "La virgule signifie « OU » : ce sélecteur viserait à la fois tous les éléments .navigation ET tous les <a> de la page, ce qui n'est pas l'objectif.",
+        "c": "Sans espace, .navigation.a vise un élément qui aurait à la fois class=\"navigation\" et class=\"a\", ce qui n'a rien à voir avec les liens.",
+        "d": "a.navigation vise les liens qui ont eux-mêmes class=\"navigation\", pas les liens situés à l'intérieur d'un conteneur portant cette classe."
+      },
+      "memory_tip": "Espace = à l'intérieur de. Virgule = ou. Collé = à la fois.",
+      "concept_tested": "selecteur_descendant_avec_classe_parent"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Sélecteur",
+      "short_definition": "Partie d'une règle CSS qui indique quels éléments HTML sont visés par le style.",
+      "concrete_example": "Dans h1 { color: red; }, h1 est le sélecteur qui cible tous les titres principaux."
+    },
+    {
+      "term": "Classe",
+      "short_definition": "Attribut HTML réutilisable qui permet de regrouper des éléments pour les styliser ensemble.",
+      "concrete_example": "<p class=\"important\"> peut être ciblé en CSS avec le sélecteur .important."
+    },
+    {
+      "term": "Id",
+      "short_definition": "Identifiant unique attaché à un seul élément HTML dans toute la page.",
+      "concrete_example": "<div id=\"header\"> se cible en CSS avec #header."
+    },
+    {
+      "term": "Pseudo-classe",
+      "short_definition": "Mot-clé précédé de deux-points qui applique un style selon l'état d'un élément.",
+      "concrete_example": "a:hover applique un style au lien uniquement quand la souris le survole."
+    },
+    {
+      "term": "Sélecteur descendant",
+      "short_definition": "Combinaison de deux sélecteurs séparés par un espace pour cibler des éléments imbriqués.",
+      "concrete_example": "ul li cible tous les <li> situés à l'intérieur d'une liste <ul>."
+    },
+    {
+      "term": "Sélecteur universel",
+      "short_definition": "Symbole astérisque (*) qui cible absolument tous les éléments HTML de la page.",
+      "concrete_example": "* { margin: 0; } supprime les marges par défaut de tous les éléments."
+    },
+    {
+      "term": "Spécificité",
+      "short_definition": "Système qui détermine quel style l'emporte en cas de conflit entre plusieurs règles.",
+      "concrete_example": "Un id (#menu) a plus de poids qu'une classe (.menu), qui a plus de poids qu'une balise (nav)."
+    }
+  ]
+}

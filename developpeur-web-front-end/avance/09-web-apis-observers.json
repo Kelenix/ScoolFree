@@ -1,0 +1,367 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "Web APIs — Intersection Observer et Mutation Observer",
+  "lesson": {
+    "title": "Observer les changements sans surveillance active",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "IntersectionObserver détecte automatiquement quand un élément entre ou sort de la zone visible de l'écran (ou d'un autre élément conteneur), sans avoir besoin d'écouter et de calculer manuellement l'événement scroll, une opération coûteuse en performance si mal optimisée."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "new IntersectionObserver(callback, options) crée un observateur. La fonction callback reçoit un tableau d'entrées à chaque changement de visibilité observé, chacune indiquant si l'élément concerné est actuellement visible via sa propriété isIntersecting."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "IntersectionObserver fonctionne comme un vigile posté à l'entrée d'une zone précise, qui te prévient automatiquement dès qu'un visiteur particulier entre ou sort, plutôt que de devoir vérifier toi-même en permanence, à intervalles réguliers, si ce visiteur est présent ou non."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "MutationObserver, de son côté, surveille les changements dans la structure du DOM elle-même : ajout ou suppression d'éléments enfants, modification d'attributs, ou changement de texte. Il notifie une fonction callback à chaque mutation détectée, utile pour réagir à des changements de contenu générés dynamiquement, parfois par du code tiers qu'on ne contrôle pas directement."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "web-apis-observers-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi IntersectionObserver est-il généralement préféré à un écouteur classique sur l'événement scroll pour détecter la visibilité d'un élément ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'événement scroll a été complètement supprimé des navigateurs modernes.", "is_correct": false },
+        { "id": "b", "text": "Un écouteur scroll se déclenche très fréquemment pendant le défilement, obligeant à recalculer manuellement et à répétition les positions, ce qui est coûteux ; IntersectionObserver délègue ce calcul au navigateur de façon optimisée.", "is_correct": true },
+        { "id": "c", "text": "IntersectionObserver ne fonctionne que sur des images, jamais sur d'autres types d'éléments.", "is_correct": false },
+        { "id": "d", "text": "IntersectionObserver est plus simple à écrire mais toujours moins performant qu'un écouteur scroll optimisé.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'événement scroll se déclenche très fréquemment (potentiellement des dizaines de fois par seconde) pendant un défilement, ce qui oblige à recalculer manuellement, à chaque déclenchement, la position et la visibilité de chaque élément surveillé, une opération coûteuse si elle n'est pas soigneusement optimisée (souvent avec du debounce ou throttle). IntersectionObserver délègue entièrement ce calcul de visibilité au navigateur, qui l'optimise en interne et ne notifie le code JavaScript que lors des changements réels de visibilité, ce qui est nettement plus performant.",
+      "wrong_answer_explanations": {
+        "a": "L'événement scroll existe toujours et reste parfaitement fonctionnel dans tous les navigateurs modernes ; ce n'est pas la raison de cette préférence.",
+        "c": "IntersectionObserver fonctionne avec n'importe quel élément du DOM, pas seulement les images ; il est d'ailleurs très utilisé pour le lazy loading d'images, mais son usage n'est pas limité à ce cas.",
+        "d": "C'est l'inverse : IntersectionObserver est généralement plus performant qu'un écouteur scroll géré manuellement, précisément parce que le navigateur optimise ce calcul en interne."
+      },
+      "memory_tip": "IntersectionObserver délègue le calcul de visibilité au navigateur, évitant les recalculs coûteux et fréquents d'un écouteur scroll manuel.",
+      "concept_tested": "avantage_intersection_observer_vs_scroll"
+    },
+    {
+      "id_temp": "web-apis-observers-002",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la propriété de chaque entrée reçue par le callback, qui indique si l'élément observé est actuellement visible.",
+      "code_snippet": "const observateur = new IntersectionObserver((entrees) => {\n  entrees.forEach(entree => {\n    if (entree.___) {\n      console.log(\"Élément visible !\");\n    }\n  });\n});",
+      "choices": [
+        { "id": "a", "text": "visible", "is_correct": false },
+        { "id": "b", "text": "isIntersecting", "is_correct": true },
+        { "id": "c", "text": "inView", "is_correct": false },
+        { "id": "d", "text": "isVisible", "is_correct": false }
+      ],
+      "correct_answer_explanation": "entree.isIntersecting est une propriété booléenne qui vaut true quand l'élément observé croise (au moins partiellement, selon le seuil configuré) la zone d'observation définie, et false quand il en sort. C'est la propriété la plus utilisée pour déclencher une action précise, comme charger une image ou démarrer une animation dès qu'un élément devient visible à l'écran.",
+      "wrong_answer_explanations": {
+        "a": "visible n'est pas le nom exact de cette propriété dans l'API IntersectionObserver.",
+        "c": "inView n'est pas non plus le nom officiel de cette propriété en JavaScript natif.",
+        "d": "isVisible n'existe pas comme propriété standard de cette API ; le nom exact et correct est isIntersecting."
+      },
+      "memory_tip": "isIntersecting (avec ce nom précis) indique si l'élément croise actuellement la zone d'observation, true ou false.",
+      "concept_tested": "propriete_isintersecting"
+    },
+    {
+      "id_temp": "web-apis-observers-003",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : il faut appeler observer.observe(element) pour commencer réellement à surveiller un élément avec un IntersectionObserver déjà créé.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Créer un IntersectionObserver avec new IntersectionObserver(callback) ne suffit pas à observer automatiquement quoi que ce soit : il faut ensuite appeler explicitement observer.observe(element) pour chaque élément qu'on souhaite réellement surveiller. Un même observateur peut d'ailleurs surveiller plusieurs éléments différents, chacun ajouté séparément avec sa propre méthode observe().",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait cette étape indispensable : sans appel explicite à observe(), aucun élément n'est réellement surveillé, même si l'observateur a bien été créé."
+      },
+      "memory_tip": "Créer un observateur ne suffit jamais : il faut explicitement appeler .observe(element) pour chaque élément à surveiller.",
+      "concept_tested": "necessite_appel_observe"
+    },
+    {
+      "id_temp": "web-apis-observers-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cet observateur ne détecte jamais quoi que ce soit, malgré une configuration apparemment correcte. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: const image = document.querySelector(\"#photo\");\n2: const observateur = new IntersectionObserver((entrees) => {\n3:   console.log(\"Changement détecté\");\n4: });\n5: console.log(\"Observateur créé\");",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : il manque l'appel observateur.observe(image); pour commencer réellement la surveillance de cet élément.", "is_correct": true },
+        { "id": "d", "text": "Ligne 3", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'observateur est correctement créé avec sa fonction callback, mais aucune ligne n'appelle observateur.observe(image) pour lui indiquer quel élément surveiller réellement. Sans cet appel explicite, le callback ne sera jamais déclenché, peu importe le comportement de défilement de l'utilisateur, car aucun élément n'a été enregistré pour observation.",
+      "wrong_answer_explanations": {
+        "a": "La sélection de l'image est correcte, cette variable existe et est prête à être utilisée pour l'observation.",
+        "b": "La création de l'observateur avec sa fonction callback est syntaxiquement correcte.",
+        "d": "Le contenu du callback est correct ; le problème est qu'il n'est simplement jamais déclenché, faute d'appel à observe()."
+      },
+      "memory_tip": "Toujours vérifier que .observe(element) a bien été appelé après la création d'un IntersectionObserver, sinon rien ne se déclenche jamais.",
+      "concept_tested": "oubli_appel_observe_element"
+    },
+    {
+      "id_temp": "web-apis-observers-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque API d'observation à ce qu'elle surveille précisément.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "IntersectionObserver", "right": "La visibilité d'un élément par rapport à un conteneur ou à l'écran" },
+        { "left": "MutationObserver", "right": "Les changements dans la structure du DOM (ajout, suppression, modification d'attributs)" },
+        { "left": "ResizeObserver", "right": "Les changements de taille d'un élément" },
+        { "left": "PerformanceObserver", "right": "Des métriques de performance précises de la page" }
+      ],
+      "correct_answer_explanation": "Ces quatre observateurs font partie d'une famille d'API modernes du navigateur, toutes basées sur un principe similaire : plutôt que de vérifier manuellement et répétitivement un état à intervalle régulier, on enregistre un callback qui ne se déclenche que lorsqu'un changement réel survient, ce qui est nettement plus efficace en termes de performance que des vérifications répétées inutiles.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chaque observateur surveille un aspect précis (visibilité, structure DOM, taille, performance), tous basés sur un principe de notification plutôt que de vérification répétée.",
+      "concept_tested": "correspondance_types_observers"
+    },
+    {
+      "id_temp": "web-apis-observers-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un développeur utilise IntersectionObserver pour du lazy loading d'images. Que se passe-t-il typiquement dans le callback une fois qu'une image devient visible ?",
+      "code_snippet": "const observateur = new IntersectionObserver((entrees) => {\n  entrees.forEach(entree => {\n    if (entree.isIntersecting) {\n      entree.target.src = entree.target.dataset.src;\n      observateur.unobserve(entree.target);\n    }\n  });\n});",
+      "choices": [
+        { "id": "a", "text": "L'image est immédiatement supprimée de la page une fois chargée.", "is_correct": false },
+        { "id": "b", "text": "Toutes les images de la page sont chargées simultanément, peu importe leur visibilité individuelle.", "is_correct": false },
+        { "id": "c", "text": "unobserve() arrête complètement tout l'observateur, empêchant la surveillance de toute autre image restante.", "is_correct": false },
+        { "id": "d", "text": "L'image charge sa véritable source (stockée dans data-src) et n'est plus surveillée ensuite, car unobserve() arrête la surveillance de cet élément précis.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Dès que l'image entre dans la zone visible (isIntersecting devient true), le code assigne sa véritable URL d'image (stockée temporairement dans l'attribut data-src, une technique standard de lazy loading) à l'attribut src réel, déclenchant enfin son chargement. observateur.unobserve(entree.target) arrête ensuite la surveillance de cette image précise uniquement (via target, qui référence l'élément concerné par cette entrée), car elle n'a plus besoin d'être observée une fois chargée.",
+      "wrong_answer_explanations": {
+        "a": "Aucune suppression n'a lieu ; l'image est simplement chargée en assignant sa vraie source, elle reste bien présente et visible dans la page.",
+        "b": "Seule l'image qui devient effectivement visible est traitée par ce code, précisément grâce à IntersectionObserver qui ne réagit qu'à chaque élément individuellement, pas à toutes les images simultanément.",
+        "c": "unobserve(element) arrête la surveillance uniquement de l'élément précis passé en argument, pas de l'observateur entier, qui continue de surveiller les autres éléments qui lui ont été ajoutés."
+      },
+      "memory_tip": "unobserve(element) arrête la surveillance d'un seul élément précis, sans affecter les autres éléments toujours surveillés par le même observateur.",
+      "concept_tested": "lazy_loading_avec_intersection_observer"
+    },
+    {
+      "id_temp": "web-apis-observers-007",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "À quoi sert l'option threshold lors de la création d'un IntersectionObserver ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle limite le nombre maximal d'éléments qu'un même observateur peut surveiller simultanément.", "is_correct": false },
+        { "id": "b", "text": "Elle définit le pourcentage de visibilité de l'élément (entre 0 et 1) nécessaire pour déclencher le callback, par exemple 0.5 pour la moitié visible.", "is_correct": true },
+        { "id": "c", "text": "Elle fixe un délai en millisecondes avant que l'observateur ne commence à fonctionner.", "is_correct": false },
+        { "id": "d", "text": "Elle détermine la couleur de fond appliquée à l'élément une fois visible.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "threshold définit à quel pourcentage précis de visibilité de l'élément le callback doit se déclencher. Une valeur de 0 (par défaut) déclenche dès qu'un seul pixel devient visible, tandis que 1 exige que l'élément soit entièrement visible. On peut aussi fournir un tableau de plusieurs seuils, comme [0, 0.5, 1], pour être notifié à chaque étape franchie (0%, 50%, 100% de visibilité).",
+      "wrong_answer_explanations": {
+        "a": "threshold ne limite jamais le nombre d'éléments observés ; un même observateur peut surveiller autant d'éléments que nécessaire, chacun ajouté séparément avec observe().",
+        "c": "threshold ne concerne pas un délai temporel, mais un pourcentage de visibilité géométrique de l'élément par rapport à la zone d'observation.",
+        "d": "threshold n'a aucun effet visuel direct sur l'élément ; c'est une option de configuration purement logique pour déclencher le callback au bon moment."
+      },
+      "memory_tip": "threshold définit le pourcentage de visibilité nécessaire (0 à 1) avant que le callback ne se déclenche réellement.",
+      "concept_tested": "option_threshold_intersection_observer"
+    },
+    {
+      "id_temp": "web-apis-observers-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces lignes dans l'ordre pour créer un observateur qui détecte l'apparition d'un élément et affiche une animation.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "const element = document.querySelector(\".section-animee\");" },
+        { "id": "b", "text": "const observateur = new IntersectionObserver((entrees) => {" },
+        { "id": "c", "text": "  entrees.forEach(e => { if (e.isIntersecting) e.target.classList.add(\"visible\"); });" },
+        { "id": "d", "text": "});" },
+        { "id": "e", "text": "observateur.observe(element);" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "On sélectionne d'abord l'élément à surveiller. On crée ensuite l'observateur avec sa fonction callback, qui ajoute une classe déclenchant une animation CSS (via transition) dès que l'élément devient visible. Une fois l'observateur créé et fermé, on appelle enfin observe() sur l'élément préalablement sélectionné, pour démarrer réellement la surveillance.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Sélectionner l'élément, créer l'observateur avec sa logique, puis appeler observe() en dernier pour démarrer la surveillance.",
+      "concept_tested": "construction_observer_animation_apparition"
+    },
+    {
+      "id_temp": "web-apis-observers-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la méthode qui arrête complètement toute surveillance effectuée par un observateur, pour tous les éléments qu'il surveille.",
+      "code_snippet": "observateur.___();",
+      "choices": [
+        { "id": "a", "text": "disconnect", "is_correct": true },
+        { "id": "b", "text": "stop", "is_correct": false },
+        { "id": "c", "text": "destroy", "is_correct": false },
+        { "id": "d", "text": "end", "is_correct": false }
+      ],
+      "correct_answer_explanation": "disconnect() arrête complètement l'observateur, mettant fin à la surveillance de tous les éléments qui lui avaient été ajoutés avec observe(), en une seule fois. C'est différent de unobserve(element), qui n'arrête la surveillance que d'un seul élément précis, laissant les autres continuer d'être surveillés normalement.",
+      "wrong_answer_explanations": {
+        "b": "stop n'est pas une méthode reconnue sur un objet IntersectionObserver.",
+        "c": "destroy n'existe pas non plus comme méthode standard de cette API.",
+        "d": "end n'est pas une méthode valide pour cet objet ; le nom officiel et correct est disconnect."
+      },
+      "memory_tip": "disconnect() arrête tout l'observateur d'un coup ; unobserve(element) n'arrête qu'un seul élément précis.",
+      "concept_tested": "methode_disconnect_observateur"
+    },
+    {
+      "id_temp": "web-apis-observers-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : MutationObserver peut détecter automatiquement l'ajout d'un nouvel élément enfant à l'intérieur d'un conteneur qu'il surveille.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. En configurant l'observateur avec l'option childList: true, MutationObserver détecte précisément les ajouts et suppressions d'éléments enfants directs à l'intérieur du conteneur surveillé, notifiant le callback avec les détails de cette mutation (les nœuds ajoutés, les nœuds retirés). C'est particulièrement utile pour réagir à du contenu inséré dynamiquement par une bibliothèque tierce qu'on ne contrôle pas directement dans son propre code.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait précisément l'une des capacités principales de MutationObserver, conçu justement pour détecter ce genre de changement structurel du DOM."
+      },
+      "memory_tip": "MutationObserver avec childList: true détecte les ajouts et suppressions d'éléments enfants dans le conteneur surveillé.",
+      "concept_tested": "mutationobserver_detecte_ajout_enfant"
+    },
+    {
+      "id_temp": "web-apis-observers-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Dans quel cas d'usage concret utiliserait-on plutôt MutationObserver que IntersectionObserver ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour déclencher une animation dès qu'un élément devient visible à l'écran pendant le défilement.", "is_correct": false },
+        { "id": "b", "text": "Pour charger une image uniquement quand elle approche de la zone visible.", "is_correct": false },
+        { "id": "c", "text": "Pour réagir à l'ajout dynamique d'un message de notification inséré dans le DOM par un script tiers qu'on ne contrôle pas.", "is_correct": true },
+        { "id": "d", "text": "Pour mesurer le temps de chargement complet d'une page web.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "MutationObserver est conçu spécifiquement pour surveiller des changements de structure du DOM, comme l'apparition d'un nouvel élément inséré dynamiquement, potentiellement par du code externe qu'on ne maîtrise pas (une bibliothèque tierce, une extension de navigateur, ou un widget externe). C'est le cas d'usage typique où on ne peut pas modifier directement le code source pour déclencher une action au bon moment, et où on doit donc observer passivement les changements réels du DOM.",
+      "wrong_answer_explanations": {
+        "a": "Ce cas d'usage correspond exactement au rôle d'IntersectionObserver, qui surveille la visibilité d'un élément par rapport à l'écran ou à un conteneur, pas les changements de structure du DOM.",
+        "b": "Le lazy loading d'images est également un cas d'usage typique d'IntersectionObserver, basé sur la visibilité, pas sur une mutation structurelle du DOM.",
+        "d": "Mesurer des métriques de performance de chargement relève plutôt de PerformanceObserver, une API distincte dédiée à ce type de mesure."
+      },
+      "memory_tip": "MutationObserver convient particulièrement pour réagir à du contenu inséré dynamiquement par du code externe qu'on ne contrôle pas directement.",
+      "concept_tested": "cas_usage_mutationobserver_code_externe"
+    },
+    {
+      "id_temp": "web-apis-observers-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec cette configuration, quel type de changement MutationObserver va-t-il détecter et notifier ?",
+      "code_snippet": "const observateur = new MutationObserver((mutations) => {\n  console.log(\"Changement détecté\", mutations);\n});\nobservateur.observe(document.querySelector(\"#zone\"), { attributes: true });",
+      "choices": [
+        { "id": "a", "text": "Uniquement les changements de valeur des attributs des éléments à l'intérieur de #zone (et sur #zone lui-même), pas l'ajout ou la suppression d'enfants.", "is_correct": true },
+        { "id": "b", "text": "Uniquement l'ajout ou la suppression d'éléments enfants à l'intérieur de #zone.", "is_correct": false },
+        { "id": "c", "text": "Tous les types de changements possibles dans #zone, sans aucune restriction.", "is_correct": false },
+        { "id": "d", "text": "Aucun changement, car il manque childList: true pour que l'observateur fonctionne.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'option { attributes: true } configure l'observateur pour ne détecter que les modifications de valeur des attributs (comme class, style, ou tout autre attribut HTML) sur l'élément observé et potentiellement ses descendants selon la configuration. Sans childList: true en complément, l'ajout ou la suppression d'éléments enfants n'est pas surveillée, uniquement les changements d'attributs.",
+      "wrong_answer_explanations": {
+        "b": "Cette détection nécessiterait l'option childList: true, absente ici ; avec attributes: true seul, ce sont uniquement les changements d'attributs qui sont surveillés.",
+        "c": "MutationObserver ne surveille que les types de changements explicitement activés dans son objet de configuration ; ici, seuls les attributs sont concernés, pas tous les types possibles.",
+        "d": "L'observateur fonctionne parfaitement avec attributes: true seul ; childList n'est nécessaire que si l'on souhaite spécifiquement surveiller l'ajout ou la suppression d'éléments enfants, un besoin différent ici."
+      },
+      "memory_tip": "MutationObserver ne surveille que les types de changements explicitement activés dans son objet de configuration (attributes, childList, etc.).",
+      "concept_tested": "configuration_options_mutation_observer"
+    },
+    {
+      "id_temp": "web-apis-observers-013",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi faut-il faire attention à ne pas modifier le DOM à l'intérieur du callback d'un MutationObserver de façon non maîtrisée ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Modifier le DOM à l'intérieur du callback est techniquement impossible et provoque toujours une erreur.", "is_correct": false },
+        { "id": "b", "text": "Cela supprime automatiquement l'observateur après une seule notification.", "is_correct": false },
+        { "id": "c", "text": "Cela ralentit uniquement le chargement initial de la page, sans autre conséquence.", "is_correct": false },
+        { "id": "d", "text": "Cela peut déclencher une nouvelle mutation, qui elle-même redéclenche le callback, provoquant potentiellement une boucle infinie de notifications si les conditions d'arrêt ne sont pas soigneusement gérées.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Si le callback d'un MutationObserver modifie lui-même le DOM d'une façon qui correspond aux critères qu'il surveille (par exemple, changer un attribut alors que attributes: true est activé), cette modification déclenche elle-même une nouvelle mutation détectée, qui redéclenche à nouveau le callback, pouvant créer une boucle infinie si aucune condition d'arrêt n'est prévue. Il faut donc être particulièrement vigilant à ce risque de rétroaction en boucle lors de la conception d'un tel callback.",
+      "wrong_answer_explanations": {
+        "a": "Modifier le DOM à l'intérieur d'un callback de MutationObserver est parfaitement possible techniquement ; le risque n'est pas une erreur immédiate, mais un possible cycle de rétroaction non maîtrisé.",
+        "b": "Aucune suppression automatique de l'observateur ne se produit après une notification ; il continue de fonctionner normalement, ce qui est justement la source du risque de boucle si le callback provoque lui-même de nouvelles mutations.",
+        "c": "Ce risque concerne le comportement en cours d'exécution du script, à tout moment où des mutations sont détectées, pas seulement au chargement initial de la page."
+      },
+      "memory_tip": "Modifier le DOM dans un callback de MutationObserver peut redéclencher ce même callback, créant un risque de boucle si mal maîtrisé.",
+      "concept_tested": "risque_boucle_mutation_observer_callback"
+    },
+    {
+      "id_temp": "web-apis-observers-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque option de configuration à l'aspect qu'elle contrôle pour IntersectionObserver ou MutationObserver.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "threshold (IntersectionObserver)", "right": "Pourcentage de visibilité nécessaire pour déclencher le callback" },
+        { "left": "root (IntersectionObserver)", "right": "Élément conteneur de référence, au lieu de la fenêtre entière par défaut" },
+        { "left": "childList (MutationObserver)", "right": "Surveille l'ajout ou la suppression d'éléments enfants" },
+        { "left": "attributes (MutationObserver)", "right": "Surveille les changements de valeur des attributs" }
+      ],
+      "correct_answer_explanation": "Ces quatre options illustrent la flexibilité de configuration de ces deux observateurs. threshold et root permettent d'ajuster précisément le comportement d'IntersectionObserver selon un contexte de défilement particulier (par exemple, un conteneur avec son propre défilement interne plutôt que la fenêtre entière). childList et attributes permettent à MutationObserver de cibler exactement le type de changement structurel qui nous intéresse, sans être notifié pour des changements non pertinents.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chaque observateur propose des options de configuration précises pour cibler exactement le comportement ou le changement recherché, sans notifications superflues.",
+      "concept_tested": "options_configuration_observers_avancees"
+    },
+    {
+      "id_temp": "web-apis-observers-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce MutationObserver ne détecte jamais l'ajout de nouveaux éléments enfants dans la liste, malgré une configuration apparemment complète. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: const liste = document.querySelector(\"#liste-taches\");\n2: const observateur = new MutationObserver((mutations) => {\n3:   console.log(\"Tâche ajoutée !\");\n4: });\n5: observateur.observe(liste, { attributes: true });",
+      "choices": [
+        { "id": "a", "text": "Ligne 5 : il manque l'option childList: true, indispensable pour détecter l'ajout ou la suppression d'éléments enfants.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 2", "is_correct": false },
+        { "id": "d", "text": "Ligne 3", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 5 configure l'observateur uniquement avec { attributes: true }, qui ne surveille que les changements de valeurs d'attributs, pas l'ajout ou la suppression d'éléments enfants. Pour détecter l'insertion de nouvelles tâches dans la liste, il fallait ajouter l'option childList: true (et souvent subtree: true si les ajouts peuvent se produire à des niveaux plus profonds que les enfants directs), comme observateur.observe(liste, { childList: true });.",
+      "wrong_answer_explanations": {
+        "b": "La sélection de la liste est correcte et nécessaire avant de pouvoir l'observer.",
+        "c": "La création de l'observateur avec son callback est syntaxiquement correcte.",
+        "d": "Le message affiché dans le callback est correct ; le problème est que ce callback n'est simplement jamais déclenché pour ce type de changement, faute de configuration adaptée."
+      },
+      "memory_tip": "Pour détecter l'ajout ou la suppression d'éléments enfants, l'option childList: true est indispensable dans la configuration de observe().",
+      "concept_tested": "oubli_childlist_mutation_observer"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "IntersectionObserver",
+      "short_definition": "API qui détecte automatiquement quand un élément entre ou sort de la zone visible d'un conteneur ou de l'écran.",
+      "concrete_example": "new IntersectionObserver(callback) surveille la visibilité d'éléments, utile pour le lazy loading d'images."
+    },
+    {
+      "term": "isIntersecting",
+      "short_definition": "Propriété booléenne d'une entrée IntersectionObserver indiquant si l'élément est actuellement visible.",
+      "concrete_example": "if (entree.isIntersecting) { ... } exécute une action seulement quand l'élément devient visible."
+    },
+    {
+      "term": "threshold",
+      "short_definition": "Option d'IntersectionObserver définissant le pourcentage de visibilité nécessaire pour déclencher le callback.",
+      "concrete_example": "threshold: 0.5 déclenche le callback quand la moitié de l'élément devient visible."
+    },
+    {
+      "term": "MutationObserver",
+      "short_definition": "API qui détecte les changements dans la structure du DOM, comme l'ajout d'éléments ou la modification d'attributs.",
+      "concrete_example": "new MutationObserver(callback) surveille l'insertion dynamique de contenu par un script tiers."
+    },
+    {
+      "term": "childList",
+      "short_definition": "Option de MutationObserver qui active la détection de l'ajout ou de la suppression d'éléments enfants.",
+      "concrete_example": "observateur.observe(element, { childList: true }); détecte les nouveaux éléments insérés."
+    },
+    {
+      "term": "unobserve()",
+      "short_definition": "Méthode qui arrête la surveillance d'un seul élément précis, sans affecter les autres éléments surveillés.",
+      "concrete_example": "observateur.unobserve(image); arrête de surveiller cette image après son chargement en lazy loading."
+    },
+    {
+      "term": "disconnect()",
+      "short_definition": "Méthode qui arrête complètement un observateur, mettant fin à la surveillance de tous les éléments qui lui étaient associés.",
+      "concrete_example": "observateur.disconnect(); arrête toute surveillance en une seule fois, pour tous les éléments observés."
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "intermediaire",
+  "module": "Accessibilité Web — ARIA et bonnes pratiques",
+  "lesson": {
+    "title": "Rendre une interface utilisable par tous",
+    "duration_estimate_minutes": 5,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "L'accessibilité web consiste à concevoir des interfaces utilisables par le plus grand nombre, y compris les personnes utilisant un lecteur d'écran, naviguant uniquement au clavier, ou ayant une déficience visuelle limitant la perception des couleurs à faible contraste."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "ARIA (Accessible Rich Internet Applications) est un ensemble d'attributs HTML qui enrichissent la sémantique d'un élément pour les technologies d'assistance. aria-label fournit un texte accessible quand aucun texte visible n'est disponible, et role précise le rôle fonctionnel d'un élément."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "ARIA fonctionne comme un sous-titrage destiné aux technologies d'assistance : il n'ajoute rien de visuel pour un utilisateur voyant, mais transmet des informations essentielles à un lecteur d'écran, exactement comme des sous-titres ajoutent une information textuelle sans changer l'image d'une vidéo."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "La règle d'or de l'accessibilité est de toujours privilégier le HTML sémantique natif (comme <button> plutôt qu'un <div> avec un rôle ARIA ajouté) : les éléments natifs gèrent déjà nativement le focus clavier, les rôles et les états, alors que recréer ce comportement avec ARIA seul est plus complexe et source d'erreurs."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "accessibilite-aria-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "À quoi sert l'attribut aria-label sur un élément HTML ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il change la couleur du texte de l'élément.", "is_correct": false },
+        { "id": "b", "text": "Il fournit un texte accessible pour les lecteurs d'écran, souvent utile quand aucun texte visible n'est disponible.", "is_correct": true },
+        { "id": "c", "text": "Il ajoute une bordure visuelle autour de l'élément.", "is_correct": false },
+        { "id": "d", "text": "Il valide automatiquement un champ de formulaire.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "aria-label fournit un texte alternatif lu par les lecteurs d'écran, sans jamais s'afficher visuellement à l'écran. C'est particulièrement utile pour un bouton contenant uniquement une icône (comme une croix pour fermer une fenêtre), où aria-label=\"Fermer\" permet à un utilisateur de lecteur d'écran de comprendre la fonction du bouton, alors qu'un utilisateur voyant s'appuie sur l'icône elle-même.",
+      "wrong_answer_explanations": {
+        "a": "aria-label n'a aucun effet visuel sur l'élément ; il s'agit uniquement d'une information transmise aux technologies d'assistance, invisible à l'écran.",
+        "c": "Aucune bordure ni style visuel n'est ajouté par aria-label ; ces effets relèvent exclusivement du CSS.",
+        "d": "La validation de formulaire se gère avec des attributs comme required ou pattern, sans rapport avec aria-label, qui concerne uniquement l'accessibilité textuelle."
+      },
+      "memory_tip": "aria-label est invisible à l'écran mais lu par les lecteurs d'écran, essentiel pour les boutons sans texte visible.",
+      "concept_tested": "attribut_aria_label_role"
+    },
+    {
+      "id_temp": "accessibilite-aria-002",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète l'attribut ARIA qui indique qu'un élément est actuellement caché aux technologies d'assistance, même s'il reste visible ou présent dans le DOM.",
+      "code_snippet": "<div ___=\"true\">Contenu décoratif uniquement</div>",
+      "choices": [
+        { "id": "a", "text": "aria-hidden", "is_correct": true },
+        { "id": "b", "text": "aria-invisible", "is_correct": false },
+        { "id": "c", "text": "aria-disabled", "is_correct": false },
+        { "id": "d", "text": "hidden-aria", "is_correct": false }
+      ],
+      "correct_answer_explanation": "aria-hidden=\"true\" indique aux technologies d'assistance d'ignorer complètement cet élément et son contenu, même s'il reste visuellement présent à l'écran pour les utilisateurs voyants. C'est utile pour du contenu purement décoratif, comme une icône répétant une information déjà présente en texte à côté, qu'il serait redondant ou perturbant d'annoncer deux fois à un utilisateur de lecteur d'écran.",
+      "wrong_answer_explanations": {
+        "b": "aria-invisible n'est pas un attribut ARIA reconnu.",
+        "c": "aria-disabled indique qu'un élément interactif est désactivé (comme un bouton grisé), un concept différent du masquage aux technologies d'assistance.",
+        "d": "hidden-aria n'est pas la syntaxe correcte ; le préfixe aria- doit toujours précéder le nom de l'attribut, jamais le suivre."
+      },
+      "memory_tip": "aria-hidden=\"true\" masque un élément aux technologies d'assistance uniquement, sans affecter son affichage visuel réel.",
+      "concept_tested": "attribut_aria_hidden"
+    },
+    {
+      "id_temp": "accessibilite-aria-003",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : il vaut mieux utiliser une balise HTML sémantique native comme <button> plutôt qu'un <div> avec role=\"button\" ajouté manuellement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. <button> gère nativement et automatiquement le focus clavier, l'activation par la touche Entrée ou Espace, et son rôle sémantique auprès des lecteurs d'écran, sans configuration supplémentaire. Un <div role=\"button\"> nécessite de recréer manuellement tout ce comportement (ajouter tabindex, gérer les événements clavier en JavaScript), ce qui est plus complexe et source d'oublis susceptibles de casser l'accessibilité réelle de l'élément.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la règle d'or bien établie de l'accessibilité web : toujours préférer l'élément HTML natif adapté, qui gère déjà nativement l'essentiel du comportement accessible attendu."
+      },
+      "memory_tip": "Toujours préférer l'élément HTML natif sémantique (button, nav, main) à une recréation manuelle avec ARIA sur un <div> générique.",
+      "concept_tested": "preference_html_natif_vs_aria_manuel"
+    },
+    {
+      "id_temp": "accessibilite-aria-004",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce bouton de fermeture, composé uniquement d'une icône, reste incompréhensible pour un utilisateur de lecteur d'écran. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: <button class=\"bouton-fermer\">\n2:   <svg><path d=\"...\" /></svg>\n3: </button>",
+      "choices": [
+        { "id": "a", "text": "Ligne 1 : il manque un attribut aria-label pour décrire la fonction du bouton, puisqu'aucun texte visible n'est présent.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Aucune ligne : ce code est déjà pleinement accessible.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le bouton ne contient qu'une icône SVG décorative, sans aucun texte visible ni alternative textuelle. Un lecteur d'écran ne peut donc transmettre aucune information utile sur la fonction de ce bouton à un utilisateur non-voyant. La correction consiste à ajouter aria-label=\"Fermer\" (ou un équivalent) sur la balise <button> à la ligne 1, pour fournir une description accessible malgré l'absence de texte visuel.",
+      "wrong_answer_explanations": {
+        "b": "Le SVG décoratif lui-même n'est pas le problème central ; on pourrait même lui ajouter aria-hidden=\"true\" pour le masquer explicitement aux lecteurs d'écran, en complément de l'aria-label sur le bouton.",
+        "c": "La fermeture de la balise <button> est correcte, ce n'est pas la source du problème d'accessibilité.",
+        "d": "Ce code présente une vraie lacune d'accessibilité : sans texte ni aria-label, un utilisateur de lecteur d'écran ne peut pas comprendre la fonction de ce bouton."
+      },
+      "memory_tip": "Un bouton composé uniquement d'une icône a toujours besoin d'un aria-label pour rester compréhensible sans repère visuel.",
+      "concept_tested": "oubli_aria_label_bouton_icone_seule"
+    },
+    {
+      "id_temp": "accessibilite-aria-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque attribut ARIA à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "aria-label", "right": "Fournit un texte accessible, invisible à l'écran" },
+        { "left": "aria-hidden", "right": "Masque un élément aux technologies d'assistance uniquement" },
+        { "left": "role", "right": "Précise le rôle fonctionnel d'un élément pour les technologies d'assistance" },
+        { "left": "aria-disabled", "right": "Indique qu'un élément interactif est désactivé" }
+      ],
+      "correct_answer_explanation": "Ces quatre attributs couvrent des besoins fréquents d'accessibilité. aria-label complète l'information textuelle manquante. aria-hidden masque du contenu redondant ou purement décoratif. role précise ce qu'est un élément quand sa balise HTML native ne le communique pas suffisamment (par exemple sur un <div> jouant le rôle d'une alerte). aria-disabled signale un état désactivé, distinct de l'attribut HTML natif disabled dans son comportement précis avec le focus.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "aria-label = texte, aria-hidden = masquage, role = rôle fonctionnel, aria-disabled = état désactivé.",
+      "concept_tested": "correspondance_attributs_aria_courants"
+    },
+    {
+      "id_temp": "accessibilite-aria-006",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un lecteur d'écran parcourt cette page. Que va-t-il annoncer à propos de l'image, sachant que l'attribut alt est vide ?",
+      "code_snippet": "<img src=\"decoration.png\" alt=\"\">\n<p>Bienvenue sur notre site</p>",
+      "choices": [
+        { "id": "a", "text": "Le lecteur d'écran annonce le nom du fichier \"decoration.png\" à la place.", "is_correct": false },
+        { "id": "b", "text": "Le lecteur d'écran s'arrête et signale une erreur d'accessibilité bloquante.", "is_correct": false },
+        { "id": "c", "text": "Le lecteur d'écran ignore complètement l'image et passe directement au paragraphe suivant.", "is_correct": true },
+        { "id": "d", "text": "Le lecteur d'écran annonce \"image sans description\".", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un attribut alt=\"\" (vide, mais bien présent) est une technique volontaire et reconnue pour signaler qu'une image est purement décorative et ne porte aucune information essentielle. Les lecteurs d'écran ignorent alors cette image et passent directement au contenu suivant, sans l'annoncer ni provoquer d'interruption gênante pour l'utilisateur.",
+      "wrong_answer_explanations": {
+        "a": "Le nom du fichier n'est jamais utilisé comme repli automatique par les lecteurs d'écran modernes lorsque alt est explicitement vide ; c'est justement l'intérêt de cette technique volontaire.",
+        "b": "Une image décorative avec alt=\"\" ne provoque aucune erreur ; c'est au contraire une bonne pratique reconnue et recommandée pour ce cas d'usage précis.",
+        "d": "Aucune annonce de ce type n'est faite ; l'image est simplement et silencieusement ignorée, ce qui est le comportement voulu ici."
+      },
+      "memory_tip": "alt=\"\" (vide mais présent) signale une image purement décorative, ignorée silencieusement par les lecteurs d'écran.",
+      "concept_tested": "alt_vide_image_decorative_ignoree"
+    },
+    {
+      "id_temp": "accessibilite-aria-007",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il important qu'un utilisateur puisse naviguer entièrement un site avec le clavier seul (touche Tab, Entrée, flèches), sans jamais utiliser la souris ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "La navigation au clavier est une exigence légale récente sans rapport avec les besoins réels des utilisateurs.", "is_correct": false },
+        { "id": "b", "text": "Les moteurs de recherche pénalisent uniquement les sites non navigables au clavier.", "is_correct": false },
+        { "id": "c", "text": "La navigation au clavier accélère automatiquement le temps de chargement de la page.", "is_correct": false },
+        { "id": "d", "text": "Certains utilisateurs, notamment ceux ayant un handicap moteur ou utilisant un lecteur d'écran, ne peuvent pas ou ne préfèrent pas utiliser une souris.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "De nombreux utilisateurs dépendent exclusivement du clavier pour naviguer : personnes ayant un handicap moteur limitant l'usage précis d'une souris, utilisateurs de lecteurs d'écran (qui naviguent principalement au clavier), ou même des utilisateurs experts préférant simplement cette méthode plus rapide pour certaines tâches. Un site pleinement navigable au clavier garantit l'accès à son contenu et ses fonctionnalités pour l'ensemble de ces profils d'utilisateurs.",
+      "wrong_answer_explanations": {
+        "a": "Bien que des réglementations existent dans plusieurs pays, la motivation principale et fondamentale reste l'inclusion réelle d'utilisateurs qui dépendent effectivement de cette méthode de navigation.",
+        "b": "Le référencement peut indirectement bénéficier d'une meilleure accessibilité, mais ce n'est pas la raison principale ni le mécanisme central de cette exigence, qui reste centrée sur l'usage réel des utilisateurs.",
+        "c": "La navigation clavier n'a strictement aucun effet sur la vitesse de chargement technique d'une page ; ce sont deux préoccupations totalement indépendantes."
+      },
+      "memory_tip": "La navigation clavier n'est pas un détail technique secondaire : elle est indispensable pour de nombreux utilisateurs réels, avec ou sans handicap.",
+      "concept_tested": "importance_navigation_clavier_accessibilite"
+    },
+    {
+      "id_temp": "accessibilite-aria-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets ces éléments dans l'ordre logique pour rendre un bouton d'icône « fermer » pleinement accessible.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "<button aria-label=\"Fermer\">" },
+        { "id": "b", "text": "  <svg aria-hidden=\"true\"><path d=\"...\" /></svg>" },
+        { "id": "c", "text": "</button>" }
+      ],
+      "correct_order": ["a", "b", "c"],
+      "correct_answer_explanation": "On utilise la balise native <button>, qui gère déjà le focus et l'activation clavier, en ajoutant aria-label pour décrire sa fonction malgré l'absence de texte visible. À l'intérieur, l'icône SVG purement décorative reçoit aria-hidden=\"true\", pour éviter qu'un lecteur d'écran ne tente de l'annoncer de façon confuse ou redondante avec le label déjà fourni sur le bouton. On referme enfin normalement la balise.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Combine aria-label sur le bouton (pour décrire sa fonction) et aria-hidden sur son icône décorative interne (pour éviter la redondance).",
+      "concept_tested": "construction_bouton_icone_accessible_complet"
+    },
+    {
+      "id_temp": "accessibilite-aria-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète l'attribut qui associe explicitement un message d'erreur à un champ de formulaire, pour qu'un lecteur d'écran l'annonce automatiquement.",
+      "code_snippet": "<input id=\"email\" aria-___=\"erreur-email\">\n<span id=\"erreur-email\">Adresse email invalide</span>",
+      "choices": [
+        { "id": "a", "text": "describedby", "is_correct": true },
+        { "id": "b", "text": "message", "is_correct": false },
+        { "id": "c", "text": "error", "is_correct": false },
+        { "id": "d", "text": "linkedto", "is_correct": false }
+      ],
+      "correct_answer_explanation": "aria-describedby relie un élément (ici le champ input) à un autre élément qui le décrit ou fournit une information complémentaire (ici le message d'erreur), en référençant son id. Un lecteur d'écran annonce alors ce texte associé quand l'utilisateur se place sur le champ, ce qui est essentiel pour communiquer un message d'erreur qui ne serait autrement visible que visuellement, à côté du champ.",
+      "wrong_answer_explanations": {
+        "b": "aria-message n'est pas un attribut ARIA reconnu.",
+        "c": "aria-error n'existe pas non plus comme attribut ARIA standard pour cet usage.",
+        "d": "aria-linkedto n'est pas une syntaxe ARIA valide ; l'attribut officiel pour associer une description est aria-describedby."
+      },
+      "memory_tip": "aria-describedby relie un champ à son message d'erreur ou d'aide, annoncé automatiquement par le lecteur d'écran.",
+      "concept_tested": "attribut_aria_describedby"
+    },
+    {
+      "id_temp": "accessibilite-aria-010",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : un contraste de couleur insuffisant entre le texte et son arrière-plan affecte uniquement les personnes ayant une déficience visuelle diagnostiquée.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Un contraste insuffisant gêne un public bien plus large que les seules personnes ayant une déficience visuelle diagnostiquée : cela inclut les utilisateurs âgés dont la vue décline naturellement, les personnes consultant leur écran en plein soleil, ou simplement n'importe qui utilisant un écran de mauvaise qualité ou mal réglé. Les recommandations d'accessibilité (comme un ratio minimum de contraste WCAG) bénéficient donc à un public bien plus vaste que celui souvent imaginé.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse limiterait à tort les bénéficiaires d'un bon contraste, alors que cette bonne pratique profite en réalité à un public beaucoup plus large que les seules personnes ayant une déficience visuelle diagnostiquée."
+      },
+      "memory_tip": "Un bon contraste bénéficie à un public bien plus large que les seules personnes en situation de handicap visuel diagnostiqué.",
+      "concept_tested": "contraste_couleur_beneficie_public_large"
+    },
+    {
+      "id_temp": "accessibilite-aria-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi la règle d'or de l'accessibilité recommande-t-elle de n'utiliser ARIA que si le HTML natif ne suffit pas ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "ARIA modifie l'apparence visuelle d'un élément de façon imprévisible.", "is_correct": false },
+        { "id": "b", "text": "ARIA ne fonctionne que sur certains navigateurs très récents.", "is_correct": false },
+        { "id": "c", "text": "Un mauvais usage d'ARIA (rôle incorrect, attribut mal appliqué) peut rendre une interface moins accessible qu'elle ne l'était sans lui, en trompant les technologies d'assistance.", "is_correct": true },
+        { "id": "d", "text": "ARIA est une technologie expérimentale non recommandée en production.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "ARIA est puissant mais ne fait que déclarer une intention aux technologies d'assistance, sans jamais implémenter le comportement réel correspondant (comme la gestion du focus ou des événements clavier). Si on ajoute un rôle ARIA incorrect ou incomplet sur un élément qui n'a pas le comportement attendu, on peut créer une expérience trompeuse et pire qu'en l'absence totale d'ARIA, où au moins le comportement natif par défaut restait cohérent avec sa sémantique HTML.",
+      "wrong_answer_explanations": {
+        "a": "ARIA n'a jamais d'effet sur l'apparence visuelle d'un élément ; il ne concerne que la sémantique transmise aux technologies d'assistance.",
+        "b": "ARIA est largement supporté par tous les navigateurs modernes et les technologies d'assistance associées, sans restriction de ce type.",
+        "d": "ARIA est une spécification mature et largement recommandée en production ; ce n'est pas une technologie expérimentale à éviter."
+      },
+      "memory_tip": "Un mauvais usage d'ARIA peut rendre une interface moins accessible que sans lui ; toujours préférer le HTML natif quand il suffit.",
+      "concept_tested": "raison_regle_or_html_natif_avant_aria"
+    },
+    {
+      "id_temp": "accessibilite-aria-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Un formulaire contient un champ <input type=\"text\" placeholder=\"Nom complet\"> sans aucune balise <label> associée. Quel problème d'accessibilité cela pose-t-il ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le champ ne peut techniquement pas recevoir de saisie sans balise label associée.", "is_correct": false },
+        { "id": "b", "text": "Le champ devient automatiquement en lecture seule sans label.", "is_correct": false },
+        { "id": "c", "text": "Aucun problème réel, car placeholder remplace complètement le besoin d'un label.", "is_correct": false },
+        { "id": "d", "text": "Le placeholder disparaît dès que l'utilisateur commence à taper, laissant le champ sans indication persistante pour un lecteur d'écran ou un utilisateur qui aurait oublié sa fonction.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un placeholder n'est jamais un substitut fiable à un vrai <label> : il disparaît dès la saisie commencée, n'est pas toujours annoncé de façon cohérente par tous les lecteurs d'écran, et un utilisateur qui revient sur le champ après une pause peut avoir oublié sa fonction sans indication persistante. Un <label> associé via for/id reste, lui, visible en permanence et correctement annoncé par les technologies d'assistance, quel que soit l'état de saisie du champ.",
+      "wrong_answer_explanations": {
+        "a": "Le champ reste parfaitement fonctionnel pour la saisie sans label ; le problème est uniquement lié à l'accessibilité et à la compréhension de sa fonction, pas à son fonctionnement technique.",
+        "b": "L'absence de label n'a aucun effet sur le caractère éditable ou non du champ ; il reste normalement modifiable.",
+        "c": "C'est précisément l'erreur à éviter : placeholder ne remplace jamais un label persistant et correctement associé au champ."
+      },
+      "memory_tip": "placeholder n'est jamais un substitut fiable à un vrai label : il disparaît à la saisie et n'offre pas la même garantie d'accessibilité persistante.",
+      "concept_tested": "risque_placeholder_seul_sans_label"
+    },
+    {
+      "id_temp": "accessibilite-aria-013",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que permet de vérifier l'attribut tabindex=\"0\" ajouté à un élément normalement non focusable, comme un <div> ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il désactive complètement l'élément pour tout type d'interaction.", "is_correct": false },
+        { "id": "b", "text": "Il rend l'élément atteignable via la touche Tab, en l'insérant dans l'ordre naturel de tabulation de la page.", "is_correct": true },
+        { "id": "c", "text": "Il rend l'élément invisible visuellement, tout en le gardant accessible.", "is_correct": false },
+        { "id": "d", "text": "Il force l'élément à être le tout premier de la page dans l'ordre de tabulation, peu importe sa position dans le code.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "tabindex=\"0\" insère un élément normalement non interactif (comme un <div> ou un <span>) dans l'ordre naturel de navigation au clavier via la touche Tab, en suivant l'ordre logique du document HTML. C'est utile quand on doit rendre interactif un élément qui ne l'est pas nativement, bien que privilégier un élément HTML natif interactif (comme <button>) reste toujours préférable quand c'est possible.",
+      "wrong_answer_explanations": {
+        "a": "tabindex=\"0\" active au contraire la possibilité de recevoir le focus clavier ; il ne désactive jamais un élément.",
+        "c": "tabindex n'a aucun effet visuel sur l'élément ; il concerne uniquement sa capacité à recevoir le focus clavier, sans lien avec sa visibilité.",
+        "d": "tabindex=\"0\" insère l'élément dans l'ordre naturel du document, pas en priorité absolue ; pour forcer un ordre spécifique différent de l'ordre du document, on utiliserait des valeurs positives (déconseillées en général car sources de confusion)."
+      },
+      "memory_tip": "tabindex=\"0\" rend un élément focusable au clavier, dans l'ordre naturel du document, sans changer son apparence.",
+      "concept_tested": "attribut_tabindex_zero_focus_naturel"
+    },
+    {
+      "id_temp": "accessibilite-aria-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque bonne pratique d'accessibilité à sa justification.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Utiliser <button> plutôt qu'un <div> cliquable", "right": "Le focus clavier et l'activation sont gérés nativement, sans code supplémentaire" },
+        { "left": "Toujours associer un <label> à un champ de formulaire", "right": "Le champ reste compréhensible même sans placeholder visible ou après effacement du texte" },
+        { "left": "Vérifier le contraste des couleurs", "right": "Le texte reste lisible pour un public large, pas seulement les personnes malvoyantes diagnostiquées" },
+        { "left": "Tester la navigation entièrement au clavier", "right": "Garantir l'accès au contenu pour les utilisateurs ne pouvant pas utiliser de souris" }
+      ],
+      "correct_answer_explanation": "Ces quatre bonnes pratiques forment un socle minimal d'accessibilité pour toute interface web. Elles partagent un principe commun : ne jamais supposer que tous les utilisateurs perçoivent et interagissent avec la page de la même façon visuelle et gestuelle qu'un développeur testant son propre travail avec une souris et un grand écran bien réglé.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chaque bonne pratique d'accessibilité répond à un besoin réel et concret d'un groupe d'utilisateurs souvent invisible lors des tests habituels.",
+      "concept_tested": "synthese_bonnes_pratiques_accessibilite"
+    },
+    {
+      "id_temp": "accessibilite-aria-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce menu déroulant personnalisé, construit avec des <div>, ne peut pas être ouvert au clavier. Sur quelle ligne se trouve la cause la plus probable du problème ?",
+      "code_snippet": "1: <div class=\"menu-personnalise\">\n2:   <div class=\"bouton-menu\" onclick=\"toggleMenu()\">\n3:     Options\n4:   </div>\n5:   <div class=\"liste-options\">...</div>\n6: </div>",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : le bouton du menu est un <div> avec seulement un gestionnaire de clic à la souris (onclick), sans tabindex ni gestion des événements clavier.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 5", "is_correct": false },
+        { "id": "d", "text": "Ligne 6", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un <div> n'est pas focusable au clavier par défaut et ne réagit qu'aux événements de souris comme onclick. Sans tabindex=\"0\" pour le rendre atteignable via Tab, et sans gestion explicite des touches Entrée ou Espace en JavaScript pour déclencher la même action que onclick, ce menu reste totalement inaccessible aux utilisateurs naviguant uniquement au clavier. La solution la plus simple et la plus robuste serait de remplacer ce <div> par une véritable balise <button>, qui gère nativement tout ce comportement.",
+      "wrong_answer_explanations": {
+        "b": "Le conteneur global du menu n'est pas en cause ; le problème se concentre sur l'élément interactif lui-même, à la ligne 2.",
+        "c": "La liste des options en elle-même n'est pas la source du problème d'ouverture du menu, qui se situe dans le déclencheur du menu.",
+        "d": "La fermeture du conteneur global n'a aucun rapport avec le problème d'accessibilité clavier identifié."
+      },
+      "memory_tip": "Un élément cliquable uniquement via onclick (souris) sans tabindex ni gestion clavier reste invisible et inutilisable pour la navigation au clavier.",
+      "concept_tested": "menu_personnalise_inaccessible_clavier"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "ARIA",
+      "short_definition": "Ensemble d'attributs HTML qui enrichissent la sémantique d'un élément pour les technologies d'assistance.",
+      "concrete_example": "aria-label=\"Fermer\" décrit la fonction d'un bouton composé uniquement d'une icône."
+    },
+    {
+      "term": "aria-label",
+      "short_definition": "Attribut qui fournit un texte accessible, invisible à l'écran, lu par les lecteurs d'écran.",
+      "concrete_example": "<button aria-label=\"Fermer\"><svg>...</svg></button> décrit la fonction d'un bouton sans texte visible."
+    },
+    {
+      "term": "aria-hidden",
+      "short_definition": "Attribut qui masque un élément aux technologies d'assistance, sans affecter son affichage visuel.",
+      "concrete_example": "Une icône purement décorative reçoit aria-hidden=\"true\" pour ne pas être annoncée inutilement."
+    },
+    {
+      "term": "tabindex",
+      "short_definition": "Attribut qui contrôle si et comment un élément peut recevoir le focus clavier via la touche Tab.",
+      "concrete_example": "tabindex=\"0\" rend un <div> normalement non interactif atteignable au clavier, dans l'ordre naturel du document."
+    },
+    {
+      "term": "Contraste de couleur",
+      "short_definition": "Différence de luminosité entre un texte et son arrière-plan, essentielle pour la lisibilité d'un large public.",
+      "concrete_example": "Un texte gris clair sur fond blanc présente souvent un contraste insuffisant pour une bonne lisibilité."
+    },
+    {
+      "term": "Navigation clavier",
+      "short_definition": "Capacité à utiliser un site entièrement avec les touches du clavier (Tab, Entrée, flèches), sans souris.",
+      "concrete_example": "Un menu accessible au clavier permet de l'ouvrir avec Entrée et de le parcourir avec les flèches."
+    },
+    {
+      "term": "Label (formulaire)",
+      "short_definition": "Balise associée à un champ de formulaire, qui reste visible et accessible en permanence, contrairement à un placeholder.",
+      "concrete_example": "<label for=\"nom\">Nom :</label><input id=\"nom\"> reste visible et lisible même après la saisie."
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "debutant",
+  "module": "SQL — Requêtes de base (SELECT, WHERE, ORDER BY)",
+  "lesson": {
+    "title": "Interroger une base de données avec SQL",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "SQL (Structured Query Language) est le langage standard utilisé pour interroger et manipuler les données d'une base de données relationnelle. L'instruction SELECT permet de récupérer des données précises depuis une ou plusieurs tables."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "La clause WHERE permet de filtrer les lignes renvoyées par une requête, en ne gardant que celles qui respectent une condition précise, comme un âge supérieur à 18, ou un nom correspondant exactement à une valeur recherchée."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "La clause ORDER BY permet de trier les résultats d'une requête selon une ou plusieurs colonnes, dans l'ordre croissant (ASC, par défaut) ou décroissant (DESC), et LIMIT permet de restreindre le nombre de lignes renvoyées."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Une requête SQL fonctionne comme une demande précise adressée à un bibliothécaire : SELECT indique quelles informations on veut voir (titre, auteur), WHERE précise les critères de recherche (uniquement les livres de science-fiction), et ORDER BY indique dans quel ordre les résultats doivent être présentés (par exemple, du plus récent au plus ancien)."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "sql-base-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que fait cette requête SQL : SELECT nom, email FROM utilisateurs; ?",
+      "code_snippet": "SELECT nom, email FROM utilisateurs;",
+      "choices": [
+        { "id": "a", "text": "Elle récupère uniquement les colonnes nom et email de toutes les lignes de la table utilisateurs.", "is_correct": true },
+        { "id": "b", "text": "Elle supprime les colonnes nom et email de la table utilisateurs.", "is_correct": false },
+        { "id": "c", "text": "Elle crée une nouvelle table nommée nom et email.", "is_correct": false },
+        { "id": "d", "text": "Elle modifie les valeurs des colonnes nom et email pour toutes les lignes existantes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "SELECT est l'instruction utilisée pour lire (récupérer) des données depuis une table, sans jamais les modifier ni les supprimer. En précisant 'nom, email' après SELECT, la requête indique qu'elle ne souhaite récupérer que ces deux colonnes précises, pour chaque ligne de la table utilisateurs indiquée après FROM, ignorant toutes les autres colonnes éventuelles de cette table (comme un id ou une date d'inscription).",
+      "wrong_answer_explanations": {
+        "b": "SELECT est une instruction de lecture seule ; elle ne supprime jamais de données ni de colonnes. La suppression de colonnes se ferait avec une instruction différente, comme ALTER TABLE.",
+        "c": "SELECT ne crée aucune nouvelle table ; il se contente de lire et renvoyer des données existantes selon les critères précisés dans la requête.",
+        "d": "SELECT ne modifie jamais les données existantes ; la modification de valeurs se ferait avec l'instruction UPDATE, une opération distincte."
+      },
+      "memory_tip": "SELECT colonne1, colonne2 FROM table; récupère uniquement les colonnes précisées, sans jamais modifier les données.",
+      "concept_tested": "syntaxe_select_colonnes_precises"
+    },
+    {
+      "id_temp": "sql-base-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : l'instruction SQL 'SELECT * FROM utilisateurs;' récupère toutes les colonnes de toutes les lignes de la table utilisateurs.",
+      "code_snippet": "SELECT * FROM utilisateurs;",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. L'astérisque (*) est un raccourci signifiant 'toutes les colonnes' dans une requête SELECT. Sans clause WHERE pour filtrer les lignes, cette requête renvoie donc l'intégralité de la table utilisateurs : toutes ses colonnes, pour toutes ses lignes, sans aucune restriction. Cette syntaxe est pratique pour explorer rapidement le contenu d'une table, mais elle est souvent déconseillée en production, où il est préférable de ne demander que les colonnes réellement nécessaires.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la signification standard de l'astérisque (*) en SQL, qui représente précisément 'toutes les colonnes' dans une requête SELECT."
+      },
+      "memory_tip": "L'astérisque (*) dans SELECT * signifie 'toutes les colonnes'.",
+      "concept_tested": "signification_asterisque_select"
+    },
+    {
+      "id_temp": "sql-base-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la clause SQL permettant de ne récupérer que les utilisateurs dont l'âge est supérieur à 18.",
+      "code_snippet": "SELECT * FROM utilisateurs ___ age > 18;",
+      "choices": [
+        { "id": "a", "text": "ORDER BY", "is_correct": false },
+        { "id": "b", "text": "WHERE", "is_correct": true },
+        { "id": "c", "text": "LIMIT", "is_correct": false },
+        { "id": "d", "text": "GROUP BY", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La clause WHERE permet de filtrer les lignes renvoyées par une requête SELECT, en ne gardant que celles qui respectent une condition précise. Ici, 'WHERE age > 18' ne conserve que les lignes où la valeur de la colonne age est strictement supérieure à 18, excluant toutes les autres lignes de la table utilisateurs qui ne respectent pas cette condition.",
+      "wrong_answer_explanations": {
+        "a": "ORDER BY sert à trier les résultats selon une colonne précise, pas à les filtrer selon une condition.",
+        "c": "LIMIT restreint le nombre de lignes renvoyées par la requête, sans rapport avec un filtrage basé sur une condition comme l'âge.",
+        "d": "GROUP BY sert à regrouper des lignes partageant une même valeur pour effectuer des calculs d'agrégation, un concept plus avancé abordé dans un module ultérieur, pas à filtrer des lignes individuelles."
+      },
+      "memory_tip": "WHERE filtre les lignes selon une condition précise ; ORDER BY trie ; LIMIT restreint le nombre de résultats.",
+      "concept_tested": "syntaxe_clause_where"
+    },
+    {
+      "id_temp": "sql-base-004",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Avec cette table 'produits', que va renvoyer cette requête ?",
+      "code_snippet": "Table produits :\nid | nom     | prix\n1  | Clavier | 25\n2  | Souris  | 15\n3  | Écran   | 120\n\nSELECT nom FROM produits WHERE prix < 20;",
+      "choices": [
+        { "id": "a", "text": "Uniquement 'Souris', le seul produit dont le prix est strictement inférieur à 20.", "is_correct": true },
+        { "id": "b", "text": "Les trois produits (Clavier, Souris, Écran), sans aucun filtrage appliqué.", "is_correct": false },
+        { "id": "c", "text": "Uniquement 'Clavier', car il apparaît en première ligne de la table.", "is_correct": false },
+        { "id": "d", "text": "Une erreur, car WHERE ne peut pas être utilisé avec une comparaison numérique comme '<'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La clause WHERE prix < 20 ne conserve que les lignes où la valeur de prix est strictement inférieure à 20. Parmi les trois produits, seul Souris a un prix de 15, inférieur à 20 ; Clavier (25) et Écran (120) sont donc exclus du résultat. La requête ne renvoie que la colonne nom pour cette ligne restante, soit 'Souris'.",
+      "wrong_answer_explanations": {
+        "b": "La clause WHERE filtre bien les lignes selon la condition prix < 20 ; seule la ligne respectant cette condition est renvoyée, pas l'ensemble des trois produits.",
+        "c": "L'ordre d'apparition des lignes dans la table n'a aucune influence sur le résultat filtré par WHERE ; seule la condition sur le prix détermine quelles lignes sont incluses.",
+        "d": "WHERE prend parfaitement en charge les comparaisons numériques comme <, >, <= ou >= ; c'est même l'un des usages les plus courants de cette clause."
+      },
+      "memory_tip": "WHERE ne conserve que les lignes respectant strictement la condition précisée, quel que soit leur ordre d'apparition dans la table.",
+      "concept_tested": "filtrage_where_comparaison_numerique"
+    },
+    {
+      "id_temp": "sql-base-005",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque clause SQL de base à sa fonction.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "SELECT", "right": "Précise quelles colonnes récupérer" },
+        { "left": "FROM", "right": "Précise la table dans laquelle chercher les données" },
+        { "left": "WHERE", "right": "Filtre les lignes selon une condition précise" },
+        { "left": "ORDER BY", "right": "Trie les résultats selon une ou plusieurs colonnes" }
+      ],
+      "correct_answer_explanation": "Ces quatre clauses forment la structure de base d'une requête SQL de lecture. SELECT indique quelles colonnes on souhaite voir dans le résultat. FROM précise la table source des données. WHERE filtre les lignes selon une condition. Et ORDER BY organise l'ordre d'affichage des résultats obtenus. Ensemble, elles permettent de construire des requêtes précises et lisibles, dans un ordre syntaxique fixe (SELECT, FROM, WHERE, puis ORDER BY).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "SELECT choisit les colonnes, FROM choisit la table, WHERE filtre, ORDER BY trie.",
+      "concept_tested": "clauses_base_requete_sql"
+    },
+    {
+      "id_temp": "sql-base-006",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que fait la clause ORDER BY prix DESC dans une requête SQL ?",
+      "code_snippet": "SELECT nom, prix FROM produits ORDER BY prix DESC;",
+      "choices": [
+        { "id": "a", "text": "Elle supprime la colonne prix du résultat renvoyé.", "is_correct": false },
+        { "id": "b", "text": "Elle filtre les lignes pour ne garder que celles dont le prix est le plus élevé.", "is_correct": false },
+        { "id": "c", "text": "Elle trie les résultats par ordre décroissant de prix, du plus cher au moins cher.", "is_correct": true },
+        { "id": "d", "text": "Elle regroupe les produits ayant exactement le même prix en une seule ligne.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "ORDER BY prix DESC trie les lignes du résultat selon la colonne prix, dans l'ordre décroissant (DESC), c'est-à-dire du prix le plus élevé au prix le plus bas. Sans DESC (ou avec ASC explicitement précisé), le tri se ferait par défaut dans l'ordre croissant, du prix le plus bas au plus élevé. Le tri ne modifie jamais quelles lignes sont incluses dans le résultat, seulement leur ordre d'affichage.",
+      "wrong_answer_explanations": {
+        "a": "ORDER BY ne supprime aucune colonne du résultat ; la colonne prix reste bien présente, seul l'ordre des lignes change selon sa valeur.",
+        "b": "ORDER BY trie l'ensemble des lignes du résultat sans en exclure aucune ; pour ne garder que les prix les plus élevés, il faudrait combiner ORDER BY avec une clause LIMIT.",
+        "d": "ORDER BY ne fusionne ni ne regroupe jamais de lignes ; le regroupement de lignes selon une valeur commune relève de la clause GROUP BY, un concept distinct abordé dans un module ultérieur."
+      },
+      "memory_tip": "ORDER BY colonne DESC trie du plus grand au plus petit ; ASC (par défaut) trie du plus petit au plus grand.",
+      "concept_tested": "tri_order_by_desc"
+    },
+    {
+      "id_temp": "sql-base-007",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Cette requête SQL provoque une erreur de syntaxe. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: SELECT nom, prix\n2: FROM produits\n3: WHERE prix > 10\n4: ORDER BY prix\n5: WHERE prix < 200;",
+      "choices": [
+        { "id": "a", "text": "Ligne 5 : une seconde clause WHERE apparaît après ORDER BY, ce qui n'est pas un ordre syntaxique valide en SQL (WHERE doit précéder ORDER BY, et n'apparaître qu'une seule fois).", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 2", "is_correct": false },
+        { "id": "d", "text": "Ligne 3", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une requête SQL suit un ordre syntaxique fixe : SELECT, puis FROM, puis WHERE (une seule fois), puis ORDER BY. La ligne 5 tente d'ajouter une seconde clause WHERE après ORDER BY, ce qui est syntaxiquement invalide. Si l'on souhaite combiner plusieurs conditions de filtrage (comme prix > 10 ET prix < 200), il faut les combiner dans une seule clause WHERE avec l'opérateur AND, comme WHERE prix > 10 AND prix < 200.",
+      "wrong_answer_explanations": {
+        "b": "La clause SELECT nom, prix est syntaxiquement correcte, précisant simplement les colonnes à récupérer.",
+        "c": "La clause FROM produits est syntaxiquement correcte, précisant la table source.",
+        "d": "La première clause WHERE prix > 10 est syntaxiquement correcte et bien positionnée après FROM."
+      },
+      "memory_tip": "Une requête SQL ne peut contenir qu'une seule clause WHERE, toujours placée avant ORDER BY.",
+      "concept_tested": "erreur_ordre_clauses_sql"
+    },
+    {
+      "id_temp": "sql-base-008",
+      "format": "drag_drop",
+      "difficulty": "facile",
+      "question_text": "Remets ces clauses SQL dans l'ordre syntaxique correct pour former une requête valide.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "SELECT nom, prix" },
+        { "id": "b", "text": "FROM produits" },
+        { "id": "c", "text": "WHERE prix > 50" },
+        { "id": "d", "text": "ORDER BY prix DESC" },
+        { "id": "e", "text": "LIMIT 5;" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e"],
+      "correct_answer_explanation": "Une requête SQL de lecture suit toujours cet ordre syntaxique fixe : SELECT précise les colonnes désirées, FROM indique la table source, WHERE filtre les lignes selon une condition, ORDER BY trie les résultats obtenus, et LIMIT restreint enfin le nombre de lignes renvoyées. Modifier cet ordre (comme placer WHERE après ORDER BY) provoquerait une erreur de syntaxe, comme vu dans une question précédente.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "SELECT, FROM, WHERE, ORDER BY, LIMIT : c'est l'ordre syntaxique fixe d'une requête SQL de lecture complète.",
+      "concept_tested": "ordre_syntaxique_requete_complete"
+    },
+    {
+      "id_temp": "sql-base-009",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : la clause LIMIT permet de restreindre le nombre maximum de lignes renvoyées par une requête SQL, quel que soit le nombre total de lignes correspondant réellement à la condition WHERE.",
+      "code_snippet": "SELECT * FROM utilisateurs LIMIT 3;",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. LIMIT 3 indique au serveur de base de données de ne renvoyer que les trois premières lignes du résultat, même si la table contient beaucoup plus de lignes correspondant à la requête. C'est très utile pour éviter de récupérer un volume de données trop important d'un coup, par exemple pour afficher seulement les 10 derniers articles publiés sur un blog, sans charger toute la table.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le rôle précis de la clause LIMIT, justement conçue pour plafonner le nombre de lignes renvoyées, indépendamment du nombre total de lignes qui correspondraient sans cette restriction."
+      },
+      "memory_tip": "LIMIT plafonne le nombre de lignes renvoyées, peu importe combien de lignes correspondraient sans cette restriction.",
+      "concept_tested": "role_clause_limit"
+    },
+    {
+      "id_temp": "sql-base-010",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le mot-clé permettant de combiner deux conditions dans une même clause WHERE, en exigeant que les deux soient vraies simultanément.",
+      "code_snippet": "SELECT * FROM produits WHERE prix > 10 ___ prix < 100;",
+      "choices": [
+        { "id": "a", "text": "OR", "is_correct": false },
+        { "id": "b", "text": "AND", "is_correct": true },
+        { "id": "c", "text": "NOT", "is_correct": false },
+        { "id": "d", "text": "IN", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'opérateur AND combine deux conditions dans une clause WHERE en exigeant qu'elles soient toutes les deux vraies pour qu'une ligne soit incluse dans le résultat. Ici, seules les lignes où le prix est à la fois strictement supérieur à 10 ET strictement inférieur à 100 seront renvoyées, excluant les prix trop bas ou trop élevés par rapport à cette fourchette.",
+      "wrong_answer_explanations": {
+        "a": "OR combine deux conditions en exigeant qu'au moins l'une des deux soit vraie, pas les deux simultanément ; le résultat inclurait alors aussi les prix ne respectant qu'une seule des deux conditions.",
+        "c": "NOT inverse une condition (l'exclut plutôt que de la combiner à une autre) ; ce n'est pas un opérateur de combinaison entre deux conditions distinctes.",
+        "d": "IN vérifie qu'une valeur appartient à une liste précise de valeurs possibles, un usage différent de la combinaison de deux conditions numériques avec AND."
+      },
+      "memory_tip": "AND exige que toutes les conditions combinées soient vraies ; OR n'en exige qu'au moins une.",
+      "concept_tested": "operateur_and_combinaison_conditions"
+    },
+    {
+      "id_temp": "sql-base-011",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que fait cette requête : SELECT * FROM utilisateurs WHERE ville = 'Lyon' OR ville = 'Nantes'; ?",
+      "code_snippet": "SELECT * FROM utilisateurs WHERE ville = 'Lyon' OR ville = 'Nantes';",
+      "choices": [
+        { "id": "a", "text": "Elle ne renvoie que les utilisateurs vivant à la fois à Lyon et à Nantes simultanément.", "is_correct": false },
+        { "id": "b", "text": "Elle renvoie une erreur, car OR ne peut pas être utilisé avec une colonne de type texte.", "is_correct": false },
+        { "id": "c", "text": "Elle renvoie tous les utilisateurs vivant soit à Lyon, soit à Nantes.", "is_correct": true },
+        { "id": "d", "text": "Elle renvoie tous les utilisateurs de la table, sans aucun filtrage réel appliqué.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'opérateur OR combine deux conditions en exigeant qu'au moins l'une des deux soit vraie pour qu'une ligne soit incluse. Ici, une ligne est renvoyée si la valeur de ville est égale à 'Lyon', ou si elle est égale à 'Nantes' (ou les deux, ce qui serait de toute façon impossible pour une seule valeur de colonne). Le résultat regroupe donc tous les utilisateurs de ces deux villes, sans exiger qu'un même utilisateur vive dans les deux à la fois.",
+      "wrong_answer_explanations": {
+        "a": "Un utilisateur ne peut avoir qu'une seule valeur de ville à la fois dans cette colonne ; OR ne demande d'ailleurs pas que les deux conditions soient vraies simultanément, contrairement à AND, mais qu'au moins l'une des deux le soit.",
+        "b": "OR fonctionne parfaitement avec des colonnes de texte, exactement comme avec des colonnes numériques ; ce n'est pas une limitation de cet opérateur.",
+        "d": "La clause WHERE filtre bien les lignes selon la condition précisée ; seuls les utilisateurs de Lyon ou de Nantes sont renvoyés, pas l'ensemble de la table sans distinction."
+      },
+      "memory_tip": "OR renvoie les lignes respectant au moins l'une des conditions combinées, pas nécessairement toutes.",
+      "concept_tested": "operateur_or_combinaison_conditions"
+    },
+    {
+      "id_temp": "sql-base-012",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Avec cette table 'produits', que va renvoyer cette requête ?",
+      "code_snippet": "Table produits :\nid | nom     | prix\n1  | Clavier | 25\n2  | Souris  | 15\n3  | Écran   | 120\n4  | Tapis   | 10\n\nSELECT nom FROM produits ORDER BY prix ASC LIMIT 2;",
+      "choices": [
+        { "id": "a", "text": "'Écran' puis 'Clavier', les deux produits les plus chers.", "is_correct": false },
+        { "id": "b", "text": "Les quatre produits, dans l'ordre d'insertion original de la table.", "is_correct": false },
+        { "id": "c", "text": "'Clavier' puis 'Souris', les deux premiers produits insérés dans la table.", "is_correct": false },
+        { "id": "d", "text": "'Tapis' puis 'Souris', les deux produits les moins chers, triés par prix croissant.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "ORDER BY prix ASC trie d'abord tous les produits par prix croissant : Tapis (10), Souris (15), Clavier (25), Écran (120). LIMIT 2 restreint ensuite le résultat aux deux premières lignes de ce tri, soit Tapis et Souris, les deux produits les moins chers de la table. L'ordre d'insertion original des lignes dans la table n'a aucune influence une fois qu'un tri explicite est appliqué avec ORDER BY.",
+      "wrong_answer_explanations": {
+        "a": "ASC trie par ordre croissant (du plus petit au plus grand), pas décroissant ; les deux produits les plus chers apparaîtraient avec ORDER BY prix DESC, pas ASC.",
+        "b": "LIMIT 2 restreint bien le résultat à seulement deux lignes ; les quatre produits ne peuvent donc pas être tous renvoyés par cette requête.",
+        "c": "Le tri ORDER BY prix ASC réorganise les lignes selon leur prix, indépendamment de leur ordre d'insertion original dans la table ; Clavier et Souris ne sont pas les deux moins chers."
+      },
+      "memory_tip": "ORDER BY réorganise les lignes selon la colonne précisée, avant que LIMIT ne restreigne le nombre de résultats renvoyés.",
+      "concept_tested": "combinaison_order_by_limit"
+    },
+    {
+      "id_temp": "sql-base-013",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Cette requête censée filtrer les utilisateurs nommés exactement 'Alex' ne renvoie jamais aucun résultat, même si un utilisateur nommé Alex existe. Quelle ligne pose problème ?",
+      "code_snippet": "1: SELECT *\n2: FROM utilisateurs\n3: WHERE nom = Alex;",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Aucune ligne ne pose problème, la requête est syntaxiquement correcte.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : la valeur textuelle Alex doit être entourée de guillemets simples ('Alex'), sinon SQL l'interprète comme un nom de colonne inexistant plutôt que comme une chaîne de caractères.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "En SQL, une valeur textuelle comparée dans une clause WHERE doit être entourée de guillemets simples (ou parfois doubles, selon le système), comme WHERE nom = 'Alex'. Sans ces guillemets, SQL interprète Alex comme s'il s'agissait du nom d'une colonne, ce qui provoquerait une erreur ('colonne Alex introuvable') plutôt qu'un simple résultat vide, dans la plupart des systèmes de gestion de bases de données stricts.",
+      "wrong_answer_explanations": {
+        "a": "La clause SELECT * est syntaxiquement correcte pour récupérer toutes les colonnes.",
+        "b": "La clause FROM utilisateurs est syntaxiquement correcte pour préciser la table source.",
+        "c": "La requête contient bien une erreur : la valeur textuelle Alex n'est pas entourée de guillemets, ce qui la rend syntaxiquement invalide dans la plupart des systèmes SQL stricts."
+      },
+      "memory_tip": "Une valeur textuelle dans une comparaison SQL doit toujours être entourée de guillemets simples, contrairement à une valeur numérique.",
+      "concept_tested": "erreur_guillemets_valeur_texte"
+    },
+    {
+      "id_temp": "sql-base-014",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque opérateur de comparaison SQL à sa signification.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "=", "right": "Vérifie une égalité stricte entre une colonne et une valeur" },
+        { "left": ">", "right": "Vérifie qu'une valeur est strictement supérieure à une autre" },
+        { "left": "AND", "right": "Exige que toutes les conditions combinées soient vraies" },
+        { "left": "OR", "right": "Exige qu'au moins une des conditions combinées soit vraie" }
+      ],
+      "correct_answer_explanation": "Ces opérateurs permettent de construire des conditions de filtrage précises dans une clause WHERE. L'égalité (=) et la comparaison (>) s'appliquent à une seule colonne face à une valeur. AND et OR permettent, eux, de combiner plusieurs conditions distinctes, en exigeant respectivement que toutes soient vraies, ou qu'au moins une le soit, pour qu'une ligne soit incluse dans le résultat final.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "= et > comparent une colonne à une valeur ; AND et OR combinent plusieurs conditions entre elles.",
+      "concept_tested": "operateurs_comparaison_et_combinaison"
+    },
+    {
+      "id_temp": "sql-base-015",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi est-il généralement déconseillé d'utiliser SELECT * dans une application en production, plutôt que de préciser explicitement les colonnes nécessaires ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "SELECT * est syntaxiquement invalide dans la plupart des systèmes de gestion de bases de données modernes.", "is_correct": false },
+        { "id": "b", "text": "SELECT * récupère potentiellement des colonnes inutiles, ce qui peut alourdir inutilement la quantité de données transférées et rendre le code moins clair sur ce dont il a réellement besoin.", "is_correct": true },
+        { "id": "c", "text": "SELECT * empêche définitivement toute utilisation ultérieure de la clause WHERE dans la même requête.", "is_correct": false },
+        { "id": "d", "text": "SELECT * ne peut être utilisé qu'une seule fois par base de données, de façon permanente.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Préciser explicitement les colonnes nécessaires (comme SELECT nom, email plutôt que SELECT *) permet de ne transférer que les données réellement utiles à l'application, réduisant la charge réseau et mémoire, surtout si la table contient de nombreuses colonnes ou des colonnes volumineuses. Cela rend aussi le code plus lisible et plus robuste : si une nouvelle colonne est ajoutée à la table plus tard, une requête avec SELECT * verra son résultat changer silencieusement, alors qu'une liste explicite de colonnes reste stable et prévisible.",
+      "wrong_answer_explanations": {
+        "a": "SELECT * est une syntaxe parfaitement valide et largement utilisée dans tous les systèmes de gestion de bases de données relationnelles courants ; le problème est une question de bonne pratique, pas de validité syntaxique.",
+        "c": "SELECT * peut être combiné librement avec une clause WHERE, exactement comme n'importe quelle liste explicite de colonnes ; cela n'a aucune incidence sur la possibilité de filtrer les lignes.",
+        "d": "SELECT * peut être utilisé autant de fois que nécessaire, dans autant de requêtes différentes que l'on souhaite, sans aucune limite d'usage."
+      },
+      "memory_tip": "Préciser les colonnes nécessaires plutôt que SELECT * rend le code plus prévisible et limite les données inutilement transférées.",
+      "concept_tested": "bonne_pratique_eviter_select_etoile"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "SELECT",
+      "short_definition": "Instruction SQL permettant de récupérer des données depuis une ou plusieurs tables.",
+      "concrete_example": "SELECT nom FROM utilisateurs; récupère la colonne nom de tous les utilisateurs."
+    },
+    {
+      "term": "WHERE",
+      "short_definition": "Clause SQL filtrant les lignes renvoyées selon une condition précise.",
+      "concrete_example": "WHERE age > 18 ne conserve que les lignes où l'âge dépasse 18."
+    },
+    {
+      "term": "ORDER BY",
+      "short_definition": "Clause SQL triant les résultats selon une ou plusieurs colonnes.",
+      "concrete_example": "ORDER BY prix DESC trie les résultats du prix le plus élevé au plus bas."
+    },
+    {
+      "term": "LIMIT",
+      "short_definition": "Clause SQL restreignant le nombre maximum de lignes renvoyées par une requête.",
+      "concrete_example": "LIMIT 10 ne renvoie que les dix premières lignes du résultat."
+    },
+    {
+      "term": "AND / OR",
+      "short_definition": "Opérateurs combinant plusieurs conditions dans une clause WHERE.",
+      "concrete_example": "WHERE prix > 10 AND prix < 100 exige que les deux conditions soient vraies."
+    }
+  ]
+}

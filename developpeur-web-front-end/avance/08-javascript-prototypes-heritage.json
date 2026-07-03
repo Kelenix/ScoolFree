@@ -1,0 +1,368 @@
+{
+  "profession": "Développeur Web Front-End",
+  "level": "avance",
+  "module": "JavaScript — Prototypes et héritage prototypal",
+  "lesson": {
+    "title": "Comprendre le mécanisme sous les classes",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Chaque objet JavaScript possède une référence interne vers un autre objet appelé son prototype, d'où il peut hériter des propriétés et méthodes. Les classes ES6 (vues précédemment) ne sont en réalité qu'une syntaxe plus lisible construite au-dessus de ce mécanisme de prototypes, présent depuis les débuts du langage."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Object.create(prototypeParent) crée un nouvel objet dont le prototype est explicitement l'objet fourni en argument. Si une propriété n'est pas trouvée directement sur l'objet, JavaScript la recherche automatiquement sur son prototype, puis sur le prototype de ce prototype, formant ce qu'on appelle la chaîne de prototypes."
+      },
+      {
+        "card_order": 3,
+        "type": "analogy",
+        "content": "La chaîne de prototypes fonctionne comme un arbre généalogique de compétences : si tu ne sais pas faire quelque chose toi-même, tu demandes à ton parent direct. S'il ne sait pas non plus, il demande à son propre parent, et ainsi de suite, jusqu'à trouver quelqu'un qui sait, ou jusqu'à atteindre le sommet de l'arbre sans réponse."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Chaque fonction classique possède une propriété prototype (un objet), sur lequel on peut ajouter des méthodes partagées par toutes les instances créées avec new. C'est exactement ce mécanisme que les classes ES6 utilisent en coulisses : une méthode définie dans une classe est en réalité ajoutée au prototype de cette classe, pas dupliquée sur chaque instance."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "js-prototypes-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que fait Object.create(animalPrototype) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il copie toutes les propriétés d'animalPrototype directement sur le nouvel objet, sans lien de prototype.", "is_correct": false },
+        { "id": "b", "text": "Il transforme animalPrototype en classe ES6.", "is_correct": false },
+        { "id": "c", "text": "Il supprime toutes les propriétés existantes d'animalPrototype.", "is_correct": false },
+        { "id": "d", "text": "Il crée un nouvel objet vide dont le prototype est explicitement animalPrototype.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Object.create(prototypeParent) crée un objet totalement nouveau et vide de ses propres propriétés directes, mais dont le prototype interne pointe explicitement vers l'objet fourni en argument. Ce nouvel objet peut ainsi accéder à toutes les propriétés et méthodes du prototype fourni, non pas en les copiant, mais en les cherchant dynamiquement à travers la chaîne de prototypes à chaque accès.",
+      "wrong_answer_explanations": {
+        "a": "Aucune copie n'est effectuée ; le nouvel objet reste lié dynamiquement au prototype fourni, sans dupliquer physiquement ses propriétés à la création.",
+        "b": "Object.create() n'a aucun rapport avec la syntaxe des classes ES6 ; c'est un mécanisme plus bas niveau de création d'objets liés par prototype.",
+        "c": "Object.create() ne modifie jamais l'objet fourni en argument ; il se contente de créer un nouvel objet distinct qui s'y réfère comme prototype."
+      },
+      "memory_tip": "Object.create(parent) crée un nouvel objet lié dynamiquement au parent fourni, sans copier physiquement ses propriétés.",
+      "concept_tested": "fonction_object_create"
+    },
+    {
+      "id_temp": "js-prototypes-002",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const animal = {\n  parler() {\n    console.log(\"Un animal fait un bruit\");\n  }\n};\n\nconst chien = Object.create(animal);\nchien.parler();",
+      "choices": [
+        { "id": "a", "text": "Une erreur, car chien ne possède pas sa propre méthode parler.", "is_correct": false },
+        { "id": "b", "text": "Un animal fait un bruit", "is_correct": true },
+        { "id": "c", "text": "undefined", "is_correct": false },
+        { "id": "d", "text": "chien fait un bruit", "is_correct": false }
+      ],
+      "correct_answer_explanation": "chien lui-même ne possède pas de méthode parler directement définie sur lui. Mais grâce à Object.create(animal), son prototype est animal, qui lui possède bien cette méthode. JavaScript recherche automatiquement le long de la chaîne de prototypes jusqu'à trouver parler sur animal, et l'exécute normalement, affichant \"Un animal fait un bruit\".",
+      "wrong_answer_explanations": {
+        "a": "Aucune erreur ne se produit ; JavaScript trouve automatiquement la méthode sur le prototype de chien, sans qu'elle soit directement définie dessus.",
+        "c": "La méthode est bien trouvée et exécutée via la chaîne de prototypes ; le résultat n'est donc jamais undefined.",
+        "d": "Le message affiché est celui défini littéralement dans la méthode parler, \"Un animal fait un bruit\", sans référence dynamique au nom de l'objet appelant."
+      },
+      "memory_tip": "Une méthode absente d'un objet est automatiquement recherchée sur son prototype, puis sur le prototype de ce prototype, etc.",
+      "concept_tested": "recherche_methode_chaine_prototypes"
+    },
+    {
+      "id_temp": "js-prototypes-003",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète la propriété qui permet d'ajouter une méthode partagée par toutes les futures instances créées avec une fonction constructeur classique.",
+      "code_snippet": "function Animal(nom) {\n  this.nom = nom;\n}\nAnimal.___.parler = function () {\n  console.log(`${this.nom} fait un bruit`);\n};",
+      "choices": [
+        { "id": "a", "text": "prototype", "is_correct": true },
+        { "id": "b", "text": "proto", "is_correct": false },
+        { "id": "c", "text": "constructor", "is_correct": false },
+        { "id": "d", "text": "base", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Animal.prototype est un objet automatiquement créé pour toute fonction, destiné à contenir les propriétés et méthodes partagées par toutes les instances créées avec new Animal(...). Ajouter parler sur ce prototype signifie qu'elle sera accessible à chaque instance, sans être dupliquée en mémoire pour chacune, contrairement à une méthode définie directement dans le constructor avec this.parler = function() {...}.",
+      "wrong_answer_explanations": {
+        "b": "proto (sans préfixe) n'est pas la propriété correcte ; __proto__ existe bien mais désigne le prototype effectif d'une instance spécifique, pas la propriété prototype de la fonction constructeur elle-même.",
+        "c": "constructor est une propriété qui pointe généralement vers la fonction constructeur elle-même, pas l'endroit où ajouter des méthodes partagées.",
+        "d": "base n'est pas une propriété reconnue en JavaScript pour cet usage."
+      },
+      "memory_tip": "Fonction.prototype est l'objet partagé par toutes les instances créées avec new Fonction(...), l'endroit idéal pour les méthodes communes.",
+      "concept_tested": "propriete_prototype_fonction_constructeur"
+    },
+    {
+      "id_temp": "js-prototypes-004",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : une classe ES6 (avec le mot-clé class) utilise en réalité le même mécanisme de prototypes en coulisses que les fonctions constructeurs classiques.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Les classes ES6 sont ce qu'on appelle du « sucre syntaxique » : une syntaxe plus lisible et plus proche des langages orientés objet traditionnels, mais qui repose entièrement, en interne, sur le même mécanisme de prototypes que les fonctions constructeurs classiques. Une méthode définie dans une classe est en réalité ajoutée automatiquement au prototype de cette classe, exactement comme si on l'avait fait manuellement avec MaClasse.prototype.maMethode = function() {...}.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait que class est une syntaxe alternative, pas un mécanisme fondamentalement différent ; les prototypes restent le socle technique commun aux deux approches."
+      },
+      "memory_tip": "class est du sucre syntaxique : en interne, tout repose toujours sur le même mécanisme de prototypes que les fonctions constructeurs.",
+      "concept_tested": "classes_es6_reposent_sur_prototypes"
+    },
+    {
+      "id_temp": "js-prototypes-005",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Chaque instance créée avec cette fonction constructeur duplique inutilement la méthode saluer en mémoire. Sur quelle ligne se trouve la cause de ce problème ?",
+      "code_snippet": "1: function Personne(nom) {\n2:   this.nom = nom;\n3:   this.saluer = function () {\n4:     console.log(`Bonjour, je suis ${this.nom}`);\n5:   };\n6: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : la méthode est définie directement sur this, recréée à chaque appel du constructeur, au lieu d'être placée une seule fois sur le prototype.", "is_correct": true },
+        { "id": "d", "text": "Ligne 6", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En définissant saluer directement sur this à l'intérieur du constructeur, une toute nouvelle fonction est créée en mémoire à chaque appel de new Personne(...), même si son code est identique pour toutes les instances. La solution optimale consiste à définir cette méthode une seule fois sur Personne.prototype.saluer = function() {...}, en dehors du constructeur, ce qui la rend partagée par toutes les instances sans duplication inutile.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la fonction constructeur elle-même est correcte.",
+        "b": "this.nom = nom; assigne correctement une propriété propre à chaque instance, ce qui est le comportement attendu et souhaité pour une donnée qui varie réellement d'une instance à l'autre.",
+        "d": "L'accolade fermante du constructeur est correctement placée, ce n'est pas la source du problème de duplication."
+      },
+      "memory_tip": "Les méthodes identiques pour toutes les instances doivent être placées sur le prototype, pas recréées à chaque appel du constructeur avec this.",
+      "concept_tested": "duplication_methode_this_au_lieu_prototype"
+    },
+    {
+      "id_temp": "js-prototypes-006",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque terme lié aux prototypes à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Prototype", "right": "Objet dont un autre objet hérite des propriétés et méthodes" },
+        { "left": "Chaîne de prototypes", "right": "Suite de prototypes consultés successivement lors de la recherche d'une propriété" },
+        { "left": "Object.create()", "right": "Fonction qui crée un nouvel objet en spécifiant explicitement son prototype" },
+        { "left": "Fonction.prototype", "right": "Objet partagé par toutes les instances créées avec new Fonction(...)" }
+      ],
+      "correct_answer_explanation": "Ces quatre notions forment le socle du mécanisme d'héritage prototypal en JavaScript, sur lequel reposent aussi bien les fonctions constructeurs classiques que les classes ES6 modernes. Comprendre ce mécanisme sous-jacent aide à mieux saisir pourquoi les méthodes de classe sont partagées entre instances, contrairement aux propriétés définies avec this dans un constructor ou constructeur classique.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le prototype est l'objet parent ; la chaîne de prototypes est le chemin de recherche complet, potentiellement sur plusieurs niveaux.",
+      "concept_tested": "vocabulaire_prototypes_heritage"
+    },
+    {
+      "id_temp": "js-prototypes-007",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "function Vehicule(roues) {\n  this.roues = roues;\n}\nVehicule.prototype.decrire = function () {\n  return `Ce véhicule a ${this.roues} roues`;\n};\n\nconst voiture = new Vehicule(4);\nconsole.log(voiture.decrire());",
+      "choices": [
+        { "id": "a", "text": "Une erreur, car decrire n'est pas défini dans le constructeur.", "is_correct": false },
+        { "id": "b", "text": "undefined", "is_correct": false },
+        { "id": "c", "text": "Ce véhicule a 4 roues", "is_correct": true },
+        { "id": "d", "text": "Ce véhicule a undefined roues", "is_correct": false }
+      ],
+      "correct_answer_explanation": "new Vehicule(4) crée une instance dont le prototype est automatiquement Vehicule.prototype, celui-là même sur lequel decrire a été définie. Bien que decrire ne soit pas directement présente sur l'instance voiture, JavaScript la trouve via la chaîne de prototypes, et this.roues à l'intérieur de cette méthode fait bien référence à la propriété roues de l'instance qui appelle la méthode (voiture), correctement initialisée à 4 par le constructeur.",
+      "wrong_answer_explanations": {
+        "a": "decrire n'a pas besoin d'être définie dans le constructeur ; elle est trouvée normalement via le prototype de l'instance, sans provoquer d'erreur.",
+        "b": "La méthode s'exécute normalement et renvoie une chaîne de caractères complète, pas undefined.",
+        "d": "this.roues est correctement défini à 4 par le constructeur au moment de la création de l'instance voiture ; ce n'est donc pas undefined."
+      },
+      "memory_tip": "Une méthode définie sur Fonction.prototype est accessible depuis toute instance créée avec new Fonction(...), sans duplication.",
+      "concept_tested": "acces_methode_prototype_depuis_instance"
+    },
+    {
+      "id_temp": "js-prototypes-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets ces lignes dans l'ordre pour créer une fonction constructeur classique avec une méthode partagée sur son prototype.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "function Chat(nom) {" },
+        { "id": "b", "text": "  this.nom = nom;" },
+        { "id": "c", "text": "}" },
+        { "id": "d", "text": "Chat.prototype.miauler = function () {" },
+        { "id": "e", "text": "  console.log(`${this.nom} miaule`);" },
+        { "id": "f", "text": "};" }
+      ],
+      "correct_order": ["a", "b", "c", "d", "e", "f"],
+      "correct_answer_explanation": "On définit d'abord la fonction constructeur, qui assigne les propriétés propres à chaque future instance (comme nom). Une fois le constructeur fermé, on ajoute ensuite les méthodes partagées directement sur sa propriété prototype, en dehors du corps du constructeur. Cette méthode sera ainsi accessible par toute instance créée avec new Chat(...), sans être dupliquée pour chacune d'elles.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Propriétés propres à chaque instance dans le constructeur ; méthodes partagées ajoutées séparément sur Fonction.prototype.",
+      "concept_tested": "construction_constructeur_avec_prototype"
+    },
+    {
+      "id_temp": "js-prototypes-009",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète l'opérateur qui vérifie si un objet possède un prototype précis quelque part dans sa chaîne d'héritage.",
+      "code_snippet": "console.log(voiture ___ Vehicule);",
+      "choices": [
+        { "id": "a", "text": "instanceof", "is_correct": true },
+        { "id": "b", "text": "typeof", "is_correct": false },
+        { "id": "c", "text": "isPrototype", "is_correct": false },
+        { "id": "d", "text": "hasPrototype", "is_correct": false }
+      ],
+      "correct_answer_explanation": "instanceof vérifie si le prototype de la fonction constructeur donnée (ici Vehicule.prototype) se trouve quelque part dans la chaîne de prototypes de l'objet testé (voiture). voiture instanceof Vehicule renvoie true si voiture a bien été créée avec new Vehicule(...), ou hérite d'un objet qui en descend.",
+      "wrong_answer_explanations": {
+        "b": "typeof renvoie une chaîne décrivant le type primitif d'une valeur (comme \"object\" ou \"function\"), sans jamais vérifier une relation d'héritage précise entre un objet et une fonction constructeur.",
+        "c": "isPrototype n'est pas un opérateur ou une méthode reconnue en JavaScript pour cet usage direct.",
+        "d": "hasPrototype n'existe pas non plus comme opérateur ou méthode standard de JavaScript."
+      },
+      "memory_tip": "instanceof vérifie si le prototype d'une fonction se trouve dans la chaîne de prototypes de l'objet testé.",
+      "concept_tested": "operateur_instanceof"
+    },
+    {
+      "id_temp": "js-prototypes-010",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Comment l'héritage entre deux fonctions constructeurs classiques (avant l'existence des classes ES6) était-il généralement mis en place ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "En définissant Enfant.prototype = Object.create(Parent.prototype), pour établir un lien de prototype entre les deux constructeurs.", "is_correct": true },
+        { "id": "b", "text": "En copiant manuellement chaque propriété du parent avec une boucle for, à chaque création d'instance.", "is_correct": false },
+        { "id": "c", "text": "L'héritage entre fonctions constructeurs classiques était techniquement impossible avant les classes ES6.", "is_correct": false },
+        { "id": "d", "text": "En renommant simplement la fonction enfant avec le même nom que la fonction parente.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avant les classes ES6, établir un héritage entre deux fonctions constructeurs nécessitait de définir explicitement Enfant.prototype = Object.create(Parent.prototype);, ce qui crée un nouvel objet prototype pour Enfant dont le prototype est lui-même Parent.prototype, établissant ainsi la chaîne d'héritage. Il fallait aussi généralement appeler Parent.call(this, ...) à l'intérieur du constructeur Enfant pour initialiser correctement les propriétés héritées, l'équivalent manuel de ce que super() fait aujourd'hui automatiquement.",
+      "wrong_answer_explanations": {
+        "b": "Copier manuellement chaque propriété avec une boucle était une technique bien plus lourde et rarement utilisée ; le mécanisme standard reposait sur la chaîne de prototypes, pas sur une duplication physique répétée.",
+        "c": "L'héritage était parfaitement possible avant les classes ES6, via ce mécanisme de prototypes manuel, bien que plus verbeux et moins lisible que la syntaxe class/extends actuelle.",
+        "d": "Renommer une fonction n'établit absolument aucun lien d'héritage entre deux constructeurs ; ce n'est pas du tout le mécanisme utilisé."
+      },
+      "memory_tip": "Avant class/extends, l'héritage se construisait manuellement avec Object.create(Parent.prototype) et un appel explicite à Parent.call(this, ...).",
+      "concept_tested": "heritage_manuel_avant_classes_es6"
+    },
+    {
+      "id_temp": "js-prototypes-011",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce code dans la console ?",
+      "code_snippet": "const objet = {};\nconsole.log(objet.toString());",
+      "choices": [
+        { "id": "a", "text": "Une erreur, car toString() n'est jamais définie sur objet.", "is_correct": false },
+        { "id": "b", "text": "\"{}\"", "is_correct": false },
+        { "id": "c", "text": "undefined", "is_correct": false },
+        { "id": "d", "text": "\"[object Object]\"", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Même si objet ne définit lui-même aucune méthode toString(), tout objet littéral hérite automatiquement d'Object.prototype, situé tout en haut de la chaîne de prototypes par défaut, qui possède une méthode toString() héritée. Cette méthode par défaut renvoie la chaîne \"[object Object]\", un comportement standard que l'on peut personnaliser en redéfinissant sa propre méthode toString() sur un objet précis.",
+      "wrong_answer_explanations": {
+        "a": "objet hérite automatiquement de Object.prototype, qui fournit justement cette méthode par défaut, sans qu'aucune erreur ne se produise.",
+        "b": "toString() ne convertit jamais un objet littéral en la représentation textuelle de ses accolades vides ; sa valeur par défaut reste toujours \"[object Object]\", peu importe le contenu réel de l'objet.",
+        "c": "La méthode existe bien via l'héritage prototypal et renvoie une chaîne de caractères précise, pas undefined."
+      },
+      "memory_tip": "Tout objet littéral hérite automatiquement de Object.prototype, situé au sommet de la chaîne, avec des méthodes par défaut comme toString().",
+      "concept_tested": "heritage_automatique_object_prototype"
+    },
+    {
+      "id_temp": "js-prototypes-012",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que se passe-t-il si on modifie une propriété sur Fonction.prototype après avoir déjà créé plusieurs instances avec new Fonction(...) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les instances déjà créées ne sont jamais affectées ; seules les nouvelles instances futures verront ce changement.", "is_correct": false },
+        { "id": "b", "text": "Toutes les instances existantes, y compris celles déjà créées, voient immédiatement ce changement, car elles consultent dynamiquement le même objet prototype partagé.", "is_correct": true },
+        { "id": "c", "text": "Cette modification provoque systématiquement une erreur en JavaScript.", "is_correct": false },
+        { "id": "d", "text": "Seule la toute première instance créée voit ce changement, pas les suivantes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les instances ne copient jamais le contenu du prototype au moment de leur création ; elles gardent simplement une référence vers ce même objet prototype partagé, consultée dynamiquement à chaque accès à une propriété absente de l'instance elle-même. Si on modifie ou ajoute une propriété sur ce prototype après coup, toutes les instances existantes (et futures) verront immédiatement ce changement, puisqu'elles pointent toutes vers le même objet prototype en mémoire.",
+      "wrong_answer_explanations": {
+        "a": "C'est l'inverse : comme les instances gardent une référence dynamique vers le même prototype partagé, toute modification ultérieure les affecte immédiatement, y compris celles déjà créées.",
+        "c": "Modifier un prototype après coup est une opération parfaitement valide et courante en JavaScript, sans provoquer d'erreur.",
+        "d": "Toutes les instances partagent strictement le même objet prototype ; une modification affecte donc systématiquement toutes les instances existantes, pas seulement la première."
+      },
+      "memory_tip": "Toutes les instances partagent une référence dynamique au même prototype ; le modifier après coup affecte immédiatement toutes les instances existantes.",
+      "concept_tested": "modification_prototype_affecte_instances_existantes"
+    },
+    {
+      "id_temp": "js-prototypes-013",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : la chaîne de prototypes en JavaScript a une longueur illimitée : un objet peut hériter d'un objet, qui hérite lui-même d'un autre, sur plusieurs niveaux successifs.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Rien n'empêche techniquement de créer plusieurs niveaux d'héritage successifs (A hérite de B, qui hérite lui-même de C, etc.), formant une chaîne de prototypes potentiellement longue, jusqu'à atteindre finalement null au sommet, qui marque la fin de la chaîne (l'absence de prototype ultérieur). En pratique, on limite généralement cette profondeur pour des raisons de lisibilité et de performance de recherche, mais aucune limite technique stricte n'est imposée par le langage.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la flexibilité réelle du mécanisme d'héritage prototypal, qui autorise des chaînes de plusieurs niveaux, se terminant toujours par null."
+      },
+      "memory_tip": "La chaîne de prototypes peut compter plusieurs niveaux, se terminant toujours par null, qui marque l'absence de prototype ultérieur.",
+      "concept_tested": "chaine_prototypes_plusieurs_niveaux_null"
+    },
+    {
+      "id_temp": "js-prototypes-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque syntaxe à son équivalent conceptuel entre l'ancien style (fonction constructeur) et le nouveau style (classe ES6).",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "function Animal(nom) { this.nom = nom; }", "right": "constructor(nom) { this.nom = nom; } à l'intérieur d'une classe" },
+        { "left": "Animal.prototype.parler = function() {...}", "right": "parler() {...} défini directement dans le corps de la classe" },
+        { "left": "Enfant.prototype = Object.create(Parent.prototype);", "right": "class Enfant extends Parent {}" },
+        { "left": "Parent.call(this, nom);", "right": "super(nom); à l'intérieur du constructor de la classe enfant" }
+      ],
+      "correct_answer_explanation": "Cette correspondance illustre concrètement que les classes ES6 ne sont qu'une réécriture plus lisible du même mécanisme sous-jacent. Chaque syntaxe moderne (constructor, méthode de classe, extends, super) a un équivalent direct et fonctionnellement identique dans l'ancien style basé sur les fonctions constructeurs et la manipulation explicite des prototypes.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "class, constructor, extends et super sont des raccourcis lisibles pour des manipulations de prototypes qui existaient déjà avant leur introduction.",
+      "concept_tested": "correspondance_ancien_nouveau_style_heritage"
+    },
+    {
+      "id_temp": "js-prototypes-015",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette tentative d'héritage manuel entre deux fonctions constructeurs ne fonctionne pas comme prévu. Sur quelle ligne se trouve le problème principal ?",
+      "code_snippet": "1: function Animal(nom) {\n2:   this.nom = nom;\n3: }\n4: Animal.prototype.parler = function () {\n5:   console.log(`${this.nom} fait un bruit`);\n6: };\n7: function Chien(nom, race) {\n8:   Animal.call(this, nom);\n9:   this.race = race;\n10: }\n11: const rex = new Chien(\"Rex\", \"Labrador\");\n12: rex.parler();",
+      "choices": [
+        { "id": "a", "text": "Ligne 7 : il manque Chien.prototype = Object.create(Animal.prototype); avant de pouvoir utiliser parler() sur une instance de Chien.", "is_correct": true },
+        { "id": "b", "text": "Ligne 8", "is_correct": false },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 11", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Animal.call(this, nom) à la ligne 8 initialise correctement la propriété nom sur l'instance, mais cela n'établit aucun lien de prototype entre Chien et Animal. Sans avoir ajouté Chien.prototype = Object.create(Animal.prototype); après la déclaration de la fonction Chien (et avant d'ajouter d'éventuelles méthodes propres à Chien), les instances de Chien n'héritent jamais des méthodes définies sur Animal.prototype, comme parler(). L'appel rex.parler() à la ligne 12 échoue donc avec une erreur \"rex.parler is not a function\".",
+      "wrong_answer_explanations": {
+        "b": "Animal.call(this, nom); est la bonne technique pour initialiser les propriétés héritées du parent sur l'instance ; ce n'est pas la source du problème d'accès à la méthode.",
+        "c": "La définition de parler() sur Animal.prototype est correcte en elle-même ; le problème est que Chien n'est jamais relié à ce prototype par un lien d'héritage explicite.",
+        "d": "L'appel à new Chien(\"Rex\", \"Labrador\") est syntaxiquement correct ; le problème apparaît seulement à la ligne suivante, lors de la tentative d'appel d'une méthode non héritée."
+      },
+      "memory_tip": "Call() sur le parent initialise les propriétés, mais n'établit jamais de lien de prototype ; il faut l'ajouter séparément avec Object.create().",
+      "concept_tested": "oubli_lien_prototype_heritage_manuel"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Prototype",
+      "short_definition": "Objet dont un autre objet hérite des propriétés et méthodes, via une référence interne.",
+      "concrete_example": "Object.create(animal) crée un objet dont le prototype est animal."
+    },
+    {
+      "term": "Chaîne de prototypes",
+      "short_definition": "Suite de prototypes consultés successivement par JavaScript lors de la recherche d'une propriété absente d'un objet.",
+      "concrete_example": "Si chien n'a pas de méthode parler, JavaScript la cherche sur son prototype, puis sur celui de ce prototype."
+    },
+    {
+      "term": "Object.create()",
+      "short_definition": "Fonction qui crée un nouvel objet en spécifiant explicitement son prototype.",
+      "concrete_example": "const chien = Object.create(animal); relie chien au prototype animal."
+    },
+    {
+      "term": "Fonction.prototype",
+      "short_definition": "Objet automatiquement créé pour chaque fonction, contenant les propriétés partagées par toutes les instances créées avec new.",
+      "concrete_example": "Animal.prototype.parler = function() {...}; ajoute une méthode partagée par toutes les instances d'Animal."
+    },
+    {
+      "term": "instanceof",
+      "short_definition": "Opérateur qui vérifie si le prototype d'une fonction constructeur se trouve dans la chaîne de prototypes d'un objet.",
+      "concrete_example": "voiture instanceof Vehicule renvoie true si voiture a été créée avec new Vehicule(...)."
+    },
+    {
+      "term": "Sucre syntaxique",
+      "short_definition": "Syntaxe plus lisible qui repose entièrement sur un mécanisme déjà existant, sans en changer le fonctionnement interne.",
+      "concrete_example": "Les classes ES6 sont du sucre syntaxique pour le mécanisme de prototypes déjà présent en JavaScript."
+    },
+    {
+      "term": "Object.prototype",
+      "short_definition": "Prototype situé au sommet de la chaîne par défaut, dont hérite tout objet littéral, fournissant des méthodes de base.",
+      "concrete_example": "toString() sur un objet littéral vide provient de cet héritage automatique depuis Object.prototype."
+    }
+  ]
+}

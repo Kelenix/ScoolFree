@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "debutant",
+  "module": "Node.js — Créer un serveur HTTP basique et des routes",
+  "lesson": {
+    "title": "Construire un premier serveur avec le module http",
+    "duration_estimate_minutes": 6,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Node.js fournit un module natif nommé 'http', permettant de créer un serveur capable de recevoir des requêtes et d'y répondre, sans avoir besoin d'installer aucune bibliothèque externe."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "La fonction http.createServer() prend en paramètre une fonction appelée à chaque requête reçue, avec deux objets : req (la requête entrante) et res (la réponse à construire et à renvoyer)."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un serveur doit explicitement écouter sur un port précis, via la méthode listen(), pour commencer à accepter des connexions entrantes sur ce port."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Créer un serveur HTTP ressemble à ouvrir un guichet dans un bureau : tant que personne ne s'installe au guichet (listen), aucune demande ne peut être traitée, même si le bureau existe physiquement."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "serveur-http-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que fait la fonction http.createServer() en Node.js ?",
+      "code_snippet": "const http = require(\"http\");\nconst serveur = http.createServer((req, res) => {\n  res.end(\"Bonjour\");\n});",
+      "choices": [
+        { "id": "a", "text": "Elle crée un objet serveur, associé à une fonction qui sera exécutée à chaque requête entrante reçue.", "is_correct": true },
+        { "id": "b", "text": "Elle démarre immédiatement le serveur et le rend accessible sur Internet sans configuration supplémentaire.", "is_correct": false },
+        { "id": "c", "text": "Elle installe automatiquement le module http depuis npm.", "is_correct": false },
+        { "id": "d", "text": "Elle crée une nouvelle base de données vide prête à recevoir des données.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "http.createServer() crée un objet serveur et lui associe la fonction fournie en paramètre, qui sera exécutée automatiquement à chaque requête reçue une fois le serveur démarré. Cette fonction reçoit deux objets essentiels : req, représentant la requête entrante (méthode, URL, en-têtes), et res, permettant de construire et d'envoyer la réponse. Créer le serveur avec createServer() ne le fait pas encore écouter les connexions : cela nécessite un appel explicite à listen(), vu dans une question suivante.",
+      "wrong_answer_explanations": {
+        "b": "createServer() prépare seulement l'objet serveur et sa logique de traitement ; il ne commence à écouter des connexions qu'après un appel explicite à la méthode listen() sur cet objet.",
+        "c": "Le module http est un module natif fourni directement avec Node.js ; il n'a besoin d'aucune installation via npm, contrairement aux bibliothèques externes.",
+        "d": "http.createServer() concerne exclusivement la création d'un serveur capable de traiter des requêtes réseau ; il n'a aucun rapport avec la création d'une base de données."
+      },
+      "memory_tip": "http.createServer() prépare le serveur et sa logique de traitement, mais listen() est nécessaire pour qu'il commence réellement à écouter.",
+      "concept_tested": "fonction_http_createserver"
+    },
+    {
+      "id_temp": "serveur-http-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : un serveur Node.js créé avec http.createServer() doit appeler la méthode listen() sur un port précis avant de pouvoir accepter des connexions entrantes.",
+      "code_snippet": "serveur.listen(3000, () => {\n  console.log(\"Serveur démarré sur le port 3000\");\n});",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Sans un appel explicite à listen(port), le serveur créé par http.createServer() reste inactif et n'accepte aucune connexion réseau. listen(3000) indique au serveur de commencer à écouter les connexions entrantes précisément sur le port 3000, rendant l'application accessible via une URL comme http://localhost:3000.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une étape indispensable de la mise en route d'un serveur Node.js : sans listen(), le serveur reste défini mais totalement inactif, incapable de recevoir la moindre requête."
+      },
+      "memory_tip": "listen(port) est l'étape indispensable qui active réellement l'écoute des connexions entrantes sur un serveur Node.js.",
+      "concept_tested": "necessite_listen_port"
+    },
+    {
+      "id_temp": "serveur-http-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la méthode de l'objet res permettant d'envoyer et de terminer une réponse HTTP.",
+      "code_snippet": "res.___(\"Bonjour depuis le serveur\");",
+      "choices": [
+        { "id": "a", "text": "end", "is_correct": true },
+        { "id": "b", "text": "start", "is_correct": false },
+        { "id": "c", "text": "require", "is_correct": false },
+        { "id": "d", "text": "listen", "is_correct": false }
+      ],
+      "correct_answer_explanation": "res.end() envoie le contenu fourni en argument comme corps de la réponse HTTP, puis signale que la réponse est terminée, indiquant au client qu'aucune donnée supplémentaire ne sera envoyée pour cette requête précise. Sans appel à res.end() (ou une méthode équivalente qui le déclenche), la requête du client resterait en attente indéfiniment, sans jamais recevoir de réponse complète.",
+      "wrong_answer_explanations": {
+        "b": "'start' n'est pas une méthode standard de l'objet res en Node.js pour envoyer une réponse.",
+        "c": "'require' est une fonction globale de Node.js servant à importer des modules, sans rapport avec l'envoi d'une réponse HTTP.",
+        "d": "'listen' est une méthode de l'objet serveur lui-même, utilisée pour démarrer l'écoute des connexions sur un port, pas pour terminer une réponse individuelle."
+      },
+      "memory_tip": "res.end() envoie le contenu fourni et termine la réponse HTTP pour la requête en cours.",
+      "concept_tested": "methode_res_end"
+    },
+    {
+      "id_temp": "serveur-http-004",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Une fois ce serveur démarré et une requête envoyée vers http://localhost:3000/, que recevra le client dans le corps de la réponse ?",
+      "code_snippet": "const http = require(\"http\");\n\nconst serveur = http.createServer((req, res) => {\n  res.end(\"Bienvenue sur l'API\");\n});\n\nserveur.listen(3000);",
+      "choices": [
+        { "id": "a", "text": "Une erreur, car aucune route spécifique n'est définie pour l'URL '/'.", "is_correct": false },
+        { "id": "b", "text": "\"Bienvenue sur l'API\", car la fonction fournie à createServer() est appelée pour toute requête entrante, quelle que soit son URL.", "is_correct": true },
+        { "id": "c", "text": "Rien du tout, car le serveur ne peut répondre qu'à des requêtes POST, jamais GET.", "is_correct": false },
+        { "id": "d", "text": "Le code source complet du fichier serveur, affiché tel quel dans le navigateur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction fournie à http.createServer() est appelée pour absolument toute requête reçue par le serveur, quelle que soit l'URL ou la méthode HTTP utilisée, tant qu'aucune logique de routage n'est explicitement ajoutée pour distinguer les différentes URLs. Ici, cette fonction appelle systématiquement res.end(\"Bienvenue sur l'API\"), donc n'importe quelle requête vers ce serveur (y compris vers '/') recevra ce même message en réponse.",
+      "wrong_answer_explanations": {
+        "a": "Sans logique de routage explicite dans le code, ce serveur ne fait aucune distinction entre différentes URLs ; il répond systématiquement de la même façon, sans jamais renvoyer d'erreur pour une URL non gérée spécifiquement.",
+        "c": "Ce serveur répond de la même façon à n'importe quelle méthode HTTP (GET, POST, ou autre), car aucune vérification de la méthode n'est effectuée dans le code fourni.",
+        "d": "Un serveur Node.js n'expose jamais automatiquement son propre code source aux clients ; il ne renvoie que ce que la logique de la fonction de traitement décide explicitement d'envoyer via res.end() ou une méthode équivalente."
+      },
+      "memory_tip": "Sans logique de routage explicite, un serveur http.createServer() répond de façon identique à toute requête, peu importe son URL ou sa méthode.",
+      "concept_tested": "comportement_serveur_sans_routage"
+    },
+    {
+      "id_temp": "serveur-http-005",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque élément du module http de Node.js à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "req", "right": "Objet représentant la requête entrante (méthode, URL, en-têtes)" },
+        { "left": "res", "right": "Objet permettant de construire et d'envoyer la réponse au client" },
+        { "left": "createServer()", "right": "Crée un serveur associé à une fonction de traitement des requêtes" },
+        { "left": "listen(port)", "right": "Démarre l'écoute des connexions entrantes sur le port précisé" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments forment les briques de base de tout serveur HTTP créé avec le module natif http de Node.js. req et res sont fournis automatiquement à chaque requête, représentant respectivement ce qui arrive et ce qui doit être renvoyé. createServer() prépare la logique de traitement, et listen(port) active réellement le serveur pour qu'il commence à recevoir des connexions sur ce port précis.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "req arrive, res part, createServer() prépare, listen() démarre réellement l'écoute.",
+      "concept_tested": "elements_base_module_http"
+    },
+    {
+      "id_temp": "serveur-http-006",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Comment un serveur Node.js utilisant uniquement le module http natif peut-il distinguer deux requêtes vers des URLs différentes, comme /accueil et /contact ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Cela est techniquement impossible sans installer une bibliothèque externe comme Express.", "is_correct": false },
+        { "id": "b", "text": "Node.js crée automatiquement un fichier séparé pour chaque URL possible, sans intervention du développeur.", "is_correct": false },
+        { "id": "c", "text": "En renommant le port d'écoute selon l'URL demandée par le client.", "is_correct": false },
+        { "id": "d", "text": "En consultant la propriété req.url dans la fonction de traitement, et en adaptant la réponse selon sa valeur (par exemple avec une condition if).", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'objet req, fourni à la fonction de traitement, possède une propriété url contenant le chemin demandé par le client (comme '/accueil' ou '/contact'). En consultant cette valeur avec une condition (comme if (req.url === '/accueil') { ... } else if (req.url === '/contact') { ... }), on peut adapter la réponse renvoyée selon l'URL précise demandée, construisant ainsi un système de routage minimal, même sans bibliothèque externe comme Express (qui simplifie cette logique, comme vu dans un module ultérieur).",
+      "wrong_answer_explanations": {
+        "a": "Il est tout à fait possible de router des requêtes avec le seul module http natif, en consultant manuellement req.url ; des bibliothèques comme Express simplifient cette tâche mais ne sont pas strictement indispensables pour y parvenir.",
+        "b": "Node.js ne crée jamais automatiquement de fichiers pour chaque URL ; toute la logique de distinction entre différentes URLs doit être écrite explicitement par le développeur dans le code du serveur.",
+        "c": "Le port d'écoute reste fixe pour l'ensemble du serveur ; ce n'est pas lui qui varie selon l'URL demandée, mais bien la logique interne de traitement de la requête."
+      },
+      "memory_tip": "req.url contient le chemin demandé, permettant de router manuellement les requêtes même sans bibliothèque externe.",
+      "concept_tested": "routage_manuel_via_req_url"
+    },
+    {
+      "id_temp": "serveur-http-007",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Ce serveur ne répond jamais à aucune requête, le client reste bloqué en attente indéfiniment. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: const http = require(\"http\");\n2:\n3: const serveur = http.createServer((req, res) => {\n4:   if (req.url === \"/accueil\") {\n5:     console.log(\"Route accueil demandée\");\n6:   }\n7: });\n8:\n9: serveur.listen(3000);",
+      "choices": [
+        { "id": "a", "text": "Ligne 9", "is_correct": false },
+        { "id": "b", "text": "Ligne 4 : la condition if est syntaxiquement correcte, ce n'est pas la source du problème.", "is_correct": false },
+        { "id": "c", "text": "Lignes 4 à 6 : la fonction de traitement ne contient aucun appel à res.end() (ni res.write() suivi de res.end()), donc la réponse HTTP n'est jamais réellement terminée et envoyée au client.", "is_correct": true },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction de traitement affiche bien un message dans la console avec console.log(), mais n'appelle jamais res.end() (ni aucune autre méthode qui terminerait la réponse HTTP). Sans cet appel, la réponse HTTP n'est jamais considérée comme complète, et le client reste en attente indéfiniment, pensant que le serveur n'a pas encore fini de traiter sa requête. Il faudrait ajouter un appel à res.end() (avec ou sans contenu) pour que la réponse soit effectivement envoyée.",
+      "wrong_answer_explanations": {
+        "a": "serveur.listen(3000) démarre correctement l'écoute du serveur sur le port 3000, sans erreur.",
+        "b": "La condition if (req.url === \"/accueil\") est syntaxiquement valide ; le problème n'est pas dans cette comparaison, mais dans l'absence d'un appel terminant la réponse.",
+        "d": "L'import du module http avec require(\"http\") est syntaxiquement correct et nécessaire au bon fonctionnement du reste du script."
+      },
+      "memory_tip": "Sans appel à res.end(), une réponse HTTP n'est jamais considérée comme terminée, et le client reste bloqué en attente.",
+      "concept_tested": "oubli_res_end_reponse_bloquee"
+    },
+    {
+      "id_temp": "serveur-http-008",
+      "format": "drag_drop",
+      "difficulty": "facile",
+      "question_text": "Remets dans l'ordre les étapes de création d'un serveur HTTP minimal avec le module natif de Node.js.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Importer le module http avec require(\"http\")." },
+        { "id": "b", "text": "Créer le serveur avec http.createServer(), en fournissant une fonction de traitement des requêtes." },
+        { "id": "c", "text": "Dans cette fonction, appeler res.end() pour envoyer une réponse au client." },
+        { "id": "d", "text": "Appeler serveur.listen(port) pour démarrer l'écoute des connexions entrantes." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Créer un serveur HTTP minimal avec Node.js suit cette progression logique : on importe d'abord le module http natif, on crée ensuite le serveur en lui fournissant une fonction qui sera appelée à chaque requête, on définit dans cette fonction la logique de réponse en terminant systématiquement par un appel à res.end(), puis on démarre enfin l'écoute réelle des connexions avec listen(port). Omettre l'une de ces étapes (comme res.end() ou listen()) empêcherait le serveur de fonctionner correctement.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Importer http, créer le serveur, définir la réponse avec res.end(), puis démarrer l'écoute avec listen().",
+      "concept_tested": "etapes_creation_serveur_http_minimal"
+    },
+    {
+      "id_temp": "serveur-http-009",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : sans logique de routage explicite dans le code, un serveur Node.js basé sur http.createServer() exécute automatiquement une fonction différente selon l'URL demandée par le client.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Sans code explicite pour distinguer les URLs (comme des conditions sur req.url), le serveur exécute toujours la même et unique fonction de traitement fournie à createServer(), quelle que soit l'URL demandée par le client. C'est au développeur d'écrire lui-même la logique de routage, en inspectant req.url et req.method, pour faire varier le comportement du serveur selon la requête reçue.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse attribuerait à tort à Node.js un routage automatique par URL, alors que cette logique doit toujours être écrite explicitement par le développeur avec le module http natif."
+      },
+      "memory_tip": "Le module http natif n'effectue aucun routage automatique ; toute distinction entre URLs doit être codée explicitement.",
+      "concept_tested": "absence_routage_automatique_http_natif"
+    },
+    {
+      "id_temp": "serveur-http-010",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la propriété de l'objet req permettant de connaître la méthode HTTP utilisée par le client (GET, POST, etc.).",
+      "code_snippet": "if (req.___ === \"POST\") {\n  // traiter une création\n}",
+      "choices": [
+        { "id": "a", "text": "url", "is_correct": false },
+        { "id": "b", "text": "method", "is_correct": true },
+        { "id": "c", "text": "headers", "is_correct": false },
+        { "id": "d", "text": "body", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La propriété req.method contient la méthode HTTP utilisée par le client pour cette requête, comme 'GET', 'POST', 'PUT', ou 'DELETE'. Combinée à req.url, elle permet de construire une logique de routage complète, distinguant à la fois l'URL demandée et l'action souhaitée par le client (par exemple, différencier GET /produits de POST /produits, bien que les deux ciblent la même URL).",
+      "wrong_answer_explanations": {
+        "a": "req.url contient le chemin demandé par le client (comme '/produits'), pas la méthode HTTP utilisée pour cette requête.",
+        "c": "req.headers contient les en-têtes de la requête (comme Content-Type ou Authorization), pas directement la méthode HTTP elle-même.",
+        "d": "Le corps de la requête (body) n'est pas directement accessible via une simple propriété comme req.body avec le module http natif seul ; il nécessite un traitement supplémentaire pour être lu et interprété, indépendant de la méthode HTTP utilisée."
+      },
+      "memory_tip": "req.method contient la méthode HTTP utilisée (GET, POST, etc.) ; req.url contient le chemin demandé.",
+      "concept_tested": "propriete_req_method"
+    },
+    {
+      "id_temp": "serveur-http-011",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi est-il important de définir un code de statut HTTP explicite (via res.statusCode ou res.writeHead()) avant d'envoyer une réponse, plutôt que de toujours laisser la valeur par défaut ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Sans code de statut explicite, le serveur refuse systématiquement d'envoyer la moindre réponse.", "is_correct": false },
+        { "id": "b", "text": "Le code de statut détermine automatiquement le format des données renvoyées (JSON, HTML, ou texte brut).", "is_correct": false },
+        { "id": "c", "text": "Préciser un code de statut adapté (comme 404 pour une ressource introuvable, ou 201 pour une création) permet au client de comprendre précisément le résultat réel de sa requête, plutôt que de toujours recevoir un code 200 par défaut, même en cas d'erreur.", "is_correct": true },
+        { "id": "d", "text": "Modifier le code de statut est obligatoire pour que res.end() fonctionne correctement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans précision explicite, un serveur Node.js renvoie par défaut le code de statut 200 (OK), même dans des cas où la requête a en réalité échoué (comme une ressource introuvable ou une donnée invalide). En définissant explicitement le code de statut approprié à chaque situation (comme 404 pour une ressource manquante, 201 pour une création réussie, ou 400 pour une requête invalide), le client (et les outils de débogage réseau) peuvent comprendre immédiatement et précisément le résultat réel de la requête, sans avoir à analyser le contenu de la réponse pour le deviner.",
+      "wrong_answer_explanations": {
+        "a": "Le serveur envoie toujours une réponse, même sans définition explicite du code de statut ; dans ce cas, la valeur par défaut (200) est simplement utilisée, sans empêcher l'envoi de la réponse.",
+        "b": "Le code de statut HTTP et le format des données renvoyées (JSON, HTML, texte) sont deux aspects distincts d'une réponse ; le format est généralement précisé séparément via l'en-tête Content-Type.",
+        "d": "res.end() fonctionne indépendamment du code de statut défini ; il enverra la réponse avec le code de statut courant, qu'il ait été explicitement modifié ou qu'il conserve sa valeur par défaut de 200."
+      },
+      "memory_tip": "Un code de statut explicite et adapté informe précisément le client du résultat réel de sa requête, plutôt que de toujours renvoyer 200 par défaut.",
+      "concept_tested": "importance_code_statut_explicite"
+    },
+    {
+      "id_temp": "serveur-http-012",
+      "format": "spot_output",
+      "difficulty": "facile",
+      "question_text": "Avec ce serveur, que reçoit un client envoyant une requête GET vers /contact ?",
+      "code_snippet": "const serveur = http.createServer((req, res) => {\n  if (req.url === \"/accueil\") {\n    res.end(\"Page d'accueil\");\n  } else if (req.url === \"/contact\") {\n    res.end(\"Page de contact\");\n  } else {\n    res.statusCode = 404;\n    res.end(\"Page introuvable\");\n  }\n});",
+      "choices": [
+        { "id": "a", "text": "\"Page d'accueil\", car c'est la première condition testée dans le code.", "is_correct": false },
+        { "id": "b", "text": "\"Page introuvable\" avec un code de statut 404, car aucune route ne correspond exactement à /contact.", "is_correct": false },
+        { "id": "c", "text": "\"Page de contact\", car req.url correspond exactement à la valeur testée dans la deuxième condition.", "is_correct": true },
+        { "id": "d", "text": "Une erreur de syntaxe, car un serveur ne peut contenir qu'une seule condition if dans sa fonction de traitement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La requête vers /contact ne correspond pas à la première condition (req.url === \"/accueil\"), mais correspond exactement à la seconde (req.url === \"/contact\"), qui appelle donc res.end(\"Page de contact\"). La branche else, qui renverrait 404, n'est atteinte que si aucune des conditions précédentes ne correspond, ce qui n'est pas le cas ici puisque /contact est explicitement géré par la deuxième condition.",
+      "wrong_answer_explanations": {
+        "a": "La première condition ne correspond qu'à req.url === \"/accueil\" ; puisque l'URL demandée est /contact, cette condition est fausse et le code de cette branche n'est pas exécuté.",
+        "b": "La branche 404 n'est exécutée que si aucune des conditions précédentes ne correspond ; ici, la condition sur /contact correspond exactement, donc cette branche n'est jamais atteinte.",
+        "d": "Une fonction de traitement peut contenir autant de conditions if / else if que nécessaire pour router différentes URLs ; ce n'est absolument pas une limitation syntaxique de Node.js."
+      },
+      "memory_tip": "Une chaîne de if / else if ne traite que la première condition qui correspond exactement, en ignorant les suivantes.",
+      "concept_tested": "routage_conditionnel_if_else_if"
+    },
+    {
+      "id_temp": "serveur-http-013",
+      "format": "bug_hunting",
+      "difficulty": "facile",
+      "question_text": "Ce serveur renvoie toujours 'Page introuvable', même pour une requête vers /accueil qui devrait fonctionner. Sur quelle ligne se trouve l'erreur ?",
+      "code_snippet": "1: const serveur = http.createServer((req, res) => {\n2:   if (req.url === \"/Accueil\") {\n3:     res.end(\"Page d'accueil\");\n4:   } else {\n5:     res.statusCode = 404;\n6:     res.end(\"Page introuvable\");\n7:   }\n8: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 5", "is_correct": false },
+        { "id": "b", "text": "Ligne 6", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 2 : la comparaison utilise \"/Accueil\" avec une majuscule, alors que le client envoie très probablement \"/accueil\" en minuscules, une comparaison de chaînes sensible à la casse qui échoue donc systématiquement.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La comparaison de chaînes de caractères en JavaScript (comme req.url === \"/Accueil\") est sensible à la casse : \"/Accueil\" et \"/accueil\" sont considérées comme deux valeurs différentes. Si le client envoie une requête vers \"/accueil\" (en minuscules, la convention la plus courante pour les URLs), cette condition échoue systématiquement, et le serveur exécute toujours la branche else, renvoyant 'Page introuvable' avec un code 404, même si l'intention était bien de gérer cette route.",
+      "wrong_answer_explanations": {
+        "a": "La ligne 5 définit correctement le code de statut 404 pour la branche par défaut ; elle n'est pas la source du problème, mais la conséquence de la condition qui échoue toujours à la ligne 2.",
+        "b": "res.end(\"Page introuvable\") est syntaxiquement correct pour cette branche ; le problème est que cette branche est exécutée à tort, pas que son contenu soit incorrect.",
+        "c": "res.end(\"Page d'accueil\") serait exécuté correctement si la condition de la ligne 2 réussissait un jour ; le code de cette ligne elle-même n'est pas fautif."
+      },
+      "memory_tip": "Les comparaisons de chaînes de caractères en JavaScript sont sensibles à la casse ; une majuscule inattendue peut faire échouer silencieusement une condition de routage.",
+      "concept_tested": "erreur_sensibilite_casse_comparaison_url"
+    },
+    {
+      "id_temp": "serveur-http-014",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque propriété ou méthode de l'objet res à sa fonction.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "res.statusCode", "right": "Définit le code de statut HTTP de la réponse" },
+        { "left": "res.setHeader()", "right": "Définit un en-tête HTTP de la réponse, comme le Content-Type" },
+        { "left": "res.write()", "right": "Envoie une partie du corps de la réponse, sans terminer celle-ci" },
+        { "left": "res.end()", "right": "Termine la réponse, en envoyant éventuellement un dernier contenu" }
+      ],
+      "correct_answer_explanation": "Ces éléments permettent de construire une réponse HTTP complète et précise avec le module http natif de Node.js. res.statusCode définit le code numérique du résultat. res.setHeader() ajoute des métadonnées à la réponse, comme le type de contenu renvoyé. res.write() peut être appelé plusieurs fois pour envoyer progressivement le corps de la réponse. Et res.end() termine définitivement la réponse, signalant au client qu'aucune donnée supplémentaire ne suivra.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "statusCode définit le résultat, setHeader ajoute des métadonnées, write envoie du contenu progressif, end termine la réponse.",
+      "concept_tested": "elements_construction_reponse_http"
+    },
+    {
+      "id_temp": "serveur-http-015",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi des frameworks comme Express (abordés dans un module ultérieur) sont-ils souvent préférés au module http natif seul pour construire une API avec de nombreuses routes ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le module http natif ne permet techniquement de définir qu'une seule route par serveur.", "is_correct": false },
+        { "id": "b", "text": "Express simplifie considérablement la définition des routes et la gestion des requêtes, évitant d'écrire manuellement de longues chaînes de conditions if / else if pour chaque URL et méthode possible.", "is_correct": true },
+        { "id": "c", "text": "Express remplace complètement le besoin d'utiliser Node.js pour faire fonctionner un serveur.", "is_correct": false },
+        { "id": "d", "text": "Le module http natif ne peut fonctionner qu'avec des données au format XML, jamais au format JSON.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec le module http natif seul, chaque route (combinaison d'une URL et d'une méthode) doit être gérée manuellement via des conditions if / else if sur req.url et req.method, ce qui devient rapidement long et difficile à maintenir dès qu'une API compte de nombreuses routes. Express (et des frameworks similaires) fournit une syntaxe dédiée et concise pour déclarer des routes (comme app.get('/produits', ...)), gérant automatiquement la correspondance entre l'URL demandée, la méthode HTTP, et la fonction à exécuter, ce qui rend le code plus lisible et plus facile à faire évoluer.",
+      "wrong_answer_explanations": {
+        "a": "Le module http natif permet de gérer autant de routes que nécessaire, via des conditions successives sur req.url ; la limitation n'est pas le nombre de routes possibles, mais la lisibilité et la maintenabilité du code à mesure que leur nombre augmente.",
+        "c": "Express est lui-même construit par-dessus Node.js et son module http ; il ne remplace jamais Node.js, il simplifie seulement l'écriture de la logique de routage et de traitement des requêtes.",
+        "d": "Ni le module http natif ni Express ne sont limités à un format de données précis ; ils peuvent tous deux manipuler du JSON, du texte brut, du XML, ou tout autre format selon les besoins de l'application."
+      },
+      "memory_tip": "Express simplifie la définition de nombreuses routes, évitant de longues chaînes de conditions manuelles sur req.url et req.method.",
+      "concept_tested": "raison_preference_framework_vs_http_natif"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "http.createServer()",
+      "short_definition": "Fonction du module natif http créant un serveur associé à une fonction de traitement des requêtes.",
+      "concrete_example": "const serveur = http.createServer((req, res) => { res.end(\"Bonjour\"); });"
+    },
+    {
+      "term": "req",
+      "short_definition": "Objet représentant la requête entrante reçue par le serveur (méthode, URL, en-têtes).",
+      "concrete_example": "req.url contient le chemin demandé, comme '/produits'."
+    },
+    {
+      "term": "res",
+      "short_definition": "Objet permettant de construire et d'envoyer la réponse HTTP au client.",
+      "concrete_example": "res.end(\"Bonjour\"); envoie ce texte comme corps de la réponse."
+    },
+    {
+      "term": "listen(port)",
+      "short_definition": "Méthode démarrant l'écoute des connexions entrantes du serveur sur un port précis.",
+      "concrete_example": "serveur.listen(3000); rend le serveur accessible sur http://localhost:3000."
+    },
+    {
+      "term": "Routage",
+      "short_definition": "Logique associant une URL et une méthode HTTP précises à un traitement spécifique.",
+      "concrete_example": "if (req.url === '/contact') { ... } est une forme minimale de routage manuel."
+    }
+  ]
+}

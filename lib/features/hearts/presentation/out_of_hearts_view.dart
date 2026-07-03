@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_x.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/app_message_dialog.dart';
 import '../../../shared/widgets/mascot.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../ads/ad_service.dart';
@@ -37,9 +38,8 @@ class _OutOfHeartsViewState extends ConsumerState<OutOfHeartsView> {
       // la question en cours — surtout ne pas quitter l'écran.
       ref.read(heartsControllerProvider.notifier).refill();
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).commonError)),
-      );
+      showAppMessageDialog(context,
+          message: AppLocalizations.of(context).commonError);
     }
   }
 

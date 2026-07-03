@@ -5,11 +5,14 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_x.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/app_message_dialog.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../../shared/widgets/scool_text_field.dart';
 import '../application/auth_controller.dart';
 import '../application/auth_error.dart';
+import 'auth_header.dart';
 import 'auth_validators.dart';
+import 'google_auth_section.dart';
 
 /// Écran de connexion par email + mot de passe.
 class SignInScreen extends ConsumerStatefulWidget {
@@ -49,16 +52,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     // est gérée par le redirect du routeur sur changement de session).
     ref.listen(authControllerProvider, (prev, next) {
       if (next is AsyncError) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(content: Text(authErrorMessage(next.error))),
-          );
+        showAppMessageDialog(context, message: authErrorMessage(next.error));
       }
     });
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.appName)),
+      appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: AppSpacing.screenPadding,
@@ -68,8 +67,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const SizedBox(height: AppSpacing.lg),
-                  Text(l10n.authSignInTitle, style: context.text.headlineMedium),
+                  const SizedBox(height: AppSpacing.md),
+                  const AuthHeader(),
+                  const SizedBox(height: AppSpacing.xl),
+                  Text(l10n.authSignInTitle,
+                      textAlign: TextAlign.center,
+                      style: context.text.headlineMedium),
                   const SizedBox(height: AppSpacing.xl),
                   ScoolTextField(
                     label: l10n.authEmailLabel,
@@ -103,6 +106,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                     isLoading: state.isLoading,
                     onPressed: state.isLoading ? null : _submit,
                   ),
+                  const GoogleAuthSection(),
                   const SizedBox(height: AppSpacing.lg),
                   TextButton(
                     onPressed: () => context.pushNamed('signUp'),

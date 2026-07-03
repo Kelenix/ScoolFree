@@ -44,4 +44,14 @@ class Env {
       String.fromEnvironment('REVENUECAT_API_KEY');
 
   static bool get hasRevenueCat => revenueCatApiKey.isNotEmpty;
+
+  /// Client ID OAuth **« Application Web »** du projet Google Cloud (public,
+  /// `xxxx.apps.googleusercontent.com`). Requis par Google Sign-In natif pour
+  /// obtenir un `idToken` que Supabase sait valider (`serverClientId`).
+  /// Vide → le bouton Google est masqué (le client Android, lui, est identifié
+  /// par package + SHA-1, rien à embarquer).
+  static const String googleWebClientId =
+      String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+
+  static bool get hasGoogleSignIn => googleWebClientId.isNotEmpty;
 }

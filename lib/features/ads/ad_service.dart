@@ -9,13 +9,13 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 /// pub **récompensée** (récupération de vies). Jamais pendant un quiz/leçon,
 /// jamais de bannière. Aucune pub en Premium (géré par l'appelant).
 ///
-/// ⚠️ IDs de **TEST** Google (fonctionnels sans compte). À remplacer par tes ID
-/// AdMob réels avant publication (voir docs/manual-tasks.md), y compris l'App ID
-/// dans AndroidManifest.xml / Info.plist.
+/// Android : ID AdMob **réels** (app ScoolFree, App ID dans AndroidManifest.xml).
+/// iOS : encore les ID de **TEST** Google — à remplacer quand l'app AdMob iOS
+/// existera (voir docs/manual-tasks.md).
 class AdService {
-  static const _androidInterstitial = 'ca-app-pub-3940256099942544/1033173712';
+  static const _androidInterstitial = 'ca-app-pub-5539890153845047/5333024209';
   static const _iosInterstitial = 'ca-app-pub-3940256099942544/4411468910';
-  static const _androidRewarded = 'ca-app-pub-3940256099942544/5224354917';
+  static const _androidRewarded = 'ca-app-pub-5539890153845047/4019942530';
   static const _iosRewarded = 'ca-app-pub-3940256099942544/1712485313';
 
   bool _initialized = false;

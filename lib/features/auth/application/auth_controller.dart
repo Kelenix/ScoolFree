@@ -38,6 +38,11 @@ class AuthController extends AsyncNotifier<void> {
     );
   }
 
+  Future<void> signInWithGoogle() async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(_repo.signInWithGoogle);
+  }
+
   Future<void> sendPasswordReset(String email) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() => _repo.sendPasswordReset(email.trim()));

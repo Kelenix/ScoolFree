@@ -4,11 +4,15 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_spacing.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/app_message_dialog.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../../shared/widgets/scool_text_field.dart';
 import '../application/auth_controller.dart';
 import '../application/auth_error.dart';
+import '../data/auth_repository.dart';
+import 'auth_header.dart';
 import 'auth_validators.dart';
+import 'google_auth_section.dart';
 
 /// Écran d'inscription par email + mot de passe (+ prénom).
 class SignUpScreen extends ConsumerStatefulWidget {
@@ -40,6 +44,18 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           password: _password.text,
           displayName: _name.text,
         );
+    if (!mounted) return;
+    // Inscription acceptée mais sans session → Supabase exige la confirmation
+    // de l'email (réglage serveur). Sans ce message, « rien ne se passe ».
+    final succeeded = ref.read(authControllerProvider) is AsyncData;
+    if (succeeded &&
+        ref.read(authRepositoryProvider).currentSession == null) {
+      showAppMessageDialog(
+        context,
+        message: AppLocalizations.of(context).authConfirmEmailPrompt,
+        isError: false,
+      );
+    }
   }
 
   @override
@@ -50,11 +66,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
     ref.listen(authControllerProvider, (prev, next) {
       if (next is AsyncError) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(content: Text(authErrorMessage(next.error))),
-          );
+        showAppMessageDialog(context, message: authErrorMessage(next.error));
       }
     });
 
@@ -69,7 +81,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.sm),
+                  const AuthHeader(),
+                  const SizedBox(height: AppSpacing.xl),
                   ScoolTextField(
                     label: l10n.authNameLabel,
                     controller: _name,
@@ -102,6 +116,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     isLoading: state.isLoading,
                     onPressed: state.isLoading ? null : _submit,
                   ),
+                  const GoogleAuthSection(),
                   const SizedBox(height: AppSpacing.lg),
                   TextButton(
                     onPressed: () => context.pop(),

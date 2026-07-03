@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_x.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/app_message_dialog.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../../shared/widgets/scool_text_field.dart';
 import '../application/auth_controller.dart';
@@ -45,16 +46,13 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     final state = ref.watch(authControllerProvider);
 
     // Message générique en cas de succès (anti-énumération d'emails) ; erreur sinon.
-    ref.listen(authControllerProvider, (prev, next) {
+    ref.listen(authControllerProvider, (prev, next) async {
       if (next is AsyncData && prev is AsyncLoading) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(l10n.authResetSent)));
-        if (context.canPop()) context.pop();
+        await showAppMessageDialog(context,
+            message: l10n.authResetSent, isError: false);
+        if (context.mounted && context.canPop()) context.pop();
       } else if (next is AsyncError) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(authErrorMessage(next.error))));
+        showAppMessageDialog(context, message: authErrorMessage(next.error));
       }
     });
 

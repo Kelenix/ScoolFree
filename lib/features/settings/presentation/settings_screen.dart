@@ -1,3 +1,6 @@
+import 'dart:async' show unawaited;
+
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +13,7 @@ import '../../../core/theme/theme_x.dart';
 import '../../../features/content/presentation/parcours_screen.dart' show levelLabel;
 import '../../../features/hearts/application/hearts_controller.dart';
 import '../../../features/notifications/notification_service.dart';
+import '../../../features/onboarding/data/profile_repository.dart';
 import '../../../features/premium/application/premium_controller.dart';
 import '../../../features/progress/application/progress_controller.dart';
 import '../../../features/review/application/spaced_repetition_controller.dart';
@@ -64,13 +68,15 @@ class SettingsScreen extends ConsumerWidget {
                 label: l10n.settingsReferral,
                 onTap: () => context.pushNamed('referral'),
               ),
-              SwitchListTile(
-                secondary: const Icon(Icons.science_rounded),
-                title: Text(l10n.settingsSimulatePremium),
-                value: ref.watch(premiumProvider),
-                onChanged: (v) =>
-                    ref.read(premiumProvider.notifier).setActive(v),
-              ),
+              // Simulation Premium : outil de dev uniquement, absent en production.
+              if (kDebugMode)
+                SwitchListTile(
+                  secondary: const Icon(Icons.science_rounded),
+                  title: Text(l10n.settingsSimulatePremium),
+                  value: ref.watch(premiumProvider),
+                  onChanged: (v) =>
+                      ref.read(premiumProvider.notifier).setActive(v),
+                ),
             ]),
             _Section(title: l10n.settingsSectionLearning, children: [
               _Tile(
@@ -202,8 +208,11 @@ class SettingsScreen extends ConsumerWidget {
         ],
       ),
     );
-    if (name != null) {
+    if (name != null && name.trim().isNotEmpty) {
       ref.read(progressControllerProvider.notifier).setDisplayName(name);
+      // Propagé au compte : sinon le nom du compte (relu à chaque connexion)
+      // écraserait la modification à la prochaine session.
+      unawaited(ref.read(profileRepositoryProvider).updateDisplayName(name));
     }
   }
 

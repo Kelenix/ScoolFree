@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -8,30 +6,14 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/floating_code_symbols.dart';
 import '../../../shared/widgets/mascot.dart';
 
 /// Toute première impression de l'app (avant l'onboarding) : plein écran de
 /// marque, mascotte animée, symboles de code flottants, punchline et gros CTA.
 /// Objectif : donner envie d'aller plus loin (référence : landing Duolingo).
-class LandingScreen extends StatefulWidget {
+class LandingScreen extends StatelessWidget {
   const LandingScreen({super.key});
-
-  @override
-  State<LandingScreen> createState() => _LandingScreenState();
-}
-
-class _LandingScreenState extends State<LandingScreen>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 6),
-  )..repeat();
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +40,7 @@ class _LandingScreenState extends State<LandingScreen>
           child: Stack(
             children: [
               // Symboles de code flottants en arrière-plan (dérive lente).
-              ..._buildFloatingSymbols(),
+              const Positioned.fill(child: FloatingCodeSymbols()),
               SafeArea(
                 child: Padding(
                   padding: AppSpacing.screenPadding,
@@ -120,48 +102,6 @@ class _LandingScreenState extends State<LandingScreen>
     );
   }
 
-  /// Nuage de langages et symboles de code qui dérivent doucement en fond.
-  List<Widget> _buildFloatingSymbols() {
-    const symbols = [
-      '</>', '<html>', 'CSS', 'JS', '{ }', 'SQL',
-      'Python', '=>', 'Git', '#', 'if()', 'API',
-      '&&', 'PHP', '★', 'Linux', ';', '<div>',
-    ];
-    final widgets = <Widget>[];
-    for (var i = 0; i < symbols.length; i++) {
-      // Position pseudo-aléatoire stable par index (alternance gauche/droite).
-      final ax = math.sin(i * 2.3 + 0.7) * 0.95;
-      final ay = -0.98 + (i / symbols.length) * 1.9;
-      final phase = i * 0.8;
-      widgets.add(
-        AnimatedBuilder(
-          animation: _controller,
-          builder: (context, child) {
-            final t = _controller.value * 2 * math.pi + phase;
-            return Align(
-              alignment: Alignment(
-                ax + math.sin(t) * 0.04,
-                ay + math.cos(t * 0.7) * 0.03,
-              ),
-              child: Transform.rotate(
-                angle: math.sin(t * 0.5) * 0.15,
-                child: child,
-              ),
-            );
-          },
-          child: Text(
-            symbols[i],
-            style: GoogleFonts.robotoMono(
-              fontSize: 16 + (i % 4) * 6,
-              fontWeight: FontWeight.w700,
-              color: Colors.white.withValues(alpha: 0.20),
-            ),
-          ),
-        ),
-      );
-    }
-    return widgets;
-  }
 }
 
 /// Bouton blanc « 3D » (ombre pleine, s'enfonce à l'appui) sur fond de marque.

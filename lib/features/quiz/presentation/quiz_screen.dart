@@ -19,6 +19,7 @@ import '../../../features/premium/application/premium_controller.dart';
 import '../../../features/progress/application/progress_controller.dart';
 import '../../../features/review/application/spaced_repetition_controller.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/app_message_dialog.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../../shared/widgets/scool_progress_bar.dart';
 import '../data/quiz_repository.dart';
@@ -149,9 +150,8 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     } catch (e) {
       setState(() => _checking = false);
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context).commonError)),
-        );
+        showAppMessageDialog(context,
+            message: AppLocalizations.of(context).commonError);
       }
     }
   }

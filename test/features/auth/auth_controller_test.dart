@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class _FakeAuthRepository implements AuthRepository {
   bool shouldThrow = false;
   int signInCalls = 0;
+  int googleSignInCalls = 0;
   int signOutCalls = 0;
 
   @override
@@ -33,6 +34,12 @@ class _FakeAuthRepository implements AuthRepository {
     String? displayName,
   }) async {
     if (shouldThrow) throw const AuthException('user_already_exists');
+  }
+
+  @override
+  Future<void> signInWithGoogle() async {
+    googleSignInCalls++;
+    if (shouldThrow) throw const AuthException('google failure');
   }
 
   @override
@@ -71,6 +78,21 @@ void main() {
     await container
         .read(authControllerProvider.notifier)
         .signIn(email: 'a@b.co', password: 'bad');
+
+    expect(container.read(authControllerProvider), isA<AsyncError<void>>());
+  });
+
+  test('signInWithGoogle réussi → état AsyncData, repo appelé', () async {
+    await container.read(authControllerProvider.notifier).signInWithGoogle();
+
+    expect(fake.googleSignInCalls, 1);
+    expect(container.read(authControllerProvider), isA<AsyncData<void>>());
+  });
+
+  test('signInWithGoogle en échec → état AsyncError', () async {
+    fake.shouldThrow = true;
+
+    await container.read(authControllerProvider.notifier).signInWithGoogle();
 
     expect(container.read(authControllerProvider), isA<AsyncError<void>>());
   });

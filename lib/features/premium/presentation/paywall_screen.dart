@@ -1,25 +1,80 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_x.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_illustration.dart';
+import '../../../shared/widgets/app_message_dialog.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../../shared/widgets/scool_card.dart';
 import '../application/premium_controller.dart';
 import '../data/purchase_service.dart';
 
-/// Écran d'abonnement (paywall). En dev, « S'abonner » active un Premium simulé ;
-/// l'achat réel passera par RevenueCat (Inc-18).
-class PaywallScreen extends ConsumerWidget {
+/// Plans d'abonnement proposés.
+enum _Plan { monthly, annual }
+
+/// Offres RevenueCat (vide si non configuré). Chargées une fois par ouverture.
+final _offeringsProvider = FutureProvider.autoDispose<List<Package>>((ref) {
+  return ref.read(purchaseServiceProvider).offerings();
+});
+
+/// Écran d'abonnement (paywall). Choix mensuel/annuel ; prix réels **localisés**
+/// via RevenueCat quand il est configuré (sinon aperçu dev). L'achat réel passe
+/// par RevenueCat ; la simulation n'existe qu'en build debug.
+class PaywallScreen extends ConsumerStatefulWidget {
   const PaywallScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PaywallScreen> createState() => _PaywallScreenState();
+}
+
+class _PaywallScreenState extends ConsumerState<PaywallScreen> {
+  _Plan _selected = _Plan.annual; // meilleure offre par défaut
+  bool _busy = false;
+
+  Package? _packageFor(_Plan plan, List<Package> packages) {
+    final wanted =
+        plan == _Plan.annual ? PackageType.annual : PackageType.monthly;
+    for (final p in packages) {
+      if (p.packageType == wanted) return p;
+    }
+    return null;
+  }
+
+  Future<void> _subscribe(List<Package> packages) async {
+    final service = ref.read(purchaseServiceProvider);
+    final l10n = AppLocalizations.of(context);
+
+    if (service.isConfigured) {
+      final package = _packageFor(_selected, packages);
+      if (package == null) {
+        await showAppMessageDialog(context, message: l10n.commonError);
+        return;
+      }
+      setState(() => _busy = true);
+      await service.purchase(package); // le listener met à jour le Premium
+      if (mounted) setState(() => _busy = false);
+    } else if (kDebugMode) {
+      // Aperçu développeur uniquement (jamais en production).
+      ref.read(premiumProvider.notifier).setActive(true);
+    } else {
+      await showAppMessageDialog(
+        context,
+        message: l10n.paywallComingSoon,
+        isError: false,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isPremium = ref.watch(premiumProvider);
+    final packages = ref.watch(_offeringsProvider).value ?? const [];
     const gold = AppColors.xpGold;
 
     final benefits = [
@@ -89,16 +144,25 @@ class PaywallScreen extends ConsumerWidget {
                   Expanded(
                     child: _PlanCard(
                       title: l10n.paywallMonthly,
-                      price: l10n.paywallMonthlyPrice,
+                      price: _packageFor(_Plan.monthly, packages)
+                              ?.storeProduct
+                              .priceString ??
+                          l10n.paywallMonthlyPrice,
+                      selected: _selected == _Plan.monthly,
+                      onTap: () => setState(() => _selected = _Plan.monthly),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: _PlanCard(
                       title: l10n.paywallAnnual,
-                      price: l10n.paywallAnnualPrice,
+                      price: _packageFor(_Plan.annual, packages)
+                              ?.storeProduct
+                              .priceString ??
+                          l10n.paywallAnnualPrice,
                       hint: l10n.paywallAnnualHint,
-                      highlighted: true,
+                      selected: _selected == _Plan.annual,
+                      onTap: () => setState(() => _selected = _Plan.annual),
                     ),
                   ),
                 ],
@@ -108,7 +172,8 @@ class PaywallScreen extends ConsumerWidget {
                 label: l10n.paywallSubscribe,
                 icon: Icons.workspace_premium_rounded,
                 color: gold,
-                onPressed: () => _subscribe(ref),
+                isLoading: _busy,
+                onPressed: _busy ? null : () => _subscribe(packages),
               ),
             ],
             const SizedBox(height: AppSpacing.lg),
@@ -120,11 +185,15 @@ class PaywallScreen extends ConsumerWidget {
                   child: Text(l10n.paywallManage),
                 ),
               ),
-            const SizedBox(height: AppSpacing.md),
-            Text(l10n.paywallDevNote,
-                textAlign: TextAlign.center,
-                style: context.text.bodySmall
-                    ?.copyWith(color: context.scool.textMuted)),
+            // Note « aperçu simulé » uniquement en dev.
+            if (kDebugMode && !ref.read(purchaseServiceProvider).isConfigured)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.md),
+                child: Text(l10n.paywallDevNote,
+                    textAlign: TextAlign.center,
+                    style: context.text.bodySmall
+                        ?.copyWith(color: context.scool.textMuted)),
+              ),
           ],
         ),
       ),
@@ -132,59 +201,71 @@ class PaywallScreen extends ConsumerWidget {
   }
 }
 
-/// Achat : RevenueCat si configuré (achat réel), sinon abonnement simulé (dev).
-Future<void> _subscribe(WidgetRef ref) async {
-  final service = ref.read(purchaseServiceProvider);
-  if (service.isConfigured) {
-    final packages = await service.offerings();
-    if (packages.isNotEmpty) {
-      await service.purchase(packages.first); // le listener met à jour le Premium
-    }
-  } else {
-    ref.read(premiumProvider.notifier).setActive(true);
-  }
-}
-
 class _PlanCard extends StatelessWidget {
   const _PlanCard({
     required this.title,
     required this.price,
+    required this.selected,
+    required this.onTap,
     this.hint,
-    this.highlighted = false,
   });
 
   final String title;
   final String price;
+  final bool selected;
+  final VoidCallback onTap;
   final String? hint;
-  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
-    final color = highlighted ? AppColors.xpGold : context.scool.border;
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: highlighted
-            ? AppColors.xpGold.withValues(alpha: 0.10)
-            : context.theme.cardTheme.color,
-        borderRadius: AppRadius.card,
-        border: Border.all(color: color, width: 2),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title,
-              style: context.text.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w800)),
-          const SizedBox(height: AppSpacing.xs),
-          Text(price, style: context.text.bodyMedium),
-          if (hint != null) ...[
-            const SizedBox(height: 2),
-            Text(hint!,
-                style: context.text.bodySmall
-                    ?.copyWith(color: AppColors.xpGold, fontWeight: FontWeight.w700)),
+    final accent = AppColors.xpGold;
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        padding: const EdgeInsets.all(AppSpacing.md),
+        decoration: BoxDecoration(
+          color: selected
+              ? accent.withValues(alpha: 0.14)
+              : context.theme.cardTheme.color,
+          borderRadius: AppRadius.card,
+          border: Border.all(
+            color: selected ? accent : context.scool.border,
+            width: selected ? 2.5 : 1.5,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  selected
+                      ? Icons.radio_button_checked_rounded
+                      : Icons.radio_button_unchecked_rounded,
+                  color: selected ? accent : context.scool.textMuted,
+                  size: 20,
+                ),
+                const SizedBox(width: AppSpacing.xs),
+                Expanded(
+                  child: Text(title,
+                      style: context.text.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w800)),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(price,
+                style: context.text.bodyMedium
+                    ?.copyWith(fontWeight: FontWeight.w700)),
+            if (hint != null) ...[
+              const SizedBox(height: 2),
+              Text(hint!,
+                  style: context.text.bodySmall
+                      ?.copyWith(color: accent, fontWeight: FontWeight.w700)),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

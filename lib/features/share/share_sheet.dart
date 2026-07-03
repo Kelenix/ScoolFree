@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/theme_x.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/app_message_dialog.dart';
 import '../../shared/widgets/primary_button.dart';
 import 'share_card.dart';
 
@@ -59,9 +60,8 @@ class _ShareSheetState extends State<_ShareSheet> {
       if (mounted) Navigator.of(context).pop();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context).commonError)),
-        );
+        showAppMessageDialog(context,
+            message: AppLocalizations.of(context).commonError);
       }
     } finally {
       if (mounted) setState(() => _sharing = false);

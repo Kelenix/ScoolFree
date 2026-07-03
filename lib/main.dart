@@ -31,13 +31,15 @@ Future<void> main() async {
   ));
 
 
+  // Initialisation Supabase : locale et rapide (restaure la session du
+  // Keystore). Les vérifications RÉSEAU de session sont faites plus tard,
+  // pendant l'écran d'ouverture animé (voir validateStartupSession), pour ne
+  // pas figer l'écran de lancement natif au démarrage.
   if (Env.hasSupabaseConfig) {
     await Supabase.initialize(
       url: Env.supabaseUrl,
       // La clé publique (« anon »/« publishable ») est protégée par les RLS ;
       // elle peut figurer dans le binaire. Jamais la clé service_role ici.
-      // sociali delle permizioni e delle modifiche da aportare a tutti i moduli da 
-      // rispettare, d'ora in puoi, si puo solo dare la conferma che questo è un evento regolabile
       publishableKey: Env.supabaseAnonKey,
       // Tokens de session stockés dans le Keychain/Keystore (jamais en clair).
       authOptions: FlutterAuthClientOptions(
@@ -45,22 +47,6 @@ Future<void> main() async {
         pkceAsyncStorage: SecureGotrueAsyncStorage(),
       ),
     );
-
-    // DEV : tentative de session anonyme (bonus, pour lire le vrai contenu).
-    // Best-effort : si « Anonymous sign-ins » est désactivé côté Supabase, on
-    // entre quand même dans l'app grâce au bypass du garde (Env.devSkipAuth).
-    final auth = Supabase.instance.client.auth;
-    if (Env.devSkipAuth && auth.currentSession == null) {
-      try {
-        await auth.signInAnonymously();
-      } catch (e) {
-        debugPrint(
-          'ScoolFree (dev) : session anonyme indisponible ($e). Entrée dans '
-          'l\'app sans session ; active « Anonymous sign-ins » dans Supabase '
-          'pour charger le vrai contenu.',
-        );
-      }
-    }
   } else {
     debugPrint(
       'ScoolFree: configuration Supabase absente — démarrage en mode design '

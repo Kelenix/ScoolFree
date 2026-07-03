@@ -110,6 +110,82 @@
 
 ## Journal de session (résumé court, le plus récent en haut)
 
+- 2026-07-03 (s) — **Lot UI (demande user)** : (1) écrans **sign-in/sign-up** — en-tête
+  de marque partagé `AuthHeader` (logo+nom), titre centré, AppBar allégée, comble le vide.
+  (2) **Tous les SnackBar → `showAppMessageDialog` centré** (8 sites : parcours, catalogue,
+  quiz, referral ×2, out_of_hearts, share ; verrou parcours inclus). (3) **Simulation
+  Premium gated `kDebugMode`** : toggle Paramètres masqué + démo paywall désactivée en
+  release ; en release sans RevenueCat → dialogue « bientôt disponible ». (4) **Paywall
+  refondu** : cartes mensuel/annuel **réellement sélectionnables** (radio, défaut annuel),
+  prix **localisés RevenueCat** (`storeProduct.priceString`) quand configuré, sinon libellé
+  neutre. **Prix FCFA codés en dur retirés** des ARB (RevenueCat gère la devise par région).
+  ⚠️ User teste en release → premium non testable sans RevenueCat (ou build debug). 69 tests.
+
+- 2026-07-03 (r) — **Symboles de code sur le splash + build release** (demande user) :
+  extraction du nuage de symboles de l'atterrissage en widget partagé
+  `FloatingCodeSymbols` (landing devient StatelessWidget, zéro duplication), posé sur
+  le splash en fondu (opacité 0.16). **Premier build `--release` réussi** (69,1 Mo APK,
+  signature debug en repli) et installé sur appareil — perfs réelles pour les tests
+  visuels. ⚠️ APK 69 Mo > cible 60 Mo : à optimiser via appbundle/split ABI avant store.
+  69 tests verts.
+
+- 2026-07-03 (q) — **Phase visuelle** : icône de lanceur **plein cadre style Duolingo**
+  (fond adaptatif = robot zoomé, premier plan transparent, legacy 150 % ; cache lanceur →
+  désinstallation/réinstallation via adb, validé par user). **Splash natif** vert #58CC02
+  + robot (flutter_native_splash, config android_12) remplace le fond noir. **Écran
+  d'ouverture animé** `/splash` (logo easeOutBack → nom → entrée, 1,85 s, route initiale,
+  garde inchangé via sortie `/home`). Smoke test adapté (traverse le splash). APK installé
+  sur appareil. 69 tests verts.
+
+- 2026-07-03 (p) — **Audit « email déjà utilisé » (user)** : prouvé par REST que le refus
+  vient du serveur (signup doublon → HTTP 422 `user_already_exists` de Supabase) ; l'app
+  n'a AUCUN cache local d'emails (signUp/signIn/reset = appels directs GoTrue). Schéma
+  vérifié : `public.users → auth.users on delete cascade`, aucune FK bloquante. Conclusion :
+  la suppression du user a été faite au mauvais endroit (Table Editor `public.users`) —
+  la bonne suppression = Authentication → Users (ou SQL `delete from auth.users`).
+  Comptes de test `diagnostic.scoolfree+test1/2/3` à purger. Aucun changement de code.
+
+- 2026-07-03 (o) — **Validation serveur des sessions restaurées** (user : compte
+  « supprimé » qui se connecte encore). Au démarrage, `auth.getUser()` (timeout 6 s)
+  vérifie la session locale ; 401/403/404 → purge (`signOut local`). Hors-ligne :
+  session conservée (packs hors-ligne). Rappel expliqué au user : la connexion se
+  vérifie dans **auth.users** (Authentication → Users), supprimer la ligne
+  `public.users` au Table Editor ne supprime pas le compte. 69 tests verts.
+
+- 2026-07-03 (n) — **Nom de profil = compte, définitivement** (user : « toujours Lionel »).
+  Cause : nom local (SharedPreferences) partagé entre comptes, l'ancienne synchro ne
+  l'écrasait que s'il valait « Apprenant ». Désormais le nom du compte (metadata
+  full_name/name, repli partie locale de l'email) **écrase toujours** le nom local à
+  chaque session (comptes anonymes exclus) ; l'édition dans Paramètres est **propagée au
+  compte** (`ProfileRepository.updateDisplayName` : auth metadata + `public.users`).
+  Note : « Lionel » venait de la 1re inscription du user (compte djouakalionel4 créé
+  avant désactivation de la confirmation email, pas un défaut codé en dur). 69 tests verts.
+
+- 2026-07-03 (m) — **Audit auth (demande user)**. Backend vérifié SAIN par test REST :
+  signup → session immédiate + profil `public.users` créé avec bon display_name (trigger
+  + RLS OK ; users de test `diagnostic.scoolfree+test1/2@gmail.com` à supprimer).
+  Google KO car **Client ID web invalide** (moitié copiée, sans préfixe numérique —
+  vérifié contre l'endpoint OAuth Google). Correctifs app : **nom du compte synchronisé**
+  vers le profil local à chaque session (app.dart, si nom local = défaut « Apprenant ») ;
+  **dialogue centré** `showAppMessageDialog` remplace les SnackBar (sign-in/up, reset,
+  onboarding) ; constante `ProgressState.defaultDisplayName`. 69 tests verts.
+
+- 2026-07-03 (l) — **Build Gradle machine RÉSOLU** (l'app s'installe sur appareil CRT NX1).
+  Correctif spinner infini fin d'onboarding (run sans dart-defines → client Supabase non
+  initialisé plantait `finish()`) : `NoopProfileRepository` sans config + try/catch +
+  snackbar dans `_finishAndGo`. **Icône de lanceur générée** (flutter_launcher_icons,
+  `assets/logo.png`, adaptative fond #58CC02, foreground 62 % zone sûre). Commentaire
+  parasite retiré de main.dart. ⚠️ Rappel user : toujours lancer avec
+  `--dart-define-from-file=env/dev.json`. 69 tests verts.
+
+- 2026-07-03 (k) — **Branchement config plateformes** (demande user) : ID **AdMob réels**
+  Android (interstitiel + récompensé + App ID manifest), label Android « ScoolFree »,
+  **Google Sign-In implémenté** (google_sign_in v7 natif → `signInWithIdToken`, bouton
+  « Continuer avec Google » sur sign-in/sign-up, masqué sans `GOOGLE_WEB_CLIENT_ID`,
+  annulation silencieuse, signOut Google au signOut), config signature Gradle release
+  (key.properties, repli debug). `env/dev.json` : `DEV_SKIP_AUTH=false` + placeholder
+  `GOOGLE_WEB_CLIENT_ID` (user doit coller le Client ID web). ⚠️ Clé RevenueCat reçue =
+  **secrète (sk_)**, refusée : à régénérer + fournir la clé publique `goog_`. 69 tests verts.
 - 2026-07-03 (j) — Correctifs écran « Plus de vies » (demande user) : pub récompensée ne quitte plus le quiz (refill → la question réapparaît via le watch des cœurs), « Continuer » remplacé par **« Passer en illimité »** (paywall) + « Quitter » discret, mascotte sad → variante `sad1.svg` (le fichier sad.svg contenait 2 robots). Rappel : recharge basée horodatage persistant (marche app fermée). 67 tests verts.
 - 2026-07-03 (i) — Flux d'entrée (demande user) : « J'ai déjà un compte » retiré de l'atterrissage (CTA seul) et déplacé sur la **dernière page d'onboarding** (sous « Commencer mon parcours ») → enregistre l'onboarding puis `/sign-in`. En prod, l'accès complet exige la connexion après l'onboarding (garde déjà en place). 67 tests verts.
 - 2026-07-03 (h) — Correctif navigation retour (app se fermait) : landing→onboarding et landing→connexion passent de `go()` à `push()` (historique conservé), flèche retour de l'onboarding active à l'étape 1 (pop vers landing), `PopScope` sur la coquille d'onglets (retour depuis un onglet ≠ Accueil → bascule Accueil au lieu de fermer). 67 tests verts.

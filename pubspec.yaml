@@ -49,6 +49,7 @@ dependencies:
   flutter_local_notifications: ^22.0.1
   timezone: ^0.11.1
   google_mobile_ads: ^9.0.0
+  google_sign_in: ^7.2.0
   share_plus: ^13.2.0
   purchases_flutter: ^10.4.0
   path_provider: ^2.1.6
@@ -68,6 +69,30 @@ dev_dependencies:
   build_runner: ^2.15.0
   freezed: ^3.2.5
   json_serializable: ^6.14.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.6
+
+# Écran de lancement natif (avant le chargement de Flutter) : fond vert de
+# marque + robot. Régénérer après changement : dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#58CC02"
+  image: "assets/splash/splash_robot.png"
+  android_12:
+    color: "#58CC02"
+    image: "assets/splash/android12_robot.png"
+  ios: false
+  web: false
+
+# Icône de lanceur (assets/logo.png = mascotte robot).
+# Régénérer après changement d'image : dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: false
+  # Style « Duolingo » : le visage du robot remplit toute la tuile (rogné aux
+  # bords). Le fond adaptatif porte l'image ; le premier plan est transparent.
+  image_path: "assets/icon/legacy_icon.png"
+  adaptive_icon_background: "assets/icon/adaptive_bg.png"
+  adaptive_icon_foreground: "assets/icon/adaptive_fg_transparent.png"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -86,6 +111,7 @@ flutter:
   # Assets graphiques : mascotte (SVG Recraft), illustrations (unDraw),
   # animations (LottieFiles), icônes complémentaires.
   assets:
+    - assets/logo.png
     - assets/mascot/
     - assets/illustrations/
     - assets/lottie/

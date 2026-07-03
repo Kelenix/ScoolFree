@@ -1,3 +1,4 @@
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Traduit une erreur d'authentification en message court et clair (FR).
@@ -5,6 +6,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// On ne divulgue jamais si un email existe (anti-énumération) : les erreurs de
 /// connexion restent génériques.
 String authErrorMessage(Object error) {
+  if (error is GoogleSignInException) {
+    return 'Connexion Google impossible. Réessaie ou utilise ton email.';
+  }
   if (error is AuthException) {
     final code = error.code;
     final message = error.message.toLowerCase();

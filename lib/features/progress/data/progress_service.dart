@@ -87,7 +87,8 @@ class ProgressService {
       goalMinutes: goalMinutes,
       lastModuleId: _prefs.getString(_kModuleId),
       lastModuleTitle: _prefs.getString(_kModuleTitle),
-      displayName: _prefs.getString(_kName) ?? 'Apprenant',
+      displayName:
+          _prefs.getString(_kName) ?? ProgressState.defaultDisplayName,
       quizzesCompleted: _prefs.getInt(_kQuizzes) ?? 0,
       perfectQuizzes: _prefs.getInt(_kPerfect) ?? 0,
       totalCorrect: _prefs.getInt(_kCorrect) ?? 0,
@@ -195,7 +196,11 @@ class ProgressService {
   }
 
   ProgressState setDisplayName(String name, {required int goalMinutes}) {
-    _prefs.setString(_kName, name.trim().isEmpty ? 'Apprenant' : name.trim());
+    _prefs.setString(
+        _kName,
+        name.trim().isEmpty
+            ? ProgressState.defaultDisplayName
+            : name.trim());
     return load(goalMinutes: goalMinutes);
   }
 }

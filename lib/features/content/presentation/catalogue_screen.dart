@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_x.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/app_message_dialog.dart';
 import '../../../shared/widgets/scool_card.dart';
 import '../../offline/data/offline_pack_service.dart';
 import '../../premium/application/premium_controller.dart';
@@ -27,10 +28,9 @@ class _CatalogueScreenState extends ConsumerState<CatalogueScreen> {
     final l10n = AppLocalizations.of(context);
     // Téléchargement hors-ligne = fonctionnalité Premium (INTAKE 6.2).
     if (!ref.read(premiumProvider)) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.offlinePremium)));
-      context.pushNamed('premium');
+      await showAppMessageDialog(context,
+          message: l10n.offlinePremium, isError: false);
+      if (mounted) context.pushNamed('premium');
       return;
     }
     final packs = ref.read(downloadedPacksProvider.notifier);
@@ -43,17 +43,14 @@ class _CatalogueScreenState extends ConsumerState<CatalogueScreen> {
       await packs.download(slug);
       final size = await ref.read(offlinePackServiceProvider).sizeOf(slug);
       if (mounted && size != null) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(
-              content: Text(l10n.offlineDone(
-                  '${(size / (1024 * 1024)).toStringAsFixed(1)} Mo'))));
+        await showAppMessageDialog(context,
+            message: l10n.offlineDone(
+                '${(size / (1024 * 1024)).toStringAsFixed(1)} Mo'),
+            isError: false);
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(l10n.commonError)));
+        await showAppMessageDialog(context, message: l10n.commonError);
       }
     } finally {
       if (mounted) setState(() => _downloading.remove(slug));

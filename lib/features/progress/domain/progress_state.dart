@@ -29,6 +29,9 @@ class QuizRecord {
 }
 
 class ProgressState {
+  /// Nom par défaut tant que l'utilisateur (ou son compte) n'en a pas fourni.
+  static const defaultDisplayName = 'Apprenant';
+
   const ProgressState({
     required this.totalXp,
     required this.streak,
@@ -36,7 +39,7 @@ class ProgressState {
     required this.goalMinutes,
     this.lastModuleId,
     this.lastModuleTitle,
-    this.displayName = 'Apprenant',
+    this.displayName = defaultDisplayName,
     this.quizzesCompleted = 0,
     this.perfectQuizzes = 0,
     this.totalCorrect = 0,

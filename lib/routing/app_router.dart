@@ -28,6 +28,7 @@ import '../features/referral/presentation/referral_screen.dart';
 import '../features/review/application/spaced_repetition_controller.dart';
 import '../features/settings/presentation/legal_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
+import '../features/splash/presentation/splash_screen.dart';
 import 'scaffold_with_nav.dart';
 
 const _authLocations = {'/sign-in', '/sign-up', '/forgot-password'};
@@ -53,10 +54,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
-    initialLocation: '/home',
+    initialLocation: '/splash',
     refreshListenable: refresh,
     redirect: (BuildContext context, GoRouterState state) {
       final loc = state.matchedLocation;
+      // L'écran d'ouverture animé joue toujours ; il quitte vers /home et le
+      // garde ci-dessous choisit alors la vraie destination.
+      if (loc == '/splash') return null;
       // Ancienne racine ou lien inconnu vers '/' → accueil.
       if (loc == '/') return '/home';
       final goingToAuth = _authLocations.contains(loc);
@@ -81,6 +85,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
+      // --- Écran d'ouverture animé ---
+      GoRoute(
+        path: '/splash',
+        name: 'splash',
+        builder: (context, state) => const SplashScreen(),
+      ),
       // --- Écrans hors coquille (plein écran) : auth & onboarding ---
       GoRoute(
         path: '/sign-in',

@@ -11,6 +11,7 @@ import '../../../features/premium/application/premium_controller.dart';
 import '../../../features/progress/application/progress_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_illustration.dart';
+import '../../../shared/widgets/app_message_dialog.dart';
 import '../../../shared/widgets/mascot.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../application/content_providers.dart';
@@ -406,11 +407,8 @@ class _PathNode extends StatelessWidget {
                   context.pushNamed('premium');
                 } else if (status == NodeStatus.upcoming) {
                   // Progression séquentielle : terminer le module précédent.
-                  ScaffoldMessenger.of(context)
-                    ..hideCurrentSnackBar()
-                    ..showSnackBar(SnackBar(
-                        content: Text(AppLocalizations.of(context)
-                            .parcoursNodeLocked)));
+                  showAppMessageDialog(context,
+                      message: AppLocalizations.of(context).parcoursNodeLocked);
                 } else {
                   showModuleStartSheet(context, module);
                 }

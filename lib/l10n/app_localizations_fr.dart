@@ -114,6 +114,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authForgotPassword => 'Mot de passe oublié ?';
 
   @override
+  String get authContinueWithGoogle => 'Continuer avec Google';
+
+  @override
+  String get authConfirmEmailPrompt =>
+      'Compte créé ! Confirme ton email via le lien reçu, puis connecte-toi.';
+
+  @override
+  String get authOrSeparator => 'ou';
+
+  @override
   String get authNoAccount => 'Pas encore de compte ? Inscris-toi';
 
   @override
@@ -609,10 +619,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get paywallAnnual => 'Annuel';
 
   @override
-  String get paywallMonthlyPrice => '1 500 FCFA / mois';
+  String get paywallMonthlyPrice => 'Prix mensuel';
 
   @override
-  String get paywallAnnualPrice => '12 000 FCFA / an';
+  String get paywallAnnualPrice => 'Prix annuel';
+
+  @override
+  String get paywallComingSoon =>
+      'Les abonnements arrivent très bientôt. Merci de ta patience !';
 
   @override
   String get paywallAnnualHint => '2 mois offerts';

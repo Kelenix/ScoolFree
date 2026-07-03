@@ -7,6 +7,7 @@ import '../../../core/theme/theme_x.dart';
 import '../../../features/content/domain/professions_catalog.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_illustration.dart';
+import '../../../shared/widgets/app_message_dialog.dart';
 import '../../../shared/widgets/mascot.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../../shared/widgets/scool_progress_bar.dart';
@@ -48,11 +49,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   Future<void> _next() async {
     if (_page == _recommendStep) {
-      setState(() => _finishing = true);
-      await ref.read(onboardingControllerProvider.notifier).finish();
       // En prod (sans bypass dev), la garde redirige vers la connexion :
       // l'accès complet à l'app exige un compte.
-      if (mounted) context.go('/home');
+      await _finishAndGo('/home');
       return;
     }
     _controller.nextPage(
@@ -63,10 +62,24 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   /// « J'ai déjà un compte » (dernière page) : enregistre l'onboarding puis
   /// va directement à la connexion.
-  Future<void> _finishToSignIn() async {
+  Future<void> _finishToSignIn() => _finishAndGo('/sign-in');
+
+  /// Finalise l'onboarding puis navigue. Quoi qu'il arrive, le bouton ne reste
+  /// jamais bloqué en chargement : en cas d'échec on réactive et on informe.
+  Future<void> _finishAndGo(String location) async {
     setState(() => _finishing = true);
-    await ref.read(onboardingControllerProvider.notifier).finish();
-    if (mounted) context.go('/sign-in');
+    try {
+      await ref.read(onboardingControllerProvider.notifier).finish();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _finishing = false);
+      showAppMessageDialog(
+        context,
+        message: 'Impossible d\'enregistrer. Vérifie ta connexion et réessaie.',
+      );
+      return;
+    }
+    if (mounted) context.go(location);
   }
 
   void _back() {

@@ -18,6 +18,9 @@ class _FakeProfileRepository implements ProfileRepository {
     calls++;
     lastLevel = startingLevelCode;
   }
+
+  @override
+  Future<void> updateDisplayName(String name) async {}
 }
 
 void main() {

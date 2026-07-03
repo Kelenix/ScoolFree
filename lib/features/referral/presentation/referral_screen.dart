@@ -7,6 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_x.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/app_message_dialog.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../../shared/widgets/scool_card.dart';
 import '../application/referral_controller.dart';
@@ -38,9 +39,8 @@ class _ReferralScreenState extends ConsumerState<ReferralScreen> {
       RedeemResult.empty => l10n.referralErrorEmpty,
     };
     if (result == RedeemResult.success) _input.clear();
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showAppMessageDialog(context,
+        message: message, isError: result != RedeemResult.success);
   }
 
   @override
@@ -81,10 +81,8 @@ class _ReferralScreenState extends ConsumerState<ReferralScreen> {
             ScoolCard(
               onTap: () {
                 Clipboard.setData(ClipboardData(text: info.code));
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(
-                      SnackBar(content: Text(l10n.referralCopied)));
+                showAppMessageDialog(context,
+                    message: l10n.referralCopied, isError: false);
               },
               child: Row(
                 children: [

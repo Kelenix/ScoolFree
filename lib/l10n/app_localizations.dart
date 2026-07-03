@@ -290,6 +290,24 @@ abstract class AppLocalizations {
   /// **'Mot de passe oublié ?'**
   String get authForgotPassword;
 
+  /// No description provided for @authContinueWithGoogle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec Google'**
+  String get authContinueWithGoogle;
+
+  /// No description provided for @authConfirmEmailPrompt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte créé ! Confirme ton email via le lien reçu, puis connecte-toi.'**
+  String get authConfirmEmailPrompt;
+
+  /// No description provided for @authOrSeparator.
+  ///
+  /// In fr, this message translates to:
+  /// **'ou'**
+  String get authOrSeparator;
+
   /// No description provided for @authNoAccount.
   ///
   /// In fr, this message translates to:
@@ -1115,14 +1133,20 @@ abstract class AppLocalizations {
   /// No description provided for @paywallMonthlyPrice.
   ///
   /// In fr, this message translates to:
-  /// **'1 500 FCFA / mois'**
+  /// **'Prix mensuel'**
   String get paywallMonthlyPrice;
 
   /// No description provided for @paywallAnnualPrice.
   ///
   /// In fr, this message translates to:
-  /// **'12 000 FCFA / an'**
+  /// **'Prix annuel'**
   String get paywallAnnualPrice;
+
+  /// No description provided for @paywallComingSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les abonnements arrivent très bientôt. Merci de ta patience !'**
+  String get paywallComingSoon;
 
   /// No description provided for @paywallAnnualHint.
   ///

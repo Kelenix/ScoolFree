@@ -45,8 +45,10 @@ class ChallengeScreen extends ConsumerWidget {
                             size: 60, color: color),
                       )
                     // Fusée animée (LottieFiles) tant que le défi est à relever.
+                    // JSON (et non .lottie/dotLottie qui n'est pas lisible par
+                    // Lottie.asset et s'affichait en carré gris).
                     : Lottie.asset(
-                        'assets/lottie/Rocket Lunch.lottie',
+                        'assets/lottie/rocket_lunch.json',
                         height: 160,
                         errorBuilder: (context, error, stack) => Icon(
                             Icons.bolt_rounded,

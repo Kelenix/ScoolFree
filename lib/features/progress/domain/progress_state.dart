@@ -79,7 +79,15 @@ class ProgressState {
   int get minutesToday => secondsToday ~/ 60;
   double get dailyProgress =>
       goalMinutes <= 0 ? 0 : (minutesToday / goalMinutes).clamp(0.0, 1.0);
-  bool get hasResume => lastModuleId != null;
+  /// Module à reprendre sur l'accueil : le dernier module ouvert, **mais seulement
+  /// s'il n'est pas déjà terminé**. Une fois le module fini (ou si aucun n'a été
+  /// ouvert), l'accueil renvoie vers l'onglet Parcours pour reprendre au module
+  /// suivant débloqué, au lieu de rejouer un module déjà validé.
+  String? get resumeModuleId =>
+      (lastModuleId != null && !completedModuleIds.contains(lastModuleId))
+          ? lastModuleId
+          : null;
+  bool get hasResume => resumeModuleId != null;
 
   int get totalMinutes => totalSeconds ~/ 60;
 

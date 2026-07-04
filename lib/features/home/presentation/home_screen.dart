@@ -34,7 +34,10 @@ class HomeScreen extends ConsumerWidget {
     final progress = ref.watch(progressControllerProvider);
     final heartsLabel = hearts.unlimited ? '∞' : '${hearts.hearts}';
 
-    final resumeTitle = (progress.lastModuleTitle?.isNotEmpty ?? false)
+    // Titre de la carte : le module à reprendre s'il y en a un (non terminé),
+    // sinon le nom du métier (« Continue ton parcours »).
+    final resumeTitle = (progress.resumeModuleId != null &&
+            (progress.lastModuleTitle?.isNotEmpty ?? false))
         ? progress.lastModuleTitle!
         : professionName;
 
@@ -59,15 +62,16 @@ class HomeScreen extends ConsumerWidget {
                   l10n: l10n,
                   title: resumeTitle,
                   onTap: () {
-                    if (progress.hasResume) {
+                    // Reprend le module en cours seulement s'il n'est pas terminé ;
+                    // sinon bascule sur l'onglet Parcours (module suivant en évidence).
+                    final resumeId = progress.resumeModuleId;
+                    if (resumeId != null) {
                       context.pushNamed(
                         'module',
-                        pathParameters: {'id': progress.lastModuleId!},
+                        pathParameters: {'id': resumeId},
                       );
                     } else {
-                      context.goNamed(
-                        'parcours',
-                      ); // bascule sur l'onglet Parcours
+                      context.goNamed('parcours');
                     }
                   },
                 ),

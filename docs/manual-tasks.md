@@ -42,12 +42,15 @@
 3. **AdMob** : compte + unités interstitiel/récompensée. *(→ puis volet 💻 n° 2)*
 4. **Google Play** : compte (25 $) ; keystore d'upload ; fiche store FR ; Data Safety ;
    classification ; URL politique de confidentialité.
-5. **Légal** : rédiger politique de confidentialité + CGU réelles ; héberger la politique en ligne.
+5. **Légal** : ✅ politique + CGU rédigées (`docs/legal/`) et **hébergées** (GitHub public, vérifié 2026-07-04).
+   - Politique : https://github.com/Kelenix/ScoolFree_privacy/blob/main/Politique%20de%20confidentialit%C3%A9%20%E2%80%94%20ScoolFree.md
+   - CGU : https://github.com/Kelenix/ScoolFree_privacy/blob/main/Conditions%20G%C3%A9n%C3%A9rales%20d'Utilisation%20(CGU)%20%E2%80%94%20ScoolFree.md
 
 ### 📱 Tests sur appareil — juste avant publication
 
 - Notifications, pubs réelles, achat sandbox, hors-ligne (mode avion),
   suppression de compte, parcours nouvel utilisateur ; taille < 60 Mo.
+- 👉 **Plan de tests complet et détaillé** : voir **`docs/test-plan.md`** (audit 2026-07-04).
 
 ### 🚀 Après publication / plus tard
 
@@ -65,19 +68,12 @@
       `env/dev.json` (fichier **gitignoré**). Vérifiés : `auth/health` → 200.
 - [x] **Migrations appliquées** (`apply_all_migrations.sql`) — vérifié : table `professions`
       en ligne et RLS active (anon voit `[]`).
-- [ ] **Charger le contenu** dans le SQL Editor Supabase (le seed complet dépasse la limite
-      de taille de l'éditeur) : coller-exécuter **dans l'ordre** les 7 fichiers
-      **`supabase/seed/parts/seed_part_01.sql`** → **`seed_part_07.sql`**
-      (chacun ~0,7 Mo, une transaction chacun).
-- [ ] **Rendre le contenu lisible + activer les quiz** : ré-exécuter
-      **`supabase/apply_all_migrations.sql`** (idempotent — inclut `0005` lecture `anon` du
-      contenu, `0006` RPC de quiz, `0007` RPC de révision, `0008` RPC des défis, `0009` RPC
-      des packs hors-ligne). Sans `0005` « Mon parcours » est vide ; sans `0006` le quiz échoue ;
-      sans `0007` les révisions ; sans `0008` le défi ; sans `0009` le téléchargement hors-ligne.
-  > Alternative (connexion directe / psql) : un seul fichier `supabase/seed/seed_content_generated.sql`.
-  > Voir `supabase/README.md`.
-- [ ] **Me signaler** une fois appliqué (ou coller toute erreur SQL) pour que je vérifie
-      la connexion réelle et démarre la Phase 1.
+- [x] **Charger le contenu** — ✅ vérifié par REST le 2026-07-04 : **1040 questions**, **70 leçons**,
+      **2 professions** (`developpeur-web-front-end` 3 niveaux, `developpeur-backend` 2 niveaux).
+- [x] **Rendre le contenu lisible + activer les quiz** — ✅ lecture `anon` OK (migration `0005`
+      appliquée : l'API REST renvoie bien le contenu). RPC 0006-0009 déployées avec
+      `apply_all_migrations.sql`. *(Le bon fonctionnement in-app des quiz/révisions/défis/packs
+      reste à confirmer sur appareil — voir `docs/test-plan.md` §3-4.)*
 
 ### Lancer l'app (une fois les migrations appliquées)
 ```
@@ -108,11 +104,11 @@ La suppression de compte réelle (côté serveur) passe par une Edge Function fo
 (`supabase/functions/delete-account/index.ts`). En dev sans session, l'app efface
 seulement les données locales ; avec une session, elle appelle cette fonction.
 
-- [ ] **Déployer** : `supabase functions deploy delete-account`
-      (les secrets `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` sont fournis
-      automatiquement par Supabase — rien à configurer).
-- [ ] Vérifier que la suppression de `auth.users` cascade bien sur `public.users`
-      (contrainte `on delete cascade` déjà en place).
+- [x] **Déployée** ✅ 2026-07-04 (`supabase functions deploy delete-account` →
+      projet `rscinqmfefdzczwehgvz`, statut **ACTIVE v1**). Secrets `SUPABASE_URL` /
+      `SUPABASE_SERVICE_ROLE_KEY` fournis automatiquement.
+- [ ] Vérifier **sur appareil** que la suppression de compte fonctionne de bout en bout
+      (session réelle → fonction appelée → `auth.users` supprimé, cascade `public.users`).
 
 ## 🟠 Requises pour l'authentification (production, plus tard)
 
@@ -140,27 +136,31 @@ seulement les données locales ; avec une session, elle appelle cette fonction.
     (remplacer le placeholder). Idem dans `env/prod.json` plus tard.
 - [ ] **Modèles d'email** (réinitialisation de mot de passe) : personnaliser en FR.
 
-## 🔧 Environnement machine — build Android bloqué
+## 🔧 Environnement machine — build Android ✅ RÉSOLU (2026-07-04)
 
-Sur ce PC, tout build Gradle échoue avec
-`java.io.IOException: Unable to establish loopback connection`
-(reproduit en Bash **et** PowerShell, avec/sans IPv4 forcé). C'est un problème
-**réseau local de la machine**, pas du code (l'app compile : `flutter analyze`
-et les tests passent). Pistes de résolution :
+Le build Gradle **fonctionne** : `flutter build apk --debug` produit
+`build/app/outputs/flutter-apk/app-debug.apk` (~91 s), l'app tourne sur appareil réel.
+L'ancienne erreur `Unable to establish loopback connection` ne se reproduit plus.
 
-- [ ] Vérifier que `C:\Windows\System32\drivers\etc\hosts` contient bien
-      `127.0.0.1  localhost` (et n'est pas corrompu).
-- [ ] Autoriser Java/Gradle dans le pare-feu / l'antivirus (blocage loopback fréquent).
-- [ ] Tester `ping 127.0.0.1` et `curl http://127.0.0.1` ; réactiver l'interface loopback si besoin.
-- [ ] Une fois résolu : `flutter run` (device déjà détecté) pour lancer l'app.
+> Historique : sur ce PC, les builds Gradle échouaient avec
+> `java.io.IOException: Unable to establish loopback connection` (problème réseau local,
+> pas le code). Résolu — plus d'action nécessaire.
 
 ## 🔧 Notifications — à tester sur appareil
 
 Le rappel quotidien local est implémenté (`flutter_local_notifications` + `timezone`),
 mais son déclenchement ne peut se vérifier que sur un vrai téléphone :
+- [ ] **Reconstruire l'app entièrement** (`flutter run` / réinstallation, pas de hot reload) :
+      le correctif touche `AndroidManifest.xml`, il faut un nouveau build pour le prendre.
 - [ ] Activer « Rappel quotidien » dans Paramètres → accepter l'autorisation (Android 13+).
 - [ ] Vérifier la réception à l'heure choisie (le lendemain si l'heure du jour est passée).
 - ℹ️ Permissions Android déjà déclarées (`POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`).
+- ℹ️ Correctif 2026-07-04 : `receiver` `ScheduledNotificationReceiver` +
+      `ScheduledNotificationBootReceiver` ajoutés au manifest. Sans eux (flutter_local_notifications
+      v16+ ne les déclare plus lui-même), l'alarme se programmait mais **aucune notif ne
+      s'affichait** — cause du « les notifications ne fonctionnent pas ».
+- ℹ️ Fabricants (Xiaomi/Huawei/Oppo…) : vérifier que l'app n'est pas bridée par
+      l'optimisation batterie, sinon les rappels programmés peuvent être retardés/supprimés.
 - ℹ️ Types push (nouveau contenu, classement) → nécessiteront FCM/APNs plus tard.
 
 ## 🟠 Abonnements RevenueCat (avant publication)
@@ -170,9 +170,10 @@ vrais achats :
 - [ ] ⚠️ **URGENT — Régénérer la clé secrète** : une clé `sk_...` a été partagée en clair
       (conversation IA, 2026-07-03). Dashboard RevenueCat → API Keys → régénérer la Secret Key.
       La clé `sk_` ne va **jamais** dans l'app : elle sert uniquement aux appels serveur.
-- [ ] Fournir la clé **publique Android** (commence par **`goog_`**) : RevenueCat →
-      Projet → API Keys → « Public app-specific API keys » → app Android.
-      La mettre dans `env/dev.json` / `env/prod.json` sous `REVENUECAT_API_KEY`.
+- [x] Clé **publique Android `goog_`** intégrée dans `env/dev.json` + `env/prod.json` (2026-07-04) ;
+      entitlement `premium` + offering `default` (current, 2 packages Play Store) créés ; abonnement
+      Play `scoolfree_premium` (forfaits `monthly` + `annual` actifs) ; compte de service connecté.
+      Reste : propagation Google du droit « validate purchases » + test d'achat sandbox.
 - [ ] Compte **RevenueCat** + app : ✅ fait (2026-07-03).
 - [ ] Configurer les **produits d'abonnement** (mensuel/annuel) dans Google Play Console et
       App Store Connect, avec la **tarification par zone** (Europe 5-10 €/mois, Afrique 1000-2500 FCFA/mois).
@@ -215,8 +216,15 @@ n'est jamais bloqué). Reste à faire par vous, **une seule fois** :
 - [ ] **SAUVEGARDER le keystore + mots de passe** hors du PC (cloud privé, gestionnaire de
   mots de passe). ⚠️ Perdu = impossible de mettre à jour l'app (atténué si Play App Signing,
   mais la sauvegarde reste indispensable). Ne jamais le committer.
-- [ ] Vérifier : `flutter build appbundle --release --dart-define-from-file=env/prod.json`
-  (une fois le problème loopback Gradle de la machine résolu — voir section 🔧).
+- [x] ✅ **Keystore créé + `key.properties` + AAB signé** (2026-07-04). Empreintes de la **clé d'upload** :
+  - SHA-1 : `CE:7C:3B:2D:C5:D7:95:91:8A:96:2F:F6:8C:86:4D:48:88:19:8A:8B`
+  - SHA-256 : `3F:5B:63:73:6E:48:32:74:BA:06:22:83:7B:C8:63:47:E3:39:5A:AF:C2:0D:BB:79:FC:78:BE:CF:B0:39:63:02`
+  - AAB : `build/app/outputs/bundle/release/app-release.aab` (56,7 Mo).
+- **SHA-1 Play App Signing** (clé Google Play, pour l'app installée depuis le Store) :
+  `16:4D:59:5A:C5:EA:35:3F:A4:E2:49:D8:C3:E9:44:9B:C8:9B:5A:1B` (récupérée 2026-07-04).
+- ⚠️ **Google Sign-In** : 3 clients OAuth Android (même package `com.scoolfree.scoolfree`), un par SHA-1 :
+  debug `19:80:3A…`, upload `CE:7C:3B…`, **Play App Signing `16:4D:59…`**. Sans le client Play App Signing,
+  le login Google échoue sur l'app installée depuis le Store.
 
 ## 🟡 Plus tard (phases ultérieures — pour mémoire)
 

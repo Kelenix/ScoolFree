@@ -36,6 +36,74 @@ void main() {
     });
   });
 
+  group('QuizQuestion — classification des 7 formats (INTAKE 1.4)', () {
+    QuizQuestion make(String format) => QuizQuestion.fromJson({
+          'id': 'q',
+          'format': format,
+          'question_text': 'Q ?',
+        });
+
+    for (final format in const [
+      'qcm',
+      'vrai_faux',
+      'fill_blank',
+      'spot_output',
+      'bug_hunting',
+    ]) {
+      test('$format → format à choix (isChoice)', () {
+        final q = make(format);
+        expect(q.isChoice, isTrue, reason: '$format doit être à choix');
+        expect(q.isDrag, isFalse);
+        expect(q.isPairs, isFalse);
+      });
+    }
+
+    test('drag_drop → isDrag (et pas à choix)', () {
+      final q = make('drag_drop');
+      expect(q.isDrag, isTrue);
+      expect(q.isChoice, isFalse);
+      expect(q.isPairs, isFalse);
+    });
+
+    test('match_pairs → isPairs (et pas à choix)', () {
+      final q = make('match_pairs');
+      expect(q.isPairs, isTrue);
+      expect(q.isChoice, isFalse);
+      expect(q.isDrag, isFalse);
+    });
+
+    test('code_snippet parsé pour spot_output', () {
+      final q = QuizQuestion.fromJson({
+        'id': 'q',
+        'format': 'spot_output',
+        'question_text': 'Quelle sortie ?',
+        'code_snippet': 'console.log(1 + 1);',
+        'options': [
+          {'key': 'a', 'content': '2'},
+          {'key': 'b', 'content': '11'},
+        ],
+      });
+      expect(q.codeSnippet, 'console.log(1 + 1);');
+      expect(q.isChoice, isTrue);
+      expect(q.options.length, 2);
+    });
+
+    test('drag_drop : options = lignes de code, difficulté par défaut', () {
+      final q = QuizQuestion.fromJson({
+        'id': 'q',
+        'format': 'drag_drop',
+        'question_text': 'Réordonne',
+        'options': [
+          {'key': '1', 'content': 'const x = 1;'},
+          {'key': '2', 'content': 'return x;'},
+        ],
+      });
+      expect(q.isDrag, isTrue);
+      expect(q.options.length, 2);
+      expect(q.difficulty, 'facile'); // repli quand absent
+    });
+  });
+
   group('AnswerResult.fromJson', () {
     test('correct avec clés correctes et explication', () {
       final r = AnswerResult.fromJson({

@@ -2,6 +2,11 @@
 env/*.json
 !env/*.example.json
 
+# Signature Android — NE JAMAIS committer (perte = plus de mises à jour possibles)
+**/key.properties
+*.jks
+*.keystore
+
 # Miscellaneous
 *.class
 *.log

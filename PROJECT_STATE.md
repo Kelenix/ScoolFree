@@ -6,30 +6,51 @@
 ## Snapshot
 
 - **Nom projet** : ScoolFree — « Le Duolingo des métiers IT »
-- **Phase courante** : 5 — Social (Inc-23 partage fait). Phases 1-3 livrées (code) ; Phase 4 : 2 métiers jouables (JSON des 6 autres à fournir). Restant faisable sans backend/comptes : Phase 6 (hors-ligne).
-- **Dernière mise à jour** : 2026-07-02
-- **Santé** : 🟢 OK — code vert (`flutter analyze` : 0 issue ; **54 tests** passants). À appliquer côté Supabase : migrations 0006/0007/0008 (RPC) + Edge Function `delete-account`. Notifications à tester sur appareil.
-- **Prochaine action** : lancer l'app en dev (`--dart-define-from-file=env/dev.json`) pour voir onboarding + accueil. Puis **Inc-3 (navigation parcours → niveaux → modules)** qui exploitera le contenu Supabase (nécessite session anonyme activée pour lire, ou lecture via RPC).
+- **Phase courante** : **Pré-publication**. Audit complet réalisé le 2026-07-04 : code des Phases 0→3 livré **et vérifié** ; Phases 4-6 partielles (voir tableau). Prochaine grande étape : **campagne de tests** (`docs/test-plan.md`) puis **1re mise en ligne**.
+- **Dernière mise à jour** : 2026-07-04
+- **Santé** : 🟢 OK — **vérifié le 2026-07-04** : `flutter analyze` **0 issue** ; **69 tests unitaires verts** ; **build APK debug OK** (~91 s, loopback Gradle résolu) ; **contenu Supabase chargé & lisible** (REST : 1040 questions, 70 leçons, 2 professions) ; **Edge Function `delete-account` déployée** (ACTIVE v1). **Tests appareil §4 bien avancés** (2026-07-04, user) : auth email, onboarding, parcours/quiz, cœurs, gamification, glossaire/profil/paramètres OK. Restent AVANT mise en ligne : finir §4 (Google login en release, notifications, monétisation sandbox, hors-ligne, RGPD), §5 sécurité, §6 store + comptes/consoles (RevenueCat, AdMob, Play, légal).
+- **Prochaine action** : dérouler `docs/test-plan.md` (tests avant publication). La mise en ligne elle-même sera pilotée avec l'utilisateur (comptes/consoles = `docs/manual-tasks.md`).
 
 ## Avancement par phase
 
-| Phase | État | Notes |
-|-------|------|-------|
-| 0 — Cadrage & intake        | ✅ fait | Scaffolding + design system + i18n + schéma SQL RLS + seed généré (1040 questions) |
-| 1 — Implémentation MVP      | ✅ fait | Inc-1 à Inc-10 livrés (parcours complet jouable, RGPD) |
-| 2 — Gamification            | ✅ fait | Badges, rangs, streak freeze, défis, rappel quotidien, ligues (Inc-11→16) |
-| 3 — Monétisation            | ✅ fait (code) | Freemium, RevenueCat, parrainage, AdMob (Inc-17→20). Comptes tiers + produits = tâches manuelles |
-| 4 — Contenu élargi          | 🔄 en cours | Multi-métiers + Backend (Inc-21) ; reste JSON des 6 autres métiers (Inc-22) |
-| 5 — Social & communauté     | 🔄 en cours | Partage social (Inc-23) fait ; profils publics/amis/forum = backend (Inc-24→26) |
-| 6 — Hors-ligne              | 🔄 en cours | Packs hors-ligne (Inc-27) faits ; reste optimisation taille (Inc-28) |
-| 3 — Architecture & design   | ⬜ à faire | |
-| 4 — Implémentation          | ⬜ à faire | |
-| 5 — Qualité & performance   | ⬜ à faire | |
-| 6 — Publication (stores)    | ⬜ à faire | |
-| 7 — Documentation           | ⬜ à faire | |
-| 8 — Maintenance             | ⬜ à faire | |
+> Colonne « Vérifié le 2026-07-04 » = ce que l'audit a réellement pu confirmer sur ce PC
+> (code présent + `flutter analyze` + `flutter test`). ⚠️ « code vérifié » ne veut PAS dire
+> « testé sur appareil avec le vrai backend » : ça, c'est la campagne `docs/test-plan.md`.
 
-> États : ⬜ à faire · 🔄 en cours · ✅ fait · ⏸️ en attente (raison)
+| Phase INTAKE | État vérifié | Preuve / ce qui reste |
+|--------------|--------------|-----------------------|
+| 0 — Setup (archi, design system, i18n, schéma SQL RLS) | ✅ **vérifié** | Feature-first (21 modules), thème custom, ARB fr/en, migrations 0001-0004, seed **1040 questions** généré. |
+| 1 — MVP (1 métier de bout en bout) | ✅ **code vérifié** | Inc-1→10 présents (auth email + Google, onboarding, contenu, quiz 7 formats, cœurs, accueil, révision espacée, glossaire, profil, paramètres + suppression RGPD). ⚠️ Jouable de bout en bout **seulement une fois le seed chargé** en base + session lisible (RLS). |
+| 2 — Gamification | ✅ **code vérifié** | Badges, XP/rangs, streak freeze, défis hebdo, ligues (**simulation locale**, ADR-007), notifications locales (**corrigées 2026-07-04**). Push FCM = plus tard. |
+| 3 — Monétisation | ✅ **code vérifié** | Freemium + paywall, RevenueCat (**simulé** sans clé), parrainage (**côté filleul**), AdMob (**ID réels Android**). Restent : microtransactions au paywall ; récompense parrain (backend) ; comptes/produits (consoles). |
+| 4 — Contenu 8 métiers | 🔄 **partiel** | 2 métiers avec contenu (front-end 54 fichiers, backend 16). **6 métiers restants = JSON à fournir** (Data Analyst, Cybersécurité, Mobile, Designer, DevOps, Chef de projet). ⚠️ **écart de slug backend** à vérifier (`developpeur-backend` catalogue vs `developpeur-back-end` seed). |
+| 5 — Social & communauté | 🔄 **partiel** | Partage social fait. Profils publics / amis / forum = **backend multi-utilisateurs à faire**. |
+| 6 — Hors-ligne & optimisation | ✅ **vérifié** | Packs hors-ligne (RPC 0009 testée). **Taille < 60 Mo atteinte** : APK split-per-ABI 28-31 Mo (audit 2026-07-04). Reste : test hors-ligne réel sur appareil (§4). |
+| 7 — Publication (stores) | ⬜ **à faire** | Voir `docs/manual-tasks.md` (checklist prod) + `docs/test-plan.md` (tests avant mise en ligne). |
+
+> États : ⬜ à faire · 🔄 en cours/partiel · ✅ fait/vérifié · ⏸️ en attente (raison)
+
+### Reste à faire avant la 1re mise en ligne (vue synthèse)
+
+**Bloquants techniques (ce PC / code)**
+- [x] Build **Gradle** ✅ vérifié 2026-07-04 (APK debug généré, loopback résolu).
+- [ ] **Campagne de tests** complète → `docs/test-plan.md` (aucun test appareil réalisé à ce jour).
+- [x] Lien contenu backend (écart de slug) ✅ résolu 2026-07-04 (table `professions` = `developpeur-backend`, 2 niveaux liés). Reste : rendu in-app.
+- [ ] `env/prod.json` + `flutter build appbundle --release`.
+
+**Bloquants serveur / comptes (consoles — utilisateur)**
+- [x] **Seed contenu** ✅ chargé & lisible 2026-07-04 (REST : 1040 questions, 70 leçons, 2 professions).
+- [x] **Edge Function** `delete-account` ✅ déployée 2026-07-04 (ACTIVE v1).
+- [ ] Activer Email/Password (+ Confirm email) et **Google Sign-In** (OAuth + SHA-1 Play App Signing).
+- [ ] **RevenueCat** (clés + produits + entitlement `premium`), **AdMob** (unités réelles), **Google Play** (compte, fiche, keystore, Data Safety).
+- [ ] **Légal** : rédiger + héberger politique de confidentialité + CGU réelles.
+
+**Fonctionnel non bloquant (peut suivre après v1)**
+- [ ] Contenu des 6 métiers restants (Phase 4).
+- [ ] Microtransactions au paywall (Phase 3.4).
+- [ ] Social backend : profils publics, amis, forum (Phase 5.2-5.4).
+- [x] Optimisation taille app < 60 Mo (Phase 6.3) ✅ 2026-07-04 (split-per-ABI 28-31 Mo ; livrer en appbundle).
+- [ ] Notifications push FCM + autres types (série en danger, révisions, nouveau contenu, classement).
 
 ## Périmètre en cours : PHASE 2 (Gamification & rétention) — Phase 1 (MVP) livrée
 
@@ -86,7 +107,7 @@
 | ID | Incrément | Exigence liée | Priorité | État |
 |----|-----------|---------------|----------|------|
 | Inc-27 | Packs hors-ligne (téléchargement Premium, correction locale, parcours/leçons/quiz sans réseau) | 6.1, 6.2 | P1 | ✅ fait (attend migration 0009) |
-| Inc-28 | Optimisation taille app (< 60 Mo) | 6.3 | P2 | ⬜ à faire (audit build release) |
+| Inc-28 | Optimisation taille app (< 60 Mo) | 6.3 | P2 | ✅ fait (audit 2026-07-04 : split-per-ABI 28-31 Mo < 60 Mo ; livrer en appbundle) |
 
 ### Améliorations transverses (UX / design)
 | ID | Incrément | Exigence liée | Priorité | État |
@@ -109,6 +130,127 @@
 - voir `docs/manual-tasks.md` (projet Supabase, OAuth Google, comptes stores, signatures, clés API, push…)
 
 ## Journal de session (résumé court, le plus récent en haut)
+
+- 2026-07-04 (ai) — **Paywall validé sur appareil + doc mise en ligne créée**. AAB `1.0.0+2` en test
+  interne : le paywall affiche les **2 forfaits avec les vrais prix** (user confirmé). Créé
+  **`docs/guide-mise-en-ligne.md`** : journal complet et ordonné de toute la publication (build signé,
+  3 SHA-1 OAuth, Supabase/Edge, légal, création app Play, questionnaires, test interne, RevenueCat
+  bout-en-bout, test fermé/production, pièges & solutions, checklist mises à jour, identifiants clés).
+  Reste : test fermé 12 testeurs/14 j → production ; régénérer `sk_` ; captures store.
+
+- 2026-07-04 (ah) — **RevenueCat branché**. Côté Play : abonnement `scoolfree_premium` (forfaits
+  `monthly` + `annual` actifs, 174 pays). Côté RevenueCat : compte de service Google Play connecté,
+  entitlement **`premium`** + offering **`default`** (current, 2 packages Play Store), package Lifetime
+  superflu supprimé. Côté code : clé **publique `goog_`** ajoutée à `env/dev.json` + `env/prod.json`,
+  **version bump `1.0.0+2`**, **AAB rebuild 56,8 Mo**. Reste : propagation Google du droit
+  « validate purchases » (quelques min→h) puis **test d'achat sandbox** (testeur de licence). ⚠️ clé
+  RevenueCat `sk_` exposée **toujours à régénérer** par le user.
+
+- 2026-07-04 (ag) — **Google Sign-In RÉPARÉ sur la version du Store (validé user)**. Ajout du 3ᵉ client
+  OAuth Android (Play App Signing, SHA-1 `16:4D:59:5A:C5:EA:35:3F:A4:E2:49:D8:C3:E9:44:9B:C8:9B:5A:1B`)
+  dans Google Cloud → login Google OK sur l'app installée depuis le Play Store. AAB `1.0.0+1` en **test
+  interne**. `docs/test-plan.md` §4 login Google coché. Prochaine étape : abonnements Play + RevenueCat.
+
+- 2026-07-04 (af) — **Google Sign-In cassé en release après création du keystore (attendu, pas un bug code)**.
+  Le build release est passé de la signature **debug** (SHA-1 `19:80:3A…`, déclarée) à la clé **d'upload**
+  (SHA-1 `CE:7C:3B…`, non déclarée) → `DEVELOPER_ERROR`, « rien ne se passe ». Action **user** : ajouter les
+  SHA-1 **debug + upload** au **client OAuth Android** (`com.scoolfree.scoolfree`) dans Google Cloud, puis, une
+  fois Play App Signing actif, ajouter la **SHA-1 Play App Signing**. Aucune modif de code.
+
+- 2026-07-04 (ae) — **Correctif écran « Défi de la semaine » (carré gris, bug user sur appareil)**.
+  Cause : `challenge_screen.dart` chargeait `assets/lottie/Rocket Lunch.lottie` via `Lottie.asset`,
+  mais le fichier est un **dotLottie (ZIP `PK…`)** non lisible par `Lottie.asset` (qui attend du JSON)
+  → rendu en carré gris. Fix : extraction du JSON d'animation du dotLottie → `assets/lottie/rocket_lunch.json`,
+  code pointé dessus. `flutter analyze` 0 issue. NB : les 3 `.lottie` (dotLottie) restants sont inutilisés
+  → suppression possible plus tard (gain de taille). Fichier : `challenge_screen.dart`.
+
+- 2026-07-04 (ad) — **AAB de production signé & prêt**. Keystore d'upload créé (user) + `key.properties`,
+  `.gitignore` durci (`*.jks`, `key.properties`), signature vérifiée via `signingReport` (variant release,
+  alias `upload`, SHA-1 `CE:7C:3B:…:8A:8B`, ≠ debug). **`app-release.aab` 56,7 Mo** dans
+  `build/app/outputs/bundle/release/`. Reste : upload Play Console (piste interne) + fiche/Data Safety/
+  classification + URL confidentialité ; puis SHA-1 Play App Signing → Google Cloud/Supabase pour le login Google.
+
+- 2026-07-04 (ac) — **Légal hébergé** : politique de confidentialité + CGU publiées sur GitHub public
+  (compte Kelenix/ScoolFree_privacy), accessibilité vérifiée par WebFetch. URLs enregistrées dans
+  `docs/store-listing-fr.md` + `docs/manual-tasks.md`. Bloquant restant pour l'AAB : **keystore d'upload**.
+
+- 2026-07-04 (ab) — **Préparation mise en ligne**. Créé `env/prod.json` (gitignoré, sans
+  `DEV_SKIP_AUTH`). ⚠️ **Incident sécurité** : une **clé secrète RevenueCat `sk_...`** a été collée
+  dans `env/prod.json` → retirée aussitôt (remise à `""`), user averti de la **régénérer** et de
+  n'utiliser que la clé **publique `goog_`** (lancement en gratuit → clé vide pour l'instant, OK).
+  Rédigé les brouillons : `docs/legal/politique-confidentialite.md`, `docs/legal/cgu.md`,
+  `docs/store-listing-fr.md`. **Bloquants restants avant soumission** : (1) keystore d'upload (user
+  lance `keytool` + `key.properties`) → ensuite build AAB signé ; (2) héberger politique/CGU (URL) ;
+  (3) fiche store + captures + Data Safety dans Play Console. Compte Play : ✅ (user).
+
+- 2026-07-04 (aa) — **Notifications validées sur appareil (user)** : le rappel quotidien est bien
+  reçu → **correctif manifest du 2026-07-04 confirmé** (receivers `ScheduledNotificationReceiver` +
+  `ScheduledNotificationBootReceiver`). `docs/test-plan.md` §4 Notifications coché. Restent §4 :
+  monétisation sandbox, hors-ligne (+ nuances déjà listées).
+
+- 2026-07-04 (z) — **Tests appareil §4 — 1re vague OK (user)**. Validés sur téléphone :
+  **Authentification** (email), **Onboarding**, **Parcours & quiz** (modules complétés, reprise
+  corrigée), **Cœurs** (−1/erreur, « Plus de vies »), **Gamification** (XP/rangs/ligue/badges/défi),
+  **Glossaire/Profil/Paramètres**. `docs/test-plan.md` §4 coché pour ces sections (nuances gardées :
+  login Google en release, email reset, RGPD, recharge 2 h, effets multi-jours, 7 formats, langue —
+  à confirmer). Restent §4 : notifications, monétisation sandbox, hors-ligne ; puis §5 sécurité, §6 store.
+
+- 2026-07-04 (y) — **Correctif « Continuer mon parcours » (bug remonté par user sur appareil)**.
+  Le bouton d'accueil ouvrait toujours `lastModuleId` = **dernier module dont la leçon a été ouverte**,
+  qui restait pointé sur un module **déjà terminé** → renvoyait rejouer ce module (et, à 0 cœur,
+  tombait sur « Plus de vies »), sans tenir compte du module suivant débloqué. Fix : nouveau getter
+  `ProgressState.resumeModuleId` (= `lastModuleId` **seulement s'il n'est pas dans `completedModuleIds`**) ;
+  `hasResume` s'appuie dessus ; l'accueil reprend le module en cours si non terminé, **sinon bascule
+  sur l'onglet Parcours** (module suivant en évidence) — comportement attendu par le user. Titre de la
+  carte ajusté (module en cours sinon nom du métier). Test `resume_module_test.dart` (4 cas). **98 tests
+  verts, analyze 0 issue.** Fichiers : `progress_state.dart`, `home_screen.dart`.
+
+- 2026-07-04 (x) — **Tests d'intégration §2 (build) + §3 (serveur) exécutés (autonome)**.
+  **§2** : build **release** OK ; **taille < 60 Mo confirmée** — APK split-per-ABI arm64 **29,9 Mo**,
+  v7a 28,0, x86_64 31,3 (l'universel 69 Mo n'est jamais installé) → **Inc-28/Phase 6.3 validés**.
+  Démarrage in-app = N/A ici (aucun appareil Android connecté à ce PC → §4). **§3** (RPC anon testées
+  en REST) : **anti-triche prouvée** (`get_module_quiz` sans solution ; `check_answer` révèle la bonne
+  réponse **après** coup), `get_questions` (révision) OK, `get_challenge_questions` **déterministe** (20 Q),
+  `get_offline_pack` OK, **RLS** : `anon` voit 0 ligne de `users`. Slug backend confirmé. Isolation
+  2 comptes en écriture → §4. `docs/test-plan.md` §2-3 cochés. Aucune modif de code.
+
+- 2026-07-04 (w) — **Tests automatisés — §1 du plan COMPLET (autonome)**. Baseline 69 → **+25 tests**
+  (aucune modif du code de prod) : **7 formats de quiz** (`quiz_models_test` étendu), **gating
+  Premium** (`premium_controller_test`), **HeartsService** (`hearts_service_test` : spend/refill/
+  persistance/régénération app fermée), **ProgressService** (`progress_service_test` : cumul XP/hebdo,
+  quiz parfait, précision, historique, persistance). Cohérence catalogue = test existant + vérif REST ;
+  `_nextInstance` notifications marqué **N/A unitaire** (privé + plateforme → test appareil). **94 tests
+  verts, `flutter analyze` 0 issue.** `docs/test-plan.md` §0-1 entièrement cochés. Reste : tests appareil §2-6.
+
+- 2026-07-04 (v) — **Vérifs backend + déploiement Edge Function**. Confirmé par REST que le
+  **seed est chargé** (1040 questions, 70 leçons, 2 professions ; backend a bien 2 niveaux ;
+  écart de slug `developpeur-backend` **non problématique** — table et catalogue alignés).
+  **Build Gradle vérifié** (APK debug généré ~91 s, loopback résolu). **Edge Function
+  `delete-account` déployée** via `supabase functions deploy` (projet rscinqmfefdzczwehgvz,
+  **ACTIVE v1**, sans Docker — bundler natif). Fichiers de suivi mis à jour (manual-tasks,
+  test-plan, ce fichier). Reste avant v1 : campagne de tests appareil + comptes/consoles. Aucune modif de code.
+
+- 2026-07-04 (u) — **Audit complet pré-publication (demande user, sans toucher au code)**.
+  Vérifié sur ce PC : `flutter analyze` **0 issue**, `flutter test` **69 verts** (18 fichiers).
+  Inventaire confirmé : 21 modules de features, migrations 0001-0009, Edge Function
+  `delete-account`, seed **1040 questions**, 2 métiers avec contenu (front-end 54 / backend 16 JSON).
+  Snapshot + tableau des phases de PROJECT_STATE **réécrits** (phases INTAKE 0-7, statut « vérifié »
+  vs « partiel » vs « à faire ») + section « reste à faire avant 1re mise en ligne ». **Créé
+  `docs/test-plan.md`** (plan de tests exhaustif avant publication : auto, intégration serveur,
+  appareil par fonctionnalité, sécurité/RGPD, pré-store). ⚠️ 2 points relevés à vérifier : seed
+  contenu **pas encore chargé** côté Supabase ; **écart de slug backend** (`developpeur-backend`
+  catalogue vs `developpeur-back-end` dans une partie du seed) — à confirmer sur appareil.
+  Aucun test appareil réalisé à ce jour (build Gradle machine bloqué). **Aucune modif de code.**
+
+- 2026-07-04 (t) — **Notifications réparées (user : « les notifications ne fonctionnent
+  pas »)**. Cause racine : `flutter_local_notifications` v22 ne déclare plus ses `receiver`
+  dans son propre manifest (depuis v16) → `zonedSchedule` programmait bien l'alarme, mais au
+  déclenchement **aucun `ScheduledNotificationReceiver`** n'était enregistré pour afficher la
+  notif → rien ne s'affichait. Ajout des `receiver` `ScheduledNotificationReceiver` +
+  `ScheduledNotificationBootReceiver` (replanification après reboot) dans `AndroidManifest.xml`.
+  Le câblage Paramètres→service (`_syncReminder`) et les permissions étaient déjà OK. Nécessite
+  un **rebuild complet** (changement manifest) + test appareil. NB : mode `inexactAllowWhileIdle`
+  → pas besoin de `SCHEDULE_EXACT_ALARM`. 69 tests verts (inchangés).
 
 - 2026-07-03 (s) — **Lot UI (demande user)** : (1) écrans **sign-in/sign-up** — en-tête
   de marque partagé `AuthHeader` (logo+nom), titre centré, AppBar allégée, comble le vide.

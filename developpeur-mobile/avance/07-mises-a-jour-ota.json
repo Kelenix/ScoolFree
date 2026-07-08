@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "avance",
+  "module": "Mises à jour OTA",
+  "lesson": {
+    "title": "Publier des correctifs sans passer par le store à chaque fois",
+    "duration_estimate_minutes": 10,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une mise à jour OTA (over-the-air) envoie directement à une application déjà installée un nouveau bundle JavaScript, sans passer par le processus habituel de revue et de téléchargement d'une nouvelle version complète depuis le store."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une mise à jour OTA peut mettre à jour uniquement le code JavaScript et les ressources associées, jamais le code natif lui-même. Un changement nécessitant du nouveau code natif, un nouveau module, ou une nouvelle permission requiert toujours une mise à jour complète soumise à la revue du store."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Les règles des stores (en particulier Apple) restreignent l'usage des mises à jour OTA à des corrections de bugs ou des changements mineurs, sans modifier substantiellement la fonctionnalité approuvée lors de la dernière revue complète."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Une mise à jour OTA peut être annulée (rollback) vers le bundle précédent sans nouvelle soumission au store. Elle bénéficie de la même discipline de déploiement progressif qu'une publication classique, pour éviter d'exposer immédiatement l'ensemble des utilisateurs à un bug non détecté."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Une mise à jour OTA ressemble à remplacer discrètement le contenu d'un livre déjà distribué, sans en changer la couverture ni la reliure (le natif) ; mais si le format même du livre doit changer, il faut réimprimer et redistribuer un nouvel exemplaire complet."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "ota-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce qu'une mise à jour OTA (over-the-air) pour une application mobile ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une mise à jour envoyée directement à une application déjà installée sur l'appareil d'un utilisateur, en remplaçant le bundle JavaScript (et les ressources associées) sans passer par le processus habituel de revue et de téléchargement d'une nouvelle version complète depuis l'App Store ou le Play Store.", "is_correct": true },
+        { "id": "b", "text": "Une mise à jour ne pouvant techniquement être envoyée que par une connexion Bluetooth directe entre deux appareils, sans passer par internet.", "is_correct": false },
+        { "id": "c", "text": "Une mise à jour remplaçant automatiquement le système d'exploitation complet de l'appareil de l'utilisateur, indépendamment de l'application elle-même.", "is_correct": false },
+        { "id": "d", "text": "Une mise à jour ne pouvant techniquement s'appliquer qu'à des applications n'utilisant aucune ligne de code JavaScript, uniquement du code natif pur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une mise à jour OTA est envoyée directement à une application déjà installée, en remplaçant le bundle JavaScript et les ressources associées, sans passer par le processus habituel de revue et de téléchargement d'une nouvelle version complète.",
+      "wrong_answer_explanations": {
+        "b": "Une mise à jour OTA est généralement transmise via une connexion internet classique, pas exclusivement via Bluetooth entre deux appareils.",
+        "c": "Une mise à jour OTA concerne spécifiquement le contenu de l'application (bundle JavaScript), pas le système d'exploitation de l'appareil, qui reste géré séparément par ses propres mécanismes de mise à jour.",
+        "d": "Une mise à jour OTA s'applique précisément à des applications utilisant du JavaScript (comme React Native), puisqu'elle met à jour le bundle JavaScript lui-même."
+      },
+      "memory_tip": "Une mise à jour OTA remplace le bundle JavaScript d'une application déjà installée, sans passer par la revue du store.",
+      "concept_tested": "definition_mise_a_jour_ota"
+    },
+    {
+      "id_temp": "ota-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Une mise à jour OTA peut généralement mettre à jour uniquement le code JavaScript et les ressources associées empaquetées dans l'application (logique, styles, images), mais pas le code natif lui-même ; un changement nécessitant du nouveau code natif, un nouveau module natif, ou une nouvelle permission continue de nécessiter une mise à jour complète soumise à la revue du store.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : une mise à jour OTA peut mettre à jour uniquement le code JavaScript et les ressources associées, jamais le code natif lui-même, qui nécessite toujours une mise à jour complète.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est une limite fondamentale et structurelle des mises à jour OTA, quelle que soit la solution utilisée pour les mettre en œuvre."
+      },
+      "memory_tip": "Une mise à jour OTA ne modifie que le JavaScript et les ressources ; le code natif nécessite toujours une mise à jour complète.",
+      "concept_tested": "limite_scope_ota"
+    },
+    {
+      "id_temp": "ota-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom d'une solution permettant de publier des mises à jour OTA.",
+      "code_snippet": "___ (ou une solution équivalente comme Expo Updates) permet de publier une mise à jour OTA du bundle JavaScript d'une application, sans passer par une nouvelle soumission complète au store.",
+      "choices": [
+        { "id": "a", "text": "Fastlane", "is_correct": false },
+        { "id": "b", "text": "CodePush", "is_correct": true },
+        { "id": "c", "text": "Flipper", "is_correct": false },
+        { "id": "d", "text": "Metro", "is_correct": false }
+      ],
+      "correct_answer_explanation": "CodePush (ou une solution équivalente comme Expo Updates) permet de publier une mise à jour OTA du bundle JavaScript d'une application.",
+      "wrong_answer_explanations": {
+        "a": "Fastlane automatise la construction et la publication classique d'une application (signature, envoi au store), pas la publication de mises à jour OTA du bundle JavaScript.",
+        "c": "Flipper est un outil de débogage regroupant plusieurs vues, sans rapport avec la publication de mises à jour OTA.",
+        "d": "Metro est le bundler JavaScript de React Native, responsable d'empaqueter le code, mais ce n'est pas lui qui gère la publication de mises à jour OTA."
+      },
+      "memory_tip": "CodePush (ou Expo Updates) publie des mises à jour OTA du bundle JavaScript, sans nouvelle soumission au store.",
+      "concept_tested": "definition_codepush"
+    },
+    {
+      "id_temp": "ota-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Lequel de ces deux scénarios peut généralement être déployé via une simple mise à jour OTA, sans nouvelle soumission complète au store ?",
+      "code_snippet": "// Scénario A : correction d'un calcul de total erroné dans la logique JavaScript de l'écran panier\n// Scénario B : ajout d'une nouvelle fonctionnalité nécessitant l'accès à un nouveau capteur natif, avec une permission jamais déclarée auparavant dans l'application",
+      "choices": [
+        { "id": "a", "text": "Les deux scénarios peuvent être déployés indifféremment via une simple mise à jour OTA, cette dernière n'ayant techniquement aucune limite quant à la nature du changement apporté.", "is_correct": false },
+        { "id": "b", "text": "Aucun des deux scénarios ne peut être déployé via une mise à jour OTA, cette dernière étant réservée exclusivement à des changements purement visuels comme une couleur ou une police de texte.", "is_correct": false },
+        { "id": "c", "text": "Uniquement le scénario A ; la correction d'un calcul erroné dans la logique JavaScript ne modifie que le bundle JavaScript de l'application, ce qui est précisément ce qu'une mise à jour OTA peut mettre à jour. Le scénario B, nécessitant l'accès à un nouveau capteur natif et une nouvelle permission jamais déclarée, requiert du nouveau code natif et une déclaration de permission, ce qui nécessite une mise à jour complète soumise à la revue du store.", "is_correct": true },
+        { "id": "d", "text": "Uniquement le scénario B ; l'ajout d'une nouvelle fonctionnalité est toujours prioritairement déployé via OTA, contrairement à une simple correction de calcul qui nécessiterait systématiquement une revue complète du store.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le scénario A ne modifie que le bundle JavaScript, ce qu'une mise à jour OTA peut précisément mettre à jour. Le scénario B nécessite du nouveau code natif et une déclaration de permission, ce qui requiert une mise à jour complète soumise à la revue du store.",
+      "wrong_answer_explanations": {
+        "a": "Une mise à jour OTA est structurellement limitée au bundle JavaScript ; un changement nécessitant du code natif (comme le scénario B) ne peut pas être déployé de cette façon.",
+        "b": "Une mise à jour OTA peut mettre à jour bien plus que de simples changements visuels ; elle peut inclure des corrections de logique JavaScript, comme démontré dans le scénario A.",
+        "d": "C'est l'inverse : c'est le scénario A (une simple correction de logique JavaScript) qui est éligible à l'OTA, tandis que le scénario B nécessite une revue complète en raison du changement natif requis."
+      },
+      "memory_tip": "Une correction de logique JavaScript est éligible à l'OTA ; un changement nécessitant du code natif ou une nouvelle permission ne l'est pas.",
+      "concept_tested": "distinction_changement_ota_vs_natif"
+    },
+    {
+      "id_temp": "ota-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept de mise à jour OTA à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Mise à jour OTA", "right": "Mise à jour du bundle JavaScript d'une application déjà installée, sans passer par une nouvelle soumission complète au store" },
+        { "left": "CodePush / Expo Updates", "right": "Solutions permettant de publier et de gérer des mises à jour OTA pour une application React Native" },
+        { "left": "Rollback (OTA)", "right": "Possibilité de revenir à la version précédente du bundle JavaScript si une mise à jour OTA pose problème, sans nouvelle soumission au store" },
+        { "left": "Mise à jour obligatoire vs optionnelle", "right": "Distinction entre une mise à jour OTA que l'utilisateur doit accepter avant de continuer, et une autre qu'il peut différer" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent les bases des mises à jour OTA : leur définition, les outils permettant de les publier, la possibilité de rollback, et la distinction obligatoire/optionnelle.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Une mise à jour OTA remplace le JS, CodePush/Expo Updates la publie, un rollback l'annule, obligatoire/optionnelle en règle l'application.",
+      "concept_tested": "elements_mise_a_jour_ota"
+    },
+    {
+      "id_temp": "ota-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une mise à jour OTA ne doit-elle jamais être utilisée comme un moyen de contourner totalement le processus de revue d'un store, en y glissant par exemple une fonctionnalité substantiellement nouvelle non prévue lors de la dernière soumission complète ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'envoyer une mise à jour OTA contenant plus d'une seule modification à la fois, quelle que soit sa nature.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une mise à jour OTA nécessite systématiquement, à chaque envoi, l'approbation manuelle et individuelle de chaque utilisateur avant d'être appliquée à son appareil.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une mise à jour OTA ne peut techniquement être reçue que par les appareils déjà éteints au moment de son envoi, un appareil allumé ne pouvant jamais la recevoir.", "is_correct": false },
+        { "id": "d", "text": "Parce que les règles des stores d'applications (en particulier celles d'Apple) restreignent l'usage des mises à jour OTA à des corrections de bugs ou des changements mineurs de contenu, sans modifier substantiellement la fonctionnalité ou l'objectif principal de l'application par rapport à ce qui a été soumis et approuvé lors de la dernière revue complète ; utiliser une mise à jour OTA pour contourner cette revue sur un changement plus substantiel peut constituer une violation de ces règles, avec un risque de sanction pouvant aller jusqu'au retrait de l'application.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Les règles des stores restreignent l'usage des mises à jour OTA à des corrections de bugs ou des changements mineurs, sans modifier substantiellement la fonctionnalité approuvée lors de la dernière revue complète. Contourner cette revue via l'OTA peut constituer une violation de ces règles, avec un risque de sanction pouvant aller jusqu'au retrait de l'application.",
+      "wrong_answer_explanations": {
+        "a": "Une mise à jour OTA peut parfaitement contenir plusieurs modifications simultanément ; ce n'est pas une limitation technique liée au nombre de changements.",
+        "b": "Une mise à jour OTA peut être appliquée automatiquement, sans nécessiter une approbation manuelle individuelle systématique de chaque utilisateur à chaque envoi.",
+        "c": "Une mise à jour OTA peut parfaitement être reçue par un appareil allumé et connecté à internet ; ce n'est absolument pas réservé aux appareils éteints."
+      },
+      "memory_tip": "Les règles des stores restreignent l'OTA à des corrections mineures ; l'utiliser pour contourner la revue sur un changement substantiel est risqué.",
+      "concept_tested": "raison_limite_politique_ota"
+    },
+    {
+      "id_temp": "ota-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi cette nouvelle fonctionnalité ne fonctionne-t-elle pas correctement, alors qu'elle a été déployée avec succès via une mise à jour OTA ?",
+      "code_snippet": "1: // Équipe ayant publié une mise à jour OTA (CodePush) censée ajouter :\n2: // - Un nouvel écran utilisant la caméra de l'appareil, avec une permission caméra jamais déclarée\n3: //   auparavant dans la dernière version soumise et approuvée par le store\n4: \n5: // Résultat observé après déploiement de cette mise à jour OTA : l'écran caméra plante\n6: // systématiquement, ou la permission n'est jamais demandée à l'utilisateur",
+      "choices": [
+        { "id": "a", "text": "Lignes 2-3 : cette fonctionnalité nécessite une nouvelle permission (caméra) jamais déclarée dans le binaire natif de la dernière version approuvée par le store ; une mise à jour OTA ne peut mettre à jour que le bundle JavaScript de l'application, pas le binaire natif lui-même (qui contient notamment les déclarations de permissions) ; sans cette déclaration native, la permission ne peut techniquement pas être demandée correctement à l'utilisateur, provoquant l'échec de la fonctionnalité. Il faudrait publier cette fonctionnalité via une mise à jour complète, avec la permission correctement déclarée, puis soumise à la revue du store.", "is_correct": true },
+        { "id": "b", "text": "Ligne 5 : un écran utilisant la caméra ne peut techniquement jamais être ajouté via une mise à jour, qu'elle soit OTA ou complète, la caméra étant une fonctionnalité figée dès la première publication de l'application.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : CodePush ne peut techniquement publier une mise à jour OTA que si elle ne modifie aucun écran existant de l'application, un nouvel écran provoquant systématiquement ce type d'échec.", "is_correct": false },
+        { "id": "d", "text": "Ligne 6 : une permission ne peut techniquement jamais être demandée à l'utilisateur après la toute première installation de l'application, quelle que soit la nature de la mise à jour envoyée par la suite.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cette fonctionnalité nécessite une nouvelle permission (caméra) jamais déclarée dans le binaire natif de la dernière version approuvée. Une mise à jour OTA ne peut mettre à jour que le bundle JavaScript, pas le binaire natif qui contient les déclarations de permissions. Sans cette déclaration native, la permission ne peut pas être demandée correctement, provoquant l'échec de la fonctionnalité.",
+      "wrong_answer_explanations": {
+        "b": "Un écran utilisant la caméra peut parfaitement être ajouté à une application, y compris via une mise à jour ; le problème ici est spécifiquement que cette fonctionnalité nécessite une permission native jamais déclarée, pas une impossibilité générale d'ajouter un tel écran.",
+        "c": "CodePush peut parfaitement publier une mise à jour OTA ajoutant de nouveaux écrans JavaScript ; ce n'est pas une limitation technique tant que la fonctionnalité ne nécessite pas elle-même du nouveau code natif.",
+        "d": "Une permission peut parfaitement être demandée à l'utilisateur après la première installation, via une mise à jour complète du binaire natif déclarant correctement cette permission ; ce n'est pas figé définitivement dès l'installation initiale."
+      },
+      "memory_tip": "Une fonctionnalité nécessitant une nouvelle permission native ne peut pas fonctionner via une simple mise à jour OTA du bundle JavaScript.",
+      "concept_tested": "erreur_permission_native_via_ota"
+    },
+    {
+      "id_temp": "ota-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'un déploiement OTA prudent.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Élargir la diffusion à l'ensemble des utilisateurs, ou effectuer un rollback en cas de problème détecté" },
+        { "id": "b", "text": "Vérifier que le changement à déployer ne concerne que du JavaScript ou des ressources, sans nouveau code natif" },
+        { "id": "c", "text": "Surveiller les rapports de plantage ou les retours après cette diffusion initiale" },
+        { "id": "d", "text": "Publier la mise à jour OTA d'abord à un faible pourcentage d'utilisateurs" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On vérifie d'abord que le changement ne concerne que du JavaScript ou des ressources, puis on publie la mise à jour OTA d'abord à un faible pourcentage d'utilisateurs. On surveille ensuite les rapports de plantage ou les retours, avant d'élargir la diffusion ou d'effectuer un rollback en cas de problème détecté.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Vérifier l'éligibilité OTA → diffuser à un faible pourcentage → surveiller → élargir ou effectuer un rollback.",
+      "concept_tested": "ordre_deploiement_ota_prudent"
+    },
+    {
+      "id_temp": "ota-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Les systèmes de mise à jour OTA permettent généralement de revenir (rollback) à la version précédente du bundle JavaScript si un problème est détecté après la publication d'une mise à jour, sans nécessiter une nouvelle soumission complète au store.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : les systèmes de mise à jour OTA permettent généralement un rollback vers le bundle JavaScript précédent, sans nouvelle soumission au store.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est l'un des principaux avantages des mises à jour OTA, permettant de réagir rapidement en cas de problème détecté après publication."
+      },
+      "memory_tip": "Un rollback OTA revient au bundle JavaScript précédent, sans nouvelle soumission complète au store.",
+      "concept_tested": "capacite_rollback_ota"
+    },
+    {
+      "id_temp": "ota-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le terme désignant le retour à la version précédente d'un bundle.",
+      "code_snippet": "Si une mise à jour OTA récemment publiée provoque un problème inattendu, il est généralement possible d'effectuer un ___ vers la version précédente du bundle JavaScript, sans nouvelle soumission au store.",
+      "choices": [
+        { "id": "a", "text": "redémarrage", "is_correct": false },
+        { "id": "b", "text": "rollback", "is_correct": true },
+        { "id": "c", "text": "redéploiement natif", "is_correct": false },
+        { "id": "d", "text": "changement de plateforme", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un rollback permet de revenir à la version précédente du bundle JavaScript, sans nouvelle soumission complète au store.",
+      "wrong_answer_explanations": {
+        "a": "Un simple redémarrage de l'application ne revient pas automatiquement à un bundle JavaScript précédent ; il faut un mécanisme de rollback explicite.",
+        "c": "Un redéploiement natif nécessiterait justement une nouvelle soumission complète au store, contrairement à un rollback OTA qui l'évite précisément.",
+        "d": "Un changement de plateforme évoque le passage d'un système d'exploitation à un autre, sans rapport avec le retour à un bundle JavaScript précédent."
+      },
+      "memory_tip": "Un rollback OTA revient à la version précédente du bundle JavaScript, sans nouvelle soumission au store.",
+      "concept_tested": "definition_rollback_ota"
+    },
+    {
+      "id_temp": "ota-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi s'appuyer exclusivement sur des mises à jour OTA pour corriger des bugs critiques, sans jamais planifier également des publications natives classiques, peut-il devenir risqué à long terme ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une mise à jour OTA ne peut techniquement être envoyée qu'une seule fois au total pour une même application, rendant impossible toute correction ultérieure une fois cette limite atteinte.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une mise à jour OTA remplace automatiquement, dès son premier envoi, l'intégralité du processus de publication native de l'application pour toutes les mises à jour futures.", "is_correct": false },
+        { "id": "c", "text": "Parce que certains correctifs finissent par nécessiter un véritable changement de code natif (une nouvelle permission, un nouveau module natif, une mise à jour d'une dépendance native...) qu'une mise à jour OTA ne peut techniquement pas livrer ; une équipe reposant uniquement sur l'OTA sans processus de publication native régulier et maîtrisé pourrait alors se retrouver bloquée, incapable de déployer rapidement un correctif nécessitant un changement natif lorsque le besoin se présente réellement.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'une mise à jour OTA provoque systématiquement le rejet de toute soumission native ultérieure par le store, quel que soit le contenu de cette soumission.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Certains correctifs finissent par nécessiter un véritable changement de code natif, qu'une mise à jour OTA ne peut techniquement pas livrer. Une équipe reposant uniquement sur l'OTA sans processus de publication native régulier pourrait se retrouver bloquée, incapable de déployer rapidement un correctif nécessitant un changement natif.",
+      "wrong_answer_explanations": {
+        "a": "Une mise à jour OTA peut être envoyée un nombre illimité de fois au cours de la vie d'une application ; ce n'est absolument pas limité à un seul envoi total.",
+        "b": "Une mise à jour OTA ne remplace en rien le processus de publication native ; les deux mécanismes coexistent et répondent à des besoins différents et complémentaires.",
+        "d": "L'utilisation de mises à jour OTA n'a strictement aucun effet sur l'acceptation ou le rejet de soumissions natives ultérieures ; ce sont deux processus indépendants."
+      },
+      "memory_tip": "Certains correctifs nécessitent un changement natif que l'OTA ne peut pas livrer ; négliger les publications natives régulières peut bloquer une équipe.",
+      "concept_tested": "risque_dependance_exclusive_ota"
+    },
+    {
+      "id_temp": "ota-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Quelle conséquence cette absence de déploiement progressif a-t-elle sur l'ampleur de l'impact de ce bug, comparée à une approche appliquant la même discipline de déploiement progressif qu'une publication classique sur le store ?",
+      "code_snippet": "// Une mise à jour OTA est publiée directement à 100% des utilisateurs, sans déploiement progressif,\n// contrairement à l'approche recommandée pour une publication classique sur le store.\n// Cette mise à jour contient un bug JavaScript non détecté, affectant l'écran d'accueil de l'application.",
+      "choices": [
+        { "id": "a", "text": "Aucune différence réelle ; une mise à jour OTA touche nécessairement moins d'utilisateurs qu'une publication classique sur le store, quelle que soit la présence ou l'absence d'un déploiement progressif.", "is_correct": false },
+        { "id": "b", "text": "L'absence de déploiement progressif empêche techniquement ce bug de se manifester, contrairement à une mise à jour progressive qui l'aurait au contraire révélé plus largement.", "is_correct": false },
+        { "id": "c", "text": "Une mise à jour OTA publiée à 100% ne peut techniquement affecter que les nouveaux utilisateurs de l'application, jamais ceux l'ayant déjà installée avant cette mise à jour.", "is_correct": false },
+        { "id": "d", "text": "L'ensemble des utilisateurs recevant cette mise à jour OTA est exposé simultanément au bug dès sa diffusion, sans aucune possibilité d'en limiter l'ampleur avant sa détection, contrairement à une approche de déploiement progressif qui aurait permis de détecter ce problème sur un faible pourcentage d'utilisateurs avant d'interrompre ou de corriger la diffusion, réduisant ainsi le nombre total de personnes affectées.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'ensemble des utilisateurs recevant cette mise à jour OTA est exposé simultanément au bug dès sa diffusion, sans possibilité d'en limiter l'ampleur avant sa détection. Une approche de déploiement progressif aurait permis de détecter ce problème sur un faible pourcentage d'utilisateurs avant d'interrompre ou de corriger la diffusion.",
+      "wrong_answer_explanations": {
+        "a": "Une mise à jour OTA peut parfaitement toucher autant d'utilisateurs qu'une publication classique, voire plus rapidement puisqu'elle ne nécessite pas de téléchargement manuel depuis le store ; ce n'est pas nécessairement moins d'utilisateurs touchés.",
+        "b": "L'absence de déploiement progressif n'empêche absolument pas un bug de se manifester ; elle augmente au contraire le nombre d'utilisateurs exposés simultanément à ce bug.",
+        "c": "Une mise à jour OTA affecte précisément les utilisateurs ayant déjà installé l'application (c'est là tout son intérêt) ; elle ne se limite absolument pas aux nouveaux utilisateurs."
+      },
+      "memory_tip": "Sans déploiement progressif, une mise à jour OTA expose immédiatement l'ensemble des utilisateurs à un bug non détecté.",
+      "concept_tested": "consequence_absence_deploiement_progressif_ota"
+    },
+    {
+      "id_temp": "ota-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Un bug JavaScript introduit par une mise à jour OTA affecte immédiatement l'intégralité des utilisateurs de l'application, sans qu'aucune marge n'ait permis de limiter cet impact avant sa détection. Quelle est la cause de cette situation, au niveau de la configuration de publication OTA ?",
+      "code_snippet": "1: // Configuration de publication OTA (CodePush)\n2: pourcentage_deploiement_ota: 100\n3: deploiement_progressif_ota_active: false",
+      "choices": [
+        { "id": "a", "text": "Lignes 2-3 : le déploiement progressif est explicitement désactivé pour cette mise à jour OTA ('deploiement_progressif_ota_active: false'), et le pourcentage de déploiement est directement fixé à 100 ; la mise à jour a donc été appliquée immédiatement à l'ensemble des utilisateurs dès sa publication, sans aucune possibilité de limiter l'exposition à un bug non détecté, de la même façon qu'une publication classique sur le store sans déploiement progressif.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : une valeur de 100 pour 'pourcentage_deploiement_ota' est techniquement invalide pour une mise à jour OTA, contrairement à une publication classique sur le store où cette valeur serait acceptée.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : 'deploiement_progressif_ota_active: false' provoque systématiquement un rejet immédiat de la mise à jour OTA par le service utilisé (comme CodePush), indépendamment de tout bug ultérieur.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un commentaire mentionnant explicitement 'CodePush' dans un fichier de configuration invaliderait automatiquement l'ensemble de cette configuration.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le déploiement progressif est explicitement désactivé pour cette mise à jour OTA, et le pourcentage de déploiement est directement fixé à 100. La mise à jour a donc été appliquée immédiatement à l'ensemble des utilisateurs, sans aucune possibilité de limiter l'exposition à un bug non détecté. Il faudrait activer le déploiement progressif avec un pourcentage initial plus faible, comme pour une publication classique.",
+      "wrong_answer_explanations": {
+        "b": "Une valeur de 100% est parfaitement valide techniquement pour une mise à jour OTA ; ce n'est simplement pas la pratique la plus prudente, pas une valeur invalide.",
+        "c": "Désactiver le déploiement progressif d'une mise à jour OTA n'entraîne aucun rejet automatique par le service utilisé ; c'est une option de diffusion valide, seulement plus risquée en cas de bug non détecté.",
+        "d": "Un commentaire dans un fichier de configuration peut parfaitement mentionner le nom d'un outil comme 'CodePush', sans invalider le reste de la configuration."
+      },
+      "memory_tip": "Une configuration OTA à 100% dès le départ, sans déploiement progressif, expose immédiatement l'ensemble des utilisateurs à un bug non détecté.",
+      "concept_tested": "erreur_configuration_ota_sans_deploiement_progressif"
+    },
+    {
+      "id_temp": "ota-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept avancé de mise à jour OTA à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Mise à jour obligatoire (forcée)", "right": "Mise à jour OTA que l'utilisateur doit accepter avant de pouvoir continuer à utiliser l'application" },
+        { "left": "Mise à jour optionnelle", "right": "Mise à jour OTA que l'utilisateur peut choisir d'appliquer plus tard, sans blocage immédiat" },
+        { "left": "Déploiement progressif OTA", "right": "Application de la même discipline de diffusion graduelle qu'une publication classique, également recommandée pour les mises à jour OTA" },
+        { "left": "Limite native de l'OTA", "right": "Impossibilité pour une mise à jour OTA de modifier le code natif, les permissions déclarées, ou d'ajouter un nouveau module natif" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les aspects avancés des mises à jour OTA : le caractère obligatoire ou non, la nécessité d'un déploiement progressif, et la limite structurelle liée au natif.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Obligatoire bloque, optionnelle laisse le choix, le déploiement progressif limite les risques, la limite native reste incontournable.",
+      "concept_tested": "concepts_avances_ota_synthese"
+    },
+    {
+      "id_temp": "ota-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi les mises à jour OTA constituent-elles un complément précieux au processus de publication classique sur un store, plutôt qu'un remplacement total de celui-ci ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'utiliser des mises à jour OTA et des publications classiques au sein d'une même application, ces deux mécanismes étant mutuellement exclusifs.", "is_correct": false },
+        { "id": "b", "text": "Parce que les mises à jour OTA permettent de corriger rapidement des bugs JavaScript ou des ajustements mineurs sans attendre un nouveau cycle complet de revue, mais restent structurellement limitées au bundle JavaScript et ne peuvent jamais modifier le code natif, les permissions ou les modules natifs de l'application ; elles nécessitent par ailleurs la même discipline de déploiement progressif qu'une publication classique pour éviter d'exposer immédiatement l'ensemble des utilisateurs à un bug non détecté, ce qui en fait un outil complémentaire puissant, mais jamais un substitut complet au processus de publication classique.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois les mises à jour OTA correctement configurées, il devient inutile de continuer à publier de nouvelles versions complètes de l'application sur le store, quel que soit le type de changement à apporter.", "is_correct": false },
+        { "id": "d", "text": "Parce que les mises à jour OTA garantissent systématiquement, sans configuration supplémentaire, qu'aucun bug ne pourra jamais affecter l'ensemble des utilisateurs simultanément, contrairement à une publication classique.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les mises à jour OTA permettent de corriger rapidement des bugs JavaScript sans attendre un nouveau cycle de revue, mais restent structurellement limitées au bundle JavaScript. Elles nécessitent la même discipline de déploiement progressif qu'une publication classique, ce qui en fait un outil complémentaire puissant, mais jamais un substitut complet au processus de publication classique.",
+      "wrong_answer_explanations": {
+        "a": "Une même application peut parfaitement combiner mises à jour OTA et publications classiques ; ce ne sont absolument pas des mécanismes mutuellement exclusifs.",
+        "c": "Toute publication de nouvelle version nécessitant un changement natif reste toujours indispensable, quelle que soit la qualité de la configuration OTA mise en place.",
+        "d": "Une mise à jour OTA ne garantit rien automatiquement contre l'exposition de l'ensemble des utilisateurs à un bug ; c'est justement la discipline du déploiement progressif, non automatique, qui permet de limiter ce risque, comme démontré dans ce module."
+      },
+      "memory_tip": "L'OTA complète la publication classique sans la remplacer : limitée au JS, elle nécessite la même discipline de déploiement progressif.",
+      "concept_tested": "importance_ota_complement_publication_classique"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Mise à jour OTA",
+      "short_definition": "Mise à jour du bundle JavaScript d'une application déjà installée, sans passer par une nouvelle soumission complète au store.",
+      "concrete_example": "Une correction de calcul déployée en quelques minutes à l'ensemble des utilisateurs, sans attendre une revue du store."
+    },
+    {
+      "term": "CodePush / Expo Updates",
+      "short_definition": "Solutions permettant de publier et de gérer des mises à jour OTA pour une application React Native.",
+      "concrete_example": "Publier une nouvelle version du bundle JavaScript via CodePush, consultable immédiatement par les appareils connectés."
+    },
+    {
+      "term": "Rollback (OTA)",
+      "short_definition": "Possibilité de revenir à la version précédente du bundle JavaScript si une mise à jour OTA pose problème, sans nouvelle soumission au store.",
+      "concrete_example": "Un rollback immédiat vers le bundle précédent après la détection d'un bug critique introduit par la dernière mise à jour OTA."
+    },
+    {
+      "term": "Déploiement progressif OTA",
+      "short_definition": "Application de la même discipline de diffusion graduelle qu'une publication classique, également recommandée pour les mises à jour OTA.",
+      "concrete_example": "Diffuser d'abord une mise à jour OTA à 10% des utilisateurs, avant de l'élargir après quelques jours sans incident."
+    }
+  ]
+}

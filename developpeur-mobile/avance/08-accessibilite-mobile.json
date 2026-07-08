@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "avance",
+  "module": "Accessibilité mobile",
+  "lesson": {
+    "title": "Rendre une interface compréhensible avec VoiceOver et TalkBack",
+    "duration_estimate_minutes": 10,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "VoiceOver (iOS) et TalkBack (Android) sont des lecteurs d'écran intégrés, lisant à voix haute le contenu de l'interface pour les utilisateurs malvoyants ou non-voyants, qui naviguent principalement par des gestes tactiles spécifiques."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "accessibilityLabel fournit une description textuelle destinée au lecteur d'écran, utile lorsque le contenu visuel seul (comme une icône sans texte) n'est pas suffisamment clair. accessibilityRole indique le type d'élément (bouton, en-tête, image...), précisant comment interagir avec lui."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Une simple relecture visuelle ne suffit pas à garantir l'accessibilité d'une interface ; tester réellement avec un lecteur d'écran activé reste nécessaire, ce qu'il annonce concrètement n'étant pas toujours évident à deviner en se basant uniquement sur l'apparence visuelle."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un accessibilityLabel doit refléter la même information essentielle que ce qui est visuellement affiché, y compris des éléments comme un statut 'non lu' représenté uniquement par une couleur ou un point, sous peine de rendre l'interface incomplète pour un utilisateur de lecteur d'écran."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Une icône sans accessibilityLabel ressemble à un panneau routier affichant uniquement un pictogramme énigmatique, sans légende, pour quelqu'un qui ne peut pas voir l'image : le sens reste totalement inaccessible sans une description explicite."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "access-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que sont VoiceOver (sur iOS) et TalkBack (sur Android) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Des lecteurs d'écran intégrés aux systèmes d'exploitation mobiles, lisant à voix haute le contenu de l'interface pour les utilisateurs malvoyants ou non-voyants, qui naviguent alors principalement par des gestes tactiles spécifiques plutôt que par une interaction visuelle directe avec les éléments affichés.", "is_correct": true },
+        { "id": "b", "text": "Des composants React Native distincts, devant être installés séparément via une bibliothèque tierce, absents par défaut de tout appareil mobile.", "is_correct": false },
+        { "id": "c", "text": "Des outils exclusivement destinés aux développeurs pendant la phase de test, jamais activés ni utilisés par un utilisateur final de l'application.", "is_correct": false },
+        { "id": "d", "text": "Des services de traduction automatique convertissant en temps réel le texte affiché d'une langue à une autre, sans rapport avec l'accessibilité visuelle.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "VoiceOver et TalkBack sont des lecteurs d'écran intégrés aux systèmes d'exploitation mobiles, lisant à voix haute le contenu de l'interface pour les utilisateurs malvoyants ou non-voyants, qui naviguent principalement par des gestes tactiles spécifiques.",
+      "wrong_answer_explanations": {
+        "b": "VoiceOver et TalkBack sont intégrés nativement à iOS et Android respectivement ; ils ne nécessitent aucune installation séparée via une bibliothèque tierce.",
+        "c": "VoiceOver et TalkBack sont avant tout des outils destinés aux utilisateurs finaux malvoyants ou non-voyants ; les développeurs les activent aussi pour tester, mais ce n'est pas leur usage principal.",
+        "d": "VoiceOver et TalkBack lisent le contenu existant dans la langue de l'interface ; ils ne traduisent rien automatiquement d'une langue à une autre."
+      },
+      "memory_tip": "VoiceOver et TalkBack sont les lecteurs d'écran intégrés d'iOS et d'Android, lisant à voix haute le contenu de l'interface.",
+      "concept_tested": "definition_voiceover_talkback"
+    },
+    {
+      "id_temp": "access-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un lecteur d'écran s'appuie sur des métadonnées comme accessibilityLabel pour décrire un composant lorsque son contenu visible seul (comme une icône sans texte l'accompagnant) ne fournit pas une description claire pour une personne ne pouvant pas le voir.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un lecteur d'écran s'appuie sur accessibilityLabel pour décrire un composant lorsque son contenu visible seul, comme une icône sans texte, ne fournit pas une description claire.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément le rôle principal d'accessibilityLabel, combler l'absence de description textuelle claire du contenu visuel."
+      },
+      "memory_tip": "accessibilityLabel comble l'absence de description claire lorsque le contenu visuel seul (comme une icône) ne suffit pas.",
+      "concept_tested": "role_accessibilitylabel"
+    },
+    {
+      "id_temp": "access-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la prop fournissant une description textuelle pour un lecteur d'écran.",
+      "code_snippet": "<TouchableOpacity ___=\"Supprimer cet article\">\n  <IconePoubelle />\n</TouchableOpacity>",
+      "choices": [
+        { "id": "a", "text": "title", "is_correct": false },
+        { "id": "b", "text": "accessibilityLabel", "is_correct": true },
+        { "id": "c", "text": "placeholder", "is_correct": false },
+        { "id": "d", "text": "testID", "is_correct": false }
+      ],
+      "correct_answer_explanation": "accessibilityLabel fournit une description textuelle destinée au lecteur d'écran, ici 'Supprimer cet article'.",
+      "wrong_answer_explanations": {
+        "a": "title n'est pas une prop standard de composants comme TouchableOpacity pour fournir une description à un lecteur d'écran.",
+        "c": "placeholder affiche un texte indicatif dans un champ de saisie vide, sans rapport avec la description destinée à un lecteur d'écran.",
+        "d": "testID identifie un composant pour les tests automatisés, sans rapport avec la description fournie à un lecteur d'écran."
+      },
+      "memory_tip": "accessibilityLabel fournit la description textuelle qu'un lecteur d'écran annonce pour un composant.",
+      "concept_tested": "definition_accessibilitylabel"
+    },
+    {
+      "id_temp": "access-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Quelle différence un utilisateur de VoiceOver ou TalkBack percevra-t-il concrètement entre la version A et la version B de ce bouton, en le sélectionnant avec son lecteur d'écran ?",
+      "code_snippet": "// Version A, sans description pour lecteur d'écran :\n<TouchableOpacity onPress={supprimerArticle}>\n  <IconePoubelle />\n</TouchableOpacity>\n\n// Version B, avec description pour lecteur d'écran :\n<TouchableOpacity onPress={supprimerArticle} accessibilityLabel=\"Supprimer cet article\">\n  <IconePoubelle />\n</TouchableOpacity>",
+      "choices": [
+        { "id": "a", "text": "Aucune différence perceptible ; un lecteur d'écran ignore systématiquement la prop accessibilityLabel, quelle que soit sa valeur, et se base uniquement sur le contenu visuel du composant.", "is_correct": false },
+        { "id": "b", "text": "La version A sera annoncée comme 'Supprimer cet article' au même titre que la version B, le lecteur d'écran devinant automatiquement l'intention du bouton à partir de la seule icône affichée.", "is_correct": false },
+        { "id": "c", "text": "Dans la version A, le lecteur d'écran ne dispose d'aucune description textuelle claire à annoncer pour ce bouton (au mieux un nom générique ou technique lié à l'icône, au pire rien d'exploitable) ; dans la version B, grâce à accessibilityLabel, le lecteur d'écran annonce clairement 'Supprimer cet article', permettant à l'utilisateur de comprendre précisément l'action associée à ce bouton avant de l'activer.", "is_correct": true },
+        { "id": "d", "text": "La version B provoque une erreur de rendu bloquante, un TouchableOpacity ne pouvant techniquement pas recevoir simultanément une prop onPress et une prop accessibilityLabel.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Dans la version A, le lecteur d'écran ne dispose d'aucune description textuelle claire à annoncer pour ce bouton. Dans la version B, grâce à accessibilityLabel, le lecteur d'écran annonce clairement 'Supprimer cet article', permettant à l'utilisateur de comprendre précisément l'action avant de l'activer.",
+      "wrong_answer_explanations": {
+        "a": "Un lecteur d'écran prend justement en compte accessibilityLabel lorsqu'elle est fournie ; ce n'est absolument pas ignoré.",
+        "b": "Un lecteur d'écran ne devine jamais automatiquement l'intention d'une icône sans description textuelle explicite ; sans accessibilityLabel, l'annonce reste peu claire ou générique.",
+        "d": "Un TouchableOpacity peut parfaitement recevoir simultanément onPress et accessibilityLabel ; ce sont deux props complémentaires, sans aucun conflit technique entre elles."
+      },
+      "memory_tip": "Sans accessibilityLabel, un bouton icône seul reste peu clair pour un lecteur d'écran ; avec elle, l'action devient explicite.",
+      "concept_tested": "fonctionnement_accessibilitylabel_bouton_icone"
+    },
+    {
+      "id_temp": "access-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément d'accessibilité mobile à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "VoiceOver / TalkBack", "right": "Lecteurs d'écran intégrés aux systèmes d'exploitation, lisant à voix haute le contenu de l'interface" },
+        { "left": "accessibilityLabel", "right": "Description textuelle destinée au lecteur d'écran, utile lorsque le contenu visuel seul (comme une icône) n'est pas suffisamment clair" },
+        { "left": "accessibilityRole", "right": "Information indiquant au lecteur d'écran le type d'élément concerné (bouton, en-tête, image...), précisant comment interagir avec lui" },
+        { "left": "accessibilityHint", "right": "Indication supplémentaire décrivant ce qui se passera après une interaction avec l'élément concerné" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent les bases de l'accessibilité mobile : les lecteurs d'écran eux-mêmes, et les métadonnées (label, role, hint) qui les guident.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "VoiceOver/TalkBack lisent, accessibilityLabel décrit, accessibilityRole précise le type, accessibilityHint annonce la conséquence.",
+      "concept_tested": "elements_accessibilite_mobile"
+    },
+    {
+      "id_temp": "access-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la prop accessibilityRole est-elle importante, au-delà de la simple description textuelle fournie par accessibilityLabel ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'accessibilityRole détermine exclusivement la couleur de fond appliquée à un composant lorsqu'un lecteur d'écran est activé sur l'appareil.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'accessibilityRole remplace entièrement le besoin de fournir un accessibilityLabel, rendant cette dernière prop redondante et inutile dès qu'un rôle est défini.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'accessibilityRole ralentit techniquement la lecture du contenu par le lecteur d'écran, permettant à l'utilisateur de mieux suivre chaque élément annoncé.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'accessibilityRole informe le lecteur d'écran du type d'élément concerné (comme 'button' pour un bouton ou 'header' pour un titre de section), ce qui permet à l'utilisateur de comprendre non seulement ce que décrit l'élément, mais aussi comment il peut interagir avec lui (par exemple, qu'un élément annoncé comme un bouton peut être activé, contrairement à un simple texte informatif).", "is_correct": true }
+      ],
+      "correct_answer_explanation": "accessibilityRole informe le lecteur d'écran du type d'élément concerné, ce qui permet à l'utilisateur de comprendre non seulement ce que décrit l'élément, mais aussi comment il peut interagir avec lui.",
+      "wrong_answer_explanations": {
+        "a": "accessibilityRole n'a aucun rapport avec la couleur de fond d'un composant ; c'est une information purement destinée au lecteur d'écran, sans effet visuel.",
+        "b": "accessibilityRole et accessibilityLabel sont complémentaires, pas redondantes : l'une décrit le contenu, l'autre précise le type d'élément et son comportement possible.",
+        "c": "accessibilityRole n'a aucun effet sur la vitesse de lecture du contenu par le lecteur d'écran ; elle fournit une information de type, pas de rythme."
+      },
+      "memory_tip": "accessibilityRole précise le type d'élément (bouton, en-tête...), indiquant comment interagir avec lui, en complément du texte descriptif.",
+      "concept_tested": "raison_importance_accessibilityrole"
+    },
+    {
+      "id_temp": "access-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Un utilisateur de VoiceOver signale ne jamais comprendre à quoi sert le bouton représenté par une icône de poubelle sur cet écran. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function CarteArticle({ article, onSupprimer }) {\n2:   return (\n3:     <View>\n4:       <Text>{article.nom}</Text>\n5:       <TouchableOpacity onPress={() => onSupprimer(article.id)}>\n6:         <IconePoubelle />\n7:       </TouchableOpacity>\n8:     </View>\n9:   );\n10: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 5-6 : le TouchableOpacity contenant l'icône de poubelle ne reçoit aucune prop accessibilityLabel ; sans texte visible à l'intérieur du bouton (uniquement une icône), le lecteur d'écran ne dispose d'aucune description claire de l'action associée à ce bouton, laissant l'utilisateur de VoiceOver sans indication compréhensible de sa fonction réelle. Il faudrait ajouter une prop accessibilityLabel, comme 'Supprimer {article.nom}', à ce TouchableOpacity.", "is_correct": true },
+        { "id": "b", "text": "Ligne 4 : le composant Text affichant 'article.nom' doit obligatoirement recevoir lui-même une prop accessibilityLabel identique pour que le lecteur d'écran fonctionne correctement sur l'ensemble de l'écran.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : un composant recevant une prop nommée 'onSupprimer' ne peut techniquement pas être compatible avec un lecteur d'écran, quelle que soit sa configuration interne.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : un composant View englobant plusieurs éléments (Text et TouchableOpacity) ne peut techniquement jamais être correctement lu par VoiceOver ou TalkBack.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le TouchableOpacity contenant l'icône de poubelle ne reçoit aucune prop accessibilityLabel. Sans texte visible à l'intérieur du bouton, le lecteur d'écran ne dispose d'aucune description claire de l'action associée. Il faudrait ajouter une prop accessibilityLabel, comme 'Supprimer {article.nom}', à ce TouchableOpacity.",
+      "wrong_answer_explanations": {
+        "b": "Un composant Text affichant déjà un texte visible (comme le nom de l'article) est généralement lu directement par le lecteur d'écran sans nécessiter un accessibilityLabel supplémentaire ; ce n'est pas la cause du problème ici.",
+        "c": "Le nom d'une prop reçue par un composant (comme 'onSupprimer') n'a strictement aucune influence sur sa compatibilité avec un lecteur d'écran.",
+        "d": "Un View englobant plusieurs éléments est parfaitement compatible avec VoiceOver ou TalkBack ; c'est une structure tout à fait normale et couramment utilisée."
+      },
+      "memory_tip": "Un bouton icône seul, sans accessibilityLabel, ne fournit aucune description claire à un utilisateur de lecteur d'écran.",
+      "concept_tested": "erreur_bouton_icone_sans_label"
+    },
+    {
+      "id_temp": "access-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques pour rendre un composant accessible.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Tester réellement l'écran avec un lecteur d'écran activé (VoiceOver ou TalkBack)" },
+        { "id": "b", "text": "Identifier un élément non textuel ou ambigu pour un lecteur d'écran (comme un bouton avec seulement une icône)" },
+        { "id": "c", "text": "Ajouter une prop accessibilityRole précisant le type d'élément concerné" },
+        { "id": "d", "text": "Ajouter une prop accessibilityLabel décrivant clairement l'action ou le contenu de cet élément" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On identifie d'abord un élément non textuel ou ambigu, puis on lui ajoute une prop accessibilityLabel décrivant clairement son action. On ajoute ensuite une prop accessibilityRole précisant le type d'élément, avant de tester réellement l'écran avec un lecteur d'écran activé.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Identifier l'élément ambigu → ajouter accessibilityLabel → ajouter accessibilityRole → tester avec un lecteur d'écran réel.",
+      "concept_tested": "ordre_rendre_composant_accessible"
+    },
+    {
+      "id_temp": "access-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Une simple relecture visuelle d'une interface ne suffit pas à garantir son accessibilité ; tester réellement cette interface avec un lecteur d'écran activé (VoiceOver ou TalkBack) reste nécessaire, ce qu'un lecteur d'écran annonce concrètement n'étant pas toujours évident à deviner en se basant uniquement sur l'apparence visuelle du composant.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : une relecture visuelle ne suffit pas à garantir l'accessibilité ; tester réellement avec un lecteur d'écran activé reste nécessaire.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est une bonne pratique essentielle, une interface pouvant sembler parfaitement claire visuellement tout en étant confuse ou incomplète pour un lecteur d'écran."
+      },
+      "memory_tip": "Une relecture visuelle ne suffit pas ; tester réellement avec un lecteur d'écran activé reste nécessaire pour garantir l'accessibilité.",
+      "concept_tested": "necessite_test_lecteur_ecran_reel"
+    },
+    {
+      "id_temp": "access-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la prop indiquant le type d'un élément au lecteur d'écran.",
+      "code_snippet": "<Text ___=\"header\">Mes commandes</Text>\n// Indique au lecteur d'écran que ce texte constitue un titre de section, pas un simple paragraphe.",
+      "choices": [
+        { "id": "a", "text": "accessibilityLabel", "is_correct": false },
+        { "id": "b", "text": "accessibilityRole", "is_correct": true },
+        { "id": "c", "text": "accessibilityHint", "is_correct": false },
+        { "id": "d", "text": "accessibilityState", "is_correct": false }
+      ],
+      "correct_answer_explanation": "accessibilityRole indique au lecteur d'écran le type d'élément concerné, ici 'header' pour un titre de section.",
+      "wrong_answer_explanations": {
+        "a": "accessibilityLabel fournit une description textuelle du contenu, pas le type d'élément (comme 'header' ou 'button').",
+        "c": "accessibilityHint décrit ce qui se passera après une interaction, pas le type de l'élément lui-même.",
+        "d": "accessibilityState décrit un état (comme sélectionné ou désactivé), pas le type général de l'élément."
+      },
+      "memory_tip": "accessibilityRole indique le type d'un élément (header, button, image...) au lecteur d'écran.",
+      "concept_tested": "definition_accessibilityrole"
+    },
+    {
+      "id_temp": "access-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi un accessibilityLabel qui contredit ou ne correspond pas au texte visible d'un composant peut-il poser problème, au-delà du simple risque de confusion pour un utilisateur de lecteur d'écran ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un tel décalage provoque systématiquement une erreur de rendu bloquante, React Native comparant automatiquement accessibilityLabel au texte visuel affiché.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un accessibilityLabel différent du texte visible est techniquement interdit par les systèmes d'exploitation, qui rejettent immédiatement tout composant présentant cette incohérence.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un utilisateur de lecteur d'écran, ou toute autre technologie d'assistance s'appuyant sur cette information, perçoit alors une réalité différente de celle vue par un utilisateur voyant ; cela peut créer une confusion lors d'un échange entre deux utilisateurs (l'un voyant, l'autre non) faisant référence au même élément d'interface avec des descriptions incohérentes, ou compliquer un test automatisé s'appuyant sur ce texte pour interagir avec l'interface, l'accessibilityLabel devant généralement refléter la même information essentielle que ce qui est visuellement affiché, formulée de façon adaptée à une lecture à voix haute.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un tel décalage désactive automatiquement et définitivement le lecteur d'écran pour l'ensemble de l'application, dès sa première rencontre avec ce composant.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un utilisateur de lecteur d'écran perçoit alors une réalité différente de celle vue par un utilisateur voyant, ce qui peut créer une confusion lors d'un échange entre les deux, ou compliquer un test automatisé s'appuyant sur ce texte. L'accessibilityLabel devrait refléter la même information essentielle que ce qui est visuellement affiché.",
+      "wrong_answer_explanations": {
+        "a": "React Native ne compare jamais automatiquement accessibilityLabel au texte visuel affiché ; ce n'est pas une source d'erreur de rendu bloquante.",
+        "b": "Aucun système d'exploitation ne rejette un composant du simple fait que son accessibilityLabel diffère de son texte visible ; c'est une pratique déconseillée, pas une interdiction technique.",
+        "d": "Un tel décalage n'a strictement aucun effet sur la désactivation du lecteur d'écran ; il continue de fonctionner normalement, simplement avec une annonce potentiellement incohérente."
+      },
+      "memory_tip": "Un accessibilityLabel incohérent avec le texte visible crée une confusion entre utilisateurs et complique les tests automatisés basés sur ce texte.",
+      "concept_tested": "raison_coherence_accessibilitylabel_visuel"
+    },
+    {
+      "id_temp": "access-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Quelle information visuelle importante n'est jamais communiquée à un utilisateur de lecteur d'écran par ce composant, contrairement à un utilisateur voyant ?",
+      "code_snippet": "function NotificationItem({ notification }) {\n  return (\n    <View style={{ flexDirection: 'row' }}>\n      {!notification.lue && <View style={{ width: 8, height: 8, backgroundColor: 'blue', borderRadius: 4 }} />}\n      <Text accessibilityLabel={notification.titre}>{notification.titre}</Text>\n    </View>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Le titre de la notification lui-même, celui-ci n'étant jamais transmis correctement au lecteur d'écran malgré la prop accessibilityLabel présente.", "is_correct": false },
+        { "id": "b", "text": "Aucune information n'est manquante ; le lecteur d'écran annonce systématiquement, de façon automatique, la présence ou l'absence du petit point bleu indiquant une notification non lue.", "is_correct": false },
+        { "id": "c", "text": "La couleur exacte du petit point ('blue'), une information que le lecteur d'écran devrait également annoncer de façon systématique, indépendamment du reste du composant.", "is_correct": false },
+        { "id": "d", "text": "Le statut 'non lue' de la notification, visuellement représenté par le petit point bleu (View conditionnel), n'est associé à aucune information textuelle transmise au lecteur d'écran ; celui-ci n'annonce donc que le titre de la notification (via accessibilityLabel), sans jamais indiquer si elle est lue ou non, une information pourtant clairement visible et significative pour un utilisateur voyant.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le statut 'non lue' de la notification, visuellement représenté par le petit point bleu, n'est associé à aucune information textuelle transmise au lecteur d'écran. Celui-ci n'annonce donc que le titre de la notification, sans jamais indiquer si elle est lue ou non, une information pourtant clairement visible pour un utilisateur voyant.",
+      "wrong_answer_explanations": {
+        "a": "Le titre est bien transmis correctement au lecteur d'écran via accessibilityLabel ; ce n'est pas lui qui pose problème dans ce composant.",
+        "b": "Un composant View purement visuel (comme ce petit point) n'est jamais automatiquement annoncé par un lecteur d'écran ; aucune information textuelle ne lui est associée ici.",
+        "c": "Un lecteur d'écran n'annonce jamais automatiquement une valeur de couleur CSS comme 'blue' ; il faudrait une information textuelle explicite décrivant la signification de cet élément visuel, pas sa couleur technique."
+      },
+      "memory_tip": "Un indicateur purement visuel (comme un point de couleur) sans texte associé reste invisible pour un lecteur d'écran.",
+      "concept_tested": "bug_information_visuelle_non_retranscrite"
+    },
+    {
+      "id_temp": "access-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Un audit d'accessibilité révèle qu'un utilisateur de lecteur d'écran ne peut jamais distinguer une notification lue d'une notification non lue, contrairement à un utilisateur voyant. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function NotificationItem({ notification }) {\n2:   return (\n3:     <View style={{ flexDirection: 'row' }}>\n4:       {!notification.lue && <View style={{ width: 8, height: 8, backgroundColor: 'blue', borderRadius: 4 }} />}\n5:       <Text accessibilityLabel={notification.titre}>{notification.titre}</Text>\n6:     </View>\n7:   );\n8: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 4 : le petit indicateur visuel de notification non lue (une View bleue conditionnelle) ne porte aucune information textuelle exploitable par un lecteur d'écran ; seul le titre de la notification (ligne 5) est associé à un accessibilityLabel, sans jamais mentionner son statut lu/non lu. Il faudrait enrichir l'accessibilityLabel du composant englobant (ou du Text) pour inclure cette information, par exemple : 'Non lue, {notification.titre}' lorsque la notification n'est pas encore lue.", "is_correct": true },
+        { "id": "b", "text": "Ligne 5 : la prop accessibilityLabel appliquée à un composant Text est techniquement ignorée par tous les lecteurs d'écran, seule la prop accessibilityRole ayant un effet réel sur un composant Text.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : un composant View utilisant flexDirection: 'row' ne peut techniquement jamais être correctement interprété par un lecteur d'écran, quel que soit son contenu.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un composant recevant une prop nommée 'notification' ne peut techniquement pas être rendu accessible, ce nom de prop n'étant pas reconnu par les lecteurs d'écran.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le petit indicateur visuel de notification non lue ne porte aucune information textuelle exploitable par un lecteur d'écran ; seul le titre est associé à un accessibilityLabel, sans jamais mentionner son statut lu/non lu. Il faudrait enrichir l'accessibilityLabel pour inclure cette information, par exemple 'Non lue, {notification.titre}'.",
+      "wrong_answer_explanations": {
+        "b": "accessibilityLabel est parfaitement prise en compte par les lecteurs d'écran sur un composant Text ; ce n'est absolument pas ignorée.",
+        "c": "Un View utilisant flexDirection: 'row' est parfaitement compatible avec un lecteur d'écran ; cette propriété de style n'a aucun effet sur l'interprétation du contenu par le lecteur d'écran.",
+        "d": "Le nom d'une prop reçue par un composant n'a strictement aucune influence sur sa compatibilité avec un lecteur d'écran."
+      },
+      "memory_tip": "Une information visuelle significative (comme un statut non lu) doit être explicitement retranscrite dans l'accessibilityLabel pour être perçue par un lecteur d'écran.",
+      "concept_tested": "erreur_statut_visuel_non_retranscrit"
+    },
+    {
+      "id_temp": "access-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque bonne pratique d'accessibilité à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "accessibilityLabel reflète l'essentiel visuel", "right": "Principe selon lequel la description destinée au lecteur d'écran doit correspondre à l'information visuelle réellement affichée, sans contradiction" },
+        { "left": "Test avec lecteur d'écran actif", "right": "Vérification indispensable, une relecture uniquement visuelle ne suffisant pas à garantir l'accessibilité réelle d'une interface" },
+        { "left": "Taille de cible tactile (accessibilité)", "right": "Dimension minimale d'un élément interactif, facilitant son activation pour des utilisateurs ayant des difficultés de précision tactile" },
+        { "left": "accessibilityHint", "right": "Indication supplémentaire décrivant ce qui se passera après une interaction avec l'élément concerné" }
+      ],
+      "correct_answer_explanation": "Ces bonnes pratiques couvrent des aspects essentiels de l'accessibilité mobile : cohérence de l'accessibilityLabel, nécessité d'un test réel, taille tactile suffisante, et contexte supplémentaire via accessibilityHint.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "L'accessibilityLabel doit refléter le visuel, un test réel reste indispensable, une cible tactile suffisante aide, accessibilityHint donne du contexte.",
+      "concept_tested": "bonnes_pratiques_accessibilite_synthese"
+    },
+    {
+      "id_temp": "access-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi l'accessibilité (compatibilité avec VoiceOver et TalkBack) doit-elle être considérée comme une préoccupation de premier ordre dès la conception d'une interface, plutôt que comme un ajout tardif et secondaire ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'ajouter un accessibilityLabel ou un accessibilityRole une fois qu'un composant a déjà été publié dans une version de l'application.", "is_correct": false },
+        { "id": "b", "text": "Parce que, comme démontré dans ce module, l'absence d'une description claire (accessibilityLabel), d'un rôle précis (accessibilityRole), ou d'une information visuelle essentielle correctement retranscrite (comme un statut non lu) peut rendre une interface totalement incompréhensible ou incomplète pour un utilisateur de lecteur d'écran, alors même qu'elle semble parfaitement claire visuellement ; seule une prise en compte systématique de l'accessibilité, vérifiée par un test réel avec VoiceOver ou TalkBack activé, garantit une expérience réellement équivalente pour l'ensemble des utilisateurs.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois l'accessibilité correctement prise en compte, il devient inutile de continuer à tester visuellement l'interface de l'application sur un appareil réel.", "is_correct": false },
+        { "id": "d", "text": "Parce que VoiceOver et TalkBack corrigent automatiquement, sans aucune configuration de la part du développeur, toute interface mal conçue du point de vue de l'accessibilité.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'absence d'une description claire, d'un rôle précis, ou d'une information visuelle essentielle correctement retranscrite peut rendre une interface incompréhensible pour un utilisateur de lecteur d'écran, alors même qu'elle semble parfaitement claire visuellement. Seule une prise en compte systématique, vérifiée par un test réel, garantit une expérience réellement équivalente pour l'ensemble des utilisateurs.",
+      "wrong_answer_explanations": {
+        "a": "Un accessibilityLabel ou un accessibilityRole peuvent parfaitement être ajoutés à tout moment, y compris après la publication d'une version, via une mise à jour ultérieure de l'application.",
+        "c": "Une bonne accessibilité ne dispense jamais de continuer à tester visuellement l'interface ; ce sont deux aspects complémentaires de la qualité globale de l'application.",
+        "d": "VoiceOver et TalkBack ne corrigent jamais automatiquement une interface mal conçue ; ils se contentent de lire fidèlement les informations (ou leur absence) fournies par le développeur."
+      },
+      "memory_tip": "Sans prise en compte systématique de l'accessibilité, une interface visuellement claire peut rester incompréhensible pour un utilisateur de lecteur d'écran.",
+      "concept_tested": "importance_accessibilite_premier_ordre"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "VoiceOver / TalkBack",
+      "short_definition": "Lecteurs d'écran intégrés aux systèmes d'exploitation mobiles, lisant à voix haute le contenu de l'interface.",
+      "concrete_example": "Un utilisateur non-voyant navigue une application en faisant glisser son doigt, chaque élément étant annoncé à voix haute."
+    },
+    {
+      "term": "accessibilityLabel",
+      "short_definition": "Description textuelle destinée au lecteur d'écran, utile lorsque le contenu visuel seul (comme une icône) n'est pas suffisamment clair.",
+      "concrete_example": "<TouchableOpacity accessibilityLabel=\"Supprimer cet article\"><IconePoubelle /></TouchableOpacity>"
+    },
+    {
+      "term": "accessibilityRole",
+      "short_definition": "Information indiquant au lecteur d'écran le type d'élément concerné (bouton, en-tête, image...), précisant comment interagir avec lui.",
+      "concrete_example": "<Text accessibilityRole=\"header\">Mes commandes</Text> annoncé comme un titre de section."
+    },
+    {
+      "term": "accessibilityHint",
+      "short_definition": "Indication supplémentaire décrivant ce qui se passera après une interaction avec l'élément concerné.",
+      "concrete_example": "accessibilityHint=\"Ouvre le détail de la commande\" sur un élément de liste cliquable."
+    }
+  ]
+}

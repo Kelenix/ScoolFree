@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "avance",
+  "module": "Kubernetes avancé",
+  "lesson": {
+    "title": "Fiabiliser et faire évoluer des workloads en production",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une mise à jour progressive (rolling update) remplace progressivement les anciens Pods par de nouveaux, quelques-uns à la fois, plutôt que de tout arrêter puis tout redémarrer simultanément. 'maxUnavailable' et 'maxSurge' définissent respectivement combien de Pods peuvent être indisponibles et combien de Pods supplémentaires peuvent exister temporairement pendant cette mise à jour."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une sonde de disponibilité (readiness probe) détermine si un Pod est prêt à recevoir du trafic, sans jamais provoquer de redémarrage en cas d'échec. Une sonde de vivacité (liveness probe) détermine si un Pod doit être redémarré, car son processus semble bloqué ou défaillant."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Sans limites de ressources (resources.limits) définies, un conteneur peut consommer une part disproportionnée des ressources d'un nœud partagé, affamant les autres Pods ('noisy neighbor'). Un conteneur dépassant sa limite de mémoire est généralement arrêté de force (OOMKilled)."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un HorizontalPodAutoscaler ajuste automatiquement le nombre de replicas d'un Deployment selon une métrique surveillée, de façon analogue à un groupe d'auto-scaling. Un StatefulSet fournit à chaque Pod une identité stable et persistante, adapté aux applications avec état comme une base de données répliquée."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Une sonde de vivacité ressemble à vérifier qu'un employé respire toujours (sinon, on le remplace) ; une sonde de disponibilité ressemble à vérifier qu'il est prêt à prendre un nouvel appel (sinon, on cesse temporairement de lui en transférer, sans pour autant le renvoyer)."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "k8s-avance-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce qu'une mise à jour progressive (rolling update) d'un Deployment Kubernetes ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une stratégie de mise à jour remplaçant progressivement les anciens Pods par de nouveaux Pods basés sur une nouvelle version de l'image, quelques-uns à la fois, plutôt que de tout arrêter puis tout redémarrer simultanément, permettant de maintenir le service disponible pendant la mise à jour.", "is_correct": true },
+        { "id": "b", "text": "Une stratégie supprimant immédiatement tous les Pods existants avant de créer les nouveaux, provoquant systématiquement une interruption complète du service pendant la mise à jour.", "is_correct": false },
+        { "id": "c", "text": "Une fonctionnalité qui met à jour automatiquement le code source de l'application sans reconstruire la moindre nouvelle image.", "is_correct": false },
+        { "id": "d", "text": "Un mécanisme qui empêche définitivement toute mise à jour ultérieure d'un Deployment une fois celui-ci créé.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une mise à jour progressive remplace les anciens Pods par de nouveaux, quelques-uns à la fois, plutôt que de tout arrêter simultanément. Cela permet de maintenir le service disponible pendant toute la durée de la mise à jour, les anciens Pods continuant de traiter le trafic tant que suffisamment de nouveaux Pods ne sont pas encore prêts.",
+      "wrong_answer_explanations": {
+        "b": "C'est la stratégie inverse, appelée 'Recreate', qui arrête effectivement tous les Pods existants avant de créer les nouveaux, provoquant une interruption ; la stratégie RollingUpdate évite justement ce comportement.",
+        "c": "Une mise à jour progressive nécessite bien une nouvelle image construite au préalable ; elle ne modifie jamais automatiquement le code source sans reconstruction.",
+        "d": "Un Deployment peut être mis à jour autant de fois que nécessaire tout au long de son existence ; ce n'est pas une action figeant définitivement sa configuration."
+      },
+      "memory_tip": "Un rolling update remplace les Pods progressivement, maintenant le service disponible, contrairement à un arrêt puis redémarrage complet.",
+      "concept_tested": "definition_rolling_update"
+    },
+    {
+      "id_temp": "k8s-avance-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Une sonde de disponibilité (readiness probe) détermine si un Pod est prêt à recevoir du trafic, tandis qu'une sonde de vivacité (liveness probe) détermine si un Pod doit être redémarré car son processus est bloqué ou défaillant.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : une readiness probe conditionne uniquement la réception de trafic par un Pod (sans jamais provoquer de redémarrage en cas d'échec), tandis qu'une liveness probe détermine si le processus du conteneur doit être redémarré, en cas de blocage ou de défaillance détectée.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément la distinction fonctionnelle entre ces deux types de sondes dans Kubernetes."
+      },
+      "memory_tip": "Readiness = prêt à recevoir du trafic (jamais de redémarrage) ; liveness = doit être redémarré si bloqué ou défaillant.",
+      "concept_tested": "distinction_readiness_liveness_probe"
+    },
+    {
+      "id_temp": "k8s-avance-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la commande permettant de revenir à la version précédente d'un Deployment suite à une mise à jour problématique.",
+      "code_snippet": "kubectl rollout ___ deployment/mon-application",
+      "choices": [
+        { "id": "a", "text": "restart", "is_correct": false },
+        { "id": "b", "text": "undo", "is_correct": true },
+        { "id": "c", "text": "status", "is_correct": false },
+        { "id": "d", "text": "history", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'kubectl rollout undo deployment/mon-application' annule la dernière mise à jour appliquée à ce Deployment, revenant à sa version précédente, une opération utile en cas de mise à jour ayant introduit un problème en production.",
+      "wrong_answer_explanations": {
+        "a": "'kubectl rollout restart' redémarre les Pods d'un Deployment sans en changer la version ; ce n'est pas la commande permettant de revenir à une version antérieure.",
+        "c": "'kubectl rollout status' affiche l'état d'avancement d'une mise à jour en cours ; elle ne permet aucun retour en arrière.",
+        "d": "'kubectl rollout history' affiche l'historique des révisions d'un Deployment ; elle informe sur les versions passées, mais ne provoque elle-même aucun retour en arrière effectif."
+      },
+      "memory_tip": "kubectl rollout undo revient à la version précédente d'un Deployment après une mise à jour problématique.",
+      "concept_tested": "commande_kubectl_rollout_undo"
+    },
+    {
+      "id_temp": "k8s-avance-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va-t-il probablement se passer une fois que la consommation mémoire de ce conteneur dépasse la limite définie (256Mi) ?",
+      "code_snippet": "# Un conteneur est configuré avec :\n# resources.requests.memory: 128Mi\n# resources.limits.memory: 256Mi\n#\n# Suite à une fuite mémoire dans l'application, sa consommation réelle de mémoire\n# atteint progressivement 300Mi.",
+      "choices": [
+        { "id": "a", "text": "Rien de particulier ; une limite de mémoire n'a qu'une valeur informative, sans conséquence réelle sur l'exécution du conteneur.", "is_correct": false },
+        { "id": "b", "text": "Le conteneur bascule automatiquement vers un nœud disposant de davantage de mémoire disponible, sans interruption.", "is_correct": false },
+        { "id": "c", "text": "Le conteneur est très probablement arrêté de force par Kubernetes (un événement souvent appelé OOMKilled, 'Out Of Memory Killed'), sa consommation mémoire ayant dépassé la limite maximale autorisée définie pour ce conteneur ; selon la configuration du Deployment, il sera ensuite probablement redémarré automatiquement.", "is_correct": true },
+        { "id": "d", "text": "La limite de mémoire est automatiquement augmentée à 300Mi par Kubernetes, pour éviter toute interruption du conteneur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une limite de mémoire ('resources.limits.memory') définit la quantité maximale de mémoire qu'un conteneur peut consommer. Au-delà, le conteneur est généralement arrêté de force par le système (événement OOMKilled). Géré par un Deployment, ce conteneur sera ensuite probablement redémarré automatiquement, mais continuera de rencontrer ce même problème tant que la fuite mémoire sous-jacente de l'application n'est pas corrigée.",
+      "wrong_answer_explanations": {
+        "a": "Une limite de ressources a un effet bien réel et contraignant sur l'exécution du conteneur ; ce n'est absolument pas une valeur purement informative.",
+        "b": "Kubernetes ne déplace jamais automatiquement un conteneur en cours d'exécution vers un autre nœud simplement parce qu'il approche sa limite de mémoire ; la conséquence directe est un arrêt forcé une fois la limite dépassée.",
+        "d": "Une limite de ressources définie explicitement dans le manifeste n'est jamais augmentée automatiquement par Kubernetes en réaction à une consommation excessive ; elle reste fixe tant qu'elle n'est pas modifiée manuellement dans la configuration."
+      },
+      "memory_tip": "Dépasser une limite de mémoire définie provoque généralement un arrêt forcé du conteneur (OOMKilled), pas une augmentation automatique de cette limite.",
+      "concept_tested": "consequence_depassement_limite_memoire"
+    },
+    {
+      "id_temp": "k8s-avance-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept Kubernetes avancé à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Readiness probe", "right": "Détermine si un Pod est prêt à recevoir du trafic ; s'il échoue, le Pod est temporairement retiré du Service sans être redémarré" },
+        { "left": "Liveness probe", "right": "Détermine si un Pod doit être redémarré, car son processus semble bloqué ou défaillant" },
+        { "left": "Resource requests", "right": "Quantité de ressources (CPU, mémoire) qu'un conteneur est garanti de recevoir, utilisée pour la planification sur un nœud" },
+        { "left": "Resource limits", "right": "Quantité maximale de ressources qu'un conteneur peut consommer, au-delà de laquelle il peut être limité ou arrêté" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent la fiabilité (sondes) et la gestion des ressources (requests/limits) d'un Pod : les sondes gèrent le trafic et les redémarrages, les requests/limits encadrent la consommation réelle de ressources.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Readiness gère le trafic, liveness gère le redémarrage, requests garantit un minimum, limits encadre le maximum consommable.",
+      "concept_tested": "concepts_sondes_ressources_kubernetes"
+    },
+    {
+      "id_temp": "k8s-avance-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "À quoi sert un HorizontalPodAutoscaler (HPA) dans Kubernetes ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il augmente automatiquement les ressources (CPU, RAM) allouées à chaque Pod individuel, sans jamais changer leur nombre total.", "is_correct": false },
+        { "id": "b", "text": "Il chiffre automatiquement toutes les communications entre les Pods d'un même Deployment.", "is_correct": false },
+        { "id": "c", "text": "Il remplace entièrement le besoin de définir un Deployment pour gérer un ensemble de Pods.", "is_correct": false },
+        { "id": "d", "text": "Il ajuste automatiquement le nombre de replicas d'un Deployment (ou d'une ressource similaire) à la hausse ou à la baisse, selon une métrique surveillée comme l'utilisation moyenne du CPU des Pods concernés, de façon analogue à un groupe d'auto-scaling pour des instances de calcul classiques.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un HorizontalPodAutoscaler ajuste automatiquement le nombre de replicas (Pods) d'un Deployment, à la hausse comme à la baisse, selon une métrique surveillée (souvent l'utilisation CPU moyenne des Pods concernés), un mécanisme conceptuellement analogue à un groupe d'auto-scaling pour des instances de calcul classiques, mais appliqué au niveau des Pods au sein d'un cluster Kubernetes.",
+      "wrong_answer_explanations": {
+        "a": "C'est plutôt la description d'une mise à l'échelle verticale (modifier les ressources allouées à chaque Pod) ; un HPA effectue au contraire une mise à l'échelle horizontale, en changeant le nombre de Pods.",
+        "b": "Un HPA n'a aucun rôle de chiffrement des communications ; il se contente d'ajuster automatiquement le nombre de replicas selon une métrique surveillée.",
+        "c": "Un HPA cible justement un Deployment (ou une ressource similaire) existant pour en ajuster le nombre de replicas ; il ne remplace en rien le besoin de définir ce Deployment lui-même."
+      },
+      "memory_tip": "Un HPA ajuste automatiquement le nombre de Pods d'un Deployment selon une métrique surveillée, comme un groupe d'auto-scaling au niveau des Pods.",
+      "concept_tested": "definition_horizontal_pod_autoscaler"
+    },
+    {
+      "id_temp": "k8s-avance-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce Deployment, une fois déployé sur un nœud partagé avec d'autres applications, provoque parfois un ralentissement général de toutes les autres applications du même nœud. Quelle est la cause probable, visible dans ce manifeste ?",
+      "code_snippet": "1: apiVersion: apps/v1\n2: kind: Deployment\n3: metadata:\n4:   name: application-gourmande\n5: spec:\n6:   replicas: 1\n7:   template:\n8:     spec:\n9:       containers:\n10:        - name: app\n11:          image: application-gourmande:1.0",
+      "choices": [
+        { "id": "a", "text": "Lignes 9-11 : ce conteneur ne définit aucune section 'resources' (ni requests, ni limits) ; sans limite de ressources définie, il peut potentiellement consommer une part disproportionnée du CPU ou de la mémoire disponible sur le nœud qui l'héberge, affamant les autres Pods partageant ce même nœud, un problème parfois appelé 'noisy neighbor'.", "is_correct": true },
+        { "id": "b", "text": "Ligne 6 : 'replicas: 1' ne peut techniquement pas être utilisé pour un Deployment partageant un nœud avec d'autres applications.", "is_correct": false },
+        { "id": "c", "text": "Ligne 11 : une image nommée 'application-gourmande:1.0' consomme techniquement toujours plus de ressources qu'une image portant un autre nom.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : un Deployment ne peut techniquement pas être nommé 'application-gourmande'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ce conteneur ne définit aucune section 'resources' (ni requests, ni limits). Sans limite explicite, il peut potentiellement consommer une part disproportionnée des ressources CPU ou mémoire du nœud qui l'héberge, au détriment des autres Pods partageant ce même nœud, un problème couramment appelé 'noisy neighbor'. Définir des 'resources.limits' appropriées empêcherait ce conteneur de dépasser une consommation raisonnable, protégeant les autres charges de travail du même nœud.",
+      "wrong_answer_explanations": {
+        "b": "'replicas: 1' est une configuration parfaitement valide, y compris pour un Deployment déployé sur un nœud partagé avec d'autres applications ; ce n'est pas une restriction technique.",
+        "c": "Le nom d'une image n'a strictement aucun rapport avec la consommation réelle de ressources d'un conteneur ; celle-ci dépend du comportement réel de l'application, pas du nom choisi pour son image.",
+        "d": "Un Deployment peut porter n'importe quel nom valide, y compris 'application-gourmande' ; ce n'est pas une restriction technique de Kubernetes."
+      },
+      "memory_tip": "Sans limites de ressources définies, un conteneur peut affamer les autres Pods partageant le même nœud : le fameux problème du 'noisy neighbor'.",
+      "concept_tested": "risque_absence_limites_ressources"
+    },
+    {
+      "id_temp": "k8s-avance-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre le déroulement d'une mise à jour progressive (rolling update) d'un Deployment.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les anciens Pods ne sont retirés qu'une fois suffisamment de nouveaux Pods prêts à recevoir du trafic" },
+        { "id": "b", "text": "Mettre à jour l'image du conteneur dans le manifeste du Deployment" },
+        { "id": "c", "text": "Kubernetes crée progressivement de nouveaux Pods, chacun devant passer sa sonde de disponibilité avant d'être considéré prêt" },
+        { "id": "d", "text": "Appliquer ce changement avec 'kubectl apply'" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On met d'abord à jour l'image dans le manifeste, puis on applique ce changement. Kubernetes crée alors progressivement de nouveaux Pods, chacun devant passer sa sonde de disponibilité avant d'être considéré prêt, et les anciens Pods ne sont retirés qu'une fois suffisamment de nouveaux Pods réellement prêts à recevoir du trafic.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Mettre à jour l'image → appliquer → nouveaux Pods créés progressivement et vérifiés par readiness → anciens Pods retirés ensuite seulement.",
+      "concept_tested": "ordre_deroulement_rolling_update"
+    },
+    {
+      "id_temp": "k8s-avance-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Si la sonde de disponibilité (readiness probe) d'un Pod échoue de façon persistante, Kubernetes redémarre systématiquement ce Pod, exactement comme en cas d'échec d'une sonde de vivacité (liveness probe).",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : un échec persistant de la sonde de disponibilité retire simplement le Pod de la liste des cibles du Service (il ne reçoit plus de trafic), sans jamais provoquer son redémarrage. Seul un échec de la sonde de vivacité déclenche un redémarrage du conteneur, ces deux sondes ayant des conséquences bien distinctes en cas d'échec.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : ces deux sondes ont des conséquences différentes en cas d'échec ; seule la sonde de vivacité provoque un redémarrage, pas la sonde de disponibilité."
+      },
+      "memory_tip": "Un échec de readiness retire le Pod du trafic sans redémarrage ; seul un échec de liveness provoque un redémarrage réel.",
+      "concept_tested": "consequence_echec_readiness_vs_liveness"
+    },
+    {
+      "id_temp": "k8s-avance-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette définition d'un objet Kubernetes dédié à la configuration non sensible.",
+      "code_snippet": "Un ___ Kubernetes stocke des données de configuration non sensibles (comme un niveau de log ou une URL publique), consultables par les Pods, contrairement à un objet Secret dédié aux données sensibles.",
+      "choices": [
+        { "id": "a", "text": "Namespace", "is_correct": false },
+        { "id": "b", "text": "ConfigMap", "is_correct": true },
+        { "id": "c", "text": "Ingress", "is_correct": false },
+        { "id": "d", "text": "DaemonSet", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une ConfigMap stocke des données de configuration non sensibles, consultables par les Pods (par exemple comme variables d'environnement ou fichiers montés), distincte d'un objet Secret, dédié spécifiquement aux données sensibles (mots de passe, tokens...), bien que les deux partagent une structure d'utilisation similaire.",
+      "wrong_answer_explanations": {
+        "a": "Un Namespace isole logiquement un ensemble de ressources au sein d'un cluster ; ce n'est pas un objet dédié au stockage de données de configuration.",
+        "c": "Un Ingress gère l'accès HTTP/HTTPS externe vers des Services au sein d'un cluster ; ce n'est pas un objet de stockage de configuration.",
+        "d": "Un DaemonSet garantit qu'une copie d'un Pod s'exécute sur chaque nœud (ou un sous-ensemble de nœuds) du cluster ; ce n'est pas un objet de stockage de configuration."
+      },
+      "memory_tip": "Une ConfigMap stocke de la configuration non sensible ; un Secret est réservé aux données sensibles.",
+      "concept_tested": "definition_configmap"
+    },
+    {
+      "id_temp": "k8s-avance-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi utiliserait-on un StatefulSet plutôt qu'un Deployment classique pour déployer une base de données répliquée dans Kubernetes ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un Deployment ne peut techniquement jamais gérer plus d'un seul Pod à la fois, contrairement à un StatefulSet.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un StatefulSet chiffre automatiquement toutes les données stockées par les Pods qu'il gère.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un StatefulSet fournit à chaque Pod une identité stable et persistante (nom prévisible, stockage dédié conservé même après recréation), un besoin courant pour des applications avec état comme une base de données répliquée, alors qu'un Deployment traite ses Pods comme interchangeables, sans identité individuelle stable garantie.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un StatefulSet élimine complètement le besoin de définir des sondes de vivacité ou de disponibilité.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un StatefulSet fournit à chaque Pod une identité stable et prévisible (nom suivant un schéma fixe, comme 'bdd-0', 'bdd-1'...) et un stockage dédié conservé même après recréation du Pod. C'est particulièrement adapté aux applications avec état comme une base de données répliquée, où chaque instance doit conserver son identité et ses données propres, contrairement à un Deployment classique, qui traite ses Pods comme totalement interchangeables, sans garantie d'identité individuelle stable.",
+      "wrong_answer_explanations": {
+        "a": "Un Deployment peut parfaitement gérer plusieurs Pods simultanément (via 'replicas') ; ce n'est absolument pas limité à un seul Pod à la fois.",
+        "b": "Un StatefulSet ne chiffre en rien automatiquement les données stockées par ses Pods ; le chiffrement, si nécessaire, relève d'une configuration distincte, indépendante du choix entre StatefulSet et Deployment.",
+        "d": "Un StatefulSet peut parfaitement définir des sondes de vivacité et de disponibilité, exactement comme un Deployment ; il ne les élimine en rien."
+      },
+      "memory_tip": "Un StatefulSet garantit une identité stable et un stockage dédié par Pod, essentiel pour des applications avec état comme une base de données.",
+      "concept_tested": "interet_statefulset_vs_deployment"
+    },
+    {
+      "id_temp": "k8s-avance-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Pendant cette mise à jour, combien de Pods au maximum peuvent être simultanément indisponibles, et combien de Pods au maximum peuvent exister temporairement en plus des 10 initiaux ?",
+      "code_snippet": "# Un Deployment a 10 replicas, avec une stratégie RollingUpdate configurée ainsi :\n# maxUnavailable: 20%  (soit 2 Pods)\n# maxSurge: 20%        (soit 2 Pods)\n#\n# Une mise à jour de l'image est en cours.",
+      "choices": [
+        { "id": "a", "text": "0 Pod indisponible et 0 Pod supplémentaire, une mise à jour Kubernetes ne pouvant jamais temporairement dépasser ou descendre en dessous du nombre exact de replicas déclaré.", "is_correct": false },
+        { "id": "b", "text": "10 Pods indisponibles et 10 Pods supplémentaires, l'intégralité des Pods étant systématiquement recréée simultanément lors de toute mise à jour.", "is_correct": false },
+        { "id": "c", "text": "20 Pods indisponibles et 20 Pods supplémentaires, les pourcentages s'appliquant directement au nombre total sans jamais être convertis en nombre réel de Pods.", "is_correct": false },
+        { "id": "d", "text": "Au maximum 2 Pods peuvent être simultanément indisponibles (20% de 10), et au maximum 2 Pods supplémentaires peuvent exister temporairement en plus des 10 initiaux (soit jusqu'à 12 Pods au total à un instant donné), ces deux paramètres définissant respectivement la tolérance à l'indisponibilité et le dépassement temporaire autorisé pendant la mise à jour progressive.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "'maxUnavailable: 20%' sur 10 replicas équivaut à 2 Pods pouvant être simultanément indisponibles pendant la mise à jour. 'maxSurge: 20%' équivaut également à 2 Pods pouvant exister temporairement en plus des 10 initiaux, permettant au total jusqu'à 12 Pods à un instant donné pendant la transition. Ces deux paramètres permettent d'ajuster le compromis entre rapidité de la mise à jour et tolérance à une capacité temporairement réduite ou augmentée.",
+      "wrong_answer_explanations": {
+        "a": "Une mise à jour progressive dépasse ou descend justement temporairement du nombre exact de replicas déclaré, dans les limites fixées par maxSurge et maxUnavailable ; ce n'est pas une contrainte stricte et immuable au nombre exact.",
+        "b": "Une mise à jour progressive évite justement de recréer l'ensemble des Pods simultanément ; c'est précisément la stratégie 'Recreate' (différente de RollingUpdate) qui aurait ce comportement.",
+        "c": "Les pourcentages définis pour maxUnavailable et maxSurge sont appliqués au nombre total de replicas pour être convertis en un nombre réel de Pods (ici 20% de 10 = 2), pas utilisés directement comme un nombre brut de Pods."
+      },
+      "memory_tip": "maxUnavailable et maxSurge, exprimés en pourcentage, se convertissent en nombre réel de Pods par rapport au total de replicas déclaré.",
+      "concept_tested": "calcul_maxunavailable_maxsurge"
+    },
+    {
+      "id_temp": "k8s-avance-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi ce Pod se retrouve-t-il probablement en CrashLoopBackOff dès son démarrage, alors que l'application elle-même ne présente aucun bug réel ?",
+      "code_snippet": "1: livenessProbe:\n2:   httpGet:\n3:     path: /health\n4:     port: 8080\n5:   initialDelaySeconds: 2\n6:   periodSeconds: 5\n7: \n8: # Cette application met généralement 30 secondes à démarrer complètement\n9: # avant de pouvoir répondre correctement sur /health.",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 9 : la sonde de vivacité commence à interroger '/health' après seulement 2 secondes ('initialDelaySeconds: 2'), alors que l'application met généralement 30 secondes à démarrer complètement ; ces vérifications précoces échouent nécessairement (l'application n'étant pas encore prête), ce qui pousse Kubernetes à considérer le conteneur comme défaillant et à le redémarrer à répétition, avant même qu'il n'ait eu la moindre chance de finir son démarrage normal.", "is_correct": true },
+        { "id": "b", "text": "Ligne 4 : le port 8080 ne peut techniquement pas être utilisé pour une sonde de vivacité de type httpGet.", "is_correct": false },
+        { "id": "c", "text": "Ligne 6 : 'periodSeconds: 5' ne peut techniquement pas être une valeur inférieure à 10 pour une sonde de vivacité.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : le chemin '/health' ne peut techniquement pas être utilisé pour une sonde de vivacité, uniquement pour une sonde de disponibilité.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'initialDelaySeconds: 2' fait démarrer les vérifications de la sonde de vivacité seulement 2 secondes après le démarrage du conteneur, largement avant que l'application (qui met généralement 30 secondes à être réellement prête) ne puisse répondre correctement. Ces vérifications précoces échouent nécessairement, poussant Kubernetes à considérer le conteneur comme défaillant et à le redémarrer à répétition (CrashLoopBackOff), bien que l'application elle-même fonctionne parfaitement une fois son démarrage complet atteint. Il faudrait augmenter 'initialDelaySeconds' à une valeur cohérente avec le temps de démarrage réel de l'application (par exemple 30 secondes ou plus).",
+      "wrong_answer_explanations": {
+        "b": "Le port 8080 est parfaitement utilisable pour une sonde de type httpGet ; il n'existe aucune restriction technique de ce type sur le choix du port.",
+        "c": "'periodSeconds' peut parfaitement être configuré à une valeur inférieure à 10 secondes (y compris 5 secondes ici) ; il n'existe aucune valeur plancher imposée de ce type.",
+        "d": "Le chemin '/health' (ou tout autre chemin choisi par l'application) peut parfaitement être utilisé aussi bien pour une sonde de vivacité que pour une sonde de disponibilité ; ce n'est pas réservé à un seul type de sonde."
+      },
+      "memory_tip": "Un initialDelaySeconds trop court par rapport au temps de démarrage réel de l'application provoque des échecs de sonde et un CrashLoopBackOff, sans bug réel de l'application.",
+      "concept_tested": "risque_initial_delay_trop_court"
+    },
+    {
+      "id_temp": "k8s-avance-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept Kubernetes avancé à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Rolling update", "right": "Remplace progressivement les anciens Pods par de nouveaux, quelques-uns à la fois, maintenant le service disponible" },
+        { "left": "HorizontalPodAutoscaler (HPA)", "right": "Ajuste automatiquement le nombre de replicas d'un Deployment selon une métrique surveillée" },
+        { "left": "StatefulSet", "right": "Fournit à chaque Pod une identité stable et persistante, adapté aux applications avec état comme une base de données" },
+        { "left": "ConfigMap", "right": "Stocke des données de configuration non sensibles, consultables par les Pods" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent des besoins avancés de production : mise à jour sans interruption (rolling update), ajustement automatique de capacité (HPA), gestion d'applications avec état (StatefulSet), et configuration externalisée (ConfigMap).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Rolling update met à jour sans interruption, HPA ajuste la capacité, StatefulSet gère l'état, ConfigMap externalise la configuration.",
+      "concept_tested": "concepts_kubernetes_avance"
+    },
+    {
+      "id_temp": "k8s-avance-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi des fonctionnalités comme les rolling updates, les sondes de santé, les limites de ressources et le HorizontalPodAutoscaler sont-elles particulièrement importantes pour exploiter une application en production sur Kubernetes, au-delà des bases vues dans l'introduction (Pods, Deployments, Services) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un Deployment de base, sans ces fonctionnalités avancées, ne peut techniquement jamais exécuter la moindre application en production, quelle que soit sa simplicité.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'elles répondent à des besoins concrets de fiabilité et d'efficacité rencontrés en production : mettre à jour sans interruption de service (rolling update), détecter et gérer automatiquement des instances défaillantes ou lentes à démarrer (sondes), éviter qu'une application n'affame les ressources des autres (limites), et ajuster automatiquement la capacité à la demande réelle (HPA), des besoins que les concepts de base seuls ne couvrent pas complètement.", "is_correct": true },
+        { "id": "c", "text": "Parce que ces fonctionnalités remplacent entièrement le besoin de définir des Pods, des Deployments ou des Services pour faire fonctionner une application.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un cluster Kubernetes refuse techniquement de démarrer si ces fonctionnalités avancées ne sont pas toutes configurées dès la création du cluster.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chacune de ces fonctionnalités répond à un besoin concret de production que les concepts de base (Pods, Deployments, Services) ne couvrent pas complètement à eux seuls : maintenir le service disponible pendant une mise à jour, détecter automatiquement des instances défaillantes ou trop lentes à démarrer, protéger les ressources partagées d'un nœud contre une application trop gourmande, et ajuster automatiquement la capacité selon la demande réelle observée.",
+      "wrong_answer_explanations": {
+        "a": "Un Deployment de base peut parfaitement exécuter une application simple en production, sans ces fonctionnalités avancées ; celles-ci apportent plutôt de la fiabilité et de l'efficacité supplémentaires, pas une condition d'exécution minimale obligatoire.",
+        "c": "Ces fonctionnalités avancées s'ajoutent aux concepts de base (Pods, Deployments, Services), elles ne les remplacent en rien ; un Deployment reste nécessaire pour gérer les Pods, avec ou sans ces fonctionnalités supplémentaires.",
+        "d": "Un cluster Kubernetes démarre parfaitement sans que ces fonctionnalités avancées ne soient configurées ; elles sont ajoutées au niveau de chaque application ou Deployment selon les besoins, pas imposées dès la création du cluster lui-même."
+      },
+      "memory_tip": "Ces fonctionnalités avancées répondent à des besoins réels de fiabilité et d'efficacité en production, au-delà de ce que les concepts de base couvrent seuls.",
+      "concept_tested": "interet_fonctionnalites_avancees_kubernetes"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Rolling update",
+      "short_definition": "Stratégie de mise à jour remplaçant progressivement les anciens Pods par de nouveaux, maintenant le service disponible.",
+      "concrete_example": "maxUnavailable: 20% et maxSurge: 20% encadrent la vitesse et la tolérance de cette mise à jour progressive."
+    },
+    {
+      "term": "Sonde (probe)",
+      "short_definition": "Vérification périodique de l'état d'un Pod : readiness (prêt pour le trafic) ou liveness (doit être redémarré si défaillant).",
+      "concrete_example": "Une liveness probe interrogeant /health toutes les 5 secondes, redémarrant le Pod en cas d'échecs répétés."
+    },
+    {
+      "term": "HorizontalPodAutoscaler (HPA)",
+      "short_definition": "Ajuste automatiquement le nombre de replicas d'un Deployment selon une métrique surveillée.",
+      "concrete_example": "Un HPA visant 50 % d'utilisation CPU, augmentant le nombre de Pods lors d'un pic de charge."
+    },
+    {
+      "term": "StatefulSet",
+      "short_definition": "Ressource Kubernetes fournissant à chaque Pod une identité stable et un stockage persistant dédié.",
+      "concrete_example": "Un StatefulSet nommant ses Pods bdd-0, bdd-1, bdd-2, chacun conservant son propre volume de données."
+    }
+  ]
+}

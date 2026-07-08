@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "intermediaire",
+  "module": "Navigation avancée",
+  "lesson": {
+    "title": "Combiner onglets, menu tiroir et navigation imbriquée",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un tab navigator (createBottomTabNavigator) affiche une barre d'onglets persistante permettant de basculer directement entre plusieurs sections principales de l'application, chacune pouvant conserver son propre état de navigation."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Il est courant d'imbriquer un Stack.Navigator à l'intérieur d'un unique Tab.Screen, afin qu'une section conserve son propre historique de navigation interne, indépendant de celui des autres onglets."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "tabBarIcon reçoit un objet contenant notamment 'focused', indiquant si l'onglet est actuellement actif, permettant d'adapter l'apparence de son icône en conséquence."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Pour naviguer vers un écran appartenant à un Stack imbriqué dans un autre onglet, on utilise navigation.navigate('NomOnglet', { screen: 'NomEcranInterne', params: {...} }), indiquant d'abord l'onglet visé, puis l'écran interne souhaité."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Une navigation avec onglets et stacks imbriqués ressemble à un immeuble à plusieurs ailes (les onglets), chaque aile ayant son propre couloir de pièces reliées entre elles (le stack interne) ; se rendre dans une pièce précise d'une autre aile nécessite de préciser à la fois l'aile et la pièce visées."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "navav-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que permet un tab navigator (créé via createBottomTabNavigator), par rapport à un simple stack navigator ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il affiche une barre d'onglets persistante en bas de l'écran, permettant à l'utilisateur de basculer directement entre plusieurs sections principales de l'application, chacune pouvant conserver son propre état de navigation, plutôt que de suivre un historique strictement linéaire comme dans un stack navigator.", "is_correct": true },
+        { "id": "b", "text": "Il remplace entièrement le besoin d'un NavigationContainer, chaque onglet gérant sa propre instance indépendante de ce composant racine.", "is_correct": false },
+        { "id": "c", "text": "Il empêche techniquement toute navigation en pile (stack) au sein de l'application, les deux mécanismes étant mutuellement exclusifs.", "is_correct": false },
+        { "id": "d", "text": "Il n'affiche qu'un seul écran fixe, non modifiable, contrairement à un stack navigator qui permettrait de changer d'écran.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un tab navigator affiche une barre d'onglets persistante permettant de basculer directement entre plusieurs sections principales de l'application, chacune pouvant conserver son propre état de navigation, plutôt que de suivre un historique strictement linéaire comme dans un stack navigator.",
+      "wrong_answer_explanations": {
+        "b": "Un tab navigator doit lui aussi être englobé dans un unique NavigationContainer racine, comme n'importe quel autre navigateur ; il ne le remplace en rien.",
+        "c": "Un tab navigator et un stack navigator ne sont absolument pas mutuellement exclusifs ; il est même très courant d'imbriquer un stack à l'intérieur d'un onglet.",
+        "d": "Un tab navigator affiche un écran différent par onglet, chacun pouvant lui-même changer de contenu (notamment via un stack imbriqué) ; ce n'est pas un affichage figé."
+      },
+      "memory_tip": "Un tab navigator permet de basculer entre sections principales, chacune avec son propre état, plutôt qu'un historique linéaire.",
+      "concept_tested": "definition_tab_navigator"
+    },
+    {
+      "id_temp": "navav-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Il est courant, et parfaitement pris en charge par React Navigation, d'imbriquer un Stack.Navigator à l'intérieur d'un unique Tab.Screen, afin qu'une section représentée par cet onglet conserve son propre historique de navigation interne, indépendant de celui des autres onglets.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : imbriquer un Stack.Navigator à l'intérieur d'un Tab.Screen est une pratique courante et bien prise en charge, permettant à chaque section de conserver son propre historique de navigation interne.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : cette imbrication est même l'une des architectures de navigation les plus répandues dans les applications mobiles réelles."
+      },
+      "memory_tip": "Imbriquer un Stack.Navigator dans un Tab.Screen permet à chaque onglet de conserver son propre historique de navigation interne.",
+      "concept_tested": "imbrication_stack_dans_tab"
+    },
+    {
+      "id_temp": "navav-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la fonction créant un tab navigator.",
+      "code_snippet": "const Tab = ___();\n\n// Utilisé ensuite comme :\n// <Tab.Navigator> <Tab.Screen name=\"Accueil\" component={EcranAccueil} /> </Tab.Navigator>",
+      "choices": [
+        { "id": "a", "text": "createNativeStackNavigator", "is_correct": false },
+        { "id": "b", "text": "createBottomTabNavigator", "is_correct": true },
+        { "id": "c", "text": "createDrawerNavigator", "is_correct": false },
+        { "id": "d", "text": "createTabNavigator", "is_correct": false }
+      ],
+      "correct_answer_explanation": "createBottomTabNavigator crée un tab navigator, affichant une barre d'onglets persistante permettant de basculer entre plusieurs sections principales.",
+      "wrong_answer_explanations": {
+        "a": "createNativeStackNavigator crée un stack navigator, organisant les écrans en pile, pas une barre d'onglets persistante.",
+        "c": "createDrawerNavigator crée un menu tiroir latéral, une autre forme de navigation entre sections, distincte d'une barre d'onglets.",
+        "d": "createTabNavigator n'est pas le nom exact de la fonction standard de React Navigation pour créer un tab navigator ; c'est createBottomTabNavigator qui remplit ce rôle."
+      },
+      "memory_tip": "createBottomTabNavigator crée un tab navigator affichant une barre d'onglets persistante.",
+      "concept_tested": "definition_createbottomtabnavigator"
+    },
+    {
+      "id_temp": "navav-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que détermine précisément le paramètre 'focused' reçu par la fonction tabBarIcon dans cet exemple ?",
+      "code_snippet": "<Tab.Screen\n  name=\"Accueil\"\n  component={EcranAccueil}\n  options={{\n    tabBarIcon: ({ focused, color, size }) =>\n      focused\n        ? <IconePleine color={color} size={size} />\n        : <IconeContour color={color} size={size} />\n  }}\n/>",
+      "choices": [
+        { "id": "a", "text": "Il détermine si l'utilisateur a activé le mode sombre de son appareil, indépendamment de l'onglet actuellement sélectionné.", "is_correct": false },
+        { "id": "b", "text": "Il détermine si une connexion réseau est actuellement disponible, permettant d'adapter l'icône affichée en conséquence.", "is_correct": false },
+        { "id": "c", "text": "Il indique si l'onglet correspondant à ce Tab.Screen est actuellement l'onglet actif (sélectionné) ou non, permettant d'afficher une version pleine de l'icône lorsque l'onglet est actif, et une version simple contour sinon, offrant ainsi un repère visuel clair de l'onglet actuellement sélectionné.", "is_correct": true },
+        { "id": "d", "text": "Il détermine si l'utilisateur maintient actuellement un appui prolongé sur l'icône de l'onglet, différent d'un simple appui bref.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'focused' indique si l'onglet correspondant à ce Tab.Screen est actuellement l'onglet actif (sélectionné) ou non, permettant d'afficher une version pleine de l'icône lorsque l'onglet est actif, et une version simple contour sinon.",
+      "wrong_answer_explanations": {
+        "a": "'focused' n'a aucun rapport avec le mode sombre de l'appareil ; il concerne exclusivement l'état de sélection de l'onglet lui-même.",
+        "b": "'focused' n'a aucun rapport avec la connexion réseau ; c'est une information purement liée à l'état de sélection de l'onglet dans la navigation.",
+        "d": "'focused' ne concerne pas la durée d'un appui ; il reflète simplement si l'onglet est actuellement actif (sélectionné) ou non dans la barre d'onglets."
+      },
+      "memory_tip": "tabBarIcon reçoit 'focused', indiquant si l'onglet correspondant est actuellement actif.",
+      "concept_tested": "parametre_focused_tabbaricon"
+    },
+    {
+      "id_temp": "navav-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément de navigation avancée à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Tab.Navigator", "right": "Navigateur affichant une barre d'onglets persistante permettant de basculer entre plusieurs sections principales" },
+        { "left": "Drawer.Navigator", "right": "Navigateur affichant un menu latéral masqué, généralement accessible par balayage ou via un bouton dédié" },
+        { "left": "tabBarIcon", "right": "Option de Tab.Screen définissant l'icône affichée pour un onglet, pouvant varier selon qu'il est actif ou non" },
+        { "left": "Navigateur imbriqué", "right": "Navigateur (comme un Stack.Navigator) placé à l'intérieur d'un écran d'un autre navigateur, pour gérer un historique de navigation interne propre à une section" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent les principales briques d'une navigation avancée : Tab.Navigator et Drawer.Navigator offrent deux façons de basculer entre sections, tabBarIcon personnalise l'apparence des onglets, et un navigateur imbriqué gère l'historique interne d'une section.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Tab.Navigator et Drawer.Navigator basculent entre sections, tabBarIcon personnalise l'icône, un navigateur imbriqué gère l'historique interne.",
+      "concept_tested": "elements_navigation_avancee"
+    },
+    {
+      "id_temp": "navav-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi imbrique-t-on souvent un Stack.Navigator à l'intérieur d'un unique Tab.Screen d'une application comportant plusieurs sections principales (comme Accueil, Recherche, Profil) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un Tab.Screen ne peut techniquement afficher qu'un seul composant statique, sans aucune possibilité de navigation interne, sauf en y imbriquant un Stack.Navigator.", "is_correct": false },
+        { "id": "b", "text": "Parce que cette imbrication est la seule façon technique de changer la couleur de la barre d'onglets selon la section actuellement affichée.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un Tab.Navigator ne peut techniquement fonctionner que s'il contient exactement un seul Tab.Screen au total, imbriquer un Stack permettant de contourner cette limitation.", "is_correct": false },
+        { "id": "d", "text": "Parce que cela permet à chaque section principale de l'application de conserver son propre historique de navigation interne (par exemple, naviguer d'une liste vers un détail au sein de l'onglet Recherche), indépendant des autres onglets ; passer à un autre onglet puis revenir au précédent restaure généralement l'écran interne où l'utilisateur se trouvait, plutôt que de toujours revenir à l'écran racine de cette section.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Cette imbrication permet à chaque section principale de conserver son propre historique de navigation interne, indépendant des autres onglets. Passer à un autre onglet puis revenir au précédent restaure généralement l'écran interne où l'utilisateur se trouvait, plutôt que de toujours revenir à l'écran racine de cette section.",
+      "wrong_answer_explanations": {
+        "a": "Un Tab.Screen peut techniquement afficher n'importe quel composant, y compris un composant capable de gérer sa propre navigation interne sans passer nécessairement par un Stack.Navigator imbriqué, même si c'est l'approche la plus courante et pratique.",
+        "b": "La couleur de la barre d'onglets se configure indépendamment de toute imbrication de Stack, via les options du Tab.Navigator lui-même.",
+        "c": "Un Tab.Navigator peut parfaitement contenir de nombreux Tab.Screen simultanément ; ce n'est absolument pas limité à un seul onglet."
+      },
+      "memory_tip": "Un Stack imbriqué dans un Tab.Screen permet à chaque section de conserver son propre historique de navigation interne.",
+      "concept_tested": "raison_stack_imbrique_dans_tab"
+    },
+    {
+      "id_temp": "navav-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Un appui sur 'Paramètres' depuis l'écran d'accueil (un onglet différent) provoque une erreur indiquant que l'écran 'ProfilParametres' est introuvable. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: // Structure : Tab.Navigator contient un onglet 'Profil' dont le component est un Stack.Navigator\n2: // Ce Stack.Navigator contient les écrans 'ProfilAccueil' et 'ProfilParametres'\n3: \n4: function BoutonParametres({ navigation }) {\n5:   return (\n6:     <TouchableOpacity onPress={() => navigation.navigate('ProfilParametres')}>\n7:       <Text>Paramètres</Text>\n8:     </TouchableOpacity>\n9:   );\n10: }\n11: // BoutonParametres est utilisé depuis un écran appartenant à un AUTRE onglet, par exemple 'Accueil'",
+      "choices": [
+        { "id": "a", "text": "Ligne 6 : 'ProfilParametres' est un écran imbriqué à l'intérieur du Stack.Navigator propre à l'onglet 'Profil', pas un écran directement accessible depuis la navigation de l'onglet 'Accueil' ; pour naviguer vers un écran imbriqué dans un autre onglet, il faut utiliser une syntaxe imbriquée, comme navigation.navigate('Profil', { screen: 'ProfilParametres' }), indiquant d'abord l'onglet visé, puis l'écran interne souhaité.", "is_correct": true },
+        { "id": "b", "text": "Ligne 4 : un composant recevant la prop navigation ne peut techniquement naviguer que vers des écrans appartenant exactement au même fichier source.", "is_correct": false },
+        { "id": "c", "text": "Ligne 6 : la fonction navigation.navigate ne peut techniquement recevoir qu'un nom d'écran composé d'un seul mot, jamais un nom combinant plusieurs mots comme 'ProfilParametres'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un Tab.Navigator ne peut techniquement contenir qu'un seul Stack.Navigator imbriqué au total, partagé entre tous ses onglets.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'ProfilParametres' est un écran imbriqué à l'intérieur du Stack.Navigator propre à l'onglet 'Profil', pas un écran directement accessible depuis la navigation de l'onglet 'Accueil'. Pour naviguer vers un écran imbriqué dans un autre onglet, il faut utiliser une syntaxe imbriquée, comme navigation.navigate('Profil', { screen: 'ProfilParametres' }), indiquant d'abord l'onglet visé, puis l'écran interne souhaité.",
+      "wrong_answer_explanations": {
+        "b": "Un composant recevant la prop navigation peut parfaitement naviguer vers des écrans définis dans d'autres fichiers ; ce n'est absolument pas limité au fichier source du composant appelant.",
+        "c": "navigation.navigate accepte parfaitement un nom d'écran composé de plusieurs mots concaténés, comme 'ProfilParametres' ; ce n'est pas une restriction technique.",
+        "d": "Un Tab.Navigator peut parfaitement contenir plusieurs Stack.Navigator distincts, un par onglet nécessitant une navigation interne ; ce n'est absolument pas limité à un seul Stack partagé."
+      },
+      "memory_tip": "Naviguer vers un écran imbriqué dans un autre onglet nécessite la syntaxe navigate('Onglet', { screen: 'Ecran' }).",
+      "concept_tested": "erreur_navigation_ecran_imbrique_autre_onglet"
+    },
+    {
+      "id_temp": "navav-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques de mise en place d'une navigation combinant onglets et stack imbriqué.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Envelopper l'ensemble dans un unique NavigationContainer racine" },
+        { "id": "b", "text": "Créer le Stack.Navigator interne regroupant les écrans d'une section (comme Profil)" },
+        { "id": "c", "text": "Créer le Tab.Navigator regroupant l'ensemble des sections principales de l'application" },
+        { "id": "d", "text": "Utiliser ce Stack.Navigator comme composant d'un Tab.Screen dédié à cette section" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On crée d'abord le Stack.Navigator interne regroupant les écrans d'une section, qu'on utilise ensuite comme composant d'un Tab.Screen dédié. On crée ensuite le Tab.Navigator regroupant l'ensemble des sections principales, avant d'envelopper le tout dans un unique NavigationContainer racine.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Créer le Stack interne → l'utiliser dans un Tab.Screen → créer le Tab.Navigator global → envelopper dans NavigationContainer.",
+      "concept_tested": "ordre_mise_en_place_navigation_combinee"
+    },
+    {
+      "id_temp": "navav-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Un drawer navigator (menu tiroir) affiche un menu latéral généralement masqué, accessible par un geste de balayage depuis le bord de l'écran ou via un bouton dédié, offrant une autre façon de basculer entre plusieurs sections principales d'une application, complémentaire à un tab navigator.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un drawer navigator affiche un menu latéral généralement masqué, accessible par balayage ou via un bouton dédié, offrant une autre façon de basculer entre sections principales, complémentaire à un tab navigator.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : tab navigator et drawer navigator répondent tous deux au même besoin (basculer entre sections principales), avec une présentation différente."
+      },
+      "memory_tip": "Un drawer navigator offre un menu latéral masqué, une alternative ou un complément à un tab navigator.",
+      "concept_tested": "definition_drawer_navigator"
+    },
+    {
+      "id_temp": "navav-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la fonction créant un drawer navigator.",
+      "code_snippet": "const Drawer = ___();\n\n// Utilisé ensuite comme :\n// <Drawer.Navigator> <Drawer.Screen name=\"Accueil\" component={EcranAccueil} /> </Drawer.Navigator>",
+      "choices": [
+        { "id": "a", "text": "createBottomTabNavigator", "is_correct": false },
+        { "id": "b", "text": "createDrawerNavigator", "is_correct": true },
+        { "id": "c", "text": "createNativeStackNavigator", "is_correct": false },
+        { "id": "d", "text": "createSideMenuNavigator", "is_correct": false }
+      ],
+      "correct_answer_explanation": "createDrawerNavigator crée un drawer navigator, affichant un menu latéral masqué, accessible par balayage ou via un bouton dédié.",
+      "wrong_answer_explanations": {
+        "a": "createBottomTabNavigator crée un tab navigator avec une barre d'onglets, pas un menu latéral tiroir.",
+        "c": "createNativeStackNavigator crée un stack navigator organisant les écrans en pile, pas un menu latéral.",
+        "d": "createSideMenuNavigator n'est pas le nom exact de la fonction standard de React Navigation pour créer un menu tiroir ; c'est createDrawerNavigator qui remplit ce rôle."
+      },
+      "memory_tip": "createDrawerNavigator crée un drawer navigator, un menu latéral masqué.",
+      "concept_tested": "definition_createdrawernavigator"
+    },
+    {
+      "id_temp": "navav-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi la syntaxe imbriquée navigation.navigate('NomOnglet', { screen: 'NomEcranInterne' }) est-elle nécessaire pour naviguer vers un écran appartenant à un Stack.Navigator imbriqué dans un autre onglet, plutôt qu'un simple navigation.navigate('NomEcranInterne') ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un nom d'écran interne à un Stack imbriqué est automatiquement renommé par React Navigation, rendant tout appel direct impossible sans cette syntaxe.", "is_correct": false },
+        { "id": "b", "text": "Parce que la syntaxe imbriquée est strictement obligatoire pour tout appel à navigate, quel que soit l'écran visé, y compris ceux appartenant au même navigateur que l'écran d'origine.", "is_correct": false },
+        { "id": "c", "text": "Parce que React Navigation doit d'abord savoir vers quel navigateur de plus haut niveau (ici, quel onglet) se diriger, avant de pouvoir transmettre la navigation interne vers l'écran précis souhaité à l'intérieur du Stack.Navigator propre à cet onglet ; un simple nom d'écran, sans indication de l'onglet cible, ne permettrait pas de localiser cet écran s'il n'appartient pas au même navigateur que celui où l'appel est initié.", "is_correct": true },
+        { "id": "d", "text": "Parce que cette syntaxe imbriquée permet uniquement de transmettre des données (params), sans avoir aucun rôle réel dans la localisation de l'écran ciblé par la navigation.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "React Navigation doit d'abord savoir vers quel navigateur de plus haut niveau (ici, quel onglet) se diriger, avant de pouvoir transmettre la navigation interne vers l'écran précis souhaité à l'intérieur du Stack.Navigator propre à cet onglet. Un simple nom d'écran, sans indication de l'onglet cible, ne permettrait pas de localiser cet écran s'il n'appartient pas au même navigateur que celui où l'appel est initié.",
+      "wrong_answer_explanations": {
+        "a": "Les noms d'écrans internes à un Stack imbriqué ne sont jamais automatiquement renommés par React Navigation ; le problème réel est que ce nom n'est pas connu directement depuis un autre navigateur.",
+        "b": "La syntaxe imbriquée n'est nécessaire que pour atteindre un écran appartenant à un navigateur différent ; un appel simple (navigate('Ecran')) suffit parfaitement pour un écran du même navigateur que celui où l'appel est initié.",
+        "d": "La syntaxe imbriquée a un rôle bien réel de localisation de l'écran (via la clé 'screen'), au-delà de la simple transmission optionnelle de données via 'params'."
+      },
+      "memory_tip": "La syntaxe navigate('Onglet', { screen: 'Ecran' }) localise d'abord le navigateur cible, puis l'écran interne visé.",
+      "concept_tested": "raison_syntaxe_imbriquee_necessaire"
+    },
+    {
+      "id_temp": "navav-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Cet appel est effectué depuis un écran appartenant à l'onglet 'Accueil'. Que se passe-t-il lorsque l'utilisateur appuie sur 'Confidentialité' ?",
+      "code_snippet": "function BoutonConfidentialite({ navigation }) {\n  return (\n    <TouchableOpacity\n      onPress={() =>\n        navigation.navigate('Profil', {\n          screen: 'ProfilParametres',\n          params: { section: 'confidentialite' }\n        })\n      }\n    >\n      <Text>Confidentialité</Text>\n    </TouchableOpacity>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Rien ne se produit, la propriété 'params' ne pouvant techniquement pas être combinée avec la propriété 'screen' au sein d'un même appel à navigate.", "is_correct": false },
+        { "id": "b", "text": "Une erreur se produit, un appel à navigate ne pouvant techniquement viser un onglet différent de celui où le composant appelant est actuellement affiché.", "is_correct": false },
+        { "id": "c", "text": "L'application bascule uniquement sur l'onglet 'Profil', sans naviguer vers un écran interne précis, la propriété 'screen' étant ignorée lorsqu'un objet 'params' est également fourni.", "is_correct": false },
+        { "id": "d", "text": "L'application bascule sur l'onglet 'Profil', puis navigue à l'intérieur du Stack.Navigator de cet onglet vers l'écran 'ProfilParametres', en lui transmettant les données { section: 'confidentialite' }, accessibles dans cet écran via route.params.section.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'application bascule sur l'onglet 'Profil', puis navigue à l'intérieur du Stack.Navigator de cet onglet vers l'écran 'ProfilParametres', en lui transmettant les données { section: 'confidentialite' }, accessibles dans cet écran via route.params.section.",
+      "wrong_answer_explanations": {
+        "a": "'params' et 'screen' peuvent parfaitement être combinées au sein d'un même appel imbriqué à navigate ; c'est même l'usage standard pour transmettre des données à un écran imbriqué dans un autre navigateur.",
+        "b": "Un appel à navigate peut parfaitement viser un onglet différent de celui actuellement affiché, précisément grâce à la syntaxe imbriquée utilisée ici ; ce n'est pas une source d'erreur.",
+        "c": "La propriété 'screen' n'est jamais ignorée en présence de 'params' ; les deux propriétés sont complémentaires au sein du même objet transmis en second argument de navigate."
+      },
+      "memory_tip": "navigate('Onglet', { screen, params }) bascule d'onglet puis navigue vers l'écran interne précis, avec ses données transmises.",
+      "concept_tested": "fonctionnement_navigate_imbrique_params"
+    },
+    {
+      "id_temp": "navav-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Quel que soit l'onglet actuellement sélectionné, l'icône de l'onglet 'Recherche' reste toujours strictement identique, ne changeant jamais d'apparence lorsqu'il devient actif. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: <Tab.Screen\n2:   name=\"Recherche\"\n3:   component={EcranRecherche}\n4:   options={{\n5:     tabBarIcon: ({ color, size }) => <IconeRecherche color={color} size={size} />\n6:   }}\n7: />",
+      "choices": [
+        { "id": "a", "text": "Ligne 5 : la fonction tabBarIcon ne déstructure ici que 'color' et 'size', sans jamais utiliser le paramètre 'focused' pourtant transmis automatiquement par React Navigation ; sans exploiter cette information, il est impossible de faire varier l'apparence de l'icône selon que l'onglet est actif ou non.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : le nom 'Recherche' donné à ce Tab.Screen empêche techniquement toute variation visuelle de son icône, seuls certains noms précis autorisant cette fonctionnalité.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : le composant EcranRecherche doit obligatoirement définir lui-même sa propre logique de changement d'icône, une option tabBarIcon externe étant techniquement ignorée par React Navigation.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : la prop options d'un Tab.Screen ne peut techniquement contenir qu'une seule clé à la fois, tabBarIcon ne pouvant être définie que si aucune autre option n'est présente.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction tabBarIcon ne déstructure ici que 'color' et 'size', sans jamais utiliser le paramètre 'focused' pourtant transmis automatiquement par React Navigation. Sans exploiter cette information, il est impossible de faire varier l'apparence de l'icône selon que l'onglet est actif ou non. Il faudrait déstructurer et utiliser 'focused', par exemple pour choisir entre une icône pleine et une icône contour.",
+      "wrong_answer_explanations": {
+        "b": "Le nom donné à un Tab.Screen (comme 'Recherche') n'a strictement aucune influence sur la possibilité de faire varier l'apparence de son icône ; ce n'est pas une contrainte liée au nom choisi.",
+        "c": "L'option tabBarIcon définie dans les options d'un Tab.Screen est parfaitement prise en compte par React Navigation ; ce n'est pas ignorée, et le composant de l'écran n'a pas besoin de gérer lui-même cette logique.",
+        "d": "La prop options d'un Tab.Screen peut parfaitement contenir de nombreuses clés simultanément (comme tabBarIcon, tabBarLabel, headerShown...) ; ce n'est absolument pas limité à une seule clé à la fois."
+      },
+      "memory_tip": "Pour faire varier l'apparence d'une icône d'onglet selon son état actif, il faut exploiter le paramètre 'focused' reçu par tabBarIcon.",
+      "concept_tested": "erreur_focused_non_utilise"
+    },
+    {
+      "id_temp": "navav-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept de navigation avancée à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Navigation imbriquée", "right": "Situation où un écran appartient à un Stack.Navigator lui-même imbriqué dans un onglet ou un autre navigateur de plus haut niveau" },
+        { "left": "navigate('Onglet', { screen: 'Ecran' })", "right": "Syntaxe permettant de naviguer vers un écran appartenant à un navigateur imbriqué dans un onglet différent de celui d'origine" },
+        { "left": "tabBarIcon focused", "right": "Paramètre indiquant si l'onglet correspondant est actuellement actif, permettant d'adapter l'apparence de son icône" },
+        { "left": "Geste de balayage (Drawer)", "right": "Interaction permettant généralement d'ouvrir un menu tiroir masqué depuis le bord de l'écran" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les subtilités d'une navigation combinant plusieurs niveaux : la navigation imbriquée décrit la structure, la syntaxe imbriquée permet d'y naviguer, focused personnalise les icônes, et le geste de balayage ouvre un drawer.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Navigation imbriquée décrit la structure, navigate('Onglet', {screen}) y navigue, focused personnalise, le balayage ouvre le drawer.",
+      "concept_tested": "concepts_navigation_avancee_synthese"
+    },
+    {
+      "id_temp": "navav-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la combinaison de plusieurs types de navigateurs (tab, stack imbriqué, éventuellement drawer) devient-elle nécessaire dans la quasi-totalité des applications mobiles réelles comportant plusieurs sections principales, chacune avec ses propres sous-écrans ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement obligatoire d'utiliser au moins trois types de navigateurs différents dans toute application mobile, quel que soit son nombre réel de sections.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une application réelle combine généralement plusieurs sections principales accessibles directement (via des onglets ou un menu latéral) et, à l'intérieur de chacune, un historique de navigation propre entre plusieurs sous-écrans (via un stack imbriqué) ; un seul type de navigateur suffirait rarement à représenter fidèlement cette structure à la fois large (les sections) et profonde (les sous-écrans de chaque section).", "is_correct": true },
+        { "id": "c", "text": "Parce qu'un unique Stack.Navigator, sans aucune imbrication, permettrait déjà de représenter fidèlement n'importe quelle structure de navigation, rendant cette combinaison superflue en pratique.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une fois cette combinaison mise en place, il devient inutile de continuer à transmettre des paramètres entre écrans via route.params.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une application réelle combine généralement plusieurs sections principales accessibles directement (via des onglets ou un menu latéral) et, à l'intérieur de chacune, un historique de navigation propre entre plusieurs sous-écrans (via un stack imbriqué). Un seul type de navigateur suffirait rarement à représenter fidèlement cette structure à la fois large et profonde, d'où l'intérêt de les combiner comme démontré dans ce module.",
+      "wrong_answer_explanations": {
+        "a": "Il n'existe aucune obligation technique d'utiliser un nombre minimal de types de navigateurs ; le choix dépend uniquement de la structure réelle de navigation de l'application concernée.",
+        "c": "Un unique Stack.Navigator sans imbrication représenterait uniquement un historique linéaire, sans notion de sections principales accessibles directement à tout moment, contrairement à une structure combinant tab et stack imbriqué.",
+        "d": "La transmission de paramètres via route.params reste tout aussi nécessaire et utile, que la navigation combine plusieurs types de navigateurs ou non ; ce n'est absolument pas rendu superflu par cette combinaison."
+      },
+      "memory_tip": "Combiner tab/drawer (sections larges) et stack imbriqué (profondeur par section) représente fidèlement la structure des applications réelles.",
+      "concept_tested": "importance_combinaison_navigateurs"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Tab.Navigator (createBottomTabNavigator)",
+      "short_definition": "Navigateur affichant une barre d'onglets persistante permettant de basculer entre plusieurs sections principales.",
+      "concrete_example": "Une barre d'onglets avec Accueil, Recherche et Profil, toujours visible en bas de l'écran."
+    },
+    {
+      "term": "Drawer.Navigator (createDrawerNavigator)",
+      "short_definition": "Navigateur affichant un menu latéral masqué, accessible par balayage ou via un bouton dédié.",
+      "concrete_example": "Un menu tiroir listant les sections de l'application, ouvert en balayant depuis le bord gauche de l'écran."
+    },
+    {
+      "term": "Navigation imbriquée",
+      "short_definition": "Situation où un navigateur (comme un Stack) est placé à l'intérieur d'un écran d'un autre navigateur de plus haut niveau.",
+      "concrete_example": "Un Stack.Navigator utilisé comme composant du Tab.Screen 'Profil', gérant les sous-écrans internes de cette section."
+    },
+    {
+      "term": "tabBarIcon",
+      "short_definition": "Option de Tab.Screen définissant l'icône affichée pour un onglet, pouvant varier selon qu'il est actif (focused) ou non.",
+      "concrete_example": "tabBarIcon: ({ focused }) => focused ? <IconePleine /> : <IconeContour />"
+    }
+  ]
+}

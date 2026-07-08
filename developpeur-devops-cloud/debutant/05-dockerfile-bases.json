@@ -1,0 +1,357 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "debutant",
+  "module": "Dockerfile de base",
+  "lesson": {
+    "title": "Décrire la construction d'une image Docker",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un Dockerfile décrit, instruction par instruction, comment construire une image. FROM définit l'image de base, WORKDIR le répertoire de travail, COPY copie des fichiers depuis la machine hôte, RUN exécute une commande pendant la construction, et CMD définit la commande exécutée par défaut au démarrage d'un conteneur."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Chaque instruction crée une couche, réutilisable depuis le cache si elle n'a pas changé. Copier package.json et exécuter npm install avant de copier le reste du code source permet de réutiliser cette étape d'installation depuis le cache tant que les dépendances n'ont pas changé, même si le code source, lui, est modifié fréquemment."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "ARG définit une variable disponible uniquement pendant la construction de l'image, alors qu'ENV définit une variable d'environnement disponible aussi bien pendant le build que dans les conteneurs créés à partir de l'image. EXPOSE documente un port utilisé par l'application, sans le rendre accessible à lui seul (il faut aussi l'option -p au lancement du conteneur)."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un fichier .dockerignore exclut certains fichiers et dossiers du contexte de build (comme node_modules/ ou .git/), réduisant la taille de l'image et évitant d'y inclure des fichiers inutiles ou sensibles. Il est aussi recommandé d'ajouter une instruction USER pour éviter que l'application ne s'exécute avec l'utilisateur root par défaut."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un Dockerfile ressemble à une recette de cuisine écrite étape par étape : chaque étape (une couche) peut être réutilisée telle quelle si les ingrédients qu'elle utilise n'ont pas changé, évitant de tout recommencer depuis le début à chaque petite modification de la recette."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "dockerfile-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quel est le rôle de l'instruction FROM en toute première ligne d'un Dockerfile ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle définit l'image de base à partir de laquelle la nouvelle image sera construite, fournissant un système de fichiers et des outils de départ (comme un système d'exploitation minimal avec Node.js déjà installé).", "is_correct": true },
+        { "id": "b", "text": "Elle définit le nom final que portera l'image une fois construite, quel que soit le tag utilisé lors du build.", "is_correct": false },
+        { "id": "c", "text": "Elle installe automatiquement toutes les dépendances listées dans package.json sans qu'aucune autre instruction ne soit nécessaire.", "is_correct": false },
+        { "id": "d", "text": "Elle supprime toutes les images précédemment construites sur la machine avant de démarrer un nouveau build.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "FROM définit l'image de base servant de point de départ à la nouvelle image, apportant déjà un système de fichiers et des outils préinstallés (par exemple, 'FROM node:18' fournit un environnement Linux avec Node.js 18 déjà installé), sur lequel les instructions suivantes du Dockerfile viendront s'ajouter.",
+      "wrong_answer_explanations": {
+        "b": "Le nom final de l'image est déterminé par l'option -t lors de 'docker build', pas par l'instruction FROM, qui ne fait que définir l'image de base utilisée.",
+        "c": "FROM ne fait qu'établir l'image de base ; l'installation des dépendances nécessite des instructions explicites supplémentaires comme COPY et RUN npm install.",
+        "d": "FROM ne supprime aucune image existante sur la machine ; elle référence simplement une image (locale ou téléchargée depuis un registre) servant de point de départ à la construction."
+      },
+      "memory_tip": "FROM = le point de départ de l'image, pas son nom final ni une installation automatique de dépendances.",
+      "concept_tested": "role_instruction_from"
+    },
+    {
+      "id_temp": "dockerfile-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : L'instruction WORKDIR définit le répertoire de travail à l'intérieur de l'image, dans lequel s'exécuteront les instructions suivantes (comme COPY ou RUN), sauf indication contraire.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : WORKDIR définit le répertoire de travail courant à l'intérieur de l'image en cours de construction ; les instructions suivantes (comme COPY, RUN ou CMD) s'exécutent relativement à ce répertoire, sauf si un chemin absolu différent est explicitement précisé.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément le rôle de WORKDIR, qui évite de devoir répéter un chemin absolu dans chaque instruction suivante du Dockerfile."
+      },
+      "memory_tip": "WORKDIR = le dossier courant à l'intérieur de l'image, pour toutes les instructions suivantes.",
+      "concept_tested": "role_instruction_workdir"
+    },
+    {
+      "id_temp": "dockerfile-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la dernière instruction du Dockerfile, qui définit la commande exécutée par défaut lorsqu'un conteneur est démarré à partir de cette image.",
+      "code_snippet": "FROM node:18\nWORKDIR /app\nCOPY . .\nRUN npm install\n___ [\"node\", \"server.js\"]",
+      "choices": [
+        { "id": "a", "text": "COPY", "is_correct": false },
+        { "id": "b", "text": "CMD", "is_correct": true },
+        { "id": "c", "text": "RUN", "is_correct": false },
+        { "id": "d", "text": "FROM", "is_correct": false }
+      ],
+      "correct_answer_explanation": "CMD définit la commande exécutée par défaut lorsqu'un conteneur démarre à partir de cette image, contrairement à RUN qui s'exécute uniquement pendant la construction de l'image (au moment du build), une seule fois pour créer une couche.",
+      "wrong_answer_explanations": {
+        "a": "COPY copie des fichiers depuis le contexte de build vers l'intérieur de l'image ; ce n'est pas l'instruction définissant la commande exécutée au démarrage d'un conteneur.",
+        "c": "RUN exécute une commande pendant la construction de l'image (par exemple pour installer des dépendances), pas au démarrage du conteneur.",
+        "d": "FROM définit l'image de base utilisée pour la construction ; ce n'est ni la première ni la dernière instruction pertinente pour définir une commande de démarrage."
+      },
+      "memory_tip": "RUN s'exécute pendant le build (une fois) ; CMD définit ce qui s'exécute à chaque démarrage du conteneur.",
+      "concept_tested": "difference_run_cmd"
+    },
+    {
+      "id_temp": "dockerfile-004",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que se passe-t-il concernant l'étape 'RUN npm install' lors d'un second build, sachant que seul le fichier server.js a changé, pas package.json ?",
+      "code_snippet": "FROM node:18\nWORKDIR /app\nCOPY package.json .\nRUN npm install\nCOPY . .\nCMD [\"node\", \"server.js\"]\n\n# Le développeur modifie uniquement le fichier server.js (le code source),\n# sans toucher à package.json, puis relance 'docker build'.",
+      "choices": [
+        { "id": "a", "text": "'RUN npm install' est systématiquement réexécuté intégralement à chaque build, peu importe si package.json a changé ou non.", "is_correct": false },
+        { "id": "b", "text": "L'intégralité du build échoue, car Docker détecte une incohérence entre le code source modifié et les dépendances installées précédemment.", "is_correct": false },
+        { "id": "c", "text": "'RUN npm install' est réutilisé depuis le cache et n'est pas réexécuté, car la couche précédente (COPY package.json .) n'a pas changé ; seule la couche COPY . . (et les suivantes) sera reconstruite, incluant le nouveau server.js.", "is_correct": true },
+        { "id": "d", "text": "Le build ignore complètement le nouveau contenu de server.js, l'ancienne version restant utilisée indéfiniment dans l'image reconstruite.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Docker met en cache chaque couche et ne réexécute une instruction que si son contenu (ou celui des fichiers qu'elle copie) a changé depuis le build précédent. Comme package.json n'a pas changé, la couche 'COPY package.json .' puis 'RUN npm install' peut être entièrement réutilisée depuis le cache. C'est la couche suivante, 'COPY . .', qui change réellement (server.js ayant été modifié) : elle est donc reconstruite, incluant bien la nouvelle version du fichier dans l'image finale.",
+      "wrong_answer_explanations": {
+        "a": "C'est précisément l'intérêt de cet ordre d'instructions : éviter de réexécuter npm install à chaque build si les dépendances elles-mêmes n'ont pas changé.",
+        "b": "Docker ne vérifie aucune 'cohérence' de ce type entre code source et dépendances installées ; il se contente de réutiliser ou reconstruire des couches selon que leur contenu source a changé ou non.",
+        "d": "La couche COPY . . est bien reconstruite dès que son contenu source change ; le nouveau server.js est donc bel et bien inclus dans l'image issue de ce second build."
+      },
+      "memory_tip": "Copier package.json et installer les dépendances avant de copier le reste du code permet de garder ce cache intact même si le code change souvent.",
+      "concept_tested": "optimisation_cache_ordre_instructions"
+    },
+    {
+      "id_temp": "dockerfile-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque instruction Dockerfile à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "FROM", "right": "Définit l'image de base à partir de laquelle la nouvelle image est construite" },
+        { "left": "COPY", "right": "Copie des fichiers depuis la machine hôte (contexte de build) vers l'intérieur de l'image" },
+        { "left": "RUN", "right": "Exécute une commande pendant la construction de l'image, créant une nouvelle couche" },
+        { "left": "CMD", "right": "Définit la commande exécutée par défaut au démarrage d'un conteneur basé sur cette image" }
+      ],
+      "correct_answer_explanation": "Ces quatre instructions forment le squelette typique d'un Dockerfile : partir d'une image de base (FROM), y copier le nécessaire (COPY), exécuter des commandes de préparation pendant le build (RUN), et définir ce qui doit s'exécuter par défaut une fois le conteneur démarré (CMD).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "FROM part d'une base, COPY y ajoute des fichiers, RUN prépare pendant le build, CMD définit le démarrage.",
+      "concept_tested": "instructions_dockerfile_fondamentales"
+    },
+    {
+      "id_temp": "dockerfile-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "À quoi sert un fichier .dockerignore placé à la racine du contexte de build, aux côtés du Dockerfile ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il empêche définitivement Docker de construire une image tant que ce fichier est présent dans le contexte de build.", "is_correct": false },
+        { "id": "b", "text": "Il liste les instructions Dockerfile qui ne doivent jamais être exécutées lors du build.", "is_correct": false },
+        { "id": "c", "text": "Il chiffre automatiquement tous les fichiers copiés à l'intérieur de l'image construite.", "is_correct": false },
+        { "id": "d", "text": "Il liste les fichiers et dossiers du contexte de build à exclure lors de la construction de l'image (comme node_modules/ ou .git/), réduisant la taille du contexte envoyé au démon Docker et évitant d'inclure des fichiers inutiles ou sensibles dans l'image.", "is_correct": true }
+      ],
+      "correct_answer_explanation": ".dockerignore fonctionne de façon analogue à .gitignore : il liste les motifs de fichiers et dossiers à exclure du contexte de build envoyé au démon Docker. Cela réduit la taille de ce contexte (accélérant le build), et évite d'inclure des fichiers inutiles (comme node_modules/, qui sera de toute façon réinstallé) ou potentiellement sensibles (comme .env ou .git/) dans l'image finale.",
+      "wrong_answer_explanations": {
+        "a": "La présence d'un fichier .dockerignore n'empêche en rien la construction de l'image ; il ne fait qu'exclure certains fichiers du contexte transmis à Docker.",
+        "b": "Un .dockerignore agit sur les fichiers du contexte de build, pas sur les instructions du Dockerfile lui-même ; il ne peut pas 'désactiver' une instruction.",
+        "c": ".dockerignore ne chiffre absolument rien ; il se contente d'exclure certains fichiers de la copie dans l'image, sans effectuer aucune opération de chiffrement."
+      },
+      "memory_tip": ".dockerignore exclut des fichiers du contexte de build, exactement comme .gitignore exclut des fichiers du suivi Git.",
+      "concept_tested": "role_dockerignore"
+    },
+    {
+      "id_temp": "dockerfile-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette équipe se plaint que chaque modification, même mineure, du code source de l'application force une réinstallation complète et lente de toutes les dépendances npm à chaque build. Quelle est la cause dans ce Dockerfile ?",
+      "code_snippet": "1: FROM node:18\n2: WORKDIR /app\n3: COPY . .\n4: RUN npm install\n5: CMD [\"node\", \"server.js\"]",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : COPY . . copie l'intégralité du code source (y compris tout fichier modifié, comme un simple fichier .js) avant l'étape RUN npm install (ligne 4) ; toute modification, même mineure, invalide donc le cache de cette couche COPY, ce qui invalide automatiquement aussi la couche suivante (RUN npm install), forçant sa réexécution complète à chaque build.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : WORKDIR ne peut techniquement être défini qu'après l'exécution de RUN npm install.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : RUN npm install ne peut techniquement pas être utilisé après une instruction COPY dans un Dockerfile.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : l'image de base node:18 ne prend techniquement pas en charge la commande npm install.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En copiant tout le code source (COPY . .) avant d'installer les dépendances (RUN npm install), la moindre modification d'un fichier quelconque du projet invalide le cache de cette couche COPY, ce qui invalide en cascade la couche suivante RUN npm install, forçant sa réexécution complète, même si package.json (et donc les dépendances réelles) n'a pas changé. La solution consiste à copier uniquement package.json (et package-lock.json), exécuter npm install, puis copier le reste du code source dans une étape séparée, préservant ainsi le cache de l'installation des dépendances.",
+      "wrong_answer_explanations": {
+        "b": "WORKDIR peut être défini à n'importe quel moment pertinent du Dockerfile, y compris avant RUN npm install ; il n'existe pas de contrainte d'ordre imposant l'inverse.",
+        "c": "RUN peut parfaitement suivre une instruction COPY dans un Dockerfile ; c'est même l'ordre attendu pour installer des dépendances après avoir copié les fichiers nécessaires.",
+        "d": "L'image de base node:18 inclut npm et prend parfaitement en charge la commande npm install ; ce n'est pas une limitation de cette image."
+      },
+      "memory_tip": "Copier tout le code avant d'installer les dépendances invalide le cache d'installation à chaque modification du code, même mineure.",
+      "concept_tested": "anti_pattern_ordre_copy_avant_install"
+    },
+    {
+      "id_temp": "dockerfile-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets dans l'ordre les étapes d'un Dockerfile optimisé pour tirer le meilleur parti du cache de build.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Copier package.json et installer les dépendances avec npm install" },
+        { "id": "b", "text": "Définir l'image de base avec FROM node:18" },
+        { "id": "c", "text": "Copier le reste du code source de l'application avec COPY . ." },
+        { "id": "d", "text": "Définir la commande par défaut du conteneur avec CMD" },
+        { "id": "e", "text": "Définir le répertoire de travail avec WORKDIR /app" }
+      ],
+      "correct_order": ["b", "e", "a", "c", "d"],
+      "correct_answer_explanation": "L'ordre optimisé commence par définir l'image de base, puis le répertoire de travail. Package.json est copié et les dépendances installées avant de copier le reste du code source, ce qui permet de réutiliser le cache de l'installation des dépendances tant que package.json ne change pas. La commande par défaut du conteneur est définie en dernier.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Image de base → répertoire de travail → dépendances (cache stable) → reste du code (change souvent) → commande par défaut.",
+      "concept_tested": "ordre_optimise_dockerfile_cache"
+    },
+    {
+      "id_temp": "dockerfile-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : L'instruction RUN s'exécute à chaque démarrage d'un conteneur basé sur l'image, contrairement à CMD qui ne s'exécute qu'une seule fois, pendant la construction de l'image.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux, et même l'inverse de la réalité : RUN s'exécute pendant la construction de l'image (une seule fois, au moment du build, pour produire une nouvelle couche), tandis que CMD définit la commande exécutée par défaut à chaque démarrage d'un conteneur basé sur cette image.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation inverse le rôle réel de ces deux instructions : c'est RUN qui s'exécute pendant le build (une fois), et CMD qui définit ce qui s'exécute à chaque démarrage du conteneur."
+      },
+      "memory_tip": "RUN = pendant le build, une fois ; CMD = à chaque démarrage du conteneur.",
+      "concept_tested": "moment_execution_run_vs_cmd"
+    },
+    {
+      "id_temp": "dockerfile-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète l'instruction Dockerfile qui documente le fait que l'application à l'intérieur du conteneur écoute sur le port 3000, sans, à elle seule, rendre ce port accessible depuis l'extérieur.",
+      "code_snippet": "FROM node:18\nWORKDIR /app\nCOPY . .\nRUN npm install\n___ 3000\nCMD [\"node\", \"server.js\"]",
+      "choices": [
+        { "id": "a", "text": "PORT", "is_correct": false },
+        { "id": "b", "text": "EXPOSE", "is_correct": true },
+        { "id": "c", "text": "LISTEN", "is_correct": false },
+        { "id": "d", "text": "PUBLISH", "is_correct": false }
+      ],
+      "correct_answer_explanation": "EXPOSE documente, à titre informatif, le port sur lequel l'application à l'intérieur du conteneur est censée écouter. Cette instruction n'ouvre pas à elle seule un accès depuis l'extérieur : il faut aussi utiliser l'option -p (par exemple '-p 3000:3000') lors de 'docker run' pour effectivement relier ce port à un port de la machine hôte.",
+      "wrong_answer_explanations": {
+        "a": "'PORT' n'est pas une instruction Dockerfile reconnue ; l'instruction correcte pour documenter un port est EXPOSE.",
+        "c": "'LISTEN' n'est pas non plus une instruction Dockerfile valide ; ce terme est plutôt associé au code de l'application elle-même (par exemple app.listen() en Node.js), pas au Dockerfile.",
+        "d": "'PUBLISH' n'est pas une instruction Dockerfile ; l'action de publier réellement un port se fait via l'option -p de la commande 'docker run', pas via une instruction du Dockerfile."
+      },
+      "memory_tip": "EXPOSE documente un port ; seul -p au lancement du conteneur le rend réellement accessible depuis l'extérieur.",
+      "concept_tested": "role_instruction_expose"
+    },
+    {
+      "id_temp": "dockerfile-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quelle est la principale différence entre les instructions ARG et ENV dans un Dockerfile ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "ARG et ENV sont deux syntaxes strictement équivalentes, sans aucune différence de comportement.", "is_correct": false },
+        { "id": "b", "text": "ENV ne peut techniquement être utilisé qu'une seule fois par Dockerfile, contrairement à ARG.", "is_correct": false },
+        { "id": "c", "text": "ARG définit une variable disponible uniquement pendant la construction de l'image (au moment du build), alors qu'ENV définit une variable d'environnement qui reste disponible aussi bien pendant le build que dans les conteneurs créés à partir de l'image, une fois celle-ci construite.", "is_correct": true },
+        { "id": "d", "text": "ARG ne peut techniquement recevoir que des valeurs numériques, alors qu'ENV accepte n'importe quel type de valeur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "ARG définit une variable utilisable uniquement pendant la construction de l'image (par exemple pour paramétrer une version à installer), sans persister dans l'image finale ni dans les conteneurs qui en seront issus. ENV définit une variable d'environnement qui reste accessible aussi bien pendant le build que dans tout conteneur créé à partir de cette image, une fois celle-ci construite.",
+      "wrong_answer_explanations": {
+        "a": "ARG et ENV ont des portées et des durées de vie différentes ; ce ne sont pas des instructions strictement équivalentes.",
+        "b": "Rien n'empêche d'utiliser plusieurs instructions ENV (ou plusieurs instructions ARG) dans un même Dockerfile ; aucune de ces deux instructions n'est limitée à un usage unique.",
+        "d": "Ni ARG ni ENV ne sont limitées à un type de valeur particulier ; toutes deux acceptent des valeurs sous forme de chaînes de caractères, quel que soit leur contenu apparent (numérique ou non)."
+      },
+      "memory_tip": "ARG = seulement pendant le build ; ENV = persiste aussi dans les conteneurs issus de l'image.",
+      "concept_tested": "difference_arg_env"
+    },
+    {
+      "id_temp": "dockerfile-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Cette image contient deux instructions CMD successives. Quelle commande sera réellement exécutée par défaut lorsqu'un conteneur est lancé à partir de cette image ?",
+      "code_snippet": "FROM node:18\nWORKDIR /app\nCOPY . .\nRUN npm install\nCMD [\"node\", \"ancien-serveur.js\"]\nCMD [\"node\", \"server.js\"]",
+      "choices": [
+        { "id": "a", "text": "'node ancien-serveur.js', car la première instruction CMD rencontrée dans le Dockerfile est toujours celle qui est retenue.", "is_correct": false },
+        { "id": "b", "text": "Les deux commandes s'exécutent simultanément l'une après l'autre à chaque démarrage du conteneur.", "is_correct": false },
+        { "id": "c", "text": "Une erreur de construction est levée, car un Dockerfile ne peut techniquement contenir qu'une seule instruction CMD au maximum.", "is_correct": false },
+        { "id": "d", "text": "'node server.js', car lorsqu'un Dockerfile contient plusieurs instructions CMD, seule la toute dernière rencontrée est effectivement retenue comme commande par défaut ; les précédentes sont simplement ignorées (silencieusement écrasées).", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Lorsqu'un Dockerfile contient plusieurs instructions CMD, Docker ne conserve que la toute dernière : chaque instruction CMD rencontrée écrase silencieusement la précédente, sans provoquer d'erreur de construction. Ici, c'est donc 'node server.js' qui sera effectivement exécuté par défaut au démarrage d'un conteneur, la première instruction CMD étant totalement ignorée.",
+      "wrong_answer_explanations": {
+        "a": "C'est l'inverse : c'est la dernière instruction CMD rencontrée qui est retenue, pas la première, qui est simplement ignorée.",
+        "b": "CMD ne définit qu'une seule commande par défaut, exécutée une fois au démarrage du conteneur ; il ne s'agit pas d'une exécution successive de plusieurs commandes CMD.",
+        "c": "Un Dockerfile peut techniquement contenir plusieurs instructions CMD sans provoquer d'erreur de construction ; Docker se contente d'ignorer toutes sauf la dernière, sans lever d'erreur."
+      },
+      "memory_tip": "Plusieurs CMD dans un Dockerfile : seule la dernière compte, les précédentes sont silencieusement ignorées.",
+      "concept_tested": "plusieurs_cmd_seule_derniere_retenue"
+    },
+    {
+      "id_temp": "dockerfile-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette image, bien que fonctionnelle, présente une faiblesse de sécurité couramment signalée lors d'un audit. Laquelle ?",
+      "code_snippet": "1: FROM node:18\n2: WORKDIR /app\n3: COPY . .\n4: RUN npm install\n5: CMD [\"node\", \"server.js\"]",
+      "choices": [
+        { "id": "a", "text": "Aucune instruction USER n'est présente ; l'application s'exécute donc par défaut avec l'utilisateur root à l'intérieur du conteneur, ce qui, en cas de faille exploitée dans l'application, donnerait à un attaquant des privilèges plus élevés que nécessaire au sein du conteneur.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : COPY . . ne peut techniquement pas être utilisé dans une image destinée à un usage en production.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : RUN npm install introduit systématiquement une faille de sécurité, quelle que soit l'application installée.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : l'image de base node:18 ne peut techniquement jamais être utilisée de façon sécurisée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans instruction USER explicite, un conteneur s'exécute par défaut avec l'utilisateur root à l'intérieur de son propre espace isolé. Si une faille de l'application permettait à un attaquant d'exécuter du code arbitraire, celui-ci hériterait alors de privilèges root au sein du conteneur, ce qui est plus risqué que nécessaire. Une bonne pratique consiste à créer un utilisateur non privilégié dédié et à basculer dessus via l'instruction USER avant de lancer l'application.",
+      "wrong_answer_explanations": {
+        "b": "COPY . . est une instruction standard parfaitement utilisable, y compris dans des images destinées à la production ; ce n'est pas en soi une faille de sécurité.",
+        "c": "RUN npm install installe simplement les dépendances déclarées du projet ; ce n'est pas systématiquement une faille de sécurité, cela dépend des dépendances elles-mêmes, pas de l'instruction en elle-même.",
+        "d": "L'image de base node:18 peut parfaitement être utilisée de façon sécurisée, à condition notamment d'ajouter les bonnes pratiques complémentaires, comme une instruction USER dédiée."
+      },
+      "memory_tip": "Sans instruction USER, un conteneur s'exécute en root par défaut : ajouter un utilisateur non privilégié limite les dégâts en cas de faille exploitée.",
+      "concept_tested": "risque_execution_root_sans_user"
+    },
+    {
+      "id_temp": "dockerfile-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque instruction ou fichier Dockerfile à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "ARG", "right": "Définit une variable disponible uniquement pendant la construction de l'image (au moment du build)" },
+        { "left": "ENV", "right": "Définit une variable d'environnement disponible aussi bien pendant le build que dans les conteneurs exécutés depuis l'image" },
+        { "left": "EXPOSE", "right": "Documente le port sur lequel l'application à l'intérieur du conteneur écoute, sans le rendre accessible à lui seul" },
+        { "left": ".dockerignore", "right": "Liste les fichiers et dossiers du contexte de build à exclure de l'image construite" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent des besoins de configuration et d'optimisation d'un Dockerfile : paramétrer le build (ARG), configurer l'environnement d'exécution (ENV), documenter les ports utilisés (EXPOSE), et exclure des fichiers indésirables du contexte de build (.dockerignore).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "ARG pour le build seulement, ENV persiste dans le conteneur, EXPOSE documente un port, .dockerignore exclut des fichiers.",
+      "concept_tested": "concepts_configuration_dockerfile"
+    },
+    {
+      "id_temp": "dockerfile-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il généralement recommandé de minimiser le nombre de couches et la taille d'une image Docker (par exemple en combinant certaines commandes RUN, ou en choisissant une image de base légère) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une image contenant plus de quelques couches refuse techniquement de se construire au-delà d'une limite fixe imposée par Docker.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une image plus légère se télécharge et se déploie plus rapidement, occupe moins d'espace de stockage, et réduit la surface d'attaque potentielle en limitant les outils et bibliothèques inutiles présents dans l'image finale.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une image contenant de nombreuses couches s'exécute systématiquement plus lentement une fois le conteneur démarré, quelle que soit l'application elle-même.", "is_correct": false },
+        { "id": "d", "text": "Parce que Docker Hub facture désormais chaque couche supplémentaire d'une image comme un service payant distinct.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une image plus légère (moins de couches inutiles, image de base minimale) se télécharge et se déploie plus rapidement lors d'un déploiement ou d'une mise à l'échelle, occupe moins d'espace de stockage sur les registres et les serveurs, et limite la présence d'outils ou de bibliothèques superflus qui pourraient constituer une surface d'attaque supplémentaire en cas de vulnérabilité découverte dans l'un d'eux.",
+      "wrong_answer_explanations": {
+        "a": "Docker n'impose aucune limite stricte et fixe sur le nombre de couches d'une image (au-delà de contraintes techniques très élevées peu susceptibles d'être atteintes en pratique) ; ce n'est pas la raison de cette recommandation.",
+        "c": "Le nombre de couches d'une image n'a pas d'impact direct sur la vitesse d'exécution du conteneur une fois démarré ; l'impact concerne surtout la taille de l'image et son temps de téléchargement/déploiement.",
+        "d": "Docker Hub ne facture pas les images en fonction du nombre de couches qu'elles contiennent ; ce n'est pas un modèle de facturation existant."
+      },
+      "memory_tip": "Une image légère se déploie plus vite, prend moins de place, et réduit la surface d'attaque potentielle.",
+      "concept_tested": "importance_minimiser_taille_image"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "WORKDIR",
+      "short_definition": "Instruction Dockerfile définissant le répertoire de travail courant à l'intérieur de l'image.",
+      "concrete_example": "WORKDIR /app fait que COPY, RUN et CMD s'exécutent ensuite depuis /app."
+    },
+    {
+      "term": "CMD",
+      "short_definition": "Instruction Dockerfile définissant la commande exécutée par défaut au démarrage d'un conteneur.",
+      "concrete_example": "CMD [\"node\", \"server.js\"] lance ce script à chaque démarrage d'un conteneur basé sur cette image."
+    },
+    {
+      "term": "ARG",
+      "short_definition": "Variable disponible uniquement pendant la construction de l'image, non persistée dans les conteneurs.",
+      "concrete_example": "ARG VERSION_NODE=18 permet de paramétrer une version utilisée uniquement lors du build."
+    },
+    {
+      "term": ".dockerignore",
+      "short_definition": "Fichier listant les fichiers et dossiers à exclure du contexte de build Docker.",
+      "concrete_example": "Un .dockerignore contenant 'node_modules' et '.git' évite de les inclure dans le contexte envoyé à Docker."
+    }
+  ]
+}

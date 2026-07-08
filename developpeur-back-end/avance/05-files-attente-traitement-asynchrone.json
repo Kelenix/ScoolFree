@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "avance",
+  "module": "Files d'attente et traitement asynchrone (message queues)",
+  "lesson": {
+    "title": "Différer un traitement lourd hors de la requête HTTP",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une file d'attente (message queue) permet à une application de déposer une tâche à traiter plus tard, plutôt que de l'exécuter immédiatement dans le cycle de la requête HTTP, particulièrement utile pour des opérations longues (envoi d'email, génération de rapport, traitement d'image)."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un producteur (producer) dépose des tâches dans la file, et un ou plusieurs consommateurs (workers) les récupèrent et les traitent, souvent dans un processus séparé du serveur web principal, permettant de répondre rapidement au client sans attendre la fin du traitement réel."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un mécanisme de nouvelle tentative (retry) relance automatiquement une tâche ayant échoué, avec parfois un délai croissant entre les essais, et une file d'attente morte (dead letter queue) recueille les tâches ayant échoué de façon répétée, pour analyse ultérieure plutôt que de les perdre silencieusement."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Une file d'attente fonctionne comme un guichet de dépôt de colis dans un centre de tri : le client dépose son colis (la tâche) et repart immédiatement avec un reçu, sans attendre que le colis soit réellement livré ; des employés (les workers) traitent ensuite les colis déposés à leur propre rythme."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "files-attente-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi utiliser une file d'attente pour traiter l'envoi d'un email de confirmation, plutôt que de l'envoyer directement et de façon synchrone dans la route traitant l'inscription d'un utilisateur ?",
+      "code_snippet": "app.post(\"/inscription\", async (req, res) => {\n  const utilisateur = await creerUtilisateur(req.body);\n  await fileAttente.ajouter(\"envoyerEmail\", { utilisateurId: utilisateur.id });\n  res.status(201).json(utilisateur);\n});",
+      "choices": [
+        { "id": "a", "text": "Déposer la tâche dans une file d'attente permet de répondre immédiatement au client (avec la confirmation de son inscription) sans attendre que l'envoi de l'email, potentiellement lent ou sujet à des ralentissements du service de messagerie, ne se termine réellement.", "is_correct": true },
+        { "id": "b", "text": "Une file d'attente chiffre automatiquement le contenu de chaque email envoyé.", "is_correct": false },
+        { "id": "c", "text": "L'envoi direct et synchrone d'un email est techniquement impossible à réaliser en Node.js.", "is_correct": false },
+        { "id": "d", "text": "Une file d'attente élimine complètement le besoin de gérer une éventuelle erreur lors de l'envoi de l'email.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Envoyer un email implique une communication avec un service externe (un serveur de messagerie), qui peut être lent ou temporairement indisponible, indépendamment de la volonté de l'application. Si cet envoi était effectué de façon synchrone dans la route d'inscription, le client attendrait la fin de cet envoi avant de recevoir sa propre réponse, ralentissant inutilement son expérience pour une opération qui ne nécessite pas d'être immédiate. En déposant cette tâche dans une file d'attente, la route peut répondre immédiatement au client, pendant qu'un worker séparé traite l'envoi de l'email à son propre rythme, en arrière-plan.",
+      "wrong_answer_explanations": {
+        "b": "Une file d'attente ne chiffre jamais automatiquement le contenu des tâches qu'elle transporte ; ce serait, si nécessaire, une préoccupation de sécurité distincte à gérer séparément.",
+        "c": "Envoyer un email de façon synchrone est parfaitement possible techniquement en Node.js ; le problème n'est pas une impossibilité technique, mais l'impact sur le temps de réponse perçu par le client.",
+        "d": "Une tâche placée dans une file d'attente peut tout à fait échouer (comme un envoi d'email synchrone) ; la gestion de cette erreur reste nécessaire, généralement via un mécanisme de nouvelle tentative (retry) plutôt qu'une élimination du besoin de gestion d'erreur."
+      },
+      "memory_tip": "Une file d'attente permet de répondre immédiatement au client, sans attendre la fin d'un traitement lent effectué en arrière-plan par un worker séparé.",
+      "concept_tested": "raison_file_attente_taches_longues"
+    },
+    {
+      "id_temp": "files-attente-002",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : dans une architecture de file d'attente, un producteur (producer) dépose des tâches dans la file, et un ou plusieurs consommateurs (workers) les récupèrent et les traitent, souvent dans un processus distinct du serveur web principal.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Le producteur (souvent le serveur web traitant une requête entrante) dépose une description de la tâche à effectuer dans la file d'attente, sans l'exécuter lui-même. Un ou plusieurs processus consommateurs (workers), potentiellement exécutés séparément du serveur web principal (parfois même sur une machine différente), récupèrent ensuite ces tâches déposées et les traitent effectivement, permettant de répartir la charge de travail et de garder le serveur web principal réactif pour traiter de nouvelles requêtes entrantes.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait l'architecture fondamentale d'une file d'attente, précisément conçue pour séparer le dépôt d'une tâche (producteur) de son traitement effectif (consommateur), souvent dans des processus distincts."
+      },
+      "memory_tip": "Un producteur dépose une tâche, un consommateur (worker) la traite, souvent dans un processus séparé du serveur web principal.",
+      "concept_tested": "architecture_producteur_consommateur"
+    },
+    {
+      "id_temp": "files-attente-003",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le terme désignant le processus qui récupère et traite effectivement les tâches déposées dans une file d'attente.",
+      "code_snippet": "const ___ = new Worker(\"envoyerEmail\", async (tache) => {\n  await envoyerEmail(tache.data.utilisateurId);\n});",
+      "choices": [
+        { "id": "a", "text": "routeur", "is_correct": false },
+        { "id": "b", "text": "worker", "is_correct": true },
+        { "id": "c", "text": "modele", "is_correct": false },
+        { "id": "d", "text": "middleware", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un worker (ou consommateur) est le processus responsable de récupérer les tâches déposées dans une file d'attente par un producteur, et de les traiter effectivement. Ici, ce worker écoute la file 'envoyerEmail', et pour chaque tâche récupérée, exécute la fonction d'envoi d'email correspondante, avec les données associées à cette tâche précise (comme l'identifiant de l'utilisateur concerné).",
+      "wrong_answer_explanations": {
+        "a": "Un routeur associe une URL à une fonction de traitement dans une application web classique, un concept distinct du traitement de tâches déposées dans une file d'attente.",
+        "c": "Un modèle représente une table ou une entité de données dans une architecture MVC, sans rapport avec le traitement de tâches en arrière-plan.",
+        "d": "Un middleware est une fonction de traitement intermédiaire dans une chaîne de requêtes HTTP (comme avec Express), un concept distinct du traitement de tâches d'une file d'attente."
+      },
+      "memory_tip": "Un worker récupère et traite effectivement les tâches déposées dans une file d'attente par un producteur.",
+      "concept_tested": "terminologie_worker"
+    },
+    {
+      "id_temp": "files-attente-004",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec cette route utilisant une file d'attente, que reçoit le client immédiatement après avoir envoyé sa requête, avant même que l'email ne soit réellement envoyé par le worker ?",
+      "code_snippet": "app.post(\"/inscription\", async (req, res) => {\n  const utilisateur = await creerUtilisateur(req.body);\n  await fileAttente.ajouter(\"envoyerEmail\", { utilisateurId: utilisateur.id });\n  res.status(201).json({ message: \"Inscription réussie\", utilisateur });\n});",
+      "choices": [
+        { "id": "a", "text": "Le client attend que l'email soit effectivement envoyé par le worker avant de recevoir toute réponse.", "is_correct": false },
+        { "id": "b", "text": "Le client reçoit une erreur, car la route ne peut pas se terminer avant que la tâche déposée ne soit traitée par un worker.", "is_correct": false },
+        { "id": "c", "text": "Le client reçoit immédiatement une réponse 201 avec la confirmation de son inscription, sans attendre que l'envoi réel de l'email (traité séparément par un worker) ne soit terminé.", "is_correct": true },
+        { "id": "d", "text": "Le client ne reçoit jamais aucune réponse tant que le worker n'a pas démarré son traitement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La route dépose la tâche d'envoi d'email dans la file d'attente via fileAttente.ajouter(), une opération rapide (simplement enregistrer la tâche), puis répond immédiatement au client avec le code 201 et la confirmation de son inscription, sans jamais attendre que le worker traite réellement cette tâche déposée. Le traitement effectif de l'envoi d'email se déroule de façon totalement indépendante, en arrière-plan, potentiellement bien après que la réponse HTTP ait déjà été envoyée au client.",
+      "wrong_answer_explanations": {
+        "a": "C'est précisément ce que la file d'attente permet d'éviter : la route ne bloque jamais en attendant le traitement réel de la tâche par le worker.",
+        "b": "Déposer une tâche dans une file d'attente est une opération rapide et indépendante du traitement réel de cette tâche ; la route peut donc se terminer normalement immédiatement après ce dépôt, sans erreur.",
+        "d": "Le client reçoit sa réponse HTTP indépendamment du moment où le worker démarre effectivement son traitement, qui peut survenir bien après l'envoi de cette réponse."
+      },
+      "memory_tip": "Déposer une tâche dans une file d'attente est rapide ; la route peut répondre immédiatement, sans attendre le traitement réel effectué séparément par un worker.",
+      "concept_tested": "reponse_immediate_apres_depot_file_attente"
+    },
+    {
+      "id_temp": "files-attente-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque terme lié aux files d'attente à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Producteur (producer)", "right": "Dépose une tâche à traiter dans la file d'attente" },
+        { "left": "Consommateur (worker)", "right": "Récupère et traite effectivement les tâches déposées" },
+        { "left": "Retry (nouvelle tentative)", "right": "Relance automatiquement une tâche ayant échoué" },
+        { "left": "Dead letter queue", "right": "Recueille les tâches ayant échoué de façon répétée, pour analyse ultérieure" }
+      ],
+      "correct_answer_explanation": "Ces quatre concepts forment le vocabulaire de base d'une architecture de file d'attente robuste. Le producteur dépose, le consommateur (worker) traite. En cas d'échec, un mécanisme de retry relance automatiquement la tâche, souvent avec un délai croissant entre les tentatives. Et si une tâche échoue de façon répétée malgré ces tentatives, elle est déplacée vers une dead letter queue, permettant une analyse ultérieure plutôt qu'une perte silencieuse de cette tâche.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Producteur dépose, consommateur traite, retry relance en cas d'échec, dead letter queue recueille les échecs répétés pour analyse.",
+      "concept_tested": "vocabulaire_base_files_attente"
+    },
+    {
+      "id_temp": "files-attente-006",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi un mécanisme de nouvelle tentative (retry) avec un délai croissant entre les essais (backoff exponentiel) est-il souvent préférable à des tentatives immédiates et répétées sans délai ?",
+      "code_snippet": "// Tentative 1 : immédiate\n// Tentative 2 : après 1 seconde\n// Tentative 3 : après 4 secondes\n// Tentative 4 : après 16 secondes",
+      "choices": [
+        { "id": "a", "text": "Un délai croissant entre les tentatives élimine complètement le besoin d'une dead letter queue pour les échecs persistants.", "is_correct": false },
+        { "id": "b", "text": "Un délai croissant entre les tentatives est requis par la spécification HTTP elle-même, sans exception possible.", "is_correct": false },
+        { "id": "c", "text": "Des tentatives immédiates garantissent toujours un succès plus rapide, sans aucun inconvénient réel à considérer.", "is_correct": false },
+        { "id": "d", "text": "Des tentatives immédiates et répétées sans délai pourraient aggraver une situation où le service externe est déjà surchargé ou temporairement indisponible, alors qu'un délai croissant laisse davantage de temps à ce service pour se rétablir avant chaque nouvelle tentative.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Lorsqu'un service externe échoue temporairement (souvent parce qu'il est surchargé ou en train de redémarrer), le relancer immédiatement et de façon répétée pourrait aggraver cette surcharge, retardant encore davantage son rétablissement. Un délai croissant entre les tentatives (backoff exponentiel, comme 1s, puis 4s, puis 16s) laisse au contraire un temps croissant à ce service pour se rétablir avant chaque nouvel essai, augmentant les chances de succès des tentatives suivantes tout en réduisant la pression supplémentaire exercée sur un système déjà en difficulté.",
+      "wrong_answer_explanations": {
+        "a": "Un délai croissant entre les tentatives ne remplace jamais le besoin d'une dead letter queue ; les deux mécanismes sont complémentaires, le premier gérant les tentatives successives, le second recueillant les échecs persistants une fois ces tentatives épuisées.",
+        "b": "Le choix d'un délai croissant entre les tentatives est une bonne pratique de conception, pas une exigence imposée par la spécification HTTP elle-même, qui ne dicte aucune règle sur la stratégie de retry d'une application.",
+        "c": "Des tentatives immédiates et répétées peuvent au contraire aggraver la situation d'un service déjà surchargé, réduisant les chances de succès plutôt que de les garantir."
+      },
+      "memory_tip": "Un délai croissant entre les tentatives de retry laisse le temps à un service externe en difficulté de se rétablir, plutôt que d'aggraver sa surcharge.",
+      "concept_tested": "raison_backoff_exponentiel_retry"
+    },
+    {
+      "id_temp": "files-attente-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce worker, censé traiter les échecs proprement, perd silencieusement toute tâche ayant échoué, sans aucune trace ni possibilité d'analyse ultérieure. Quelle ligne pose problème ?",
+      "code_snippet": "1: const worker = new Worker(\"envoyerEmail\", async (tache) => {\n2:   try {\n3:     await envoyerEmail(tache.data.utilisateurId);\n4:   } catch (erreur) {\n5:     console.log(\"Échec ignoré\");\n6:   }\n7: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : le bloc catch se contente d'un simple message de log générique, sans relancer l'erreur, ni déclencher un mécanisme de nouvelle tentative, ni déplacer la tâche vers une dead letter queue pour analyse ultérieure, faisant disparaître silencieusement toute trace de cet échec.", "is_correct": true },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En interceptant l'erreur mais en se contentant d'un simple message de log générique ('Échec ignoré'), sans relancer explicitement cette erreur (par exemple avec throw erreur;), le système de file d'attente sous-jacent (qui gère habituellement les tentatives de nouvelle exécution en se basant sur la détection d'une erreur non gérée) ne sera jamais informé de cet échec réel, et ne déclenchera donc ni nouvelle tentative, ni déplacement vers une dead letter queue. La tâche est ainsi considérée comme terminée avec succès par le système, alors qu'elle a en réalité échoué silencieusement.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration du worker est syntaxiquement correcte ; le problème se situe dans la gestion de l'erreur à l'intérieur de son corps.",
+        "b": "L'appel à envoyerEmail() est syntaxiquement correct ; le problème n'est pas cet appel lui-même, mais la façon dont son échec potentiel est géré ensuite.",
+        "d": "La déclaration de la fonction de traitement du worker est syntaxiquement correcte ; le problème est le contenu du bloc catch plus loin."
+      },
+      "memory_tip": "Intercepter une erreur sans la relancer empêche le système de file d'attente de détecter l'échec réel, désactivant tout mécanisme de retry ou de dead letter queue prévu.",
+      "concept_tested": "erreur_catch_sans_relance_masque_echec"
+    },
+    {
+      "id_temp": "files-attente-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets dans l'ordre le cycle de vie typique d'une tâche traitée via une file d'attente, incluant un échec initial suivi d'une réussite.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le producteur dépose une tâche dans la file d'attente." },
+        { "id": "b", "text": "Un worker récupère cette tâche et tente de la traiter, mais échoue (par exemple, le service externe est temporairement indisponible)." },
+        { "id": "c", "text": "Le mécanisme de retry relance automatiquement la tâche après un délai déterminé." },
+        { "id": "d", "text": "Un worker retraite la tâche avec succès cette fois, et elle est marquée comme terminée." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Ce cycle illustre le déroulement typique d'une tâche rencontrant un échec temporaire, mais finalement traitée avec succès : le producteur dépose la tâche, un worker tente un premier traitement qui échoue, le mécanisme de retry relance automatiquement cette tâche après un délai (souvent croissant à chaque nouvel échec), et un worker (potentiellement le même ou un autre) la retraite avec succès lors d'une tentative suivante, une fois le problème temporaire résolu.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Dépôt de la tâche, échec initial d'un worker, relance automatique via retry, puis traitement réussi lors d'une tentative suivante.",
+      "concept_tested": "cycle_vie_tache_echec_puis_succes"
+    },
+    {
+      "id_temp": "files-attente-009",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : une file d'attente est particulièrement adaptée pour des tâches dont le résultat n'est pas nécessaire immédiatement dans la réponse renvoyée au client, comme l'envoi d'un email ou la génération d'une miniature d'image.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Une file d'attente convient particulièrement bien aux tâches dont le résultat n'a pas besoin d'être immédiatement inclus dans la réponse HTTP renvoyée au client, comme l'envoi d'un email de confirmation ou la génération d'une miniature d'image après un envoi de fichier : le client peut recevoir une confirmation immédiate que sa demande a été prise en compte, sans attendre que ce traitement secondaire soit terminé. À l'inverse, si le client a explicitement besoin du résultat immédiat d'un traitement dans sa réponse (comme le résultat d'un calcul dont il a besoin tout de suite), une file d'attente serait moins appropriée pour ce cas précis.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le cas d'usage principal des files d'attente, précisément adaptées aux tâches différables, dont le résultat n'est pas requis immédiatement dans la réponse au client."
+      },
+      "memory_tip": "Une file d'attente convient aux tâches différables, dont le résultat n'est pas requis immédiatement dans la réponse renvoyée au client.",
+      "concept_tested": "cas_usage_adapte_file_attente"
+    },
+    {
+      "id_temp": "files-attente-010",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le terme désignant la file recueillant les tâches ayant échoué de façon répétée, malgré plusieurs tentatives, pour analyse ultérieure plutôt qu'une perte silencieuse.",
+      "code_snippet": "Après 5 tentatives échouées, la tâche est déplacée vers une file ___ pour analyse manuelle ultérieure.",
+      "choices": [
+        { "id": "a", "text": "prioritaire", "is_correct": false },
+        { "id": "b", "text": "morte (dead letter)", "is_correct": true },
+        { "id": "c", "text": "temporaire", "is_correct": false },
+        { "id": "d", "text": "publique", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une dead letter queue (file morte) recueille spécifiquement les tâches ayant échoué de façon répétée, malgré plusieurs tentatives de retry, plutôt que de les perdre silencieusement ou de continuer à les relancer indéfiniment. Cela permet à une équipe de développement d'analyser ultérieurement ces échecs persistants, d'en comprendre la cause réelle, et éventuellement de les retraiter manuellement une fois le problème sous-jacent corrigé.",
+      "wrong_answer_explanations": {
+        "a": "Une file 'prioritaire' désignerait plutôt une file traitant certaines tâches avant d'autres selon un ordre d'importance, un concept distinct du recueil des échecs persistants.",
+        "c": "Le terme 'temporaire' ne désigne pas spécifiquement ce concept ; la dead letter queue peut au contraire conserver ces tâches échouées de façon durable, en attendant une analyse.",
+        "d": "Le terme 'publique' n'a aucun rapport avec ce concept de recueil des tâches ayant échoué de façon répétée."
+      },
+      "memory_tip": "Une dead letter queue recueille les tâches ayant échoué de façon répétée, pour analyse ultérieure plutôt qu'une perte silencieuse.",
+      "concept_tested": "definition_dead_letter_queue"
+    },
+    {
+      "id_temp": "files-attente-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il important qu'une tâche traitée par un worker soit idempotente (produisant le même résultat final si elle est exécutée plusieurs fois), en particulier dans un contexte de retry automatique ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une tâche idempotente s'exécute toujours plus rapidement qu'une tâche non idempotente, quel que soit son contenu.", "is_correct": false },
+        { "id": "b", "text": "L'idempotence est requise uniquement pour les tâches traitées par plusieurs workers simultanément, jamais pour un seul worker isolé.", "is_correct": false },
+        { "id": "c", "text": "Une tâche non idempotente ne peut techniquement jamais être placée dans une file d'attente.", "is_correct": false },
+        { "id": "d", "text": "Si une tâche est relancée après un échec partiel (par exemple, un traitement ayant réussi mais dont la confirmation a été perdue), une tâche idempotente évite les effets indésirables d'une exécution répétée, comme l'envoi du même email plusieurs fois ou un double débit d'un compte.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un mécanisme de retry peut parfois relancer une tâche qui avait en réalité déjà réussi (par exemple, si la confirmation de succès a été perdue avant d'atteindre le système de file d'attente, ou si le worker a été interrompu juste après avoir terminé). Si cette tâche produit un effet différent à chaque exécution (comme débiter un compte une seconde fois), ce retry pourrait causer un problème réel. Une tâche idempotente, conçue pour produire le même résultat final même si elle est exécutée plusieurs fois (par exemple, en vérifiant d'abord si l'action a déjà été effectuée), rend le système beaucoup plus robuste face à ces retries parfois inévitables.",
+      "wrong_answer_explanations": {
+        "a": "L'idempotence concerne la cohérence du résultat final en cas d'exécutions répétées, pas la vitesse d'exécution d'une tâche, qui dépend d'autres facteurs.",
+        "b": "L'idempotence est utile même avec un seul worker isolé, notamment en cas de retry après un échec partiel ou une interruption inattendue, pas seulement dans un contexte de plusieurs workers simultanés.",
+        "c": "Une tâche non idempotente peut techniquement être placée dans une file d'attente sans aucune restriction ; le risque est simplement qu'elle produise un effet indésirable si elle venait à être exécutée plusieurs fois par erreur, pas une impossibilité technique de la mettre en file."
+      },
+      "memory_tip": "Une tâche idempotente produit le même résultat final même exécutée plusieurs fois, rendant le système robuste face à un retry après un échec partiel.",
+      "concept_tested": "importance_idempotence_taches_retry"
+    },
+    {
+      "id_temp": "files-attente-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec cette tâche non idempotente traitant un paiement, que risque de se passer si un retry est déclenché après un échec partiel (le paiement a réussi, mais la confirmation a été perdue avant d'être reçue par le système de file d'attente) ?",
+      "code_snippet": "const worker = new Worker(\"traiterPaiement\", async (tache) => {\n  await debiterCompte(tache.data.montant, tache.data.compteId);\n});",
+      "choices": [
+        { "id": "a", "text": "Le compte de l'utilisateur pourrait être débité une seconde fois pour le même montant, car cette tâche ne vérifie jamais si le paiement a déjà été effectué avant de débiter à nouveau le compte.", "is_correct": true },
+        { "id": "b", "text": "Le système de file d'attente empêche automatiquement et systématiquement tout retry sur une tâche impliquant un paiement.", "is_correct": false },
+        { "id": "c", "text": "Le compte est automatiquement remboursé du montant du premier débit avant que le second ne soit tenté.", "is_correct": false },
+        { "id": "d", "text": "Cette situation ne peut techniquement jamais se produire avec un système de file d'attente moderne.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cette tâche appelle directement debiterCompte() sans jamais vérifier au préalable si ce paiement précis a déjà été traité avec succès. Si un retry est déclenché après un échec partiel (le débit ayant réellement réussi, mais sa confirmation perdue avant d'être communiquée au système de file d'attente), cette tâche non idempotente débiterait à nouveau le compte pour le même montant, un problème réel et concret illustrant l'importance de concevoir des tâches idempotentes, par exemple en vérifiant d'abord si une transaction avec un identifiant unique donné a déjà été traitée avant de procéder au débit.",
+      "wrong_answer_explanations": {
+        "b": "Un système de file d'attente ne bloque jamais automatiquement les retries selon le type de tâche concernée ; c'est au développeur de concevoir chaque tâche de façon suffisamment robuste (idempotente) pour supporter un éventuel retry en toute sécurité.",
+        "c": "Aucun mécanisme automatique de ce type n'existe par défaut ; sans logique explicite prévue à cet effet dans le code de la tâche elle-même, un double débit resterait un double débit, sans remboursement automatique.",
+        "d": "Cette situation reste tout à fait possible avec un système de file d'attente moderne si la tâche elle-même n'est pas conçue pour être idempotente ; ce n'est pas une garantie automatiquement fournie par l'infrastructure de file d'attente elle-même."
+      },
+      "memory_tip": "Une tâche de paiement non idempotente risque un double débit si un retry est déclenché après un échec partiel dont la confirmation a été perdue.",
+      "concept_tested": "risque_tache_paiement_non_idempotente"
+    },
+    {
+      "id_temp": "files-attente-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce worker, censé limiter le nombre de tentatives, retente indéfiniment une tâche qui échoue systématiquement, sans jamais la déplacer vers une dead letter queue. Quelle ligne illustre le plus directement ce problème ?",
+      "code_snippet": "1: const worker = new Worker(\"envoyerEmail\", handler, {\n2:   attempts: Infinity,\n3:   backoff: { type: \"exponential\", delay: 1000 }\n4: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : configurer attempts à Infinity signifie que la tâche sera retentée indéfiniment en cas d'échec persistant, sans jamais être considérée comme définitivement échouée ni déplacée vers une dead letter queue pour analyse.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Aucune ligne ne pose problème, cette configuration est parfaitement raisonnable pour toute tâche.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Configurer attempts à Infinity élimine toute limite au nombre de tentatives de retry, ce qui signifie qu'une tâche échouant systématiquement (à cause d'un bug réel dans son traitement, par exemple) serait retentée indéfiniment, sans jamais être marquée comme définitivement échouée ni déplacée vers une dead letter queue. Cela pourrait masquer un problème réel nécessitant une intervention humaine, tout en consommant continuellement des ressources pour des tentatives vouées à l'échec. Une limite raisonnable et finie (comme 5 tentatives) serait généralement préférable, avec un déplacement vers une dead letter queue au-delà de cette limite.",
+      "wrong_answer_explanations": {
+        "b": "La déclaration du worker elle-même est syntaxiquement correcte ; le problème est la valeur choisie pour le nombre maximal de tentatives.",
+        "c": "La configuration du backoff exponentiel (délai croissant entre les tentatives) est une bonne pratique en elle-même ; le problème n'est pas cette ligne, mais l'absence de limite au nombre total de tentatives.",
+        "d": "Cette configuration pose un problème réel : sans limite au nombre de tentatives, une tâche en échec persistant ne serait jamais déplacée vers une dead letter queue pour analyse, un défaut de conception à corriger."
+      },
+      "memory_tip": "Un nombre illimité de tentatives de retry empêche une tâche en échec persistant d'être détectée et déplacée vers une dead letter queue pour analyse.",
+      "concept_tested": "erreur_tentatives_illimitees_sans_dead_letter"
+    },
+    {
+      "id_temp": "files-attente-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque bonne pratique liée aux files d'attente à sa justification.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Relancer explicitement l'erreur dans le worker en cas d'échec", "right": "Permet au système de détecter l'échec et de déclencher le mécanisme de retry prévu" },
+        { "left": "Limiter le nombre maximal de tentatives de retry", "right": "Évite qu'une tâche en échec persistant ne soit retentée indéfiniment sans jamais être signalée" },
+        { "left": "Concevoir des tâches idempotentes", "right": "Évite les effets indésirables d'une exécution répétée après un retry" },
+        { "left": "Utiliser un délai croissant entre les tentatives (backoff)", "right": "Laisse le temps à un service externe temporairement indisponible de se rétablir" }
+      ],
+      "correct_answer_explanation": "Ces quatre bonnes pratiques forment ensemble une architecture de file d'attente robuste et fiable. Elles partagent toutes le même objectif : gérer les échecs de façon prévisible et sûre, sans perte silencieuse de tâches importantes, ni effets indésirables causés par des tentatives répétées mal maîtrisées.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ces bonnes pratiques garantissent une gestion prévisible et sûre des échecs, sans perte silencieuse ni effets indésirables des retries.",
+      "concept_tested": "synthese_bonnes_pratiques_files_attente"
+    },
+    {
+      "id_temp": "files-attente-015",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi une architecture utilisant des files d'attente facilite-t-elle la mise à l'échelle indépendante du traitement des tâches lourdes, par rapport à un traitement entièrement synchrone dans le serveur web principal ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une architecture à base de files d'attente élimine complètement le besoin de serveurs supplémentaires, quel que soit le volume de trafic.", "is_correct": false },
+        { "id": "b", "text": "Les workers traitant les tâches peuvent être ajoutés ou retirés indépendamment du serveur web principal, permettant d'augmenter la capacité de traitement des tâches lourdes (en ajoutant davantage de workers) sans nécessairement modifier ou redéployer le serveur web lui-même.", "is_correct": true },
+        { "id": "c", "text": "Les workers ne peuvent techniquement fonctionner que sur la même machine physique que le serveur web principal.", "is_correct": false },
+        { "id": "d", "text": "Cette architecture n'apporte aucun bénéfice réel de mise à l'échelle, comparée à un traitement synchrone classique.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Parce que les workers consomment les tâches depuis la file d'attente de façon indépendante du serveur web, on peut ajuster leur nombre séparément selon le volume de tâches à traiter (par exemple, ajouter davantage de workers lors d'un pic d'inscriptions nécessitant l'envoi de nombreux emails), sans avoir besoin de modifier ou de redéployer le serveur web principal lui-même. Cette séparation permet de dimensionner chaque partie du système selon ses besoins réels et propres, plutôt que de devoir sur-dimensionner l'ensemble du serveur web pour absorber des pics de charge liés uniquement au traitement de tâches lourdes.",
+      "wrong_answer_explanations": {
+        "a": "Une architecture à base de files d'attente ne dispense jamais complètement de serveurs (le serveur web principal et les workers restent nécessaires) ; elle permet plutôt de mieux répartir et dimensionner la charge entre ces différentes parties.",
+        "c": "Les workers peuvent tout à fait s'exécuter sur des machines distinctes du serveur web principal, y compris sur des serveurs dédiés séparés ; ce n'est pas une contrainte technique de cette architecture.",
+        "d": "Cette architecture apporte au contraire un bénéfice réel et concret de mise à l'échelle, en permettant de dimensionner indépendamment le traitement des tâches lourdes, contrairement à un traitement entièrement synchrone qui coupléerait cette charge directement à celle du serveur web principal."
+      },
+      "memory_tip": "Les workers peuvent être dimensionnés indépendamment du serveur web principal, permettant d'absorber des pics de tâches lourdes sans redéployer ce dernier.",
+      "concept_tested": "avantage_mise_echelle_independante_workers"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "File d'attente (message queue)",
+      "short_definition": "Mécanisme permettant de déposer une tâche à traiter plus tard, hors du cycle de la requête HTTP.",
+      "concrete_example": "fileAttente.ajouter(\"envoyerEmail\", { utilisateurId: 42 }); dépose une tâche."
+    },
+    {
+      "term": "Producteur (producer)",
+      "short_definition": "Processus déposant une tâche à traiter dans la file d'attente.",
+      "concrete_example": "Le serveur web traitant une inscription dépose une tâche d'envoi d'email."
+    },
+    {
+      "term": "Consommateur (worker)",
+      "short_definition": "Processus récupérant et traitant effectivement les tâches déposées dans la file.",
+      "concrete_example": "new Worker(\"envoyerEmail\", async (tache) => { ... }); traite les tâches."
+    },
+    {
+      "term": "Dead letter queue",
+      "short_definition": "File recueillant les tâches ayant échoué de façon répétée, pour analyse ultérieure.",
+      "concrete_example": "Après 5 tentatives échouées, la tâche est déplacée vers cette file dédiée."
+    },
+    {
+      "term": "Idempotence",
+      "short_definition": "Propriété d'une tâche produisant le même résultat final même exécutée plusieurs fois.",
+      "concrete_example": "Vérifier qu'un paiement n'a pas déjà été traité avant de débiter un compte."
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "intermediaire",
+  "module": "Docker — Réseaux et volumes",
+  "lesson": {
+    "title": "Faire communiquer et persister les conteneurs",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Par défaut, un conteneur est connecté au réseau bridge par défaut de Docker, qui ne fournit pas de résolution de noms automatique entre conteneurs. Un réseau bridge personnalisé, créé via 'docker network create', permet en revanche à chaque conteneur connecté de joindre les autres directement par leur nom."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Le réseau 'host' fait partager directement au conteneur la pile réseau de la machine hôte, sans isolation réseau propre, contrairement au réseau bridge qui reste un réseau virtuel isolé."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un volume nommé, créé via 'docker volume create', est géré par Docker et persiste des données indépendamment du cycle de vie d'un conteneur. Un bind mount relie directement un chemin de la machine hôte à un chemin à l'intérieur du conteneur, toute modification étant immédiatement visible des deux côtés."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Utiliser '-v /chemin/dans/le/conteneur' sans préciser de nom crée un volume anonyme distinct à chaque nouveau conteneur, sans lien avec un précédent : pour une vraie persistance entre recréations de conteneurs, il faut monter explicitement le même volume nommé. L'option ':ro' rend un montage accessible uniquement en lecture."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un réseau bridge personnalisé ressemble à un carnet d'adresses interne partagé entre collègues d'un même service, leur permettant de s'appeler par leur prénom, alors qu'un simple réseau par défaut ressemblerait à un immeuble où personne ne connaît le nom de son voisin, seulement son numéro de porte (l'adresse IP)."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "docker-net-vol-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Par défaut, sur quel type de réseau Docker un conteneur est-il connecté lorsqu'il est lancé sans option réseau spécifique ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le réseau bridge par défaut, un réseau virtuel isolé créé automatiquement par Docker, permettant aux conteneurs d'accéder à Internet via la machine hôte, mais sans résolution de noms entre conteneurs par défaut.", "is_correct": true },
+        { "id": "b", "text": "Le réseau 'host', qui partage directement la pile réseau de la machine hôte avec le conteneur.", "is_correct": false },
+        { "id": "c", "text": "Aucun réseau du tout ; un conteneur ne peut techniquement communiquer avec rien tant qu'un réseau n'est pas explicitement créé.", "is_correct": false },
+        { "id": "d", "text": "Un réseau public directement accessible depuis Internet, sans aucune isolation avec l'extérieur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans configuration réseau explicite, Docker connecte automatiquement un conteneur à son réseau bridge par défaut, un réseau virtuel isolé permettant l'accès à Internet via la machine hôte, mais sans résolution automatique des noms entre conteneurs (contrairement à un réseau bridge personnalisé).",
+      "wrong_answer_explanations": {
+        "b": "Le réseau 'host' n'est utilisé que si explicitement demandé via '--network host' ; ce n'est pas le comportement par défaut d'un conteneur lancé sans option réseau.",
+        "c": "Un conteneur dispose toujours d'un réseau, même sans configuration explicite : le réseau bridge par défaut de Docker lui est automatiquement attribué.",
+        "d": "Le réseau bridge par défaut reste isolé et privé ; un conteneur n'est pas directement accessible depuis Internet sans configuration explicite de mapping de ports."
+      },
+      "memory_tip": "Sans configuration explicite, un conteneur rejoint automatiquement le réseau bridge par défaut, isolé mais sans résolution de noms entre conteneurs.",
+      "concept_tested": "reseau_bridge_par_defaut"
+    },
+    {
+      "id_temp": "docker-net-vol-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Sur un réseau bridge personnalisé (créé explicitement via 'docker network create'), les conteneurs qui y sont connectés peuvent se joindre entre eux en utilisant leur nom de conteneur comme nom d'hôte, contrairement au réseau bridge par défaut.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un réseau bridge personnalisé fournit une résolution de noms automatique (DNS interne) entre les conteneurs qui y sont connectés, leur permettant de se joindre directement par leur nom, une fonctionnalité que le réseau bridge par défaut de Docker n'offre pas nativement.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est justement l'une des principales raisons de créer un réseau bridge personnalisé plutôt que d'utiliser uniquement le réseau bridge par défaut."
+      },
+      "memory_tip": "Un réseau bridge personnalisé offre une résolution de noms entre conteneurs ; le réseau bridge par défaut, non.",
+      "concept_tested": "resolution_noms_reseau_personnalise"
+    },
+    {
+      "id_temp": "docker-net-vol-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la commande permettant de créer un nouveau réseau Docker personnalisé nommé 'mon-reseau'.",
+      "code_snippet": "docker network ___ mon-reseau",
+      "choices": [
+        { "id": "a", "text": "connect", "is_correct": false },
+        { "id": "b", "text": "create", "is_correct": true },
+        { "id": "c", "text": "inspect", "is_correct": false },
+        { "id": "d", "text": "ls", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'docker network create mon-reseau' crée un nouveau réseau Docker personnalisé nommé 'mon-reseau', auquel des conteneurs pourront ensuite être connectés (au démarrage via --network, ou après coup via 'docker network connect').",
+      "wrong_answer_explanations": {
+        "a": "'docker network connect' relie un conteneur déjà existant à un réseau déjà créé ; elle ne crée pas elle-même un nouveau réseau.",
+        "c": "'docker network inspect' affiche les détails d'un réseau déjà existant ; elle ne permet pas d'en créer un nouveau.",
+        "d": "'docker network ls' liste les réseaux Docker existants ; elle ne crée aucun nouveau réseau."
+      },
+      "memory_tip": "docker network create nom_du_reseau crée un nouveau réseau Docker personnalisé.",
+      "concept_tested": "commande_docker_network_create"
+    },
+    {
+      "id_temp": "docker-net-vol-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Le conteneur voit-il cette modification faite directement sur la machine hôte, et pourquoi ?",
+      "code_snippet": "docker run -d --name app -v /chemin/local/sur/l-hote:/app/donnees mon-image\n\n# Un fichier est ensuite modifié directement sur la machine hôte,\n# dans /chemin/local/sur/l-hote/config.txt",
+      "choices": [
+        { "id": "a", "text": "Non, car un bind mount ne synchronise les fichiers qu'au moment précis du démarrage du conteneur, jamais après.", "is_correct": false },
+        { "id": "b", "text": "Non, car les bind mounts sont en réalité une copie figée du dossier de l'hôte, indépendante de tout changement ultérieur sur celui-ci.", "is_correct": false },
+        { "id": "c", "text": "Oui, car un bind mount relie directement un chemin de la machine hôte à un chemin à l'intérieur du conteneur ; toute modification faite sur l'hôte (ou dans le conteneur) sur ce chemin précis est immédiatement visible de l'autre côté, sans nécessiter de redémarrage.", "is_correct": true },
+        { "id": "d", "text": "Oui, mais uniquement après un redémarrage complet du conteneur, jamais en temps réel.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un bind mount établit un lien direct (pas une copie) entre un chemin précis de la machine hôte et un chemin à l'intérieur du conteneur. Toute modification effectuée sur l'un des deux côtés est immédiatement visible de l'autre côté, sans nécessiter de redémarrage du conteneur, car les deux chemins pointent en réalité vers les mêmes données sur le disque.",
+      "wrong_answer_explanations": {
+        "a": "Un bind mount n'est pas une synchronisation ponctuelle limitée au démarrage ; c'est un lien permanent et continu entre les deux emplacements, actif tant que le montage existe.",
+        "b": "Un bind mount n'est justement pas une copie figée ; c'est précisément ce qui le distingue d'une simple copie de fichiers, qui elle ne refléterait pas les changements ultérieurs.",
+        "d": "Le changement est visible immédiatement, sans attendre un redémarrage ; c'est l'un des principaux intérêts pratiques d'un bind mount, notamment pour le développement local."
+      },
+      "memory_tip": "Un bind mount est un lien direct et continu entre un chemin hôte et un chemin conteneur : les changements sont immédiats, dans les deux sens.",
+      "concept_tested": "comportement_bind_mount_temps_reel"
+    },
+    {
+      "id_temp": "docker-net-vol-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept réseau ou stockage Docker à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Réseau bridge (par défaut ou personnalisé)", "right": "Réseau virtuel isolé permettant aux conteneurs de communiquer entre eux et avec l'extérieur via la machine hôte" },
+        { "left": "Réseau host", "right": "Le conteneur partage directement la pile réseau de la machine hôte, sans isolation réseau propre" },
+        { "left": "Volume nommé", "right": "Volume géré par Docker, identifié par un nom, persistant des données indépendamment du cycle de vie d'un conteneur" },
+        { "left": "Bind mount", "right": "Lien direct entre un chemin précis de la machine hôte et un chemin à l'intérieur du conteneur" }
+      ],
+      "correct_answer_explanation": "Ces quatre concepts couvrent les principales options réseau et stockage de Docker : le bridge isole tout en permettant la communication, le réseau host supprime cette isolation, le volume nommé persiste des données gérées par Docker, et le bind mount relie directement un chemin de l'hôte à celui du conteneur.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Bridge isole, host partage tout, volume nommé persiste via Docker, bind mount relie un chemin hôte précis au conteneur.",
+      "concept_tested": "concepts_reseaux_volumes_docker"
+    },
+    {
+      "id_temp": "docker-net-vol-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il généralement recommandé de créer un réseau bridge personnalisé pour une application multi-conteneurs, plutôt que d'utiliser uniquement le réseau bridge par défaut de Docker ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que le réseau bridge par défaut ne permet techniquement de connecter qu'un seul conteneur à la fois.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un réseau bridge personnalisé chiffre automatiquement tout le trafic échangé entre les conteneurs connectés.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un réseau bridge personnalisé est le seul type de réseau Docker permettant à un conteneur d'accéder à Internet.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un réseau bridge personnalisé fournit une résolution de noms automatique entre les conteneurs qui y sont connectés (contrairement au réseau bridge par défaut), permettant à chaque conteneur de joindre les autres directement par leur nom, sans connaître leur adresse IP interne.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un réseau bridge personnalisé offre une résolution de noms automatique entre les conteneurs qui y sont connectés, leur permettant de se joindre directement par leur nom de conteneur, sans devoir connaître ni gérer leur adresse IP interne, souvent instable entre redémarrages. Ce n'est pas le cas du réseau bridge par défaut, qui nécessite de recourir à des adresses IP ou à des options de liaison plus anciennes et moins pratiques.",
+      "wrong_answer_explanations": {
+        "a": "Le réseau bridge par défaut peut connecter plusieurs conteneurs simultanément ; ce n'est pas une limitation d'un seul conteneur à la fois.",
+        "b": "Aucun réseau bridge, personnalisé ou non, ne chiffre automatiquement le trafic échangé entre conteneurs par défaut ; le chiffrement, si nécessaire, doit être géré explicitement au niveau applicatif.",
+        "c": "Le réseau bridge par défaut permet lui aussi l'accès à Internet via la machine hôte ; ce n'est pas une exclusivité des réseaux bridge personnalisés."
+      },
+      "memory_tip": "Un réseau bridge personnalisé apporte surtout la résolution de noms entre conteneurs, absente sur le réseau bridge par défaut.",
+      "concept_tested": "interet_reseau_bridge_personnalise"
+    },
+    {
+      "id_temp": "docker-net-vol-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette équipe découvre que les données de la base ont disparu après avoir recréé le conteneur, alors qu'un volume était pourtant bien monté à chaque fois. Quelle est la cause du problème ?",
+      "code_snippet": "1: docker run -d --name basededonnees -v /var/lib/postgresql/data postgres\n2: # ... l'équipe modifie la configuration et recrée le conteneur ...\n3: docker rm -f basededonnees\n4: docker run -d --name basededonnees -v /var/lib/postgresql/data postgres",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 et 4 : '-v /var/lib/postgresql/data' (sans nom précisé avant les deux-points) crée à chaque fois un nouveau volume anonyme distinct, sans lien avec un éventuel volume précédent ; le second conteneur (ligne 4) obtient donc un tout nouveau volume anonyme vide, sans aucune donnée de l'ancien conteneur supprimé.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : 'docker rm -f' supprime automatiquement tous les volumes Docker existants sur la machine, y compris ceux utilisés par d'autres conteneurs.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : il est techniquement impossible de recréer un conteneur avec un volume monté au même chemin qu'un conteneur précédemment supprimé.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : l'option -v ne peut techniquement pas être utilisée sans l'option --name associée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'-v /var/lib/postgresql/data' sans préciser de nom de volume avant les deux-points crée un volume anonyme, généré automatiquement par Docker avec un nom aléatoire, distinct à chaque nouvelle exécution de cette commande. Le second conteneur (ligne 4) obtient donc un tout nouveau volume anonyme, totalement vide, sans aucun lien avec celui utilisé par le premier conteneur supprimé. Pour une vraie persistance entre recréations, il faudrait utiliser un volume nommé explicite, comme '-v donnees-postgres:/var/lib/postgresql/data', réutilisé identiquement à chaque nouvelle exécution.",
+      "wrong_answer_explanations": {
+        "b": "'docker rm -f' (sans l'option -v) ne supprime pas automatiquement les volumes associés au conteneur supprimé ; ceux-ci deviennent simplement orphelins (non utilisés), mais ne sont pas supprimés de la machine, encore moins ceux utilisés par d'autres conteneurs.",
+        "c": "Il est parfaitement possible de recréer un conteneur montant un volume au même chemin interne qu'un conteneur précédent ; le problème réel concerne l'absence de nom de volume explicite garantissant la réutilisation du même volume physique.",
+        "d": "L'option -v peut parfaitement être utilisée indépendamment de l'option --name ; ces deux options n'ont aucune dépendance technique l'une envers l'autre."
+      },
+      "memory_tip": "Sans nom de volume explicite, '-v /chemin/conteneur' crée un nouveau volume anonyme à chaque exécution : utilise un volume nommé pour une vraie persistance.",
+      "concept_tested": "volume_anonyme_vs_volume_nomme"
+    },
+    {
+      "id_temp": "docker-net-vol-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes garantissant une vraie persistance des données à travers plusieurs recréations d'un conteneur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Relancer un nouveau conteneur en remontant ce même volume nommé, retrouvant les données précédentes" },
+        { "id": "b", "text": "Créer un volume nommé avec 'docker volume create donnees-postgres'" },
+        { "id": "c", "text": "Supprimer le conteneur (le volume nommé, lui, n'est pas supprimé)" },
+        { "id": "d", "text": "Lancer le conteneur en montant ce volume nommé précis ('-v donnees-postgres:/var/lib/postgresql/data')" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On crée d'abord explicitement un volume nommé, puis on lance le conteneur en le montant précisément. Le conteneur peut ensuite être supprimé sans emporter le volume nommé avec lui, et un nouveau conteneur remontant ce même volume nommé retrouve intégralement les données précédemment stockées.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Créer le volume nommé → le monter au lancement du conteneur → supprimer le conteneur sans toucher au volume → le remonter sur un nouveau conteneur.",
+      "concept_tested": "ordre_persistance_volume_nomme"
+    },
+    {
+      "id_temp": "docker-net-vol-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Le réseau 'host' de Docker offre une isolation réseau totale entre le conteneur et la machine hôte, chacun ayant sa propre pile réseau totalement indépendante.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux, et même l'inverse de la réalité : le réseau 'host' fait justement partager directement au conteneur la pile réseau de la machine hôte, sans aucune isolation réseau propre. Un conteneur utilisant ce mode réseau écoute directement sur les ports de l'hôte, sans passer par un mapping de ports comme avec un réseau bridge.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : c'est le réseau bridge (par défaut ou personnalisé) qui offre une isolation réseau propre au conteneur, pas le réseau 'host', qui supprime justement cette isolation."
+      },
+      "memory_tip": "Le réseau host supprime l'isolation réseau : le conteneur partage directement la pile réseau de la machine hôte.",
+      "concept_tested": "absence_isolation_reseau_host"
+    },
+    {
+      "id_temp": "docker-net-vol-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la commande permettant de supprimer tous les volumes Docker non utilisés par au moins un conteneur (orphelins).",
+      "code_snippet": "docker volume ___",
+      "choices": [
+        { "id": "a", "text": "create", "is_correct": false },
+        { "id": "b", "text": "prune", "is_correct": true },
+        { "id": "c", "text": "inspect", "is_correct": false },
+        { "id": "d", "text": "ls", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'docker volume prune' supprime tous les volumes Docker qui ne sont utilisés par aucun conteneur, permettant de libérer l'espace disque occupé par des volumes devenus orphelins, par exemple suite à des suppressions répétées de conteneurs ayant utilisé des volumes anonymes.",
+      "wrong_answer_explanations": {
+        "a": "'docker volume create' crée un nouveau volume nommé ; elle ne supprime rien.",
+        "c": "'docker volume inspect' affiche les détails d'un volume précis existant ; elle ne supprime aucun volume.",
+        "d": "'docker volume ls' liste simplement les volumes existants ; elle ne supprime rien non plus."
+      },
+      "memory_tip": "docker volume prune supprime tous les volumes orphelins, non utilisés par le moindre conteneur.",
+      "concept_tested": "commande_docker_volume_prune"
+    },
+    {
+      "id_temp": "docker-net-vol-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi une équipe monterait-elle un volume ou un bind mount en lecture seule (avec l'option ':ro') pour un conteneur donné, comme dans '-v /config/local:/app/config:ro' ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour empêcher techniquement le conteneur de démarrer tant que ce chemin n'est pas déjà rempli de fichiers.", "is_correct": false },
+        { "id": "b", "text": "Pour chiffrer automatiquement les fichiers montés à cet emplacement précis.", "is_correct": false },
+        { "id": "c", "text": "Pour permettre au conteneur de lire les fichiers de configuration montés à cet emplacement, tout en l'empêchant explicitement de les modifier, réduisant le risque qu'un bug ou une faille de sécurité dans l'application n'altère ces fichiers depuis l'intérieur du conteneur.", "is_correct": true },
+        { "id": "d", "text": "Pour dupliquer automatiquement ce volume vers un second emplacement de sauvegarde, en parallèle du montage initial.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'option ':ro' (read-only) permet au conteneur de lire les fichiers montés à cet emplacement, tout en lui interdisant explicitement de les modifier depuis l'intérieur. C'est particulièrement utile pour des fichiers de configuration ne devant jamais être altérés par l'application elle-même, réduisant le risque qu'un bug ou une faille de sécurité exploitée dans le conteneur ne corrompe ou ne modifie ces fichiers.",
+      "wrong_answer_explanations": {
+        "a": "':ro' ne conditionne en rien le démarrage du conteneur au contenu préalable du chemin monté ; le conteneur démarre normalement, avec simplement une restriction d'écriture sur ce montage.",
+        "b": "L'option ':ro' ne chiffre absolument rien ; elle se contente de restreindre les droits d'écriture sur le montage concerné.",
+        "d": "':ro' ne duplique aucun volume vers un autre emplacement ; c'est une simple restriction d'accès sur le montage existant, pas un mécanisme de sauvegarde."
+      },
+      "memory_tip": "':ro' autorise la lecture mais interdit l'écriture sur un montage, protégeant des fichiers sensibles contre une modification depuis le conteneur.",
+      "concept_tested": "montage_lecture_seule_ro"
+    },
+    {
+      "id_temp": "docker-net-vol-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que se passe-t-il lorsqu'on exécute 'curl http://serveur' depuis client-a, puis depuis client-b ?",
+      "code_snippet": "docker network create reseau-a\ndocker run -d --name serveur --network reseau-a nginx\ndocker run -d --name client-a --network reseau-a alpine sleep 3600\ndocker run -d --name client-b alpine sleep 3600\n\n# Depuis client-a : curl http://serveur\n# Depuis client-b : curl http://serveur",
+      "choices": [
+        { "id": "a", "text": "Les deux commandes réussissent de façon identique, tous les conteneurs Docker d'une même machine partageant automatiquement le même réseau, quel que soit celui déclaré.", "is_correct": false },
+        { "id": "b", "text": "Les deux commandes échouent, 'serveur' n'étant jamais un nom d'hôte valide pour un conteneur Docker, quel que soit le réseau utilisé.", "is_correct": false },
+        { "id": "c", "text": "Seul client-b réussit, car le réseau par défaut (utilisé par client-b) est toujours prioritaire sur tout réseau personnalisé comme reseau-a.", "is_correct": false },
+        { "id": "d", "text": "Depuis client-a, la commande réussit, car client-a et serveur sont tous deux connectés au même réseau personnalisé 'reseau-a', permettant la résolution du nom 'serveur' ; depuis client-b, la commande échoue, car client-b n'est connecté à aucun réseau commun avec 'serveur', ne pouvant donc pas résoudre ce nom.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "client-a et serveur sont tous deux explicitement connectés au réseau personnalisé 'reseau-a', qui fournit une résolution de noms entre ses membres : 'curl http://serveur' depuis client-a réussit donc. client-b, lancé sans option --network, rejoint le réseau bridge par défaut, totalement distinct de 'reseau-a' : il ne peut donc pas résoudre le nom 'serveur', qui n'existe pas sur son propre réseau, et la commande échoue.",
+      "wrong_answer_explanations": {
+        "a": "Des conteneurs sur des réseaux Docker différents ne partagent pas automatiquement la même résolution de noms ni la même connectivité, même sur la même machine hôte.",
+        "b": "Un nom de conteneur est parfaitement valide comme nom d'hôte résoluble, à condition que les conteneurs concernés soient connectés au même réseau personnalisé fournissant cette résolution.",
+        "c": "Il n'existe aucune notion de priorité d'un réseau par défaut sur un réseau personnalisé ; chaque conteneur ne résout que les noms des membres du (ou des) réseau(x) auquel il est effectivement connecté."
+      },
+      "memory_tip": "Seuls les conteneurs connectés au même réseau personnalisé peuvent se résoudre mutuellement par leur nom.",
+      "concept_tested": "resolution_noms_limitee_au_meme_reseau"
+    },
+    {
+      "id_temp": "docker-net-vol-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce montage, bien que parfois utilisé légitimement par certains outils de monitoring pour observer les conteneurs, représente un risque de sécurité important s'il n'est pas strictement nécessaire et contrôlé. Pourquoi ?",
+      "code_snippet": "1: docker run -d --name outil-monitoring -v /var/run/docker.sock:/var/run/docker.sock mon-outil-monitoring",
+      "choices": [
+        { "id": "a", "text": "Monter le socket Docker de l'hôte (/var/run/docker.sock) à l'intérieur d'un conteneur donne à ce dernier un accès direct à l'API Docker de la machine hôte, lui permettant potentiellement de créer, modifier ou supprimer n'importe quel autre conteneur, voire d'obtenir un accès équivalent à un accès root sur la machine hôte elle-même si ce conteneur est compromis.", "is_correct": true },
+        { "id": "b", "text": "Ce chemin ne peut techniquement jamais être monté dans un conteneur, provoquant systématiquement une erreur au démarrage.", "is_correct": false },
+        { "id": "c", "text": "Ce montage chiffre automatiquement toutes les commandes Docker exécutées ensuite sur la machine hôte.", "is_correct": false },
+        { "id": "d", "text": "Ce montage ralentit systématiquement le démarrage de tous les autres conteneurs présents sur la même machine.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le socket Docker (/var/run/docker.sock) est le point d'entrée de l'API Docker de la machine hôte. Un conteneur y ayant accès peut en réalité piloter le démon Docker de l'hôte comme s'il en avait un accès direct : créer, modifier ou supprimer n'importe quel autre conteneur, monter n'importe quel chemin de l'hôte dans un nouveau conteneur, etc. Si ce conteneur de monitoring est compromis (faille exploitée), l'attaquant obtient potentiellement un contrôle équivalent à un accès root sur la machine hôte elle-même. Ce montage ne devrait donc être utilisé que si strictement nécessaire, avec une confiance élevée dans l'image utilisée.",
+      "wrong_answer_explanations": {
+        "b": "Ce chemin peut parfaitement être monté dans un conteneur ; c'est même une pratique reconnue (bien que risquée) pour certains outils ayant légitimement besoin d'observer ou de piloter Docker depuis l'intérieur d'un conteneur.",
+        "c": "Ce montage ne chiffre absolument rien ; il donne simplement un accès direct à l'API Docker de l'hôte, sans aucun mécanisme de chiffrement associé.",
+        "d": "Ce montage n'a aucun impact direct sur la vitesse de démarrage des autres conteneurs présents sur la machine ; le risque concerne la sécurité de l'accès à l'API Docker, pas la performance."
+      },
+      "memory_tip": "Monter le socket Docker dans un conteneur revient à lui donner un accès équivalent à root sur la machine hôte : à réserver aux cas strictement nécessaires et de confiance.",
+      "concept_tested": "risque_montage_socket_docker"
+    },
+    {
+      "id_temp": "docker-net-vol-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque commande Docker à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "docker network create", "right": "Crée un nouveau réseau Docker personnalisé" },
+        { "left": "docker volume create", "right": "Crée un nouveau volume nommé, géré par Docker" },
+        { "left": "docker network inspect", "right": "Affiche les détails d'un réseau, notamment les conteneurs qui y sont connectés" },
+        { "left": "docker volume prune", "right": "Supprime tous les volumes non utilisés par au moins un conteneur" }
+      ],
+      "correct_answer_explanation": "Ces commandes couvrent la gestion des réseaux et volumes Docker : les créer (network create, volume create), inspecter leur configuration (network inspect), et nettoyer ceux devenus inutiles (volume prune).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "create pour créer un réseau ou un volume, inspect pour en voir le détail, prune pour nettoyer les volumes orphelins.",
+      "concept_tested": "commandes_gestion_reseaux_volumes"
+    },
+    {
+      "id_temp": "docker-net-vol-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une bonne compréhension des réseaux et des volumes Docker est-elle particulièrement utile avant d'aborder des outils d'orchestration de conteneurs plus avancés (comme Kubernetes) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que Kubernetes n'utilise techniquement aucun concept de réseau ou de stockage, ces notions étant propres et limitées à Docker seul.", "is_correct": false },
+        { "id": "b", "text": "Parce que des concepts similaires (communication entre conteneurs par nom, persistance des données indépendante du cycle de vie d'un conteneur) se retrouvent, sous une forme adaptée, dans les outils d'orchestration comme Kubernetes ; bien comprendre leurs fondements avec Docker facilite l'apprentissage de leurs équivalents plus avancés.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'il est techniquement obligatoire de maîtriser parfaitement Docker Compose avant de pouvoir installer Kubernetes sur une machine quelconque.", "is_correct": false },
+        { "id": "d", "text": "Parce que les volumes Docker sont automatiquement convertis dans le format attendu par Kubernetes, rendant cette compréhension superflue.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Des concepts fondamentaux comme la communication entre conteneurs par nom (résolution DNS interne) ou la persistance des données indépendamment du cycle de vie d'un conteneur se retrouvent, sous une forme adaptée et souvent plus riche, dans les outils d'orchestration comme Kubernetes (services, volumes persistants...). Bien maîtriser ces bases avec Docker facilite grandement la compréhension de leurs équivalents plus avancés.",
+      "wrong_answer_explanations": {
+        "a": "Kubernetes possède au contraire ses propres concepts riches de réseau (services, ingress) et de stockage (volumes persistants), inspirés de principes similaires à ceux rencontrés avec Docker, pas absents de son fonctionnement.",
+        "c": "Il n'existe aucune obligation technique de maîtriser Docker Compose avant Kubernetes ; ce sont des outils distincts, bien que partageant certains concepts sous-jacents utiles à comprendre au préalable.",
+        "d": "Il n'existe aucune conversion automatique des volumes Docker vers le format Kubernetes ; ce sont des mécanismes distincts, nécessitant une configuration propre à chaque système d'orchestration."
+      },
+      "memory_tip": "Les concepts de réseau et de stockage Docker préparent, sous une forme adaptée, à ceux rencontrés dans des outils d'orchestration comme Kubernetes.",
+      "concept_tested": "interet_bases_docker_avant_orchestration"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Réseau bridge",
+      "short_definition": "Réseau virtuel isolé permettant aux conteneurs de communiquer entre eux et avec l'extérieur via la machine hôte.",
+      "concrete_example": "Un réseau bridge personnalisé 'reseau-app' permettant à 'api' de joindre 'base-de-donnees' par son nom."
+    },
+    {
+      "term": "Réseau host",
+      "short_definition": "Mode réseau où le conteneur partage directement la pile réseau de la machine hôte, sans isolation propre.",
+      "concrete_example": "Un conteneur lancé avec --network host écoute directement sur les ports de la machine hôte."
+    },
+    {
+      "term": "Volume nommé",
+      "short_definition": "Volume géré par Docker, identifié par un nom, persistant des données indépendamment du cycle de vie d'un conteneur.",
+      "concrete_example": "docker volume create donnees-postgres, puis -v donnees-postgres:/var/lib/postgresql/data."
+    },
+    {
+      "term": "Bind mount",
+      "short_definition": "Lien direct entre un chemin précis de la machine hôte et un chemin à l'intérieur du conteneur.",
+      "concrete_example": "-v /home/dev/projet:/app relie un dossier local au conteneur, pratique en développement."
+    }
+  ]
+}

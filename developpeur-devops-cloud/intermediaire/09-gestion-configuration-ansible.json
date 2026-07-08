@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "intermediaire",
+  "module": "Gestion de configuration avec Ansible",
+  "lesson": {
+    "title": "Configurer des serveurs de façon reproductible",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "La gestion de configuration décrit et automatise l'installation, la configuration et le maintien dans un état cohérent des logiciels et paramètres présents sur des serveurs déjà existants, contrairement à un outil comme Terraform qui provisionne l'infrastructure elle-même."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Ansible est 'agentless' : il ne nécessite pas l'installation préalable d'un agent logiciel dédié sur les serveurs gérés, se connectant habituellement via SSH. Un playbook (fichier YAML) décrit un ensemble ordonné de tâches à appliquer sur les hôtes listés dans un inventaire."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Une tâche comme 'apt: name: nginx state: present' est déclarative : elle décrit l'état final souhaité, laissant le module déterminer lui-même si une action est nécessaire. Un module dédié rapporte 'ok' (aucun changement) si l'état est déjà atteint, contrairement au module 'shell' qui exécute une commande sans vérifier l'état réel."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un handler est une tâche déclenchée uniquement lorsqu'une autre tâche a réellement provoqué un changement, via 'notify'. Un rôle regroupe de façon structurée et réutilisable un ensemble cohérent de tâches, fichiers et variables liés à un besoin précis, évitant de dupliquer les mêmes tâches partout."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Terraform ressemble à construire les murs et les fondations d'une maison ; Ansible ressemble à l'aménager ensuite à l'intérieur (installer les meubles, brancher les appareils), une fois la structure déjà en place, chacun des deux outils se concentrant sur une étape distincte et complémentaire."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "ansible-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce que la gestion de configuration (configuration management), illustrée par un outil comme Ansible ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une pratique consistant à décrire et automatiser l'installation, la configuration et le maintien dans un état cohérent des logiciels et paramètres présents sur des serveurs déjà existants, plutôt que de créer ces serveurs eux-mêmes.", "is_correct": true },
+        { "id": "b", "text": "Une pratique consistant exclusivement à créer de nouvelles ressources d'infrastructure cloud (serveurs, réseaux) à partir de zéro.", "is_correct": false },
+        { "id": "c", "text": "Un service cloud gérant automatiquement la facturation des ressources utilisées par une organisation.", "is_correct": false },
+        { "id": "d", "text": "Un outil de conteneurisation concurrent direct de Docker.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La gestion de configuration décrit et automatise ce qui doit être installé et configuré sur des serveurs déjà existants (paquets logiciels, fichiers de configuration, services à démarrer...), contrairement à la création de l'infrastructure elle-même (serveurs, réseaux), qui relève plutôt d'un outil comme Terraform.",
+      "wrong_answer_explanations": {
+        "b": "C'est plutôt la description du provisionnement d'infrastructure (comme avec Terraform) ; la gestion de configuration s'applique à des serveurs déjà existants, pas à leur création.",
+        "c": "La gestion de configuration n'a aucun rapport avec la facturation des ressources cloud ; elle concerne l'installation et le maintien de logiciels et de paramètres sur des serveurs.",
+        "d": "Ansible n'est pas un outil de conteneurisation ; il configure des serveurs (conteneurisés ou non), sans jouer de rôle dans la création ou l'exécution de conteneurs eux-mêmes."
+      },
+      "memory_tip": "La gestion de configuration installe et configure ce qui tourne sur un serveur déjà existant, contrairement au provisionnement qui crée ce serveur.",
+      "concept_tested": "definition_gestion_configuration"
+    },
+    {
+      "id_temp": "ansible-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Ansible est généralement décrit comme un outil 'agentless', ce qui signifie qu'il ne nécessite pas l'installation préalable d'un logiciel agent dédié sur les serveurs qu'il configure, se connectant habituellement via SSH.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : Ansible se connecte habituellement aux serveurs qu'il gère via SSH (un protocole déjà présent et couramment utilisé), sans nécessiter l'installation préalable d'un agent logiciel dédié sur chacun de ces serveurs, contrairement à certains autres outils de gestion de configuration plus anciens.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément la caractéristique 'agentless' souvent mise en avant comme l'un des atouts d'Ansible, simplifiant son adoption sur des serveurs déjà existants."
+      },
+      "memory_tip": "Ansible est agentless : il se connecte via SSH, sans agent logiciel à installer au préalable sur les serveurs gérés.",
+      "concept_tested": "caracteristique_agentless_ansible"
+    },
+    {
+      "id_temp": "ansible-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom du module Ansible utilisé ici pour installer le paquet 'nginx' sur un système Debian/Ubuntu.",
+      "code_snippet": "- name: Installer nginx\n  ___:\n    name: nginx\n    state: present",
+      "choices": [
+        { "id": "a", "text": "copy", "is_correct": false },
+        { "id": "b", "text": "apt", "is_correct": true },
+        { "id": "c", "text": "service", "is_correct": false },
+        { "id": "d", "text": "template", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le module 'apt' gère l'installation, la mise à jour ou la suppression de paquets sur des systèmes basés sur Debian/Ubuntu (utilisant le gestionnaire de paquets APT), ici en s'assurant que 'nginx' est présent ('state: present').",
+      "wrong_answer_explanations": {
+        "a": "'copy' copie un fichier vers l'hôte cible ; ce n'est pas le module adapté pour installer un paquet logiciel.",
+        "c": "'service' gère l'état d'un service (démarré, arrêté, redémarré) ; ce n'est pas le module adapté pour installer un paquet, seulement pour gérer un service déjà installé.",
+        "d": "'template' génère un fichier de configuration à partir d'un modèle (template) en y injectant des variables ; ce n'est pas le module adapté pour installer un paquet."
+      },
+      "memory_tip": "Le module 'apt' installe, met à jour ou supprime des paquets sur des systèmes Debian/Ubuntu.",
+      "concept_tested": "module_apt_ansible"
+    },
+    {
+      "id_temp": "ansible-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va indiquer Ansible pour cette tâche lors de la seconde exécution du playbook ?",
+      "code_snippet": "- name: S'assurer que nginx est installé\n  apt:\n    name: nginx\n    state: present\n\n# Ce playbook est exécuté une première fois (nginx n'était pas installé), puis\n# une seconde fois immédiatement après, sans qu'aucune modification n'ait eu lieu entre-temps.",
+      "choices": [
+        { "id": "a", "text": "'changed', exactement comme lors de la première exécution, car Ansible réinstalle systématiquement le paquet à chaque exécution du playbook, qu'il soit déjà présent ou non.", "is_correct": false },
+        { "id": "b", "text": "Une erreur, un paquet déjà installé ne pouvant techniquement plus faire l'objet de la moindre tâche Ansible le concernant.", "is_correct": false },
+        { "id": "c", "text": "'ok' (aucun changement effectué), car Ansible constate que nginx est déjà installé et correspond à l'état déclaré ('state: present') ; conformément au principe d'idempotence, aucune action supplémentaire n'est nécessaire ni exécutée lors de cette seconde exécution.", "is_correct": true },
+        { "id": "d", "text": "'skipped', Ansible ignorant automatiquement toute tâche déjà exécutée avec succès lors d'une précédente exécution du même playbook, quel que soit l'état réel du système.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le module 'apt' vérifie l'état réel du système avant d'agir. Lors de la seconde exécution, nginx est déjà installé et correspond exactement à l'état déclaré ('state: present') : aucune action supplémentaire n'est donc nécessaire, et Ansible rapporte 'ok' (aucun changement effectué), conformément au principe d'idempotence, garantissant qu'exécuter plusieurs fois la même tâche ne produit pas d'effet de bord supplémentaire une fois l'état désiré atteint.",
+      "wrong_answer_explanations": {
+        "a": "C'est justement l'inverse de l'idempotence recherchée : un module dédié comme 'apt' vérifie l'état réel avant d'agir, évitant une réinstallation systématique et inutile à chaque exécution.",
+        "b": "Un paquet déjà installé peut parfaitement faire l'objet d'une tâche Ansible le concernant (par exemple pour vérifier son état, le mettre à jour ou le désinstaller) ; ce n'est pas une impossibilité technique provoquant une erreur.",
+        "d": "'skipped' concerne généralement des tâches explicitement conditionnées (via 'when') n'ayant pas rempli leur condition d'exécution, pas une tâche exécutée normalement mais ne nécessitant aucun changement, qui rapporte plutôt 'ok'."
+      },
+      "memory_tip": "Un module Ansible idempotent rapporte 'ok' si l'état désiré est déjà atteint, sans réexécuter inutilement une action déjà effectuée.",
+      "concept_tested": "idempotence_module_apt"
+    },
+    {
+      "id_temp": "ansible-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept Ansible fondamental à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Playbook", "right": "Fichier YAML décrivant un ensemble ordonné de tâches à appliquer sur des hôtes cibles" },
+        { "left": "Inventaire (inventory)", "right": "Liste des serveurs (hôtes) gérés par Ansible, éventuellement organisés en groupes" },
+        { "left": "Module", "right": "Unité de fonctionnalité réutilisable (comme apt, copy, service) exécutant une action précise sur un hôte" },
+        { "left": "Tâche (task)", "right": "Étape individuelle d'un playbook, appliquant un module avec des paramètres précis" }
+      ],
+      "correct_answer_explanation": "Ces concepts s'articulent naturellement : un playbook contient des tâches, chaque tâche utilise un module pour agir, et l'ensemble s'applique aux hôtes listés dans l'inventaire.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Playbook contient des tâches, chaque tâche utilise un module, le tout s'applique aux hôtes de l'inventaire.",
+      "concept_tested": "concepts_fondamentaux_ansible"
+    },
+    {
+      "id_temp": "ansible-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une tâche Ansible comme 'apt: name: nginx state: present' est-elle considérée comme déclarative, plutôt que d'exécuter directement une commande shell comme 'apt-get install nginx' ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une commande shell classique ne peut techniquement jamais être exécutée par Ansible, quel que soit le module utilisé.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une tâche déclarative s'exécute systématiquement plus rapidement qu'une commande shell équivalente, quel que soit le contexte.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une tâche déclarative ne peut techniquement s'appliquer qu'à un seul serveur à la fois, contrairement à une commande shell.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'elle décrit l'état final souhaité ('nginx doit être présent'), laissant le module Ansible déterminer lui-même si une action est nécessaire et laquelle, alors qu'une commande shell comme 'apt-get install' s'exécuterait systématiquement, même si nginx était déjà installé, sans vérifier l'état réel au préalable.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une tâche comme 'apt: name: nginx state: present' décrit uniquement l'état final souhaité, laissant le module 'apt' vérifier l'état réel du système et déterminer lui-même si une action est nécessaire. Une commande shell classique comme 'apt-get install nginx' s'exécuterait systématiquement à chaque fois, sans vérification préalable de l'état réel, ce qui casse le comportement idempotent recherché.",
+      "wrong_answer_explanations": {
+        "a": "Ansible peut parfaitement exécuter des commandes shell classiques via le module 'shell' ou 'command' ; ce n'est pas techniquement impossible, seulement moins idempotent que l'usage d'un module dédié.",
+        "b": "La nature déclarative d'une tâche n'a pas d'impact systématique sur sa vitesse d'exécution ; l'intérêt principal concerne l'idempotence, pas la performance brute.",
+        "c": "Une tâche déclarative Ansible peut parfaitement s'appliquer à plusieurs serveurs simultanément (tout l'inventaire ou un groupe précis), exactement comme une commande shell exécutée via Ansible sur plusieurs hôtes."
+      },
+      "memory_tip": "Une tâche déclarative décrit l'état voulu et laisse le module vérifier s'il faut agir ; une commande shell s'exécute systématiquement, sans cette vérification.",
+      "concept_tested": "nature_declarative_taches_ansible"
+    },
+    {
+      "id_temp": "ansible-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette équipe se plaint que ce playbook indique systématiquement 'changed' à chaque exécution, même lorsque rien n'a réellement besoin d'être modifié sur le serveur. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: - name: Installer nginx\n2:   shell: apt-get install -y nginx\n3: \n4:   - name: Copier le fichier de configuration\n5:     shell: cp /tmp/nginx.conf /etc/nginx/nginx.conf",
+      "choices": [
+        { "id": "a", "text": "Lignes 2 et 5 : l'utilisation du module 'shell' exécute directement des commandes shell classiques, qui ne vérifient jamais l'état réel du système avant de s'exécuter ; contrairement aux modules dédiés comme 'apt' ou 'copy', qui vérifient si un changement est réellement nécessaire avant d'agir (et rapportent alors 'ok' si ce n'est pas le cas), 'shell' rapporte systématiquement 'changed' à chaque exécution, qu'un changement ait réellement eu lieu ou non.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : le module 'shell' ne peut techniquement jamais être utilisé pour installer un paquet, quelle que soit la configuration du playbook.", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : la commande 'cp' ne peut techniquement pas être utilisée à l'intérieur d'un module 'shell' Ansible.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : une tâche nommée 'Installer nginx' ne peut techniquement pas être suivie d'une seconde tâche dans le même playbook.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le module 'shell' exécute directement une commande shell classique, sans jamais vérifier au préalable si un changement est réellement nécessaire : il rapporte donc systématiquement 'changed' à chaque exécution, que la commande ait réellement modifié quelque chose ou non. Les modules dédiés comme 'apt' (pour installer un paquet) ou 'copy' (pour copier un fichier) vérifient au contraire l'état réel avant d'agir, rapportant 'ok' si aucun changement n'est nécessaire. Remplacer ces deux tâches par les modules 'apt' et 'copy' respectivement rétablirait un comportement réellement idempotent.",
+      "wrong_answer_explanations": {
+        "b": "Le module 'shell' peut techniquement exécuter n'importe quelle commande shell, y compris une commande d'installation de paquet ; ce n'est pas interdit, seulement moins idempotent qu'un module dédié.",
+        "c": "La commande 'cp' est une commande shell standard parfaitement utilisable à l'intérieur d'un module 'shell' Ansible ; ce n'est pas une restriction technique.",
+        "d": "Un playbook peut parfaitement contenir plusieurs tâches successives ; il n'existe aucune restriction empêchant une tâche nommée 'Installer nginx' d'être suivie d'une autre tâche."
+      },
+      "memory_tip": "Le module 'shell' rapporte toujours 'changed', sans vérifier l'état réel : préférer un module dédié (comme apt ou copy) pour un comportement réellement idempotent.",
+      "concept_tested": "anti_pattern_shell_casse_idempotence"
+    },
+    {
+      "id_temp": "ansible-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'utilisation d'Ansible pour configurer des serveurs.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vérifier le résultat rapporté pour chaque tâche (ok, changed, failed)" },
+        { "id": "b", "text": "Définir l'inventaire listant les serveurs cibles" },
+        { "id": "c", "text": "Exécuter le playbook avec 'ansible-playbook'" },
+        { "id": "d", "text": "Écrire le playbook décrivant les tâches à appliquer" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On définit d'abord l'inventaire listant les serveurs cibles, puis on écrit le playbook décrivant les tâches à leur appliquer. Ce playbook est ensuite exécuté via 'ansible-playbook', avant de vérifier le résultat rapporté pour chaque tâche.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Définir l'inventaire → écrire le playbook → l'exécuter → vérifier le résultat de chaque tâche.",
+      "concept_tested": "ordre_workflow_ansible"
+    },
+    {
+      "id_temp": "ansible-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Ansible nécessite obligatoirement l'installation préalable d'un agent logiciel dédié sur chaque serveur géré, exactement comme certains autres outils de gestion de configuration plus anciens.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : Ansible est précisément conçu comme un outil 'agentless', se connectant aux serveurs gérés via SSH (déjà présent sur la plupart des systèmes), sans nécessiter l'installation préalable d'un agent logiciel dédié, contrairement à certains autres outils de gestion de configuration plus anciens qui, eux, en nécessitent un.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : c'est justement l'absence d'agent nécessaire qui distingue Ansible de certains outils plus anciens, simplifiant son adoption sur des serveurs déjà en place."
+      },
+      "memory_tip": "Ansible est agentless : aucune installation préalable d'agent logiciel n'est nécessaire, contrairement à certains outils plus anciens.",
+      "concept_tested": "absence_agent_ansible"
+    },
+    {
+      "id_temp": "ansible-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la clé permettant de déclencher le handler 'redemarrer nginx' uniquement si cette tâche de copie a réellement modifié le fichier de configuration.",
+      "code_snippet": "- name: Copier le fichier de configuration nginx\n  copy:\n    src: nginx.conf\n    dest: /etc/nginx/nginx.conf\n  ___: redemarrer nginx\n\nhandlers:\n  - name: redemarrer nginx\n    service:\n      name: nginx\n      state: restarted",
+      "choices": [
+        { "id": "a", "text": "include", "is_correct": false },
+        { "id": "b", "text": "notify", "is_correct": true },
+        { "id": "c", "text": "register", "is_correct": false },
+        { "id": "d", "text": "when", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'notify' déclenche un handler nommé (ici 'redemarrer nginx'), mais uniquement si la tâche associée a réellement provoqué un changement (état 'changed'). Si le fichier de configuration copié était déjà identique, aucun changement n'a lieu, et le handler n'est donc jamais déclenché, évitant un redémarrage inutile du service.",
+      "wrong_answer_explanations": {
+        "a": "'include' sert à inclure un autre fichier de tâches ou de playbook ; ce n'est pas la clé permettant de déclencher un handler conditionnellement à un changement.",
+        "c": "'register' capture le résultat d'une tâche dans une variable réutilisable ensuite ; ce n'est pas la clé permettant de déclencher un handler.",
+        "d": "'when' définit une condition d'exécution générale pour une tâche ; ce n'est pas spécifiquement le mécanisme liant une tâche à un handler déclenché uniquement en cas de changement."
+      },
+      "memory_tip": "'notify' déclenche un handler, mais seulement si la tâche associée a réellement provoqué un changement.",
+      "concept_tested": "cle_notify_handler"
+    },
+    {
+      "id_temp": "ansible-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi une équipe organiserait-elle ses playbooks Ansible en 'rôles' (roles) réutilisables, plutôt que d'écrire un unique et long playbook contenant toutes les tâches pour tous les types de serveurs ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un rôle Ansible s'exécute techniquement plus rapidement qu'une tâche définie directement dans un playbook, quel que soit son contenu.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un playbook ne peut techniquement contenir qu'un nombre limité et fixe de tâches, au-delà duquel un rôle devient obligatoire.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un rôle regroupe de façon structurée et réutilisable un ensemble cohérent de tâches, fichiers et variables liés à un besoin précis (comme 'configurer un serveur web'), facilitant sa réutilisation dans plusieurs playbooks ou projets différents, plutôt que de dupliquer les mêmes tâches partout où elles sont nécessaires.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un rôle élimine complètement le besoin de définir un inventaire pour exécuter un playbook.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un rôle regroupe de façon structurée un ensemble cohérent de tâches, fichiers, templates et variables liés à un besoin précis (comme 'configurer un serveur web' ou 'configurer une base de données'). Cela facilite grandement sa réutilisation dans plusieurs playbooks ou projets différents, évitant de dupliquer et de maintenir séparément les mêmes tâches partout où ce besoin se présente.",
+      "wrong_answer_explanations": {
+        "a": "Un rôle n'a aucun effet particulier sur la vitesse d'exécution des tâches qu'il contient ; c'est une question d'organisation et de réutilisabilité du code, pas de performance.",
+        "b": "Il n'existe aucune limite fixe au nombre de tâches qu'un playbook peut contenir sans recourir à un rôle ; l'usage des rôles est une bonne pratique d'organisation, pas une contrainte technique imposée au-delà d'un seuil précis.",
+        "d": "Un rôle ne remplace en rien le besoin de définir un inventaire ; l'inventaire reste indispensable pour indiquer sur quels hôtes appliquer le playbook, quel que soit son organisation interne en rôles."
+      },
+      "memory_tip": "Un rôle regroupe et rend réutilisable un ensemble cohérent de tâches, évitant de dupliquer la même configuration partout.",
+      "concept_tested": "interet_roles_ansible"
+    },
+    {
+      "id_temp": "ansible-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Sur quels serveurs de cet inventaire la tâche 'Installer nginx' sera-t-elle réellement exécutée ?",
+      "code_snippet": "# Fichier d'inventaire :\n# [serveurs_web]\n# web1.exemple.com\n# web2.exemple.com\n#\n# [serveurs_bdd]\n# bdd1.exemple.com\n#\n# Playbook :\n# - hosts: serveurs_web\n#   tasks:\n#     - name: Installer nginx\n#       apt:\n#         name: nginx\n#         state: present",
+      "choices": [
+        { "id": "a", "text": "Sur les trois serveurs de l'inventaire (web1, web2 et bdd1), un playbook s'appliquant toujours à l'ensemble des hôtes déclarés, quel que soit le groupe ciblé par 'hosts'.", "is_correct": false },
+        { "id": "b", "text": "Uniquement sur bdd1.exemple.com, la clé 'hosts: serveurs_web' ciblant en réalité le groupe opposé à celui mentionné dans son nom.", "is_correct": false },
+        { "id": "c", "text": "Sur aucun serveur, un inventaire ne pouvant techniquement pas être organisé en plusieurs groupes distincts au sein d'un même fichier.", "is_correct": false },
+        { "id": "d", "text": "Uniquement sur web1.exemple.com et web2.exemple.com, car 'hosts: serveurs_web' cible précisément le groupe 'serveurs_web' de l'inventaire, qui contient exactement ces deux serveurs ; bdd1.exemple.com, appartenant à un autre groupe, n'est pas concerné par ce playbook.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La clé 'hosts: serveurs_web' du playbook cible précisément le groupe 'serveurs_web' défini dans l'inventaire, qui contient exactement web1.exemple.com et web2.exemple.com. La tâche 'Installer nginx' ne s'exécute donc que sur ces deux serveurs ; bdd1.exemple.com, appartenant au groupe distinct 'serveurs_bdd', n'est absolument pas concerné par ce playbook.",
+      "wrong_answer_explanations": {
+        "a": "La clé 'hosts' cible précisément le groupe indiqué, pas l'ensemble de tous les hôtes de l'inventaire, quel que soit leur groupe d'appartenance.",
+        "b": "'hosts: serveurs_web' cible bien le groupe portant exactement ce nom, sans inversion ; bdd1.exemple.com, appartenant à un groupe différent, n'est pas concerné.",
+        "c": "Un inventaire Ansible peut parfaitement être organisé en plusieurs groupes distincts (comme ici 'serveurs_web' et 'serveurs_bdd'), une pratique standard et très courante."
+      },
+      "memory_tip": "La clé 'hosts' d'un playbook cible précisément le groupe (ou l'hôte) indiqué dans l'inventaire, pas l'ensemble de tous les hôtes.",
+      "concept_tested": "ciblage_groupe_inventaire"
+    },
+    {
+      "id_temp": "ansible-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce playbook est censé être réutilisable pour déployer l'application aussi bien en environnement de développement, de staging que de production. Quel problème cela pose-t-il ?",
+      "code_snippet": "1: - name: Copier le fichier de configuration de l'application\n2:   template:\n3:     src: config.j2\n4:     dest: /etc/monapp/config.yml\n5:   vars:\n6:     url_base_de_donnees: \"postgres://serveur-bdd-production:5432/monapp\"",
+      "choices": [
+        { "id": "a", "text": "Ligne 6 : l'URL de la base de données de production est codée en dur directement dans le playbook, empêchant sa réutilisation telle quelle pour les environnements de développement ou de staging, qui utilisent probablement une base de données différente ; cette valeur devrait plutôt être définie comme une variable externe, différente selon l'environnement ciblé (par exemple via un fichier de variables ou l'inventaire lui-même).", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : le module 'template' ne peut techniquement être utilisé que pour un environnement de production, jamais pour un environnement de développement.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : un fichier nommé 'config.j2' ne peut techniquement pas être utilisé comme source d'un module 'template'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : le chemin de destination '/etc/monapp/config.yml' ne peut techniquement pas être utilisé pour un fichier de configuration généré par Ansible.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'URL de la base de données de production est codée en dur directement dans le playbook, ce qui empêche sa réutilisation telle quelle pour les environnements de développement ou de staging, qui utilisent probablement une base de données différente. Cette valeur devrait plutôt être définie comme une variable externe au playbook lui-même, différente selon l'environnement ciblé (par exemple via des fichiers de variables distincts par environnement, ou directement dans l'inventaire), permettant de réutiliser exactement le même playbook pour chaque environnement, seule cette variable changeant.",
+      "wrong_answer_explanations": {
+        "b": "Le module 'template' peut parfaitement être utilisé pour n'importe quel environnement (développement, staging, production) ; ce n'est pas une restriction technique propre à la production.",
+        "c": "Un fichier '.j2' (extension Jinja2) est justement le format standard attendu pour un fichier source de module 'template', permettant d'y injecter des variables.",
+        "d": "Le chemin de destination indiqué est parfaitement valide pour un fichier généré par Ansible ; il n'existe aucune restriction technique de ce type sur les chemins de destination possibles."
+      },
+      "memory_tip": "Une valeur codée en dur dans un playbook (comme une URL de base de données de production) casse sa réutilisabilité entre environnements : externalise-la en variable.",
+      "concept_tested": "valeur_codee_en_dur_casse_reutilisabilite"
+    },
+    {
+      "id_temp": "ansible-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept Ansible à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Idempotence", "right": "Propriété garantissant qu'exécuter plusieurs fois la même tâche produit le même résultat final, sans effet de bord supplémentaire" },
+        { "left": "Agentless", "right": "Caractéristique d'Ansible ne nécessitant aucun agent logiciel préinstallé sur les serveurs gérés, connexion généralement via SSH" },
+        { "left": "Handler", "right": "Tâche déclenchée uniquement lorsqu'une autre tâche a réellement provoqué un changement (via 'notify')" },
+        { "left": "Rôle (role)", "right": "Regroupement structuré et réutilisable de tâches, fichiers et variables liés à un besoin précis" }
+      ],
+      "correct_answer_explanation": "Ces concepts sont au cœur du fonctionnement d'Ansible : l'idempotence garantit un comportement prévisible, l'absence d'agent simplifie son adoption, le handler évite des actions inutiles, et le rôle structure la réutilisabilité du code.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Idempotence garantit un résultat stable, agentless simplifie l'adoption, handler agit seulement sur changement, rôle structure la réutilisabilité.",
+      "concept_tested": "concepts_cles_ansible"
+    },
+    {
+      "id_temp": "ansible-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi Terraform et Ansible sont-ils souvent utilisés ensemble dans un même projet, plutôt que de considérer qu'un seul des deux suffit à tout gérer ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que Terraform et Ansible sont en réalité deux noms différents pour exactement le même outil, développé par la même entreprise.", "is_correct": false },
+        { "id": "b", "text": "Parce que Terraform excelle à provisionner l'infrastructure elle-même (créer des serveurs, réseaux, bases de données...), tandis qu'Ansible excelle à configurer ce qui tourne à l'intérieur de ces serveurs une fois créés (installation de logiciels, configuration de services) ; combiner les deux permet de couvrir l'ensemble du cycle, de la création de l'infrastructure à sa configuration applicative.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'il est techniquement impossible d'utiliser Terraform sans avoir préalablement installé et configuré Ansible sur la même machine.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'Ansible remplace entièrement le besoin d'utiliser un outil comme Terraform, rendant leur usage combiné totalement redondant.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Terraform et Ansible répondent à des besoins complémentaires et distincts : Terraform provisionne l'infrastructure elle-même (créer les serveurs, réseaux, bases de données chez un fournisseur cloud), tandis qu'Ansible configure ce qui tourne à l'intérieur de ces serveurs une fois créés. Les combiner permet de couvrir l'ensemble du cycle, de la création de l'infrastructure jusqu'à sa configuration applicative complète.",
+      "wrong_answer_explanations": {
+        "a": "Terraform et Ansible sont deux outils bien distincts, développés par des entreprises différentes, avec des objectifs et des mécanismes de fonctionnement différents (provisionnement déclaratif d'infrastructure vs gestion de configuration).",
+        "c": "Terraform peut parfaitement être utilisé seul, sans Ansible installé ni configuré ; ces deux outils sont indépendants l'un de l'autre, bien que complémentaires dans de nombreux projets.",
+        "d": "Ansible configure des serveurs déjà existants ; il ne provisionne pas d'infrastructure cloud lui-même (créer des serveurs, réseaux...), un rôle que Terraform assure justement, rendant leur usage combiné pertinent plutôt que redondant."
+      },
+      "memory_tip": "Terraform provisionne l'infrastructure, Ansible configure ce qui tourne dessus : deux étapes complémentaires, souvent combinées.",
+      "concept_tested": "complementarite_terraform_ansible"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Playbook",
+      "short_definition": "Fichier YAML décrivant un ensemble ordonné de tâches à appliquer sur des hôtes cibles.",
+      "concrete_example": "Un playbook installant nginx puis copiant sa configuration sur un groupe de serveurs web."
+    },
+    {
+      "term": "Inventaire (inventory)",
+      "short_definition": "Liste des serveurs gérés par Ansible, éventuellement organisés en groupes.",
+      "concrete_example": "Un groupe [serveurs_web] contenant web1.exemple.com et web2.exemple.com."
+    },
+    {
+      "term": "Idempotence (Ansible)",
+      "short_definition": "Propriété garantissant qu'exécuter plusieurs fois la même tâche produit le même résultat final, sans effet de bord.",
+      "concrete_example": "Une tâche 'apt: state: present' rapporte 'ok' si le paquet est déjà installé, sans le réinstaller inutilement."
+    },
+    {
+      "term": "Rôle (role)",
+      "short_definition": "Regroupement structuré et réutilisable de tâches, fichiers et variables liés à un besoin précis.",
+      "concrete_example": "Un rôle 'serveur-web' réutilisé dans plusieurs playbooks pour configurer nginx de façon identique."
+    }
+  ]
+}

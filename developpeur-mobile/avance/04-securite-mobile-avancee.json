@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "avance",
+  "module": "Sécurité mobile avancée",
+  "lesson": {
+    "title": "Défense en profondeur : stockage, communications et autorisation",
+    "duration_estimate_minutes": 10,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "L'épinglage de certificat (certificate pinning) vérifie que le certificat du serveur correspond à une valeur attendue, plutôt que de faire confiance à n'importe quel certificat signé par une autorité reconnue, protégeant contre une interception des communications (attaque de l'homme du milieu)."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Tout code et toute donnée présents dans une application installée sur l'appareil d'un utilisateur peuvent théoriquement être inspectés ou extraits par une personne disposant d'un accès technique suffisant. Un secret à large portée ne devrait donc jamais être codé en dur côté client."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "L'obscurcissement (obfuscation) du code rend son analyse plus difficile et plus coûteuse en temps, sans jamais la rendre définitivement impossible. La détection root/jailbreak est un signal supplémentaire, mais ni infaillible ni suffisante à elle seule."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Une vérification côté client (comme masquer un bouton selon un rôle) n'adapte que l'interface visible ; rien n'empêche de contourner l'application et d'appeler directement l'API. Toute autorisation réellement sensible doit être vérifiée côté serveur, de façon systématique et contraignante."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Sécuriser une application mobile uniquement côté client ressemble à verrouiller la façade d'une maison en laissant toutes les fenêtres ouvertes : la vraie porte d'entrée doit toujours être verrouillée (le serveur), les autres mesures (obscurcissement, épinglage) ne faisant que ralentir un cambrioleur déterminé, pas l'arrêter définitivement."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "secu-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce que l'épinglage de certificat (certificate pinning), dans le contexte de la sécurité des communications réseau d'une application mobile ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une technique consistant à vérifier que le certificat (ou la clé publique) présenté par le serveur correspond précisément à une valeur attendue et connue à l'avance par l'application, plutôt que de faire confiance à n'importe quel certificat simplement signé par une autorité de certification reconnue par le système d'exploitation ; cela permet de se protéger contre une attaque de type 'homme du milieu' (interception des communications), même si une autorité de certification compromise ou malveillante venait à émettre un faux certificat accepté par ailleurs par l'appareil.", "is_correct": true },
+        { "id": "b", "text": "Une technique consistant à afficher visuellement, sous forme d'épingle sur une carte, l'emplacement géographique exact du serveur avec lequel l'application communique.", "is_correct": false },
+        { "id": "c", "text": "Une technique remplaçant entièrement le besoin d'utiliser HTTPS pour sécuriser les communications réseau d'une application mobile.", "is_correct": false },
+        { "id": "d", "text": "Une technique consistant à mémoriser localement, sur l'appareil de l'utilisateur, la totalité des réponses précédemment reçues d'un serveur, afin de fonctionner indéfiniment hors ligne.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'épinglage de certificat vérifie que le certificat présenté par le serveur correspond précisément à une valeur attendue et connue à l'avance, plutôt que de faire confiance à n'importe quel certificat signé par une autorité reconnue. Cela protège contre une attaque de l'homme du milieu, même si une autorité compromise émettait un faux certificat.",
+      "wrong_answer_explanations": {
+        "b": "L'épinglage de certificat n'a aucun rapport avec un affichage géographique ; c'est un mécanisme de vérification cryptographique des communications réseau.",
+        "c": "L'épinglage de certificat vient renforcer HTTPS, il ne le remplace absolument pas ; il s'agit d'une couche de vérification supplémentaire, s'appuyant toujours sur des communications chiffrées.",
+        "d": "L'épinglage de certificat n'a aucun rapport avec la mise en cache de réponses pour un fonctionnement hors ligne ; c'est un mécanisme de sécurité des communications, pas de persistance de données."
+      },
+      "memory_tip": "L'épinglage de certificat vérifie que le certificat du serveur correspond à une valeur attendue, protégeant contre une interception réseau.",
+      "concept_tested": "definition_epinglage_certificat"
+    },
+    {
+      "id_temp": "secu-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Tout code et toute donnée présents dans une application mobile installée sur l'appareil d'un utilisateur peuvent théoriquement être inspectés, extraits, ou modifiés par une personne disposant d'un accès technique suffisant à cet appareil ; c'est notamment pour cette raison qu'un secret sensible (comme une clé d'accès permanente accordant de larges droits sur un serveur) ne devrait jamais être codé en dur directement dans le code côté client d'une application.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : tout code et toute donnée présents dans une application installée peuvent théoriquement être inspectés ou extraits, ce qui explique pourquoi un secret à large portée ne devrait jamais être codé en dur côté client.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est un principe fondamental de la sécurité mobile, qui limite structurellement ce que le code côté client peut protéger seul."
+      },
+      "memory_tip": "Tout code et toute donnée côté client peuvent théoriquement être extraits ; un secret à large portée ne doit jamais y être codé en dur.",
+      "concept_tested": "limite_fondamentale_securite_client"
+    },
+    {
+      "id_temp": "secu-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le terme désignant la transformation rendant le code plus difficile à analyser.",
+      "code_snippet": "L'___ (ou obscurcissement) du code d'une application mobile rend le code décompilé plus difficile à lire et à comprendre pour un attaquant, sans pour autant le rendre totalement illisible ou impossible à analyser avec suffisamment d'efforts.",
+      "choices": [
+        { "id": "a", "text": "compilation", "is_correct": false },
+        { "id": "b", "text": "obfuscation", "is_correct": true },
+        { "id": "c", "text": "minification stricte", "is_correct": false },
+        { "id": "d", "text": "virtualisation", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'obfuscation (obscurcissement) rend le code décompilé plus difficile à lire et à comprendre pour un attaquant, sans le rendre totalement impossible à analyser.",
+      "wrong_answer_explanations": {
+        "a": "La compilation transforme du code source en un format exécutable, sans viser spécifiquement à rendre ce code plus difficile à comprendre pour un attaquant.",
+        "c": "La minification vise principalement à réduire la taille du code (espaces, noms courts), un objectif différent (bien que parfois complémentaire) de l'obscurcissement, qui vise spécifiquement à masquer la logique du code.",
+        "d": "La virtualisation évoque un concept d'exécution dans un environnement isolé, sans rapport direct avec la difficulté de lecture du code lui-même."
+      },
+      "memory_tip": "L'obfuscation rend le code décompilé plus difficile à comprendre, sans le rendre totalement illisible.",
+      "concept_tested": "definition_obfuscation"
+    },
+    {
+      "id_temp": "secu-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Une personne malveillante parvient à décompiler l'application et à extraire ce code source. Que peut-elle concrètement faire avec la valeur de 'CLE_ADMIN_PERMANENTE' ainsi récupérée ?",
+      "code_snippet": "// Dans le code source de l'application mobile (bundle JavaScript) :\nconst CLE_ADMIN_PERMANENTE = 'sk_live_9f3a8b7c2d1e0f4a5b6c7d8e9f0a1b2c';\n\nasync function supprimerCompteUtilisateur(id) {\n  return fetch(`https://api.exemple.com/utilisateurs/${id}`, {\n    method: 'DELETE',\n    headers: { Authorization: `Bearer ${CLE_ADMIN_PERMANENTE}` }\n  });\n}",
+      "choices": [
+        { "id": "a", "text": "Rien de concret, cette clé étant automatiquement invalidée dès qu'elle est extraite d'une application décompilée, quelle que soit la façon dont elle est utilisée par la suite.", "is_correct": false },
+        { "id": "b", "text": "Uniquement lire, sans jamais pouvoir modifier ou supprimer, les données accessibles via cette clé, quelle que soit la façon dont le serveur l'interprète.", "is_correct": false },
+        { "id": "c", "text": "Réutiliser directement cette clé pour effectuer, en dehors de l'application elle-même, n'importe quel appel autorisé par cette clé auprès du serveur (comme supprimer un compte utilisateur arbitraire), tant que le serveur continue de l'accepter comme une preuve d'autorisation valide, indépendamment de toute application légitime l'utilisant.", "is_correct": true },
+        { "id": "d", "text": "Uniquement afficher le contenu de cette clé à l'écran de son propre appareil, sans jamais pouvoir l'utiliser dans une requête réseau réelle vers le serveur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une clé extraite peut être réutilisée directement pour effectuer, en dehors de l'application elle-même, n'importe quel appel autorisé par cette clé auprès du serveur, tant que celui-ci continue de l'accepter comme une preuve d'autorisation valide, indépendamment de toute application légitime l'utilisant.",
+      "wrong_answer_explanations": {
+        "a": "Aucune invalidation automatique ne se produit du simple fait qu'une clé soit extraite d'une application décompilée ; elle reste valide tant que le serveur ne la révoque pas explicitement.",
+        "b": "Rien ne garantit que cette clé ne permette que des actions de lecture ; ici, elle est justement utilisée pour une action de suppression (DELETE), une action bien plus destructrice qu'une simple lecture.",
+        "d": "Une clé extraite peut parfaitement être réutilisée dans de véritables requêtes réseau vers le serveur concerné, pas seulement affichée localement sur l'appareil de l'attaquant."
+      },
+      "memory_tip": "Une clé extraite d'une application décompilée reste utilisable tant que le serveur continue de l'accepter comme preuve d'autorisation valide.",
+      "concept_tested": "consequence_extraction_secret_code_client"
+    },
+    {
+      "id_temp": "secu-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque mécanisme de sécurité mobile à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "SecureStore", "right": "Mécanisme de stockage chiffré adapté aux données sensibles devant être conservées localement sur l'appareil" },
+        { "left": "Épinglage de certificat (certificate pinning)", "right": "Vérification que le certificat du serveur correspond à une valeur attendue, protégeant contre une interception des communications réseau" },
+        { "left": "Obscurcissement du code (obfuscation)", "right": "Transformation du code rendant son analyse plus difficile pour un attaquant, sans le rendre totalement impossible à comprendre" },
+        { "left": "Détection root/jailbreak", "right": "Vérification visant à détecter un système d'exploitation modifié ou compromis, un signal parmi d'autres, pas une garantie absolue" }
+      ],
+      "correct_answer_explanation": "Ces mécanismes forment une base de sécurité mobile à plusieurs niveaux : stockage local chiffré, communications réseau vérifiées, code plus difficile à analyser, et détection d'un environnement compromis.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "SecureStore protège le stockage local, l'épinglage protège le réseau, l'obfuscation ralentit l'analyse, la détection root/jailbreak signale un environnement compromis.",
+      "concept_tested": "elements_securite_mobile"
+    },
+    {
+      "id_temp": "secu-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi l'obscurcissement (obfuscation) du code d'une application mobile ne doit-il jamais être considéré comme une protection suffisante à lui seul pour un secret réellement sensible, comme une clé d'accès permanente à large portée ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que l'obscurcissement du code ralentit techniquement l'exécution de l'application au point de la rendre inutilisable, ce qui empêcherait tout attaquant potentiel de l'utiliser normalement.", "is_correct": false },
+        { "id": "b", "text": "Parce que l'obscurcissement du code empêche automatiquement, sans aucune exception possible, toute personne de décompiler l'application, quel que soit son niveau d'expertise technique.", "is_correct": false },
+        { "id": "c", "text": "Parce que l'obscurcissement du code transforme automatiquement chaque secret intégré au code en une valeur différente à chaque installation de l'application sur un nouvel appareil.", "is_correct": false },
+        { "id": "d", "text": "Parce que l'obscurcissement rend simplement le code décompilé plus difficile et plus coûteux en temps à analyser, sans jamais le rendre définitivement impossible à comprendre pour une personne suffisamment déterminée et compétente ; un secret réellement sensible reste donc, en théorie, toujours extractible à terme, ce qui signifie qu'un tel secret ne devrait jamais reposer uniquement sur l'obscurcissement pour sa protection, mais plutôt ne jamais être intégré au code côté client sous une forme exploitable.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'obscurcissement rend simplement le code décompilé plus difficile et plus coûteux en temps à analyser, sans jamais le rendre définitivement impossible à comprendre. Un secret réellement sensible reste donc toujours extractible à terme, ce qui signifie qu'un tel secret ne devrait jamais être intégré au code côté client sous une forme exploitable.",
+      "wrong_answer_explanations": {
+        "a": "L'obscurcissement n'a pas vocation à ralentir significativement l'exécution normale de l'application ; il transforme la structure du code, pas ses performances d'exécution réelles pour un utilisateur légitime.",
+        "b": "L'obscurcissement rend la décompilation plus laborieuse, mais ne l'empêche jamais totalement ; une personne suffisamment déterminée et compétente peut toujours, avec du temps et des efforts, analyser un code obscurci.",
+        "c": "L'obscurcissement transforme le code source une fois pour toutes lors de sa publication ; il ne génère pas une valeur différente à chaque installation sur un nouvel appareil."
+      },
+      "memory_tip": "L'obfuscation retarde l'analyse du code, mais ne rend jamais un secret définitivement irrécupérable pour une personne déterminée.",
+      "concept_tested": "limite_obfuscation"
+    },
+    {
+      "id_temp": "secu-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Quelques semaines après la publication de l'application, cette clé d'accès permanente est retrouvée exploitée sur internet par des personnes non autorisées. Quelle est la cause profonde de ce problème, indépendamment de la qualité de l'outil d'obscurcissement utilisé ?",
+      "code_snippet": "1: // Le code ci-dessous est protégé uniquement par un outil d'obscurcissement appliqué au moment de la publication de l'application\n2: const CLE_ADMIN_PERMANENTE = 'sk_live_9f3a8b7c2d1e0f4a5b6c7d8e9f0a1b2c';\n3: \n4: async function supprimerCompteUtilisateur(id) {\n5:   return fetch(`https://api.exemple.com/utilisateurs/${id}`, {\n6:     method: 'DELETE',\n7:     headers: { Authorization: `Bearer ${CLE_ADMIN_PERMANENTE}` }\n8:   });\n9: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : une clé d'accès permanente à large portée ('CLE_ADMIN_PERMANENTE') est intégrée directement dans le code côté client de l'application, une pratique fondamentalement risquée quel que soit le niveau d'obscurcissement appliqué par la suite ; ce code s'exécutant sur des appareils hors du contrôle direct de l'éditeur de l'application, ce secret reste en théorie toujours extractible par une personne suffisamment déterminée, l'obscurcissement ne faisant que retarder, pas empêcher définitivement, cette extraction.", "is_correct": true },
+        { "id": "b", "text": "Ligne 7 : l'utilisation du gabarit littéral (template literal) pour construire l'en-tête Authorization est techniquement incompatible avec un outil d'obscurcissement, ce qui exposerait accidentellement la clé.", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : la méthode 'DELETE' ne peut techniquement pas être combinée avec un en-tête Authorization, quelle que soit la clé utilisée.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : une fonction nommée 'supprimerCompteUtilisateur' ne peut techniquement pas être protégée par un outil d'obscurcissement, contrairement à une fonction portant un autre nom.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une clé d'accès permanente à large portée est intégrée directement dans le code côté client, une pratique fondamentalement risquée quel que soit le niveau d'obscurcissement appliqué. Ce code s'exécutant sur des appareils hors du contrôle direct de l'éditeur, ce secret reste toujours extractible par une personne déterminée, l'obscurcissement ne faisant que retarder cette extraction. Il faudrait ne jamais intégrer un tel secret côté client, et privilégier des jetons à portée limitée générés côté serveur.",
+      "wrong_answer_explanations": {
+        "b": "Un gabarit littéral (template literal) est une syntaxe JavaScript standard, parfaitement compatible avec n'importe quel outil d'obscurcissement ; ce n'est pas la cause de l'exposition de la clé.",
+        "c": "La méthode 'DELETE' se combine parfaitement avec un en-tête Authorization, quelle que soit la clé utilisée ; ce n'est absolument pas une incompatibilité technique.",
+        "d": "Un outil d'obscurcissement peut transformer n'importe quelle fonction, quel que soit son nom ; ce n'est pas une limitation liée à un nom de fonction particulier."
+      },
+      "memory_tip": "Un secret à large portée codé en dur côté client reste toujours extractible à terme, quel que soit le niveau d'obscurcissement appliqué.",
+      "concept_tested": "erreur_secret_permanent_code_client"
+    },
+    {
+      "id_temp": "secu-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre une approche de sécurité mobile en profondeur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Appliquer l'obscurcissement du code comme couche de dissuasion supplémentaire, non comme défense principale" },
+        { "id": "b", "text": "Ne jamais intégrer de secret à large portée et durée illimitée directement dans le code côté client" },
+        { "id": "c", "text": "Appliquer l'épinglage de certificat pour renforcer les communications réseau contre une interception" },
+        { "id": "d", "text": "Utiliser SecureStore pour toute donnée sensible devant réellement être stockée localement" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On évite d'abord tout secret à large portée codé en dur côté client, puis on utilise SecureStore pour toute donnée sensible devant réellement être stockée localement. On applique ensuite l'épinglage de certificat pour renforcer les communications réseau, avant d'ajouter l'obscurcissement du code comme couche de dissuasion supplémentaire, non comme défense principale.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Éviter les secrets permanents côté client → SecureStore pour le local → épinglage pour le réseau → obfuscation en dissuasion supplémentaire.",
+      "concept_tested": "ordre_approche_securite_profondeur"
+    },
+    {
+      "id_temp": "secu-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : La détection root/jailbreak peut aider à identifier un système d'exploitation modifié ou compromis, comme un signal supplémentaire parmi d'autres, mais elle n'est pas infaillible et peut être contournée par une personne suffisamment déterminée ; elle devrait donc constituer une couche parmi plusieurs, plutôt qu'une unique ligne de défense.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : la détection root/jailbreak est un signal supplémentaire utile, mais ni infaillible ni suffisant à elle seule ; elle doit s'intégrer parmi plusieurs couches de protection.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : aucune détection de ce type ne peut être considérée comme une garantie absolue de sécurité."
+      },
+      "memory_tip": "La détection root/jailbreak est un signal utile mais contournable, à combiner avec d'autres couches de sécurité.",
+      "concept_tested": "limite_detection_root_jailbreak"
+    },
+    {
+      "id_temp": "secu-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le terme désignant la vérification d'un système d'exploitation modifié.",
+      "code_snippet": "La ___ (détection d'un appareil root ou jailbreaké) constitue un signal supplémentaire concernant l'intégrité du système d'exploitation, mais ne garantit à elle seule aucune sécurité absolue.",
+      "choices": [
+        { "id": "a", "text": "authentification biométrique", "is_correct": false },
+        { "id": "b", "text": "détection root/jailbreak", "is_correct": true },
+        { "id": "c", "text": "épinglage de certificat", "is_correct": false },
+        { "id": "d", "text": "vérification de signature de code", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La détection root/jailbreak constitue un signal supplémentaire concernant l'intégrité du système d'exploitation, sans garantir à elle seule aucune sécurité absolue.",
+      "wrong_answer_explanations": {
+        "a": "L'authentification biométrique confirme l'identité de l'utilisateur, un objectif différent de la détection d'un système d'exploitation modifié.",
+        "c": "L'épinglage de certificat sécurise les communications réseau, sans rapport avec la détection de l'intégrité du système d'exploitation.",
+        "d": "La vérification de signature de code concerne l'intégrité d'un binaire précis, un mécanisme différent de la détection root/jailbreak, qui concerne l'état global du système d'exploitation."
+      },
+      "memory_tip": "La détection root/jailbreak est un signal supplémentaire sur l'intégrité du système d'exploitation, pas une garantie absolue.",
+      "concept_tested": "definition_detection_root_jailbreak"
+    },
+    {
+      "id_temp": "secu-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi une décision d'autorisation réellement sensible (comme déterminer si un utilisateur a le droit de supprimer un compte) doit-elle toujours être vérifiée côté serveur, même si l'application cliente affiche déjà une interface adaptée au rôle de l'utilisateur (masquant par exemple un bouton réservé aux administrateurs) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'afficher une interface différente selon le rôle d'un utilisateur au sein d'une application React Native, quelle que soit la donnée utilisée pour cette adaptation.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une vérification côté client est toujours strictement plus rapide et plus fiable qu'une vérification équivalente effectuée côté serveur, rendant cette dernière superflue dans la plupart des cas.", "is_correct": false },
+        { "id": "c", "text": "Parce que toute vérification effectuée uniquement côté client (comme masquer un bouton selon un rôle) ne fait qu'adapter l'interface visible par l'utilisateur ; rien n'empêche techniquement une personne d'appeler directement l'API du serveur avec une requête construite manuellement, en contournant totalement l'interface de l'application et donc toute vérification qui n'existerait que dans ce code client, si le serveur ne réalise pas lui-même une vérification équivalente et réellement contraignante avant d'exécuter l'action demandée.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'une vérification côté serveur transforme automatiquement chaque requête reçue en une requête chiffrée, contrairement à une vérification effectuée uniquement côté client.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Toute vérification effectuée uniquement côté client ne fait qu'adapter l'interface visible par l'utilisateur. Rien n'empêche techniquement une personne d'appeler directement l'API du serveur avec une requête construite manuellement, contournant totalement l'interface et toute vérification qui n'existerait que dans ce code client, si le serveur ne réalise pas lui-même une vérification équivalente et contraignante.",
+      "wrong_answer_explanations": {
+        "a": "Une application React Native peut parfaitement afficher une interface adaptée au rôle d'un utilisateur, sans aucune limitation technique liée à ce type d'adaptation.",
+        "b": "La rapidité d'une vérification côté client n'a aucun rapport avec sa fiabilité réelle en matière de sécurité ; une vérification côté client reste toujours contournable, quelle que soit sa rapidité.",
+        "d": "Une vérification côté serveur ne chiffre rien automatiquement ; le chiffrement des communications (via HTTPS) est un mécanisme distinct de la vérification d'autorisation elle-même."
+      },
+      "memory_tip": "Une vérification côté client n'adapte que l'interface ; seule une vérification côté serveur empêche réellement une action non autorisée.",
+      "concept_tested": "raison_verification_serveur_obligatoire"
+    },
+    {
+      "id_temp": "secu-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi cette application reste-t-elle vulnérable, malgré le fait que le bouton 'Supprimer ce compte' ne soit visible que pour les utilisateurs ayant le rôle 'admin' ?",
+      "code_snippet": "function EcranUtilisateur({ utilisateur, idCible }) {\n  return (\n    <View>\n      {utilisateur.role === 'admin' && (\n        <TouchableOpacity onPress={() => supprimerCompteUtilisateur(idCible)}>\n          <Text>Supprimer ce compte</Text>\n        </TouchableOpacity>\n      )}\n    </View>\n  );\n}\n\n// Côté serveur, la route DELETE /utilisateurs/:id n'effectue elle-même aucune vérification du rôle de la personne à l'origine de la requête.",
+      "choices": [
+        { "id": "a", "text": "Parce que la condition 'utilisateur.role === admin' provoque systématiquement une erreur de rendu pour tout utilisateur n'ayant pas ce rôle précis, rendant l'application inutilisable pour eux.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un TouchableOpacity ne peut techniquement jamais être conditionné par une valeur comme 'utilisateur.role', quelle que soit la logique métier de l'application.", "is_correct": false },
+        { "id": "c", "text": "Parce que la fonction supprimerCompteUtilisateur ne peut techniquement être appelée que depuis un composant nommé 'EcranUtilisateur', ce qui limiterait cette vulnérabilité à ce seul composant.", "is_correct": false },
+        { "id": "d", "text": "Parce que cette vérification du rôle ne s'applique qu'à l'affichage du bouton dans l'interface cliente ; elle n'empêche en rien une personne de construire et d'envoyer manuellement une requête DELETE directement vers l'API du serveur (en dehors de l'application), sans jamais passer par ce bouton ni par cette vérification côté client, la route serveur elle-même n'effectuant, d'après l'énoncé, aucune vérification équivalente du rôle réel de l'auteur de la requête.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Cette vérification du rôle ne s'applique qu'à l'affichage du bouton dans l'interface cliente. Elle n'empêche en rien une personne de construire et d'envoyer manuellement une requête DELETE directement vers l'API du serveur, sans jamais passer par ce bouton, la route serveur n'effectuant elle-même aucune vérification équivalente.",
+      "wrong_answer_explanations": {
+        "a": "Cette condition ne provoque aucune erreur de rendu ; elle contrôle simplement l'affichage conditionnel du bouton, sans affecter le reste de l'écran pour les utilisateurs n'ayant pas ce rôle.",
+        "b": "Un TouchableOpacity peut parfaitement être affiché ou non selon n'importe quelle condition, y compris une valeur comme 'utilisateur.role' ; ce n'est absolument pas une restriction technique.",
+        "c": "Une fonction JavaScript comme supprimerCompteUtilisateur peut être appelée depuis n'importe quel contexte l'important, et surtout, une requête HTTP directe vers l'API ne dépend en rien de ce composant précis."
+      },
+      "memory_tip": "Une vérification de rôle uniquement côté client n'empêche pas un appel direct à l'API contournant totalement l'interface de l'application.",
+      "concept_tested": "vulnerabilite_verification_role_client_uniquement"
+    },
+    {
+      "id_temp": "secu-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Un audit de sécurité révèle qu'un utilisateur non administrateur est parvenu à supprimer un compte qui n'était pas le sien, sans jamais voir le bouton 'Supprimer ce compte' dans l'application. Quelle est la cause profonde de cette faille ?",
+      "code_snippet": "1: function EcranUtilisateur({ utilisateur, idCible }) {\n2:   return (\n3:     <View>\n4:       {utilisateur.role === 'admin' && (\n5:         <TouchableOpacity onPress={() => supprimerCompteUtilisateur(idCible)}>\n6:           <Text>Supprimer ce compte</Text>\n7:         </TouchableOpacity>\n8:       )}\n9:     </View>\n10:   );\n11: }\n12: \n13: // Côté serveur : route DELETE /utilisateurs/:id n'effectuant elle-même aucune vérification de rôle",
+      "choices": [
+        { "id": "a", "text": "Lignes 4-13 : la vérification du rôle 'admin' n'existe que côté client, pour décider d'afficher ou non le bouton (ligne 4) ; la route serveur correspondante (ligne 13) n'effectue elle-même aucune vérification équivalente. Un utilisateur non administrateur a donc pu contourner totalement l'interface de l'application et envoyer directement une requête vers cette route, sans jamais avoir besoin d'afficher ni d'appuyer sur ce bouton. Il faudrait ajouter une vérification du rôle réel de l'utilisateur directement côté serveur, avant d'exécuter la suppression.", "is_correct": true },
+        { "id": "b", "text": "Ligne 5 : onPress ne peut techniquement déclencher supprimerCompteUtilisateur que si l'utilisateur a préalablement appuyé physiquement sur l'écran de son appareil, rendant impossible tout contournement à distance.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : un composant recevant une prop nommée 'utilisateur' ne peut techniquement pas être utilisé pour des vérifications de sécurité, quelle que soit la donnée qu'elle contient.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : la comparaison 'utilisateur.role === 'admin'' est techniquement toujours vraie pour n'importe quel utilisateur, ce qui expliquerait cette faille de sécurité.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La vérification du rôle 'admin' n'existe que côté client, pour décider d'afficher ou non le bouton ; la route serveur correspondante n'effectue elle-même aucune vérification équivalente. Un utilisateur non administrateur a donc pu contourner totalement l'interface et envoyer directement une requête vers cette route. Il faudrait ajouter une vérification du rôle réel côté serveur, avant d'exécuter la suppression.",
+      "wrong_answer_explanations": {
+        "b": "onPress ne concerne que le déclenchement depuis l'interface de l'application ; rien n'empêche techniquement d'envoyer directement une requête équivalente vers le serveur, sans jamais passer par cette interface ni par un appui physique.",
+        "c": "Une prop nommée 'utilisateur' peut parfaitement être utilisée pour adapter l'affichage d'une interface ; le problème n'est pas l'utilisation de cette prop, mais l'absence de vérification équivalente côté serveur.",
+        "d": "Rien n'indique que cette comparaison soit systématiquement vraie ; le bouton n'est d'ailleurs jamais apparu pour l'utilisateur non administrateur concerné, confirmant que la vérification côté client fonctionnait correctement pour l'affichage."
+      },
+      "memory_tip": "Une vérification de rôle uniquement côté client (affichage) ne protège en rien contre un appel direct à l'API contournant l'application.",
+      "concept_tested": "erreur_absence_verification_serveur_role"
+    },
+    {
+      "id_temp": "secu-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept d'autorisation et de défense en profondeur à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Vérification côté serveur (autorisation réelle)", "right": "Seule vérification réellement contraignante, garantissant qu'une action sensible ne peut être exécutée sans autorisation véritable" },
+        { "left": "Vérification côté client (confort UX uniquement)", "right": "Adaptation de l'interface visible (comme masquer un bouton), sans garantie de sécurité réelle si non doublée côté serveur" },
+        { "left": "Défense en profondeur", "right": "Approche combinant plusieurs couches de protection complémentaires, aucune n'étant supposée suffisante à elle seule" },
+        { "left": "Jeton à portée limitée (scope réduit)", "right": "Jeton d'accès conçu pour n'autoriser qu'un ensemble restreint d'actions, limitant les conséquences d'une éventuelle fuite" }
+      ],
+      "correct_answer_explanation": "Ces concepts résument la philosophie d'une sécurité mobile solide : le serveur autorise réellement, le client adapte seulement l'expérience, et plusieurs couches complémentaires limitent les risques combinés.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le serveur autorise réellement, le client adapte l'UX, la défense en profondeur combine plusieurs couches, un jeton limité réduit l'impact d'une fuite.",
+      "concept_tested": "concepts_autorisation_defense_profondeur"
+    },
+    {
+      "id_temp": "secu-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une approche de sécurité mobile en profondeur (stockage sécurisé, épinglage de certificat, obscurcissement, et surtout vérification systématique côté serveur) est-elle nécessaire, compte tenu des limites fondamentales de toute protection reposant uniquement sur le code côté client ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible de publier une application mobile sur un store officiel sans mettre en place l'intégralité de ces mécanismes simultanément.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'aucune protection appliquée uniquement côté client (obscurcissement, vérifications d'interface...) ne peut être considérée comme définitivement infranchissable, un appareil restant fondamentalement sous le contrôle de son utilisateur ou d'une personne y ayant accès ; combiner plusieurs couches de protection complémentaires (stockage sécurisé pour les données locales, épinglage pour les communications, et surtout une vérification systématique et réellement contraignante côté serveur pour toute action sensible) réduit les risques à plusieurs niveaux, plutôt que de reposer sur une seule ligne de défense potentiellement contournable, comme démontré avec l'exemple de la vérification de rôle uniquement côté client.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois ces mécanismes mis en place côté client, il devient inutile de continuer à vérifier quoi que ce soit côté serveur, la sécurité étant alors entièrement garantie par l'application elle-même.", "is_correct": false },
+        { "id": "d", "text": "Parce que l'épinglage de certificat, à lui seul, rend automatiquement inutile toute autre couche de sécurité, y compris la vérification côté serveur des actions sensibles.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Aucune protection appliquée uniquement côté client ne peut être considérée comme définitivement infranchissable, un appareil restant fondamentalement sous le contrôle de son utilisateur. Combiner plusieurs couches complémentaires, et surtout une vérification systématique côté serveur, réduit les risques à plusieurs niveaux, plutôt que de reposer sur une seule ligne de défense contournable, comme démontré avec la vérification de rôle uniquement côté client.",
+      "wrong_answer_explanations": {
+        "a": "Il n'existe aucune obligation des stores officiels imposant la mise en place simultanée de l'ensemble de ces mécanismes ; leur adoption dépend du niveau de sensibilité réel des données et actions concernées.",
+        "c": "C'est précisément l'inverse de ce qui a été démontré dans ce module : la vérification côté serveur reste indispensable, quelle que soit la qualité des protections mises en place côté client.",
+        "d": "L'épinglage de certificat protège spécifiquement les communications réseau contre une interception ; il ne remplace en rien la nécessité d'une vérification d'autorisation côté serveur, un problème de nature totalement différente."
+      },
+      "memory_tip": "Aucune protection côté client n'est infranchissable ; combiner plusieurs couches, avec une vérification serveur systématique, réduit les risques à plusieurs niveaux.",
+      "concept_tested": "importance_defense_profondeur_globale"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Épinglage de certificat (certificate pinning)",
+      "short_definition": "Vérification que le certificat du serveur correspond à une valeur attendue, protégeant contre une interception des communications réseau.",
+      "concrete_example": "L'application refuse de communiquer si le certificat présenté par le serveur ne correspond pas à celui attendu, même signé par une autorité reconnue."
+    },
+    {
+      "term": "Obscurcissement du code (obfuscation)",
+      "short_definition": "Transformation du code rendant son analyse plus difficile pour un attaquant, sans le rendre totalement impossible à comprendre.",
+      "concrete_example": "Des noms de variables et de fonctions rendus illisibles dans le bundle publié, ralentissant une éventuelle rétro-ingénierie."
+    },
+    {
+      "term": "Vérification côté serveur (autorisation réelle)",
+      "short_definition": "Seule vérification réellement contraignante, garantissant qu'une action sensible ne peut être exécutée sans autorisation véritable.",
+      "concrete_example": "La route serveur DELETE /utilisateurs/:id vérifie elle-même le rôle de l'auteur de la requête, indépendamment de l'interface cliente."
+    },
+    {
+      "term": "Défense en profondeur",
+      "short_definition": "Approche combinant plusieurs couches de protection complémentaires, aucune n'étant supposée suffisante à elle seule.",
+      "concrete_example": "Combiner SecureStore, épinglage de certificat, obscurcissement et vérification serveur plutôt que de reposer sur un seul mécanisme."
+    }
+  ]
+}

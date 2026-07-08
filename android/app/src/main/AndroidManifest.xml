@@ -5,7 +5,16 @@
     <application
         android:label="ScoolFree"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupOnly="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules">
+        <!-- Sauvegarde/restauration Android DÉSACTIVÉE : le stockage local n'est
+             qu'un cache. La base Supabase est la source de vérité, rechargée à la
+             connexion. Sans cela, une réinstallation restaurait les données locales
+             de l'ancien compte (fuite d'un compte vers un autre). -->
+
         <activity
             android:name=".MainActivity"
             android:exported="true"

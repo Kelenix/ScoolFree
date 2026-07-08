@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "debutant",
+  "module": "Introduction au monitoring et aux logs",
+  "lesson": {
+    "title": "Savoir ce qui se passe réellement sur un serveur",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le monitoring consiste à collecter et observer en continu des données sur l'état et la performance d'un système, permettant de détecter rapidement un problème une fois l'application en cours d'utilisation réelle, plutôt que de l'apprendre uniquement via des signalements d'utilisateurs."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un fichier de log enregistre, de façon horodatée, des événements survenus au cours de l'exécution (connexion réussie, erreur rencontrée...), souvent classés par niveau de sévérité (debug, info, warn, error). Un logger configuré sur un niveau donné filtre les messages de niveaux inférieurs."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Une métrique est une valeur numérique mesurée dans le temps (utilisation CPU, mémoire, nombre de requêtes...), affichée sur un tableau de bord. Une alerte notifie activement une équipe lorsqu'une métrique dépasse un seuil défini, sans attendre qu'elle consulte manuellement ce tableau de bord."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un fichier de log doit faire l'objet d'une rotation (archivage ou suppression des anciens fichiers), sous peine de saturer l'espace disque disponible. Une route de santé (comme /health) permet de vérifier rapidement et automatiquement le bon fonctionnement d'une application."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Une application sans monitoring ni logs ressemble à une voiture sans tableau de bord ni journal d'entretien : impossible de savoir si elle roule bien tant qu'elle ne tombe pas visiblement en panne, et impossible de comprendre après coup ce qui s'est réellement passé."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "monitoring-intro-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi est-il important de mettre en place un monitoring pour une application en production ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour détecter rapidement qu'un problème survient (panne, lenteur, erreur...) une fois l'application en cours d'utilisation réelle par les utilisateurs, plutôt que de l'apprendre uniquement via leurs signalements.", "is_correct": true },
+        { "id": "b", "text": "Pour remplacer entièrement le besoin de tester l'application avant sa mise en production.", "is_correct": false },
+        { "id": "c", "text": "Pour empêcher techniquement toute panne de se produire, quelle que soit la cause.", "is_correct": false },
+        { "id": "d", "text": "Pour ralentir volontairement l'application afin de réduire sa consommation de ressources.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le monitoring permet de détecter rapidement qu'un problème survient en production (panne, lenteur, taux d'erreur élevé...), souvent avant même que les utilisateurs ne le signalent explicitement, réduisant le délai entre l'apparition d'un problème et sa détection par l'équipe responsable.",
+      "wrong_answer_explanations": {
+        "b": "Le monitoring surveille le comportement réel de l'application une fois en production ; il ne remplace en rien le besoin de tests avant cette mise en production.",
+        "c": "Aucun système de monitoring ne peut empêcher une panne de se produire ; il permet seulement de la détecter et d'y réagir plus rapidement une fois qu'elle survient.",
+        "d": "Le monitoring n'a aucun effet direct sur la vitesse d'exécution de l'application ; il se contente d'observer et de collecter des données sur son fonctionnement."
+      },
+      "memory_tip": "Le monitoring permet de détecter un problème rapidement, avant ou en même temps que les utilisateurs, pas de l'empêcher.",
+      "concept_tested": "importance_monitoring_production"
+    },
+    {
+      "id_temp": "monitoring-intro-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un fichier de log enregistre, de façon horodatée, des événements survenus au cours de l'exécution d'une application, comme une connexion réussie ou une erreur rencontrée.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un fichier de log enregistre des événements discrets survenus pendant l'exécution de l'application, chacun généralement accompagné d'un horodatage précis, permettant de reconstituer après coup la chronologie de ce qui s'est passé.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément la définition et l'utilité première d'un fichier de log dans une application."
+      },
+      "memory_tip": "Un log = un événement horodaté enregistré, permettant de reconstituer après coup ce qui s'est passé.",
+      "concept_tested": "definition_fichier_log"
+    },
+    {
+      "id_temp": "monitoring-intro-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette définition d'un niveau de log courant.",
+      "code_snippet": "Parmi les niveaux de log courants, ___ signale un problème réel mais non bloquant pour le fonctionnement global de l'application, moins grave qu'une erreur (error) mais plus significatif qu'une simple information (info).",
+      "choices": [
+        { "id": "a", "text": "debug", "is_correct": false },
+        { "id": "b", "text": "warn", "is_correct": true },
+        { "id": "c", "text": "info", "is_correct": false },
+        { "id": "d", "text": "fatal", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le niveau 'warn' (avertissement) signale un problème réel mais non bloquant, se situant entre une simple information ('info', un événement normal) et une erreur ('error', un problème plus sérieux), typiquement pour signaler une situation méritant attention sans compromettre le fonctionnement global de l'application.",
+      "wrong_answer_explanations": {
+        "a": "'debug' est le niveau le plus détaillé, utilisé pour des informations très fines utiles au développement, pas pour signaler un problème réel non bloquant.",
+        "c": "'info' signale un événement normal du fonctionnement de l'application (comme une connexion réussie), pas un problème, même mineur.",
+        "d": "'fatal' (lorsqu'il existe) signale généralement un problème si grave que l'application ne peut plus continuer à fonctionner, un niveau plus sévère qu'une simple erreur 'error', pas un problème non bloquant."
+      },
+      "memory_tip": "warn = un problème réel mais non bloquant, entre une simple info et une erreur franche.",
+      "concept_tested": "definition_niveau_warn"
+    },
+    {
+      "id_temp": "monitoring-intro-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Quels messages seront réellement affichés par ce logger ?",
+      "code_snippet": "// Le logger est configuré pour n'afficher que les messages de niveau 'error' ou plus grave.\n\nlogger.info(\"Utilisateur connecté\");\nlogger.warn(\"Réponse lente détectée\");\nlogger.error(\"Échec de connexion à la base de données\");",
+      "choices": [
+        { "id": "a", "text": "Les trois messages seront affichés, un logger affichant toujours l'intégralité des messages quel que soit le niveau configuré.", "is_correct": false },
+        { "id": "b", "text": "Seul le message 'Utilisateur connecté' sera affiché, le niveau 'info' étant le niveau par défaut de tout logger, quelle que soit sa configuration.", "is_correct": false },
+        { "id": "c", "text": "Seul le message 'Échec de connexion à la base de données' sera affiché, car le logger est configuré pour n'afficher que le niveau 'error' (ou plus grave), filtrant les messages de niveaux inférieurs comme 'info' et 'warn'.", "is_correct": true },
+        { "id": "d", "text": "Aucun message ne sera affiché, car un logger configuré sur 'error' bloque également l'affichage des messages de ce niveau précis.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un logger configuré sur le niveau 'error' n'affiche que les messages de ce niveau ou d'un niveau plus sévère, filtrant silencieusement tous les messages de niveaux inférieurs comme 'info' ou 'warn'. Seul 'Échec de connexion à la base de données' (niveau error) sera donc réellement affiché.",
+      "wrong_answer_explanations": {
+        "a": "Le niveau configuré filtre justement les messages de niveaux inférieurs ; tous les messages ne sont pas affichés indépendamment de cette configuration.",
+        "b": "Le niveau configuré ici est 'error', pas 'info' ; le message de niveau info est donc filtré et ne sera pas affiché.",
+        "d": "Un logger configuré sur un niveau donné affiche justement les messages de ce niveau (et des niveaux plus sévères) ; il ne les bloque pas."
+      },
+      "memory_tip": "Un niveau de log configuré affiche ce niveau et les niveaux plus sévères, filtrant tout ce qui est en dessous.",
+      "concept_tested": "filtrage_niveau_log_configure"
+    },
+    {
+      "id_temp": "monitoring-intro-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept de monitoring à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Log", "right": "Enregistrement horodaté d'un événement précis survenu dans l'application" },
+        { "left": "Métrique", "right": "Valeur numérique mesurée dans le temps, comme l'utilisation CPU ou le nombre de requêtes par minute" },
+        { "left": "Alerte", "right": "Notification automatique déclenchée lorsqu'une métrique dépasse un seuil défini" },
+        { "left": "Tableau de bord (dashboard)", "right": "Interface visuelle regroupant plusieurs métriques pour observer l'état d'un système en un coup d'œil" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les bases du monitoring : les logs détaillent des événements précis, les métriques mesurent des tendances numériques dans le temps, les alertes notifient activement en cas de seuil dépassé, et un tableau de bord regroupe ces métriques pour une vue d'ensemble rapide.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Log détaille un événement, métrique mesure une tendance, alerte notifie, dashboard regroupe visuellement.",
+      "concept_tested": "concepts_bases_monitoring"
+    },
+    {
+      "id_temp": "monitoring-intro-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence entre 'monitoring' (surveillance) et 'alerting' (alerte) dans le contexte d'une application en production ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il n'existe aucune différence ; ces deux termes désignent exactement la même chose.", "is_correct": false },
+        { "id": "b", "text": "Le monitoring ne peut techniquement fonctionner qu'après la mise en place préalable d'un système d'alerte, jamais l'inverse.", "is_correct": false },
+        { "id": "c", "text": "L'alerting consiste uniquement à afficher des tableaux de bord visuels, sans jamais notifier activement personne.", "is_correct": false },
+        { "id": "d", "text": "Le monitoring consiste à collecter et observer en continu des données sur l'état et la performance d'un système (logs, métriques...), tandis que l'alerting consiste à notifier activement une équipe lorsqu'une condition précise et problématique est détectée parmi ces données, sans attendre qu'elle consulte manuellement un tableau de bord.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le monitoring est la collecte et l'observation continue de données sur un système (logs, métriques...), qui peuvent être consultées à tout moment via un tableau de bord. L'alerting va plus loin en notifiant activement une équipe (par exemple par email ou message) dès qu'une condition précise et problématique est détectée, sans nécessiter qu'un humain surveille en permanence ce tableau de bord.",
+      "wrong_answer_explanations": {
+        "a": "Ces deux termes désignent des aspects distincts et complémentaires : la collecte/observation continue (monitoring) et la notification active en cas de problème détecté (alerting).",
+        "b": "C'est plutôt l'inverse : un système d'alerte s'appuie généralement sur des données déjà collectées par le monitoring pour déterminer quand notifier une condition problématique.",
+        "c": "L'alerting consiste précisément à notifier activement une équipe (au-delà du simple affichage passif d'un tableau de bord) lorsqu'une condition problématique est détectée."
+      },
+      "memory_tip": "Monitoring observe en continu ; alerting notifie activement dès qu'une condition problématique précise est détectée.",
+      "concept_tested": "difference_monitoring_alerting"
+    },
+    {
+      "id_temp": "monitoring-intro-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Un paiement a échoué en production, mais l'équipe ne trouve absolument aucune trace de cet échec nulle part pour comprendre ce qui s'est passé. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: app.post('/paiement', async (req, res) => {\n2:   try {\n3:     await traiterPaiement(req.body);\n4:     res.json({ statut: 'ok' });\n5:   } catch (erreur) {\n6:     res.status(500).json({ statut: 'erreur' });\n7:   }\n8: });",
+      "choices": [
+        { "id": "a", "text": "Lignes 5-6 : le bloc catch renvoie une réponse d'erreur au client, mais ne journalise (log) jamais l'erreur elle-même quelque part (fichier de log, console...), rendant impossible toute investigation ultérieure sur la cause réelle de cet échec.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : traiterPaiement() ne peut techniquement pas être appelée avec await à l'intérieur d'un bloc try.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : res.json() ne peut techniquement pas être utilisé pour indiquer un statut de succès.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : une route nommée '/paiement' ne peut techniquement pas être définie avec la méthode POST.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le bloc catch capture bien l'erreur et renvoie une réponse appropriée au client (statut 500), mais ne journalise jamais cette erreur nulle part (ni dans un fichier de log, ni dans la console). Une fois cette erreur survenue et la réponse envoyée, il ne reste absolument aucune trace exploitable permettant à l'équipe de comprendre après coup ce qui s'est réellement passé. Ajouter un appel à un logger (par exemple logger.error(erreur)) dans ce bloc catch résoudrait ce problème.",
+      "wrong_answer_explanations": {
+        "b": "await peut parfaitement être utilisé à l'intérieur d'un bloc try, c'est même la manière standard de gérer les erreurs d'une opération asynchrone dans ce contexte.",
+        "c": "res.json() est une méthode parfaitement standard pour renvoyer une réponse JSON de succès, y compris pour signaler un statut 'ok'.",
+        "d": "Une route peut parfaitement être définie avec la méthode POST et le chemin '/paiement' ; il n'existe aucune restriction technique de ce type."
+      },
+      "memory_tip": "Un bloc catch qui ne journalise rien transforme une erreur réelle en échec totalement invisible pour l'équipe qui doit ensuite comprendre ce qui s'est passé.",
+      "concept_tested": "absence_journalisation_dans_catch"
+    },
+    {
+      "id_temp": "monitoring-intro-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques de réponse à un incident détecté grâce au monitoring.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un correctif est appliqué pour résoudre le problème identifié" },
+        { "id": "b", "text": "Une alerte est déclenchée car une métrique dépasse un seuil anormal" },
+        { "id": "c", "text": "L'équipe consulte les logs pour comprendre précisément ce qui s'est passé" },
+        { "id": "d", "text": "L'équipe consulte le tableau de bord pour avoir une vue d'ensemble de la situation" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "Une alerte se déclenche d'abord lorsqu'une métrique dépasse un seuil anormal. L'équipe consulte ensuite le tableau de bord pour avoir une vue d'ensemble rapide de la situation, puis les logs pour comprendre précisément la cause du problème, avant d'appliquer un correctif pour le résoudre.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Alerte déclenchée → vue d'ensemble via le tableau de bord → détail via les logs → correctif appliqué.",
+      "concept_tested": "ordre_reponse_incident_monitoring"
+    },
+    {
+      "id_temp": "monitoring-intro-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Un fichier de log devrait être conservé indéfiniment, sans jamais être supprimé, archivé ou faire l'objet d'une rotation, quelle que soit la taille qu'il atteint au fil du temps.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : un fichier de log qui grossit indéfiniment sans rotation (archivage, compression, ou suppression des plus anciennes entrées) finit par saturer l'espace disque disponible, ce qui peut provoquer des erreurs sur le serveur bien au-delà du seul système de journalisation. La rotation des logs est une pratique standard permettant de conserver un historique raisonnable tout en maîtrisant l'espace disque utilisé.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : conserver indéfiniment un fichier de log sans aucune rotation finit inévitablement par poser un problème d'espace disque, d'où l'intérêt des mécanismes de rotation des logs."
+      },
+      "memory_tip": "Sans rotation, un fichier de log grossit indéfiniment et finit par saturer l'espace disque disponible.",
+      "concept_tested": "necessite_rotation_logs"
+    },
+    {
+      "id_temp": "monitoring-intro-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom conventionnel d'une route souvent ajoutée à une application pour permettre une vérification simple et automatisée de son bon fonctionnement.",
+      "code_snippet": "app.get('___', (req, res) => {\n  res.status(200).json({ statut: 'ok' });\n});",
+      "choices": [
+        { "id": "a", "text": "/paiement", "is_correct": false },
+        { "id": "b", "text": "/health", "is_correct": true },
+        { "id": "c", "text": "/utilisateurs", "is_correct": false },
+        { "id": "d", "text": "/admin", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'/health' est une convention très répandue pour une route dédiée à la vérification automatisée du bon fonctionnement d'une application, souvent interrogée périodiquement par un système de monitoring ou un répartiteur de charge pour confirmer que l'application répond correctement.",
+      "wrong_answer_explanations": {
+        "a": "'/paiement' désignerait une route métier liée au traitement de paiements, pas une route dédiée à la vérification générale du bon fonctionnement de l'application.",
+        "c": "'/utilisateurs' désignerait une route métier liée à la gestion des utilisateurs, pas une route de vérification de santé générale de l'application.",
+        "d": "'/admin' désignerait typiquement une interface ou des fonctionnalités d'administration, pas une route dédiée à une simple vérification automatisée de bon fonctionnement."
+      },
+      "memory_tip": "/health est la convention courante pour une route de vérification simple et automatisée du bon fonctionnement d'une application.",
+      "concept_tested": "convention_route_health"
+    },
+    {
+      "id_temp": "monitoring-intro-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi surveiller des métriques basiques comme l'utilisation du CPU, de la mémoire (RAM) ou de l'espace disque d'un serveur est-il utile, même pour une petite application ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que ces métriques permettent de corriger automatiquement n'importe quel bug présent dans le code de l'application.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un serveur ne peut techniquement jamais fonctionner sans ce type de surveillance active en permanence.", "is_correct": false },
+        { "id": "c", "text": "Parce que cela permet d'anticiper ou de détecter rapidement des problèmes de capacité (mémoire saturée, disque plein, CPU surchargé), qui peuvent provoquer un ralentissement ou une panne complète de l'application avant que les utilisateurs n'en soient sévèrement affectés.", "is_correct": true },
+        { "id": "d", "text": "Parce que ces métriques remplacent entièrement le besoin de consulter les logs de l'application en cas de problème.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ces métriques basiques révèlent des problèmes de capacité (mémoire saturée, disque plein, CPU surchargé) qui, non détectés à temps, peuvent provoquer un ralentissement progressif puis une panne complète du serveur. Les surveiller, même pour une petite application, permet d'anticiper ou de réagir rapidement à ce type de situation, avant qu'elle n'affecte sévèrement les utilisateurs.",
+      "wrong_answer_explanations": {
+        "a": "Ces métriques ne corrigent aucun bug automatiquement ; elles se contentent de signaler un état de charge ou de capacité du serveur, à charge pour l'équipe d'analyser et de corriger le problème sous-jacent.",
+        "b": "Un serveur peut techniquement fonctionner sans surveillance active de ces métriques ; cette surveillance est une bonne pratique fortement recommandée, pas une nécessité technique absolue au fonctionnement de base du serveur.",
+        "d": "Ces métriques et les logs de l'application répondent à des besoins complémentaires mais différents (état global des ressources du serveur vs événements précis de l'application) ; l'un ne remplace pas l'autre."
+      },
+      "memory_tip": "Surveiller CPU/RAM/disque permet d'anticiper les problèmes de capacité avant qu'ils ne provoquent une panne complète.",
+      "concept_tested": "interet_metriques_capacite_serveur"
+    },
+    {
+      "id_temp": "monitoring-intro-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va-t-il approximativement se passer après 100 jours d'exécution continue sans intervention, sachant que 5 Go ≈ 5000 Mo ?",
+      "code_snippet": "// Un fichier de log grossit de 50 Mo par jour, sans aucune rotation ni suppression configurée.\n// Le disque du serveur dispose de 5 Go d'espace libre au départ, entièrement dédiés à ce fichier de log.",
+      "choices": [
+        { "id": "a", "text": "Rien de particulier, un fichier de log ne pouvant techniquement jamais dépasser quelques mégaoctets, quelle que soit la durée d'exécution.", "is_correct": false },
+        { "id": "b", "text": "Le fichier de log s'arrête automatiquement de grossir dès qu'il atteint 1 Go, sans intervention nécessaire.", "is_correct": false },
+        { "id": "c", "text": "Le système d'exploitation supprime automatiquement les plus anciennes lignes du fichier de log dès que l'espace disque devient insuffisant.", "is_correct": false },
+        { "id": "d", "text": "Le fichier de log, ayant grossi d'environ 5000 Mo (50 Mo × 100 jours), aura vraisemblablement rempli la totalité de l'espace disque disponible, ce qui peut provoquer des erreurs d'écriture (y compris pour d'autres fichiers de l'application) une fois le disque saturé, faute de rotation ou de suppression configurée pour ce fichier de log.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "50 Mo par jour pendant 100 jours donne 5000 Mo, soit environ 5 Go, exactement l'espace disque disponible au départ. Sans rotation ni suppression configurée, ce fichier de log finira par occuper la totalité de cet espace, provoquant potentiellement des erreurs d'écriture, y compris pour d'autres fichiers ou opérations de l'application nécessitant de l'espace disque disponible.",
+      "wrong_answer_explanations": {
+        "a": "Rien n'empêche techniquement un fichier de log de grossir sur plusieurs gigaoctets si aucune rotation n'est configurée ; ce n'est pas une limitation intrinsèque de ce type de fichier.",
+        "b": "Aucun mécanisme automatique de ce type n'existe par défaut ; un fichier de log continue de grossir tant que l'application continue d'y écrire, sauf configuration explicite de rotation.",
+        "c": "Le système d'exploitation ne gère pas automatiquement le contenu d'un fichier de log applicatif ; c'est à l'application (ou à un outil de rotation dédié) de gérer explicitement ce mécanisme, sinon rien ne limite sa croissance."
+      },
+      "memory_tip": "50 Mo/jour × 100 jours = 5000 Mo (≈5 Go) : sans rotation, un fichier de log peut saturer entièrement l'espace disque disponible.",
+      "concept_tested": "calcul_saturation_disque_sans_rotation"
+    },
+    {
+      "id_temp": "monitoring-intro-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette configuration pose un problème une fois déployée en production à ce volume de trafic. Lequel ?",
+      "code_snippet": "1: const logger = require('pino')({ level: 'debug' });\n2: \n3: // Cette configuration est utilisée telle quelle en production,\n4: // où l'application traite plusieurs milliers de requêtes par minute.\n5: \n6: app.get('/produits', (req, res) => {\n7:   logger.debug('Requête reçue avec les paramètres : ' + JSON.stringify(req.query));\n8:   res.json(produits);\n9: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 1 : le niveau de log est configuré sur 'debug', le niveau le plus verbeux, en production ; à plusieurs milliers de requêtes par minute, cela génère un volume de logs considérable, rendant les messages réellement importants difficiles à repérer et pouvant impacter la performance ou l'espace de stockage disponible.", "is_correct": true },
+        { "id": "b", "text": "Ligne 7 : JSON.stringify() ne peut techniquement pas être utilisé à l'intérieur d'un appel à logger.debug().", "is_correct": false },
+        { "id": "c", "text": "Ligne 8 : res.json(produits) ne peut techniquement pas suivre un appel à logger.debug() dans la même route.", "is_correct": false },
+        { "id": "d", "text": "Ligne 6 : une route nommée '/produits' ne peut techniquement pas utiliser la méthode GET.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le niveau 'debug' est le plus verbeux des niveaux de log courants, généralement réservé au développement local. Utilisé en production à un volume de plusieurs milliers de requêtes par minute, il génère un volume de logs considérable, rendant plus difficile de repérer les messages réellement importants (avertissements, erreurs) noyés dans ce flux, tout en pouvant impacter la performance de l'application et l'espace de stockage disponible pour les logs. Un niveau plus adapté à la production (comme 'info' ou 'warn') serait généralement préférable.",
+      "wrong_answer_explanations": {
+        "b": "JSON.stringify() est parfaitement utilisable à l'intérieur d'un appel à logger.debug() pour inclure des données structurées dans un message de log textuel.",
+        "c": "res.json(produits) peut parfaitement suivre un appel à logger.debug() dans une même route ; ce sont deux instructions indépendantes exécutées l'une après l'autre.",
+        "d": "Une route utilisant la méthode GET peut parfaitement être nommée '/produits' ; il n'existe aucune restriction technique de ce type."
+      },
+      "memory_tip": "Le niveau 'debug' en production, à fort volume de trafic, noie les messages importants et peut impacter la performance ou le stockage.",
+      "concept_tested": "risque_niveau_debug_en_production"
+    },
+    {
+      "id_temp": "monitoring-intro-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Rotation des logs", "right": "Mécanisme archivant ou supprimant automatiquement les anciens fichiers de log pour éviter de saturer l'espace disque" },
+        { "left": "Endpoint de santé (health check)", "right": "Route dédiée permettant de vérifier rapidement et automatiquement le bon fonctionnement d'une application" },
+        { "left": "Seuil d'alerte", "right": "Valeur au-delà de laquelle une métrique est considérée comme anormale, déclenchant une notification" },
+        { "left": "Uptime", "right": "Proportion du temps durant laquelle un service est resté disponible et fonctionnel" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent des aspects pratiques du monitoring et de la journalisation : la rotation des logs maîtrise l'espace disque, un endpoint de santé vérifie automatiquement le bon fonctionnement, un seuil d'alerte détermine quand notifier une équipe, et l'uptime mesure la disponibilité globale d'un service.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Rotation maîtrise l'espace disque, health check vérifie le fonctionnement, seuil déclenche l'alerte, uptime mesure la disponibilité.",
+      "concept_tested": "concepts_pratiques_monitoring"
+    },
+    {
+      "id_temp": "monitoring-intro-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la mise en place d'un monitoring et d'une journalisation (logs) devient-elle particulièrement importante à mesure qu'une application grandit et gère davantage de trafic ou de serveurs ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une application recevant plus de trafic cesse automatiquement de produire des erreurs, rendant le monitoring superflu au-delà d'un certain volume.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'il devient impossible de surveiller manuellement chaque serveur ou chaque requête individuellement à mesure que leur nombre augmente ; un monitoring et une journalisation centralisés permettent de détecter et diagnostiquer les problèmes à cette échelle, bien plus efficacement qu'une observation manuelle au cas par cas.", "is_correct": true },
+        { "id": "c", "text": "Parce que le monitoring devient obligatoire uniquement à partir d'un nombre précis et universel de serveurs, fixé à l'avance quelle que soit l'application.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une application plus grande n'a techniquement plus besoin de journalisation, uniquement de métriques.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "À mesure que le nombre de serveurs et le volume de trafic augmentent, il devient concrètement impossible de surveiller manuellement chaque instance ou chaque requête individuellement. Un monitoring et une journalisation centralisés (regroupant les données de toutes les instances en un seul endroit consultable) deviennent alors indispensables pour détecter et diagnostiquer efficacement les problèmes à cette échelle.",
+      "wrong_answer_explanations": {
+        "a": "Le volume de trafic n'a aucun effet réducteur sur la probabilité d'erreurs ; au contraire, plus de trafic signifie généralement davantage d'occasions de rencontrer des cas limites ou des problèmes de charge.",
+        "c": "Il n'existe pas de seuil universel et fixe de nombre de serveurs à partir duquel le monitoring deviendrait 'obligatoire' ; son utilité croît progressivement avec l'échelle et la complexité du système.",
+        "d": "Les logs et les métriques répondent à des besoins complémentaires (comprendre un événement précis vs observer une tendance globale) ; une application plus grande a généralement besoin des deux, pas de l'un au détriment de l'autre."
+      },
+      "memory_tip": "Plus il y a de serveurs et de trafic, plus la surveillance manuelle devient impossible : le monitoring centralisé devient indispensable à cette échelle.",
+      "concept_tested": "importance_monitoring_a_l_echelle"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Log",
+      "short_definition": "Enregistrement horodaté d'un événement précis survenu au cours de l'exécution d'une application.",
+      "concrete_example": "Un log indiquant '2026-01-15 10:32:04 - Utilisateur 42 connecté'."
+    },
+    {
+      "term": "Métrique",
+      "short_definition": "Valeur numérique mesurée dans le temps, reflétant l'état ou la performance d'un système.",
+      "concrete_example": "L'utilisation CPU du serveur, mesurée chaque minute et affichée sur un graphique."
+    },
+    {
+      "term": "Alerte",
+      "short_definition": "Notification automatique déclenchée lorsqu'une métrique ou un événement dépasse un seuil défini.",
+      "concrete_example": "Une alerte envoyée par email lorsque l'utilisation du disque dépasse 90 %."
+    },
+    {
+      "term": "Endpoint de santé (health check)",
+      "short_definition": "Route dédiée permettant de vérifier rapidement et automatiquement le bon fonctionnement d'une application.",
+      "concrete_example": "GET /health répond { \"statut\": \"ok\" } tant que l'application fonctionne normalement."
+    }
+  ]
+}

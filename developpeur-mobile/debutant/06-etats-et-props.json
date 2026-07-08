@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "debutant",
+  "module": "États et props",
+  "lesson": {
+    "title": "Gérer une donnée interne avec useState",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "useState(0) retourne un tableau de deux éléments : la valeur actuelle de l'état (ici initialisée à 0) et une fonction permettant de la mettre à jour. Appeler cette fonction de mise à jour déclenche un nouveau rendu du composant."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "L'état est une donnée interne, gérée et modifiable par le composant lui-même, tandis que les props sont des données externes transmises par le composant parent, en lecture seule pour le composant qui les reçoit."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "La forme fonctionnelle de mise à jour, comme setCount(prev => prev + 1), reçoit la valeur la plus à jour de l'état au moment de son application réelle par React, contrairement à setCount(count + 1), qui utilise la valeur capturée au moment de la définition de la fonction gestionnaire."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Pour qu'un changement d'état portant sur un tableau ou un objet soit détecté par React, il faut créer une nouvelle référence (comme [...tableau, nouvelValement] ou {...objet, cle: valeur}), plutôt que de muter directement la donnée existante."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "L'état ressemble à un tableau blanc que le composant peut effacer et réécrire lui-même à volonté, tandis que les props ressemblent à une note transmise par quelqu'un d'autre : on peut la lire, mais pas la modifier soi-même."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "state-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que retourne l'appel du hook useState(0) en React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un tableau contenant exactement deux éléments : la valeur actuelle de l'état (initialisée ici à 0) et une fonction permettant de mettre à jour cette valeur.", "is_correct": true },
+        { "id": "b", "text": "Un unique objet contenant une propriété 'value' et une propriété 'onChange', similaire à un champ de formulaire HTML classique.", "is_correct": false },
+        { "id": "c", "text": "Une chaîne de caractères représentant le nom de la variable d'état, utilisée ensuite pour la retrouver dans un registre global de l'application.", "is_correct": false },
+        { "id": "d", "text": "Une promesse (Promise) devant être résolue avant que la valeur initiale de l'état ne soit réellement disponible dans le composant.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "useState(0) retourne un tableau de deux éléments : la valeur actuelle de l'état (initialisée ici à 0) et une fonction permettant de la mettre à jour. On récupère généralement ces deux éléments par déstructuration, comme const [count, setCount] = useState(0).",
+      "wrong_answer_explanations": {
+        "b": "useState ne retourne pas un objet avec 'value' et 'onChange' ; c'est un tableau de deux éléments distincts, la valeur et sa fonction de mise à jour.",
+        "c": "useState ne retourne aucune chaîne de caractères représentant un nom de variable ; le nom donné à la variable d'état est simplement choisi par le développeur lors de la déstructuration.",
+        "d": "useState ne retourne jamais de Promise ; la valeur initiale de l'état est disponible immédiatement et de façon synchrone dès le premier rendu du composant."
+      },
+      "memory_tip": "useState(valeurInitiale) retourne [valeurActuelle, fonctionDeMiseAJour].",
+      "concept_tested": "definition_usestate"
+    },
+    {
+      "id_temp": "state-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Appeler la fonction de mise à jour retournée par useState (par exemple setCount) déclenche un nouveau rendu du composant, permettant à l'interface d'afficher la nouvelle valeur de l'état.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : appeler la fonction de mise à jour retournée par useState déclenche un nouveau rendu du composant, permettant à l'interface de refléter la nouvelle valeur de l'état à l'écran.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément le mécanisme qui permet à une interface React Native de se mettre à jour dynamiquement lorsque son état change."
+      },
+      "memory_tip": "Appeler la fonction de mise à jour d'un état déclenche automatiquement un nouveau rendu du composant.",
+      "concept_tested": "declenchement_rendu_setter"
+    },
+    {
+      "id_temp": "state-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom du hook permettant de créer un état local.",
+      "code_snippet": "const [count, setCount] = ___(0);",
+      "choices": [
+        { "id": "a", "text": "useEffect", "is_correct": false },
+        { "id": "b", "text": "useState", "is_correct": true },
+        { "id": "c", "text": "useRef", "is_correct": false },
+        { "id": "d", "text": "useContext", "is_correct": false }
+      ],
+      "correct_answer_explanation": "useState(0) crée un état local initialisé à 0, retournant sa valeur actuelle (count) et une fonction de mise à jour (setCount).",
+      "wrong_answer_explanations": {
+        "a": "useEffect sert à exécuter des effets de bord (comme un appel réseau) en réaction à certains changements, pas à créer un état local.",
+        "c": "useRef sert à conserver une référence mutable ne déclenchant pas de nouveau rendu lorsqu'elle change, contrairement à useState.",
+        "d": "useContext sert à consommer une valeur partagée via un contexte React, pas à créer un état local propre au composant."
+      },
+      "memory_tip": "useState est le hook de base pour créer un état local dans un composant fonctionnel.",
+      "concept_tested": "identification_hook_usestate"
+    },
+    {
+      "id_temp": "state-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "En partant de count = 0, quelle valeur sera affichée après un seul appui sur le bouton '+3' ?",
+      "code_snippet": "function Compteur() {\n  const [count, setCount] = useState(0);\n\n  function ajouterTrois() {\n    setCount(count + 1);\n    setCount(count + 1);\n    setCount(count + 1);\n  }\n\n  return (\n    <View>\n      <Text>{count}</Text>\n      <TouchableOpacity onPress={ajouterTrois}>\n        <Text>+3</Text>\n      </TouchableOpacity>\n    </View>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "3, chacun des trois appels à setCount(count + 1) s'appliquant successivement à la valeur mise à jour par l'appel précédent au sein de la même fonction.", "is_correct": false },
+        { "id": "b", "text": "0, les trois appels à setCount se neutralisant mutuellement car ils utilisent exactement la même valeur.", "is_correct": false },
+        { "id": "c", "text": "1, car les trois appels utilisent tous la même valeur de 'count' capturée au moment de l'exécution de la fonction (0), chacun demandant donc à React de définir l'état à 0 + 1 = 1, sans tenir compte des appels précédents au sein de ce même cycle de rendu ; pour additionner correctement, il faudrait utiliser la forme fonctionnelle setCount(prev => prev + 1).", "is_correct": true },
+        { "id": "d", "text": "Une erreur de rendu se produira, une fonction gestionnaire d'événement ne pouvant techniquement pas appeler setCount plus d'une seule fois.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les trois appels à setCount(count + 1) utilisent tous la même valeur de 'count' capturée au moment de l'exécution de la fonction (0). Chacun demande donc à React de définir l'état à 0 + 1 = 1, sans tenir compte des appels précédents au sein de ce même cycle. Le résultat final est donc 1, et non 3.",
+      "wrong_answer_explanations": {
+        "a": "C'est une erreur fréquente : les trois appels ne s'enchaînent pas sur la valeur mise à jour, car ils capturent tous la même valeur initiale de 'count' au moment de la définition de la fonction.",
+        "b": "Les appels ne se neutralisent pas non plus ; chacun demande simplement le même calcul (0 + 1 = 1), le dernier appel déterminant la valeur finale, soit 1.",
+        "d": "Une fonction gestionnaire d'événement peut parfaitement appeler plusieurs fois la même fonction de mise à jour d'état ; ce n'est pas une source d'erreur."
+      },
+      "memory_tip": "Plusieurs setCount(count + 1) successifs dans une même fonction utilisent tous la même valeur capturée, sans s'accumuler.",
+      "concept_tested": "piege_capture_valeur_etat"
+    },
+    {
+      "id_temp": "state-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept lié à la gestion d'état à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "useState", "right": "Hook retournant un tableau [valeur actuelle, fonction de mise à jour] pour gérer un état local" },
+        { "left": "État (state)", "right": "Donnée interne à un composant, pouvant changer au fil du temps et déclenchant un nouveau rendu lorsqu'elle est modifiée" },
+        { "left": "Props", "right": "Données transmises à un composant depuis son parent, en lecture seule pour le composant qui les reçoit" },
+        { "left": "Fonction de mise à jour (setter)", "right": "Fonction retournée par useState, permettant de modifier la valeur de l'état et de déclencher un nouveau rendu" }
+      ],
+      "correct_answer_explanation": "Ces concepts distinguent clairement les données internes gérées par le composant (état, via useState et sa fonction de mise à jour) des données externes reçues du parent (props).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "useState gère l'état, une donnée interne modifiable par le composant ; les props restent externes et en lecture seule.",
+      "concept_tested": "concepts_gestion_etat"
+    },
+    {
+      "id_temp": "state-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence fondamentale entre l'état (state) d'un composant et ses props ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'état et les props sont strictement identiques ; ce sont simplement deux noms différents désignant exactement le même mécanisme.", "is_correct": false },
+        { "id": "b", "text": "Les props peuvent changer au fil du temps depuis l'intérieur du composant qui les reçoit, tandis que l'état ne peut jamais être modifié une fois le composant affiché.", "is_correct": false },
+        { "id": "c", "text": "L'état ne peut contenir que des valeurs numériques, tandis que les props peuvent contenir n'importe quel type de valeur JavaScript.", "is_correct": false },
+        { "id": "d", "text": "L'état est une donnée interne, gérée et modifiable par le composant lui-même (via sa propre fonction de mise à jour, comme setCount), tandis que les props sont des données externes, transmises par le composant parent et en lecture seule pour le composant qui les reçoit, ne pouvant être modifiées que par ce parent.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'état est une donnée interne, gérée et modifiable par le composant lui-même via sa propre fonction de mise à jour. Les props sont des données externes, transmises par le composant parent et en lecture seule pour le composant qui les reçoit ; seul le parent peut les faire changer, en transmettant de nouvelles props.",
+      "wrong_answer_explanations": {
+        "a": "État et props sont deux mécanismes bien distincts : l'un est interne et modifiable par le composant, l'autre est externe et en lecture seule pour lui.",
+        "b": "C'est l'inverse : c'est l'état qui peut être modifié depuis l'intérieur du composant via sa fonction de mise à jour ; les props, elles, sont en lecture seule pour le composant qui les reçoit.",
+        "c": "L'état peut contenir n'importe quel type de valeur JavaScript (nombre, chaîne, objet, tableau...), tout comme les props ; ce n'est pas une distinction limitée aux seules valeurs numériques."
+      },
+      "memory_tip": "État = interne et modifiable par le composant lui-même. Props = externe et en lecture seule pour le composant qui les reçoit.",
+      "concept_tested": "distinction_etat_props"
+    },
+    {
+      "id_temp": "state-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Après un appui sur 'Ajouter', 'Œufs' est bien ajouté au tableau en mémoire, mais l'interface ne se met jamais à jour pour l'afficher. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function ListeCourses() {\n2:   const [articles, setArticles] = useState(['Pain', 'Lait']);\n3: \n4:   function ajouterArticle() {\n5:     articles.push('Œufs');\n6:     setArticles(articles);\n7:   }\n8: \n9:   return (\n10:     <View>\n11:       {articles.map((a, i) => <Text key={i}>{a}</Text>)}\n12:       <TouchableOpacity onPress={ajouterArticle}><Text>Ajouter</Text></TouchableOpacity>\n13:     </View>\n14:   );\n15: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 5-6 : le tableau 'articles' est modifié directement (mutation via push), puis la même référence de tableau (désormais modifiée) est transmise à setArticles ; React compare généralement la référence de l'état pour détecter un changement, or cette référence reste identique à celle d'avant, ce qui peut empêcher React de déclencher un nouveau rendu.", "is_correct": true },
+        { "id": "b", "text": "Ligne 11 : la méthode map ne peut techniquement jamais être utilisée pour afficher le contenu d'un tableau stocké dans un état géré par useState.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : useState ne peut techniquement pas accepter un tableau comme valeur initiale, uniquement des valeurs primitives comme un nombre ou une chaîne de caractères.", "is_correct": false },
+        { "id": "d", "text": "Ligne 6 : la fonction de mise à jour setArticles ne peut techniquement être appelée qu'une seule fois par composant durant tout son cycle de vie.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le tableau 'articles' est modifié directement via push (une mutation), puis cette même référence de tableau, désormais modifiée, est transmise à setArticles. React compare généralement la référence de l'état pour détecter un changement ; or cette référence reste identique à celle d'avant l'appel, ce qui peut empêcher React de déclencher un nouveau rendu. Il faudrait créer un nouveau tableau, par exemple via setArticles([...articles, 'Œufs']).",
+      "wrong_answer_explanations": {
+        "b": "La méthode map est justement la méthode standard et couramment utilisée pour afficher le contenu d'un tableau stocké dans un état ; ce n'est pas la cause du problème.",
+        "c": "useState accepte parfaitement un tableau comme valeur initiale, au même titre que n'importe quel type de valeur JavaScript ; ce n'est pas une limitation technique.",
+        "d": "Une fonction de mise à jour d'état peut parfaitement être appelée plusieurs fois durant le cycle de vie d'un composant ; ce n'est absolument pas limité à un seul appel."
+      },
+      "memory_tip": "Muter directement un tableau ou objet d'état (push, modification de propriété) peut empêcher React de détecter le changement ; créer une nouvelle référence à la place.",
+      "concept_tested": "erreur_mutation_directe_etat"
+    },
+    {
+      "id_temp": "state-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'utilisation d'un état local via useState.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Appeler la fonction de mise à jour dans un gestionnaire d'événement pour modifier l'état et déclencher un nouveau rendu" },
+        { "id": "b", "text": "Importer useState depuis react" },
+        { "id": "c", "text": "Utiliser la valeur actuelle de l'état dans le JSX du composant" },
+        { "id": "d", "text": "Appeler useState avec une valeur initiale, en récupérant la valeur actuelle et la fonction de mise à jour" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On importe d'abord useState, puis on l'appelle avec une valeur initiale pour récupérer la valeur actuelle et la fonction de mise à jour. On utilise ensuite cette valeur dans le JSX du composant, avant d'appeler la fonction de mise à jour dans un gestionnaire d'événement pour modifier l'état et déclencher un nouveau rendu.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Importer useState → l'appeler avec une valeur initiale → utiliser la valeur dans le JSX → appeler le setter pour la modifier.",
+      "concept_tested": "ordre_utilisation_usestate"
+    },
+    {
+      "id_temp": "state-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : L'état géré par useState est local à une instance précise d'un composant ; si un même composant est utilisé à plusieurs endroits de l'application, chaque instance possède son propre état indépendant, sans partage automatique entre elles.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : chaque instance d'un composant possède son propre état indépendant, géré séparément par useState, sans partage automatique entre différentes instances du même composant.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est une caractéristique fondamentale de useState, chaque instance de composant maintenant son propre état local, complètement indépendant des autres instances."
+      },
+      "memory_tip": "Chaque instance d'un composant a son propre état local indépendant, même si plusieurs instances du même composant coexistent.",
+      "concept_tested": "etat_local_par_instance"
+    },
+    {
+      "id_temp": "state-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le terme désignant une donnée interne à un composant, gérée via useState.",
+      "code_snippet": "En React, on appelle ___ une donnée interne à un composant, gérée via useState, qui peut changer au fil du temps et déclenche un nouveau rendu lorsqu'elle est modifiée.",
+      "choices": [
+        { "id": "a", "text": "prop", "is_correct": false },
+        { "id": "b", "text": "état", "is_correct": true },
+        { "id": "c", "text": "contexte", "is_correct": false },
+        { "id": "d", "text": "référence", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'état (state) est une donnée interne à un composant, gérée via useState, qui peut changer au fil du temps et déclenche un nouveau rendu lorsqu'elle est modifiée.",
+      "wrong_answer_explanations": {
+        "a": "Une prop est au contraire une donnée externe, transmise par le composant parent, pas une donnée interne gérée par le composant lui-même.",
+        "c": "Un contexte (via useContext) permet de partager une valeur entre plusieurs composants sans passer par les props à chaque niveau, un mécanisme différent de l'état local géré par useState.",
+        "d": "Une référence (via useRef) est une valeur mutable ne déclenchant pas de nouveau rendu lorsqu'elle change, contrairement à l'état géré par useState."
+      },
+      "memory_tip": "L'état (state) est une donnée interne modifiable par le composant, qui déclenche un nouveau rendu lorsqu'elle change.",
+      "concept_tested": "definition_terme_etat"
+    },
+    {
+      "id_temp": "state-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi la forme fonctionnelle de mise à jour d'un état, comme setCount(prev => prev + 1), est-elle recommandée par rapport à setCount(count + 1) lorsque plusieurs mises à jour successives d'un même état doivent s'accumuler correctement au sein d'une même fonction ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que setCount(count + 1) provoque systématiquement une erreur bloquante, contrairement à la forme fonctionnelle, qui serait la seule syntaxe valide reconnue par React.", "is_correct": false },
+        { "id": "b", "text": "Parce que la forme fonctionnelle est strictement plus rapide à exécuter, sans aucun rapport avec la valeur réellement utilisée pour le calcul de mise à jour.", "is_correct": false },
+        { "id": "c", "text": "Parce que la forme fonctionnelle reçoit en argument la valeur la plus à jour de l'état au moment où la mise à jour est réellement appliquée par React, plutôt que la valeur de 'count' capturée au moment de la définition de la fonction gestionnaire ; cela évite que plusieurs mises à jour successives basées sur une même valeur capturée ne s'annulent ou ne se substituent les unes aux autres au lieu de s'accumuler correctement.", "is_correct": true },
+        { "id": "d", "text": "Parce que la forme fonctionnelle permet de modifier directement une prop reçue du composant parent, ce que la forme classique ne permettrait techniquement jamais de faire.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La forme fonctionnelle reçoit en argument la valeur la plus à jour de l'état au moment où la mise à jour est réellement appliquée par React, plutôt que la valeur capturée au moment de la définition de la fonction gestionnaire. Cela évite que plusieurs mises à jour successives basées sur une même valeur capturée ne se substituent les unes aux autres au lieu de s'accumuler correctement, comme démontré dans ce module.",
+      "wrong_answer_explanations": {
+        "a": "setCount(count + 1) est une syntaxe parfaitement valide, ne provoquant aucune erreur bloquante ; son seul inconvénient est de pouvoir se baser sur une valeur capturée obsolète en cas d'appels multiples successifs.",
+        "b": "La différence entre les deux formes ne porte pas sur la rapidité d'exécution, mais sur la valeur réellement utilisée pour le calcul lorsqu'elle est appliquée par React.",
+        "d": "La forme fonctionnelle de mise à jour d'un état ne concerne que l'état du composant lui-même, jamais les props reçues d'un parent, qui restent toujours en lecture seule quelle que soit la forme utilisée."
+      },
+      "memory_tip": "La forme fonctionnelle setCount(prev => prev + 1) garantit une accumulation correcte lors de mises à jour successives d'un même état.",
+      "concept_tested": "avantage_forme_fonctionnelle_setstate"
+    },
+    {
+      "id_temp": "state-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "En partant de count = 0, quelle valeur sera affichée après un seul appui sur le bouton '+3', cette fois avec la forme fonctionnelle de mise à jour ?",
+      "code_snippet": "function Compteur() {\n  const [count, setCount] = useState(0);\n\n  function ajouterTrois() {\n    setCount(prev => prev + 1);\n    setCount(prev => prev + 1);\n    setCount(prev => prev + 1);\n  }\n\n  return (\n    <View>\n      <Text>{count}</Text>\n      <TouchableOpacity onPress={ajouterTrois}>\n        <Text>+3</Text>\n      </TouchableOpacity>\n    </View>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "1, la forme fonctionnelle produisant exactement le même résultat que trois appels utilisant directement 'count + 1'.", "is_correct": false },
+        { "id": "b", "text": "0, la forme fonctionnelle empêchant toute accumulation réelle de la valeur de l'état.", "is_correct": false },
+        { "id": "c", "text": "Une valeur indéterminée, la forme fonctionnelle rendant le résultat final aléatoire selon l'ordre d'exécution des trois appels.", "is_correct": false },
+        { "id": "d", "text": "3, car chaque appel utilisant la forme fonctionnelle (prev => prev + 1) reçoit la valeur la plus à jour de l'état au moment de son application par React, permettant aux trois mises à jour successives de s'accumuler correctement : 0 devient 1, puis 2, puis 3.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Chaque appel utilisant la forme fonctionnelle reçoit la valeur la plus à jour de l'état au moment de son application par React, permettant aux trois mises à jour successives de s'accumuler correctement : 0 devient 1, puis 2, puis 3. Le résultat final affiché est donc 3, contrairement à la forme classique qui donnait 1.",
+      "wrong_answer_explanations": {
+        "a": "C'est justement l'inverse de l'intérêt de la forme fonctionnelle : elle permet une accumulation correcte (3), contrairement à la forme classique qui donnait 1 dans le même scénario.",
+        "b": "La forme fonctionnelle permet au contraire une accumulation correcte de la valeur, chaque appel se basant sur le résultat réel du précédent.",
+        "c": "Le résultat de la forme fonctionnelle est parfaitement déterministe : les trois mises à jour s'appliquent dans l'ordre où elles ont été appelées, donnant systématiquement 3 dans ce scénario."
+      },
+      "memory_tip": "Avec la forme fonctionnelle, plusieurs mises à jour successives s'accumulent correctement, contrairement à la forme classique basée sur une valeur capturée.",
+      "concept_tested": "accumulation_correcte_forme_fonctionnelle"
+    },
+    {
+      "id_temp": "state-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Après un appui sur 'Vieillir', l'âge affiché à l'écran ne change jamais, bien que la valeur en mémoire soit techniquement modifiée. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function Profil() {\n2:   const [utilisateur, setUtilisateur] = useState({ nom: 'Alex', age: 25 });\n3: \n4:   function vieillir() {\n5:     utilisateur.age = utilisateur.age + 1;\n6:     setUtilisateur(utilisateur);\n7:   }\n8: \n9:   return (\n10:     <View>\n11:       <Text>{utilisateur.nom} a {utilisateur.age} ans</Text>\n12:       <TouchableOpacity onPress={vieillir}><Text>Vieillir</Text></TouchableOpacity>\n13:     </View>\n14:   );\n15: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 5-6 : l'objet 'utilisateur' est modifié directement (mutation de sa propriété age), puis cette même référence d'objet (désormais modifiée) est transmise à setUtilisateur ; pour que React détecte fiablement un changement d'état et déclenche un nouveau rendu, il est préférable de créer un nouvel objet, par exemple via setUtilisateur({ ...utilisateur, age: utilisateur.age + 1 }).", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : useState ne peut techniquement pas accepter un objet comme valeur initiale, uniquement des valeurs primitives comme un nombre ou une chaîne de caractères.", "is_correct": false },
+        { "id": "c", "text": "Ligne 11 : il est techniquement impossible d'afficher deux propriétés différentes d'un même objet d'état (nom et age) au sein d'un même composant Text.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : une fonction nommée 'vieillir' ne peut techniquement pas être utilisée comme gestionnaire d'événement onPress, seuls des noms en anglais étant acceptés par React Native.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'objet 'utilisateur' est modifié directement (mutation de sa propriété age), puis cette même référence d'objet, désormais modifiée, est transmise à setUtilisateur. Pour que React détecte fiablement un changement d'état et déclenche un nouveau rendu, il est préférable de créer un nouvel objet, par exemple via setUtilisateur({ ...utilisateur, age: utilisateur.age + 1 }).",
+      "wrong_answer_explanations": {
+        "b": "useState accepte parfaitement un objet comme valeur initiale, au même titre que n'importe quel type de valeur JavaScript ; ce n'est pas une limitation technique.",
+        "c": "Un composant Text peut parfaitement afficher plusieurs propriétés d'un même objet d'état combinées dans une même expression ; ce n'est pas une restriction technique.",
+        "d": "Une fonction gestionnaire d'événement peut porter n'importe quel nom valide en JavaScript, y compris en français comme 'vieillir' ; ce n'est pas un nom réservé par React Native."
+      },
+      "memory_tip": "Muter directement une propriété d'un objet d'état, puis retransmettre la même référence, peut empêcher React de détecter le changement.",
+      "concept_tested": "erreur_mutation_objet_etat"
+    },
+    {
+      "id_temp": "state-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque forme de mise à jour d'état à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "setCount(count + 1)", "right": "Forme classique de mise à jour, basée sur la valeur de l'état capturée au moment de la définition de la fonction gestionnaire" },
+        { "left": "setCount(prev => prev + 1)", "right": "Forme fonctionnelle de mise à jour, recevant la valeur la plus à jour de l'état au moment de son application réelle par React" },
+        { "left": "Mutation directe (ex: tableau.push(x))", "right": "Modification d'une donnée existante sans créer de nouvelle référence, pouvant empêcher React de détecter un changement d'état" },
+        { "left": "Mise à jour immuable (ex: {...obj, cle: valeur})", "right": "Création d'une nouvelle référence d'objet ou de tableau, permettant à React de détecter fiablement un changement d'état" }
+      ],
+      "correct_answer_explanation": "Ces quatre notions couvrent les bonnes pratiques de mise à jour d'état : privilégier la forme fonctionnelle pour les mises à jour successives, et toujours créer une nouvelle référence plutôt que de muter directement une donnée existante.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Forme fonctionnelle pour les mises à jour successives ; nouvelle référence (pas de mutation directe) pour objets et tableaux.",
+      "concept_tested": "bonnes_pratiques_mise_a_jour_etat"
+    },
+    {
+      "id_temp": "state-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il essentiel de bien distinguer état (state) et props, et de toujours mettre à jour un état via une nouvelle référence plutôt que par mutation directe, avant d'aborder des fonctionnalités plus avancées comme les listes dynamiques ou les formulaires ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'utiliser useState plus d'une seule fois au sein d'un même composant, quelle que soit la complexité de l'interface.", "is_correct": false },
+        { "id": "b", "text": "Parce que ces deux notions déterminent directement la fiabilité du rendu d'une interface React Native : confondre état et props peut conduire à tenter de modifier une donnée qui ne devrait pas l'être, et muter directement un état au lieu de le remplacer par une nouvelle référence peut empêcher React de détecter un changement, provoquant une interface qui semble 'figée' malgré des données réellement modifiées en mémoire, comme démontré dans ce module.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois cette distinction bien comprise, il devient inutile d'apprendre par la suite à gérer des listes dynamiques ou des formulaires, ces derniers ne reposant sur aucun état interne.", "is_correct": false },
+        { "id": "d", "text": "Parce que l'état et les props partagent techniquement la même fonction de mise à jour, rendant leur confusion sans aucune conséquence pratique sur le comportement de l'application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ces deux notions déterminent directement la fiabilité du rendu d'une interface React Native : confondre état et props peut conduire à tenter de modifier une donnée qui ne devrait pas l'être, et muter directement un état au lieu de le remplacer par une nouvelle référence peut empêcher React de détecter un changement, provoquant une interface qui semble 'figée' malgré des données réellement modifiées en mémoire, comme démontré dans ce module avec les exemples de tableau et d'objet mutés directement.",
+      "wrong_answer_explanations": {
+        "a": "Un composant peut parfaitement utiliser useState plusieurs fois, pour gérer plusieurs états indépendants ; ce n'est absolument pas limité à un seul appel par composant.",
+        "c": "Cette maîtrise de base est au contraire un prérequis essentiel pour aborder correctement des listes dynamiques ou des formulaires, qui reposent largement sur la gestion d'état.",
+        "d": "L'état et les props ne partagent aucune fonction de mise à jour commune : seul l'état possède une fonction de mise à jour propre au composant, les props n'en ayant aucune, étant modifiables uniquement par le parent."
+      },
+      "memory_tip": "Bien distinguer état et props, et éviter la mutation directe de l'état, évite des interfaces qui semblent figées malgré des données modifiées en mémoire.",
+      "concept_tested": "importance_distinction_etat_props_immutabilite"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "useState",
+      "short_definition": "Hook React retournant un tableau [valeur actuelle, fonction de mise à jour] pour gérer un état local dans un composant.",
+      "concrete_example": "const [count, setCount] = useState(0); crée un état numérique initialisé à 0."
+    },
+    {
+      "term": "État (state) vs Props",
+      "short_definition": "L'état est une donnée interne modifiable par le composant lui-même ; les props sont des données externes, en lecture seule, transmises par le parent.",
+      "concrete_example": "Un compteur gère son propre état (count), mais reçoit en prop un titre affiché, non modifiable par lui-même."
+    },
+    {
+      "term": "Mise à jour fonctionnelle",
+      "short_definition": "Forme de mise à jour d'état recevant la valeur la plus à jour au moment de son application réelle par React, plutôt qu'une valeur capturée.",
+      "concrete_example": "setCount(prev => prev + 1) garantit une accumulation correcte lors de plusieurs appels successifs."
+    },
+    {
+      "term": "Immutabilité (mise à jour d'état)",
+      "short_definition": "Pratique consistant à créer une nouvelle référence d'objet ou de tableau lors d'une mise à jour d'état, plutôt que de muter directement la donnée existante.",
+      "concrete_example": "setUtilisateur({ ...utilisateur, age: utilisateur.age + 1 }) plutôt que utilisateur.age += 1."
+    }
+  ]
+}

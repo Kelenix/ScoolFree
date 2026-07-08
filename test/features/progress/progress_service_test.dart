@@ -61,6 +61,40 @@ void main() {
     expect(s.quizzesCompleted, 1);
   });
 
+  test('snapshot : export puis import restaure toute la progression', () async {
+    // Progression source : deux quiz, dont un module terminé.
+    SharedPreferences.setMockInitialValues({});
+    final srcPrefs = await SharedPreferences.getInstance();
+    final src = ProgressService(srcPrefs);
+    src.recordQuiz(
+      xp: 20,
+      correct: 5,
+      total: 5,
+      seconds: 60,
+      goalMinutes: goal,
+      moduleId: 'm1',
+      moduleTitle: 'HTML',
+      now: t0,
+    );
+    final snapshot = src.exportSnapshot();
+
+    // Cible vierge (simule une réinstallation / nouvel appareil).
+    SharedPreferences.setMockInitialValues({});
+    final dstPrefs = await SharedPreferences.getInstance();
+    final dst = ProgressService(dstPrefs);
+    await dst.importSnapshot(snapshot);
+
+    final restored = dst.load(goalMinutes: goal, now: t0);
+    expect(restored.totalXp, 20);
+    expect(restored.quizzesCompleted, 1);
+    expect(restored.perfectQuizzes, 1);
+    expect(restored.completedModuleIds, {'m1'});
+    expect(restored.history.length, 1);
+    expect(restored.history.first.title, 'HTML');
+    // La série est préservée (dernière activité restaurée, pas de remise à 1).
+    expect(restored.streak, 1);
+  });
+
   test('révision : comptée mais pas comme module terminé', () async {
     final svc = await boot();
     final s = svc.recordQuiz(

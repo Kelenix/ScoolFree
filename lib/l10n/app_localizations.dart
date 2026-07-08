@@ -1478,6 +1478,108 @@ abstract class AppLocalizations {
   /// **'Modifier le nom'**
   String get settingsEditName;
 
+  /// No description provided for @commonOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir'**
+  String get commonOpen;
+
+  /// No description provided for @settingsSectionPublicProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil public'**
+  String get settingsSectionPublicProfile;
+
+  /// No description provided for @settingsPublicProfileToggle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendre mon profil public'**
+  String get settingsPublicProfileToggle;
+
+  /// No description provided for @settingsPublicProfileHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partageable via un code. Tu choisis ce qui est visible.'**
+  String get settingsPublicProfileHint;
+
+  /// No description provided for @settingsPublicShowParcours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher mes parcours'**
+  String get settingsPublicShowParcours;
+
+  /// No description provided for @settingsPublicShowBadges.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher mes badges'**
+  String get settingsPublicShowBadges;
+
+  /// No description provided for @settingsPublicShowRank.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher mon rang'**
+  String get settingsPublicShowRank;
+
+  /// No description provided for @settingsPublicShowStats.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher mes statistiques'**
+  String get settingsPublicShowStats;
+
+  /// No description provided for @settingsPublicCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon code profil'**
+  String get settingsPublicCode;
+
+  /// No description provided for @settingsPublicView.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir mon profil public'**
+  String get settingsPublicView;
+
+  /// No description provided for @settingsPublicOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir un profil'**
+  String get settingsPublicOpen;
+
+  /// No description provided for @settingsPublicOpenHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisis un code profil'**
+  String get settingsPublicOpenHint;
+
+  /// No description provided for @publicProfileTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil public'**
+  String get publicProfileTitle;
+
+  /// No description provided for @publicProfileNotAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce profil n\'est pas public ou n\'existe pas.'**
+  String get publicProfileNotAvailable;
+
+  /// No description provided for @publicProfileParcoursTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parcours'**
+  String get publicProfileParcoursTitle;
+
+  /// No description provided for @publicProfileModulesCompleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun module terminé} =1{1 module terminé} other{{count} modules terminés}}'**
+  String publicProfileModulesCompleted(int count);
+
+  /// No description provided for @publicProfileShareMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Découvre mon profil ScoolFree ! Ouvre l\'app, Paramètres → Ouvrir un profil, et saisis mon code : {code}'**
+  String publicProfileShareMessage(String code);
+
   /// No description provided for @legalPrivacyBody.
   ///
   /// In fr, this message translates to:

@@ -1,0 +1,462 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "avance",
+  "module": "Monitoring, logging et observabilité back-end",
+  "lesson": {
+    "title": "Comprendre ce qui se passe réellement en production",
+    "duration_estimate_minutes": 10,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "L'observabilité désigne la capacité à comprendre l'état interne d'un système à partir de ses sorties externes, généralement organisées autour de trois piliers complémentaires : les logs (événements discrets horodatés), les métriques (valeurs numériques agrégées dans le temps) et les traces (parcours complet d'une requête à travers plusieurs services)."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un log structuré (au format JSON par exemple) est bien plus facilement recherchable et filtrable qu'un simple texte libre, surtout une fois agrégé avec les logs de nombreuses autres instances dans un système de journalisation centralisé."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un endpoint de liveness indique si le processus doit continuer à tourner (sinon il est redémarré), tandis qu'un endpoint de readiness indique si l'application est prête à recevoir du trafic (par exemple si ses dépendances sont accessibles) : une instance peut être vivante sans être encore prête."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un identifiant de corrélation (request ID ou trace ID), propagé d'un service à l'autre à travers les appels réseau, permet de relier tous les logs et toutes les traces relatifs à une même requête initiale, même lorsqu'elle traverse plusieurs microservices."
+      },
+      {
+        "card_order": 5,
+        "type": "text",
+        "content": "La latence moyenne peut masquer une minorité significative de requêtes très lentes ; des percentiles comme p95 ou p99 révèlent mieux l'expérience réelle des utilisateurs les plus impactés. Il faut aussi veiller à ne jamais journaliser de données sensibles (mots de passe, numéros de carte bancaire) en clair."
+      },
+      {
+        "card_order": 6,
+        "type": "analogy",
+        "content": "Les métriques sont comme le tableau de bord d'une voiture (une jauge indique un problème de température), les traces sont comme le trajet GPS complet du véhicule (où exactement le problème est-il survenu), et les logs sont comme le journal détaillé du mécanicien décrivant précisément ce qui s'est passé à cet endroit."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "monitoring-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que désigne le terme 'observabilité' pour un système back-end ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "La capacité à comprendre l'état interne d'un système à partir de ses sorties externes (logs, métriques, traces), notamment pour diagnostiquer un problème sans avoir à modifier le code en production.", "is_correct": true },
+        { "id": "b", "text": "Un outil unique qui remplace complètement le besoin d'écrire des tests automatisés.", "is_correct": false },
+        { "id": "c", "text": "La capacité d'un système à fonctionner sans jamais avoir besoin d'être surveillé.", "is_correct": false },
+        { "id": "d", "text": "Un synonyme strict de 'monitoring', désignant exactement la même chose sans aucune nuance.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'observabilité désigne la capacité à comprendre ce qui se passe à l'intérieur d'un système uniquement à partir de ses sorties externes observables (logs, métriques, traces), permettant de diagnostiquer des problèmes, y compris inattendus, sans devoir instrumenter à nouveau le code après coup. C'est une notion plus large que le simple 'monitoring' de métriques connues à l'avance.",
+      "wrong_answer_explanations": {
+        "b": "L'observabilité ne remplace en rien les tests automatisés ; elle concerne la compréhension du comportement d'un système déjà en production, pas la vérification préalable de son bon fonctionnement.",
+        "c": "L'observabilité ne signifie pas l'absence de surveillance ; au contraire, elle vise justement à permettre une surveillance et un diagnostic efficaces.",
+        "d": "Le monitoring désigne généralement la surveillance de métriques ou d'indicateurs connus à l'avance via des tableaux de bord, alors que l'observabilité est une notion plus large englobant la capacité à répondre à de nouvelles questions imprévues sur le comportement du système."
+      },
+      "memory_tip": "Observabilité = comprendre l'intérieur d'un système à partir de ce qu'il expose à l'extérieur (logs, métriques, traces).",
+      "concept_tested": "definition_observabilite"
+    },
+    {
+      "id_temp": "monitoring-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Les trois piliers classiques de l'observabilité sont généralement présentés comme étant les logs, les métriques et les traces.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : les logs (événements discrets horodatés), les métriques (valeurs numériques agrégées dans le temps) et les traces (parcours d'une requête à travers plusieurs services) sont couramment présentés comme les trois piliers complémentaires de l'observabilité d'un système.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est bien la présentation classique et largement répandue des trois piliers de l'observabilité."
+      },
+      "memory_tip": "Logs, métriques, traces : trois angles complémentaires pour observer un système.",
+      "concept_tested": "trois_piliers_observabilite"
+    },
+    {
+      "id_temp": "monitoring-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète l'appel permettant d'enregistrer ce log structuré au niveau 'information' (ni un simple détail de débogage, ni une erreur).",
+      "code_snippet": "const logger = require('pino')();\n\nlogger.___({ userId: 42, action: 'connexion' }, 'Utilisateur connecté');",
+      "choices": [
+        { "id": "a", "text": "delete", "is_correct": false },
+        { "id": "b", "text": "info", "is_correct": true },
+        { "id": "c", "text": "render", "is_correct": false },
+        { "id": "d", "text": "fetch", "is_correct": false }
+      ],
+      "correct_answer_explanation": "logger.info(...) enregistre un log structuré au niveau 'information', adapté pour signaler un événement normal du fonctionnement de l'application (comme une connexion réussie), ni un détail de débogage (niveau debug), ni un problème (niveau warn ou error). Le premier argument (un objet) enrichit le log de données structurées consultables, le second (une chaîne) en donne une description lisible.",
+      "wrong_answer_explanations": {
+        "a": "'delete' n'est pas une méthode de journalisation d'un logger comme Pino ; ce n'est pas un niveau de log valide.",
+        "c": "'render' n'est pas non plus une méthode de journalisation ; ce terme est plutôt associé au rendu d'une vue, pas à un niveau de log.",
+        "d": "'fetch' n'est pas une méthode de journalisation ; c'est un terme associé aux requêtes réseau, pas à l'enregistrement de logs."
+      },
+      "memory_tip": "logger.info(objetStructure, message) journalise un événement normal avec des données structurées associées.",
+      "concept_tested": "logging_structure_niveau_info"
+    },
+    {
+      "id_temp": "monitoring-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Sachant que le niveau du logger est configuré sur 'warn', quels messages seront réellement affichés parmi ces quatre appels ?",
+      "code_snippet": "const logger = require('pino')({ level: 'warn' });\n\nlogger.debug('Détail interne');\nlogger.info('Utilisateur connecté');\nlogger.warn('Réponse lente détectée');\nlogger.error('Échec de connexion à la base de données');",
+      "choices": [
+        { "id": "a", "text": "Les quatre messages seront affichés, car un logger affiche toujours tous les niveaux par défaut, quel que soit le niveau configuré.", "is_correct": false },
+        { "id": "b", "text": "Seul le message 'Détail interne' sera affiché, car debug est le niveau par défaut de tout logger, quelle que soit sa configuration.", "is_correct": false },
+        { "id": "c", "text": "Seuls 'Réponse lente détectée' et 'Échec de connexion à la base de données' seront affichés, car un niveau configuré sur 'warn' filtre les niveaux inférieurs (debug, info) et n'affiche que warn et les niveaux plus sévères (comme error).", "is_correct": true },
+        { "id": "d", "text": "Aucun message ne sera affiché, car aucune sortie (comme un fichier ou la console) n'est explicitement configurée dans ce code.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un logger configuré avec 'level: warn' n'affiche que les logs de ce niveau ou d'un niveau plus sévère (warn, error, fatal selon la hiérarchie), filtrant silencieusement les niveaux inférieurs (debug, info). Seuls 'Réponse lente détectée' (warn) et 'Échec de connexion à la base de données' (error) seront donc réellement affichés.",
+      "wrong_answer_explanations": {
+        "a": "Le niveau configuré ('warn') filtre justement les niveaux inférieurs ; tous les messages ne sont donc pas affichés systématiquement.",
+        "b": "Le niveau configuré est 'warn', pas 'debug' ; le message de niveau debug est donc filtré et ne sera pas affiché ici.",
+        "d": "Pino affiche par défaut sur la sortie standard (stdout) sans configuration de sortie supplémentaire nécessaire ; l'absence de configuration explicite de fichier ne signifie pas l'absence totale d'affichage."
+      },
+      "memory_tip": "Un niveau de log configuré filtre tout ce qui est en dessous de lui dans la hiérarchie de sévérité.",
+      "concept_tested": "filtrage_par_niveau_de_log"
+    },
+    {
+      "id_temp": "monitoring-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque pilier ou concept de l'observabilité à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Logs", "right": "Enregistrements horodatés d'événements discrets survenus dans l'application, souvent avec un niveau de sévérité" },
+        { "left": "Métriques", "right": "Valeurs numériques agrégées dans le temps (compteurs, jauges, histogrammes) reflétant l'état ou la performance du système" },
+        { "left": "Trace distribuée", "right": "Suit le parcours complet d'une requête à travers plusieurs services, en reliant les étapes via un identifiant commun" },
+        { "left": "Alerte", "right": "Notification automatique déclenchée lorsqu'une métrique ou un événement dépasse un seuil défini" }
+      ],
+      "correct_answer_explanation": "Ces quatre concepts s'articulent en une stratégie d'observabilité complète : les métriques et les alertes signalent qu'un problème existe, les traces distribuées permettent de localiser où il se produit à travers les services, et les logs détaillés de l'étape concernée permettent d'en comprendre la cause exacte.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Métriques + alertes = détecter ; traces = localiser ; logs = comprendre la cause précise.",
+      "concept_tested": "concepts_piliers_observabilite"
+    },
+    {
+      "id_temp": "monitoring-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence entre un endpoint de 'liveness' (/health ou /live) et un endpoint de 'readiness' (/ready) dans une application back-end conteneurisée ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il n'existe aucune différence réelle ; ce sont simplement deux noms différents pour exactement le même contrôle.", "is_correct": false },
+        { "id": "b", "text": "Le endpoint de liveness vérifie uniquement la version du navigateur du client, contrairement à celui de readiness.", "is_correct": false },
+        { "id": "c", "text": "Le endpoint de readiness sert uniquement à mesurer le temps de réponse moyen de l'application, sans rapport avec sa disponibilité réelle.", "is_correct": false },
+        { "id": "d", "text": "Le endpoint de liveness indique si le processus de l'application est toujours en cours d'exécution et doit continuer à tourner (sinon il est redémarré), tandis que le endpoint de readiness indique si l'application est prête à recevoir du trafic (par exemple si ses dépendances comme la base de données sont bien accessibles) ; une instance peut être vivante mais pas encore prête.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un endpoint de liveness sert à détecter si le processus est bloqué ou planté et doit être redémarré. Un endpoint de readiness sert à décider si l'instance doit recevoir du trafic maintenant, ce qui peut dépendre de conditions temporaires (par exemple, la connexion à la base de données pas encore établie au démarrage). Une instance peut donc être considérée comme vivante (le processus tourne normalement) tout en n'étant pas encore prête à traiter des requêtes.",
+      "wrong_answer_explanations": {
+        "a": "Ces deux endpoints répondent à des questions distinctes (le processus doit-il continuer à tourner ? est-il prêt à recevoir du trafic ?), avec des conséquences différentes selon la réponse (redémarrage vs simple retrait temporaire du trafic).",
+        "b": "Ni l'un ni l'autre de ces endpoints ne concerne la version du navigateur du client ; ils portent sur l'état interne du serveur lui-même.",
+        "c": "Le endpoint de readiness porte sur la disponibilité réelle de l'application et de ses dépendances, pas sur une mesure de temps de réponse moyen."
+      },
+      "memory_tip": "Liveness = 'dois-je redémarrer ce processus ?' ; readiness = 'puis-je lui envoyer du trafic maintenant ?'.",
+      "concept_tested": "liveness_vs_readiness"
+    },
+    {
+      "id_temp": "monitoring-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code rend le diagnostic d'un problème en production extrêmement difficile. Quelle est la cause du problème ?",
+      "code_snippet": "1: async function traiterCommande(commande) {\n2:   try {\n3:     await validerCommande(commande);\n4:     await enregistrerCommande(commande);\n5:   } catch (erreur) {\n6:     return null;\n7:   }\n8: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 5-6 : le bloc catch capture silencieusement toute erreur sans jamais la journaliser (logger), rendant impossible de savoir qu'un échec s'est produit ou d'en comprendre la cause une fois en production.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : validerCommande() ne peut techniquement pas être appelée avec le mot-clé await.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : une fonction async ne peut techniquement pas contenir de bloc try/catch en JavaScript.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : enregistrerCommande() ne peut techniquement pas être appelée après validerCommande() dans le même bloc try.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le bloc catch capture n'importe quelle erreur survenant lors de la validation ou de l'enregistrement de la commande, mais se contente de retourner null sans jamais journaliser l'erreur elle-même (ni son message, ni sa pile d'appels). Une fois en production, un tel échec silencieux ('silent failure') ne laisse absolument aucune trace exploitable, rendant le diagnostic quasiment impossible : il faudrait au minimum journaliser l'erreur capturée avant de décider comment y répondre.",
+      "wrong_answer_explanations": {
+        "b": "await peut parfaitement être utilisé avec n'importe quelle fonction retournant une Promise, ce qui est le cas normal d'une fonction comme validerCommande() dans ce contexte asynchrone.",
+        "c": "Une fonction async peut tout à fait contenir un bloc try/catch ; c'est même la manière standard de gérer les erreurs dans du code asynchrone utilisant await.",
+        "d": "Rien n'empêche d'enchaîner plusieurs appels await à l'intérieur d'un même bloc try ; c'est une pratique courante et parfaitement valide."
+      },
+      "memory_tip": "Un catch qui ne journalise rien transforme une erreur réelle en échec totalement invisible pour quiconque diagnostique le problème ensuite.",
+      "concept_tested": "silent_failure_absence_journalisation_erreur"
+    },
+    {
+      "id_temp": "monitoring-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets dans l'ordre les étapes typiques du diagnostic d'un incident en production à l'aide des outils d'observabilité, depuis l'alerte jusqu'à la résolution.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un correctif est déployé puis les métriques sont surveillées pour confirmer la résolution" },
+        { "id": "b", "text": "Une alerte se déclenche car une métrique dépasse le seuil défini" },
+        { "id": "c", "text": "Les logs détaillés du service concerné sont consultés pour comprendre la cause exacte" },
+        { "id": "d", "text": "Les traces distribuées permettent d'identifier le service ou l'étape responsable de la latence ou de l'erreur" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "Le diagnostic débute typiquement par une alerte déclenchée sur une métrique dépassant son seuil. Les traces distribuées permettent ensuite de localiser précisément quel service ou quelle étape est en cause. Les logs détaillés de cette étape précise permettent de comprendre la cause exacte du problème. Un correctif est enfin déployé, et les métriques sont surveillées pour confirmer que l'incident est bien résolu.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Alerte (détecter) → traces (localiser) → logs (comprendre) → correctif (résoudre et confirmer).",
+      "concept_tested": "cycle_diagnostic_incident_observabilite"
+    },
+    {
+      "id_temp": "monitoring-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Il est recommandé de journaliser (logger) systématiquement les mots de passe en clair des utilisateurs dans les logs applicatifs, afin de faciliter le débogage des problèmes d'authentification.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux, et c'est même une pratique dangereuse à proscrire absolument : journaliser des mots de passe en clair (ou d'autres données sensibles comme des numéros de carte bancaire) expose ces informations dans des fichiers de logs souvent moins protégés et plus largement accessibles que la base de données elle-même, et peut constituer une violation grave des réglementations sur la protection des données. Le débogage des problèmes d'authentification doit s'appuyer sur d'autres informations (identifiant utilisateur, horodatage, code d'erreur), jamais sur le mot de passe lui-même.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : journaliser des mots de passe en clair est une pratique dangereuse à proscrire, pas une recommandation à suivre."
+      },
+      "memory_tip": "Jamais de mot de passe, ni aucune donnée sensible équivalente, en clair dans un log.",
+      "concept_tested": "securite_logs_donnees_sensibles"
+    },
+    {
+      "id_temp": "monitoring-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète ce middleware Express qui attribue un identifiant de corrélation à chaque requête, réutilisé ensuite dans tous les logs relatifs à cette requête.",
+      "code_snippet": "app.use((req, res, next) => {\n  req.___ = req.headers['x-request-id'] || genererIdentifiantUnique();\n  next();\n});",
+      "choices": [
+        { "id": "a", "text": "body", "is_correct": false },
+        { "id": "b", "text": "requestId", "is_correct": true },
+        { "id": "c", "text": "params", "is_correct": false },
+        { "id": "d", "text": "session", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Attribuer un identifiant de corrélation unique (ici stocké sur req.requestId) à chaque requête entrante, en réutilisant celui fourni par un service appelant (via l'en-tête x-request-id) ou en en générant un nouveau, permet ensuite d'inclure systématiquement cet identifiant dans tous les logs relatifs à cette requête précise, facilitant grandement la corrélation entre les logs de plusieurs services traversés par une même requête initiale.",
+      "wrong_answer_explanations": {
+        "a": "req.body contient le corps de la requête HTTP envoyé par le client ; ce n'est pas l'endroit approprié pour stocker un identifiant de corrélation généré par le serveur.",
+        "c": "req.params contient les paramètres d'URL de la route (comme un identifiant dans /commandes/:id) ; ce n'est pas destiné à stocker un identifiant de corrélation.",
+        "d": "req.session concerne la session utilisateur authentifiée, un concept distinct d'un identifiant de corrélation propre à une requête HTTP individuelle."
+      },
+      "memory_tip": "Un identifiant de corrélation propagé sur chaque requête relie tous les logs concernant cette requête, même à travers plusieurs services.",
+      "concept_tested": "identifiant_correlation_requete"
+    },
+    {
+      "id_temp": "monitoring-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi la latence moyenne (average) d'une API est-elle souvent considérée comme une métrique trompeuse, et pourquoi préfère-t-on suivre des percentiles comme p95 ou p99 ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que la moyenne est techniquement impossible à calculer pour des temps de réponse exprimés en millisecondes.", "is_correct": false },
+        { "id": "b", "text": "Parce que p95 et p99 sont toujours mathématiquement inférieurs à la valeur moyenne, quelle que soit la distribution réelle des données.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une moyenne peut masquer une minorité significative de requêtes très lentes (subies par une partie réelle des utilisateurs) en étant diluée par la majorité des requêtes rapides ; un percentile comme p95 indique la valeur sous laquelle se trouvent 95 % des requêtes, révélant mieux l'expérience des utilisateurs les plus impactés par la lenteur.", "is_correct": true },
+        { "id": "d", "text": "Parce que les outils de monitoring modernes ne permettent techniquement plus de calculer une simple moyenne.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une moyenne peut donner l'illusion que la performance globale est bonne, alors qu'une fraction non négligeable des requêtes (par exemple 5 % ou 1 %) peut subir une latence bien plus élevée, diluée statistiquement par la majorité des requêtes rapides. Les percentiles comme p95 ou p99 indiquent la valeur en dessous de laquelle se trouvent respectivement 95 % ou 99 % des requêtes, révélant mieux la 'queue' des requêtes les plus lentes et donc l'expérience réelle vécue par une partie significative des utilisateurs.",
+      "wrong_answer_explanations": {
+        "a": "Calculer une moyenne de temps de réponse en millisecondes est parfaitement possible et courant ; ce n'est pas une impossibilité technique.",
+        "b": "Selon la distribution réelle des données, p95 ou p99 peuvent être supérieurs, égaux, ou dans de rares cas proches de la moyenne ; il n'existe aucune règle mathématique garantissant qu'ils lui soient toujours inférieurs.",
+        "d": "Les outils de monitoring modernes permettent parfaitement de calculer une moyenne en plus des percentiles ; ce n'est pas une limitation technique de ces outils."
+      },
+      "memory_tip": "La moyenne dilue les cas extrêmes ; les percentiles (p95, p99) révèlent la 'queue' des requêtes les plus lentes.",
+      "concept_tested": "percentiles_vs_moyenne_latence"
+    },
+    {
+      "id_temp": "monitoring-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce taux d'échantillonnage de 1 %, que peut-on dire des traces disponibles pour analyser une erreur rare touchant environ 0,5 % des requêtes au total ?",
+      "code_snippet": "const tauxEchantillonnage = 0.01; // 1 % des requêtes sont tracées\n\nfunction doitTracer() {\n  return Math.random() < tauxEchantillonnage;\n}\n\n// Une erreur rare survient sur environ 0,5 % des requêtes au total,\n// indépendamment de la décision de doitTracer().",
+      "choices": [
+        { "id": "a", "text": "Toutes les occurrences de cette erreur seront systématiquement tracées, car doitTracer() détecte automatiquement les requêtes qui vont échouer.", "is_correct": false },
+        { "id": "b", "text": "Aucune trace ne sera jamais générée pour cette erreur, car le taux d'échantillonnage est inférieur au taux d'apparition de l'erreur.", "is_correct": false },
+        { "id": "c", "text": "L'échantillonnage garantit qu'exactement 1 trace sur 100 correspond toujours à une occurrence de cette erreur précise.", "is_correct": false },
+        { "id": "d", "text": "Seule une fraction des occurrences de cette erreur rare sera effectivement tracée (statistiquement environ 1 % d'entre elles, comme pour n'importe quelle requête), ce qui peut rendre plus difficile l'observation de cette erreur via les traces si son taux d'apparition réel est déjà faible ; des stratégies d'échantillonnage adaptées (par exemple tracer systématiquement les requêtes en erreur) sont parfois utilisées pour pallier cette limite.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "doitTracer() décide de tracer une requête de façon complètement indépendante du fait qu'elle produira ou non cette erreur rare (le tirage aléatoire ne connaît rien du résultat futur de la requête). Statistiquement, seule une fraction d'environ 1 % des occurrences de cette erreur sera donc effectivement tracée, comme pour n'importe quelle autre requête. Sur un faible volume d'occurrences réelles de cette erreur, cela peut rendre son observation via les traces difficile, d'où l'intérêt de stratégies d'échantillonnage plus intelligentes (comme tracer systématiquement les requêtes en erreur, indépendamment du taux d'échantillonnage global).",
+      "wrong_answer_explanations": {
+        "a": "doitTracer() se contente d'un tirage aléatoire indépendant du résultat réel de la requête ; elle ne peut pas 'détecter à l'avance' qu'une requête va échouer.",
+        "b": "Le taux d'échantillonnage détermine la probabilité de tracer une requête donnée, indépendamment de son taux d'apparition ; certaines occurrences de l'erreur seront statistiquement tracées, même si c'est une faible fraction d'entre elles.",
+        "c": "Le tirage aléatoire ne garantit aucune correspondance systématique et exacte de ce type entre les traces générées et les occurrences de cette erreur précise ; ce n'est qu'une moyenne statistique approximative sur un grand nombre de requêtes."
+      },
+      "memory_tip": "Un échantillonnage aléatoire s'applique de la même façon aux requêtes en erreur qu'aux autres : les erreurs rares risquent d'être sous-représentées dans les traces.",
+      "concept_tested": "echantillonnage_tracing_erreurs_rares"
+    },
+    {
+      "id_temp": "monitoring-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code présente un risque de conformité et de sécurité important lié à la journalisation. Quelle est la cause du problème ?",
+      "code_snippet": "1: app.post('/paiement', (req, res) => {\n2:   logger.info(`Nouvelle tentative de paiement : ${JSON.stringify(req.body)}`);\n3:   traiterPaiement(req.body);\n4:   res.json({ statut: 'ok' });\n5: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : req.body est journalisé intégralement sans aucun filtrage, ce qui peut inclure des données sensibles comme un numéro de carte bancaire complet, exposant ces informations dans les fichiers de logs, potentiellement moins protégés que la base de données elle-même.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : traiterPaiement() ne peut techniquement pas être appelée après un appel à logger.info().", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : une route POST ne peut techniquement pas être nommée '/paiement'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : res.json() ne peut techniquement pas renvoyer un simple champ 'statut'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "req.body est journalisé intégralement et sans aucun filtrage préalable, ce qui, pour une route de paiement, peut inclure des données extrêmement sensibles comme un numéro de carte bancaire complet ou un cryptogramme visuel. Ces informations se retrouvent alors exposées dans les fichiers de logs, souvent moins strictement protégés et moins surveillés que la base de données de production elle-même, ce qui constitue à la fois un risque de sécurité et potentiellement une violation de réglementations comme la conformité PCI-DSS. Il faudrait filtrer explicitement les champs sensibles avant toute journalisation.",
+      "wrong_answer_explanations": {
+        "b": "Rien n'empêche techniquement d'appeler traiterPaiement() juste après un appel à logger.info() ; ce sont deux instructions indépendantes exécutées l'une après l'autre normalement.",
+        "c": "'/paiement' est un nom de route parfaitement valide pour un endpoint Express ; aucune restriction technique n'interdit ce nom.",
+        "d": "res.json({ statut: 'ok' }) est une utilisation parfaitement standard et valide pour renvoyer une réponse JSON simple depuis Express."
+      },
+      "memory_tip": "Ne jamais journaliser un corps de requête brut sans filtrage sur une route manipulant des données sensibles comme un paiement.",
+      "concept_tested": "securite_journalisation_donnees_paiement"
+    },
+    {
+      "id_temp": "monitoring-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque terme lié à la fiabilité et à la performance en production à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "SLA (Service Level Agreement)", "right": "Engagement contractuel envers les clients définissant un niveau de service garanti" },
+        { "left": "SLO (Service Level Objective)", "right": "Objectif interne de fiabilité visé (par exemple 99.9 % de disponibilité), généralement plus strict que le SLA" },
+        { "left": "Error budget", "right": "Marge d'erreur tolérée avant de dépasser l'objectif de fiabilité fixé par le SLO" },
+        { "left": "APM (Application Performance Monitoring)", "right": "Outil suivant en continu la performance et les erreurs d'une application en production" }
+      ],
+      "correct_answer_explanation": "Le SLA est l'engagement formel envers les clients, le SLO est l'objectif interne (souvent plus strict, servant de marge de sécurité avant de risquer de violer le SLA), l'error budget quantifie la marge d'erreur tolérée avant de dépasser ce SLO, et un outil d'APM permet de suivre en continu les indicateurs de performance et d'erreur nécessaires pour piloter ces objectifs.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "SLA = promesse au client ; SLO = objectif interne plus strict ; error budget = marge avant de dépasser le SLO ; APM = l'outil qui mesure tout ça.",
+      "concept_tested": "sla_slo_error_budget_apm"
+    },
+    {
+      "id_temp": "monitoring-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi configurer un trop grand nombre d'alertes peu pertinentes (déclenchées pour des situations sans réel impact) est-il considéré comme une mauvaise pratique en observabilité ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que chaque alerte supplémentaire ralentit techniquement l'exécution de l'application elle-même en production.", "is_correct": false },
+        { "id": "b", "text": "Parce que cela provoque une 'fatigue d'alerte' (alert fatigue) : à force de recevoir des alertes peu pertinentes, l'équipe finit par les ignorer ou les traiter avec moins d'attention, risquant de manquer une alerte réellement critique noyée parmi les autres.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'un système de monitoring ne peut techniquement traiter qu'un nombre fixe et limité d'alertes par jour.", "is_correct": false },
+        { "id": "d", "text": "Parce que les alertes consomment automatiquement l'intégralité de la bande passante réseau disponible du serveur de production.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un trop grand nombre d'alertes peu pertinentes conduit à la 'fatigue d'alerte' : les personnes qui les reçoivent finissent, consciemment ou non, par leur accorder moins d'attention au fil du temps, ce qui augmente le risque de passer à côté d'une alerte réellement critique noyée parmi de nombreuses alertes sans réel impact. Il est donc préférable de ne configurer des alertes que sur des situations réellement actionnables et significatives.",
+      "wrong_answer_explanations": {
+        "a": "Le déclenchement d'une alerte n'a en général aucun impact direct sur les performances d'exécution de l'application elle-même ; le problème est humain et organisationnel (l'attention accordée), pas une charge technique sur le serveur.",
+        "c": "Il n'existe pas de limite technique fixe et universelle au nombre d'alertes qu'un système de monitoring peut traiter par jour ; le problème vient de la charge cognitive imposée aux humains qui les reçoivent.",
+        "d": "Les alertes représentent généralement un volume de données négligeable comparé au trafic normal de l'application ; ce n'est pas une consommation de bande passante qui pose problème ici."
+      },
+      "memory_tip": "Trop d'alertes peu pertinentes noient l'alerte vraiment critique dans le bruit : mieux vaut peu d'alertes, mais toutes actionnables.",
+      "concept_tested": "alert_fatigue"
+    },
+    {
+      "id_temp": "monitoring-016",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète ce code Prometheus définissant une métrique qui ne fait qu'augmenter au fil du temps (jamais redescendre en usage normal), adaptée pour compter un nombre total de requêtes reçues.",
+      "code_snippet": "const compteurRequetes = new prometheus.___({\n  name: 'http_requetes_total',\n  help: 'Nombre total de requêtes HTTP reçues'\n});\n\ncompteurRequetes.inc();",
+      "choices": [
+        { "id": "a", "text": "Gauge", "is_correct": false },
+        { "id": "b", "text": "Histogram", "is_correct": false },
+        { "id": "c", "text": "Counter", "is_correct": true },
+        { "id": "d", "text": "Summary", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un Counter (compteur) est le type de métrique Prometheus adapté pour une valeur qui ne fait qu'augmenter au fil du temps (ou qui repart à zéro uniquement lors d'un redémarrage du processus), comme un nombre total de requêtes reçues. La méthode .inc() incrémente ce compteur à chaque appel.",
+      "wrong_answer_explanations": {
+        "a": "Un Gauge représente une valeur qui peut aussi bien augmenter que diminuer (comme le nombre de connexions actives à un instant donné), ce qui n'est pas adapté à un total cumulatif de requêtes qui ne devrait jamais redescendre.",
+        "b": "Un Histogram mesure la distribution d'une série de valeurs (par exemple des temps de réponse répartis dans des intervalles), pas un simple total cumulatif incrémenté un par un.",
+        "d": "Un Summary, comme l'Histogram, calcule des statistiques de distribution (souvent des quantiles) sur un ensemble d'observations, ce qui ne correspond pas à un simple compteur cumulatif de requêtes."
+      },
+      "memory_tip": "Counter = ne fait qu'augmenter (total cumulatif) ; Gauge = monte et descend ; Histogram/Summary = distribution de valeurs.",
+      "concept_tested": "types_metriques_prometheus_counter"
+    },
+    {
+      "id_temp": "monitoring-017",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher console.log(connexionsActives) à la fin de cette séquence d'appels ?",
+      "code_snippet": "let connexionsActives = 0;\n\nfunction surConnexion() { connexionsActives++; }\nfunction surDeconnexion() { connexionsActives--; }\n\nsurConnexion();\nsurConnexion();\nsurConnexion();\nsurDeconnexion();\nsurConnexion();\nsurDeconnexion();\nsurDeconnexion();\n\nconsole.log(connexionsActives);",
+      "choices": [
+        { "id": "a", "text": "3", "is_correct": false },
+        { "id": "b", "text": "0", "is_correct": false },
+        { "id": "c", "text": "-1", "is_correct": false },
+        { "id": "d", "text": "1", "is_correct": true }
+      ],
+      "correct_answer_explanation": "En partant de 0 : +1 (1), +1 (2), +1 (3), -1 (2), +1 (3), -1 (2), -1 (1). La valeur finale de connexionsActives est donc 1. Cette métrique de type 'jauge' (Gauge) illustre comment un compteur de connexions actives évolue en fonction des événements de connexion et de déconnexion successifs.",
+      "wrong_answer_explanations": {
+        "a": "3 correspond à la valeur atteinte après les trois premières connexions, mais ne tient pas compte des trois déconnexions qui suivent dans la séquence.",
+        "b": "0 correspondrait à un nombre égal de connexions et de déconnexions, ce qui n'est pas le cas ici : il y a quatre connexions pour trois déconnexions.",
+        "c": "-1 supposerait davantage de déconnexions que de connexions, ce qui n'est pas le cas ici : il y a quatre appels à surConnexion() contre seulement trois à surDeconnexion()."
+      },
+      "memory_tip": "Une jauge (Gauge) suit simplement l'addition et la soustraction successives des événements +1/-1 dans l'ordre où ils surviennent.",
+      "concept_tested": "gauge_connexions_actives_calcul"
+    },
+    {
+      "id_temp": "monitoring-018",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Une fois en production avec plusieurs microservices, il devient très difficile de relier les logs de ce service à ceux du service de paiement concernant une même commande. Quelle est la cause du problème ?",
+      "code_snippet": "1: app.post('/commande', async (req, res) => {\n2:   logger.info('Nouvelle commande reçue');\n3:   const reponse = await axios.post('http://service-paiement/payer', req.body);\n4:   logger.info('Paiement traité');\n5:   res.json(reponse.data);\n6: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : l'appel à axios.post() ne transmet aucun identifiant de corrélation (comme un en-tête x-request-id ou un trace ID) au service de paiement, empêchant de relier les logs des deux services entre eux pour une même requête initiale.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : logger.info() ne peut techniquement être appelé qu'une seule fois par requête traitée.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : une route Express ne peut techniquement pas être nommée '/commande'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 5 : res.json(reponse.data) ne peut techniquement pas renvoyer les données reçues d'un autre service.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'appel axios.post() ne transmet aucun en-tête de corrélation (comme x-request-id ou un trace ID de tracing distribué) au service de paiement appelé. Sans cet identifiant partagé, il devient impossible de relier automatiquement les logs de ce service à ceux générés par le service de paiement pour cette même commande, rendant le diagnostic d'un problème traversant plusieurs services beaucoup plus laborieux (il faudrait chercher manuellement par horodatage approximatif ou par contenu).",
+      "wrong_answer_explanations": {
+        "b": "logger.info() peut être appelé autant de fois que nécessaire au sein d'une même requête traitée ; ce n'est pas une limitation technique.",
+        "c": "'/commande' est un nom de route parfaitement valide pour un endpoint Express ; aucune règle technique ne l'interdit.",
+        "d": "res.json(reponse.data) est une utilisation standard permettant de retransmettre au client les données reçues d'un appel à un autre service."
+      },
+      "memory_tip": "Tout appel sortant vers un autre service doit propager l'identifiant de corrélation reçu, sous peine de logs impossibles à relier entre services.",
+      "concept_tested": "absence_propagation_correlation_id_microservices"
+    },
+    {
+      "id_temp": "monitoring-019",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Dans un système distribué basé sur des microservices, la journalisation centralisée (agrégation des logs de toutes les instances vers un système commun) facilite grandement le diagnostic, car les logs individuels de chaque instance ne suffisent plus à eux seuls à reconstituer le parcours complet d'une requête.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : dans un système distribué, une même requête peut traverser plusieurs instances et plusieurs services différents. Consulter séparément les fichiers de logs de chaque instance rendrait la reconstitution du parcours complet extrêmement fastidieuse, voire impraticable à grande échelle. Une journalisation centralisée, agrégeant tous les logs (idéalement enrichis d'un identifiant de corrélation commun) dans un système consultable de façon unifiée, facilite grandement ce diagnostic.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : la centralisation des logs est justement une pratique recommandée pour compenser la difficulté de diagnostic propre aux architectures distribuées à plusieurs instances et services."
+      },
+      "memory_tip": "Plus il y a d'instances et de services, plus la centralisation des logs devient indispensable pour ne pas chercher manuellement dans des dizaines de fichiers séparés.",
+      "concept_tested": "journalisation_centralisee_systemes_distribues"
+    },
+    {
+      "id_temp": "monitoring-020",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi considère-t-on généralement que les logs, les métriques et les traces sont complémentaires plutôt que substituables l'un à l'autre dans une stratégie d'observabilité ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un seul de ces trois outils suffit toujours à lui seul à diagnostiquer n'importe quel problème, les deux autres n'étant que redondants.", "is_correct": false },
+        { "id": "b", "text": "Parce que chacun répond à une question différente : les métriques révèlent qu'un problème existe et sa tendance globale (par exemple une hausse de latence), les traces permettent de localiser quel service ou quelle étape en est responsable, et les logs détaillés de cette étape précise permettent enfin de comprendre la cause exacte de l'incident.", "is_correct": true },
+        { "id": "c", "text": "Parce que les métriques et les traces ne peuvent techniquement pas être stockées dans le même système de stockage que les logs.", "is_correct": false },
+        { "id": "d", "text": "Parce que les logs remplacent entièrement le besoin de métriques dès lors qu'ils sont suffisamment détaillés et nombreux.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chacun des trois piliers répond à une question distincte dans le processus de diagnostic : les métriques permettent de détecter qu'un problème existe et d'en observer la tendance globale (par exemple une hausse de la latence moyenne ou du taux d'erreur), les traces distribuées permettent ensuite de localiser précisément quel service ou quelle étape en est responsable au sein d'un système à plusieurs composants, et les logs détaillés de cette étape précise permettent enfin de comprendre la cause exacte de l'incident. Aucun des trois ne peut à lui seul remplacer complètement les deux autres pour couvrir l'ensemble de ce processus.",
+      "wrong_answer_explanations": {
+        "a": "Chacun de ces outils a ses limites propres (les métriques ne montrent pas le détail d'une requête individuelle, les logs seuls ne révèlent pas facilement une tendance globale) ; aucun ne suffit systématiquement à lui seul pour tout diagnostiquer.",
+        "c": "Rien n'empêche techniquement de stocker logs, métriques et traces dans des systèmes compatibles, voire parfois unifiés ; ce n'est pas une contrainte de stockage qui explique leur complémentarité.",
+        "d": "Des logs, même très détaillés, ne remplacent pas les métriques : ils ne fournissent pas nativement une vision agrégée et rapide d'une tendance globale (comme un taux d'erreur ou une latence moyenne dans le temps), qui est précisément le rôle des métriques."
+      },
+      "memory_tip": "Métriques = détecter qu'il y a un problème ; traces = localiser où ; logs = comprendre pourquoi.",
+      "concept_tested": "complementarite_logs_metriques_traces"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Observabilité",
+      "short_definition": "Capacité à comprendre l'état interne d'un système à partir de ses sorties externes (logs, métriques, traces).",
+      "concrete_example": "Diagnostiquer une hausse de latence en croisant métriques, traces distribuées et logs, sans modifier le code en production."
+    },
+    {
+      "term": "Log structuré",
+      "short_definition": "Enregistrement d'événement au format structuré (comme JSON) plutôt qu'en simple texte libre.",
+      "concrete_example": "logger.info({ userId: 42 }, 'Connexion réussie') produit un log facilement filtrable par userId."
+    },
+    {
+      "term": "Trace distribuée",
+      "short_definition": "Suivi du parcours complet d'une requête à travers plusieurs services, relié par un identifiant commun.",
+      "concrete_example": "Un même trace ID apparaît dans les logs du service commande et du service paiement pour une même requête."
+    },
+    {
+      "term": "SLO (Service Level Objective)",
+      "short_definition": "Objectif interne de fiabilité visé, généralement plus strict que l'engagement contractuel (SLA) envers les clients.",
+      "concrete_example": "Viser un SLO de 99.95 % de disponibilité en interne, pour respecter plus confortablement un SLA de 99.9 % promis aux clients."
+    }
+  ]
+}

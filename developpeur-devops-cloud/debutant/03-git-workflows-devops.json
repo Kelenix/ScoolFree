@@ -1,0 +1,357 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "debutant",
+  "module": "Git pour les workflows DevOps",
+  "lesson": {
+    "title": "Collaborer sereinement sur du code partagé",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une stratégie de branches (comme les feature branches) permet à chaque développeur de travailler sur une fonctionnalité de façon isolée, sans perturber la branche principale, avant de fusionner ce travail une fois terminé et validé, généralement via une pull request soumise à revue de code."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "'git merge' crée un commit de fusion préservant l'historique réel des deux branches, tandis que 'git rebase' réapplique les commits d'une branche par-dessus une autre pour obtenir un historique linéaire, sans commit de fusion supplémentaire."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un fichier .gitignore liste les fichiers et dossiers que Git doit ignorer (comme node_modules/ ou .env), évitant qu'ils ne soient accidentellement committés et exposés dans l'historique partagé du dépôt, ce qui est particulièrement critique pour les fichiers contenant des secrets."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un tag Git (comme v1.4.2) identifie durablement le commit exact correspondant à une version publiée, facilitant son identification, son redéploiement ou sa comparaison ultérieure. De nombreuses équipes protègent aussi leur branche principale, exigeant une revue de code approuvée et des tests CI réussis avant toute fusion."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Travailler directement sur la branche principale sans branche dédiée revient à modifier un document partagé en temps réel sans jamais prévenir personne : une feature branch, c'est plutôt travailler sur sa propre copie, la faire relire, puis l'intégrer proprement une fois validée."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "git-devops-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi une stratégie de branches (comme les feature branches) est-elle couramment utilisée dans un workflow Git en équipe ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle permet à chaque développeur de travailler sur une fonctionnalité de façon isolée, sans perturber le code de la branche principale, avant de fusionner ce travail une fois terminé et validé.", "is_correct": true },
+        { "id": "b", "text": "Elle empêche techniquement plus d'un développeur de travailler sur le même dépôt Git en même temps.", "is_correct": false },
+        { "id": "c", "text": "Elle supprime automatiquement le besoin d'effectuer des revues de code avant toute fusion.", "is_correct": false },
+        { "id": "d", "text": "Elle garantit qu'aucun conflit ne pourra jamais survenir lors d'une fusion, quel que soit le nombre de branches créées.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une feature branch isole le travail en cours sur une fonctionnalité précise, sans affecter directement la branche principale tant que ce travail n'est pas terminé et validé. Cela permet à plusieurs développeurs de travailler en parallèle sur des fonctionnalités différentes, chacun fusionnant son travail une fois prêt, généralement après une revue de code.",
+      "wrong_answer_explanations": {
+        "b": "Git permet au contraire à plusieurs développeurs de travailler simultanément sur le même dépôt, chacun sur sa propre branche ou même sur la même branche ; c'est justement l'un des intérêts d'un système de contrôle de version distribué.",
+        "c": "Les branches n'éliminent pas le besoin de revue de code ; au contraire, elles la facilitent en isolant un changement précis, souvent proposé via une pull request soumise à revue avant fusion.",
+        "d": "Des conflits de fusion peuvent tout à fait survenir si plusieurs branches modifient les mêmes lignes d'un même fichier ; les branches réduisent le risque de perturbation immédiate, mais ne l'éliminent pas complètement."
+      },
+      "memory_tip": "Une feature branch isole le travail en cours, sans perturber la branche principale avant validation.",
+      "concept_tested": "utilite_feature_branches"
+    },
+    {
+      "id_temp": "git-devops-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un tag Git (comme v1.2.0) permet de marquer un commit précis correspondant à une version publiée de l'application, facilitant son identification ultérieure.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un tag Git associe un nom durable (souvent selon une convention de versionnage sémantique comme v1.2.0) à un commit précis, permettant de retrouver facilement, longtemps après, le code exact correspondant à une version publiée donnée.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément l'usage courant des tags Git pour marquer et identifier des versions publiées d'une application."
+      },
+      "memory_tip": "Un tag Git = une étiquette durable collée sur un commit précis, souvent pour marquer une version publiée.",
+      "concept_tested": "usage_tags_git"
+    },
+    {
+      "id_temp": "git-devops-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la commande permettant de créer une nouvelle branche nommée 'feature/paiement' et de basculer immédiatement dessus.",
+      "code_snippet": "git ___ -b feature/paiement",
+      "choices": [
+        { "id": "a", "text": "commit", "is_correct": false },
+        { "id": "b", "text": "checkout", "is_correct": true },
+        { "id": "c", "text": "clone", "is_correct": false },
+        { "id": "d", "text": "log", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'git checkout -b feature/paiement' crée une nouvelle branche nommée 'feature/paiement' à partir de la branche courante, et bascule immédiatement dessus, permettant de commencer à y travailler directement.",
+      "wrong_answer_explanations": {
+        "a": "'git commit' enregistre un instantané des modifications indexées dans l'historique ; ce n'est pas la commande utilisée pour créer une nouvelle branche.",
+        "c": "'git clone' sert à copier un dépôt distant entier en local ; ce n'est pas la commande adaptée pour créer une nouvelle branche au sein d'un dépôt déjà cloné.",
+        "d": "'git log' affiche l'historique des commits ; cela n'a aucun rapport avec la création d'une nouvelle branche."
+      },
+      "memory_tip": "git checkout -b nom_branche crée une branche ET bascule dessus en une seule commande.",
+      "concept_tested": "creation_branche_checkout"
+    },
+    {
+      "id_temp": "git-devops-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va indiquer approximativement 'git status' à l'issue de ces commandes, sachant que fichier1.txt et fichier2.txt étaient déjà suivis (tracked) par Git auparavant ?",
+      "code_snippet": "git add fichier1.txt\necho \"nouvelle ligne\" >> fichier2.txt\ngit status",
+      "choices": [
+        { "id": "a", "text": "fichier1.txt et fichier2.txt apparaîtront tous deux comme des modifications non indexées (unstaged), car echo ne peut techniquement pas être suivi par Git.", "is_correct": false },
+        { "id": "b", "text": "Aucun changement ne sera signalé pour fichier2.txt, car aucune commande Git n'a explicitement mentionné ce fichier.", "is_correct": false },
+        { "id": "c", "text": "fichier1.txt apparaîtra comme une modification indexée ('staged'), prête à être incluse dans le prochain commit, tandis que fichier2.txt apparaîtra comme une modification non indexée ('unstaged'), détectée mais pas encore ajoutée à la zone de staging.", "is_correct": true },
+        { "id": "d", "text": "Une erreur sera levée par git status, car il est impossible d'exécuter cette commande après avoir modifié un fichier sans l'avoir committé au préalable.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'git add fichier1.txt' place explicitement ce fichier dans la zone de staging (indexée), prête pour le prochain commit. La modification de fichier2.txt via echo n'a en revanche jamais été ajoutée avec 'git add' : Git détecte bien ce changement (le fichier étant déjà suivi), mais le classe comme modification non indexée, distincte de fichier1.txt.",
+      "wrong_answer_explanations": {
+        "a": "'git add fichier1.txt' place bien ce fichier dans la zone de staging ; il n'apparaît donc pas comme non indexé, contrairement à ce que suggère ce choix.",
+        "b": "Git détecte automatiquement les modifications de tout fichier déjà suivi, même sans commande explicite le mentionnant ; 'git status' signalera bien ce changement, simplement comme non indexé.",
+        "d": "'git status' peut être exécuté à tout moment sans provoquer d'erreur, précisément pour visualiser l'état actuel des modifications, indexées ou non."
+      },
+      "memory_tip": "git add place un fichier en zone de staging ; les autres modifications restent 'non indexées' tant qu'elles n'y sont pas explicitement ajoutées.",
+      "concept_tested": "distinction_staged_unstaged"
+    },
+    {
+      "id_temp": "git-devops-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque commande Git à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "git commit", "right": "Enregistre un instantané des modifications indexées dans l'historique du dépôt" },
+        { "left": "git branch", "right": "Crée ou liste des branches, permettant de développer des fonctionnalités de façon isolée" },
+        { "left": "git merge", "right": "Intègre les modifications d'une branche dans une autre" },
+        { "left": "git tag", "right": "Marque un commit précis, souvent utilisé pour identifier une version publiée" }
+      ],
+      "correct_answer_explanation": "Ces commandes couvrent les opérations Git fondamentales pour collaborer : enregistrer des changements (commit), isoler du travail (branch), intégrer du travail terminé (merge), et marquer durablement un commit précis (tag), par exemple pour une version publiée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "commit enregistre, branch isole, merge intègre, tag marque une version précise.",
+      "concept_tested": "commandes_git_fondamentales"
+    },
+    {
+      "id_temp": "git-devops-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la principale différence entre 'git merge' et 'git rebase' pour intégrer les modifications d'une branche dans une autre ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "git merge modifie systématiquement le contenu des fichiers, alors que git rebase ne fait techniquement jamais aucune modification de contenu.", "is_correct": false },
+        { "id": "b", "text": "git rebase ne peut techniquement être utilisé qu'une seule fois par dépôt, contrairement à git merge.", "is_correct": false },
+        { "id": "c", "text": "git merge ne peut fonctionner qu'avec exactement deux branches, alors que git rebase fonctionne avec un nombre illimité de branches.", "is_correct": false },
+        { "id": "d", "text": "git merge crée un nouveau commit de fusion préservant l'historique complet des deux branches telles qu'elles se sont réellement déroulées, alors que git rebase réapplique les commits d'une branche par-dessus une autre, réécrivant l'historique pour obtenir une séquence linéaire, sans commit de fusion.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "git merge préserve l'historique réel des deux branches en créant un commit de fusion supplémentaire reliant leurs deux lignées. git rebase réécrit l'historique en réappliquant les commits d'une branche par-dessus une autre, produisant un historique linéaire sans commit de fusion, mais modifiant les identifiants (hash) des commits réappliqués.",
+      "wrong_answer_explanations": {
+        "a": "Les deux commandes peuvent modifier le contenu des fichiers en cas de conflit à résoudre manuellement ; ce n'est pas une différence fondamentale entre elles concernant le contenu des fichiers eux-mêmes.",
+        "b": "git rebase peut être utilisé autant de fois que nécessaire dans un dépôt ; aucune limitation de ce type n'existe.",
+        "c": "git merge peut en réalité intégrer les modifications d'une seule branche source à la fois dans la branche courante, tout comme git rebase ; aucune de ces deux commandes n'est limitée par un nombre fixe de branches d'une façon aussi tranchée que ce choix le suggère."
+      },
+      "memory_tip": "merge = historique réel préservé avec un commit de fusion ; rebase = historique réécrit et linéaire, sans fusion.",
+      "concept_tested": "difference_merge_rebase"
+    },
+    {
+      "id_temp": "git-devops-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette équipe découvre plus tard que des identifiants sensibles se retrouvent visibles dans l'historique du dépôt Git partagé. Quelle est la cause du problème ?",
+      "code_snippet": "1: # Structure du projet\n2: # .env (contient DATABASE_URL et API_SECRET_KEY)\n3: # .gitignore : fichier existant mais totalement vide\n4: \n5: git add .\n6: git commit -m \"Ajout de la configuration\"\n7: git push origin main",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : le fichier .gitignore est vide, donc rien n'empêche 'git add .' (ligne 5) d'inclure le fichier .env contenant des identifiants sensibles ; ce fichier est ensuite committé et poussé dans l'historique partagé du dépôt, exposant ces secrets à quiconque y a accès.", "is_correct": true },
+        { "id": "b", "text": "Ligne 5 : 'git add .' ne peut techniquement ajouter que des fichiers dont le nom commence par une lettre, jamais un fichier nommé '.env'.", "is_correct": false },
+        { "id": "c", "text": "Ligne 6 : un message de commit ne peut techniquement pas contenir le mot 'configuration'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 7 : git push ne peut techniquement pas être utilisé pour envoyer des commits vers une branche nommée 'main'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un fichier .gitignore vide ne filtre absolument rien : 'git add .' ajoute donc bien le fichier .env, contenant des identifiants sensibles (DATABASE_URL, API_SECRET_KEY), à la zone de staging. Une fois committé et poussé, ce fichier reste ensuite définitivement présent dans l'historique du dépôt partagé, consultable par quiconque y a accès, même si le fichier est supprimé par la suite (l'historique conserverait la trace du commit initial). Il aurait fallu lister '.env' dans le .gitignore avant le tout premier commit concerné.",
+      "wrong_answer_explanations": {
+        "b": "'git add .' ajoute tous les fichiers non ignorés du répertoire courant, y compris ceux dont le nom commence par un point comme '.env' ; il n'existe aucune restriction de ce type sur le premier caractère du nom de fichier.",
+        "c": "Un message de commit peut contenir n'importe quel texte, y compris le mot 'configuration' ; ce n'est pas une source de problème ici.",
+        "d": "'git push origin main' est une commande parfaitement standard pour pousser des commits vers une branche distante nommée 'main' ; ce n'est pas une restriction technique de Git."
+      },
+      "memory_tip": "Un .gitignore vide ne protège rien : les fichiers sensibles (.env, clés...) doivent y être listés avant leur tout premier commit.",
+      "concept_tested": "risque_gitignore_vide_secrets_exposes"
+    },
+    {
+      "id_temp": "git-devops-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'un workflow de feature branch, de la création de la branche jusqu'à son intégration dans main.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Fusionner la branche dans main une fois la revue approuvée" },
+        { "id": "b", "text": "Créer une nouvelle branche à partir de main" },
+        { "id": "c", "text": "Ouvrir une pull request pour revue de code" },
+        { "id": "d", "text": "Effectuer des commits sur cette branche au fil du développement" },
+        { "id": "e", "text": "Pousser la branche vers le dépôt distant" }
+      ],
+      "correct_order": ["b", "d", "e", "c", "a"],
+      "correct_answer_explanation": "Le workflow commence par la création d'une nouvelle branche à partir de main, suivie de commits successifs au fil du développement de la fonctionnalité. Une fois le travail poussé vers le dépôt distant, une pull request est ouverte pour revue de code par l'équipe, et la branche n'est finalement fusionnée dans main qu'une fois cette revue approuvée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Créer la branche → committer → pousser → ouvrir une pull request → fusionner après revue approuvée.",
+      "concept_tested": "ordre_workflow_feature_branch"
+    },
+    {
+      "id_temp": "git-devops-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Il est recommandé de commiter directement sur la branche principale (main) en production, sans passer par une branche dédiée ni une revue de code, afin de gagner du temps.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : commiter directement sur la branche principale sans passer par une branche dédiée ni une revue de code augmente considérablement le risque d'introduire des régressions ou des bugs non détectés dans une branche servant de base aux déploiements en production. La plupart des équipes protègent au contraire cette branche, exigeant une pull request revue et des tests automatisés réussis avant toute fusion.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : c'est justement une pratique déconseillée, à l'opposé des recommandations habituelles de protection de la branche principale."
+      },
+      "memory_tip": "Committer directement sur main sans revue ni tests, c'est prendre un raccourci risqué, pas une bonne pratique à suivre.",
+      "concept_tested": "risque_commit_direct_main"
+    },
+    {
+      "id_temp": "git-devops-010",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète cette définition d'un fichier Git courant.",
+      "code_snippet": "___ est un fichier listant les motifs de fichiers et dossiers que Git doit ignorer et ne jamais suivre, comme node_modules/ ou .env.",
+      "choices": [
+        { "id": "a", "text": ".gitconfig", "is_correct": false },
+        { "id": "b", "text": ".gitignore", "is_correct": true },
+        { "id": "c", "text": ".gitattributes", "is_correct": false },
+        { "id": "d", "text": "README.md", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le fichier .gitignore liste les motifs de fichiers et dossiers que Git doit ignorer, comme les dépendances installées (node_modules/) ou les fichiers contenant des secrets locaux (.env), évitant qu'ils ne soient accidentellement suivis et committés dans le dépôt.",
+      "wrong_answer_explanations": {
+        "a": ".gitconfig contient des paramètres de configuration de Git lui-même (nom d'utilisateur, email, alias...), pas une liste de fichiers à ignorer.",
+        "c": ".gitattributes définit des attributs par type de fichier (comme la normalisation des fins de ligne), pas une liste de fichiers à exclure du suivi.",
+        "d": "README.md est un fichier de documentation décrivant le projet ; il n'a aucun rapport avec l'exclusion de fichiers du suivi Git."
+      },
+      "memory_tip": ".gitignore = la liste des fichiers que Git ne doit jamais suivre.",
+      "concept_tested": "definition_gitignore"
+    },
+    {
+      "id_temp": "git-devops-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Une équipe DevOps tague chaque version publiée de son application avec des tags Git comme v1.4.2. Pourquoi cette pratique est-elle utile dans un contexte de déploiement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un tag Git modifie automatiquement le code source pour qu'il corresponde exactement à cette version numérotée.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un tag empêche techniquement toute nouvelle modification du dépôt après sa création.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un tag identifie précisément et durablement le commit exact correspondant à une version publiée, permettant de retrouver facilement, de redéployer, ou de comparer le code exact d'une version donnée, y compris longtemps après sa publication.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un tag remplace entièrement le besoin d'utiliser des branches dans un projet Git.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un tag associe un nom durable et facilement identifiable (comme v1.4.2) à un commit précis. En cas de besoin de redéployer exactement cette version, de comparer son code avec une version ultérieure, ou de diagnostiquer un bug signalé sur cette version précise, le tag permet de la retrouver immédiatement, sans devoir chercher manuellement le bon commit dans tout l'historique.",
+      "wrong_answer_explanations": {
+        "a": "Un tag ne modifie jamais le contenu du code source ; il se contente d'associer un nom à un commit déjà existant, sans altérer quoi que ce soit.",
+        "b": "Créer un tag n'empêche en rien de continuer à committer normalement sur le dépôt par la suite ; le tag reste simplement associé au commit précis sur lequel il a été créé.",
+        "d": "Les tags et les branches répondent à des besoins différents et complémentaires : les branches organisent le développement en cours, les tags marquent des points précis et durables de l'historique, comme des versions publiées."
+      },
+      "memory_tip": "Un tag Git = un signet durable posé sur un commit précis, idéal pour retrouver une version publiée exacte.",
+      "concept_tested": "utilite_tags_versions_publiees"
+    },
+    {
+      "id_temp": "git-devops-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Ce fichier contient des marqueurs de conflit Git non résolus. Que représente exactement la section entre '=======' et '>>>>>>> feature/nouvelle-tva' ?",
+      "code_snippet": "<<<<<<< HEAD\nconst tauxTVA = 0.20;\n=======\nconst tauxTVA = 0.18;\n>>>>>>> feature/nouvelle-tva",
+      "choices": [
+        { "id": "a", "text": "Le contenu qui sera automatiquement conservé par Git, sans aucune intervention nécessaire de la part du développeur.", "is_correct": false },
+        { "id": "b", "text": "Le contenu tel qu'il existait avant que la moindre modification n'ait jamais été effectuée sur ce fichier.", "is_correct": false },
+        { "id": "c", "text": "Une erreur de syntaxe JavaScript qu'il faudrait corriger indépendamment du conflit Git lui-même.", "is_correct": false },
+        { "id": "d", "text": "Le contenu tel qu'il existe sur la branche 'feature/nouvelle-tva', en conflit avec le contenu de la branche courante (HEAD) affiché juste après '<<<<<<< HEAD' ; le développeur doit choisir ou combiner manuellement l'une des deux versions avant de retirer tous les marqueurs de conflit.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Les marqueurs de conflit Git délimitent deux versions concurrentes d'une même portion de fichier : celle de la branche courante (HEAD, avant '=======') et celle de la branche fusionnée (après '=======', jusqu'au nom de cette branche). Ici, HEAD propose 0.20 et 'feature/nouvelle-tva' propose 0.18 pour le même taux de TVA. Le développeur doit choisir (ou combiner) manuellement la bonne valeur, puis supprimer entièrement les marqueurs '<<<<<<<', '=======' et '>>>>>>>' avant de valider la résolution du conflit.",
+      "wrong_answer_explanations": {
+        "a": "Git ne résout jamais automatiquement ce type de conflit sur des lignes identiques modifiées différemment ; une intervention manuelle du développeur est indispensable.",
+        "b": "Ce contenu ne représente pas un état antérieur à toute modification, mais bien le contenu proposé par la branche 'feature/nouvelle-tva', en conflit direct avec celui de HEAD.",
+        "c": "Ces marqueurs ne sont pas une erreur de syntaxe JavaScript à corriger indépendamment ; ce sont des marqueurs insérés par Git lui-même lors d'un conflit de fusion non résolu, qui doivent être retirés après résolution."
+      },
+      "memory_tip": "Entre <<<<<<< HEAD et ======= : la version courante ; entre ======= et >>>>>>> nom_branche : la version de l'autre branche.",
+      "concept_tested": "lecture_marqueurs_conflit_git"
+    },
+    {
+      "id_temp": "git-devops-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette commande, exécutée directement sur la branche 'main' partagée par toute l'équipe, provoque un incident grave. Pourquoi ?",
+      "code_snippet": "1: # Un développeur a réécrit l'historique local de sa branche avec 'git rebase -i'\n2: # puis exécute directement sur main :\n3: git push --force origin main",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : 'git push --force' sur la branche partagée 'main' écrase l'historique distant avec la version locale réécrite, ce qui peut faire disparaître définitivement des commits d'autres développeurs déjà poussés sur cette branche entre-temps, sans aucun avertissement préalable pour eux.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1 : 'git rebase -i' ne peut techniquement être utilisé que sur une branche ne portant aucun nom.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : 'git push' ne peut techniquement jamais être utilisé avec une branche distante nommée 'main'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : l'option --force ne peut techniquement s'appliquer qu'à des branches strictement locales, jamais à des branches distantes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'git push --force' remplace l'historique distant par la version locale, quelles que soient les différences entre les deux. Si d'autres développeurs ont poussé des commits sur 'main' entre-temps, ces commits distants peuvent être définitivement écrasés et perdus, sans qu'ils n'en soient avertis avant coup. C'est précisément pour cette raison que la plupart des équipes interdisent le force push sur les branches partagées comme main, ou utilisent au minimum '--force-with-lease' qui vérifie qu'aucun commit distant récent ne serait ainsi écrasé.",
+      "wrong_answer_explanations": {
+        "b": "'git rebase -i' (rebase interactif) peut parfaitement être utilisé sur n'importe quelle branche nommée ; aucune restriction de ce type n'existe.",
+        "c": "'git push' peut tout à fait être utilisé pour pousser vers une branche distante nommée 'main' ; c'est même l'un des usages les plus fréquents de cette commande.",
+        "d": "L'option --force s'applique justement à la mise à jour d'une branche distante par la version locale ; c'est exactement son usage prévu, pas une limitation aux branches locales uniquement."
+      },
+      "memory_tip": "Un force push sur une branche partagée peut écraser et faire disparaître le travail des autres développeurs sans avertissement.",
+      "concept_tested": "danger_force_push_branche_partagee"
+    },
+    {
+      "id_temp": "git-devops-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept Git à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Pull request (ou merge request)", "right": "Propose de fusionner une branche dans une autre, généralement après revue de code par l'équipe" },
+        { "left": "Conflit de fusion (merge conflict)", "right": "Survient lorsque Git ne peut pas fusionner automatiquement des modifications concurrentes sur les mêmes lignes" },
+        { "left": ".gitignore", "right": "Liste les fichiers et dossiers que Git doit ignorer et ne jamais suivre" },
+        { "left": "git rebase", "right": "Réapplique les commits d'une branche par-dessus une autre pour obtenir un historique linéaire" }
+      ],
+      "correct_answer_explanation": "Ces concepts s'articulent dans un workflow Git courant : une pull request propose et soumet à revue un ensemble de changements, un conflit de fusion survient lorsque ces changements entrent en collision avec d'autres modifications concurrentes, .gitignore évite de suivre certains fichiers indésirables, et git rebase permet de réorganiser l'historique de façon linéaire.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Pull request propose, conflit signale une collision, .gitignore exclut, rebase linéarise l'historique.",
+      "concept_tested": "concepts_git_workflow_collaboratif"
+    },
+    {
+      "id_temp": "git-devops-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi de nombreuses équipes DevOps configurent-elles des règles de protection sur la branche principale (comme exiger une revue de code approuvée et des tests CI réussis avant toute fusion) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une branche protégée s'exécute techniquement plus rapidement dans le pipeline CI/CD qu'une branche non protégée.", "is_correct": false },
+        { "id": "b", "text": "Parce que cela empêche qu'un changement non revu ou n'ayant pas passé les tests automatisés ne soit fusionné directement dans la branche servant de base aux déploiements en production, réduisant ainsi le risque d'introduire des régressions ou des bugs critiques.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une branche protégée ne peut techniquement plus recevoir aucun nouveau commit, même après approbation d'une revue de code.", "is_correct": false },
+        { "id": "d", "text": "Parce que cela supprime entièrement le besoin d'exécuter des tests automatisés sur cette branche par la suite.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les règles de protection (revue de code obligatoire, tests CI requis) constituent un filet de sécurité avant toute fusion dans la branche servant de base aux déploiements en production. Elles réduisent le risque qu'un changement non vérifié ou défaillant ne se retrouve directement en production, en imposant une validation humaine et automatisée systématique avant intégration.",
+      "wrong_answer_explanations": {
+        "a": "La protection d'une branche n'a aucun effet sur la vitesse d'exécution du pipeline CI/CD lui-même ; elle ajoute simplement des conditions à respecter avant la fusion.",
+        "c": "Une branche protégée peut tout à fait continuer à recevoir de nouveaux commits, à condition que les règles définies (revue approuvée, tests réussis) soient respectées avant la fusion.",
+        "d": "La protection de la branche exige au contraire souvent que les tests automatisés continuent à s'exécuter et à réussir avant chaque fusion ; elle ne supprime en rien ce besoin."
+      },
+      "memory_tip": "Protéger main = imposer une revue et des tests réussis avant fusion, un filet de sécurité avant la production.",
+      "concept_tested": "protection_branche_principale"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Branche (Git)",
+      "short_definition": "Ligne de développement isolée permettant de travailler sur une fonctionnalité sans affecter directement une autre branche.",
+      "concrete_example": "git checkout -b feature/paiement crée et bascule vers une branche dédiée à cette fonctionnalité."
+    },
+    {
+      "term": "Pull request",
+      "short_definition": "Proposition de fusion d'une branche dans une autre, généralement soumise à revue de code avant validation.",
+      "concrete_example": "Une pull request ouverte pour fusionner feature/paiement dans main, revue par un collègue avant approbation."
+    },
+    {
+      "term": "Conflit de fusion",
+      "short_definition": "Situation où Git ne peut pas fusionner automatiquement des modifications concurrentes sur les mêmes lignes d'un fichier.",
+      "concrete_example": "Deux branches modifient la même ligne de code différemment ; Git insère des marqueurs <<<<<<< ======= >>>>>>> à résoudre manuellement."
+    },
+    {
+      "term": "Tag Git",
+      "short_definition": "Nom durable associé à un commit précis, souvent utilisé pour identifier une version publiée.",
+      "concrete_example": "git tag v1.4.2 marque le commit courant comme correspondant à la version 1.4.2 de l'application."
+    }
+  ]
+}

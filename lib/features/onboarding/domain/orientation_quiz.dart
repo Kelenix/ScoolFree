@@ -14,6 +14,8 @@
 const List<String> kAvailableProfessionSlugs = [
   'developpeur-web-front-end',
   'developpeur-backend',
+  'developpeur-mobile',
+  'devops-cloud',
 ];
 
 /// Parcours de repli si aucun score ne se dégage.

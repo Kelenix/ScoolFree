@@ -1,0 +1,351 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "avance",
+  "module": "Microservices — Concepts et communication inter-services",
+  "lesson": {
+    "title": "Découper une application en services indépendants",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une architecture microservices découpe une application en plusieurs services indépendants, chacun responsable d'un domaine métier précis (utilisateurs, commandes, paiements), déployables et évolutifs séparément, par opposition à une application monolithique unique regroupant tout ce code."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Les microservices communiquent généralement entre eux via des appels réseau (souvent des API REST ou des files d'attente), chaque service possédant typiquement sa propre base de données, sans accès direct à celle d'un autre service."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Cette architecture apporte une plus grande flexibilité (chaque service peut être développé, déployé et mis à l'échelle indépendamment), mais introduit aussi une complexité supplémentaire liée à la communication réseau entre services et à la cohérence des données réparties."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Une architecture microservices fonctionne comme plusieurs ateliers spécialisés dans une usine, chacun responsable d'une étape précise de production, communiquant entre eux via des livraisons organisées, plutôt qu'un unique atelier géant réalisant toutes les étapes sous le même toit."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "microservices-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Qu'est-ce qui caractérise fondamentalement une architecture microservices, par opposition à une application monolithique ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'application est découpée en plusieurs services indépendants, chacun responsable d'un domaine métier précis, déployables et évolutifs séparément, plutôt qu'un seul bloc de code unique regroupant toutes les fonctionnalités.", "is_correct": true },
+        { "id": "b", "text": "Une architecture microservices n'utilise techniquement jamais de base de données, contrairement à une application monolithique.", "is_correct": false },
+        { "id": "c", "text": "Une architecture microservices ne peut fonctionner qu'avec un unique langage de programmation pour l'ensemble de ses services.", "is_correct": false },
+        { "id": "d", "text": "Une architecture microservices élimine complètement le besoin d'une API pour communiquer avec le client final.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une architecture microservices divise une application en plusieurs services distincts et indépendants, chacun centré sur une responsabilité métier précise (comme la gestion des utilisateurs, ou celle des commandes), pouvant être développé, déployé, et mis à l'échelle séparément des autres. Une application monolithique, à l'inverse, regroupe généralement l'ensemble de ces fonctionnalités dans une seule base de code unique, déployée comme un tout indivisible.",
+      "wrong_answer_explanations": {
+        "b": "Chaque microservice utilise très généralement sa propre base de données, souvent même plus qu'une application monolithique classique qui n'en utiliserait qu'une seule partagée par l'ensemble du code.",
+        "c": "L'un des avantages fréquemment cités des microservices est justement la possibilité d'utiliser un langage ou une technologie différente pour chaque service, selon ce qui convient le mieux à sa responsabilité précise, sans obligation d'uniformité totale.",
+        "d": "Une architecture microservices continue généralement d'exposer une ou plusieurs API (souvent via une passerelle API centrale) pour permettre au client final d'interagir avec l'ensemble du système, exactement comme une application monolithique le ferait."
+      },
+      "memory_tip": "Les microservices découpent une application en services indépendants par domaine métier, déployables séparément, contrairement à un monolithe unique.",
+      "concept_tested": "definition_microservices_vs_monolithe"
+    },
+    {
+      "id_temp": "microservices-002",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : dans une architecture microservices bien conçue, chaque service possède typiquement sa propre base de données, sans accès direct à celle d'un autre service.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Chaque microservice gère typiquement sa propre base de données, dédiée à son domaine métier précis, sans qu'un autre service n'y accède directement. Si un service a besoin d'une information gérée par un autre service (comme le service des commandes ayant besoin d'informations sur un utilisateur), il doit passer par un appel réseau (souvent une API) exposé par ce service concerné, plutôt que d'interroger directement sa base de données interne, préservant ainsi l'indépendance et l'encapsulation de chaque service.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait un principe architectural fondamental des microservices bien conçus, où chaque service encapsule sa propre base de données, sans accès direct par d'autres services, préservant leur indépendance."
+      },
+      "memory_tip": "Chaque microservice possède typiquement sa propre base de données, accessible uniquement via ses propres API, jamais directement par un autre service.",
+      "concept_tested": "principe_base_donnees_dediee_microservice"
+    },
+    {
+      "id_temp": "microservices-003",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le terme désignant le point d'entrée unique centralisant les requêtes des clients avant de les router vers les microservices appropriés.",
+      "code_snippet": "La ___ API reçoit les requêtes des clients et les redirige vers le microservice approprié.",
+      "choices": [
+        { "id": "a", "text": "base de données", "is_correct": false },
+        { "id": "b", "text": "passerelle (gateway)", "is_correct": true },
+        { "id": "c", "text": "variable d'environnement", "is_correct": false },
+        { "id": "d", "text": "migration", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une passerelle API (API Gateway) est un point d'entrée unique et centralisé, recevant les requêtes des clients externes et les redirigeant vers le microservice approprié en interne, selon l'URL ou d'autres critères. Cela simplifie l'expérience du client, qui n'a besoin de connaître qu'un seul point d'entrée, sans avoir à connaître ni gérer directement l'adresse de chaque microservice individuel composant le système.",
+      "wrong_answer_explanations": {
+        "a": "Une base de données stocke des données persistantes ; ce n'est pas elle qui route les requêtes des clients vers les microservices appropriés.",
+        "c": "Une variable d'environnement configure un paramètre précis d'une application ; ce n'est pas un mécanisme de routage des requêtes clients.",
+        "d": "Une migration décrit une modification du schéma d'une base de données ; sans rapport avec le routage des requêtes clients vers les microservices."
+      },
+      "memory_tip": "Une passerelle API (API Gateway) centralise le point d'entrée des clients, routant leurs requêtes vers le microservice approprié.",
+      "concept_tested": "definition_passerelle_api_gateway"
+    },
+    {
+      "id_temp": "microservices-004",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Le service des commandes a besoin du nom d'un utilisateur pour afficher une commande, mais ce nom est géré par le service des utilisateurs, une base de données distincte. Comment le service des commandes obtient-il généralement cette information ?",
+      "code_snippet": "// Service commandes\nconst utilisateur = await fetch(\"http://service-utilisateurs/api/utilisateurs/\" + utilisateurId);\nconst nom = (await utilisateur.json()).nom;",
+      "choices": [
+        { "id": "a", "text": "Le service des commandes interroge directement la base de données interne du service des utilisateurs, sans passer par une API.", "is_correct": false },
+        { "id": "b", "text": "Cette situation est techniquement impossible dans une architecture microservices, chaque service devant être totalement isolé sans aucune communication entre eux.", "is_correct": false },
+        { "id": "c", "text": "Le service des commandes effectue un appel réseau (souvent une requête API) vers le service des utilisateurs, qui lui renvoie l'information demandée, plutôt que d'accéder directement à sa base de données interne.", "is_correct": true },
+        { "id": "d", "text": "Le service des commandes duplique automatiquement l'intégralité de la base de données du service des utilisateurs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Puisque chaque microservice encapsule sa propre base de données sans accès direct par les autres services, le service des commandes doit effectuer un appel réseau (ici, une requête HTTP vers une API exposée par le service des utilisateurs) pour obtenir l'information dont il a besoin, plutôt que d'accéder directement à la base de données interne du service des utilisateurs, ce qui violerait le principe d'encapsulation propre à cette architecture.",
+      "wrong_answer_explanations": {
+        "a": "Accéder directement à la base de données interne d'un autre service violerait le principe d'encapsulation des microservices, précisément conçu pour éviter ce type de couplage direct entre bases de données.",
+        "b": "La communication entre microservices est non seulement possible, mais essentielle au fonctionnement global du système ; les services collaborent constamment via des appels réseau pour accomplir des fonctionnalités impliquant plusieurs domaines métier.",
+        "d": "Dupliquer l'intégralité d'une base de données d'un autre service ne serait ni pratique ni recommandé ; les services communiquent plutôt à la demande via des appels réseau ciblés, pour l'information réellement nécessaire à un instant donné."
+      },
+      "memory_tip": "Un microservice ayant besoin d'une donnée gérée par un autre service doit effectuer un appel réseau vers ce service, jamais accéder directement à sa base de données interne.",
+      "concept_tested": "communication_reseau_entre_microservices"
+    },
+    {
+      "id_temp": "microservices-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque concept lié aux microservices à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Microservice", "right": "Service indépendant responsable d'un domaine métier précis" },
+        { "left": "Passerelle API (API Gateway)", "right": "Point d'entrée unique centralisant et routant les requêtes des clients" },
+        { "left": "Base de données dédiée par service", "right": "Chaque service encapsule ses propres données, sans accès direct externe" },
+        { "left": "Communication inter-services", "right": "Appels réseau (API, files d'attente) permettant à des services de collaborer" }
+      ],
+      "correct_answer_explanation": "Ces quatre concepts forment les bases essentielles d'une architecture microservices. Chaque microservice encapsule un domaine métier précis et ses propres données. La passerelle API centralise l'accès pour les clients externes. Et la communication inter-services, via des appels réseau (API REST ou files d'attente), permet aux différents services de collaborer pour accomplir des fonctionnalités impliquant plusieurs domaines métier distincts.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chaque microservice encapsule un domaine et ses données, la passerelle centralise l'accès client, et la communication réseau permet leur collaboration.",
+      "concept_tested": "vocabulaire_base_microservices"
+    },
+    {
+      "id_temp": "microservices-006",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi une architecture microservices introduit-elle une complexité supplémentaire liée à la cohérence des données, comparée à une application monolithique avec une seule base de données ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une architecture microservices ne peut techniquement jamais stocker de données de façon persistante, quel que soit le service concerné.", "is_correct": false },
+        { "id": "b", "text": "Cette complexité supplémentaire ne concerne que les applications utilisant exclusivement des bases de données NoSQL.", "is_correct": false },
+        { "id": "c", "text": "Une architecture microservices élimine complètement le besoin de gérer la moindre cohérence de données, quel que soit le contexte.", "is_correct": false },
+        { "id": "d", "text": "Avec des données réparties entre plusieurs bases de données distinctes (une par service), garantir qu'une opération impliquant plusieurs services se déroule de façon cohérente (tout réussit, ou rien ne change) devient plus complexe qu'avec une transaction classique au sein d'une seule base de données.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Dans une base de données unique, une transaction classique peut garantir qu'un ensemble d'opérations réussit entièrement, ou échoue entièrement sans laisser de modification partielle (une propriété vue dans un module ultérieur sur les transactions ACID). Avec des données réparties entre plusieurs bases distinctes (une par microservice), une opération impliquant plusieurs services (comme réserver un produit et débiter un compte simultanément) ne peut plus s'appuyer sur une transaction classique unique couvrant l'ensemble ; il faut alors des mécanismes plus complexes (comme des transactions distribuées ou des patterns de compensation) pour gérer les cas où une partie de l'opération réussirait pendant qu'une autre échouerait.",
+      "wrong_answer_explanations": {
+        "a": "Chaque microservice stocke généralement des données de façon parfaitement persistante dans sa propre base de données ; ce n'est pas une limitation technique de cette architecture.",
+        "b": "Cette complexité de cohérence des données réparties concerne les architectures microservices en général, indépendamment du type de base de données (relationnelle ou NoSQL) utilisé par chaque service individuel.",
+        "c": "Une architecture microservices ne élimine jamais le besoin de gérer la cohérence des données ; elle rend au contraire ce défi plus complexe à résoudre, du fait de la répartition des données entre plusieurs bases distinctes."
+      },
+      "memory_tip": "Des données réparties entre plusieurs bases distinctes rendent la cohérence d'une opération multi-services plus complexe qu'une transaction classique unique.",
+      "concept_tested": "complexite_coherence_donnees_reparties"
+    },
+    {
+      "id_temp": "microservices-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette architecture, censée respecter les principes des microservices, viole en réalité l'un de ses principes fondamentaux. Quelle ligne illustre ce problème ?",
+      "code_snippet": "1: // Service commandes\n2: const connexionBDDUtilisateurs = connecterA(\"base_utilisateurs\");\n3: const utilisateur = await connexionBDDUtilisateurs.query(\n4:   \"SELECT nom FROM utilisateurs WHERE id = ?\", [utilisateurId]\n5: );",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 (et son utilisation en ligne 3-4) : le service commandes se connecte directement à la base de données du service utilisateurs et y exécute une requête SQL, violant le principe d'encapsulation des données propre à chaque microservice, plutôt que de passer par une API exposée par le service utilisateurs.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le service des commandes se connecte ici directement à la base de données du service des utilisateurs (base_utilisateurs) et y exécute une requête SQL directe, ce qui viole le principe fondamental d'encapsulation des microservices, selon lequel chaque service devrait accéder aux données d'un autre service uniquement via l'API que ce dernier expose, jamais en accédant directement à sa base de données interne. Ce couplage direct rend les deux services étroitement dépendants l'un de l'autre (par exemple, si le schéma de la base utilisateurs change, le service commandes casserait immédiatement), annulant l'un des principaux bénéfices recherchés par cette architecture : l'indépendance entre services.",
+      "wrong_answer_explanations": {
+        "b": "Le commentaire indiquant le service concerné est simplement informatif, sans effet sur le problème réel du code qui suit.",
+        "c": "La syntaxe de l'appel à query() est correcte en elle-même ; le problème n'est pas la syntaxe de cet appel, mais le fait qu'il cible directement la base de données d'un autre service.",
+        "d": "La requête SQL elle-même est syntaxiquement valide ; le problème est architectural (accès direct à une base de données étrangère), pas une erreur de syntaxe SQL."
+      },
+      "memory_tip": "Accéder directement à la base de données d'un autre microservice viole le principe d'encapsulation, créant un couplage direct et fragile entre services.",
+      "concept_tested": "violation_encapsulation_acces_direct_base_autre_service"
+    },
+    {
+      "id_temp": "microservices-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets dans l'ordre le déroulement typique d'une requête client dans une architecture microservices avec passerelle API.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le client envoie sa requête vers la passerelle API, seul point d'entrée qu'il connaît." },
+        { "id": "b", "text": "La passerelle identifie le microservice concerné selon l'URL ou d'autres critères de la requête." },
+        { "id": "c", "text": "La passerelle redirige la requête vers ce microservice précis, qui la traite." },
+        { "id": "d", "text": "Le microservice renvoie sa réponse à la passerelle, qui la transmet finalement au client." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Ce cycle illustre le déroulement typique d'une requête cliente dans une architecture microservices avec passerelle API : le client envoie sa requête vers ce point d'entrée unique, la passerelle détermine quel microservice interne doit la traiter, redirige effectivement la requête vers ce service, qui la traite et renvoie sa réponse à la passerelle, laquelle transmet enfin cette réponse au client, qui n'a jamais eu besoin de connaître directement l'existence ni l'adresse du microservice ayant réellement traité sa demande.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le client passe toujours par la passerelle, qui identifie et redirige vers le bon microservice, puis relaie sa réponse au client.",
+      "concept_tested": "cycle_requete_client_passerelle_microservice"
+    },
+    {
+      "id_temp": "microservices-009",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : une architecture microservices est toujours préférable à une architecture monolithique, quelle que soit la taille ou la complexité réelle du projet concerné.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Les microservices apportent des bénéfices réels (indépendance de déploiement, mise à l'échelle ciblée) mais aussi une complexité opérationnelle significative (gestion de multiples déploiements, communication réseau, cohérence des données réparties, monitoring distribué). Pour un projet de petite ou moyenne envergure, avec une équipe réduite, cette complexité peut largement dépasser les bénéfices apportés, rendant souvent une architecture monolithique bien structurée plus appropriée dans ce contexte, au moins dans un premier temps.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse surestimerait les microservices comme une solution universellement supérieure, alors que leur pertinence dépend fortement du contexte réel (taille de l'équipe, complexité du domaine métier, besoins réels de mise à l'échelle indépendante)."
+      },
+      "memory_tip": "La pertinence des microservices dépend du contexte réel du projet ; une architecture monolithique bien structurée reste souvent préférable pour un projet plus modeste.",
+      "concept_tested": "nuance_pertinence_microservices_selon_contexte"
+    },
+    {
+      "id_temp": "microservices-010",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le terme désignant une application organisée comme un unique bloc de code regroupant l'ensemble de ses fonctionnalités, par opposition à des microservices.",
+      "code_snippet": "Une application ___ regroupe l'ensemble de ses fonctionnalités dans une seule base de code déployée comme un tout.",
+      "choices": [
+        { "id": "a", "text": "distribuée", "is_correct": false },
+        { "id": "b", "text": "monolithique", "is_correct": true },
+        { "id": "c", "text": "conteneurisée", "is_correct": false },
+        { "id": "d", "text": "asynchrone", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une application monolithique regroupe l'ensemble de ses fonctionnalités (gestion des utilisateurs, des commandes, des paiements) au sein d'une seule et même base de code, déployée comme un tout indivisible, par opposition à une architecture microservices qui découperait ces mêmes fonctionnalités en services indépendants et déployables séparément.",
+      "wrong_answer_explanations": {
+        "a": "'Distribuée' décrirait plutôt une architecture répartie sur plusieurs machines ou services, un concept plus proche des microservices que du monolithe qu'elle s'oppose ici à décrire.",
+        "c": "'Conteneurisée' décrit une technique de déploiement (via des conteneurs comme Docker), utilisable aussi bien pour un monolithe que pour des microservices ; ce n'est pas ce terme précis recherché ici.",
+        "d": "'Asynchrone' décrit un mode de traitement non bloquant, sans rapport avec la structure organisationnelle globale de l'application en un seul bloc ou en plusieurs services."
+      },
+      "memory_tip": "Une application monolithique regroupe toutes ses fonctionnalités en une seule base de code, déployée comme un tout indivisible.",
+      "concept_tested": "definition_monolithe"
+    },
+    {
+      "id_temp": "microservices-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi la mise à l'échelle indépendante de chaque microservice est-elle souvent citée comme l'un des avantages majeurs de cette architecture ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Chaque microservice élimine automatiquement le besoin de toute forme de mise à l'échelle, quel que soit le volume de trafic reçu.", "is_correct": false },
+        { "id": "b", "text": "Un monolithe peut techniquement être mis à l'échelle exactement de la même façon ciblée qu'une architecture microservices, sans aucune différence pratique.", "is_correct": false },
+        { "id": "c", "text": "Si un service précis (comme celui des paiements lors d'une période de forte affluence) subit une charge bien plus importante que les autres, on peut augmenter uniquement ses ressources (davantage d'instances de ce service précis), sans avoir besoin de dupliquer inutilement l'ensemble de l'application entière comme cela serait nécessaire avec un monolithe.", "is_correct": true },
+        { "id": "d", "text": "La mise à l'échelle indépendante n'est pertinente que pour des services ne gérant aucune donnée persistante.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Dans un monolithe, mettre à l'échelle l'application signifie généralement dupliquer l'intégralité du bloc de code (même les parties peu sollicitées), car il n'est pas possible de dimensionner séparément une seule fonctionnalité interne. Avec des microservices, si un seul service (comme celui des paiements lors d'un pic d'activité) nécessite davantage de ressources, on peut n'augmenter que ce service précis (par exemple en ajoutant des instances supplémentaires), sans avoir à dupliquer inutilement l'ensemble des autres services qui n'en ont pas besoin, une utilisation plus efficace et ciblée des ressources disponibles.",
+      "wrong_answer_explanations": {
+        "a": "Chaque microservice nécessite toujours une réflexion et une configuration de mise à l'échelle selon son propre volume de trafic ; rien n'est éliminé automatiquement, cette gestion doit être mise en place explicitement.",
+        "b": "Un monolithe ne peut généralement mettre à l'échelle qu'en dupliquant l'ensemble de son bloc de code, sans possibilité de cibler une seule fonctionnalité interne indépendamment des autres, contrairement à un microservice isolé.",
+        "d": "La mise à l'échelle indépendante s'applique à tout type de microservice, qu'il gère ou non des données persistantes ; ce n'est pas une limitation liée à la nature des données traitées."
+      },
+      "memory_tip": "Un microservice surchargé peut être mis à l'échelle isolément, sans dupliquer inutilement l'ensemble des autres services, contrairement à un monolithe.",
+      "concept_tested": "avantage_mise_echelle_ciblee_microservices"
+    },
+    {
+      "id_temp": "microservices-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Le service des utilisateurs subit une panne temporaire. Que se passe-t-il pour le service des commandes, s'il tente d'appeler ce service pour obtenir le nom d'un utilisateur, sans avoir prévu de gestion d'erreur particulière ?",
+      "code_snippet": "async function obtenirNomUtilisateur(id) {\n  const reponse = await fetch(\"http://service-utilisateurs/api/utilisateurs/\" + id);\n  return (await reponse.json()).nom;\n}",
+      "choices": [
+        { "id": "a", "text": "Le service des commandes continue de fonctionner parfaitement, car les microservices sont par nature totalement immunisés contre les pannes des autres services.", "is_correct": false },
+        { "id": "b", "text": "Le service des utilisateurs redémarre automatiquement dès qu'un autre service tente de l'appeler.", "is_correct": false },
+        { "id": "c", "text": "Cette situation est techniquement impossible, un microservice ne pouvant jamais tomber en panne dans une architecture bien conçue.", "is_correct": false },
+        { "id": "d", "text": "Sans gestion d'erreur explicite, cet appel réseau échouerait probablement (délai dépassé ou erreur de connexion), et cette erreur non gérée pourrait se propager et affecter le fonctionnement du service des commandes pour cette opération précise, illustrant la nécessité de prévoir une gestion des pannes inter-services.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Sans gestion d'erreur explicite (comme un bloc try/catch, un mécanisme de repli, ou un disjoncteur/circuit breaker), un appel réseau échouant à cause d'une panne du service cible se propagerait comme une exception non gérée, potentiellement affectant tout le traitement de la requête en cours dans le service appelant. C'est précisément pour cette raison qu'une architecture microservices robuste doit intégrer des mécanismes de résilience (gestion explicite des erreurs, tentatives de repli, valeurs par défaut) pour limiter l'impact d'une panne d'un service sur les autres services qui en dépendent.",
+      "wrong_answer_explanations": {
+        "a": "Les microservices ne sont absolument pas immunisés par défaut contre les pannes des autres services dont ils dépendent ; cette résilience doit être explicitement conçue et implémentée, elle n'est jamais automatique.",
+        "b": "Aucun mécanisme automatique de ce type n'existe par défaut ; un service en panne nécessite généralement une intervention (redémarrage manuel ou automatisé via un outil d'orchestration dédié), pas un simple appel entrant d'un autre service.",
+        "c": "Une panne d'un service individuel reste tout à fait possible dans une architecture microservices, exactement comme pour n'importe quel système logiciel ; c'est justement pour cette raison que la résilience face à ce type de panne doit être activement conçue."
+      },
+      "memory_tip": "Sans gestion explicite des pannes inter-services, l'échec d'un appel réseau vers un service en panne peut se propager et affecter le service appelant.",
+      "concept_tested": "consequence_panne_service_sans_gestion_erreur"
+    },
+    {
+      "id_temp": "microservices-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code, censé gérer proprement une panne du service des utilisateurs, laisse malgré tout planter le service des commandes. Quelle ligne pose problème ?",
+      "code_snippet": "1: async function obtenirNomUtilisateur(id) {\n2:   const reponse = await fetch(\"http://service-utilisateurs/api/utilisateurs/\" + id);\n3:   return (await reponse.json()).nom;\n4: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 4 : cette fonction ne contient aucun bloc try/catch, donc si l'appel réseau échoue (à cause d'une panne du service des utilisateurs), l'exception résultante n'est jamais interceptée ni gérée, se propageant potentiellement de façon incontrôlée dans le service des commandes.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans bloc try/catch entourant cet appel réseau, une panne du service des utilisateurs (rendant cet appel fetch() en échec) provoquerait une exception non interceptée, qui se propagerait potentiellement dans le service des commandes appelant cette fonction, sans qu'aucune réponse de repli ou message d'erreur clair ne soit prévu pour ce scénario. Il faudrait entourer cet appel d'un try/catch, avec une gestion appropriée en cas d'échec, comme renvoyer une valeur par défaut ('Utilisateur indisponible') plutôt que de laisser l'exception se propager sans contrôle.",
+      "wrong_answer_explanations": {
+        "b": "L'appel fetch() lui-même est syntaxiquement correct ; le problème est l'absence de gestion de son échec potentiel.",
+        "c": "L'extraction du nom depuis la réponse JSON est syntaxiquement correcte, à condition que l'appel précédent ait réussi ; le problème est l'absence de gestion du cas où il échouerait.",
+        "d": "La déclaration de la fonction est syntaxiquement correcte ; le problème est l'absence d'un mécanisme de gestion d'erreur dans son corps."
+      },
+      "memory_tip": "Tout appel réseau vers un autre microservice devrait être entouré d'une gestion d'erreur explicite, pour éviter qu'une panne ne se propage de façon incontrôlée.",
+      "concept_tested": "erreur_absence_gestion_panne_appel_inter_service"
+    },
+    {
+      "id_temp": "microservices-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque défi lié aux microservices à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Cohérence des données réparties", "right": "Garantir qu'une opération multi-services reste cohérente sans transaction classique unique" },
+        { "left": "Résilience face aux pannes inter-services", "right": "Gérer explicitement l'échec d'un appel réseau vers un service potentiellement en panne" },
+        { "left": "Complexité opérationnelle accrue", "right": "Multiples déploiements, communication réseau, et monitoring distribué à gérer" },
+        { "left": "Couplage via un accès direct à une base étrangère", "right": "Viole l'encapsulation et fragilise l'indépendance entre services" }
+      ],
+      "correct_answer_explanation": "Ces quatre défis illustrent les compromis réels d'une architecture microservices, à mettre en balance avec ses bénéfices en termes de flexibilité et de mise à l'échelle ciblée. Comprendre ces défis permet de décider en connaissance de cause si cette architecture est réellement adaptée à un projet donné, plutôt que de l'adopter par simple tendance sans en mesurer la complexité réelle.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ces défis (cohérence, résilience, complexité opérationnelle, couplage) doivent être mis en balance avec les bénéfices réels des microservices pour un projet donné.",
+      "concept_tested": "synthese_defis_microservices"
+    },
+    {
+      "id_temp": "microservices-015",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi de nombreuses équipes choisissent-elles de démarrer un nouveau projet avec une architecture monolithique bien structurée, plutôt que de découper immédiatement en microservices dès le premier jour ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une architecture microservices est techniquement impossible à mettre en place pour un tout nouveau projet, quel que soit le contexte.", "is_correct": false },
+        { "id": "b", "text": "Un monolithe bien structuré est plus simple et rapide à développer initialement, et les frontières entre domaines métier (qui deviendraient éventuellement des microservices séparés) sont souvent plus faciles à identifier une fois le projet suffisamment mûr, plutôt que de deviner ce découpage dès le tout début, quand les besoins réels du domaine métier restent encore incertains.", "is_correct": true },
+        { "id": "c", "text": "Un monolithe ne peut techniquement jamais être ultérieurement découpé en microservices, une fois développé.", "is_correct": false },
+        { "id": "d", "text": "Cette pratique est purement une question de préférence esthétique des développeurs, sans justification technique réelle.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Au tout début d'un projet, les frontières réelles entre domaines métier (quelles fonctionnalités devraient être regroupées, lesquelles devraient être séparées) sont souvent encore incertaines et peuvent évoluer significativement à mesure que le produit et sa compréhension du métier mûrissent. Découper prématurément en microservices, avant que ces frontières ne soient bien comprises, risque de créer un découpage inadapté, coûteux à corriger ensuite (fusionner ou re-séparer des services mal délimités étant plus complexe que d'ajuster du code au sein d'un même monolithe). Démarrer avec un monolithe bien structuré, avec une séparation claire des responsabilités en interne, permet souvent d'identifier plus tard, une fois le projet mûr, les frontières naturelles qui justifieraient un découpage en microservices distincts.",
+      "wrong_answer_explanations": {
+        "a": "Une architecture microservices peut tout à fait être mise en place dès le début d'un nouveau projet ; ce n'est jamais une impossibilité technique, seulement un choix qui comporte des compromis à évaluer selon le contexte.",
+        "c": "Un monolithe bien structuré, avec des responsabilités internes clairement séparées, peut tout à fait être progressivement découpé en microservices ultérieurement, une pratique courante appelée parfois 'extraction de services'.",
+        "d": "Ce choix repose sur des considérations techniques réelles (incertitude initiale des frontières métier, complexité opérationnelle des microservices), pas sur une simple préférence esthétique sans justification concrète."
+      },
+      "memory_tip": "Démarrer avec un monolithe laisse le temps d'identifier les frontières métier réelles, avant un éventuel découpage ultérieur en microservices mieux délimités.",
+      "concept_tested": "raison_demarrer_monolithe_avant_microservices"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Microservice",
+      "short_definition": "Service indépendant responsable d'un domaine métier précis, déployable séparément.",
+      "concrete_example": "Un service dédié aux commandes, distinct du service dédié aux utilisateurs."
+    },
+    {
+      "term": "Monolithe",
+      "short_definition": "Application regroupant l'ensemble de ses fonctionnalités en une seule base de code déployée comme un tout.",
+      "concrete_example": "Une application unique gérant utilisateurs, commandes et paiements dans le même code."
+    },
+    {
+      "term": "Passerelle API (API Gateway)",
+      "short_definition": "Point d'entrée unique centralisant et routant les requêtes des clients vers les microservices.",
+      "concrete_example": "Le client n'appelle que la passerelle, qui redirige vers le bon service en interne."
+    },
+    {
+      "term": "Communication inter-services",
+      "short_definition": "Appels réseau (API, files d'attente) permettant à des microservices de collaborer.",
+      "concrete_example": "Le service commandes appelle l'API du service utilisateurs pour obtenir un nom."
+    }
+  ]
+}

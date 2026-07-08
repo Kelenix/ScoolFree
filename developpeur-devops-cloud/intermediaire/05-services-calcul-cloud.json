@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "intermediaire",
+  "module": "Services de calcul cloud (instances et serverless)",
+  "lesson": {
+    "title": "Choisir la bonne forme de puissance de calcul",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une instance de calcul cloud est une machine virtuelle louée à la demande, disposant de ses propres ressources (CPU, RAM, stockage), sur laquelle on installe et exécute son propre système d'exploitation et ses propres applications, comme un serveur physique mais géré à distance."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une instance à la demande offre une flexibilité maximale à tarif plus élevé, une instance réservée réduit ce tarif en échange d'un engagement de durée, et une instance spot exploite de la capacité inutilisée à tarif très réduit, mais peut être interrompue par le fournisseur à tout moment."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Le calcul serverless (Function as a Service) exécute du code à la demande sans gérer directement de serveur ni d'instance, facturé selon le temps d'exécution réel, adapté à des événements ponctuels et peu fréquents plutôt qu'à une charge de travail continue."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Sans sauvegarde régulière de l'avancement (checkpoint), une tâche longue exécutée sur une instance spot interrompue perd tout son travail non sauvegardé. Un groupe de sécurité mal configuré (comme SSH ouvert à 0.0.0.0/0) expose une instance à des tentatives de connexion depuis le monde entier."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Une instance à la demande ressemble à une chambre d'hôtel réservée nuit par nuit ; une instance réservée à un bail annuel moins cher au mois ; une instance spot à une chambre vendue à prix cassé mais pouvant être reprise si un client payant le tarif plein se présente ; le serverless ressemble à ne payer que les minutes où l'on utilise réellement une salle de réunion partagée."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "calcul-cloud-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce qu'une instance de calcul cloud (comme une VM chez un fournisseur cloud) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une machine virtuelle louée à la demande chez un fournisseur cloud, disposant de ses propres ressources (CPU, RAM, stockage), sur laquelle on installe et exécute son propre système d'exploitation et ses propres applications.", "is_correct": true },
+        { "id": "b", "text": "Un service qui exécute automatiquement du code sans jamais nécessiter la moindre configuration de ressources CPU ou RAM.", "is_correct": false },
+        { "id": "c", "text": "Un conteneur Docker géré automatiquement par le fournisseur cloud, sans aucune machine virtuelle sous-jacente.", "is_correct": false },
+        { "id": "d", "text": "Un espace de stockage cloud dédié exclusivement à l'archivage de fichiers, sans capacité de calcul.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une instance de calcul cloud est une machine virtuelle louée à la demande, disposant de ses propres ressources de calcul (CPU, RAM) et de stockage, sur laquelle on installe et exécute son propre système d'exploitation et ses propres applications, comme un serveur classique mais hébergé et géré à distance chez un fournisseur cloud.",
+      "wrong_answer_explanations": {
+        "b": "C'est plutôt la description d'un service serverless ; une instance de calcul cloud classique nécessite bien de choisir explicitement un type d'instance définissant ses ressources CPU et RAM.",
+        "c": "Un conteneur peut être exécuté sur une instance de calcul cloud (ou via un service de conteneurs géré), mais une instance de calcul en elle-même n'est pas un conteneur Docker ; c'est une machine virtuelle complète.",
+        "d": "Une instance de calcul cloud dispose bien d'une capacité de calcul (CPU, RAM), contrairement à un simple espace de stockage dédié à l'archivage de fichiers."
+      },
+      "memory_tip": "Une instance de calcul cloud = une VM louée à la demande, avec ses propres ressources CPU/RAM/stockage.",
+      "concept_tested": "definition_instance_calcul_cloud"
+    },
+    {
+      "id_temp": "calcul-cloud-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Arrêter une instance de calcul cloud (sans la supprimer) interrompt généralement la facturation liée au temps de calcul (CPU), même si certains coûts annexes (comme le stockage associé) peuvent parfois continuer à s'appliquer.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est globalement exact : arrêter une instance (sans la supprimer définitivement) interrompt généralement la facturation liée au temps de calcul consommé, tout en pouvant laisser subsister certains coûts annexes, comme le stockage associé qui reste réservé même instance arrêtée, selon les modalités précises du fournisseur cloud utilisé.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est globalement vraie : la facturation du temps de calcul cesse généralement à l'arrêt d'une instance, même si des coûts annexes (comme le stockage) peuvent parfois continuer à s'appliquer selon le fournisseur."
+      },
+      "memory_tip": "Arrêter une instance stoppe généralement la facturation du calcul, mais pas forcément celle du stockage associé.",
+      "concept_tested": "facturation_instance_arretee"
+    },
+    {
+      "id_temp": "calcul-cloud-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette description d'une catégorie de type d'instance.",
+      "code_snippet": "Un type d'instance ___ propose généralement un grand nombre de vCPU par rapport à sa quantité de RAM, adapté à des charges de travail fortement consommatrices de calcul plutôt que de mémoire.",
+      "choices": [
+        { "id": "a", "text": "optimisé pour la mémoire", "is_correct": false },
+        { "id": "b", "text": "optimisé pour le calcul", "is_correct": true },
+        { "id": "c", "text": "optimisé pour le stockage", "is_correct": false },
+        { "id": "d", "text": "à usage général", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un type d'instance 'optimisé pour le calcul' (compute-optimized) propose un ratio élevé de vCPU par rapport à la RAM, adapté à des charges de travail fortement consommatrices de puissance de calcul (comme du traitement intensif ou du rendu), plutôt qu'à des besoins mémoire importants.",
+      "wrong_answer_explanations": {
+        "a": "Un type d'instance 'optimisé pour la mémoire' propose au contraire un ratio élevé de RAM par rapport aux vCPU, adapté à des charges de travail nécessitant beaucoup de mémoire (comme certaines bases de données en mémoire), pas à un besoin de calcul intensif.",
+        "c": "Un type d'instance 'optimisé pour le stockage' privilégie une capacité et des performances de stockage élevées, pas un ratio vCPU/RAM particulier orienté calcul.",
+        "d": "Un type d'instance 'à usage général' propose un équilibre entre CPU, RAM et réseau, sans privilégier spécifiquement un grand nombre de vCPU par rapport à la RAM."
+      },
+      "memory_tip": "Optimisé pour le calcul = beaucoup de vCPU par rapport à la RAM, adapté aux charges fortement consommatrices de calcul.",
+      "concept_tested": "type_instance_optimise_calcul"
+    },
+    {
+      "id_temp": "calcul-cloud-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "En comparant strictement ces deux tarifs sur 10 heures d'exécution ininterrompue, quelle économie représenterait l'utilisation d'une instance spot plutôt qu'à la demande pour cette tâche ?",
+      "code_snippet": "// Instance à la demande (on-demand) : 0,10 $/heure, disponibilité garantie tant qu'elle tourne\n// Instance spot (spot instance) : 0,03 $/heure, mais peut être interrompue par le fournisseur\n// à tout moment s'il a besoin de récupérer cette capacité pour un client payant le tarif on-demand\n\n// Une tâche de traitement par lots (batch) tolérante aux interruptions tourne pendant 10 heures.",
+      "choices": [
+        { "id": "a", "text": "Aucune économie, les deux types d'instances étant facturés au même tarif horaire une fois la tâche terminée.", "is_correct": false },
+        { "id": "b", "text": "0,03 $ d'économie au total, l'écart de tarif horaire ne s'appliquant qu'à la toute première heure d'exécution.", "is_correct": false },
+        { "id": "c", "text": "0,70 $ d'économie au total (10 × 0,10 $ = 1,00 $ contre 10 × 0,03 $ = 0,30 $), à condition que la tâche ne soit jamais interrompue par le fournisseur pendant ces 10 heures, un risque à prendre en compte pour ce type d'instance moins chère mais moins garantie.", "is_correct": true },
+        { "id": "d", "text": "1,00 $ d'économie, l'instance spot étant totalement gratuite au-delà de la première heure d'utilisation.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "10 heures à 0,10 $/heure (à la demande) coûtent 1,00 $ au total, contre 10 heures à 0,03 $/heure (spot) soit 0,30 $, soit une économie de 0,70 $. Cette économie n'est toutefois réalisable que si la tâche n'est jamais interrompue par le fournisseur pendant ces 10 heures, un risque inhérent aux instances spot, à mettre en balance avec l'économie réalisée.",
+      "wrong_answer_explanations": {
+        "a": "Les deux types d'instances ont des tarifs horaires clairement différents (0,10 $ contre 0,03 $), ce qui produit une différence de coût total significative sur 10 heures.",
+        "b": "L'écart de tarif horaire s'applique à chacune des 10 heures d'exécution, pas seulement à la première ; l'économie totale se calcule donc sur l'ensemble de la durée.",
+        "d": "Une instance spot reste facturée à son tarif réduit pendant toute la durée d'utilisation ; elle ne devient jamais gratuite après une certaine durée."
+      },
+      "memory_tip": "L'économie d'une instance spot se calcule sur la durée totale d'utilisation, mais reste conditionnée à l'absence d'interruption par le fournisseur.",
+      "concept_tested": "calcul_economie_instance_spot"
+    },
+    {
+      "id_temp": "calcul-cloud-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque type de service de calcul cloud à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Instance à la demande (on-demand)", "right": "Facturée à l'usage réel, sans engagement de durée, offrant une flexibilité maximale mais un tarif horaire plus élevé" },
+        { "left": "Instance réservée", "right": "Engagement sur une durée déterminée (par exemple un an) en échange d'un tarif horaire réduit par rapport à l'instance à la demande" },
+        { "left": "Instance spot", "right": "Capacité inutilisée proposée à tarif très réduit, mais pouvant être interrompue par le fournisseur à tout moment" },
+        { "left": "Calcul serverless (Function as a Service)", "right": "Exécute du code à la demande sans gérer directement de serveur ni d'instance, facturé selon le temps d'exécution réel" }
+      ],
+      "correct_answer_explanation": "Ces quatre options couvrent un compromis entre flexibilité, coût et garantie de disponibilité : la demande maximise la flexibilité, la réservation réduit le coût contre un engagement, le spot minimise le coût au prix d'une disponibilité incertaine, et le serverless facture uniquement le temps d'exécution réel du code.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "On-demand = flexible mais cher ; réservée = engagement contre réduction ; spot = pas cher mais interruptible ; serverless = payé à l'exécution réelle.",
+      "concept_tested": "types_services_calcul_cloud"
+    },
+    {
+      "id_temp": "calcul-cloud-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une fonction serverless (Function as a Service) serait-elle souvent préférée à une instance de calcul classique pour traiter un événement ponctuel et peu fréquent (comme le redimensionnement d'une image uploadée occasionnellement) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une fonction serverless dispose techniquement de davantage de puissance de calcul qu'une instance classique, quelle que soit sa configuration.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une instance classique ne peut techniquement jamais exécuter de code déclenché par un événement ponctuel.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une fonction serverless élimine complètement le besoin d'écrire du code pour traiter cet événement.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une fonction serverless n'est facturée que pendant le temps d'exécution réel du code déclenché par l'événement, sans qu'il soit nécessaire de maintenir une instance allumée en permanence (et donc facturée en continu) dans l'attente d'un événement peu fréquent.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Pour un événement ponctuel et peu fréquent, maintenir une instance de calcul allumée en permanence dans l'attente de cet événement reviendrait à payer en continu pour une ressource utilisée seulement de façon sporadique. Une fonction serverless, facturée uniquement pendant le temps d'exécution réel du code déclenché par l'événement, évite ce gaspillage, sans nécessiter de gérer ni de maintenir un serveur allumé en permanence.",
+      "wrong_answer_explanations": {
+        "a": "Une fonction serverless n'a aucune puissance de calcul intrinsèquement supérieure à une instance classique ; ses ressources restent généralement limitées et configurables, comparables à celles d'une instance de taille modeste.",
+        "b": "Une instance classique peut parfaitement exécuter du code réagissant à un événement (via un script surveillant une file d'attente, par exemple) ; ce n'est pas une impossibilité technique, seulement moins économique pour un événement peu fréquent.",
+        "c": "Une fonction serverless nécessite toujours d'écrire le code métier traitant l'événement ; elle ne génère ni n'élimine ce besoin de développement, elle simplifie seulement la gestion de l'infrastructure sous-jacente."
+      },
+      "memory_tip": "Serverless facture seulement le temps d'exécution réel : idéal pour un événement peu fréquent, sans instance allumée en continu.",
+      "concept_tested": "interet_serverless_evenement_ponctuel"
+    },
+    {
+      "id_temp": "calcul-cloud-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Quel problème cette situation illustre-t-elle, très fréquent dans la gestion des ressources cloud ?",
+      "code_snippet": "1: # Une instance de calcul a été créée il y a 8 mois pour un test ponctuel\n2: # devant durer une seule journée.\n3: # Personne n'a pensé à l'arrêter ou la supprimer depuis.\n4: # Elle continue de tourner, sans aucun trafic ni utilisation réelle depuis des mois.",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 4 : cette instance oubliée continue d'être facturée en continu depuis 8 mois, sans apporter la moindre valeur réelle, illustrant un gaspillage de coûts cloud fréquent lorsque des ressources temporaires ne sont ni surveillées ni nettoyées après leur usage initial prévu.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : une instance de calcul cloud ne peut techniquement pas être utilisée pour un test ponctuel d'une seule journée.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : une instance sans trafic s'arrête techniquement toujours automatiquement au bout de quelques jours, quel que soit le fournisseur cloud.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : il est techniquement impossible d'arrêter ou de supprimer une instance plusieurs mois après sa création.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cette instance, créée pour un test ponctuel d'une seule journée, continue d'être facturée en continu depuis 8 mois sans apporter la moindre valeur réelle. C'est un exemple très fréquent de gaspillage de coûts cloud : des ressources temporaires oubliées, jamais nettoyées après leur usage initial prévu, continuant à générer des coûts inutiles pendant des mois, voire des années, faute de surveillance ou de processus de nettoyage régulier.",
+      "wrong_answer_explanations": {
+        "b": "Une instance de calcul cloud peut parfaitement être créée pour un usage aussi court qu'une seule journée ; ce n'est pas une limitation technique, c'est justement l'absence de suppression après cet usage qui pose problème ici.",
+        "c": "Aucun fournisseur cloud n'arrête automatiquement par défaut une instance simplement parce qu'elle ne reçoit plus de trafic ; elle continue de tourner (et d'être facturée) tant qu'elle n'est pas explicitement arrêtée ou supprimée.",
+        "d": "Une instance peut parfaitement être arrêtée ou supprimée à tout moment, quelle que soit son ancienneté ; rien ne l'en empêche techniquement, seul un manque de suivi organisationnel explique qu'elle continue de tourner ici."
+      },
+      "memory_tip": "Une ressource cloud temporaire non nettoyée après son usage initial continue de coûter indéfiniment : d'où l'intérêt d'un suivi et d'un nettoyage régulier des ressources.",
+      "concept_tested": "gaspillage_ressource_cloud_oubliee"
+    },
+    {
+      "id_temp": "calcul-cloud-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'utilisation d'une instance de calcul cloud, de sa création à son arrêt.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Arrêter ou supprimer l'instance une fois qu'elle n'est plus nécessaire, pour éviter des coûts inutiles" },
+        { "id": "b", "text": "Choisir un type d'instance et une image de système d'exploitation adaptés au besoin" },
+        { "id": "c", "text": "Déployer et démarrer l'application sur cette instance" },
+        { "id": "d", "text": "Lancer l'instance et configurer l'accès sécurisé (comme une paire de clés SSH)" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On choisit d'abord un type d'instance et une image adaptés au besoin, puis on la lance en configurant un accès sécurisé. L'application est ensuite déployée et démarrée sur cette instance, qui devrait finalement être arrêtée ou supprimée une fois qu'elle n'est plus nécessaire, pour éviter des coûts inutiles.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Choisir le type et l'image → lancer et sécuriser l'accès → déployer l'application → arrêter/supprimer une fois inutile.",
+      "concept_tested": "ordre_utilisation_instance_calcul"
+    },
+    {
+      "id_temp": "calcul-cloud-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Toutes les données stockées localement sur le disque d'une instance de calcul cloud sont automatiquement et systématiquement conservées indéfiniment, même après la suppression définitive (termination) de cette instance.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : de nombreux types de stockage local (éphémère) associés à une instance sont perdus définitivement lors de sa suppression (termination), contrairement à un volume de stockage persistant séparé, conçu spécifiquement pour survivre indépendamment du cycle de vie de l'instance qui l'utilise.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : le stockage local (éphémère) d'une instance est généralement perdu à sa suppression, d'où l'importance d'utiliser un volume de stockage persistant séparé pour toute donnée devant survivre à l'instance elle-même."
+      },
+      "memory_tip": "Le stockage éphémère d'une instance disparaît généralement à sa suppression : les données importantes doivent vivre sur un volume persistant séparé.",
+      "concept_tested": "perte_stockage_ephemere_a_suppression"
+    },
+    {
+      "id_temp": "calcul-cloud-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette description du mécanisme d'accès sécurisé habituellement utilisé pour se connecter à une instance fraîchement créée.",
+      "code_snippet": "Pour se connecter en toute sécurité à une instance de calcul cloud fraîchement créée, on utilise généralement une ___ SSH, dont la partie publique est associée à l'instance au moment de sa création, et la partie privée reste conservée uniquement par la personne s'y connectant.",
+      "choices": [
+        { "id": "a", "text": "adresse IP fixe", "is_correct": false },
+        { "id": "b", "text": "paire de clés", "is_correct": true },
+        { "id": "c", "text": "règle de pare-feu", "is_correct": false },
+        { "id": "d", "text": "zone de disponibilité", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une paire de clés SSH (clé publique et clé privée) est le mécanisme standard d'accès sécurisé à une instance de calcul cloud : la clé publique est associée à l'instance à sa création, tandis que la clé privée correspondante, conservée uniquement par la personne s'y connectant, permet de prouver son identité sans jamais transmettre de mot de passe.",
+      "wrong_answer_explanations": {
+        "a": "Une adresse IP fixe identifie l'instance sur le réseau, mais ne constitue pas un mécanisme d'authentification permettant de prouver l'identité de la personne s'y connectant.",
+        "c": "Une règle de pare-feu contrôle quelles adresses IP ou quels ports sont autorisés à atteindre l'instance, mais ne remplace pas le mécanisme d'authentification lui-même une fois la connexion établie.",
+        "d": "Une zone de disponibilité désigne un emplacement physique de l'infrastructure du fournisseur cloud ; elle n'a aucun rapport avec l'authentification d'une connexion à une instance."
+      },
+      "memory_tip": "Une paire de clés SSH (publique associée à l'instance, privée conservée par l'utilisateur) sécurise l'accès sans mot de passe transmis.",
+      "concept_tested": "paire_de_cles_ssh"
+    },
+    {
+      "id_temp": "calcul-cloud-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Une application hébergée sur une seule instance de calcul commence à saturer ses ressources sous l'effet d'un trafic croissant. Parmi les deux options suivantes, en quoi consiste concrètement le fait de 'redimensionner verticalement' cette instance, par opposition à ajouter d'autres instances derrière un répartiteur de charge ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Cela consiste à déplacer l'instance existante vers une région géographique différente, sans changer ses ressources.", "is_correct": false },
+        { "id": "b", "text": "Cela consiste à dupliquer strictement à l'identique cette instance plusieurs fois, sans jamais changer sa configuration individuelle.", "is_correct": false },
+        { "id": "c", "text": "Cela consiste à remplacer cette instance par un type d'instance disposant de davantage de ressources (plus de vCPU, plus de RAM), généralement en l'arrêtant temporairement, en modifiant son type, puis en la redémarrant, sans changer le nombre total d'instances utilisées.", "is_correct": true },
+        { "id": "d", "text": "Cela consiste à répartir automatiquement le trafic entre plusieurs zones de disponibilité, sans jamais modifier la taille d'aucune instance existante.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Redimensionner verticalement une instance consiste à la remplacer par un type d'instance offrant davantage de ressources (plus de vCPU, plus de RAM), généralement en l'arrêtant temporairement, en modifiant son type, puis en la redémarrant. Le nombre total d'instances reste inchangé (une seule instance, mais plus puissante), contrairement à la mise à l'échelle horizontale qui ajoute d'autres instances derrière un répartiteur de charge.",
+      "wrong_answer_explanations": {
+        "a": "Déplacer géographiquement une instance sans changer ses ressources ne correspond pas à un redimensionnement vertical, qui concerne précisément l'augmentation des ressources allouées.",
+        "b": "Dupliquer une instance à l'identique plusieurs fois correspond à une mise à l'échelle horizontale, pas verticale, qui elle consiste à renforcer une seule instance existante.",
+        "d": "Répartir le trafic entre plusieurs zones sans modifier la taille des instances ne correspond à aucune des deux formes de mise à l'échelle décrites ici ; le redimensionnement vertical concerne spécifiquement le changement de type d'une instance donnée."
+      },
+      "memory_tip": "Redimensionnement vertical = remplacer une instance par un type plus puissant, sans changer le nombre total d'instances.",
+      "concept_tested": "redimensionnement_vertical_instance"
+    },
+    {
+      "id_temp": "calcul-cloud-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que se passe-t-il concernant les 6 heures de traitement déjà effectuées, sachant qu'aucune sauvegarde intermédiaire n'a été réalisée ?",
+      "code_snippet": "// Une tâche de traitement de données tourne sur une instance spot depuis 6 heures,\n// sans jamais sauvegarder son avancement à intervalles réguliers.\n// Après 6 heures, le fournisseur cloud récupère cette instance spot avec un court préavis,\n// car sa capacité est requise ailleurs.",
+      "choices": [
+        { "id": "a", "text": "Elles sont automatiquement transférées vers une nouvelle instance spot équivalente, sans aucune perte, quel que soit le fournisseur cloud utilisé.", "is_correct": false },
+        { "id": "b", "text": "Elles sont automatiquement converties en facturation à la demande (on-demand), sans impact sur l'avancement du traitement.", "is_correct": false },
+        { "id": "c", "text": "Le fournisseur cloud est contractuellement tenu de terminer lui-même le traitement en cours avant de récupérer réellement l'instance.", "is_correct": false },
+        { "id": "d", "text": "Ce travail est très probablement perdu, faute de sauvegarde intermédiaire (checkpoint) de l'avancement ; il faudrait relancer le traitement depuis le début sur une nouvelle instance, ce qui illustre l'importance de prévoir une sauvegarde régulière de l'avancement pour des tâches longues exécutées sur des instances spot, susceptibles d'être interrompues à tout moment.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Sans sauvegarde intermédiaire (checkpoint) de l'avancement du traitement, l'interruption de l'instance spot fait perdre tout le travail non sauvegardé, réalisé pendant ces 6 heures. Il faudrait relancer le traitement depuis son point de départ (ou depuis le dernier checkpoint s'il en existait un) sur une nouvelle instance, ce qui souligne l'importance de sauvegarder régulièrement l'avancement d'une tâche longue destinée à s'exécuter sur ce type d'instance, par nature susceptible d'être interrompue à tout moment.",
+      "wrong_answer_explanations": {
+        "a": "Aucun mécanisme automatique de ce type n'existe par défaut ; sans logique explicite de sauvegarde et de reprise implémentée par l'application elle-même, l'avancement non sauvegardé est perdu.",
+        "b": "Une interruption d'instance spot ne se traduit pas par une conversion automatique de la facturation ; l'instance est simplement récupérée par le fournisseur, sans lien avec le mode de facturation du traitement en cours.",
+        "c": "Le principe même d'une instance spot est justement que le fournisseur peut la récupérer avec un court préavis lorsqu'il en a besoin, sans obligation d'attendre la fin d'un traitement en cours de l'utilisateur."
+      },
+      "memory_tip": "Sans checkpoint régulier, une interruption d'instance spot fait perdre tout le travail non sauvegardé : prévoir une sauvegarde d'avancement pour les tâches longues.",
+      "concept_tested": "perte_travail_sans_checkpoint_instance_spot"
+    },
+    {
+      "id_temp": "calcul-cloud-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette configuration de pare-feu représente un risque de sécurité important pour cette instance de production. Pourquoi ?",
+      "code_snippet": "1: # Règle de pare-feu (security group) associée à l'instance de production\n2: # Autorise les connexions SSH (port 22) depuis 0.0.0.0/0\n3: # (c'est-à-dire depuis n'importe quelle adresse IP sur Internet)",
+      "choices": [
+        { "id": "a", "text": "Lignes 2-3 : autoriser les connexions SSH depuis 0.0.0.0/0 ouvre l'accès à ce port sensible depuis absolument n'importe quelle adresse IP sur Internet, exposant l'instance à des tentatives de connexion (et potentiellement de piratage par force brute) venant du monde entier, alors qu'il serait bien plus sûr de restreindre cet accès à un ensemble d'adresses IP connues et de confiance (comme celles de l'équipe ou d'un VPN d'entreprise).", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : le port 22 ne peut techniquement pas être utilisé pour des connexions SSH sur une instance cloud.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : la notation 0.0.0.0/0 ne peut techniquement représenter qu'une seule adresse IP précise, jamais un ensemble d'adresses.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : une règle de pare-feu ne peut techniquement être associée qu'à une instance de développement, jamais à une instance de production.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "0.0.0.0/0 représente l'ensemble de toutes les adresses IP possibles sur Internet. Autoriser les connexions SSH depuis cette plage expose le port 22 de l'instance à des tentatives de connexion (et potentiellement de piratage par force brute) venant de n'importe où dans le monde. Une bonne pratique de sécurité consiste à restreindre cette règle à un ensemble précis d'adresses IP de confiance (celles de l'équipe, d'un VPN d'entreprise...), réduisant considérablement la surface d'exposition de ce port sensible.",
+      "wrong_answer_explanations": {
+        "b": "Le port 22 est justement le port standard et couramment utilisé pour les connexions SSH ; ce n'est pas une restriction technique empêchant son usage sur une instance cloud.",
+        "c": "0.0.0.0/0 est précisément la notation CIDR représentant l'intégralité des adresses IP possibles (toutes les adresses IPv4), pas une adresse unique et précise.",
+        "d": "Une règle de pare-feu peut parfaitement être associée à une instance de production ; c'est même indispensable pour contrôler les accès à cette instance, quel que soit son environnement."
+      },
+      "memory_tip": "Autoriser SSH depuis 0.0.0.0/0 expose ce port à toute adresse IP dans le monde : restreindre l'accès à des IP de confiance limite ce risque.",
+      "concept_tested": "risque_security_group_ssh_ouvert"
+    },
+    {
+      "id_temp": "calcul-cloud-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept lié aux instances de calcul cloud à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Type d'instance", "right": "Détermine la quantité de vCPU, de RAM et parfois de capacités réseau allouées à l'instance" },
+        { "left": "Image de démarrage (template)", "right": "Modèle préconfiguré (système d'exploitation, logiciels préinstallés) utilisé pour créer une nouvelle instance" },
+        { "left": "Groupe de sécurité (security group)", "right": "Ensemble de règles de pare-feu contrôlant les connexions entrantes et sortantes autorisées vers une instance" },
+        { "left": "Stockage éphémère", "right": "Espace de stockage local à l'instance, généralement perdu à sa suppression, contrairement à un volume persistant séparé" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent la configuration essentielle d'une instance de calcul cloud : ses ressources (type d'instance), son point de départ logiciel (image), ses règles d'accès réseau (groupe de sécurité), et la nature de son stockage local (éphémère, contrairement à un volume persistant).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Type détermine les ressources, image le point de départ logiciel, groupe de sécurité contrôle l'accès réseau, stockage éphémère disparaît avec l'instance.",
+      "concept_tested": "concepts_configuration_instance"
+    },
+    {
+      "id_temp": "calcul-cloud-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi le choix entre une instance de calcul classique (VM), un conteneur, ou une fonction serverless dépend-il principalement des caractéristiques réelles de la charge de travail à héberger, plutôt que d'une préférence technologique universelle ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une seule de ces trois options est techniquement capable d'exécuter du code, les deux autres étant réservées exclusivement au stockage de données.", "is_correct": false },
+        { "id": "b", "text": "Parce que chaque option répond différemment à des critères comme la fréquence d'utilisation, la durée d'exécution, le besoin de contrôle fin sur l'environnement, ou la tolérance aux interruptions ; une charge de travail sporadique et de courte durée se prête bien au serverless, tandis qu'une application devant tourner en continu avec un contrôle poussé de son environnement s'oriente plutôt vers une VM ou un conteneur.", "is_correct": true },
+        { "id": "c", "text": "Parce que les fournisseurs cloud imposent un choix technologique unique et identique pour l'ensemble des ressources d'un même compte, quel que soit le projet.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un conteneur ne peut techniquement jamais être exécuté sur une instance de calcul cloud classique, uniquement sur une infrastructure physique dédiée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chacune de ces trois options répond différemment à des critères concrets comme la fréquence d'utilisation, la durée d'exécution attendue, le besoin de contrôle fin sur l'environnement d'exécution, ou la tolérance aux interruptions. Une charge de travail sporadique et de courte durée (comme le traitement d'un événement ponctuel) se prête bien au serverless, tandis qu'une application devant tourner en continu, avec un contrôle poussé de son environnement, s'oriente plutôt vers une VM ou un conteneur, chacune de ces caractéristiques orientant naturellement vers l'option la plus adaptée.",
+      "wrong_answer_explanations": {
+        "a": "Les trois options (VM, conteneur, serverless) sont toutes parfaitement capables d'exécuter du code applicatif ; aucune n'est réservée exclusivement au stockage de données.",
+        "c": "Les fournisseurs cloud n'imposent aucun choix technologique unique pour l'ensemble d'un compte ; il est parfaitement possible d'utiliser simultanément des VM, des conteneurs et des fonctions serverless au sein d'une même organisation, selon les besoins de chaque projet.",
+        "d": "Un conteneur peut parfaitement être exécuté sur une instance de calcul cloud classique (via Docker, par exemple) ; ce n'est absolument pas réservé à une infrastructure physique dédiée."
+      },
+      "memory_tip": "Le choix VM/conteneur/serverless dépend des vraies caractéristiques de la charge de travail : fréquence, durée, contrôle nécessaire, tolérance aux interruptions.",
+      "concept_tested": "choix_vm_conteneur_serverless_selon_charge"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Instance de calcul",
+      "short_definition": "Machine virtuelle louée à la demande chez un fournisseur cloud, avec ses propres ressources CPU, RAM et stockage.",
+      "concrete_example": "Une instance de type usage général exécutant Ubuntu et un serveur Node.js."
+    },
+    {
+      "term": "Instance spot",
+      "short_definition": "Capacité de calcul inutilisée proposée à tarif réduit, pouvant être interrompue par le fournisseur à tout moment.",
+      "concrete_example": "Une tâche de traitement par lots tolérante aux interruptions, exécutée sur une instance spot pour réduire les coûts."
+    },
+    {
+      "term": "Type d'instance",
+      "short_definition": "Catégorie déterminant la quantité de vCPU, de RAM et de capacités réseau allouées à une instance.",
+      "concrete_example": "Un type d'instance optimisé pour le calcul, avec un ratio élevé de vCPU par rapport à la RAM."
+    },
+    {
+      "term": "Serverless (Function as a Service)",
+      "short_definition": "Exécution de code à la demande, sans gérer de serveur ni d'instance, facturée selon le temps d'exécution réel.",
+      "concrete_example": "Une fonction déclenchée à chaque upload d'image, redimensionnant celle-ci puis s'arrêtant automatiquement."
+    }
+  ]
+}

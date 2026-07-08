@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "intermediaire",
+  "module": "Gestion hors-ligne",
+  "lesson": {
+    "title": "Concevoir une application tolérante aux coupures réseau",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "NetInfo permet de détecter en temps réel l'état de la connexion réseau de l'appareil, ce qui permet à l'application de réagir de façon adaptée lors des transitions entre un état connecté et un état hors ligne."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Combiner des données mises en cache (via AsyncStorage) avec la détection de connexion permet d'afficher un contenu déjà récupéré même hors ligne, plutôt qu'un écran vide ou une erreur bloquante."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Une action effectuée hors ligne peut être mise dans une file d'attente locale, synchronisée automatiquement une fois la connexion rétablie. Une mise à jour optimiste affiche immédiatement le résultat attendu, avant confirmation réelle du serveur."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Une synchronisation naïve, renvoyant systématiquement toute la file d'attente sans retirer les actions déjà réussies, risque de dupliquer des actions côté serveur, en particulier lors d'une connexion instable oscillant plusieurs fois."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Une file d'attente d'actions hors ligne ressemble à une boîte aux lettres qu'on relève dès que possible : chaque lettre postée doit être retirée de la boîte une fois réellement remise à son destinataire, sous peine de la reposter par erreur une seconde fois."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "offline-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "À quoi sert la bibliothèque NetInfo dans une application React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle permet de détecter en temps réel l'état de la connexion réseau de l'appareil (connecté ou non), ce qui permet à l'application de réagir de façon adaptée lors des transitions entre un état connecté et un état hors ligne.", "is_correct": true },
+        { "id": "b", "text": "Elle envoie automatiquement une notification push à l'utilisateur dès que sa connexion réseau change, sans configuration supplémentaire nécessaire.", "is_correct": false },
+        { "id": "c", "text": "Elle remplace entièrement AsyncStorage pour le stockage local de données, en y ajoutant simplement une détection de connexion réseau.", "is_correct": false },
+        { "id": "d", "text": "Elle accélère techniquement la vitesse de connexion réseau de l'appareil lorsqu'elle est intégrée à une application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "NetInfo permet de détecter en temps réel l'état de la connexion réseau de l'appareil, ce qui permet à l'application de réagir de façon adaptée lors des transitions entre un état connecté et un état hors ligne.",
+      "wrong_answer_explanations": {
+        "b": "NetInfo ne déclenche aucune notification push automatique ; elle fournit simplement une information d'état de connexion consultable ou écoutable dans le code.",
+        "c": "NetInfo ne remplace pas AsyncStorage ; ce sont deux bibliothèques aux rôles différents et complémentaires, l'une pour la connectivité, l'autre pour le stockage local.",
+        "d": "NetInfo n'a aucun effet sur la vitesse réelle de la connexion réseau de l'appareil ; elle se contente de détecter et de rapporter son état actuel."
+      },
+      "memory_tip": "NetInfo détecte en temps réel l'état de la connexion réseau, permettant à l'application de réagir aux transitions connecté/hors ligne.",
+      "concept_tested": "definition_netinfo"
+    },
+    {
+      "id_temp": "offline-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Combiner des données mises en cache localement (par exemple via AsyncStorage) avec une détection de l'état de connexion réseau permet à une application d'afficher un contenu déjà récupéré précédemment même en l'absence de connexion, plutôt que d'afficher un écran vide ou une erreur bloquante.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : combiner des données mises en cache avec la détection de connexion permet d'afficher un contenu déjà récupéré même hors ligne, plutôt qu'un écran vide ou une erreur bloquante.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est une approche courante et recommandée pour améliorer l'expérience hors ligne d'une application mobile."
+      },
+      "memory_tip": "Combiner cache local et détection de connexion permet d'afficher un contenu déjà récupéré même sans réseau.",
+      "concept_tested": "combinaison_cache_detection_connexion"
+    },
+    {
+      "id_temp": "offline-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la méthode écoutant les changements de connexion.",
+      "code_snippet": "NetInfo.___(etat => {\n  setEstConnecte(etat.isConnected);\n});",
+      "choices": [
+        { "id": "a", "text": "fetch", "is_correct": false },
+        { "id": "b", "text": "addEventListener", "is_correct": true },
+        { "id": "c", "text": "onChange", "is_correct": false },
+        { "id": "d", "text": "subscribe", "is_correct": false }
+      ],
+      "correct_answer_explanation": "NetInfo.addEventListener enregistre une fonction appelée à chaque changement d'état de la connexion réseau, recevant un objet contenant notamment isConnected.",
+      "wrong_answer_explanations": {
+        "a": "NetInfo.fetch() récupère ponctuellement l'état actuel de la connexion, sans écouter ses changements ultérieurs ; ce n'est pas la méthode adaptée pour un écouteur continu.",
+        "c": "onChange n'est pas le nom de la méthode standard de NetInfo pour écouter les changements de connexion ; c'est addEventListener qui remplit ce rôle.",
+        "d": "subscribe n'est pas le nom de la méthode standard de NetInfo pour écouter les changements de connexion ; c'est addEventListener qui remplit ce rôle."
+      },
+      "memory_tip": "NetInfo.addEventListener écoute en continu les changements d'état de la connexion réseau.",
+      "concept_tested": "definition_addeventlistener_netinfo"
+    },
+    {
+      "id_temp": "offline-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il visuellement lorsque l'appareil perd sa connexion réseau, alors que ce composant est affiché ?",
+      "code_snippet": "function BandeauConnexion() {\n  const [estConnecte, setEstConnecte] = useState(true);\n\n  useEffect(() => {\n    const abonnement = NetInfo.addEventListener(etat => {\n      setEstConnecte(etat.isConnected);\n    });\n\n    return () => abonnement();\n  }, []);\n\n  if (estConnecte) return null;\n  return (\n    <View style={{ backgroundColor: 'red' }}>\n      <Text>Vous êtes hors ligne</Text>\n    </View>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Rien ne change visuellement, la fonction transmise à NetInfo.addEventListener n'étant jamais réellement appelée lors d'un changement réel de connexion.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu se produit, un composant ne pouvant techniquement retourner null dans certains cas comme ici (estConnecte étant true).", "is_correct": false },
+        { "id": "c", "text": "Le composant, qui n'affichait jusque-là rien (return null tant que estConnecte valait true), affiche désormais une bande rouge avec le texte 'Vous êtes hors ligne', car l'écouteur NetInfo a mis à jour l'état 'estConnecte' à false suite à la perte de connexion détectée, déclenchant un nouveau rendu du composant.", "is_correct": true },
+        { "id": "d", "text": "Le composant cesse immédiatement de fonctionner et provoque un plantage de l'application entière, un NetInfo.addEventListener ne pouvant techniquement pas être combiné avec un état géré par useState.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'écouteur NetInfo met à jour l'état 'estConnecte' à false suite à la perte de connexion détectée, déclenchant un nouveau rendu du composant. Celui-ci, qui n'affichait jusque-là rien, affiche désormais une bande rouge avec le texte 'Vous êtes hors ligne'.",
+      "wrong_answer_explanations": {
+        "a": "La fonction transmise à addEventListener est justement appelée à chaque changement réel de connexion, c'est son rôle principal.",
+        "b": "Un composant peut parfaitement retourner null dans certains cas et un autre contenu JSX dans d'autres cas, selon une condition ; ce n'est pas une erreur de rendu.",
+        "d": "NetInfo.addEventListener peut parfaitement être combinée avec un état géré par useState ; c'est même l'usage le plus courant pour refléter l'état de connexion dans l'interface."
+      },
+      "memory_tip": "Un écouteur NetInfo met à jour un état local, déclenchant un nouveau rendu reflétant le changement de connexion détecté.",
+      "concept_tested": "fonctionnement_bandeau_connexion"
+    },
+    {
+      "id_temp": "offline-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept de gestion hors ligne à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "NetInfo", "right": "Bibliothèque permettant de détecter en temps réel l'état de la connexion réseau de l'appareil" },
+        { "left": "File d'attente (action queue)", "right": "Liste d'actions effectuées hors ligne, conservées localement en attendant d'être synchronisées une fois la connexion rétablie" },
+        { "left": "Mise à jour optimiste", "right": "Affichage immédiat du résultat attendu d'une action dans l'interface, avant confirmation réelle du serveur" },
+        { "left": "Synchronisation", "right": "Processus consistant à transmettre au serveur les actions accumulées localement pendant une période hors ligne" }
+      ],
+      "correct_answer_explanation": "Ces concepts forment la base d'une conception tolérante au mode hors ligne : NetInfo détecte, la file d'attente conserve, la mise à jour optimiste rassure l'utilisateur, et la synchronisation transmet finalement les actions au serveur.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "NetInfo détecte, la file d'attente conserve les actions hors ligne, la mise à jour optimiste rassure, la synchronisation transmet au serveur.",
+      "concept_tested": "concepts_gestion_hors_ligne"
+    },
+    {
+      "id_temp": "offline-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi met-on en file d'attente une action effectuée hors ligne (comme un 'j'aime' ou un commentaire), plutôt que de la bloquer immédiatement ou de la perdre silencieusement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'empêcher un utilisateur d'interagir avec une interface tant que l'application n'a pas confirmé sa connexion réseau active.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une file d'attente accélère techniquement la connexion réseau de l'appareil dès qu'elle contient au moins une action en attente.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une action mise en file d'attente est automatiquement annulée dès que l'utilisateur ferme l'application, rendant cette approche sans risque particulier.", "is_correct": false },
+        { "id": "d", "text": "Parce que mettre l'action en file d'attente permet à l'utilisateur de continuer à interagir normalement avec l'application même hors ligne, sans perdre son action ; celle-ci est conservée localement et automatiquement synchronisée avec le serveur dès que la connexion est rétablie, offrant une expérience plus fluide qu'un blocage immédiat ou qu'une perte silencieuse et frustrante de l'action réalisée.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Mettre l'action en file d'attente permet à l'utilisateur de continuer à interagir normalement avec l'application même hors ligne, sans perdre son action. Celle-ci est conservée localement et automatiquement synchronisée avec le serveur dès que la connexion est rétablie, offrant une expérience plus fluide qu'un blocage immédiat ou qu'une perte silencieuse et frustrante.",
+      "wrong_answer_explanations": {
+        "a": "Il est parfaitement possible de permettre à un utilisateur d'interagir avec une interface même hors ligne, en différant simplement l'envoi réel de son action ; ce n'est pas une impossibilité technique.",
+        "b": "Une file d'attente n'a strictement aucun effet sur la vitesse de connexion réseau de l'appareil ; elle se contente de conserver localement des actions en attendant leur envoi.",
+        "c": "Une file d'attente correctement conçue persiste généralement au-delà de la fermeture de l'application (par exemple via un stockage local), afin de ne pas perdre les actions en attente ; ce n'est pas automatiquement annulé."
+      },
+      "memory_tip": "Une file d'attente conserve une action hors ligne pour la synchroniser automatiquement dès la reconnexion, plutôt que de bloquer ou perdre cette action.",
+      "concept_tested": "raison_file_attente_action_hors_ligne"
+    },
+    {
+      "id_temp": "offline-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Après plusieurs allers-retours de l'utilisateur vers cet écran, un seul changement de connexion déclenche plusieurs fois l'affichage du message dans la console. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function EcranAccueil() {\n2:   useEffect(() => {\n3:     NetInfo.addEventListener(etat => {\n4:       console.log('Connecté :', etat.isConnected);\n5:     });\n6:   }, []);\n7: \n8:   return <Texte />;\n9: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 2-6 : le useEffect ne retourne aucune fonction de nettoyage retirant l'écouteur précédemment enregistré via NetInfo.addEventListener ; à chaque nouveau montage du composant, un nouvel écouteur s'ajoute aux précédents (jamais retirés), si bien qu'un seul changement de connexion déclenche autant d'exécutions du message que d'écouteurs actuellement accumulés. Il faudrait conserver la fonction retournée par addEventListener et l'appeler dans une fonction de nettoyage retournée par le useEffect.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : NetInfo.addEventListener ne peut techniquement recevoir qu'une fonction de rappel ne contenant aucun appel à console.log en son sein.", "is_correct": false },
+        { "id": "c", "text": "Ligne 6 : le tableau de dépendances vide ([]) provoque techniquement l'exécution de la fonction de rappel plusieurs fois pour un seul changement de connexion, indépendamment du nombre de montages du composant.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : la propriété 'isConnected' d'un état retourné par NetInfo ne peut techniquement être lue qu'une seule fois au total par application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le useEffect ne retourne aucune fonction de nettoyage retirant l'écouteur précédemment enregistré via NetInfo.addEventListener. À chaque nouveau montage du composant, un nouvel écouteur s'ajoute aux précédents, jamais retirés, si bien qu'un seul changement de connexion déclenche autant d'exécutions du message que d'écouteurs actuellement accumulés. Il faudrait conserver la fonction retournée par addEventListener et l'appeler dans une fonction de nettoyage.",
+      "wrong_answer_explanations": {
+        "b": "NetInfo.addEventListener peut parfaitement recevoir une fonction de rappel contenant un appel à console.log, ou n'importe quel autre traitement ; ce n'est pas une restriction technique.",
+        "c": "Un tableau de dépendances vide signifie que l'effet ne s'exécute qu'une seule fois par montage du composant ; le problème vient du nombre de montages successifs du composant lui-même, pas d'une exécution multiple au sein d'un même montage.",
+        "d": "La propriété 'isConnected' peut parfaitement être lue autant de fois que nécessaire, à chaque changement de connexion détecté, sans aucune limitation technique liée à un nombre d'accès total."
+      },
+      "memory_tip": "Un écouteur NetInfo non retiré s'accumule à chaque montage du composant, dupliquant le traitement d'un même changement de connexion.",
+      "concept_tested": "erreur_absence_nettoyage_netinfo"
+    },
+    {
+      "id_temp": "offline-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'un flux tolérant au mode hors ligne.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Retirer de la file d'attente chaque action synchronisée avec succès" },
+        { "id": "b", "text": "Détecter l'état de connexion via NetInfo" },
+        { "id": "c", "text": "Une fois la connexion rétablie, lire la file d'attente et tenter d'envoyer chaque action en attente" },
+        { "id": "d", "text": "Si hors ligne, enregistrer l'action dans une file d'attente locale plutôt que de l'envoyer immédiatement" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On détecte d'abord l'état de connexion via NetInfo. Si hors ligne, on enregistre l'action dans une file d'attente locale plutôt que de l'envoyer immédiatement. Une fois la connexion rétablie, on lit la file d'attente et on tente d'envoyer chaque action en attente, avant de retirer de la file chaque action synchronisée avec succès.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Détecter la connexion → mettre en file d'attente si hors ligne → tenter la synchronisation à la reconnexion → retirer les actions réussies.",
+      "concept_tested": "ordre_flux_tolerant_hors_ligne"
+    },
+    {
+      "id_temp": "offline-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Une mise à jour optimiste consiste à afficher immédiatement dans l'interface le résultat attendu d'une action (par exemple un 'j'aime' affiché aussitôt comme activé), avant même la confirmation réelle du serveur, quitte à revenir en arrière ou à afficher une erreur si la synchronisation échoue finalement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : une mise à jour optimiste affiche immédiatement le résultat attendu, avant confirmation réelle du serveur, quitte à revenir en arrière si la synchronisation échoue finalement.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément le principe d'une mise à jour optimiste, offrant une expérience plus réactive à l'utilisateur."
+      },
+      "memory_tip": "Une mise à jour optimiste affiche le résultat attendu immédiatement, avant confirmation réelle du serveur.",
+      "concept_tested": "definition_mise_a_jour_optimiste"
+    },
+    {
+      "id_temp": "offline-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la propriété indiquant si l'appareil est connecté.",
+      "code_snippet": "NetInfo.addEventListener(etat => {\n  console.log(etat.___);\n});\n// Affiche true ou false selon que l'appareil est actuellement connecté ou non.",
+      "choices": [
+        { "id": "a", "text": "isOnline", "is_correct": false },
+        { "id": "b", "text": "isConnected", "is_correct": true },
+        { "id": "c", "text": "connexionActive", "is_correct": false },
+        { "id": "d", "text": "status", "is_correct": false }
+      ],
+      "correct_answer_explanation": "isConnected est la propriété standard de l'objet état retourné par NetInfo, indiquant si l'appareil est actuellement connecté (true) ou non (false).",
+      "wrong_answer_explanations": {
+        "a": "isOnline n'est pas le nom standard de cette propriété dans NetInfo ; c'est isConnected qui remplit ce rôle.",
+        "c": "connexionActive n'est pas le nom standard de cette propriété dans NetInfo ; c'est isConnected qui remplit ce rôle.",
+        "d": "status n'est pas la propriété standard indiquant directement l'état booléen de connexion dans NetInfo ; c'est isConnected qui remplit ce rôle."
+      },
+      "memory_tip": "isConnected indique, via true ou false, si l'appareil est actuellement connecté au réseau.",
+      "concept_tested": "definition_isconnected"
+    },
+    {
+      "id_temp": "offline-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi la synchronisation d'une file d'attente d'actions effectuées hors ligne peut-elle présenter un risque de duplication ou de conflit, nécessitant une conception plus soignée qu'un simple renvoi systématique de toutes les actions en attente dès la reconnexion ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible de stocker plus d'une seule action à la fois dans une file d'attente locale, quelle que soit la durée de la période hors ligne.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une file d'attente locale se vide automatiquement et intégralement dès la moindre tentative de synchronisation, qu'elle ait réussi ou non, sans possibilité de nouvelle tentative.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une action déjà synchronisée avec succès, mais dont la confirmation n'aurait pas été correctement enregistrée localement (par exemple à cause d'une coupure survenant juste après l'envoi), pourrait être renvoyée une seconde fois lors d'une tentative ultérieure si elle n'a pas été retirée de la file d'attente, provoquant une action dupliquée côté serveur ; de même, si plusieurs appareils modifient la même donnée pendant une période hors ligne, leurs synchronisations respectives peuvent entrer en conflit une fois reconnectées.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un serveur distant refuse systématiquement toute action synchronisée après une période hors ligne supérieure à quelques minutes, rendant tout risque de duplication impossible par construction.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une action déjà synchronisée avec succès, mais dont la confirmation n'aurait pas été correctement enregistrée localement, pourrait être renvoyée une seconde fois si elle n'a pas été retirée de la file d'attente, provoquant une duplication côté serveur. De même, si plusieurs appareils modifient la même donnée hors ligne, leurs synchronisations peuvent entrer en conflit une fois reconnectées.",
+      "wrong_answer_explanations": {
+        "a": "Une file d'attente locale peut parfaitement stocker de nombreuses actions simultanément, accumulées pendant toute la durée d'une période hors ligne, aussi longue soit-elle.",
+        "b": "Une file d'attente ne se vide jamais automatiquement de façon garantie lors d'une tentative de synchronisation ; c'est justement au développeur de gérer explicitement ce retrait après un succès confirmé.",
+        "d": "Un serveur distant n'a généralement aucune règle refusant systématiquement les actions après une période hors ligne prolongée ; le risque de duplication existe indépendamment de la durée écoulée."
+      },
+      "memory_tip": "Une action non retirée de la file après succès, ou des modifications concurrentes hors ligne, créent un risque de duplication ou de conflit.",
+      "concept_tested": "risque_duplication_conflit_synchronisation"
+    },
+    {
+      "id_temp": "offline-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Si la connexion de l'appareil oscille plusieurs fois entre connecté et déconnecté en peu de temps (un scénario courant avec un réseau instable), que risque-t-il de se produire concernant les actions de 'fileAttente' ?",
+      "code_snippet": "let fileAttente = ['action1', 'action2'];\n\nfunction synchroniser() {\n  fileAttente.forEach(action => {\n    envoyerAuServeur(action);\n  });\n}\n\nNetInfo.addEventListener(etat => {\n  if (etat.isConnected) {\n    synchroniser();\n  }\n});",
+      "choices": [
+        { "id": "a", "text": "Rien de particulier ; la fonction synchroniser() détecte automatiquement les actions déjà envoyées avec succès lors d'un appel précédent, et ne les renvoie jamais une seconde fois.", "is_correct": false },
+        { "id": "b", "text": "Une erreur bloquante se produit dès la seconde oscillation de connexion, NetInfo.addEventListener ne pouvant techniquement être déclenché plus d'une seule fois par application.", "is_correct": false },
+        { "id": "c", "text": "'fileAttente' se vide automatiquement après le tout premier appel réussi à synchroniser(), rendant tout risque de renvoi répété impossible par construction.", "is_correct": false },
+        { "id": "d", "text": "Chaque retour à un état connecté déclenche un nouvel appel à synchroniser(), qui renvoie systématiquement l'intégralité de 'fileAttente' au serveur, sans jamais retirer les actions déjà envoyées avec succès lors d'un appel précédent ; une connexion oscillant plusieurs fois peut donc provoquer l'envoi répété des mêmes actions ('action1', 'action2'), risquant de les dupliquer côté serveur.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Chaque retour à un état connecté déclenche un nouvel appel à synchroniser(), qui renvoie systématiquement l'intégralité de 'fileAttente' au serveur, sans jamais retirer les actions déjà envoyées avec succès. Une connexion oscillant plusieurs fois peut donc provoquer l'envoi répété des mêmes actions, risquant de les dupliquer côté serveur.",
+      "wrong_answer_explanations": {
+        "a": "La fonction synchroniser() ne détecte absolument rien concernant un succès précédent ; elle se contente de parcourir et renvoyer l'intégralité de 'fileAttente' à chaque appel.",
+        "b": "NetInfo.addEventListener peut parfaitement être déclenché de nombreuses fois au cours de la vie d'une application, à chaque changement de connexion détecté ; ce n'est pas limité à un seul déclenchement.",
+        "c": "'fileAttente' ne se vide jamais automatiquement dans ce code ; aucune instruction ne retire d'action de ce tableau après son envoi, réussi ou non."
+      },
+      "memory_tip": "Sans retrait des actions déjà synchronisées, une connexion instable peut déclencher des envois répétés des mêmes actions.",
+      "concept_tested": "bug_synchronisation_sans_retrait_file"
+    },
+    {
+      "id_temp": "offline-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Après plusieurs oscillations de connexion, le serveur reçoit plusieurs fois les mêmes actions ('action1', 'action2'), provoquant des doublons. Quelle est la cause de ce problème, et comment le corriger ?",
+      "code_snippet": "1: let fileAttente = ['action1', 'action2'];\n2: \n3: function synchroniser() {\n4:   fileAttente.forEach(action => {\n5:     envoyerAuServeur(action);\n6:   });\n7: }\n8: \n9: NetInfo.addEventListener(etat => {\n10:   if (etat.isConnected) {\n11:     synchroniser();\n12:   }\n13: });",
+      "choices": [
+        { "id": "a", "text": "Lignes 3-7 : la fonction synchroniser() envoie systématiquement l'intégralité de 'fileAttente' à chaque appel, sans jamais retirer les actions déjà envoyées avec succès ; il faudrait, après l'envoi réussi de chaque action, la retirer de 'fileAttente' (par exemple via un filtrage ou une suppression explicite), afin qu'un nouvel appel à synchroniser() ne renvoie plus que les actions réellement encore en attente.", "is_correct": true },
+        { "id": "b", "text": "Ligne 9 : NetInfo.addEventListener ne peut techniquement être appelée qu'une seule fois par application, tout appel supplémentaire provoquant un comportement indéfini incluant des doublons.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : une variable déclarée avec 'let' en dehors de tout composant ne peut techniquement pas être modifiée par la suite, ce qui empêcherait toute suppression ultérieure d'action.", "is_correct": false },
+        { "id": "d", "text": "Ligne 10 : la condition 'etat.isConnected' est techniquement toujours évaluée à true, quel que soit l'état réel de la connexion, provoquant des appels systématiques à synchroniser().", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction synchroniser() envoie systématiquement l'intégralité de 'fileAttente' à chaque appel, sans jamais retirer les actions déjà envoyées avec succès. Il faudrait, après l'envoi réussi de chaque action, la retirer de 'fileAttente', afin qu'un nouvel appel à synchroniser() ne renvoie plus que les actions réellement encore en attente.",
+      "wrong_answer_explanations": {
+        "b": "NetInfo.addEventListener peut parfaitement être appelée une seule fois pour enregistrer un écouteur qui, lui, se déclenche à chaque changement de connexion ; ce n'est pas une source de comportement indéfini.",
+        "c": "Une variable déclarée avec 'let' peut parfaitement être réassignée ou modifiée par la suite, y compris en dehors de tout composant ; ce n'est absolument pas une contrainte empêchant sa modification.",
+        "d": "La condition 'etat.isConnected' reflète l'état réel de connexion transmis par NetInfo ; elle n'est pas systématiquement évaluée à true indépendamment de cet état."
+      },
+      "memory_tip": "Toujours retirer une action de la file d'attente une fois synchronisée avec succès, pour éviter des envois répétés lors d'une connexion instable.",
+      "concept_tested": "erreur_absence_retrait_action_synchronisee"
+    },
+    {
+      "id_temp": "offline-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept avancé de gestion hors ligne à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Mise à jour optimiste", "right": "Affichage immédiat du résultat attendu d'une action, avant confirmation réelle du serveur" },
+        { "left": "Conflit de synchronisation", "right": "Situation où plusieurs modifications concurrentes d'une même donnée, effectuées hors ligne, entrent en contradiction une fois reconnectées" },
+        { "left": "Idempotence", "right": "Propriété d'une action pouvant être renvoyée plusieurs fois sans provoquer d'effet supplémentaire au-delà du premier envoi réussi" },
+        { "left": "Nettoyage d'un écouteur NetInfo", "right": "Action retirant un écouteur de connexion précédemment enregistré, généralement effectuée dans la fonction de nettoyage d'un useEffect" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les aspects plus avancés d'une synchronisation fiable : la mise à jour optimiste améliore la réactivité perçue, un conflit doit être anticipé, l'idempotence limite les effets de duplication, et le nettoyage d'un écouteur évite l'accumulation de traitements.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Mise à jour optimiste rassure, conflit à anticiper, idempotence limite la duplication, nettoyage d'écouteur évite l'accumulation.",
+      "concept_tested": "concepts_avances_hors_ligne_synthese"
+    },
+    {
+      "id_temp": "offline-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une conception tolérante au mode hors ligne (détection de connexion, mise en cache, file d'attente, synchronisation soignée) est-elle particulièrement importante pour une application mobile, plus que pour une application web classique généralement utilisée avec une connexion stable ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible pour une application mobile de fonctionner ne serait-ce qu'une seule seconde sans connexion réseau active, contrairement à une application web.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un appareil mobile change fréquemment d'environnement réseau (déplacement, changement de réseau Wi-Fi, zones de couverture limitée...), rendant les coupures ou les connexions instables bien plus courantes et attendues que sur un ordinateur de bureau généralement connecté de façon stable ; une application mobile bien conçue doit donc anticiper ces conditions plutôt que de simplement échouer ou perdre les actions de l'utilisateur dès la moindre coupure.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois cette conception tolérante mise en place, il devient inutile de continuer à gérer un état de chargement ou d'erreur pour les appels réseau réalisés en étant effectivement connecté.", "is_correct": false },
+        { "id": "d", "text": "Parce que la mise en cache locale remplace entièrement le besoin d'un serveur distant, l'application pouvant alors fonctionner indéfiniment sans jamais nécessiter de connexion réseau.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un appareil mobile change fréquemment d'environnement réseau, rendant les coupures ou connexions instables bien plus courantes et attendues que sur un ordinateur de bureau. Une application mobile bien conçue doit donc anticiper ces conditions plutôt que de simplement échouer ou perdre les actions de l'utilisateur dès la moindre coupure, comme démontré dans ce module.",
+      "wrong_answer_explanations": {
+        "a": "Une application mobile peut parfaitement fonctionner temporairement sans connexion active, notamment en affichant des données mises en cache ; ce n'est pas une impossibilité technique.",
+        "c": "Une conception tolérante au mode hors ligne ne dispense en rien de continuer à gérer correctement les états de chargement et d'erreur des appels réseau effectués avec une connexion active ; ce sont des préoccupations complémentaires.",
+        "d": "La mise en cache locale complète un serveur distant, sans jamais le remplacer entièrement ; certaines actions (comme la synchronisation) nécessitent toujours, à un moment donné, une connexion réseau réelle."
+      },
+      "memory_tip": "Un appareil mobile change fréquemment d'environnement réseau, rendant une conception tolérante au hors ligne particulièrement importante.",
+      "concept_tested": "importance_conception_tolerante_hors_ligne"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "NetInfo",
+      "short_definition": "Bibliothèque permettant de détecter en temps réel l'état de la connexion réseau de l'appareil.",
+      "concrete_example": "NetInfo.addEventListener(etat => { setEstConnecte(etat.isConnected); });"
+    },
+    {
+      "term": "File d'attente (action queue)",
+      "short_definition": "Liste d'actions effectuées hors ligne, conservées localement en attendant d'être synchronisées une fois la connexion rétablie.",
+      "concrete_example": "Un commentaire posté hors ligne, stocké localement puis envoyé automatiquement au retour de la connexion."
+    },
+    {
+      "term": "Mise à jour optimiste",
+      "short_definition": "Affichage immédiat du résultat attendu d'une action dans l'interface, avant confirmation réelle du serveur.",
+      "concrete_example": "Un 'j'aime' affiché comme activé instantanément, avant même la confirmation du serveur."
+    },
+    {
+      "term": "Conflit de synchronisation / Idempotence",
+      "short_definition": "Un conflit survient quand des modifications concurrentes hors ligne s'opposent ; l'idempotence évite qu'une action renvoyée plusieurs fois ait un effet dupliqué.",
+      "concrete_example": "Retirer une action de la file d'attente après son envoi réussi, pour éviter qu'elle soit renvoyée une seconde fois."
+    }
+  ]
+}

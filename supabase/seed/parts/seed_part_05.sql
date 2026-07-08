@@ -1,4 +1,4 @@
--- ScoolFree seed — partie 05/07 (généré). Executer les parties dans le bon ordre (01 -> 07) dans le SQL Editor.
+-- ScoolFree seed — partie 05/16 (généré). Executer les parties dans le bon ordre (01 -> 16) dans le SQL Editor.
 begin;
 insert into public.glossary_translations (id, glossary_id, lang, term, short_definition, concrete_example) values ('d67d8246-5048-5b69-973f-515defe90991', 'c6883d63-84a7-5096-9a4d-1133e93c121e', 'fr', 'fetch', 'Fonction native qui envoie une requête réseau et renvoie une Promise.', 'fetch("https://api.exemple.com/data") lance une requête vers cette adresse.') on conflict (id) do update set short_definition = excluded.short_definition, concrete_example = excluded.concrete_example;
 insert into public.glossary (id, term_key) values ('f068144a-8f42-5616-987c-d1c40a2312ce', 'async') on conflict (id) do nothing;

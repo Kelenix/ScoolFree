@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "debutant",
+  "module": "Introduction à React Native",
+  "lesson": {
+    "title": "Décrire une interface mobile avec JSX",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "JSX est une extension de syntaxe JavaScript permettant d'écrire des structures ressemblant à du HTML directement dans le code, transformées en appels de fonctions JavaScript créant les éléments d'interface correspondants. React Native traduit ensuite ces composants en véritables composants natifs, sans jamais produire de DOM HTML."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Contrairement au HTML où du texte peut être placé directement dans une balise comme <div>, React Native exige que tout texte affiché soit obligatoirement contenu dans un composant Text. Le composant View sert de conteneur de base pour structurer la mise en page, un rôle proche d'un <div>."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un composant fonctionnel est une fonction JavaScript retournant du JSX. Les props sont des données transmises depuis le composant parent, en lecture seule pour le composant qui les reçoit : un même composant peut être réutilisé plusieurs fois avec des valeurs de props différentes à chaque instance."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Expo simplifie le démarrage et le test d'un projet React Native, sans configuration native complexe initiale. Metro empaquette le code JavaScript pour qu'il s'exécute sur l'appareil. Le composant racine (App) est le point d'entrée duquel découle toute l'arborescence de composants affichée."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "JSX ressemble à écrire une recette dans une langue proche du HTML, mais React Native ne la lit jamais comme une page web : il traduit chaque instruction en un geste concret propre à la cuisine (la plateforme) où elle est réellement exécutée, iOS ou Android."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "intro-rn-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce que JSX, utilisé dans React Native pour décrire l'interface d'une application ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une extension de syntaxe pour JavaScript permettant d'écrire des structures ressemblant à du HTML directement dans le code, qui sont ensuite transformées en appels de fonctions JavaScript créant les éléments d'interface correspondants.", "is_correct": true },
+        { "id": "b", "text": "Un langage de programmation totalement distinct de JavaScript, ne partageant aucune syntaxe commune avec lui.", "is_correct": false },
+        { "id": "c", "text": "Un format de fichier exclusivement utilisé pour stocker des données de configuration, sans rapport avec l'interface utilisateur.", "is_correct": false },
+        { "id": "d", "text": "Une base de données intégrée permettant de stocker localement les composants d'une application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JSX est une extension de syntaxe JavaScript permettant d'écrire des structures ressemblant à du HTML directement dans le code des composants. Ces structures sont ensuite transformées (via un processus de compilation) en appels de fonctions JavaScript classiques créant les éléments d'interface correspondants.",
+      "wrong_answer_explanations": {
+        "b": "JSX est justement une extension de JavaScript, partageant l'essentiel de sa syntaxe et permettant d'y mêler des expressions JavaScript classiques ; ce n'est pas un langage totalement séparé.",
+        "c": "JSX décrit précisément l'interface utilisateur d'un composant ; ce n'est pas un format de stockage de données de configuration.",
+        "d": "JSX n'est ni une base de données, ni un mécanisme de stockage ; c'est une syntaxe utilisée pour décrire la structure visuelle d'un composant."
+      },
+      "memory_tip": "JSX ressemble à du HTML dans du JavaScript, mais est transformé en appels de fonctions créant les éléments d'interface réels.",
+      "concept_tested": "definition_jsx"
+    },
+    {
+      "id_temp": "intro-rn-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Contrairement au HTML classique où du texte peut être placé directement dans une balise comme <div>, dans React Native tout texte affiché à l'écran doit obligatoirement être placé à l'intérieur d'un composant <Text>.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : contrairement au HTML où du texte brut peut être placé directement dans presque n'importe quelle balise, React Native exige que tout texte affiché soit obligatoirement contenu dans un composant Text, sous peine d'erreur au moment du rendu.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est l'une des différences les plus immédiates et fréquemment rencontrées par les développeurs venant du web classique lorsqu'ils découvrent React Native."
+      },
+      "memory_tip": "Tout texte affiché en React Native doit obligatoirement être contenu dans un composant Text, contrairement au HTML classique.",
+      "concept_tested": "obligation_composant_text"
+    },
+    {
+      "id_temp": "intro-rn-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom du composant de base servant de conteneur en React Native.",
+      "code_snippet": "En React Native, le composant ___ sert de conteneur de base pour structurer la mise en page, jouant un rôle assez proche de celui d'un élément <div> en développement web, mais sans être rendu comme un élément HTML réel.",
+      "choices": [
+        { "id": "a", "text": "Text", "is_correct": false },
+        { "id": "b", "text": "View", "is_correct": true },
+        { "id": "c", "text": "Image", "is_correct": false },
+        { "id": "d", "text": "ScrollView", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le composant View sert de conteneur de base pour structurer la mise en page d'une interface React Native, jouant un rôle assez proche de celui d'un <div> en développement web, tout en étant traduit en un véritable composant natif propre à chaque plateforme.",
+      "wrong_answer_explanations": {
+        "a": "Text sert spécifiquement à afficher du contenu textuel, pas à servir de conteneur générique de mise en page comme View.",
+        "c": "Image affiche une image ; ce n'est pas le conteneur générique de mise en page décrit ici.",
+        "d": "ScrollView est un conteneur permettant un défilement du contenu qu'il contient ; c'est un cas plus spécifique que le conteneur de base générique décrit ici, qui est View."
+      },
+      "memory_tip": "View est le conteneur de base de React Native, jouant un rôle proche d'un <div> en développement web.",
+      "concept_tested": "definition_composant_view"
+    },
+    {
+      "id_temp": "intro-rn-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Qu'affichera concrètement cet écran une fois ce composant rendu ?",
+      "code_snippet": "function EcranAccueil() {\n  return (\n    <View>\n      <Text>Bienvenue</Text>\n      <Text>{2 + 3}</Text>\n    </View>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Uniquement le texte 'Bienvenue', l'expression '{2 + 3}' n'étant techniquement jamais évaluée à l'intérieur d'un composant Text.", "is_correct": false },
+        { "id": "b", "text": "Une erreur bloquant l'affichage de l'écran, un composant Text ne pouvant techniquement contenir qu'une chaîne de caractères littérale, jamais une expression JavaScript.", "is_correct": false },
+        { "id": "c", "text": "Deux lignes de texte : 'Bienvenue', puis '5', l'expression JavaScript '{2 + 3}' placée entre accolades dans le JSX étant évaluée et son résultat (5) inséré directement comme contenu textuel du second composant Text.", "is_correct": true },
+        { "id": "d", "text": "Le texte littéral '2 + 3', sans aucun calcul effectué, les accolades dans le JSX n'ayant aucun effet sur l'affichage du contenu qu'elles entourent.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En JSX, toute expression JavaScript placée entre accolades est évaluée, et son résultat est inséré comme contenu. Ici, '{2 + 3}' est évalué à 5, qui s'affiche donc comme contenu textuel du second composant Text. L'écran affiche ainsi deux lignes : 'Bienvenue' puis '5'.",
+      "wrong_answer_explanations": {
+        "a": "Les accolades en JSX déclenchent justement l'évaluation d'une expression JavaScript ; le résultat de '2 + 3' est bien calculé et affiché, pas ignoré.",
+        "b": "Un composant Text peut parfaitement afficher le résultat d'une expression JavaScript évaluée, pas uniquement une chaîne de caractères littérale ; ce n'est pas une source d'erreur.",
+        "d": "Les accolades ont justement pour effet de déclencher l'évaluation de l'expression qu'elles contiennent, plutôt que de l'afficher telle quelle comme texte brut."
+      },
+      "memory_tip": "Une expression JavaScript entre accolades dans le JSX est évaluée, et son résultat est inséré comme contenu affiché.",
+      "concept_tested": "evaluation_expression_jsx"
+    },
+    {
+      "id_temp": "intro-rn-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept React Native fondamental à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "JSX", "right": "Extension de syntaxe JavaScript permettant d'écrire des structures ressemblant à du HTML, transformées en appels de fonctions" },
+        { "left": "Composant fonctionnel", "right": "Fonction JavaScript retournant du JSX, décrivant une portion de l'interface utilisateur" },
+        { "left": "Props", "right": "Données transmises à un composant depuis son composant parent, en lecture seule pour le composant qui les reçoit" },
+        { "left": "Composant racine (App)", "right": "Composant principal de l'application, point d'entrée duquel découle l'ensemble de l'arborescence de composants affichée" }
+      ],
+      "correct_answer_explanation": "Ces concepts forment la base de tout composant React Native : JSX décrit sa structure, un composant fonctionnel l'implémente, les props le paramètrent depuis l'extérieur, et le composant racine constitue le point de départ de l'application entière.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "JSX décrit, le composant fonctionnel implémente, les props paramètrent depuis l'extérieur, le composant racine est le point de départ de tout.",
+      "concept_tested": "concepts_fondamentaux_react_native"
+    },
+    {
+      "id_temp": "intro-rn-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi ne peut-on pas utiliser directement des balises HTML (comme <div> ou <p>) ni des fichiers CSS classiques pour styliser une application React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que React Native interdit techniquement l'utilisation du langage JavaScript, remplacé entièrement par un langage propriétaire incompatible avec HTML et CSS.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un smartphone ne dispose techniquement jamais de la puissance de calcul suffisante pour interpréter du HTML ou du CSS, contrairement à un ordinateur.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'il est techniquement impossible d'afficher du texte ou des images sur un écran mobile sans passer par un navigateur web installé sur l'appareil.", "is_correct": false },
+        { "id": "d", "text": "Parce que React Native ne s'exécute pas dans un navigateur web et ne produit pas de DOM HTML ; il traduit les composants JSX (comme View ou Text) en véritables composants d'interface natifs propres à chaque plateforme (iOS, Android), un mécanisme fondamentalement différent de celui du web, nécessitant ses propres composants de base et son propre système de style, inspiré de CSS mais distinct (via des objets JavaScript, souvent définis avec StyleSheet).", "is_correct": true }
+      ],
+      "correct_answer_explanation": "React Native ne s'exécute pas dans un navigateur web et ne produit jamais de DOM HTML : il traduit les composants JSX en véritables composants d'interface natifs propres à chaque plateforme. Ce mécanisme fondamentalement différent du web nécessite ses propres composants de base (View, Text...) et son propre système de style, inspiré de CSS dans sa syntaxe mais implémenté via des objets JavaScript, souvent définis avec StyleSheet.",
+      "wrong_answer_explanations": {
+        "a": "React Native utilise pleinement JavaScript (et JSX, une extension de celui-ci) ; ce n'est absolument pas un langage propriétaire remplaçant JavaScript.",
+        "b": "Les smartphones modernes disposent largement de la puissance nécessaire pour interpréter du HTML et du CSS (comme le prouvent les navigateurs mobiles) ; ce n'est pas une limitation de puissance de calcul qui explique cette différence.",
+        "c": "React Native affiche du texte et des images via de véritables composants natifs, sans jamais nécessiter de navigateur web installé sur l'appareil ; ce n'est pas une impossibilité technique."
+      },
+      "memory_tip": "React Native ne produit pas de DOM HTML : il traduit JSX en composants natifs, d'où son propre système de composants et de style.",
+      "concept_tested": "raison_absence_html_css_react_native"
+    },
+    {
+      "id_temp": "intro-rn-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce composant provoque une erreur au moment de son rendu. Quelle est la cause du problème ?",
+      "code_snippet": "1: function CarteProduit() {\n2:   return (\n3:     <View>\n4:       Nom du produit\n5:       <Text>Prix : 19,99 €</Text>\n6:     </View>\n7:   );\n8: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 4 : le texte 'Nom du produit' est placé directement à l'intérieur du composant View, sans être enveloppé dans un composant Text ; contrairement au HTML où du texte brut peut être placé directement dans une balise comme <div>, React Native exige que tout texte affiché soit obligatoirement contenu dans un composant Text, provoquant une erreur si ce n'est pas le cas.", "is_correct": true },
+        { "id": "b", "text": "Ligne 5 : un composant Text ne peut techniquement contenir qu'un nombre, jamais une chaîne de caractères contenant un symbole comme '€'.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : un composant View ne peut techniquement contenir qu'un seul composant enfant à la fois, jamais plusieurs.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : une fonction composant ne peut techniquement pas être nommée 'CarteProduit', ce nom étant réservé par React Native.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le texte 'Nom du produit' est placé directement à l'intérieur du composant View, sans être enveloppé dans un composant Text. Contrairement au HTML, où du texte brut peut être placé directement dans une balise comme <div>, React Native exige que tout texte affiché soit obligatoirement contenu dans un composant Text, provoquant une erreur explicite au moment du rendu si ce n'est pas respecté. Il faudrait envelopper ce texte dans son propre composant Text, comme '<Text>Nom du produit</Text>'.",
+      "wrong_answer_explanations": {
+        "b": "Un composant Text peut parfaitement contenir n'importe quelle chaîne de caractères, y compris avec des symboles comme '€' ; ce n'est pas une restriction technique.",
+        "c": "Un composant View peut parfaitement contenir plusieurs composants enfants simultanément ; ce n'est absolument pas limité à un seul enfant à la fois.",
+        "d": "Un composant fonctionnel peut porter n'importe quel nom valide en JavaScript, y compris 'CarteProduit' ; ce n'est pas un nom réservé par React Native."
+      },
+      "memory_tip": "Du texte placé directement dans un View, sans être enveloppé dans un composant Text, provoque une erreur au rendu en React Native.",
+      "concept_tested": "erreur_texte_hors_composant_text"
+    },
+    {
+      "id_temp": "intro-rn-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques de construction d'un composant React Native basique.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Exporter ce composant pour qu'il puisse être utilisé comme point d'entrée de l'application" },
+        { "id": "b", "text": "Importer React et les composants de base nécessaires (View, Text)" },
+        { "id": "c", "text": "Retourner le JSX décrivant la structure visuelle depuis cette fonction" },
+        { "id": "d", "text": "Définir une fonction composant décrivant l'interface" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On importe d'abord React et les composants de base nécessaires, puis on définit une fonction composant. Cette fonction retourne ensuite le JSX décrivant la structure visuelle, avant d'être finalement exportée pour être utilisée, par exemple comme point d'entrée de l'application.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Importer les composants → définir la fonction composant → retourner le JSX → exporter le composant.",
+      "concept_tested": "ordre_construction_composant_basique"
+    },
+    {
+      "id_temp": "intro-rn-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Dans React Native, un composant fonctionnel ne peut retourner qu'un seul élément JSX enfant, une contrainte rendant impossible d'afficher par exemple un View contenant à la fois un Text et une Image côte à côte.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : un composant doit retourner un unique élément JSX racine, mais cet élément racine peut parfaitement contenir un nombre quelconque d'enfants imbriqués. Un View unique peut donc parfaitement contenir à la fois un Text et une Image (et bien d'autres composants), tant qu'ils sont tous regroupés sous ce même élément racine.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : la contrainte porte sur l'unicité de l'élément racine retourné, pas sur le nombre d'enfants que cet élément racine peut contenir, qui reste illimité."
+      },
+      "memory_tip": "Un composant retourne un seul élément racine, mais celui-ci peut contenir autant d'enfants imbriqués que nécessaire.",
+      "concept_tested": "unicite_element_racine_pas_des_enfants"
+    },
+    {
+      "id_temp": "intro-rn-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de cet ensemble d'outils simplifiant le démarrage d'un projet React Native.",
+      "code_snippet": "___ est un ensemble d'outils et de services simplifiant le démarrage d'un projet React Native, fournissant une configuration prête à l'emploi et permettant de tester rapidement une application sur un appareil physique via une simple application dédiée, sans configuration native complexe initiale.",
+      "choices": [
+        { "id": "a", "text": "Metro", "is_correct": false },
+        { "id": "b", "text": "Expo", "is_correct": true },
+        { "id": "c", "text": "Redux", "is_correct": false },
+        { "id": "d", "text": "Babel", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Expo simplifie considérablement le démarrage d'un projet React Native, fournissant une configuration prête à l'emploi et une application dédiée (Expo Go) permettant de tester rapidement une application sur un appareil physique réel, sans configuration native complexe initiale.",
+      "wrong_answer_explanations": {
+        "a": "Metro est l'outil qui empaquette le code JavaScript de l'application ; ce n'est pas l'ensemble d'outils simplifiant le démarrage et le test initial d'un projet décrit ici.",
+        "c": "Redux est une bibliothèque de gestion d'état global, sans rapport avec la simplification du démarrage initial d'un projet React Native.",
+        "d": "Babel est un outil de transformation de code JavaScript (comme la conversion de JSX) ; ce n'est pas l'ensemble d'outils simplifiant spécifiquement le démarrage et le test d'un projet décrit ici."
+      },
+      "memory_tip": "Expo simplifie le démarrage et le test d'un projet React Native, sans configuration native complexe initiale.",
+      "concept_tested": "definition_expo"
+    },
+    {
+      "id_temp": "intro-rn-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi dit-on que les props reçues par un composant React Native sont 'en lecture seule' pour ce composant ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un composant recevant des props ne peut techniquement jamais afficher leur valeur à l'écran, uniquement les utiliser en interne.", "is_correct": false },
+        { "id": "b", "text": "Parce que les props ne peuvent techniquement contenir que des valeurs numériques, jamais du texte ou des objets.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un composant ne doit jamais modifier directement les props qu'il reçoit de son composant parent ; si une valeur doit changer, ce changement doit être initié par le composant parent (qui transmettra alors de nouvelles props), le composant enfant se contentant de les recevoir et de les afficher ou de les utiliser telles quelles.", "is_correct": true },
+        { "id": "d", "text": "Parce que les props sont techniquement stockées de façon permanente et ne peuvent plus jamais changer une fois le composant initialement affiché.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un composant ne doit jamais modifier directement les props qu'il reçoit ; elles sont fournies par son composant parent et représentent une donnée d'entrée figée du point de vue du composant enfant. Si une valeur doit changer, ce changement doit être initié par le parent (qui transmettra alors de nouvelles props à son enfant), ce dernier se contentant de recevoir et d'utiliser ces valeurs telles quelles.",
+      "wrong_answer_explanations": {
+        "a": "Un composant peut parfaitement afficher la valeur de ses props à l'écran (comme un prénom ou un prix reçu en prop) ; ce n'est pas une limitation empêchant leur affichage.",
+        "b": "Les props peuvent contenir n'importe quel type de valeur JavaScript (texte, nombre, objet, fonction, tableau...) ; ce n'est pas limité aux seules valeurs numériques.",
+        "d": "Les props peuvent parfaitement changer au fil du temps, si le composant parent transmet de nouvelles valeurs (par exemple suite à une mise à jour de son propre état) ; ce n'est pas une valeur figée de façon permanente."
+      },
+      "memory_tip": "Un composant ne modifie jamais directement ses props ; tout changement doit venir du parent, qui transmettra alors de nouvelles props.",
+      "concept_tested": "props_lecture_seule"
+    },
+    {
+      "id_temp": "intro-rn-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher l'écran généré par le composant 'Ecran' ?",
+      "code_snippet": "function Salutation({ prenom }) {\n  return <Text>Bonjour {prenom} !</Text>;\n}\n\nfunction Ecran() {\n  return (\n    <View>\n      <Salutation prenom=\"Alex\" />\n      <Salutation prenom=\"Sam\" />\n    </View>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Une seule ligne 'Bonjour Alex !', le second composant Salutation étant ignoré car un même composant ne peut techniquement être utilisé qu'une seule fois par écran.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu, la prop 'prenom' ne pouvant techniquement être définie qu'une seule fois par composant, quel que soit le nombre d'instances utilisées.", "is_correct": false },
+        { "id": "c", "text": "Deux lignes identiques 'Bonjour Alex !', la seconde instance du composant Salutation réutilisant automatiquement la valeur de prop de la première instance rencontrée.", "is_correct": false },
+        { "id": "d", "text": "Deux lignes distinctes : 'Bonjour Alex !' puis 'Bonjour Sam !', chaque instance du composant Salutation recevant sa propre valeur de prop 'prenom' indépendamment de l'autre, un même composant pouvant être réutilisé plusieurs fois avec des props différentes à chaque fois.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un même composant peut être utilisé (instancié) plusieurs fois au sein d'un même écran, chaque instance recevant ses propres valeurs de props, totalement indépendantes des autres instances. Ici, la première instance de Salutation reçoit 'Alex', la seconde reçoit 'Sam' : l'écran affiche donc deux lignes distinctes, 'Bonjour Alex !' puis 'Bonjour Sam !'.",
+      "wrong_answer_explanations": {
+        "a": "Un même composant peut parfaitement être utilisé plusieurs fois au sein d'un même écran ; ce n'est pas limité à une seule instance.",
+        "b": "Chaque instance d'un composant peut recevoir sa propre valeur pour une même prop, indépendamment des autres instances ; ce n'est pas une restriction technique provoquant une erreur.",
+        "c": "Chaque instance du composant Salutation reçoit sa propre valeur de prop 'prenom', explicitement transmise lors de son utilisation ; il n'y a aucune réutilisation automatique de la valeur d'une instance précédente."
+      },
+      "memory_tip": "Un même composant peut être réutilisé plusieurs fois, chaque instance recevant ses propres props indépendamment des autres.",
+      "concept_tested": "reutilisation_composant_props_independantes"
+    },
+    {
+      "id_temp": "intro-rn-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce composant affiche 'Bonjour undefined !' au lieu du prénom attendu. Quelle est la cause de ce bug ?",
+      "code_snippet": "1: function Salutation(props) {\n2:   return <Text>Bonjour {prenoms} !</Text>;\n3: }\n4: \n5: function Ecran() {\n6:   return <Salutation prenom=\"Alex\" />;\n7: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : le composant tente d'afficher une variable nommée 'prenoms' (avec un 's'), qui n'existe nulle part dans ce code, plutôt que d'accéder à la prop réellement reçue via 'props.prenom' (ligne 6 transmettant bien une prop nommée 'prenom', sans 's') ; cette faute de frappe fait que JavaScript évalue une variable non définie, affichée comme 'undefined'.", "is_correct": true },
+        { "id": "b", "text": "Ligne 6 : il est techniquement impossible de transmettre une prop nommée 'prenom' contenant la valeur 'Alex' à un composant, cette combinaison n'étant pas reconnue par React Native.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : un composant fonctionnel ne peut techniquement pas recevoir un paramètre nommé 'props' de façon générique, il doit obligatoirement utiliser une déstructuration explicite comme '{ prenom }'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : une fonction composant ne peut techniquement pas être suivie d'une autre déclaration de fonction dans le même fichier.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le composant reçoit bien l'objet 'props' complet en paramètre (ligne 1), mais tente d'afficher une variable nommée 'prenoms' (avec un 's', ligne 2), qui n'existe nulle part dans ce code : ni comme variable locale, ni comme accès à la prop réelle (qui serait 'props.prenom', sans 's', comme transmis à la ligne 6). Cette faute de frappe fait que JavaScript évalue une variable non définie, affichée comme 'undefined' dans le texte final. Il faudrait corriger la ligne 2 en 'Bonjour {props.prenom} !' pour accéder correctement à la prop transmise.",
+      "wrong_answer_explanations": {
+        "b": "Transmettre une prop nommée 'prenom' avec la valeur 'Alex' est une utilisation parfaitement standard et valide de JSX ; ce n'est absolument pas une combinaison rejetée par React Native.",
+        "c": "Un composant fonctionnel peut parfaitement recevoir l'objet 'props' complet comme paramètre générique (sans déstructuration), et y accéder ensuite via 'props.nomDeLaProp' ; ce n'est pas une obligation d'utiliser la déstructuration.",
+        "d": "Rien n'empêche techniquement de déclarer plusieurs fonctions composants successives dans un même fichier ; c'est même une pratique courante et parfaitement valide."
+      },
+      "memory_tip": "Une faute de frappe dans le nom d'une variable référencée dans le JSX (comme 'prenoms' au lieu de 'props.prenom') fait afficher 'undefined' sans provoquer d'erreur bloquante.",
+      "concept_tested": "erreur_faute_frappe_acces_prop"
+    },
+    {
+      "id_temp": "intro-rn-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque outil ou concept React Native à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Expo", "right": "Ensemble d'outils simplifiant le démarrage et le test d'un projet React Native, sans configuration native complexe initiale" },
+        { "left": "Metro (bundler)", "right": "Outil qui empaquette le code JavaScript de l'application pour qu'il puisse être exécuté sur l'appareil" },
+        { "left": "Composant racine (App)", "right": "Composant principal de l'application, point d'entrée duquel découle l'ensemble de l'arborescence de composants affichée" },
+        { "left": "Déstructuration de props", "right": "Extraction directe de valeurs précises depuis l'objet props reçu par un composant, comme '{ prenom }' plutôt que 'props.prenom'" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent les outils facilitant le démarrage et l'exécution d'un projet React Native (Expo, Metro), ainsi que des concepts structurants du code (composant racine, déstructuration de props).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Expo facilite le démarrage, Metro empaquette le code, le composant racine est le point d'entrée, la déstructuration simplifie l'accès aux props.",
+      "concept_tested": "outils_concepts_react_native"
+    },
+    {
+      "id_temp": "intro-rn-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il important de bien assimiler dès le départ que React Native traduit le JSX en composants natifs (et non en HTML), avant d'aborder des sujets plus avancés comme le style ou la navigation ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'apprendre React Native sans avoir au préalable une expertise complète du développement natif iOS et Android.", "is_correct": false },
+        { "id": "b", "text": "Parce que cette différence fondamentale explique directement pourquoi de nombreux réflexes du développement web classique (balises HTML, fichiers CSS, comportement implicite du texte) ne s'appliquent pas de la même façon en React Native ; comprendre ce changement de modèle mental dès le départ évite de nombreuses confusions et erreurs récurrentes une fois abordés des sujets plus avancés.", "is_correct": true },
+        { "id": "c", "text": "Parce que React Native est en réalité totalement identique à du développement web classique, cette distinction n'ayant en pratique aucune conséquence concrète sur le code écrit.", "is_correct": false },
+        { "id": "d", "text": "Parce que cette compréhension élimine complètement le besoin d'apprendre par la suite les composants de mise en page ou les mécanismes de navigation propres à React Native.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cette différence fondamentale explique directement pourquoi de nombreux réflexes du développement web classique (balises HTML, fichiers CSS, texte affiché implicitement) ne s'appliquent pas de la même façon en React Native. Bien assimiler ce changement de modèle mental dès le départ évite de nombreuses confusions et erreurs récurrentes (comme celles rencontrées dans ce module) une fois abordés des sujets plus avancés comme le style détaillé ou la navigation entre écrans.",
+      "wrong_answer_explanations": {
+        "a": "React Native peut parfaitement être appris sans expertise préalable complète du développement natif iOS et Android ; c'est même l'un de ses principaux intérêts, permettre de développer pour ces deux plateformes sans maîtriser leurs outils natifs respectifs dès le départ.",
+        "c": "React Native diffère au contraire fondamentalement du développement web classique dans sa façon de traduire le JSX en interface réelle, avec des conséquences concrètes bien réelles sur le code à écrire, comme démontré dans ce module.",
+        "d": "Cette compréhension de base ne remplace en rien le besoin d'apprendre ensuite les composants de mise en page ou les mécanismes de navigation propres à React Native ; elle prépare seulement le terrain pour mieux les assimiler."
+      },
+      "memory_tip": "Comprendre que React Native traduit le JSX en composants natifs (pas en HTML) évite de nombreuses confusions récurrentes sur des sujets plus avancés.",
+      "concept_tested": "importance_modele_mental_react_native"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "JSX",
+      "short_definition": "Extension de syntaxe JavaScript permettant d'écrire des structures ressemblant à du HTML, transformées en appels de fonctions.",
+      "concrete_example": "<Text>Bonjour</Text> est transformé en un appel de fonction créant l'élément Text correspondant."
+    },
+    {
+      "term": "Composant fonctionnel",
+      "short_definition": "Fonction JavaScript retournant du JSX, décrivant une portion de l'interface utilisateur.",
+      "concrete_example": "function Salutation() { return <Text>Bonjour</Text>; } est un composant fonctionnel simple."
+    },
+    {
+      "term": "Props",
+      "short_definition": "Données transmises à un composant depuis son composant parent, en lecture seule pour le composant qui les reçoit.",
+      "concrete_example": "<Salutation prenom=\"Alex\" /> transmet la prop 'prenom' avec la valeur 'Alex'."
+    },
+    {
+      "term": "Expo",
+      "short_definition": "Ensemble d'outils simplifiant le démarrage et le test d'un projet React Native.",
+      "concrete_example": "Scanner un QR code avec l'application Expo Go pour tester son application sur un smartphone réel."
+    }
+  ]
+}

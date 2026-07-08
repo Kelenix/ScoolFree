@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/env.dart';
@@ -17,6 +18,7 @@ import '../../../features/onboarding/data/profile_repository.dart';
 import '../../../features/premium/application/premium_controller.dart';
 import '../../../features/progress/application/progress_controller.dart';
 import '../../../features/review/application/spaced_repetition_controller.dart';
+import '../../../features/social/application/public_profile_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/scool_card.dart';
 import '../application/settings_controller.dart';
@@ -32,6 +34,7 @@ class SettingsScreen extends ConsumerWidget {
     final settings = ref.watch(settingsControllerProvider);
     final store = ref.watch(onboardingStoreProvider);
     final progress = ref.watch(progressControllerProvider);
+    final visibility = ref.watch(visibilityControllerProvider);
 
     final email = _sessionEmail();
 
@@ -77,6 +80,69 @@ class SettingsScreen extends ConsumerWidget {
                   onChanged: (v) =>
                       ref.read(premiumProvider.notifier).setActive(v),
                 ),
+            ]),
+            _Section(title: l10n.settingsSectionPublicProfile, children: [
+              SwitchListTile(
+                secondary: const Icon(Icons.public_rounded),
+                title: Text(l10n.settingsPublicProfileToggle),
+                subtitle: Text(l10n.settingsPublicProfileHint),
+                value: visibility.isPublic,
+                onChanged: (v) =>
+                    ref.read(visibilityControllerProvider.notifier).setPublic(v),
+              ),
+              _VisibilityToggle(
+                label: l10n.settingsPublicShowParcours,
+                value: visibility.showParcours,
+                enabled: visibility.isPublic,
+                onChanged: (v) => ref
+                    .read(visibilityControllerProvider.notifier)
+                    .setShowParcours(v),
+              ),
+              _VisibilityToggle(
+                label: l10n.settingsPublicShowBadges,
+                value: visibility.showBadges,
+                enabled: visibility.isPublic,
+                onChanged: (v) => ref
+                    .read(visibilityControllerProvider.notifier)
+                    .setShowBadges(v),
+              ),
+              _VisibilityToggle(
+                label: l10n.settingsPublicShowRank,
+                value: visibility.showRank,
+                enabled: visibility.isPublic,
+                onChanged: (v) => ref
+                    .read(visibilityControllerProvider.notifier)
+                    .setShowRank(v),
+              ),
+              _VisibilityToggle(
+                label: l10n.settingsPublicShowStats,
+                value: visibility.showStats,
+                enabled: visibility.isPublic,
+                onChanged: (v) => ref
+                    .read(visibilityControllerProvider.notifier)
+                    .setShowStats(v),
+              ),
+              if (visibility.code.isNotEmpty) ...[
+                _Tile(
+                  icon: Icons.tag_rounded,
+                  label: l10n.settingsPublicCode,
+                  value: visibility.code,
+                  enabled: visibility.isPublic,
+                  onTap: () => _sharePublicProfile(context, visibility.code),
+                ),
+                _Tile(
+                  icon: Icons.visibility_rounded,
+                  label: l10n.settingsPublicView,
+                  enabled: visibility.isPublic,
+                  onTap: () => context.pushNamed('publicProfile',
+                      pathParameters: {'code': visibility.code}),
+                ),
+              ],
+              _Tile(
+                icon: Icons.person_search_rounded,
+                label: l10n.settingsPublicOpen,
+                onTap: () => _openProfileByCode(context),
+              ),
             ]),
             _Section(title: l10n.settingsSectionLearning, children: [
               _Tile(
@@ -167,6 +233,43 @@ class SettingsScreen extends ConsumerWidget {
       );
     } else {
       svc.cancelDailyReminder();
+    }
+  }
+
+  /// Partage le code de profil public (message texte natif : WhatsApp, etc.).
+  Future<void> _sharePublicProfile(BuildContext context, String code) async {
+    final l10n = AppLocalizations.of(context);
+    await SharePlus.instance
+        .share(ShareParams(text: l10n.publicProfileShareMessage(code)));
+  }
+
+  /// Saisie d'un code pour ouvrir le profil public d'un autre utilisateur.
+  Future<void> _openProfileByCode(BuildContext context) async {
+    final controller = TextEditingController();
+    final l10n = AppLocalizations.of(context);
+    final code = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.settingsPublicOpen),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          textCapitalization: TextCapitalization.characters,
+          decoration: InputDecoration(hintText: l10n.settingsPublicOpenHint),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(l10n.commonCancel)),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, controller.text.trim()),
+              child: Text(l10n.commonOpen)),
+        ],
+      ),
+    );
+    if (code != null && code.isNotEmpty && context.mounted) {
+      context.pushNamed('publicProfile',
+          pathParameters: {'code': code.toUpperCase()});
     }
   }
 
@@ -375,6 +478,36 @@ class _Tile extends StatelessWidget {
                 style: context.text.bodyMedium
                     ?.copyWith(color: context.scool.textMuted)),
         onTap: enabled ? onTap : null,
+      ),
+    );
+  }
+}
+
+/// Sous-bascule de visibilité, grisée/inactive tant que le profil public
+/// maître n'est pas activé.
+class _VisibilityToggle extends StatelessWidget {
+  const _VisibilityToggle({
+    required this.label,
+    required this.value,
+    required this.enabled,
+    required this.onChanged,
+  });
+
+  final String label;
+  final bool value;
+  final bool enabled;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Opacity(
+      opacity: enabled ? 1 : 0.5,
+      child: SwitchListTile(
+        contentPadding:
+            const EdgeInsets.only(left: AppSpacing.xl, right: AppSpacing.md),
+        title: Text(label),
+        value: value,
+        onChanged: enabled ? onChanged : null,
       ),
     );
   }

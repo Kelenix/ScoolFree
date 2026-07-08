@@ -1,0 +1,355 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "intermediaire",
+  "module": "Introduction à Kubernetes",
+  "lesson": {
+    "title": "Orchestrer des conteneurs à grande échelle",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Kubernetes orchestre automatiquement le déploiement, la mise à l'échelle et la disponibilité d'un grand nombre de conteneurs répartis sur plusieurs machines, sans nécessiter une gestion manuelle constante de chaque conteneur individuellement, contrairement à l'usage de Docker seul sur une machine unique."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un Pod est la plus petite unité déployable de Kubernetes, contenant un ou plusieurs conteneurs partageant réseau et stockage. Un Deployment gère un ensemble de Pods identiques (replicas), garantissant leur nombre souhaité et les remplaçant automatiquement en cas de panne (self-healing)."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un Service fournit un point d'accès réseau stable vers un ensemble de Pods, en les ciblant via un sélecteur correspondant à leurs labels, plutôt qu'en référençant leur adresse IP individuelle, qui change à chaque recréation d'un Pod."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Le control plane prend les décisions globales sur l'état du cluster (planification, détection de pannes), tandis que les nœuds de travail exécutent réellement les conteneurs des Pods. Un statut 'CrashLoopBackOff' signale un conteneur plantant de façon répétée peu après chaque démarrage."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Docker seul ressemble à conduire soi-même chaque camion de livraison individuellement ; Kubernetes ressemble à un centre de répartition qui surveille l'ensemble de la flotte, remplace automatiquement un camion en panne, et redirige les livraisons vers les camions disponibles, sans intervention manuelle constante."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "k8s-intro-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quel problème principal Kubernetes cherche-t-il à résoudre ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Orchestrer automatiquement le déploiement, la mise à l'échelle et la disponibilité d'un grand nombre de conteneurs répartis sur plusieurs machines, sans que cela nécessite une gestion manuelle constante de chaque conteneur individuellement.", "is_correct": true },
+        { "id": "b", "text": "Remplacer entièrement le besoin d'utiliser Docker pour construire des images de conteneurs.", "is_correct": false },
+        { "id": "c", "text": "Fournir un unique serveur physique surdimensionné, capable d'exécuter toutes les applications d'une organisation sans jamais recourir à des conteneurs.", "is_correct": false },
+        { "id": "d", "text": "Chiffrer automatiquement l'intégralité du trafic réseau échangé entre des applications, sans configuration supplémentaire.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Kubernetes automatise l'orchestration d'un grand nombre de conteneurs répartis sur plusieurs machines : planification, mise à l'échelle, remplacement automatique en cas de panne, mise à jour progressive... des tâches qui deviendraient rapidement ingérables manuellement à mesure que le nombre de conteneurs et de machines augmente.",
+      "wrong_answer_explanations": {
+        "b": "Kubernetes ne remplace pas Docker pour la construction d'images ; il orchestre l'exécution de conteneurs déjà construits (par Docker ou un autre outil compatible), à partir d'images existantes.",
+        "c": "Kubernetes s'appuie justement sur des conteneurs répartis sur plusieurs machines (nœuds), pas sur un unique serveur surdimensionné exécutant tout sans conteneurisation.",
+        "d": "Kubernetes ne chiffre pas automatiquement le trafic réseau par défaut ; le chiffrement, si nécessaire, doit être configuré explicitement, indépendamment du rôle d'orchestration de Kubernetes."
+      },
+      "memory_tip": "Kubernetes automatise l'orchestration de nombreux conteneurs sur plusieurs machines, une tâche ingérable manuellement à grande échelle.",
+      "concept_tested": "probleme_resolu_par_kubernetes"
+    },
+    {
+      "id_temp": "k8s-intro-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Dans Kubernetes, un Pod est la plus petite unité déployable, pouvant contenir un ou plusieurs conteneurs partageant le même réseau et le même stockage local.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un Pod est la plus petite unité déployable dans Kubernetes. Il peut contenir un seul conteneur (le cas le plus courant) ou plusieurs conteneurs étroitement liés, partageant alors le même espace réseau (même adresse IP) et éventuellement le même stockage local.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément la définition d'un Pod, l'unité de base sur laquelle reposent tous les autres concepts Kubernetes (Deployment, Service...)."
+      },
+      "memory_tip": "Un Pod = la plus petite unité déployable Kubernetes, un ou plusieurs conteneurs partageant réseau et stockage.",
+      "concept_tested": "definition_pod"
+    },
+    {
+      "id_temp": "k8s-intro-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la commande kubectl permettant de créer ou de mettre à jour les ressources décrites dans le fichier 'deployment.yaml'.",
+      "code_snippet": "kubectl ___ -f deployment.yaml",
+      "choices": [
+        { "id": "a", "text": "get", "is_correct": false },
+        { "id": "b", "text": "apply", "is_correct": true },
+        { "id": "c", "text": "describe", "is_correct": false },
+        { "id": "d", "text": "delete", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'kubectl apply -f deployment.yaml' crée les ressources décrites dans ce fichier si elles n'existent pas encore, ou les met à jour pour correspondre à cette configuration si elles existent déjà, suivant une approche déclarative similaire à celle de Terraform.",
+      "wrong_answer_explanations": {
+        "a": "'kubectl get' liste des ressources déjà existantes dans le cluster ; elle ne crée ni ne met à jour rien à partir d'un fichier de configuration.",
+        "c": "'kubectl describe' affiche des informations détaillées sur une ressource existante ; elle ne crée ni ne modifie aucune ressource.",
+        "d": "'kubectl delete' supprime des ressources existantes ; c'est l'opération inverse de la création ou mise à jour recherchée ici."
+      },
+      "memory_tip": "kubectl apply -f fichier.yaml crée ou met à jour les ressources décrites dans ce fichier.",
+      "concept_tested": "commande_kubectl_apply"
+    },
+    {
+      "id_temp": "k8s-intro-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va faire Kubernetes suite au crash de ce Pod, sachant qu'il est géré par ce Deployment ?",
+      "code_snippet": "# Un Deployment est configuré avec 'replicas: 3', garantissant que 3 Pods identiques\n# doivent être en cours d'exécution en permanence.\n# L'un de ces 3 Pods plante et s'arrête de façon inattendue (crash).",
+      "choices": [
+        { "id": "a", "text": "Rien du tout ; Kubernetes ne redémarre ni ne remplace jamais automatiquement un Pod ayant planté, cela nécessite toujours une intervention manuelle.", "is_correct": false },
+        { "id": "b", "text": "Il réduit automatiquement le nombre de replicas déclaré à 2, considérant que 2 Pods suffisent désormais.", "is_correct": false },
+        { "id": "c", "text": "Kubernetes détecte que le nombre de Pods réellement en cours d'exécution (2) ne correspond plus au nombre de replicas souhaité (3, déclaré dans le Deployment), et crée automatiquement un nouveau Pod pour revenir à cet état désiré, un mécanisme appelé auto-réparation (self-healing).", "is_correct": true },
+        { "id": "d", "text": "Il redémarre l'intégralité des 3 Pods simultanément, y compris ceux qui n'ont pourtant jamais planté.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un Deployment compare en permanence le nombre de Pods réellement en cours d'exécution au nombre de replicas déclaré. Après le crash d'un Pod, il n'en reste que 2 sur les 3 souhaités : Kubernetes détecte cet écart et crée automatiquement un nouveau Pod pour revenir à l'état désiré (3 replicas), sans intervention manuelle. C'est le mécanisme d'auto-réparation (self-healing), l'un des principaux intérêts d'utiliser un Deployment plutôt que des Pods bruts.",
+      "wrong_answer_explanations": {
+        "a": "C'est justement l'inverse : le mécanisme d'auto-réparation d'un Deployment recrée automatiquement un Pod manquant, sans nécessiter d'intervention manuelle.",
+        "b": "Le Deployment ne modifie jamais de lui-même le nombre de replicas déclaré par l'utilisateur ; il cherche au contraire à maintenir ce nombre exact, quel que soit l'état réel constaté.",
+        "d": "Seul le Pod manquant (celui ayant planté) est recréé ; les deux autres Pods, toujours en cours d'exécution normalement, ne sont ni redémarrés ni affectés par cette réparation."
+      },
+      "memory_tip": "Un Deployment recrée automatiquement uniquement le Pod manquant, pour revenir au nombre de replicas déclaré : c'est le self-healing.",
+      "concept_tested": "auto_reparation_deployment"
+    },
+    {
+      "id_temp": "k8s-intro-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept Kubernetes fondamental à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Pod", "right": "Plus petite unité déployable de Kubernetes, contenant un ou plusieurs conteneurs partageant réseau et stockage" },
+        { "left": "Deployment", "right": "Gère un ensemble de Pods identiques (replicas), assurant leur nombre souhaité et leur remplacement automatique en cas de panne" },
+        { "left": "Service", "right": "Fournit un point d'accès réseau stable vers un ensemble de Pods, indépendamment de leur adresse IP individuelle changeante" },
+        { "left": "kubectl", "right": "Outil en ligne de commande permettant d'interagir avec un cluster Kubernetes" }
+      ],
+      "correct_answer_explanation": "Ces concepts forment le socle de Kubernetes : le Pod exécute les conteneurs, le Deployment garantit leur nombre et leur remplacement automatique, le Service fournit un accès réseau stable, et kubectl permet d'interagir avec l'ensemble via des commandes.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Pod exécute, Deployment garantit le nombre et remplace, Service donne un accès stable, kubectl pilote tout ça.",
+      "concept_tested": "concepts_fondamentaux_kubernetes"
+    },
+    {
+      "id_temp": "k8s-intro-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi utilise-t-on un Service Kubernetes pour accéder à un ensemble de Pods, plutôt que de cibler directement leurs adresses IP individuelles ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un Pod ne dispose techniquement jamais d'adresse IP propre, contrairement à un Service.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un Service chiffre automatiquement tout le trafic réseau à destination des Pods qu'il cible.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un Service élimine complètement le besoin de définir des Pods pour exécuter une application.", "is_correct": false },
+        { "id": "d", "text": "Parce que l'adresse IP d'un Pod change généralement à chaque fois qu'il est recréé (par exemple après un crash ou une mise à jour), alors qu'un Service fournit un point d'accès réseau stable et durable, redirigeant automatiquement le trafic vers les Pods actuellement en cours d'exécution correspondant à ses critères de sélection (labels).", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un Pod recréé (après un crash ou une mise à jour) obtient généralement une nouvelle adresse IP, rendant peu fiable toute référence directe à cette adresse. Un Service fournit au contraire un point d'accès réseau stable et durable, redirigeant automatiquement le trafic vers les Pods actuellement en cours d'exécution correspondant à ses critères de sélection (labels), quel que soit leur adresse IP individuelle à un instant donné.",
+      "wrong_answer_explanations": {
+        "a": "Chaque Pod dispose bien de sa propre adresse IP au sein du cluster ; le problème n'est pas l'absence d'adresse IP, mais son instabilité dans le temps à chaque recréation du Pod.",
+        "b": "Un Service ne chiffre absolument rien automatiquement ; il se contente de fournir un point d'accès réseau stable et de répartir le trafic vers les Pods correspondants.",
+        "c": "Un Service ne remplace en rien le besoin de définir des Pods (généralement via un Deployment) pour exécuter réellement l'application ; il vient en complément, pour exposer un accès stable à ces Pods."
+      },
+      "memory_tip": "L'adresse IP d'un Pod change à chaque recréation ; un Service fournit un point d'accès stable, indépendant de ces changements.",
+      "concept_tested": "interet_service_vs_ip_pod_directe"
+    },
+    {
+      "id_temp": "k8s-intro-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette équipe déploie son application de production directement avec ce manifeste de Pod brut. Quel problème risque de survenir si ce Pod plante ou si le nœud qui l'héberge tombe en panne ?",
+      "code_snippet": "1: apiVersion: v1\n2: kind: Pod\n3: metadata:\n4:   name: mon-application\n5: spec:\n6:   containers:\n7:     - name: app\n8:       image: mon-application:1.0",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 8 : ce Pod est créé directement, sans être géré par un Deployment (ou un contrôleur similaire) ; si ce Pod plante ou si le nœud qui l'héberge tombe en panne, Kubernetes ne le recréera pas automatiquement, contrairement à un Pod géré par un Deployment qui bénéficierait du mécanisme d'auto-réparation.", "is_correct": true },
+        { "id": "b", "text": "Ligne 8 : une image nommée 'mon-application:1.0' ne peut techniquement jamais être utilisée dans un Pod Kubernetes.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : un Pod ne peut techniquement pas être nommé 'mon-application'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 2 : 'kind: Pod' n'est techniquement pas une valeur reconnue par Kubernetes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ce manifeste crée un Pod brut, directement, sans passer par un Deployment (ou un contrôleur similaire comme un ReplicaSet). Si ce Pod plante, ou si le nœud qui l'héberge tombe en panne, Kubernetes ne le recréera pas automatiquement : contrairement à un Deployment, un Pod créé isolément ne bénéficie d'aucun mécanisme d'auto-réparation. Pour une application de production, il est donc fortement recommandé de la déployer via un Deployment plutôt qu'un Pod brut, précisément pour bénéficier de ce mécanisme de résilience automatique.",
+      "wrong_answer_explanations": {
+        "b": "Le nom de l'image (avec son tag de version, ici 1.0) est parfaitement valide et couramment utilisé pour référencer une image de conteneur dans un Pod Kubernetes.",
+        "c": "Un Pod peut porter n'importe quel nom valide, y compris 'mon-application' ; il n'existe aucune restriction technique de ce type.",
+        "d": "'kind: Pod' est une valeur parfaitement reconnue et standard de Kubernetes, désignant le type de ressource décrite dans ce manifeste."
+      },
+      "memory_tip": "Un Pod créé directement (sans Deployment) n'est jamais recréé automatiquement en cas de crash ou de panne du nœud qui l'héberge.",
+      "concept_tested": "risque_pod_brut_sans_deployment"
+    },
+    {
+      "id_temp": "k8s-intro-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques de déploiement d'une application avec Kubernetes.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Accéder à l'application via le Service exposé" },
+        { "id": "b", "text": "Écrire un manifeste YAML décrivant un Deployment et un Service" },
+        { "id": "c", "text": "Vérifier l'état des Pods créés avec 'kubectl get pods'" },
+        { "id": "d", "text": "Appliquer ce manifeste avec 'kubectl apply -f'" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On écrit d'abord un manifeste YAML décrivant le Deployment et le Service souhaités, puis on l'applique au cluster avec 'kubectl apply -f'. L'état des Pods créés est ensuite vérifié avant d'accéder finalement à l'application via le point d'accès stable fourni par le Service.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Écrire le manifeste → l'appliquer → vérifier l'état des Pods → accéder à l'application via le Service.",
+      "concept_tested": "ordre_workflow_kubernetes_basique"
+    },
+    {
+      "id_temp": "k8s-intro-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Un Service Kubernetes redémarre automatiquement un Pod en panne à sa place, un Deployment ne servant lui qu'à exposer un point d'accès réseau stable.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux, et même l'inverse des rôles réels : c'est le Deployment qui assure le mécanisme d'auto-réparation en recréant automatiquement les Pods manquants pour atteindre le nombre de replicas souhaité ; le Service, lui, se contente de fournir un point d'accès réseau stable vers les Pods actuellement en cours d'exécution, sans jamais en recréer lui-même.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation inverse les rôles réels de ces deux ressources : c'est le Deployment qui recrée les Pods manquants, et le Service qui fournit un point d'accès réseau stable, pas l'inverse."
+      },
+      "memory_tip": "Le Deployment recrée les Pods manquants ; le Service fournit un accès réseau stable, sans jamais recréer de Pod lui-même.",
+      "concept_tested": "distinction_role_deployment_vs_service"
+    },
+    {
+      "id_temp": "k8s-intro-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette explication du mécanisme reliant un Service aux Pods qu'il cible.",
+      "code_snippet": "Un Service cible les Pods à l'aide d'un ___ correspondant aux labels appliqués à ces Pods (par exemple 'app: mon-application'), plutôt qu'en référençant directement leur nom ou leur adresse IP individuelle.",
+      "choices": [
+        { "id": "a", "text": "espace de noms (namespace)", "is_correct": false },
+        { "id": "b", "text": "sélecteur", "is_correct": true },
+        { "id": "c", "text": "ConfigMap", "is_correct": false },
+        { "id": "d", "text": "volume persistant", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un sélecteur (selector) est défini dans un Service pour cibler les Pods portant certains labels correspondants (comme 'app: mon-application'). Kubernetes redirige alors automatiquement le trafic vers tous les Pods correspondant à ces critères, indépendamment de leur nom précis ou de leur adresse IP individuelle.",
+      "wrong_answer_explanations": {
+        "a": "Un espace de noms (namespace) organise et isole des groupes de ressources au sein d'un cluster ; ce n'est pas le mécanisme utilisé pour cibler précisément des Pods selon leurs labels.",
+        "c": "Une ConfigMap stocke des données de configuration non sensibles utilisables par des Pods ; elle n'a aucun rapport avec le ciblage de Pods par un Service.",
+        "d": "Un volume persistant fournit un espace de stockage durable pour des Pods ; il n'a aucun rapport avec le mécanisme de ciblage réseau d'un Service."
+      },
+      "memory_tip": "Un sélecteur relie un Service aux Pods portant les labels correspondants, indépendamment de leur nom ou IP individuels.",
+      "concept_tested": "definition_selector_service"
+    },
+    {
+      "id_temp": "k8s-intro-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Dans l'architecture d'un cluster Kubernetes, quelle est la différence entre le 'control plane' (plan de contrôle) et les 'nœuds de travail' (worker nodes) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il n'existe aucune différence ; ces deux termes désignent exactement le même composant du cluster.", "is_correct": false },
+        { "id": "b", "text": "Les nœuds de travail prennent toutes les décisions d'orchestration, le control plane se contentant d'exécuter les conteneurs des applications.", "is_correct": false },
+        { "id": "c", "text": "Le control plane prend les décisions globales concernant l'état du cluster (comme décider où planifier un nouveau Pod, ou détecter qu'un Pod doit être recréé), tandis que les nœuds de travail sont les machines qui exécutent réellement les conteneurs des Pods au quotidien.", "is_correct": true },
+        { "id": "d", "text": "Le control plane ne peut techniquement gérer qu'un seul nœud de travail à la fois, quelle que soit la taille du cluster.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le control plane regroupe les composants prenant les décisions globales sur l'état du cluster : où planifier un nouveau Pod, détecter qu'un Pod manque et doit être recréé, maintenir l'état désiré déclaré par les manifestes. Les nœuds de travail sont les machines qui exécutent concrètement les conteneurs des Pods au quotidien, suivant les décisions prises par le control plane.",
+      "wrong_answer_explanations": {
+        "b": "C'est l'inverse : c'est le control plane qui prend les décisions d'orchestration, tandis que les nœuds de travail exécutent réellement les conteneurs, pas l'inverse.",
+        "d": "Un control plane peut gérer un grand nombre de nœuds de travail simultanément au sein d'un même cluster, sans limitation stricte à un seul nœud."
+      },
+      "memory_tip": "Le control plane décide (où planifier, que recréer), les nœuds de travail exécutent réellement les conteneurs des Pods.",
+      "concept_tested": "difference_control_plane_worker_nodes"
+    },
+    {
+      "id_temp": "k8s-intro-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que signifie le statut 'CrashLoopBackOff' affiché pour ce Pod ?",
+      "code_snippet": "$ kubectl get pods\nNAME                               READY   STATUS             RESTARTS   AGE\nmon-application-7d9f8c6b5d-abc12   0/1     CrashLoopBackOff   5          10m",
+      "choices": [
+        { "id": "a", "text": "Le Pod fonctionne normalement et attend simplement d'être explicitement démarré par une commande manuelle supplémentaire.", "is_correct": false },
+        { "id": "b", "text": "Le Pod a été supprimé définitivement par Kubernetes après avoir échoué cinq fois, et ne sera plus jamais recréé automatiquement.", "is_correct": false },
+        { "id": "c", "text": "Le Pod est en cours de création initiale, et ce statut disparaîtra automatiquement après quelques secondes, quelle que soit la cause sous-jacente.", "is_correct": false },
+        { "id": "d", "text": "Le conteneur de ce Pod plante de façon répétée peu de temps après chaque démarrage (déjà 5 tentatives de redémarrage) ; Kubernetes continue de tenter de le redémarrer automatiquement, mais espace progressivement ces tentatives ('back off') pour éviter de multiplier inutilement les redémarrages rapprochés d'un conteneur qui échoue systématiquement.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "'CrashLoopBackOff' indique que le conteneur de ce Pod plante de façon répétée peu après chaque démarrage, comme le confirment ses 5 redémarrages déjà comptabilisés. Kubernetes continue de tenter de le redémarrer automatiquement, mais espace progressivement ces tentatives (d'où le terme 'back off', un délai croissant entre chaque essai), afin d'éviter de multiplier inutilement des redémarrages rapprochés d'un conteneur qui échoue systématiquement, généralement à cause d'un bug applicatif ou d'une configuration incorrecte à corriger.",
+      "wrong_answer_explanations": {
+        "a": "'CrashLoopBackOff' signale au contraire un problème réel et répété, pas un fonctionnement normal en attente d'une action manuelle de démarrage.",
+        "b": "Kubernetes ne supprime jamais automatiquement un Pod après un certain nombre d'échecs de ce type ; il continue au contraire de tenter de le redémarrer indéfiniment, avec des délais croissants entre chaque tentative.",
+        "c": "Ce statut ne concerne pas une simple création initiale ; il signale un problème réel de plantage répété du conteneur, qui persiste tant que la cause sous-jacente n'est pas corrigée."
+      },
+      "memory_tip": "CrashLoopBackOff = le conteneur plante en boucle, Kubernetes espaçant progressivement ses tentatives de redémarrage automatique.",
+      "concept_tested": "signification_crashloopbackoff"
+    },
+    {
+      "id_temp": "k8s-intro-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce Service ne parvient jamais à envoyer le moindre trafic vers les Pods créés par ce Deployment. Quelle est la cause du problème ?",
+      "code_snippet": "1: apiVersion: v1\n2: kind: Service\n3: metadata:\n4:   name: service-application\n5: spec:\n6:   selector:\n7:     app: mon-app\n8:   ports:\n9:     - port: 80\n10:     targetPort: 8080\n11: ---\n12: apiVersion: apps/v1\n13: kind: Deployment\n14: metadata:\n15:   name: deploiement-application\n16: spec:\n17:   selector:\n18:     matchLabels:\n19:       app: mon-application\n20:   template:\n21:     metadata:\n22:       labels:\n23:         app: mon-application",
+      "choices": [
+        { "id": "a", "text": "Lignes 6-7 et 22-23 : le sélecteur du Service cible les Pods portant le label 'app: mon-app', alors que les Pods créés par ce Deployment portent en réalité le label 'app: mon-application' (une orthographe différente) ; ce décalage empêche le Service de considérer ces Pods comme des destinataires valides de son trafic, le laissant sans aucun endpoint.", "is_correct": true },
+        { "id": "b", "text": "Ligne 9 : 'port: 80' ne peut techniquement pas être utilisé conjointement avec un 'targetPort' différent comme 8080.", "is_correct": false },
+        { "id": "c", "text": "Ligne 17 : la clé 'selector' ne peut techniquement pas être utilisée à la fois dans un Service et dans un Deployment au sein du même fichier.", "is_correct": false },
+        { "id": "d", "text": "Ligne 12 : 'apiVersion: apps/v1' n'est techniquement pas compatible avec un objet de type Deployment.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le sélecteur du Service cible les Pods portant le label 'app: mon-app' (ligne 7), tandis que les Pods réellement créés par ce Deployment portent le label 'app: mon-application' (lignes 19 et 23), une orthographe légèrement différente. Kubernetes compare ces labels de façon exacte : ce décalage, même minime, empêche le Service de considérer ces Pods comme des destinataires valides, le laissant sans aucun endpoint vers lequel diriger son trafic. Il faudrait aligner exactement ces deux valeurs de label.",
+      "wrong_answer_explanations": {
+        "b": "Un Service peut parfaitement définir un 'port' (exposé par le Service) différent du 'targetPort' (port réel du conteneur ciblé) ; c'est même un usage très courant, par exemple pour exposer le port 80 alors que l'application écoute sur le port 8080.",
+        "c": "La clé 'selector' peut parfaitement être utilisée à la fois dans un Service et dans un Deployment au sein d'un même fichier ; ce sont deux usages distincts et complémentaires de cette même clé, sans conflit technique.",
+        "d": "'apiVersion: apps/v1' est justement la version d'API standard et attendue pour un objet de type Deployment ; ce n'est pas une incompatibilité."
+      },
+      "memory_tip": "Un Service ne trouve aucun Pod si son sélecteur ne correspond pas exactement aux labels réellement appliqués aux Pods, même pour une simple différence d'orthographe.",
+      "concept_tested": "decalage_selector_labels_service"
+    },
+    {
+      "id_temp": "k8s-intro-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept Kubernetes à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Labels", "right": "Paires clé-valeur attachées à des objets Kubernetes (comme des Pods), utilisées pour les identifier et les sélectionner" },
+        { "left": "Control plane", "right": "Composants prenant les décisions globales sur l'état du cluster (planification, détection de pannes, réconciliation)" },
+        { "left": "Nœud de travail (worker node)", "right": "Machine du cluster exécutant réellement les conteneurs des Pods au quotidien" },
+        { "left": "CrashLoopBackOff", "right": "Statut indiquant qu'un conteneur plante de façon répétée peu après chaque démarrage, avec des tentatives de redémarrage de plus en plus espacées" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent l'organisation (labels), la prise de décision (control plane), l'exécution (nœuds de travail) et le diagnostic (CrashLoopBackOff) au sein d'un cluster Kubernetes.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Labels identifient, control plane décide, nœuds de travail exécutent, CrashLoopBackOff signale un plantage répété.",
+      "concept_tested": "concepts_architecture_diagnostic_kubernetes"
+    },
+    {
+      "id_temp": "k8s-intro-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Après avoir appris les bases de Docker (créer et exécuter des conteneurs individuels), pourquoi Kubernetes devient-il particulièrement utile lorsqu'une organisation doit gérer un grand nombre de conteneurs répartis sur plusieurs machines ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que Docker ne peut techniquement exécuter qu'un seul conteneur à la fois sur une seule machine, quel que soit son usage.", "is_correct": false },
+        { "id": "b", "text": "Parce que Kubernetes automatise des tâches qui deviendraient rapidement ingérables manuellement à grande échelle : replanifier un conteneur en cas de panne d'une machine, répartir la charge entre plusieurs instances de la même application, ou mettre à jour progressivement une application sans interruption de service, bien au-delà de ce que la simple exécution de conteneurs individuels avec Docker permettrait de gérer facilement.", "is_correct": true },
+        { "id": "c", "text": "Parce que Kubernetes remplace entièrement Docker, rendant totalement inutile la connaissance de Docker lui-même.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un cluster Kubernetes ne peut techniquement fonctionner qu'avec un unique conteneur au total, quelle que soit sa taille.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Docker seul permet de créer et d'exécuter des conteneurs individuels, mais gérer manuellement leur répartition, leur remplacement en cas de panne d'une machine, l'équilibrage de charge entre plusieurs instances, ou la mise à jour progressive sans interruption devient rapidement ingérable à mesure que leur nombre et le nombre de machines augmentent. Kubernetes automatise précisément ces tâches, orchestrant l'ensemble à grande échelle.",
+      "wrong_answer_explanations": {
+        "a": "Docker peut parfaitement exécuter plusieurs conteneurs simultanément sur une même machine ; ce n'est pas une limitation à un seul conteneur à la fois.",
+        "c": "Kubernetes s'appuie sur des conteneurs (généralement construits avec Docker ou un outil compatible) ; il ne remplace pas Docker, il orchestre l'exécution de ces conteneurs à plus grande échelle.",
+        "d": "Un cluster Kubernetes peut au contraire gérer un très grand nombre de conteneurs simultanément, répartis sur de nombreux nœuds ; ce n'est absolument pas limité à un unique conteneur."
+      },
+      "memory_tip": "Kubernetes automatise ce qui deviendrait ingérable manuellement à grande échelle : replanification, répartition de charge, mise à jour progressive.",
+      "concept_tested": "interet_kubernetes_apres_docker"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Pod",
+      "short_definition": "Plus petite unité déployable de Kubernetes, contenant un ou plusieurs conteneurs partageant réseau et stockage.",
+      "concrete_example": "Un Pod contenant un seul conteneur exécutant une application Node.js."
+    },
+    {
+      "term": "Deployment",
+      "short_definition": "Gère un ensemble de Pods identiques (replicas), garantissant leur nombre souhaité et leur remplacement automatique.",
+      "concrete_example": "Un Deployment avec replicas: 3 recrée automatiquement un Pod manquant après un crash."
+    },
+    {
+      "term": "Service (Kubernetes)",
+      "short_definition": "Fournit un point d'accès réseau stable vers un ensemble de Pods, ciblés via un sélecteur de labels.",
+      "concrete_example": "Un Service avec selector: app: mon-app redirige le trafic vers tous les Pods portant ce label."
+    },
+    {
+      "term": "kubectl",
+      "short_definition": "Outil en ligne de commande permettant d'interagir avec un cluster Kubernetes.",
+      "concrete_example": "kubectl get pods liste les Pods actuellement en cours d'exécution dans le cluster."
+    }
+  ]
+}

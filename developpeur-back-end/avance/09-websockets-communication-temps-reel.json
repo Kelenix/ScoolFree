@@ -1,0 +1,357 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "avance",
+  "module": "WebSockets — Communication temps réel côté serveur",
+  "lesson": {
+    "title": "Établir une communication bidirectionnelle persistante",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un WebSocket établit un canal de communication persistant et bidirectionnel entre client et serveur : contrairement à HTTP classique où le client doit initier chaque échange, chaque partie peut envoyer des messages à tout moment tant que la connexion reste ouverte."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "La connexion WebSocket démarre par une requête HTTP classique contenant un en-tête 'Upgrade: websocket'. Si le serveur accepte, il répond '101 Switching Protocols' et la connexion bascule alors du protocole HTTP vers le protocole WebSocket, sans fermer la connexion TCP sous-jacente."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un serveur diffusant un message à plusieurs clients doit parcourir explicitement l'ensemble de ses connexions actives (par exemple wss.clients avec la bibliothèque ws) et vérifier que chacune est bien dans l'état OPEN avant d'envoyer, car certaines peuvent être en cours de connexion ou de fermeture."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "En production, un mécanisme de heartbeat (ping/pong) permet de détecter les connexions devenues inactives ou rompues sans fermeture propre, et un adaptateur partagé (comme Redis) devient nécessaire dès que l'application tourne sur plusieurs instances de serveur, car la mémoire de chaque instance est isolée des autres."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Une requête HTTP classique ressemble à un échange de lettres : on envoie, on attend une réponse, puis la conversation s'arrête jusqu'au prochain envoi. Un WebSocket ressemble plutôt à un appel téléphonique resté décroché : les deux parties peuvent parler à tout moment, sans devoir raccrocher et rappeler à chaque échange."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "websockets-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la principale différence entre une connexion WebSocket et une requête HTTP classique ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une connexion WebSocket établit un canal de communication persistant et bidirectionnel entre client et serveur, permettant à chacun d'envoyer des messages à tout moment, alors qu'une requête HTTP classique suit un modèle requête-réponse où le client doit initier chaque échange.", "is_correct": true },
+        { "id": "b", "text": "Une connexion WebSocket utilise exclusivement le protocole UDP, alors que HTTP utilise TCP.", "is_correct": false },
+        { "id": "c", "text": "Une connexion WebSocket ne peut être utilisée que pour transmettre des fichiers binaires, jamais du texte.", "is_correct": false },
+        { "id": "d", "text": "Une connexion WebSocket nécessite systématiquement l'ouverture d'une nouvelle connexion TCP pour chaque message envoyé, exactement comme HTTP.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une fois établie, une connexion WebSocket reste ouverte et permet un échange bidirectionnel : le serveur peut envoyer des messages au client sans attendre une requête préalable de sa part, et inversement. HTTP classique, à l'inverse, repose sur un modèle strict requête-réponse où le client doit systématiquement initier l'échange, le serveur ne pouvant pas transmettre spontanément des données en dehors d'une réponse à une requête.",
+      "wrong_answer_explanations": {
+        "b": "WebSocket repose lui aussi sur TCP (la connexion démarre d'ailleurs comme une requête HTTP classique) ; ce n'est donc pas une différence de protocole de transport sous-jacent.",
+        "c": "WebSocket peut transmettre aussi bien des messages texte que des données binaires ; ce n'est pas une limitation à un seul type de contenu.",
+        "d": "C'est précisément l'inverse : WebSocket évite d'ouvrir une nouvelle connexion pour chaque message, contrairement à des requêtes HTTP indépendantes, en réutilisant une unique connexion persistante."
+      },
+      "memory_tip": "WebSocket = une connexion ouverte, dans les deux sens ; HTTP classique = une requête, une réponse, à chaque fois.",
+      "concept_tested": "difference_websocket_http"
+    },
+    {
+      "id_temp": "websockets-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : L'établissement d'une connexion WebSocket commence par une requête HTTP classique contenant un en-tête 'Upgrade: websocket', avant que la connexion ne bascule vers le protocole WebSocket.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : une connexion WebSocket démarre toujours par une requête HTTP standard contenant l'en-tête 'Upgrade: websocket' (ainsi que 'Connection: Upgrade'). Si le serveur accepte cette demande, il répond par un statut '101 Switching Protocols', et la connexion TCP déjà établie bascule alors vers le protocole WebSocket, sans avoir besoin d'ouvrir une nouvelle connexion.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : le handshake WebSocket repose bien sur une requête HTTP initiale avec en-tête Upgrade, ce n'est pas un protocole totalement indépendant dès le départ."
+      },
+      "memory_tip": "Le handshake WebSocket est une requête HTTP qui demande poliment à 'changer de protocole' en cours de route.",
+      "concept_tested": "handshake_websocket_http_upgrade"
+    },
+    {
+      "id_temp": "websockets-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le code Node.js utilisant la bibliothèque 'ws' pour créer un serveur WebSocket qui accueille des connexions sur le port 8080.",
+      "code_snippet": "const WebSocket = require('ws');\nconst wss = new WebSocket.___({ port: 8080 });\n\nwss.on('connection', (socket) => {\n  socket.send('Bienvenue !');\n});",
+      "choices": [
+        { "id": "a", "text": "Client", "is_correct": false },
+        { "id": "b", "text": "Server", "is_correct": true },
+        { "id": "c", "text": "Socket", "is_correct": false },
+        { "id": "d", "text": "Connection", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La bibliothèque 'ws' expose la classe WebSocket.Server pour créer un serveur WebSocket écoutant sur un port donné. L'événement 'connection' est ensuite déclenché à chaque nouvelle connexion acceptée, fournissant l'objet socket représentant cette connexion spécifique avec le client.",
+      "wrong_answer_explanations": {
+        "a": "WebSocket.Client n'existe pas dans cette bibliothèque ; côté client, on utiliserait simplement 'new WebSocket(url)', pas une classe nommée Client côté serveur.",
+        "c": "WebSocket.Socket n'est pas la classe utilisée pour créer un serveur ; 'socket' est simplement le nom de variable habituellement donné à une connexion individuelle reçue via l'événement 'connection'.",
+        "d": "WebSocket.Connection n'est pas une classe exposée par cette bibliothèque pour instancier un serveur."
+      },
+      "memory_tip": "new WebSocket.Server({ port }) démarre un serveur WebSocket ; l'événement 'connection' fournit chaque socket client.",
+      "concept_tested": "creation_serveur_websocket_ws"
+    },
+    {
+      "id_temp": "websockets-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Trois clients (A, B, C) sont connectés à ce serveur. Le client A envoie le message 'salut'. Que se passe-t-il ?",
+      "code_snippet": "const WebSocket = require('ws');\nconst wss = new WebSocket.Server({ port: 8080 });\n\nwss.on('connection', (socket) => {\n  socket.on('message', (data) => {\n    wss.clients.forEach((client) => {\n      if (client !== socket && client.readyState === WebSocket.OPEN) {\n        client.send(`Message reçu : ${data}`);\n      }\n    });\n  });\n});",
+      "choices": [
+        { "id": "a", "text": "Le client A reçoit lui-même le message 'Message reçu : salut' en retour, en plus des autres clients.", "is_correct": false },
+        { "id": "b", "text": "Seul le client B reçoit le message, car client.readyState === WebSocket.OPEN n'est vrai que pour un seul client à la fois parmi les connectés.", "is_correct": false },
+        { "id": "c", "text": "Les clients B et C reçoivent chacun le message 'Message reçu : salut', mais pas le client A, car la condition client !== socket exclut explicitement l'expéditeur du parcours de diffusion.", "is_correct": true },
+        { "id": "d", "text": "Aucun client ne reçoit de message, car wss.clients ne contient jamais le socket qui vient d'émettre un message.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le code parcourt wss.clients, l'ensemble de toutes les connexions actives du serveur, y compris celle de l'expéditeur (A). La condition 'client !== socket' exclut explicitement l'expéditeur de la diffusion, et 'client.readyState === WebSocket.OPEN' garantit que seuls les clients réellement ouverts reçoivent le message. Résultat : B et C reçoivent le message, mais pas A lui-même, ce qui correspond au schéma classique de diffusion excluant l'expéditeur.",
+      "wrong_answer_explanations": {
+        "a": "La condition 'client !== socket' exclut précisément le socket de l'expéditeur du parcours ; A ne reçoit donc pas son propre message en retour.",
+        "b": "readyState === WebSocket.OPEN peut être vrai simultanément pour plusieurs clients ouverts en même temps ; rien ne limite cette vérification à un seul client à la fois.",
+        "d": "wss.clients contient bel et bien le socket de l'expéditeur (A) parmi l'ensemble des connexions actives ; c'est la condition 'client !== socket' qui l'exclut ensuite de l'envoi, pas son absence de l'ensemble."
+      },
+      "memory_tip": "wss.clients contient tout le monde, y compris l'expéditeur ; c'est le filtre 'client !== socket' qui l'exclut de la diffusion.",
+      "concept_tested": "diffusion_broadcast_exclusion_expediteur"
+    },
+    {
+      "id_temp": "websockets-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque méthode ou propriété de l'API WebSocket côté serveur (bibliothèque ws) à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "socket.on('message', callback)", "right": "Déclenché à chaque réception d'un message envoyé par ce client" },
+        { "left": "socket.on('close', callback)", "right": "Déclenché lorsque la connexion avec ce client est fermée" },
+        { "left": "socket.send(data)", "right": "Envoie des données à ce client spécifique via la connexion ouverte" },
+        { "left": "wss.clients", "right": "Ensemble (Set) contenant toutes les connexions actives gérées par le serveur" }
+      ],
+      "correct_answer_explanation": "Chaque socket individuel expose ses propres événements ('message', 'close') et sa méthode 'send' pour communiquer avec ce client précis, tandis que 'wss.clients' donne accès à l'ensemble global des connexions actives gérées par le serveur, utile pour diffuser un message à plusieurs clients à la fois.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "socket = un client précis ; wss.clients = tous les clients connectés au serveur.",
+      "concept_tested": "api_websocket_ws_methodes_evenements"
+    },
+    {
+      "id_temp": "websockets-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi de nombreuses implémentations WebSocket mettent-elles en place un mécanisme de 'ping/pong' (heartbeat) entre client et serveur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour chiffrer automatiquement les messages échangés entre le client et le serveur.", "is_correct": false },
+        { "id": "b", "text": "Pour compresser les messages envoyés afin de réduire la bande passante utilisée.", "is_correct": false },
+        { "id": "c", "text": "Pour convertir automatiquement les messages texte en messages binaires.", "is_correct": false },
+        { "id": "d", "text": "Pour détecter les connexions devenues inactives ou rompues (par exemple si le client s'est déconnecté brutalement sans fermeture propre), en vérifiant périodiquement que chaque partie répond toujours.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une connexion WebSocket peut se rompre silencieusement (coupure réseau, fermeture brutale du client) sans que le serveur en soit informé immédiatement via un événement 'close'. Le mécanisme ping/pong consiste à envoyer périodiquement une trame 'ping' et à attendre une trame 'pong' en retour ; l'absence de réponse dans un délai donné permet au serveur de considérer la connexion comme morte et de la nettoyer (libérer les ressources associées, retirer le client des listes de diffusion, etc.).",
+      "wrong_answer_explanations": {
+        "a": "Le ping/pong ne joue aucun rôle dans le chiffrement des messages ; le chiffrement, si nécessaire, passerait par l'utilisation de wss:// (WebSocket sur TLS), indépendamment de ce mécanisme.",
+        "b": "Le ping/pong ne compresse pas les données échangées ; il s'agit d'un mécanisme de vérification de vivacité de la connexion, pas d'optimisation de bande passante.",
+        "c": "Le ping/pong ne convertit aucun format de message ; les trames ping/pong sont des trames de contrôle spécifiques, distinctes des messages texte ou binaires envoyés par l'application."
+      },
+      "memory_tip": "Ping/pong = 'es-tu toujours là ?' régulier, pour détecter et nettoyer les connexions mortes.",
+      "concept_tested": "mecanisme_ping_pong_heartbeat"
+    },
+    {
+      "id_temp": "websockets-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce serveur accumule progressivement des références obsolètes en mémoire au fil des connexions et déconnexions. Quelle est la cause du problème ?",
+      "code_snippet": "1: const clients = [];\n2: wss.on('connection', (socket) => {\n3:   clients.push(socket);\n4:   socket.on('message', (data) => {\n5:     clients.forEach(c => c.send(data));\n6:   });\n7: });",
+      "choices": [
+        { "id": "a", "text": "Lignes 2 à 7 : aucun gestionnaire socket.on('close', ...) ne retire le socket du tableau clients lors de la déconnexion, donc ce tableau grossit indéfiniment avec des références à des sockets fermés qui ne sont jamais nettoyées.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : push() est une méthode invalide pour ajouter un élément à un tableau JavaScript.", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : forEach ne peut techniquement pas être utilisé pour envoyer des données à plusieurs clients successivement.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un tableau JavaScript ne peut pas stocker des objets de type socket.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque nouvelle connexion ajoute son socket au tableau 'clients' (ligne 3), mais rien ne le retire lorsque cette connexion se ferme : il manque un gestionnaire socket.on('close', () => { ... }) qui retirerait ce socket précis du tableau (par exemple via splice ou filter). Résultat : le tableau grossit indéfiniment au fil du temps, conservant des références à des sockets fermés, ce qui constitue une fuite mémoire progressive et peut aussi provoquer des erreurs lors des tentatives d'envoi à des connexions déjà fermées.",
+      "wrong_answer_explanations": {
+        "b": "push() est une méthode standard et parfaitement valide des tableaux JavaScript pour y ajouter un élément ; ce n'est pas la source du problème.",
+        "c": "forEach est parfaitement adapté pour itérer sur un tableau de sockets et appeler send() sur chacun ; ce n'est pas une utilisation incorrecte.",
+        "d": "Un tableau JavaScript peut stocker des références vers n'importe quel type d'objet, y compris des instances de socket ; ce n'est pas une limitation technique."
+      },
+      "memory_tip": "Toute liste manuelle de connexions doit prévoir le retrait du client lors de l'événement 'close', sous peine de fuite mémoire.",
+      "concept_tested": "fuite_memoire_absence_nettoyage_close"
+    },
+    {
+      "id_temp": "websockets-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets dans l'ordre chronologique les étapes du cycle de vie d'une connexion WebSocket côté serveur, de l'ouverture à la fermeture.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Déclenchement de l'événement 'connection' côté serveur" },
+        { "id": "b", "text": "Réception de la requête HTTP contenant l'en-tête 'Upgrade: websocket' (handshake)" },
+        { "id": "c", "text": "Fermeture de la connexion et déclenchement de l'événement 'close'" },
+        { "id": "d", "text": "Envoi de la réponse '101 Switching Protocols' par le serveur" },
+        { "id": "e", "text": "Échange de messages via 'send' et l'événement 'message'" }
+      ],
+      "correct_order": ["b", "d", "a", "e", "c"],
+      "correct_answer_explanation": "Le cycle de vie commence par la réception d'une requête HTTP de handshake avec l'en-tête Upgrade, à laquelle le serveur répond par '101 Switching Protocols' pour basculer le protocole. L'événement 'connection' est alors déclenché côté serveur, permettant l'échange de messages via 'send' et l'événement 'message' tant que la connexion reste active, jusqu'à sa fermeture qui déclenche l'événement 'close'.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Handshake HTTP → 101 Switching Protocols → 'connection' → messages → 'close'.",
+      "concept_tested": "cycle_de_vie_connexion_websocket"
+    },
+    {
+      "id_temp": "websockets-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Contrairement à HTTP, le protocole WebSocket ne peut transmettre que des messages texte encodés en UTF-8, jamais de données binaires.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : le protocole WebSocket prend en charge à la fois les trames texte et les trames binaires. Cette capacité à transmettre des données binaires (par exemple un Buffer côté Node.js ou un ArrayBuffer côté navigateur) permet d'envoyer efficacement des images, de l'audio, ou des formats compacts comme Protocol Buffers, sans devoir tout encoder en texte.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : WebSocket ne se limite pas aux messages texte, il supporte nativement l'envoi de trames binaires en plus des trames texte."
+      },
+      "memory_tip": "WebSocket transmet du texte ET du binaire ; ce n'est pas limité à UTF-8 comme le suggère l'affirmation.",
+      "concept_tested": "websocket_frames_texte_et_binaire"
+    },
+    {
+      "id_temp": "websockets-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète ce code Socket.io permettant à un client de rejoindre une 'salle' (room), afin que les messages diffusés dans cette salle ne soient reçus que par ses membres.",
+      "code_snippet": "io.on('connection', (socket) => {\n  socket.___('salle-1');\n  io.to('salle-1').emit('message', 'Un nouvel utilisateur a rejoint la salle');\n});",
+      "choices": [
+        { "id": "a", "text": "leave", "is_correct": false },
+        { "id": "b", "text": "join", "is_correct": true },
+        { "id": "c", "text": "connect", "is_correct": false },
+        { "id": "d", "text": "emit", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Socket.io fournit la méthode socket.join(nomDeSalle) pour associer un socket donné à une 'salle' (room). Une fois qu'un ou plusieurs sockets ont rejoint une salle, io.to(nomDeSalle).emit(...) permet de diffuser un message uniquement aux membres de cette salle, sans l'envoyer à l'ensemble des clients connectés au serveur.",
+      "wrong_answer_explanations": {
+        "a": "socket.leave() retire un socket d'une salle qu'il a déjà rejointe ; c'est l'opération inverse de ce qui est recherché ici.",
+        "c": "'connect' n'est pas une méthode permettant de rejoindre une salle ; c'est un nom d'événement générique lié à l'établissement d'une connexion, pas à la gestion des salles.",
+        "d": "socket.emit() sert à envoyer un message, pas à rejoindre une salle ; ce n'est pas la méthode adaptée pour l'opération décrite ici."
+      },
+      "memory_tip": "socket.join(salle) fait entrer un client dans une salle ; io.to(salle).emit() ne parle qu'aux membres de cette salle.",
+      "concept_tested": "socketio_rooms_join"
+    },
+    {
+      "id_temp": "websockets-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Une application utilise plusieurs instances Node.js derrière un répartiteur de charge (load balancer). Pourquoi un simple tableau JavaScript en mémoire contenant les connexions WebSocket ne suffit-il pas pour diffuser un message à tous les clients connectés, tous serveurs confondus ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que JavaScript ne permet techniquement pas de stocker des objets de type socket dans un tableau.", "is_correct": false },
+        { "id": "b", "text": "Parce que le protocole WebSocket limite le nombre total de connexions simultanées à un seul serveur physique.", "is_correct": false },
+        { "id": "c", "text": "Parce que chaque instance Node.js possède sa propre mémoire isolée : un client connecté à l'instance 1 n'apparaît pas dans le tableau en mémoire de l'instance 2, donc un message émis depuis l'instance 2 ne peut pas atteindre directement ce client sans un mécanisme de communication partagé entre instances (par exemple via un adaptateur Redis pub/sub).", "is_correct": true },
+        { "id": "d", "text": "Parce que les tableaux JavaScript ont une taille maximale fixée à 100 éléments par le moteur Node.js.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque instance Node.js s'exécute dans son propre processus avec sa propre mémoire, totalement isolée des autres instances. Un tableau en mémoire ne connaît donc que les connexions établies directement avec cette instance précise. Pour diffuser un message à tous les clients connectés, quelle que soit l'instance à laquelle ils sont réellement connectés, il faut un mécanisme de communication partagé entre les instances, comme un système de publication/abonnement (pub/sub) via Redis, permettant à chaque instance d'être informée des messages à diffuser à ses propres clients.",
+      "wrong_answer_explanations": {
+        "a": "JavaScript permet parfaitement de stocker des références vers des objets socket dans un tableau ; ce n'est pas une limitation technique du langage.",
+        "b": "Le protocole WebSocket lui-même n'impose pas de limite arbitraire au nombre total de connexions gérées à travers plusieurs serveurs distincts.",
+        "d": "Un tableau JavaScript peut contenir bien plus de 100 éléments ; sa taille n'est limitée que par la mémoire disponible, pas par une limite fixe imposée par Node.js."
+      },
+      "memory_tip": "Plusieurs instances = plusieurs mémoires isolées ; il faut un canal partagé (comme Redis pub/sub) pour diffuser entre elles.",
+      "concept_tested": "scalabilite_websockets_multi_instances"
+    },
+    {
+      "id_temp": "websockets-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un client est encore dans l'état CONNECTING (connexion en cours d'établissement) au moment où la fonction envoyerATous() est appelée. Que se passe-t-il pour ce client ?",
+      "code_snippet": "const WebSocket = require('ws');\n\nfunction envoyerATous(wss, message) {\n  wss.clients.forEach((client) => {\n    if (client.readyState === WebSocket.OPEN) {\n      client.send(message);\n    }\n  });\n}",
+      "choices": [
+        { "id": "a", "text": "Le message lui est envoyé immédiatement, la condition readyState === WebSocket.OPEN étant également évaluée à true pour un client encore en cours de connexion.", "is_correct": false },
+        { "id": "b", "text": "Une exception est levée car client.send() ne peut techniquement jamais être appelé à l'intérieur d'une condition.", "is_correct": false },
+        { "id": "c", "text": "Le client bascule automatiquement et immédiatement de l'état CONNECTING à OPEN dès que envoyerATous() est invoquée, afin de pouvoir recevoir le message.", "is_correct": false },
+        { "id": "d", "text": "Le message ne lui est pas envoyé, car sa valeur readyState est CONNECTING et non OPEN ; la condition du if échoue donc pour ce client, qui ne recevra ce message que via un envoi ultérieur, une fois sa connexion effectivement établie.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La propriété readyState d'un socket WebSocket ne vaut OPEN qu'une fois la connexion réellement établie. Tant qu'un client est encore dans l'état CONNECTING, la condition 'client.readyState === WebSocket.OPEN' est fausse pour lui, donc l'instruction client.send(message) n'est pas exécutée pour ce client à cet instant précis. Ce client ne recevra ce message que s'il est renvoyé après que sa connexion soit passée à l'état OPEN.",
+      "wrong_answer_explanations": {
+        "a": "readyState vaut précisément CONNECTING (et non OPEN) tant que la connexion n'est pas établie ; la condition échoue donc pour ce client à ce moment précis.",
+        "b": "Appeler une méthode conditionnellement à l'intérieur d'un if est une pratique parfaitement valide et courante en JavaScript ; cela ne provoque aucune exception.",
+        "c": "Aucune bascule automatique et instantanée de CONNECTING vers OPEN ne se produit simplement parce qu'une fonction d'envoi est appelée ; la transition d'état dépend uniquement de l'avancement réel du handshake réseau."
+      },
+      "memory_tip": "Toujours vérifier readyState === OPEN avant d'envoyer : un client CONNECTING ou CLOSING est silencieusement ignoré.",
+      "concept_tested": "verification_readystate_avant_envoi"
+    },
+    {
+      "id_temp": "websockets-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce serveur WebSocket présente une faille de sécurité importante. Quelle est la cause du problème ?",
+      "code_snippet": "1: const wss = new WebSocket.Server({ port: 8080 });\n2: \n3: wss.on('connection', (socket, req) => {\n4:   socket.on('message', (data) => {\n5:     const commande = JSON.parse(data);\n6:     baseDeDonnees.executerCommande(commande);\n7:   });\n8: });",
+      "choices": [
+        { "id": "a", "text": "Lignes 3 à 8 : aucune vérification de l'origine (Origin) de la requête ni d'authentification du client n'est effectuée avant d'accepter la connexion et d'exécuter des commandes reçues, exposant le serveur à des connexions provenant de sites malveillants ou de clients non authentifiés (cross-site WebSocket hijacking).", "is_correct": true },
+        { "id": "b", "text": "Ligne 5 : JSON.parse() est une méthode non sécurisée qui ne doit techniquement jamais être utilisée côté serveur.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : le port 8080 est intrinsèquement non sécurisé pour héberger un serveur WebSocket.", "is_correct": false },
+        { "id": "d", "text": "Ligne 6 : la méthode executerCommande() ne peut techniquement pas être appelée depuis l'intérieur d'un événement 'message'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ce serveur accepte n'importe quelle connexion WebSocket sans vérifier ni l'en-tête Origin de la requête (ce qui permettrait de bloquer les connexions provenant de pages web non autorisées), ni l'identité du client (authentification). Il exécute ensuite directement, sans validation ni contrôle d'autorisation, toute commande reçue via le message, exposant le serveur à des attaques de type cross-site WebSocket hijacking ou à l'exécution de commandes arbitraires par un client non légitime.",
+      "wrong_answer_explanations": {
+        "b": "JSON.parse() est une méthode standard et sûre pour désérialiser une chaîne JSON ; le vrai problème est l'absence totale de vérification en amont de qui a le droit de se connecter et d'envoyer des commandes.",
+        "c": "Le choix du numéro de port n'a aucun rapport avec la sécurité de la connexion elle-même ; le problème est l'absence de vérification d'origine et d'authentification, pas le port utilisé.",
+        "d": "Rien n'empêche techniquement d'appeler une méthode métier depuis un gestionnaire d'événement 'message' ; ce n'est pas la source du problème de sécurité ici."
+      },
+      "memory_tip": "Toute connexion WebSocket acceptant des commandes sensibles doit vérifier l'origine et authentifier le client avant de leur faire confiance.",
+      "concept_tested": "securite_absence_origin_check_authentification"
+    },
+    {
+      "id_temp": "websockets-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept lié aux WebSockets en production à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Adaptateur Redis (Socket.io)", "right": "Synchronise les événements et les diffusions entre plusieurs instances de serveur via un mécanisme pub/sub partagé" },
+        { "left": "Vérification de l'en-tête Origin", "right": "Empêche des pages web non autorisées d'établir une connexion WebSocket vers le serveur" },
+        { "left": "Heartbeat (ping/pong)", "right": "Permet de détecter et de nettoyer les connexions devenues inactives ou rompues" },
+        { "left": "Limitation du nombre de connexions par IP", "right": "Protège le serveur contre une consommation excessive de ressources par un client abusif" }
+      ],
+      "correct_answer_explanation": "Chacun de ces mécanismes répond à un enjeu spécifique de la mise en production d'un serveur WebSocket : la synchronisation entre instances (adaptateur Redis), le contrôle des connexions autorisées (vérification d'Origin), la détection des connexions mortes (heartbeat), et la protection contre les abus de ressources (limitation par IP).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Production WebSocket = synchronisation entre instances + contrôle d'accès + détection des connexions mortes + protection contre les abus.",
+      "concept_tested": "bonnes_pratiques_websockets_production"
+    },
+    {
+      "id_temp": "websockets-015",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Une application critique envoie des messages WebSocket contenant des transactions financières. Pourquoi est-il recommandé d'implémenter un mécanisme d'accusé de réception (acknowledgement) applicatif, plutôt que de se fier uniquement à la fiabilité du protocole WebSocket lui-même ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que le protocole WebSocket perd systématiquement environ 10 % des messages envoyés, quelle que soit la qualité du réseau.", "is_correct": false },
+        { "id": "b", "text": "Parce que même si TCP (sur lequel repose WebSocket) garantit la livraison des paquets tant que la connexion reste active, il ne garantit rien si la connexion est interrompue avant que le message n'ait été traité par l'application cliente, ou si le processus serveur redémarre entre l'envoi et le traitement ; un accusé de réception applicatif permet de confirmer que le message a bien été reçu et traité côté métier.", "is_correct": true },
+        { "id": "c", "text": "Parce que WebSocket ne permet techniquement pas d'envoyer plus d'un message par seconde sans accusé de réception.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un accusé de réception chiffre automatiquement le contenu du message financier transmis.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "TCP garantit la livraison ordonnée des paquets tant que la connexion reste active, et WebSocket en hérite. Mais cette garantie ne couvre pas tous les scénarios réels : une connexion peut être interrompue juste après l'envoi mais avant le traitement complet côté application cliente, ou le processus serveur peut redémarrer entre l'émission et la confirmation du traitement métier. Pour des opérations critiques comme des transactions financières, un accusé de réception applicatif explicite (distinct de la simple livraison réseau) permet de confirmer que le message a réellement été reçu ET traité, et de déclencher une nouvelle tentative en cas d'absence de confirmation.",
+      "wrong_answer_explanations": {
+        "a": "WebSocket ne perd pas un pourcentage fixe et systématique de messages ; les pertes éventuelles dépendent de facteurs réseau réels et des interruptions de connexion, pas d'un taux arbitraire intrinsèque au protocole.",
+        "c": "WebSocket n'impose aucune limite arbitraire du nombre de messages par seconde en l'absence d'accusé de réception ; ce n'est pas la raison de cette bonne pratique.",
+        "d": "Un accusé de réception applicatif confirme la bonne réception et le traitement d'un message ; il ne chiffre en rien son contenu, ce qui relèverait d'un mécanisme distinct (par exemple TLS via wss://)."
+      },
+      "memory_tip": "TCP garantit le transport du paquet, pas que l'application l'ait vraiment traité : d'où l'accusé de réception applicatif pour les opérations critiques.",
+      "concept_tested": "accuse_reception_applicatif_fiabilite"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "WebSocket",
+      "short_definition": "Protocole établissant un canal de communication persistant et bidirectionnel entre client et serveur.",
+      "concrete_example": "new WebSocket('ws://example.com') ouvre une connexion WebSocket depuis un navigateur."
+    },
+    {
+      "term": "Handshake WebSocket",
+      "short_definition": "Requête HTTP initiale avec en-tête 'Upgrade: websocket' qui fait basculer la connexion vers le protocole WebSocket.",
+      "concrete_example": "Le serveur répond '101 Switching Protocols' pour accepter le handshake."
+    },
+    {
+      "term": "Socket.io",
+      "short_definition": "Bibliothèque construite au-dessus de WebSocket, ajoutant des fonctionnalités comme les salles (rooms) et un repli automatique sur d'autres transports.",
+      "concrete_example": "socket.join('salle-1') fait rejoindre une salle à un client via Socket.io."
+    },
+    {
+      "term": "Heartbeat (ping/pong)",
+      "short_definition": "Mécanisme d'échange périodique de trames de contrôle pour vérifier qu'une connexion est toujours active.",
+      "concrete_example": "Le serveur envoie un ping toutes les 30 secondes et ferme la connexion si aucun pong ne revient."
+    }
+  ]
+}

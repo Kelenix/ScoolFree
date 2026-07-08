@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "intermediaire",
+  "module": "Stockage cloud et bases de données managées",
+  "lesson": {
+    "title": "Stocker et gérer des données sans tout administrer soi-même",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un service de stockage d'objets conserve des fichiers de tailles variées, chacun accessible via une clé unique au sein d'un conteneur logique (bucket), plutôt qu'organisé en dossiers hiérarchiques comme un système de fichiers classique. Le stockage bloc fournit un volume brut attaché à une instance, comme un disque dur virtuel."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un service de base de données managée prend en charge, à la place du client, des tâches opérationnelles habituellement lourdes : sauvegardes automatiques, application de correctifs de sécurité, bascule vers une réplique en cas de panne, libérant du temps pour se concentrer sur les besoins métier."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Une classe de stockage adaptée à la fréquence d'accès réelle des données (standard pour un accès fréquent, archive pour un accès rare) optimise les coûts : des données consultées une fois tous les deux ans coûtent bien moins cher en classe archive, malgré un temps de restauration plus long."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "La 'durabilité' d'un service de stockage garantit la probabilité qu'un objet ne soit jamais perdu sur le long terme, distincte de la 'disponibilité' qui concerne la capacité à répondre aux requêtes à un instant donné. Le versionnage conserve plusieurs versions d'un objet, permettant de restaurer une version antérieure après une suppression."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un bucket de stockage d'objets ressemble à un immense casier à colis identifiés chacun par un code unique, plutôt qu'à une armoire à dossiers hiérarchisée. Une base de données managée ressemble à louer un appartement avec un gestionnaire s'occupant de l'entretien courant, plutôt qu'à posséder et entretenir soi-même chaque équipement."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "stockage-bdd-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce qu'un service de stockage d'objets (object storage), comme celui proposé par la plupart des fournisseurs cloud ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un service de stockage conçu pour conserver un grand nombre de fichiers (objets) de tailles variées, chacun accessible via une clé unique au sein d'un conteneur logique (bucket), plutôt qu'organisé en dossiers hiérarchiques comme un système de fichiers classique.", "is_correct": true },
+        { "id": "b", "text": "Un service exécutant directement du code applicatif à la place d'une instance de calcul classique.", "is_correct": false },
+        { "id": "c", "text": "Un service de base de données relationnelle géré automatiquement par le fournisseur cloud.", "is_correct": false },
+        { "id": "d", "text": "Un espace de mémoire vive (RAM) partagé entre plusieurs instances de calcul.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un service de stockage d'objets conserve des fichiers (objets) de tailles très variées, chacun identifié par une clé unique au sein d'un conteneur logique appelé bucket, plutôt que par une hiérarchie de dossiers imbriqués comme un système de fichiers classique, ce qui le rend particulièrement adapté au stockage massif et évolutif de fichiers divers (images, sauvegardes, documents...).",
+      "wrong_answer_explanations": {
+        "b": "C'est plutôt la description d'un service de calcul (instance ou serverless) ; un service de stockage d'objets se concentre sur la conservation de fichiers, pas sur l'exécution de code applicatif.",
+        "c": "Un service de stockage d'objets est distinct d'un service de base de données relationnelle managée ; ce dernier structure des données selon un schéma précis, alors que le stockage d'objets conserve des fichiers bruts, sans structure imposée.",
+        "d": "Le stockage d'objets concerne un stockage persistant de fichiers, pas de la mémoire vive (RAM) temporaire partagée entre instances."
+      },
+      "memory_tip": "Un stockage d'objets range des fichiers dans des buckets, identifiés par une clé, sans hiérarchie de dossiers imposée.",
+      "concept_tested": "definition_stockage_objets"
+    },
+    {
+      "id_temp": "stockage-bdd-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un service de base de données managée (comme Amazon RDS ou équivalent) prend généralement en charge, à la place du client, des tâches comme les sauvegardes automatiques, l'application de correctifs de sécurité, ou la bascule vers une réplique en cas de panne.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un service de base de données managée prend en charge de nombreuses tâches opérationnelles habituellement réalisées manuellement par une équipe (sauvegardes automatiques, application de correctifs de sécurité, bascule automatique vers une réplique en cas de panne), déchargeant le client de ces responsabilités techniques répétitives.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément l'un des principaux intérêts d'un service de base de données managée par rapport à une base auto-hébergée et administrée manuellement."
+      },
+      "memory_tip": "Une base de données managée prend en charge sauvegardes, correctifs et bascule en cas de panne, à la place du client.",
+      "concept_tested": "definition_base_donnees_managee"
+    },
+    {
+      "id_temp": "stockage-bdd-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète cette définition liée au stockage d'objets.",
+      "code_snippet": "Dans un service de stockage d'objets, chaque fichier stocké (appelé objet) est rangé au sein d'un conteneur logique nommé ___.",
+      "choices": [
+        { "id": "a", "text": "cluster", "is_correct": false },
+        { "id": "b", "text": "bucket", "is_correct": true },
+        { "id": "c", "text": "volume", "is_correct": false },
+        { "id": "d", "text": "registre", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un 'bucket' est le conteneur logique nommé dans lequel les objets (fichiers) sont rangés au sein d'un service de stockage d'objets, chaque objet y étant identifié par une clé unique à l'intérieur de ce bucket.",
+      "wrong_answer_explanations": {
+        "a": "Un 'cluster' désigne généralement un ensemble de machines travaillant ensemble (comme un cluster Kubernetes ou de base de données) ; ce n'est pas le terme utilisé pour un conteneur logique de stockage d'objets.",
+        "c": "Un 'volume' désigne généralement une unité de stockage bloc attachée à une instance, pas un conteneur logique de stockage d'objets.",
+        "d": "Un 'registre' désigne généralement un dépôt d'images (comme un registre Docker), pas un conteneur logique de stockage d'objets."
+      },
+      "memory_tip": "Un bucket est le conteneur logique nommé qui range les objets d'un service de stockage d'objets.",
+      "concept_tested": "definition_bucket"
+    },
+    {
+      "id_temp": "stockage-bdd-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Quelle classe de stockage serait la plus adaptée économiquement pour ces journaux d'audit, et pourquoi ?",
+      "code_snippet": "// Stockage 'standard' (accès fréquent) : 0,023 $ par Go et par mois\n// Stockage 'archive' (accès rare, restauration plus lente) : 0,004 $ par Go et par mois\n//\n// Une entreprise conserve 1000 Go de journaux d'audit, consultés en moyenne\n// une seule fois tous les deux ans, pour des raisons de conformité réglementaire.",
+      "choices": [
+        { "id": "a", "text": "Le stockage 'standard', car il garantit une durabilité des données supérieure à celle du stockage 'archive', quel que soit le fournisseur.", "is_correct": false },
+        { "id": "b", "text": "Aucune différence réelle entre les deux classes, le coût total dépendant uniquement de la quantité de données stockées, pas de la classe choisie.", "is_correct": false },
+        { "id": "c", "text": "Le stockage 'archive' (0,004 $/Go/mois, contre 0,023 $/Go/mois pour le standard), car ces données sont consultées extrêmement rarement (une fois tous les deux ans) ; le coût de stockage mensuel bien plus faible compense largement le temps de restauration plus long, généralement acceptable pour ce type de données rarement consultées.", "is_correct": true },
+        { "id": "d", "text": "Le stockage 'standard', car le stockage 'archive' ne peut techniquement jamais être utilisé pour des données soumises à des obligations réglementaires de conformité.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Pour 1000 Go consultés une seule fois tous les deux ans, le stockage 'archive' (0,004 $/Go/mois) coûte bien moins cher que le stockage 'standard' (0,023 $/Go/mois), soit environ 4 $/mois contre 23 $/mois. Le temps de restauration plus long du stockage archive est généralement tout à fait acceptable pour des données consultées aussi rarement, rendant cette classe économiquement bien plus adaptée à ce cas d'usage précis.",
+      "wrong_answer_explanations": {
+        "a": "La durabilité (probabilité de ne jamais perdre les données) est généralement comparable entre les différentes classes de stockage d'un même fournisseur ; ce n'est pas un facteur distinguant le standard de l'archive dans ce contexte.",
+        "b": "Le coût total dépend directement de la classe de stockage choisie, en plus de la quantité de données ; c'est justement pour cette raison que le choix de la classe la plus adaptée a un impact économique réel.",
+        "d": "Le stockage archive peut parfaitement être utilisé pour des données soumises à des obligations de conformité (c'est même un cas d'usage très courant pour des archives réglementaires), à condition que le temps de restauration plus long reste acceptable pour l'usage prévu."
+      },
+      "memory_tip": "Des données rarement consultées coûtent bien moins cher en classe archive, malgré une restauration plus lente, généralement acceptable pour cet usage.",
+      "concept_tested": "choix_classe_stockage_selon_frequence_acces"
+    },
+    {
+      "id_temp": "stockage-bdd-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque type de stockage ou service à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Stockage objet (object storage)", "right": "Conserve des fichiers de tailles variées, accessibles via une clé unique, organisés en buckets plutôt qu'en dossiers hiérarchiques" },
+        { "left": "Stockage bloc (block storage)", "right": "Fournit un volume brut découpé en blocs, attaché à une instance, comme un disque dur virtuel" },
+        { "left": "Stockage fichier (file storage)", "right": "Système de fichiers partagé hiérarchique, accessible simultanément par plusieurs instances via un protocole réseau" },
+        { "left": "Base de données managée", "right": "Service de base de données dont le fournisseur gère les sauvegardes, les correctifs et la bascule en cas de panne" }
+      ],
+      "correct_answer_explanation": "Ces quatre options de stockage répondent à des besoins distincts : l'objet convient à des fichiers divers accessibles par clé, le bloc à un disque attaché à une seule instance, le fichier à un partage hiérarchique entre plusieurs instances, et la base de données managée à des données structurées avec administration déléguée au fournisseur.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Objet = fichiers par clé sans hiérarchie ; bloc = disque attaché ; fichier = partage hiérarchique ; base managée = administration déléguée.",
+      "concept_tested": "types_stockage_cloud"
+    },
+    {
+      "id_temp": "stockage-bdd-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une équipe choisirait-elle souvent un service de base de données managée plutôt que d'installer et de gérer elle-même un serveur de base de données sur une instance de calcul classique ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une base de données managée est techniquement la seule option capable de stocker plus de quelques mégaoctets de données.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une base de données auto-hébergée sur une instance de calcul ne peut techniquement jamais être sauvegardée.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une base de données managée élimine complètement le besoin de concevoir un schéma de données ou d'écrire des requêtes.", "is_correct": false },
+        { "id": "d", "text": "Parce que le fournisseur cloud prend en charge à la place de l'équipe des tâches opérationnelles habituellement lourdes et répétitives (sauvegardes automatiques, application de correctifs de sécurité, bascule vers une réplique en cas de panne), libérant du temps pour se concentrer sur les besoins métier plutôt que sur l'administration système de la base de données elle-même.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une base de données managée décharge l'équipe de tâches opérationnelles lourdes et répétitives (sauvegardes, correctifs de sécurité, bascule en cas de panne), habituellement nécessaires pour maintenir une base de données auto-hébergée fiable. Cela libère du temps que l'équipe peut consacrer aux besoins métier de l'application, plutôt qu'à l'administration système de la base de données elle-même.",
+      "wrong_answer_explanations": {
+        "a": "Une base de données auto-hébergée sur une instance de calcul peut parfaitement stocker de grandes quantités de données ; ce n'est pas une limitation technique propre aux bases de données managées.",
+        "b": "Une base de données auto-hébergée peut parfaitement être sauvegardée manuellement (par des scripts ou des outils dédiés) ; ce n'est simplement pas automatique par défaut, contrairement à une base managée.",
+        "c": "Une base de données managée continue de nécessiter la conception d'un schéma de données adapté et l'écriture de requêtes appropriées ; elle simplifie l'administration système, pas la conception applicative de la base."
+      },
+      "memory_tip": "Une base managée décharge l'équipe des tâches opérationnelles répétitives, pas de la conception du schéma ni des requêtes.",
+      "concept_tested": "interet_base_donnees_managee"
+    },
+    {
+      "id_temp": "stockage-bdd-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette configuration de bucket, découverte lors d'un audit de sécurité, représente un risque majeur. Pourquoi ?",
+      "code_snippet": "1: # Configuration d'accès du bucket 'sauvegardes-clients'\n2: # Politique d'accès : lecture publique activée pour tous les objets du bucket\n3: # Contenu du bucket : sauvegardes de bases de données clients, incluant des informations personnelles",
+      "choices": [
+        { "id": "a", "text": "Lignes 2-3 : la politique de lecture publique permet à absolument n'importe qui sur Internet, sans authentification, de consulter et de télécharger le contenu de ce bucket contenant des sauvegardes de bases de données clients et des informations personnelles, ce qui constitue une exposition de données particulièrement grave et potentiellement une violation de réglementations sur la protection des données.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : un bucket ne peut techniquement jamais contenir plus d'un seul objet à la fois.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : une sauvegarde de base de données ne peut techniquement pas être stockée dans un service de stockage d'objets.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un bucket ne peut techniquement pas être nommé 'sauvegardes-clients', ce nom étant réservé par le fournisseur cloud.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une politique de lecture publique sur un bucket contenant des sauvegardes de bases de données clients et des informations personnelles permet à absolument n'importe qui sur Internet, sans authentification, d'y accéder et de télécharger ce contenu extrêmement sensible. C'est une exposition de données particulièrement grave, potentiellement constitutive d'une violation de réglementations sur la protection des données personnelles (comme le RGPD), et l'un des types de mauvaises configurations cloud les plus fréquemment responsables d'incidents de sécurité réels.",
+      "wrong_answer_explanations": {
+        "b": "Un bucket peut parfaitement contenir un grand nombre d'objets simultanément ; ce n'est pas une limitation technique des services de stockage d'objets.",
+        "c": "Une sauvegarde de base de données (généralement un fichier) peut parfaitement être stockée dans un service de stockage d'objets ; c'est même un cas d'usage très courant pour ce type de service.",
+        "d": "Un nom de bucket comme 'sauvegardes-clients' est parfaitement valide et courant ; il n'existe pas de restriction de ce type réservant certains noms au fournisseur."
+      },
+      "memory_tip": "Un bucket contenant des données sensibles configuré en lecture publique expose ces données à absolument n'importe qui sur Internet.",
+      "concept_tested": "risque_bucket_lecture_publique"
+    },
+    {
+      "id_temp": "stockage-bdd-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes recommandées pour sécuriser correctement un bucket destiné à contenir des données sensibles.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Téléverser les objets dans ce bucket ainsi sécurisé" },
+        { "id": "b", "text": "Créer le bucket avec un accès privé par défaut" },
+        { "id": "c", "text": "Définir une politique d'accès précise, limitée aux seules identités ayant réellement besoin d'y accéder" },
+        { "id": "d", "text": "Activer le chiffrement des objets stockés" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On crée d'abord le bucket avec un accès privé par défaut, puis on active le chiffrement des objets qui y seront stockés. Une politique d'accès précise est ensuite définie, limitée aux seules identités ayant réellement besoin d'y accéder, avant de finalement téléverser les objets dans ce bucket désormais sécurisé.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Créer en privé → activer le chiffrement → définir une politique d'accès précise → téléverser les objets.",
+      "concept_tested": "ordre_securisation_bucket"
+    },
+    {
+      "id_temp": "stockage-bdd-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Un service de stockage d'objets impose que chaque fichier soit obligatoirement organisé au sein d'une arborescence stricte de dossiers et de sous-dossiers, exactement comme un système de fichiers classique.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : un service de stockage d'objets range généralement les fichiers de façon 'plate', chaque objet étant identifié par une clé unique au sein d'un bucket, sans imposer d'arborescence stricte de dossiers. Des préfixes dans le nom des clés (comme 'photos/2026/image.jpg') peuvent simuler visuellement une hiérarchie dans certaines interfaces, mais il ne s'agit pas d'une véritable structure de dossiers imposée comme dans un système de fichiers classique.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : le stockage d'objets fonctionne fondamentalement de façon plate (bucket + clé), sans structure hiérarchique de dossiers réellement imposée, même si des préfixes peuvent en simuler l'apparence."
+      },
+      "memory_tip": "Un stockage d'objets est fondamentalement plat (bucket + clé) : les 'dossiers' visibles ne sont souvent que des préfixes simulés.",
+      "concept_tested": "absence_hierarchie_stricte_stockage_objets"
+    },
+    {
+      "id_temp": "stockage-bdd-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette description d'une fonctionnalité courante des bases de données managées.",
+      "code_snippet": "Un service de base de données managée effectue généralement des ___ automatiques et réguliers, permettant de restaurer la base à un point précis dans le temps en cas de problème, sans intervention manuelle de l'équipe pour déclencher cette opération.",
+      "choices": [
+        { "id": "a", "text": "index", "is_correct": false },
+        { "id": "b", "text": "sauvegardes", "is_correct": true },
+        { "id": "c", "text": "conteneurs", "is_correct": false },
+        { "id": "d", "text": "certificats", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les sauvegardes automatiques et régulières sont une fonctionnalité centrale des bases de données managées, permettant de restaurer la base à un point précis dans le temps en cas de problème (erreur humaine, corruption de données), sans que l'équipe n'ait à déclencher manuellement cette opération.",
+      "wrong_answer_explanations": {
+        "a": "Un index accélère certaines requêtes en base de données ; il n'a aucun rapport avec la possibilité de restaurer la base à un état antérieur.",
+        "c": "Un conteneur est une unité d'exécution isolée d'application ; il n'a pas de rapport direct avec les sauvegardes automatiques d'une base de données managée.",
+        "d": "Un certificat concerne généralement le chiffrement des communications (comme HTTPS) ; il n'a pas de rapport avec la possibilité de restaurer une base de données à un état antérieur."
+      },
+      "memory_tip": "Les sauvegardes automatiques d'une base managée permettent une restauration à un point précis dans le temps, sans intervention manuelle.",
+      "concept_tested": "sauvegardes_automatiques_base_managee"
+    },
+    {
+      "id_temp": "stockage-bdd-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Un fournisseur cloud annonce une 'durabilité' de 99,999999999 % (souvent appelée '11 neuf') pour son service de stockage d'objets. Que garantit précisément cette 'durabilité', par opposition à la 'disponibilité' du service ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle garantit que le service de stockage répondra aux requêtes en moins d'une milliseconde, quelles que soient les conditions de charge.", "is_correct": false },
+        { "id": "b", "text": "Elle garantit qu'aucune interruption de service, même de quelques secondes, ne pourra jamais survenir, contrairement à la disponibilité qui tolérerait de courtes interruptions.", "is_correct": false },
+        { "id": "c", "text": "Elle garantit la probabilité extrêmement élevée qu'un objet stocké ne soit jamais perdu ou corrompu de façon permanente sur le long terme (grâce à une réplication interne des données), ce qui est distinct de la disponibilité, qui concerne plutôt la capacité du service à répondre aux requêtes à un instant donné, sans interruption temporaire.", "is_correct": true },
+        { "id": "d", "text": "Elle garantit que les données stockées ne pourront techniquement jamais être consultées par un tiers non autorisé, quelle que soit la configuration d'accès choisie.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La durabilité mesure la probabilité extrêmement élevée qu'un objet stocké ne soit jamais perdu ou corrompu de façon permanente sur le long terme, généralement obtenue grâce à une réplication interne des données sur plusieurs supports ou emplacements physiques. C'est distinct de la disponibilité, qui mesure plutôt la capacité du service à répondre effectivement aux requêtes à un instant donné (un service pourrait être temporairement indisponible sans pour autant perdre la moindre donnée, restant ainsi parfaitement 'durable').",
+      "wrong_answer_explanations": {
+        "a": "La durabilité ne concerne pas le temps de réponse aux requêtes ; c'est plutôt un aspect lié à la performance ou à la latence du service, une notion distincte.",
+        "b": "C'est justement l'inverse d'une confusion fréquente : la durabilité ne garantit pas l'absence d'interruption temporaire du service (cela relève de la disponibilité) ; elle garantit seulement que les données elles-mêmes ne sont pas perdues sur le long terme.",
+        "d": "La durabilité ne concerne pas le contrôle d'accès aux données par des tiers non autorisés ; cet aspect relève de la sécurité et de la configuration des politiques d'accès, une préoccupation distincte."
+      },
+      "memory_tip": "Durabilité = les données ne sont jamais perdues sur le long terme ; disponibilité = le service répond bien aux requêtes à un instant donné.",
+      "concept_tested": "difference_durabilite_disponibilite"
+    },
+    {
+      "id_temp": "stockage-bdd-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que devient réellement le contenu de 'contrat.pdf' immédiatement après cette suppression, sachant que le versionnage est activé sur ce bucket ?",
+      "code_snippet": "// Le bucket 'documents' a le versionnage (versioning) activé.\n// Un objet nommé 'contrat.pdf' est supprimé via une commande de suppression standard.",
+      "choices": [
+        { "id": "a", "text": "Il est immédiatement et définitivement effacé du service de stockage, le versionnage n'ayant aucun effet sur une opération de suppression.", "is_correct": false },
+        { "id": "b", "text": "Il est automatiquement dupliqué vers un second bucket de sauvegarde, indépendamment de toute configuration explicite de réplication.", "is_correct": false },
+        { "id": "c", "text": "Il devient immédiatement inaccessible en lecture, mais reste facturé au tarif du stockage 'standard' pour une durée indéterminée.", "is_correct": false },
+        { "id": "d", "text": "Une suppression standard sur un bucket versionné ajoute généralement un marqueur de suppression ('delete marker') masquant la version courante de l'objet, sans effacer immédiatement les versions précédentes déjà stockées ; le contenu de 'contrat.pdf' reste donc récupérable en consultant ses versions antérieures, tant qu'elles n'ont pas été supprimées explicitement et définitivement.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Sur un bucket avec versionnage activé, une suppression standard n'efface généralement pas immédiatement et définitivement les données : elle ajoute un marqueur de suppression masquant la version courante de l'objet, tout en conservant les versions précédentes déjà stockées. Le contenu de 'contrat.pdf' reste donc récupérable en consultant ces versions antérieures, offrant une protection contre les suppressions accidentelles, tant qu'une suppression explicite et définitive de ces versions n'est pas effectuée séparément.",
+      "wrong_answer_explanations": {
+        "a": "C'est précisément l'inverse de l'intérêt du versionnage : celui-ci évite justement une perte immédiate et définitive lors d'une suppression standard, en conservant les versions précédentes.",
+        "b": "Le versionnage ne duplique rien vers un second bucket distinct ; il conserve simplement plusieurs versions d'un même objet au sein du même bucket.",
+        "c": "Le versionnage ne rend rien 'inaccessible en lecture' de façon permanente ; il masque simplement la version courante via un marqueur de suppression, les versions antérieures restant consultables et récupérables si nécessaire."
+      },
+      "memory_tip": "Sur un bucket versionné, une suppression standard masque la version courante sans effacer les versions précédentes déjà stockées.",
+      "concept_tested": "comportement_suppression_bucket_versionne"
+    },
+    {
+      "id_temp": "stockage-bdd-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi l'équipe ne parvient-elle probablement plus à restaurer cette donnée supprimée par erreur ?",
+      "code_snippet": "1: # Une base de données managée est créée avec la configuration par défaut du fournisseur.\n2: # La rétention des sauvegardes automatiques est configurée à 7 jours (valeur par défaut).\n3: # L'équipe suppose, sans jamais vérifier, que ces sauvegardes sont conservées indéfiniment.\n4: # Une donnée supprimée par erreur est découverte et signalée 15 jours après sa suppression.",
+      "choices": [
+        { "id": "a", "text": "Lignes 2 à 4 : la période de rétention des sauvegardes automatiques est configurée à seulement 7 jours ; la donnée supprimée n'a été signalée que 15 jours après sa suppression, largement au-delà de cette fenêtre de rétention, rendant très probablement impossible une restauration à partir des sauvegardes automatiques déjà expirées et supprimées entre-temps.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1 : une base de données managée ne peut techniquement jamais effectuer de sauvegardes automatiques, contrairement à une base auto-hébergée.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : il est techniquement impossible de détecter la suppression d'une donnée plus de 7 jours après qu'elle ait eu lieu.", "is_correct": false },
+        { "id": "d", "text": "Ligne 2 : la valeur de rétention des sauvegardes automatiques ne peut techniquement jamais être modifiée par le client, quel que soit le fournisseur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La rétention des sauvegardes automatiques est configurée à 7 jours (la valeur par défaut), mais la suppression n'a été signalée que 15 jours plus tard, largement au-delà de cette fenêtre. Les sauvegardes couvrant la période où la donnée existait encore ont donc très probablement déjà expiré et été supprimées automatiquement, rendant la restauration impossible. L'équipe aurait dû vérifier et adapter cette durée de rétention par défaut à ses besoins réels de conformité et de tolérance aux erreurs, plutôt que de supposer, sans vérification, qu'elle était illimitée.",
+      "wrong_answer_explanations": {
+        "b": "C'est justement l'inverse : une base de données managée effectue généralement des sauvegardes automatiques, contrairement à une base auto-hébergée où cela nécessiterait une configuration manuelle explicite ; le problème ici concerne la durée de rétention configurée, pas l'existence de sauvegardes.",
+        "c": "Rien n'empêche techniquement de détecter une suppression de données plus de 7 jours après qu'elle ait eu lieu ; c'est justement ce qui se produit dans ce scénario (détection au bout de 15 jours), le vrai problème étant l'expiration des sauvegardes couvrant cette période.",
+        "d": "La durée de rétention des sauvegardes automatiques est généralement un paramètre configurable par le client chez la plupart des fournisseurs de bases de données managées, pas une valeur fixe et immuable imposée."
+      },
+      "memory_tip": "Une sauvegarde automatique expire selon sa durée de rétention configurée : au-delà, une restauration devient impossible, d'où l'importance de vérifier et d'adapter cette durée aux besoins réels.",
+      "concept_tested": "risque_retention_sauvegarde_expiree"
+    },
+    {
+      "id_temp": "stockage-bdd-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept lié au stockage et aux bases de données cloud à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Chiffrement au repos", "right": "Protège les données stockées en les rendant illisibles sans la clé de déchiffrement appropriée, même en cas d'accès physique au support" },
+        { "left": "Politique d'accès (principe du moindre privilège)", "right": "N'accorde à chaque identité que les droits d'accès strictement nécessaires à son besoin réel, rien de plus" },
+        { "left": "Versionnage (versioning)", "right": "Conserve plusieurs versions successives d'un même objet, permettant de restaurer une version antérieure après une modification ou une suppression" },
+        { "left": "Classe de stockage (storage tier)", "right": "Catégorie de tarification et de performance adaptée à la fréquence d'accès attendue aux données (fréquent, rare, archive)" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent la sécurité et l'optimisation du stockage cloud : le chiffrement protège le contenu, le principe du moindre privilège limite les accès, le versionnage protège contre les suppressions accidentelles, et la classe de stockage optimise les coûts selon la fréquence d'accès réelle.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chiffrement protège le contenu, moindre privilège limite l'accès, versionnage protège contre la suppression, classe de stockage optimise le coût selon l'usage.",
+      "concept_tested": "concepts_securite_optimisation_stockage"
+    },
+    {
+      "id_temp": "stockage-bdd-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi le choix du type de stockage ou de base de données (objet, bloc, managée, classe de stockage...) doit-il être guidé par les caractéristiques réelles des données concernées (fréquence d'accès, criticité, obligations réglementaires...), plutôt que par un choix unique appliqué systématiquement à toutes les données d'une organisation ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un fournisseur cloud n'autorise techniquement qu'un seul type de stockage par compte, quelles que soient les données concernées.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un mauvais choix peut soit générer des coûts inutiles (stockage haute performance pour des données rarement consultées), soit exposer l'organisation à un risque opérationnel ou de conformité (données critiques mal sauvegardées ou insuffisamment protégées) ; adapter le choix aux caractéristiques réelles de chaque donnée optimise à la fois les coûts et la fiabilité.", "is_correct": true },
+        { "id": "c", "text": "Parce que toutes les données d'une organisation ont techniquement exactement la même fréquence d'accès et la même criticité, rendant ce choix sans réelle importance pratique.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un service de stockage d'objets ne peut techniquement jamais coexister avec un service de base de données managée au sein d'une même organisation.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un mauvais choix de stockage peut générer des coûts inutiles (par exemple, payer un tarif de stockage haute performance pour des données rarement consultées) ou, à l'inverse, exposer l'organisation à un risque opérationnel ou de conformité (données critiques insuffisamment sauvegardées, protégées ou répliquées). Adapter le choix du stockage aux caractéristiques réelles de chaque type de donnée (fréquence d'accès, criticité, obligations réglementaires) permet d'optimiser simultanément les coûts et la fiabilité globale du système.",
+      "wrong_answer_explanations": {
+        "a": "La plupart des fournisseurs cloud permettent au contraire d'utiliser simultanément plusieurs types de stockage différents au sein d'un même compte, selon les besoins de chaque projet ou donnée.",
+        "c": "Les données d'une organisation ont au contraire généralement des caractéristiques très variées (logs peu consultés, données transactionnelles critiques, fichiers médias volumineux...), justifiant précisément des choix de stockage différenciés.",
+        "d": "Un service de stockage d'objets et un service de base de données managée peuvent parfaitement coexister au sein d'une même organisation, chacun répondant à des besoins différents et complémentaires."
+      },
+      "memory_tip": "Adapter le stockage aux vraies caractéristiques des données (fréquence, criticité, conformité) optimise à la fois les coûts et la fiabilité.",
+      "concept_tested": "importance_adapter_stockage_aux_donnees"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Stockage objet (bucket)",
+      "short_definition": "Service de stockage conservant des fichiers de tailles variées dans des conteneurs logiques appelés buckets.",
+      "concrete_example": "Un bucket 'images-produits' contenant des milliers de photos, chacune identifiée par une clé unique."
+    },
+    {
+      "term": "Base de données managée",
+      "short_definition": "Service de base de données dont le fournisseur gère les sauvegardes, les correctifs et la bascule en cas de panne.",
+      "concrete_example": "Une base PostgreSQL managée effectuant des sauvegardes quotidiennes automatiques, sans intervention de l'équipe."
+    },
+    {
+      "term": "Classe de stockage (storage tier)",
+      "short_definition": "Catégorie de tarification et de performance adaptée à la fréquence d'accès attendue aux données.",
+      "concrete_example": "Des journaux d'audit rarement consultés placés en classe archive, moins chère mais plus lente à restaurer."
+    },
+    {
+      "term": "Versionnage (versioning)",
+      "short_definition": "Conservation de plusieurs versions successives d'un même objet, permettant de restaurer une version antérieure.",
+      "concrete_example": "Un fichier modifié plusieurs fois reste récupérable dans ses versions précédentes grâce au versionnage activé sur le bucket."
+    }
+  ]
+}

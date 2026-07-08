@@ -1,0 +1,351 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "intermediaire",
+  "module": "Authentification JWT (JSON Web Token)",
+  "lesson": {
+    "title": "Authentifier sans stocker d'état côté serveur",
+    "duration_estimate_minutes": 7,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un JWT (JSON Web Token) est un jeton auto-suffisant contenant des informations sur un utilisateur, signé cryptographiquement par le serveur, permettant de vérifier son authenticité sans avoir besoin de consulter une session stockée côté serveur."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un JWT est composé de trois parties séparées par des points : un en-tête (header, précisant l'algorithme de signature), une charge utile (payload, contenant les données), et une signature, garantissant que le contenu n'a pas été modifié depuis sa création."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Contrairement à une session classique, un JWT est généralement stateless : le serveur n'a pas besoin de stocker chaque jeton émis, il lui suffit de vérifier la signature à chaque requête pour s'assurer que le contenu n'a pas été altéré."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Un JWT fonctionne comme un billet de concert avec hologramme : le billet contient directement les informations (nom, catégorie de place), et l'hologramme (la signature) permet de vérifier son authenticité sans avoir besoin de consulter un registre central à chaque contrôle."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "jwt-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelles sont les trois parties composant un JWT, séparées par des points ?",
+      "code_snippet": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOjQyfQ.4f8a2b1c...",
+      "choices": [
+        { "id": "a", "text": "En-tête (header), charge utile (payload), et signature.", "is_correct": true },
+        { "id": "b", "text": "Nom d'utilisateur, mot de passe, et adresse email.", "is_correct": false },
+        { "id": "c", "text": "Adresse IP, numéro de port, et protocole utilisé.", "is_correct": false },
+        { "id": "d", "text": "Date de création, date d'expiration, et date de dernière modification.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un JWT est structuré en trois parties encodées en Base64 et séparées par des points : l'en-tête précise généralement l'algorithme de signature utilisé, la charge utile contient les données réelles (comme un identifiant utilisateur), et la signature garantit que ces deux premières parties n'ont pas été altérées depuis leur création par le serveur émetteur.",
+      "wrong_answer_explanations": {
+        "b": "Un JWT ne contient jamais directement un mot de passe en clair ; il transporte généralement des informations d'identité déjà validées (comme un id utilisateur), pas des identifiants de connexion bruts.",
+        "c": "Un JWT est une structure de données abstraite, indépendante des détails réseau comme l'adresse IP ou le port ; ces informations ne font pas partie de sa structure standard.",
+        "d": "Bien qu'un JWT puisse contenir des informations de date (comme une date d'expiration) dans sa charge utile, ce ne sont pas les trois parties structurelles fondamentales du jeton lui-même."
+      },
+      "memory_tip": "En-tête, charge utile, signature : les trois parties d'un JWT, séparées par des points.",
+      "concept_tested": "structure_jwt"
+    },
+    {
+      "id_temp": "jwt-002",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la charge utile (payload) d'un JWT est encodée en Base64, mais pas chiffrée, ce qui signifie que n'importe qui possédant le jeton peut lire son contenu, même sans connaître la clé secrète de signature.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Base64 est un encodage réversible, pas un chiffrement : n'importe qui peut décoder la charge utile d'un JWT et lire son contenu, sans avoir besoin de connaître la clé secrète. Cette clé secrète ne sert qu'à vérifier la signature, garantissant que le contenu n'a pas été modifié, mais elle ne protège absolument pas la confidentialité du contenu lui-même. Il ne faut donc jamais placer d'information sensible (comme un mot de passe) directement dans la charge utile d'un JWT.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une caractéristique fondamentale et souvent mal comprise des JWT : leur charge utile reste lisible par quiconque possède le jeton, l'encodage Base64 n'offrant aucune confidentialité, contrairement à un chiffrement réel."
+      },
+      "memory_tip": "La charge utile d'un JWT est lisible par quiconque le possède ; ne jamais y placer d'information sensible en clair.",
+      "concept_tested": "confidentialite_payload_jwt"
+    },
+    {
+      "id_temp": "jwt-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le terme désignant la partie d'un JWT garantissant que son contenu n'a pas été modifié depuis sa création.",
+      "code_snippet": "Un JWT contient une ___ générée à partir de son en-tête, de sa charge utile, et d'une clé secrète connue du serveur.",
+      "choices": [
+        { "id": "a", "text": "adresse", "is_correct": false },
+        { "id": "b", "text": "signature", "is_correct": true },
+        { "id": "c", "text": "requête", "is_correct": false },
+        { "id": "d", "text": "session", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La signature d'un JWT est calculée à partir de l'en-tête, de la charge utile, et d'une clé secrète connue uniquement du serveur (ou d'une paire de clés publique/privée selon l'algorithme). Lorsqu'un serveur reçoit un JWT, il recalcule cette signature avec sa propre clé et la compare à celle fournie : si elles correspondent, le contenu n'a pas été altéré depuis son émission ; sinon, le jeton est rejeté comme invalide.",
+      "wrong_answer_explanations": {
+        "a": "Une adresse (comme une URL ou une adresse IP) n'a aucun rapport avec le mécanisme de vérification d'intégrité d'un JWT.",
+        "c": "Une requête est l'objet représentant une demande HTTP entrante, sans rapport avec la structure interne d'un JWT.",
+        "d": "Une session est un concept distinct, généralement stocké côté serveur ; un JWT, à l'inverse, ne nécessite généralement pas de stockage de session, sa signature suffisant à garantir son authenticité."
+      },
+      "memory_tip": "La signature d'un JWT, calculée avec une clé secrète, garantit que son contenu n'a pas été modifié depuis sa création.",
+      "concept_tested": "role_signature_jwt"
+    },
+    {
+      "id_temp": "jwt-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Un attaquant modifie légèrement la charge utile d'un JWT intercepté (par exemple pour changer un id utilisateur), sans recalculer une signature valide avec la clé secrète du serveur. Que se passe-t-il lorsqu'il présente ce jeton modifié au serveur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le serveur accepte le jeton modifié sans problème, car il ne vérifie jamais réellement la signature.", "is_correct": false },
+        { "id": "b", "text": "Le serveur accepte le jeton, mais uniquement pour les requêtes utilisant la méthode GET.", "is_correct": false },
+        { "id": "c", "text": "Le serveur recalcule la signature attendue à partir du contenu reçu et de sa propre clé secrète, constate qu'elle ne correspond pas à celle fournie dans le jeton modifié, et rejette ce jeton comme invalide.", "is_correct": true },
+        { "id": "d", "text": "Le serveur corrige automatiquement la signature pour qu'elle corresponde au nouveau contenu modifié.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un serveur correctement implémenté recalcule systématiquement la signature attendue à partir du contenu reçu (en-tête et charge utile) combiné à sa propre clé secrète, puis la compare à la signature fournie dans le jeton. Puisque l'attaquant ne connaît pas cette clé secrète, il ne peut pas générer une signature valide correspondant à son contenu modifié : la comparaison échoue, et le serveur rejette le jeton comme invalide, empêchant toute usurpation via cette modification.",
+      "wrong_answer_explanations": {
+        "a": "Un serveur correctement implémenté vérifie systématiquement la signature de chaque JWT reçu ; ne pas le faire serait une faille de sécurité majeure et une erreur d'implémentation grave.",
+        "b": "La vérification de signature s'applique de façon identique quelle que soit la méthode HTTP utilisée ; ce n'est pas une protection limitée à certaines méthodes seulement.",
+        "d": "Le serveur ne corrige jamais automatiquement une signature invalide ; il se contente de la comparer à celle qu'il recalcule lui-même, et rejette le jeton si elles ne correspondent pas."
+      },
+      "memory_tip": "Sans connaître la clé secrète, un attaquant ne peut pas générer une signature valide pour un contenu de JWT modifié.",
+      "concept_tested": "protection_integrite_signature_jwt"
+    },
+    {
+      "id_temp": "jwt-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque partie ou concept lié au JWT à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "En-tête (header)", "right": "Précise généralement l'algorithme de signature utilisé" },
+        { "left": "Charge utile (payload)", "right": "Contient les données réelles, encodées mais pas chiffrées" },
+        { "left": "Signature", "right": "Garantit que le contenu n'a pas été modifié depuis sa création" },
+        { "left": "Clé secrète", "right": "Utilisée par le serveur pour générer et vérifier la signature" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments forment le mécanisme complet de fonctionnement d'un JWT. L'en-tête et la charge utile constituent le contenu informatif du jeton. La signature, calculée à partir de ce contenu et d'une clé secrète, garantit son intégrité. Et la clé secrète elle-même, connue uniquement du serveur, est ce qui rend cette signature impossible à falsifier sans y avoir accès.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "En-tête et payload informent, signature garantit l'intégrité, clé secrète rend cette signature infalsifiable.",
+      "concept_tested": "vocabulaire_composants_jwt"
+    },
+    {
+      "id_temp": "jwt-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi un JWT est-il souvent qualifié de mécanisme d'authentification 'stateless', contrairement à une session classique stockée côté serveur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un JWT ne peut techniquement contenir aucune information sur l'utilisateur concerné.", "is_correct": false },
+        { "id": "b", "text": "Un JWT est automatiquement supprimé après chaque requête, contrairement à une session qui persiste.", "is_correct": false },
+        { "id": "c", "text": "Un JWT ne peut être utilisé qu'une seule fois avant de devenir définitivement invalide.", "is_correct": false },
+        { "id": "d", "text": "Un JWT contient toutes les informations nécessaires à sa propre vérification (via sa signature), sans que le serveur n'ait besoin de consulter un stockage centralisé de sessions actives pour chaque requête.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Avec une session classique, le serveur doit consulter un stockage (mémoire, base de données) pour retrouver les données associées à l'identifiant de session reçu. Avec un JWT, le serveur n'a besoin que de vérifier la signature du jeton reçu, en utilisant sa clé secrète, sans consulter aucun stockage centralisé : toutes les informations nécessaires (comme l'id utilisateur) sont déjà contenues dans le jeton lui-même. C'est cette absence de dépendance à un état centralisé côté serveur qui caractérise le terme 'stateless' appliqué aux JWT.",
+      "wrong_answer_explanations": {
+        "a": "Un JWT contient justement des informations sur l'utilisateur dans sa charge utile (comme un id ou un rôle), c'est même sa raison d'être principale.",
+        "b": "Un JWT n'est pas automatiquement supprimé après chaque requête ; il reste valide et réutilisable par le client jusqu'à son expiration (si elle est définie) ou sa révocation explicite.",
+        "c": "Un JWT classique peut être utilisé pour de multiples requêtes tant qu'il reste valide (non expiré) ; il n'est pas conçu par défaut comme un jeton à usage unique."
+      },
+      "memory_tip": "Un JWT est stateless car sa propre signature suffit à sa vérification, sans consultation d'un stockage centralisé côté serveur.",
+      "concept_tested": "raison_jwt_stateless"
+    },
+    {
+      "id_temp": "jwt-007",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette application place une information sensible directement dans la charge utile d'un JWT, une pratique à risque. Quelle ligne pose problème ?",
+      "code_snippet": "1: const token = jwt.sign({\n2:   utilisateurId: 42,\n3:   motDePasse: \"secret123\",\n4:   role: \"utilisateur\"\n5: }, cleSecrete);",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : le mot de passe est placé en clair dans la charge utile du JWT, qui n'est qu'encodée en Base64, pas chiffrée, la rendant lisible par quiconque intercepte ou possède simplement ce jeton.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La charge utile d'un JWT n'est jamais chiffrée, seulement encodée en Base64, un format facilement réversible par n'importe qui. Placer un mot de passe (même déjà utilisé pour l'authentification initiale) directement dans cette charge utile l'expose à quiconque intercepterait ou obtiendrait ce jeton, ce qui est une pratique de sécurité dangereuse. Un JWT ne devrait contenir que des informations non sensibles nécessaires à l'identification (comme un id ou un rôle), jamais un mot de passe ou une autre donnée confidentielle.",
+      "wrong_answer_explanations": {
+        "b": "utilisateurId est une information d'identification raisonnable à inclure dans un JWT, sans risque de confidentialité particulier pour cette valeur.",
+        "c": "role est également une information raisonnable à inclure, utile pour des vérifications d'autorisation, sans exposer de donnée réellement confidentielle.",
+        "d": "L'appel à jwt.sign() avec la clé secrète est syntaxiquement correct ; le problème concerne le contenu inclus dans la charge utile, pas la génération du jeton elle-même."
+      },
+      "memory_tip": "Ne jamais placer de donnée confidentielle (mot de passe, numéro de carte) dans la charge utile d'un JWT, lisible par quiconque le possède.",
+      "concept_tested": "risque_donnee_sensible_payload_jwt"
+    },
+    {
+      "id_temp": "jwt-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes d'une authentification typique utilisant un JWT.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'utilisateur envoie ses identifiants de connexion au serveur." },
+        { "id": "b", "text": "Le serveur vérifie les identifiants, puis génère un JWT signé contenant l'id de l'utilisateur." },
+        { "id": "c", "text": "Le client stocke ce JWT et l'inclut dans l'en-tête Authorization de chaque requête suivante." },
+        { "id": "d", "text": "Le serveur vérifie la signature du JWT reçu à chaque requête, sans consulter de stockage de session centralisé." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Ce cycle illustre le déroulement typique d'une authentification par JWT : l'utilisateur s'authentifie une première fois avec ses identifiants, le serveur génère et signe un jeton contenant les informations nécessaires, le client conserve ce jeton et le transmet à chaque requête suivante (généralement via l'en-tête Authorization: Bearer ...), et le serveur vérifie simplement la signature de ce jeton à chaque requête, sans avoir besoin de consulter un quelconque stockage centralisé de sessions actives.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Connexion, génération et signature du JWT, transmission via l'en-tête Authorization, puis vérification de signature à chaque requête.",
+      "concept_tested": "cycle_authentification_jwt"
+    },
+    {
+      "id_temp": "jwt-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : révoquer immédiatement un JWT déjà émis (par exemple lors d'une déconnexion explicite) est plus complexe qu'avec une session classique, précisément parce qu'un JWT est conçu pour être vérifié sans consultation d'un stockage centralisé.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Avec une session classique, détruire l'entrée correspondante côté serveur invalide immédiatement l'accès. Avec un JWT stateless, le serveur ne consulte par défaut aucun registre central pour valider un jeton : tant qu'il n'est pas expiré et que sa signature est valide, il reste utilisable, même après une 'déconnexion' apparente. Pour permettre une révocation immédiate, il faut ajouter un mécanisme complémentaire (comme une liste noire de jetons révoqués, consultée à chaque requête), ce qui réintroduit une forme d'état centralisé, nuançant l'avantage stateless initial des JWT.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une limitation réelle et bien connue des JWT stateless : leur révocation immédiate nécessite un mécanisme supplémentaire, contrairement à une session classique où la destruction côté serveur suffit immédiatement."
+      },
+      "memory_tip": "Un JWT stateless est plus difficile à révoquer immédiatement qu'une session classique, sauf à ajouter un mécanisme complémentaire comme une liste noire.",
+      "concept_tested": "difficulte_revocation_jwt"
+    },
+    {
+      "id_temp": "jwt-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de l'en-tête HTTP conventionnellement utilisé pour transmettre un JWT lors d'une requête vers une API protégée.",
+      "code_snippet": "___: Bearer eyJhbGciOiJIUzI1NiJ9...",
+      "choices": [
+        { "id": "a", "text": "Accept", "is_correct": false },
+        { "id": "b", "text": "Authorization", "is_correct": true },
+        { "id": "c", "text": "Content-Type", "is_correct": false },
+        { "id": "d", "text": "Cookie", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'en-tête Authorization, avec le préfixe conventionnel 'Bearer ' suivi du jeton lui-même, est la méthode standard pour transmettre un JWT dans une requête HTTP. Le serveur consulte cet en-tête pour extraire et vérifier le jeton avant de traiter la requête, permettant d'authentifier le client sans passer par un cookie de session classique.",
+      "wrong_answer_explanations": {
+        "a": "Accept précise les formats de réponse acceptés par le client, sans rapport avec le transport d'un jeton d'authentification.",
+        "c": "Content-Type précise le format du corps d'une requête ou réponse, sans rapport avec le transport d'un jeton d'authentification.",
+        "d": "Cookie est utilisé pour transmettre des cookies (souvent liés à des sessions classiques) ; bien qu'un JWT puisse techniquement aussi être transmis via un cookie, la convention la plus répandue pour une API reste l'en-tête Authorization avec le préfixe Bearer."
+      },
+      "memory_tip": "L'en-tête Authorization: Bearer <jeton> est la convention standard pour transmettre un JWT.",
+      "concept_tested": "entete_authorization_bearer"
+    },
+    {
+      "id_temp": "jwt-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il recommandé de définir une durée d'expiration (claim exp) sur un JWT, plutôt que de le rendre valide indéfiniment ?",
+      "code_snippet": "const token = jwt.sign({ utilisateurId: 42 }, cleSecrete, { expiresIn: \"1h\" });",
+      "choices": [
+        { "id": "a", "text": "Un JWT sans date d'expiration est techniquement invalide et rejeté systématiquement par tous les serveurs.", "is_correct": false },
+        { "id": "b", "text": "Définir une expiration est requis uniquement pour les JWT utilisés avec la méthode POST, jamais avec GET.", "is_correct": false },
+        { "id": "c", "text": "Limiter la durée de validité d'un JWT réduit la fenêtre d'exploitation possible si ce jeton venait à être intercepté ou volé, puisqu'il deviendra automatiquement inutilisable après ce délai.", "is_correct": true },
+        { "id": "d", "text": "La durée d'expiration détermine automatiquement la taille en octets du jeton généré.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Si un JWT est intercepté ou volé (par exemple via une faille XSS ou une fuite de journal), un attaquant pourrait l'utiliser pour usurper l'identité de l'utilisateur concerné tant que ce jeton reste valide. En limitant sa durée de vie avec expiresIn (ou le claim standard exp), on réduit la fenêtre de temps pendant laquelle ce vol resterait exploitable : passé ce délai, le jeton est automatiquement rejeté par le serveur, même s'il reste par ailleurs syntaxiquement et cryptographiquement valide.",
+      "wrong_answer_explanations": {
+        "a": "Un JWT sans date d'expiration reste techniquement valide et vérifiable ; ce n'est pas une propriété obligatoire pour que le jeton soit syntaxiquement correct, mais son absence est généralement déconseillée pour des raisons de sécurité.",
+        "b": "L'expiration d'un JWT est une bonne pratique de sécurité générale, indépendante de la méthode HTTP utilisée pour les requêtes où ce jeton est ensuite présenté.",
+        "d": "La durée d'expiration n'a qu'un impact marginal sur la taille du jeton (elle ajoute simplement une valeur numérique dans la charge utile) ; ce n'est pas ce qui détermine principalement sa taille globale."
+      },
+      "memory_tip": "Limiter la durée de vie d'un JWT réduit la fenêtre d'exploitation possible en cas de vol ou d'interception.",
+      "concept_tested": "importance_expiration_jwt"
+    },
+    {
+      "id_temp": "jwt-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Un client présente un JWT valide, mais dont la date d'expiration (exp) est dépassée depuis 5 minutes. Que se passe-t-il généralement lors de la vérification par le serveur ?",
+      "code_snippet": "jwt.verify(token, cleSecrete, (erreur, decode) => {\n  if (erreur) {\n    return res.status(401).send(\"Jeton invalide ou expiré\");\n  }\n  // traitement normal\n});",
+      "choices": [
+        { "id": "a", "text": "Le serveur accepte quand même le jeton, car seule la signature compte, pas la date d'expiration.", "is_correct": false },
+        { "id": "b", "text": "Le serveur prolonge automatiquement la durée de validité du jeton de 5 minutes supplémentaires.", "is_correct": false },
+        { "id": "c", "text": "Une erreur de syntaxe est levée, empêchant le serveur de répondre à la requête.", "is_correct": false },
+        { "id": "d", "text": "jwt.verify() détecte que le jeton est expiré, fournit une erreur à la fonction de callback, déclenchant la réponse 401 (Jeton invalide ou expiré).", "is_correct": true }
+      ],
+      "correct_answer_explanation": "jwt.verify() vérifie non seulement la signature du jeton, mais aussi sa date d'expiration (si elle est présente). Un jeton dont l'expiration est dépassée, même de peu, est considéré comme invalide, et la fonction fournit une erreur en premier argument de son callback, déclenchant ici l'exécution de la branche if (erreur), qui renvoie un code 401 avec le message 'Jeton invalide ou expiré'.",
+      "wrong_answer_explanations": {
+        "a": "jwt.verify() vérifie à la fois la validité de la signature et le respect de la date d'expiration ; un jeton avec une signature valide mais expiré est tout de même rejeté comme invalide.",
+        "b": "Aucun mécanisme automatique ne prolonge la durée de validité d'un jeton expiré ; il faudrait en générer un tout nouveau, généralement via un processus de rafraîchissement distinct (refresh token), un concept plus avancé.",
+        "c": "Ce code est syntaxiquement valide ; l'expiration du jeton est un cas normal et prévu, géré via le mécanisme de callback avec erreur, pas via une erreur de syntaxe empêchant l'exécution."
+      },
+      "memory_tip": "jwt.verify() vérifie à la fois la signature et l'expiration ; un jeton expiré est rejeté même avec une signature par ailleurs valide.",
+      "concept_tested": "verification_expiration_jwt_verify"
+    },
+    {
+      "id_temp": "jwt-013",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Ce middleware d'authentification JWT laisse passer des requêtes avec un jeton invalide sans jamais les bloquer. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: function verifierJWT(req, res, next) {\n2:   const token = req.headers.authorization?.split(\" \")[1];\n3:   jwt.verify(token, cleSecrete, (erreur, decode) => {\n4:     req.utilisateur = decode;\n5:   });\n6:   next();\n7: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 6 : next() est appelé de façon inconditionnelle, en dehors du callback de jwt.verify(), donc la requête continue systématiquement, que le jeton soit valide, invalide, ou même absent.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "jwt.verify() est asynchrone (ou du moins, son callback ne bloque pas l'exécution du code suivant) : la ligne 6 appelle next() immédiatement, sans attendre le résultat de la vérification, et surtout sans jamais vérifier si une erreur a été rencontrée dans le callback de la ligne 3-5. Résultat : la requête continue systématiquement vers la route suivante, que le jeton soit valide ou non. Il faudrait déplacer l'appel à next() (et la gestion des cas d'erreur, avec un retour anticipé en cas d'échec) à l'intérieur du callback de jwt.verify(), pour que la requête ne continue que si la vérification a réellement réussi.",
+      "wrong_answer_explanations": {
+        "b": "L'extraction du jeton depuis l'en-tête Authorization est syntaxiquement correcte, avec une protection contre une valeur absente grâce à l'opérateur ?. ",
+        "c": "L'appel à jwt.verify() est syntaxiquement correct ; le problème n'est pas cet appel lui-même, mais la structure du code autour de lui.",
+        "d": "Assigner decode à req.utilisateur serait correct en cas de succès de la vérification ; le problème est que cette assignation se produit même quand decode est undefined en cas d'erreur, sans qu'aucune vérification ne soit faite."
+      },
+      "memory_tip": "next() doit toujours être appelé à l'intérieur du callback de vérification, après avoir explicitement géré le cas d'erreur, jamais de façon inconditionnelle en dehors.",
+      "concept_tested": "erreur_next_inconditionnel_hors_callback"
+    },
+    {
+      "id_temp": "jwt-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque situation liée au JWT à sa conséquence ou sa bonne pratique correspondante.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Donnée sensible placée dans la charge utile", "right": "Reste lisible par quiconque possède le jeton, sans protection de confidentialité" },
+        { "left": "Absence de date d'expiration", "right": "Élargit la fenêtre d'exploitation possible en cas de vol du jeton" },
+        { "left": "next() appelé hors du callback de vérification", "right": "Laisse passer des requêtes même avec un jeton invalide" },
+        { "left": "Besoin de révocation immédiate", "right": "Nécessite un mécanisme complémentaire, comme une liste noire de jetons" }
+      ],
+      "correct_answer_explanation": "Ces quatre situations illustrent des points de vigilance essentiels lors de l'implémentation d'une authentification par JWT. Elles montrent toutes qu'un JWT, bien que pratique et stateless, nécessite une attention particulière à plusieurs niveaux : le contenu qu'il transporte, sa durée de vie, la rigueur de sa vérification côté serveur, et la gestion de cas particuliers comme la révocation anticipée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Un JWT bien utilisé exige : contenu non sensible, expiration définie, vérification rigoureuse, et un plan pour la révocation si nécessaire.",
+      "concept_tested": "synthese_bonnes_pratiques_jwt"
+    },
+    {
+      "id_temp": "jwt-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Dans quel contexte un JWT est-il souvent préféré à une session classique stockée côté serveur, par exemple pour une API consommée par plusieurs types de clients différents (application mobile, site web, autre service back-end) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un JWT est toujours strictement plus sécurisé qu'une session classique, sans aucune exception ni nuance possible.", "is_correct": false },
+        { "id": "b", "text": "Un JWT évite la dépendance à un stockage de session partagé entre plusieurs serveurs ou services, chacun pouvant vérifier indépendamment la signature du jeton sans consulter un registre central commun.", "is_correct": true },
+        { "id": "c", "text": "Une session classique ne peut techniquement fonctionner qu'avec un unique type de client à la fois, jamais plusieurs simultanément.", "is_correct": false },
+        { "id": "d", "text": "Un JWT élimine complètement le besoin de transmettre la moindre information d'authentification à chaque requête.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Dans une architecture avec plusieurs services ou serveurs indépendants consommant la même API (applications mobiles, sites web, autres services back-end), chacun peut vérifier un JWT de façon autonome, en utilisant simplement la clé secrète (ou publique, selon l'algorithme) partagée, sans avoir besoin d'accéder à un stockage de session centralisé commun à tous ces services. Cela simplifie l'architecture dans des contextes distribués, où maintenir un stockage de session partagé et cohérent entre plusieurs serveurs indépendants serait plus complexe à mettre en place.",
+      "wrong_answer_explanations": {
+        "a": "Ni les JWT ni les sessions classiques ne sont universellement 'plus sécurisés' dans l'absolu ; chaque approche a ses avantages et ses pièges propres (comme la difficulté de révocation pour les JWT), le choix dépendant du contexte précis de l'application.",
+        "c": "Une session classique peut tout à fait être consultée par plusieurs types de clients, à condition que le stockage de session soit accessible à tous les serveurs concernés (par exemple via une base de données partagée comme Redis) ; ce n'est pas une limitation intrinsèque au nombre de types de clients.",
+        "d": "Un JWT doit toujours être transmis à chaque requête (généralement via l'en-tête Authorization), exactement comme un cookie de session devrait l'être ; il ne dispense en rien de transmettre une preuve d'authentification à chaque appel."
+      },
+      "memory_tip": "Un JWT facilite l'authentification dans une architecture distribuée, où plusieurs services peuvent vérifier un jeton sans stockage de session centralisé partagé.",
+      "concept_tested": "avantage_jwt_architecture_distribuee"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "JWT (JSON Web Token)",
+      "short_definition": "Jeton auto-suffisant signé, contenant des informations d'identité, vérifiable sans stockage centralisé.",
+      "concrete_example": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOjQyfQ.signature est un exemple de JWT."
+    },
+    {
+      "term": "Signature (JWT)",
+      "short_definition": "Partie du JWT calculée à partir de son contenu et d'une clé secrète, garantissant son intégrité.",
+      "concrete_example": "Modifier la charge utile sans recalculer la signature rend le jeton invalide."
+    },
+    {
+      "term": "Authorization: Bearer",
+      "short_definition": "En-tête HTTP conventionnel utilisé pour transmettre un JWT lors d'une requête.",
+      "concrete_example": "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9... transmet le jeton au serveur."
+    },
+    {
+      "term": "Expiration (claim exp)",
+      "short_definition": "Date après laquelle un JWT est automatiquement considéré comme invalide.",
+      "concrete_example": "jwt.sign(donnees, cle, { expiresIn: \"1h\" }); fixe une expiration d'une heure."
+    }
+  ]
+}

@@ -11,6 +11,40 @@
 - **Santé** : 🟢 OK — **vérifié le 2026-07-04** : `flutter analyze` **0 issue** ; **69 tests unitaires verts** ; **build APK debug OK** (~91 s, loopback Gradle résolu) ; **contenu Supabase chargé & lisible** (REST : 1040 questions, 70 leçons, 2 professions) ; **Edge Function `delete-account` déployée** (ACTIVE v1). **Tests appareil §4 bien avancés** (2026-07-04, user) : auth email, onboarding, parcours/quiz, cœurs, gamification, glossaire/profil/paramètres OK. Restent AVANT mise en ligne : finir §4 (Google login en release, notifications, monétisation sandbox, hors-ligne, RGPD), §5 sécurité, §6 store + comptes/consoles (RevenueCat, AdMob, Play, légal).
 - **Prochaine action** : dérouler `docs/test-plan.md` (tests avant publication). La mise en ligne elle-même sera pilotée avec l'utilisateur (comptes/consoles = `docs/manual-tasks.md`).
 
+## Correctif persistance Supabase (2026-07-07)
+
+**Problème (rapport tests fermés).** Aucune donnée applicative ne remontait en base :
+`onboarding_completed=false`, `daily_goal_minutes=10` (défaut) au lieu du choix réel,
+`starting_level_code`/`recommended_profession_id`=NULL, `is_premium=false`, et **toute la
+progression (XP, modules, streak) perdue à la reconnexion**. Confirmé en prod (7 comptes, tous à
+null).
+
+**Causes racines.**
+1. L'onboarding se fait **avant** la création du compte → `ProfileRepository.saveOnboarding`
+   sortait immédiatement (`currentUser == null`) et rien ne repoussait après l'inscription.
+2. Progression **100 % locale** (SharedPreferences) — **aucune table serveur** n'existait.
+3. Premium **100 % local** — `users.is_premium` jamais écrit.
+
+**Correctif livré (code + tests verts, `flutter analyze` 0 issue).**
+- **DB** : nouvelle migration `supabase/migrations/0010_user_progress.sql` — table
+  `public.user_progress` (miroir de `ProgressState`, RLS own-row), `handle_new_user` étendu
+  (crée aussi la progression), backfill des comptes existants. ⚠️ **NON encore appliquée en
+  prod** (refus sécurité mode auto) → voir `docs/manual-tasks.md` §URGENT.
+- **App** : `ProfileRepository` (upsert + `setPremium` + `fetchProfile`), nouveau
+  `ProgressRepository` (`user_progress`), `ProgressService.export/importSnapshot` (miroir sans
+  perte), `ProgressController` pousse après chaque quiz, `PremiumController` écrit `is_premium`,
+  nouveau `SessionSyncService` (branché sur le listener d'auth de `app.dart`) qui réconcilie
+  onboarding/progression/premium à **chaque connexion** (règle progression : « le plus haut XP
+  gagne » ; premium : `local || serveur` ; onboarding restauré depuis le serveur après
+  réinstallation).
+- **Auto-réparation** : les comptes existants ont encore leurs données en local ; la 1re
+  ouverture de l'app corrigée (session ouverte) les repoussera en base.
+- **Hors périmètre** (restent locaux, non signalés) : hearts, league (lit le `weekly_xp`
+  désormais synchronisé), badges, challenge, spaced_repetition, referral.
+
+**Reste à faire.** Appliquer la migration 0010 (bloquant pour la progression) puis test appareil
+bout-en-bout (onboarding→compte→base ; quiz→XP en base ; reconnexion→restauration ; premium→base).
+
 ## Avancement par phase
 
 > Colonne « Vérifié le 2026-07-04 » = ce que l'audit a réellement pu confirmer sur ce PC
@@ -23,7 +57,7 @@
 | 1 — MVP (1 métier de bout en bout) | ✅ **code vérifié** | Inc-1→10 présents (auth email + Google, onboarding, contenu, quiz 7 formats, cœurs, accueil, révision espacée, glossaire, profil, paramètres + suppression RGPD). ⚠️ Jouable de bout en bout **seulement une fois le seed chargé** en base + session lisible (RLS). |
 | 2 — Gamification | ✅ **code vérifié** | Badges, XP/rangs, streak freeze, défis hebdo, ligues (**simulation locale**, ADR-007), notifications locales (**corrigées 2026-07-04**). Push FCM = plus tard. |
 | 3 — Monétisation | ✅ **code vérifié** | Freemium + paywall, RevenueCat (**simulé** sans clé), parrainage (**côté filleul**), AdMob (**ID réels Android**). Restent : microtransactions au paywall ; récompense parrain (backend) ; comptes/produits (consoles). |
-| 4 — Contenu 8 métiers | 🔄 **partiel** | 2 métiers avec contenu (front-end 54 fichiers, backend 16). **6 métiers restants = JSON à fournir** (Data Analyst, Cybersécurité, Mobile, Designer, DevOps, Chef de projet). ⚠️ **écart de slug backend** à vérifier (`developpeur-backend` catalogue vs `developpeur-back-end` seed). |
+| 4 — Contenu 8 métiers | 🔄 **partiel** | **4 métiers avec contenu** (2026-07-07) : front-end, back-end (3 niveaux), **Mobile** (nouveau), **DevOps/Cloud** (nouveau). Seed régénéré : 153 modules, 2300 questions. ⚠️ **seed à ré-appliquer en base** (`docs/manual-tasks.md`). **4 métiers restants = JSON à fournir** (Data Analyst, Cybersécurité, Designer, Chef de projet). Slugs alignés app↔base (`devops-cloud`, `developpeur-mobile`, `developpeur-backend`). |
 | 5 — Social & communauté | 🔄 **partiel** | Partage social fait. Profils publics / amis / forum = **backend multi-utilisateurs à faire**. |
 | 6 — Hors-ligne & optimisation | ✅ **vérifié** | Packs hors-ligne (RPC 0009 testée). **Taille < 60 Mo atteinte** : APK split-per-ABI 28-31 Mo (audit 2026-07-04). Reste : test hors-ligne réel sur appareil (§4). |
 | 7 — Publication (stores) | ⬜ **à faire** | Voir `docs/manual-tasks.md` (checklist prod) + `docs/test-plan.md` (tests avant mise en ligne). |
@@ -99,7 +133,7 @@
 | ID | Incrément | Exigence liée | Priorité | État |
 |----|-----------|---------------|----------|------|
 | Inc-23 | Partage social (carte brandée + partage natif) | 5.1 | P1 | ✅ fait |
-| Inc-24 | Profils publics opt-in | 5.2 | P2 | ⬜ à faire (backend multi-utilisateurs) |
+| Inc-24 | Profils publics opt-in | 5.2 | P2 | ✅ **code fait** (2026-07-08) — opt-in + visibilité granulaire (parcours/badges/rang/stats), RPC `get_public_profile`, partage + consultation par code. ⚠️ **migration 0011 à appliquer** en base. |
 | Inc-25 | Amis (ajout, progression, défis, classement) | 5.3 | P2 | ⬜ à faire (backend multi-utilisateurs) |
 | Inc-26 | Forum communautaire + modération | 5.4 | P3 | ⬜ à faire (backend ; « toute fin de Phase 5 ») |
 
@@ -331,6 +365,23 @@
 - 2026-07-03 (j) — Correctifs écran « Plus de vies » (demande user) : pub récompensée ne quitte plus le quiz (refill → la question réapparaît via le watch des cœurs), « Continuer » remplacé par **« Passer en illimité »** (paywall) + « Quitter » discret, mascotte sad → variante `sad1.svg` (le fichier sad.svg contenait 2 robots). Rappel : recharge basée horodatage persistant (marche app fermée). 67 tests verts.
 - 2026-07-03 (i) — Flux d'entrée (demande user) : « J'ai déjà un compte » retiré de l'atterrissage (CTA seul) et déplacé sur la **dernière page d'onboarding** (sous « Commencer mon parcours ») → enregistre l'onboarding puis `/sign-in`. En prod, l'accès complet exige la connexion après l'onboarding (garde déjà en place). 67 tests verts.
 - 2026-07-03 (h) — Correctif navigation retour (app se fermait) : landing→onboarding et landing→connexion passent de `go()` à `push()` (historique conservé), flèche retour de l'onboarding active à l'étape 1 (pop vers landing), `PopScope` sur la coquille d'onglets (retour depuis un onglet ≠ Accueil → bascule Accueil au lieu de fermer). 67 tests verts.
+- 2026-07-08 (b) — **Correctif définitif persistance & isolation comptes (ADR-011)** : cause racine
+  = stockage local faisant autorité, partagé entre comptes, restauré par l'auto-backup Android, +
+  code de parrainage généré localement. Fix : (1) cache local **lié à `local.ownerUserId`** →
+  purge au changement de compte dans `SessionSyncService` (base = source de vérité) ; (2) **backup
+  Android désactivé** (`allowBackup=false` + `data_extraction_rules`/`backup_rules`) ; (3) code de
+  parrainage **déterministe par compte** (`accountReferralCode(userId)`). Build **1.0.1+4**. 104
+  tests verts, analyze 0 issue. ⚠️ Requiert migration 0011 + redéploiement (l'ancien build n'a pas
+  ces correctifs).
+- 2026-07-08 — **Phase 5 — Inc-24 Profils publics opt-in (5.2)** : migration **0011** (colonnes
+  `is_public`/`public_show_*`/`public_code` sur `users`, RPC `get_public_profile` SECURITY DEFINER
+  avec gating par section côté serveur, RLS `users` inchangée — ADR-010). App : `PublicProfile`
+  (domaine pur), `ProfileRepository` étendu (`updateVisibility`/`fetchPublicProfile`, +champs dans
+  `RemoteProfile`), `VisibilityController` (opt-in + 4 sous-toggles, miroir local, hydraté à la
+  connexion via `SessionSyncService`), `PublicProfileScreen` (route `/u/:code`, réutilise
+  `rankForXp`/`evaluateBadges`/`StatPill`), section « Profil public » aux Paramètres (partage code
+  + « ouvrir un profil »). i18n fr/en. 103 tests verts, analyze 0 issue. ⚠️ Migration 0011 à
+  appliquer en base ; accès par code (recherche/amis = Inc-25).
 - 2026-07-03 (g) — **Écran d'atterrissage** (demande user : 1re impression accrocheuse avant l'onboarding) : plein écran vert de marque, mascotte celebrate 220 flottante, « ScoolFree » + punchline, symboles de code animés en dérive, CTA blanc 3D « C'est parti ! », lien « J'ai déjà un compte » (auth autorisée pré-onboarding dans la garde). Route `/landing`, flux landing→onboarding→auth→app. Smoke test màj. 67 tests verts.
 - 2026-07-03 (f) — Correctif bande du bas (quiz) : `SystemUiOverlayStyle.light` des en-têtes forçait la nav système en noir (persistant sur les autres écrans) → styles explicites (statut clair + nav transparente) dans GradientHeader/glossaire, et `systemNavigationBarContrastEnforced: false` partout (supprime le voile Android sur la zone de gestes). 67 tests verts.
 - 2026-07-03 (e) — Correctifs (user bloqué) : **fin d'onboarding naviguait vers `/` supprimée** → `/home` + redirect de sécurité `/`→`/home` dans le routeur (« Page Not Found » résolu) ; **carte crème retirée** d'`AppIllustration` (illustrations unDraw à même le fond). 67 tests verts.

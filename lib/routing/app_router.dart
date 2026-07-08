@@ -28,6 +28,7 @@ import '../features/referral/presentation/referral_screen.dart';
 import '../features/review/application/spaced_repetition_controller.dart';
 import '../features/settings/presentation/legal_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
+import '../features/social/presentation/public_profile_screen.dart';
 import '../features/splash/presentation/splash_screen.dart';
 import 'scaffold_with_nav.dart';
 
@@ -181,6 +182,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/settings',
         name: 'settings',
         builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: '/u/:code',
+        name: 'publicProfile',
+        builder: (context, state) =>
+            PublicProfileScreen(code: state.pathParameters['code']!),
       ),
       GoRoute(
         path: '/legal/:kind',

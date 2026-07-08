@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "avance",
+  "module": "Scalabilité — Load balancing et architecture horizontale",
+  "lesson": {
+    "title": "Répartir la charge sur plusieurs instances",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "La mise à l'échelle verticale consiste à augmenter les ressources (CPU, RAM) d'une seule machine existante, alors que la mise à l'échelle horizontale consiste à ajouter davantage d'instances exécutant la même application, en répartissant la charge entre elles via un répartiteur de charge (load balancer)."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un répartiteur de charge distribue les requêtes selon différentes stratégies (round robin, least connections...) et effectue régulièrement des vérifications de santé (health checks) pour cesser d'envoyer du trafic à une instance qui ne répond plus correctement."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Une application 'stateless' (sans état stocké localement en mémoire) se prête beaucoup mieux à la mise à l'échelle horizontale : n'importe quelle instance peut traiter n'importe quelle requête, sans dépendre d'informations stockées uniquement en mémoire sur une instance précise, comme les sessions utilisateur, qu'il vaut mieux externaliser vers un magasin partagé comme Redis."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Faire évoluer les serveurs applicatifs ne suffit pas toujours : la base de données doit souvent être adaptée elle aussi, via des répliques de lecture (read replicas) pour répartir les requêtes SELECT, ou via le sharding pour répartir les données elles-mêmes entre plusieurs bases distinctes."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "La mise à l'échelle verticale, c'est embaucher un employé plus rapide et plus endurant ; la mise à l'échelle horizontale, c'est embaucher plusieurs employés supplémentaires et répartir le travail entre eux via un responsable d'équipe qui joue le rôle du répartiteur de charge."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "scalabilite-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce que la mise à l'échelle horizontale (horizontal scaling) d'une application back-end ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Ajouter davantage d'instances (serveurs) exécutant la même application, en répartissant la charge entre elles, plutôt que d'augmenter les ressources (CPU, RAM) d'une seule machine.", "is_correct": true },
+        { "id": "b", "text": "Augmenter uniquement la quantité de RAM et de CPU d'un unique serveur existant, sans en ajouter d'autres.", "is_correct": false },
+        { "id": "c", "text": "Réduire le nombre de serveurs actifs afin de diminuer les coûts d'infrastructure.", "is_correct": false },
+        { "id": "d", "text": "Déplacer l'application vers un unique serveur plus proche géographiquement des utilisateurs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La mise à l'échelle horizontale consiste à ajouter davantage d'instances de serveurs exécutant la même application, la charge étant ensuite répartie entre elles (généralement via un répartiteur de charge). Elle s'oppose à la mise à l'échelle verticale, qui consiste à renforcer les ressources d'une seule et unique machine (plus de CPU, plus de RAM) sans en ajouter d'autres.",
+      "wrong_answer_explanations": {
+        "b": "Cela décrit la mise à l'échelle verticale, pas horizontale : on renforce une seule machine plutôt que d'en ajouter d'autres.",
+        "c": "Réduire le nombre de serveurs actifs correspond à une réduction de capacité (scale down), pas à une mise à l'échelle horizontale qui vise au contraire à augmenter la capacité disponible.",
+        "d": "Déplacer géographiquement un serveur unique ne change ni son nombre ni ses ressources ; ce n'est ni une mise à l'échelle horizontale ni verticale."
+      },
+      "memory_tip": "Horizontal = plus de machines ; vertical = une machine plus costaude.",
+      "concept_tested": "difference_scaling_horizontal_vertical"
+    },
+    {
+      "id_temp": "scalabilite-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un répartiteur de charge (load balancer) doit effectuer des vérifications de santé (health checks) périodiques sur chaque instance, afin de cesser de lui envoyer du trafic si elle ne répond plus correctement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un répartiteur de charge interroge régulièrement chaque instance (par exemple via une requête HTTP sur un endpoint dédié comme /health) pour vérifier qu'elle répond correctement. Si une instance ne répond plus ou répond avec une erreur de façon répétée, le répartiteur cesse de lui envoyer de nouvelles requêtes, évitant d'envoyer du trafic vers une instance défaillante.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : les health checks sont une pratique standard des répartiteurs de charge, indispensable pour détecter et exclure automatiquement les instances défaillantes du trafic."
+      },
+      "memory_tip": "Pas de health check, pas de détection automatique d'une instance en panne : le répartiteur continuerait à lui envoyer du trafic.",
+      "concept_tested": "health_checks_load_balancer"
+    },
+    {
+      "id_temp": "scalabilite-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la commande PM2 permettant de lancer une application Node.js en mode cluster, en utilisant automatiquement autant d'instances que de cœurs CPU disponibles sur la machine.",
+      "code_snippet": "pm2 start app.js -i ___",
+      "choices": [
+        { "id": "a", "text": "false", "is_correct": false },
+        { "id": "b", "text": "max", "is_correct": true },
+        { "id": "c", "text": "single", "is_correct": false },
+        { "id": "d", "text": "one", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'option '-i max' demande à PM2 de démarrer l'application en mode cluster, en lançant automatiquement autant de processus workers que de cœurs CPU disponibles sur la machine. Cela permet de tirer parti de plusieurs cœurs sur une même machine, une première étape de mise à l'échelle avant même de répartir la charge entre plusieurs machines distinctes.",
+      "wrong_answer_explanations": {
+        "a": "'false' n'est pas une valeur reconnue pour l'option -i de PM2 dans ce contexte ; elle ne déclenche pas le mode cluster automatique.",
+        "c": "'single' n'est pas une valeur reconnue par PM2 pour cette option ; ce n'est pas ainsi que l'on désigne une instance unique.",
+        "d": "'one' n'est pas non plus une valeur reconnue par PM2 pour l'option -i ; PM2 attend un nombre précis ou le mot-clé 'max'."
+      },
+      "memory_tip": "pm2 start app.js -i max exploite tous les cœurs CPU disponibles en mode cluster.",
+      "concept_tested": "pm2_cluster_mode_multicoeurs"
+    },
+    {
+      "id_temp": "scalabilite-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce code dans la console, dans l'ordre, pour ces quatre appels successifs ?",
+      "code_snippet": "const serveurs = ['A', 'B', 'C'];\nlet index = 0;\n\nfunction prochainServeur() {\n  const serveur = serveurs[index % serveurs.length];\n  index++;\n  return serveur;\n}\n\nconsole.log(prochainServeur());\nconsole.log(prochainServeur());\nconsole.log(prochainServeur());\nconsole.log(prochainServeur());",
+      "choices": [
+        { "id": "a", "text": "A, A, A, A", "is_correct": false },
+        { "id": "b", "text": "A, B, C, A, B, C (une boucle infinie qui ne s'arrête jamais)", "is_correct": false },
+        { "id": "c", "text": "A, B, C, A", "is_correct": true },
+        { "id": "d", "text": "A, B, C, undefined", "is_correct": false }
+      ],
+      "correct_answer_explanation": "index commence à 0 et s'incrémente à chaque appel : index % serveurs.length donne successivement 0, 1, 2, puis 0 à nouveau (3 % 3 = 0), sélectionnant respectivement 'A', 'B', 'C', puis 'A'. C'est le principe même de l'algorithme round robin : une distribution cyclique et équitable entre les serveurs disponibles.",
+      "wrong_answer_explanations": {
+        "a": "index est bien incrémenté à chaque appel (index++), donc le serveur retourné change effectivement à chaque appel, contrairement à ce que suggère ce choix.",
+        "b": "Le code n'affiche que quatre résultats correspondant aux quatre appels console.log ; il n'y a aucune boucle qui répéterait indéfiniment ces appels.",
+        "d": "L'opérateur modulo (%) garantit que l'index utilisé reste toujours compris entre 0 et serveurs.length - 1, donc l'accès au tableau ne peut jamais renvoyer undefined ici."
+      },
+      "memory_tip": "index % longueur fait boucler l'index sur les indices valides du tableau : c'est le mécanisme du round robin.",
+      "concept_tested": "algorithme_round_robin"
+    },
+    {
+      "id_temp": "scalabilite-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque stratégie ou mécanisme de répartition de charge à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Round robin", "right": "Distribue les requêtes successivement à chaque serveur du groupe, dans un ordre cyclique" },
+        { "left": "Least connections", "right": "Envoie chaque nouvelle requête au serveur ayant actuellement le moins de connexions actives" },
+        { "left": "Sticky session (session affinity)", "right": "Redirige systématiquement un même client vers la même instance de serveur" },
+        { "left": "Health check", "right": "Vérifie périodiquement qu'une instance répond correctement avant de continuer à lui envoyer du trafic" }
+      ],
+      "correct_answer_explanation": "Ces mécanismes couvrent des enjeux distincts de la répartition de charge : round robin et least connections déterminent comment distribuer les nouvelles requêtes, sticky session détermine si un même client doit toujours atteindre la même instance, et health check détermine si une instance est encore apte à recevoir du trafic.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Round robin et least connections choisissent QUI reçoit la requête ; sticky session et health check déterminent des contraintes autour de ce choix.",
+      "concept_tested": "strategies_repartition_charge"
+    },
+    {
+      "id_temp": "scalabilite-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une application back-end conçue pour être 'stateless' (sans état stocké localement en mémoire du serveur) est-elle généralement plus facile à faire évoluer horizontalement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une application stateless n'a techniquement besoin d'aucune base de données.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une application stateless ne peut recevoir qu'une seule requête à la fois.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une application stateless s'exécute obligatoirement plus rapidement qu'une application avec état.", "is_correct": false },
+        { "id": "d", "text": "Parce que n'importe quelle instance peut traiter n'importe quelle requête sans dépendre d'un état stocké localement en mémoire ; le répartiteur de charge peut donc distribuer librement les requêtes vers n'importe quelle instance disponible, sans avoir à rediriger systématiquement un même client vers le même serveur.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une application stateless ne conserve aucune information propre à un client (comme sa session) uniquement en mémoire locale d'une instance précise ; ces informations, si nécessaires, sont externalisées vers un magasin partagé (base de données, Redis...). N'importe quelle instance peut donc traiter n'importe quelle requête d'un client donné, permettant au répartiteur de charge de distribuer librement le trafic, sans devoir garantir qu'un même client atteigne toujours la même instance.",
+      "wrong_answer_explanations": {
+        "b": "Le fait d'être stateless ne limite en rien le nombre de requêtes qu'une instance peut traiter simultanément ; cela concerne uniquement l'absence de stockage d'état local propre à un client.",
+        "c": "Rien ne garantit qu'une application stateless soit intrinsèquement plus rapide ; le gain concerne la facilité de répartition de charge, pas la performance brute de traitement.",
+        "a": "Une application stateless peut tout à fait utiliser une base de données ; elle évite simplement de stocker l'état propre à un client uniquement en mémoire locale d'une instance, la base de données restant un magasin partagé légitime."
+      },
+      "memory_tip": "Stateless = aucune instance n'est 'spéciale' pour un client donné ; n'importe laquelle peut répondre.",
+      "concept_tested": "stateless_facilite_scaling_horizontal"
+    },
+    {
+      "id_temp": "scalabilite-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette application fonctionne parfaitement avec une seule instance, mais échoue de façon intermittente une fois déployée derrière un répartiteur de charge avec plusieurs instances. Quelle est la cause du problème ?",
+      "code_snippet": "1: const sessions = {};\n2: \n3: app.post('/login', (req, res) => {\n4:   const token = genererToken();\n5:   sessions[token] = { userId: req.body.userId };\n6:   res.json({ token });\n7: });\n8: \n9: app.get('/profil', (req, res) => {\n10:   const session = sessions[req.headers.authorization];\n11:   res.json(session);\n12: });",
+      "choices": [
+        { "id": "a", "text": "Lignes 1, 5 et 10 : les sessions sont stockées dans un objet JavaScript en mémoire locale à chaque instance ; si une requête /login est traitée par une instance puis la requête /profil suivante par une autre instance (n'ayant pas ce token en mémoire), la session sera introuvable.", "is_correct": true },
+        { "id": "b", "text": "Ligne 4 : genererToken() ne peut techniquement produire qu'un seul token unique par serveur, jamais plusieurs.", "is_correct": false },
+        { "id": "c", "text": "Ligne 6 : res.json() ne peut techniquement pas être utilisé pour renvoyer un token généré dynamiquement.", "is_correct": false },
+        { "id": "d", "text": "Ligne 11 : res.json(session) ne peut techniquement jamais renvoyer un objet contenant un champ userId.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'objet 'sessions' est stocké en mémoire locale de chaque instance de l'application. Si le répartiteur de charge envoie la requête /login à l'instance 1 (qui enregistre la session en mémoire) puis la requête /profil suivante à l'instance 2 (qui n'a jamais eu connaissance de ce token), la session sera introuvable côté instance 2, provoquant un échec intermittent selon l'instance qui traite chaque requête. La solution consiste à externaliser le stockage des sessions vers un magasin partagé comme Redis, accessible par toutes les instances.",
+      "wrong_answer_explanations": {
+        "b": "genererToken() peut parfaitement produire de nombreux tokens différents sur un même serveur ; rien ne limite ainsi son usage à un seul token par serveur.",
+        "c": "res.json() est une méthode standard d'Express permettant de renvoyer n'importe quel objet sérialisable en JSON, y compris un token généré dynamiquement.",
+        "d": "res.json(session) peut renvoyer n'importe quel objet JavaScript, y compris un objet contenant un champ userId ; ce n'est pas une limitation technique."
+      },
+      "memory_tip": "Un objet en mémoire locale n'est jamais partagé entre plusieurs instances : externalise les sessions vers un magasin commun comme Redis.",
+      "concept_tested": "sessions_en_memoire_incompatibles_multi_instances"
+    },
+    {
+      "id_temp": "scalabilite-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets dans l'ordre les étapes d'un arrêt propre ('graceful shutdown') d'une instance de serveur retirée d'un groupe derrière un répartiteur de charge.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'instance ferme proprement ses connexions aux bases de données et autres ressources" },
+        { "id": "b", "text": "Le répartiteur de charge cesse d'envoyer de nouvelles requêtes à cette instance (elle est retirée du pool actif)" },
+        { "id": "c", "text": "Le processus de l'instance se termine" },
+        { "id": "d", "text": "L'instance termine de traiter les requêtes déjà en cours" }
+      ],
+      "correct_order": ["b", "d", "a", "c"],
+      "correct_answer_explanation": "Un arrêt propre commence par le retrait de l'instance du pool actif du répartiteur de charge, afin qu'aucune nouvelle requête ne lui soit plus envoyée. L'instance termine ensuite de traiter les requêtes déjà en cours (drainage), ferme proprement ses connexions aux ressources externes (base de données, cache...), puis son processus peut enfin se terminer sans interrompre brutalement une requête en cours de traitement.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Retrait du pool → drainage des requêtes en cours → fermeture des connexions → arrêt du processus.",
+      "concept_tested": "graceful_shutdown_ordre_etapes"
+    },
+    {
+      "id_temp": "scalabilite-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Ajouter un CDN (Content Delivery Network) devant une application back-end permet de réduire la charge sur les serveurs d'origine uniquement pour les requêtes API dynamiques, mais n'a aucun effet sur les fichiers statiques.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux, et même l'inverse de la réalité : un CDN sert avant tout à distribuer efficacement des fichiers statiques (images, CSS, JavaScript, vidéos...) depuis des serveurs répartis géographiquement, proches des utilisateurs, réduisant ainsi considérablement la charge sur les serveurs d'origine pour ce type de contenu. Certains CDN peuvent aussi mettre en cache certaines réponses d'API sous conditions, mais leur bénéfice principal et le plus systématique concerne bien les fichiers statiques.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : le bénéfice principal d'un CDN concerne justement les fichiers statiques, pas exclusivement les requêtes API dynamiques."
+      },
+      "memory_tip": "Un CDN sert avant tout à décharger le serveur d'origine des fichiers statiques, en les servant depuis des points de présence proches des utilisateurs.",
+      "concept_tested": "cdn_reduction_charge_fichiers_statiques"
+    },
+    {
+      "id_temp": "scalabilite-010",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Une application reçoit énormément de requêtes de lecture. Complète la description de la stratégie de base de données permettant de répartir ces lectures sans compromettre la cohérence des écritures.",
+      "code_snippet": "Les requêtes SELECT sont réparties entre plusieurs bases de données ___ synchronisées à partir d'une base primaire, qui reste la seule à recevoir les écritures (INSERT, UPDATE, DELETE).",
+      "choices": [
+        { "id": "a", "text": "shardées", "is_correct": false },
+        { "id": "b", "text": "répliques (read replicas)", "is_correct": true },
+        { "id": "c", "text": "temporaires", "is_correct": false },
+        { "id": "d", "text": "chiffrées", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Des répliques de lecture (read replicas) sont des copies synchronisées en continu depuis une base de données primaire. Les lectures peuvent être réparties entre ces répliques pour soulager la charge, tandis que la base primaire reste la seule à recevoir les écritures, garantissant une source unique de vérité pour la cohérence des données modifiées.",
+      "wrong_answer_explanations": {
+        "a": "Le sharding répartit les données elles-mêmes entre plusieurs bases distinctes selon une clé de partitionnement ; ce n'est pas la même stratégie qu'une réplication en lecture depuis une base primaire commune.",
+        "c": "Rien n'indique que ces bases de données seraient temporaires ; les répliques de lecture sont des instances persistantes, maintenues en synchronisation continue.",
+        "d": "Le chiffrement des données est un enjeu de sécurité indépendant ; il ne définit pas une stratégie de répartition de la charge de lecture."
+      },
+      "memory_tip": "Répliques de lecture = copies synchronisées pour les SELECT ; la base primaire reste seule responsable des écritures.",
+      "concept_tested": "read_replicas_repartition_lectures"
+    },
+    {
+      "id_temp": "scalabilite-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Une application back-end reçoit énormément de requêtes de lecture (SELECT) mais relativement peu d'écritures. Quelle stratégie permet de répartir la charge de lecture sur plusieurs bases de données sans risquer d'incohérence entre les écritures ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Dupliquer entièrement la base de données sur chaque instance de serveur applicatif, chacune gérant indépendamment ses propres écritures.", "is_correct": false },
+        { "id": "b", "text": "Désactiver complètement les transactions afin d'accélérer les lectures.", "is_correct": false },
+        { "id": "c", "text": "Mettre en place une ou plusieurs répliques de lecture (read replicas) synchronisées depuis une base primaire, qui reste la seule à recevoir les écritures ; les lectures sont alors réparties entre les répliques, tandis que la cohérence des écritures reste centralisée sur la base primaire.", "is_correct": true },
+        { "id": "d", "text": "Stocker désormais toutes les données uniquement en mémoire cache, sans aucune base de données persistante.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les répliques de lecture permettent de répartir la charge des requêtes SELECT sur plusieurs bases synchronisées, tout en conservant une base primaire unique responsable des écritures. Cela évite le risque d'incohérence que provoquerait la présence de plusieurs bases indépendantes acceptant chacune des écritures concurrentes sans coordination.",
+      "wrong_answer_explanations": {
+        "a": "Si chaque instance gérait indépendamment ses propres écritures sur sa propre copie, les données divergeraient rapidement entre les instances, créant des incohérences graves plutôt que de résoudre le problème de charge.",
+        "b": "Désactiver les transactions n'a aucun rapport avec la répartition de la charge de lecture entre plusieurs bases ; cela affaiblirait au contraire les garanties de cohérence sur les écritures.",
+        "d": "Un cache en mémoire peut compléter une base de données persistante, mais ne peut généralement pas la remplacer entièrement sans risquer une perte de données en cas de redémarrage ou de panne."
+      },
+      "memory_tip": "Répliques de lecture = plusieurs copies pour les SELECT, une seule base primaire pour les écritures.",
+      "concept_tested": "read_replicas_coherence_ecritures"
+    },
+    {
+      "id_temp": "scalabilite-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un client envoie exactement 400 requêtes, réparties équitablement par un répartiteur de charge round robin entre 4 instances (100 requêtes par instance). Sachant que la limite voulue est de 100 requêtes au total pour ce client, combien de requêtes seront réellement bloquées par verifierLimite() ?",
+      "code_snippet": "const limites = {};\n\nfunction verifierLimite(ip) {\n  limites[ip] = (limites[ip] || 0) + 1;\n  return limites[ip] <= 100;\n}\n\n// Cette application tourne sur 4 instances derrière un répartiteur de charge round robin,\n// chaque instance exécutant sa propre copie de ce code en mémoire locale.",
+      "choices": [
+        { "id": "a", "text": "300 requêtes seront bloquées, comme attendu, car la limite s'applique correctement au total des 400 requêtes.", "is_correct": false },
+        { "id": "b", "text": "Toutes les 400 requêtes seront bloquées dès la première, car limites[ip] est initialisé à 0.", "is_correct": false },
+        { "id": "c", "text": "Exactement 0 requête ne sera jamais bloquée, quel que soit le nombre total de requêtes envoyées.", "is_correct": false },
+        { "id": "d", "text": "Aucune requête ne sera bloquée dans ce scénario précis, car chaque instance maintient son propre objet 'limites' en mémoire locale ; avec 100 requêtes reçues par instance, chacune reste sous son propre seuil local de 100, alors que la limite voulue était globale (100 au total, tous serveurs confondus).", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Chaque instance exécute sa propre copie de l'objet 'limites' en mémoire locale, sans aucun partage entre elles. Avec 100 requêtes par instance, chaque compteur local atteint exactement 100, ce qui reste inférieur ou égal à la limite de 100 (donc jamais bloqué). La limite voulue de '100 requêtes au total pour ce client' n'est donc pas réellement respectée : ce client peut effectuer jusqu'à 400 requêtes (100 par instance) sans jamais être bloqué, ce qui illustre pourquoi un rate limiting global nécessite un compteur partagé (par exemple via Redis), pas un simple objet en mémoire locale à chaque instance.",
+      "wrong_answer_explanations": {
+        "a": "Le compteur 'limites' n'étant pas partagé entre les instances, la limite ne s'applique en réalité qu'individuellement par instance, pas globalement sur les 400 requêtes.",
+        "b": "limites[ip] est initialisé à 0 puis incrémenté avant chaque comparaison ; la première requête donne donc 1 <= 100, ce qui est vrai, elle n'est donc pas bloquée.",
+        "c": "Si une seule instance recevait plus de 100 requêtes, son propre compteur local dépasserait bien 100 et bloquerait les requêtes suivantes sur cette instance précise ; ce n'est donc pas 'jamais' bloqué en toutes circonstances."
+      },
+      "memory_tip": "Un rate limiter en mémoire locale ne limite que par instance, pas globalement : il faut un compteur partagé (Redis) pour une vraie limite globale.",
+      "concept_tested": "rate_limiting_memoire_locale_multi_instances"
+    },
+    {
+      "id_temp": "scalabilite-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette configuration, déployée telle quelle sur chacune des 30 instances de l'application, va provoquer un problème une fois toutes les instances démarrées. Quelle est la cause ?",
+      "code_snippet": "1: const pool = new Pool({\n2:   host: 'db.exemple.com',\n3:   max: 50,\n4: });\n5: \n6: // Cette configuration est utilisée telle quelle sur chacune des 30 instances\n7: // de l'application, derrière un répartiteur de charge.\n8: // La base de données accepte au maximum 100 connexions simultanées.",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : chaque instance ouvre son propre pool avec jusqu'à 50 connexions simultanées ; avec 30 instances, le nombre total de connexions potentielles (jusqu'à 1500) dépasse largement la limite de 100 connexions acceptées par la base de données, provoquant des erreurs de connexion refusée.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1 : new Pool() ne peut techniquement être instancié qu'une seule fois, tous serveurs confondus.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : host ne peut techniquement pas être défini avec une chaîne de caractères représentant un nom de domaine.", "is_correct": false },
+        { "id": "d", "text": "Ligne 8 : une base de données ne peut techniquement jamais accepter plus de 100 connexions, quelle que soit sa configuration.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque instance de l'application crée son propre pool de connexions pouvant aller jusqu'à 50 connexions simultanées. Avec 30 instances utilisant cette même configuration, le nombre total de connexions potentielles vers la base de données peut atteindre 1500, très au-delà de la limite de 100 connexions que la base de données accepte. Il faut donc dimensionner 'max' en fonction du nombre d'instances prévues (par exemple 100 / 30 ≈ 3 par instance), ou utiliser un pooler de connexions externe (comme PgBouncer) mutualisant les connexions entre toutes les instances.",
+      "wrong_answer_explanations": {
+        "b": "new Pool() peut parfaitement être instancié indépendamment sur chaque instance de l'application ; ce n'est pas une limitation technique en soi.",
+        "c": "Un nom d'hôte sous forme de chaîne de caractères est la manière standard et correcte de configurer la connexion à une base de données distante.",
+        "d": "La limite de 100 connexions est ici une caractéristique de configuration propre à cette base de données précise, pas une limite technique universelle applicable à toute base de données."
+      },
+      "memory_tip": "La taille du pool de connexions par instance doit tenir compte du nombre total d'instances, sous peine de dépasser la limite de connexions de la base de données.",
+      "concept_tested": "epuisement_connexions_pool_multi_instances"
+    },
+    {
+      "id_temp": "scalabilite-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept de mise à l'échelle à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Mise à l'échelle verticale", "right": "Augmenter les ressources (CPU, RAM) d'une seule machine existante" },
+        { "left": "Mise à l'échelle horizontale", "right": "Ajouter davantage d'instances de serveurs pour répartir la charge entre elles" },
+        { "left": "Autoscaling", "right": "Ajuste automatiquement le nombre d'instances actives en fonction de la charge mesurée en temps réel" },
+        { "left": "CDN (Content Delivery Network)", "right": "Distribue les fichiers statiques depuis des serveurs proches géographiquement des utilisateurs, réduisant la charge sur l'origine" }
+      ],
+      "correct_answer_explanation": "Ces quatre concepts s'articulent souvent ensemble en production : la mise à l'échelle horizontale ou verticale détermine comment augmenter la capacité, l'autoscaling automatise cet ajustement selon la charge réelle, et un CDN réduit en amont la charge à absorber en déchargeant les serveurs d'origine des fichiers statiques.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Vertical = renforcer une machine ; horizontal = en ajouter d'autres ; autoscaling = automatiser cet ajustement ; CDN = alléger la charge en amont.",
+      "concept_tested": "concepts_cles_scalabilite"
+    },
+    {
+      "id_temp": "scalabilite-015",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi préfère-t-on souvent stocker les sessions utilisateur dans un magasin partagé (comme Redis), plutôt que de recourir à des 'sticky sessions' (redirection systématique d'un client vers la même instance) pour gérer la mise à l'échelle horizontale ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que Redis est techniquement le seul système capable de stocker une chaîne de caractères.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un magasin de sessions partagé permet à n'importe quelle instance de traiter n'importe quelle requête d'un client, offrant une répartition de charge réellement équilibrée et une meilleure tolérance à la panne d'une instance donnée, alors que les sticky sessions concentrent la charge d'un même client sur une seule instance et posent problème si cette instance tombe en panne.", "is_correct": true },
+        { "id": "c", "text": "Parce que les sticky sessions sont techniquement incompatibles avec le protocole HTTP.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un magasin de sessions partagé élimine complètement le besoin d'authentifier les utilisateurs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec un magasin de sessions partagé, la session d'un client est accessible depuis n'importe quelle instance, ce qui permet au répartiteur de charge de distribuer librement le trafic sans jamais avoir besoin de renvoyer un client vers une instance précise. Les sticky sessions, à l'inverse, concentrent artificiellement la charge d'un client donné sur une seule instance tout au long de sa session, et posent un problème direct si cette instance précise tombe en panne : sa session serait alors perdue ou nécessiterait un mécanisme de bascule supplémentaire.",
+      "wrong_answer_explanations": {
+        "a": "De nombreux systèmes (bases de données, fichiers, mémoire locale) peuvent stocker une chaîne de caractères ; ce n'est pas une exclusivité de Redis, et ce n'est pas la vraie raison de cette préférence architecturale.",
+        "c": "Les sticky sessions reposent généralement sur des mécanismes compatibles avec HTTP (comme un cookie identifiant l'instance) ; elles ne sont pas incompatibles avec ce protocole, seulement moins flexibles pour la répartition de charge.",
+        "d": "Le choix du mécanisme de stockage de session ne supprime en rien le besoin d'authentifier les utilisateurs ; authentification et stockage de session sont deux préoccupations distinctes."
+      },
+      "memory_tip": "Session partagée = n'importe quelle instance peut répondre ; sticky session = un client reste 'collé' à une instance, fragile en cas de panne.",
+      "concept_tested": "session_partagee_vs_sticky_session"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Load balancer (répartiteur de charge)",
+      "short_definition": "Composant qui distribue les requêtes entrantes entre plusieurs instances de serveur.",
+      "concrete_example": "Un load balancer round robin envoie la 1ère requête au serveur A, la 2e au serveur B, la 3e au serveur C, puis recommence."
+    },
+    {
+      "term": "Scaling horizontal",
+      "short_definition": "Ajout de nouvelles instances de serveur pour répartir la charge, plutôt que renforcer une seule machine.",
+      "concrete_example": "Passer de 2 à 6 instances Node.js identiques derrière un répartiteur de charge."
+    },
+    {
+      "term": "Sticky session",
+      "short_definition": "Mécanisme redirigeant systématiquement un même client vers la même instance de serveur.",
+      "concrete_example": "Un cookie contenant l'identifiant du serveur assigné permet au répartiteur de toujours router ce client vers la même instance."
+    },
+    {
+      "term": "Autoscaling",
+      "short_definition": "Ajustement automatique du nombre d'instances actives en fonction de la charge mesurée en temps réel.",
+      "concrete_example": "Le nombre d'instances passe automatiquement de 3 à 8 lors d'un pic de trafic, puis redescend ensuite."
+    }
+  ]
+}

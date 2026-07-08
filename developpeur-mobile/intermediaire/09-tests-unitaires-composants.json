@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "intermediaire",
+  "module": "Tests unitaires et de composants",
+  "lesson": {
+    "title": "Tester le comportement visible avec Jest et React Native Testing Library",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Jest est un framework de test fournissant une structure (describe, it ou test) et des fonctions d'assertion comme expect(...).toBe(...), permettant de vérifier qu'un morceau de code se comporte comme attendu."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "React Native Testing Library encourage à interroger le rendu d'un composant comme un utilisateur le percevrait (texte visible, élément interactif), plutôt qu'en accédant directement à l'état interne ou à des détails d'implémentation du composant."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "fireEvent simule une interaction utilisateur, comme un appui via fireEvent.press. getByText est une requête synchrone, vérifiant immédiatement le rendu actuel, tandis que findByText attend qu'un élément apparaisse, adaptée à une mise à jour asynchrone de l'interface."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Mocker (remplacer par une version simulée) un module comme fetch ou AsyncStorage isole le composant testé des véritables appels réseau ou du véritable stockage de l'appareil, rendant les tests plus rapides et plus prévisibles."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Tester un composant via son texte visible ressemble à vérifier qu'un plat a le bon goût, plutôt que d'inspecter la recette interne du cuisinier : tant que le résultat perçu reste correct, peu importe si la recette a changé en coulisses."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "test-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce que Jest, dans le contexte du développement React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un framework de test fournissant une structure (describe, it ou test) pour organiser des tests, ainsi que des fonctions d'assertion (comme expect(...).toBe(...)) permettant de vérifier qu'un morceau de code se comporte comme attendu.", "is_correct": true },
+        { "id": "b", "text": "Un composant visuel affichant automatiquement un rapport de bugs à l'utilisateur final de l'application, sans intervention du développeur.", "is_correct": false },
+        { "id": "c", "text": "Un service distant chargé de publier automatiquement l'application sur les stores officiels une fois les tests écrits.", "is_correct": false },
+        { "id": "d", "text": "Un remplacement direct de React Navigation, permettant de tester la navigation sans jamais avoir besoin d'écrire le moindre test.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Jest est un framework de test fournissant une structure (describe, it ou test) pour organiser des tests, ainsi que des fonctions d'assertion comme expect(...).toBe(...), permettant de vérifier qu'un morceau de code se comporte comme attendu.",
+      "wrong_answer_explanations": {
+        "b": "Jest ne s'affiche jamais dans l'interface de l'application destinée à l'utilisateur final ; c'est un outil utilisé exclusivement par les développeurs pendant le développement.",
+        "c": "Jest ne publie rien sur les stores officiels ; c'est un outil de test, indépendant du processus de publication d'une application.",
+        "d": "Jest n'a aucun rapport direct avec React Navigation ; c'est un framework de test générique, utilisable pour tester n'importe quelle partie du code, y compris la navigation."
+      },
+      "memory_tip": "Jest fournit une structure de test (describe/it/test) et des assertions comme expect(...).toBe(...).",
+      "concept_tested": "definition_jest"
+    },
+    {
+      "id_temp": "test-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : React Native Testing Library encourage à interroger le rendu d'un composant de la même façon qu'un utilisateur percevrait l'interface (par exemple via un texte visible ou un rôle accessible), plutôt qu'en accédant directement à des détails d'implémentation interne comme l'état ou des variables privées du composant.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : React Native Testing Library encourage à interroger le rendu comme un utilisateur le percevrait, plutôt qu'en accédant à des détails d'implémentation interne.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément la philosophie centrale de cette bibliothèque de test."
+      },
+      "memory_tip": "React Native Testing Library privilégie une interrogation du rendu centrée sur ce que l'utilisateur perçoit réellement.",
+      "concept_tested": "philosophie_testing_library"
+    },
+    {
+      "id_temp": "test-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la fonction affichant un composant pour le tester.",
+      "code_snippet": "const { getByText } = ___(<Bouton titre=\"Valider\" />);",
+      "choices": [
+        { "id": "a", "text": "mount", "is_correct": false },
+        { "id": "b", "text": "render", "is_correct": true },
+        { "id": "c", "text": "create", "is_correct": false },
+        { "id": "d", "text": "build", "is_correct": false }
+      ],
+      "correct_answer_explanation": "render affiche un composant dans un environnement de test, retournant des fonctions comme getByText permettant d'interroger le rendu obtenu.",
+      "wrong_answer_explanations": {
+        "a": "mount est un terme associé à d'autres bibliothèques de test (comme Enzyme), pas à la fonction standard de React Native Testing Library.",
+        "c": "create n'est pas le nom de la fonction standard de React Native Testing Library pour afficher un composant à tester ; c'est render qui remplit ce rôle.",
+        "d": "build n'est pas le nom de la fonction standard de React Native Testing Library pour afficher un composant à tester ; c'est render qui remplit ce rôle."
+      },
+      "memory_tip": "render affiche un composant dans un test, retournant des fonctions comme getByText pour interroger le rendu.",
+      "concept_tested": "definition_render"
+    },
+    {
+      "id_temp": "test-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que vérifie précisément cette assertion expect(getByText('1')).toBeTruthy() dans ce test ?",
+      "code_snippet": "function Compteur() {\n  const [count, setCount] = useState(0);\n  return (\n    <View>\n      <Text>{count}</Text>\n      <TouchableOpacity onPress={() => setCount(count + 1)}>\n        <Text>Incrémenter</Text>\n      </TouchableOpacity>\n    </View>\n  );\n}\n\ntest('incrémente le compteur au clic', () => {\n  const { getByText } = render(<Compteur />);\n  fireEvent.press(getByText('Incrémenter'));\n  expect(getByText('1')).toBeTruthy();\n});",
+      "choices": [
+        { "id": "a", "text": "Qu'un composant nommé exactement 'Compteur' existe bien quelque part dans le code source du projet, indépendamment de tout rendu réel.", "is_correct": false },
+        { "id": "b", "text": "Que la variable interne 'count' du composant Compteur vaut exactement le nombre 1 immédiatement après l'appel à fireEvent.press.", "is_correct": false },
+        { "id": "c", "text": "Qu'après avoir simulé un appui sur l'élément affichant le texte 'Incrémenter' (via fireEvent.press), un élément affichant le texte '1' est bien présent dans le rendu du composant, ce qui correspond au comportement attendu du point de vue de l'utilisateur : un appui sur le bouton fait passer le compteur affiché de 0 à 1.", "is_correct": true },
+        { "id": "d", "text": "Que le composant TouchableOpacity utilisé dans Compteur ne provoque techniquement aucune animation visuelle lors de l'appui simulé par fireEvent.press.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Après avoir simulé un appui sur l'élément affichant 'Incrémenter' via fireEvent.press, l'assertion vérifie qu'un élément affichant le texte '1' est bien présent dans le rendu, ce qui correspond au comportement attendu du point de vue de l'utilisateur : le compteur affiché passe de 0 à 1.",
+      "wrong_answer_explanations": {
+        "a": "getByText interroge le rendu réellement affiché par le composant, pas simplement l'existence de son nom dans le code source du projet.",
+        "b": "Le test n'accède jamais directement à la variable interne 'count' ; il vérifie uniquement ce qui est visible dans le rendu, conformément à la philosophie de React Native Testing Library.",
+        "d": "Le test ne vérifie rien concernant une éventuelle animation visuelle ; il se limite à vérifier la présence d'un texte précis dans le rendu."
+      },
+      "memory_tip": "Un test de composant vérifie ce qui est réellement visible dans le rendu, pas l'état interne du composant.",
+      "concept_tested": "fonctionnement_test_comportement_visible"
+    },
+    {
+      "id_temp": "test-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément de test à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Jest", "right": "Framework de test fournissant une structure (describe/it/test) et des fonctions d'assertion comme expect" },
+        { "left": "React Native Testing Library", "right": "Bibliothèque facilitant le rendu et l'interrogation de composants React Native dans un test, centrée sur le comportement perçu par l'utilisateur" },
+        { "left": "fireEvent", "right": "Fonction simulant une interaction utilisateur, comme un appui, dans un test de composant" },
+        { "left": "getByText / getByTestId", "right": "Fonctions permettant de retrouver un élément du rendu, respectivement via son texte visible ou un identifiant de test explicite" }
+      ],
+      "correct_answer_explanation": "Ces éléments forment la base des tests de composants React Native : Jest structure les tests, Testing Library rend et interroge le composant, fireEvent simule une interaction, et getByText/getByTestId retrouvent un élément précis.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Jest structure, Testing Library rend et interroge, fireEvent simule, getByText/getByTestId retrouvent un élément.",
+      "concept_tested": "elements_tests_composants"
+    },
+    {
+      "id_temp": "test-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi privilégie-t-on généralement, dans un test de composant, une recherche par texte visible ou par rôle accessible (comme getByText) plutôt qu'un accès direct à l'état interne ou à des détails d'implémentation du composant testé ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'accéder à l'état interne d'un composant depuis un test, quelle que soit la bibliothèque de test utilisée.", "is_correct": false },
+        { "id": "b", "text": "Parce que getByText s'exécute systématiquement plus rapidement que n'importe quel accès direct à une variable d'état, indépendamment du nombre d'éléments affichés.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un test accédant à l'état interne empêcherait techniquement le composant testé de s'afficher normalement dans l'application réelle une fois publiée.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un test basé sur ce que l'utilisateur perçoit réellement (texte affiché, éléments interactifs) reste valide même si l'implémentation interne du composant change (renommage d'une variable d'état, refactorisation du code interne), tant que le comportement visible pour l'utilisateur reste identique ; un test couplé aux détails d'implémentation interne, à l'inverse, risquerait d'échouer inutilement à chaque refactorisation, même sans changement réel de comportement.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un test basé sur ce que l'utilisateur perçoit réellement reste valide même si l'implémentation interne du composant change, tant que le comportement visible reste identique. Un test couplé aux détails d'implémentation interne risquerait d'échouer inutilement à chaque refactorisation, même sans changement réel de comportement.",
+      "wrong_answer_explanations": {
+        "a": "Il est techniquement possible d'accéder à certains détails d'implémentation interne avec des techniques plus avancées ; le choix de ne pas le faire est une bonne pratique, pas une impossibilité technique.",
+        "b": "La rapidité d'exécution n'est pas la raison principale de cette préférence ; c'est la résilience du test face aux changements d'implémentation interne qui motive ce choix.",
+        "c": "L'écriture d'un test n'a strictement aucun effet sur le comportement réel du composant dans l'application publiée ; le test s'exécute dans un environnement séparé, dédié aux tests."
+      },
+      "memory_tip": "Un test centré sur le comportement visible reste valide malgré une refactorisation interne, contrairement à un test couplé à l'implémentation.",
+      "concept_tested": "raison_test_comportement_vs_implementation"
+    },
+    {
+      "id_temp": "test-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "En supposant que le résultat de la recherche provienne d'un appel réseau asynchrone déclenché par le bouton 'Lancer la recherche', ce test échoue de façon imprévisible (parfois il réussit, parfois non). Quelle est la cause la plus probable de ce problème ?",
+      "code_snippet": "1: test('affiche les résultats après la recherche', () => {\n2:   const { getByText, getByPlaceholderText } = render(<EcranRecherche />);\n3:   fireEvent.changeText(getByPlaceholderText('Rechercher'), 'chat');\n4:   fireEvent.press(getByText('Lancer la recherche'));\n5:   expect(getByText('Résultat pour chat')).toBeTruthy();\n6: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 5 : l'assertion utilise getByText, une requête strictement synchrone qui vérifie immédiatement l'état actuel du rendu, sans attendre la résolution de l'appel réseau asynchrone déclenché à la ligne 4 ; le rendu contenant le résultat de la recherche n'est donc pas garanti d'être déjà présent au moment de cette vérification. Il faudrait utiliser une requête asynchrone comme findByText('Résultat pour chat') (avec await) à la place, qui attend que l'élément apparaisse avant d'échouer.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : fireEvent.changeText ne peut techniquement être appelée qu'une seule fois par test, un second appel à une autre fonction fireEvent provoquant systématiquement une erreur.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : getByPlaceholderText et getByText ne peuvent techniquement pas être extraits simultanément du même appel à render, un seul type de requête étant autorisé par test.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : le nom donné à un test (comme 'affiche les résultats après la recherche') ne peut techniquement pas contenir d'espaces, ce qui provoquerait une exécution imprévisible du test.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'assertion utilise getByText, une requête strictement synchrone qui vérifie immédiatement l'état actuel du rendu, sans attendre la résolution de l'appel réseau asynchrone déclenché à la ligne précédente. Il faudrait utiliser une requête asynchrone comme findByText('Résultat pour chat') (avec await) à la place, qui attend que l'élément apparaisse avant d'échouer.",
+      "wrong_answer_explanations": {
+        "b": "fireEvent.changeText peut parfaitement être appelée plusieurs fois dans un même test, tout comme d'autres fonctions fireEvent successives (comme fireEvent.press) ; ce n'est pas une restriction technique.",
+        "c": "render peut parfaitement retourner simultanément plusieurs fonctions de requête différentes (getByText, getByPlaceholderText, etc.) via déstructuration ; ce n'est absolument pas limité à un seul type par test.",
+        "d": "Le nom donné à un test via test('...') peut parfaitement contenir des espaces et des caractères variés ; ce n'est pas une contrainte technique liée à l'exécution du test."
+      },
+      "memory_tip": "Une assertion synchrone (getByText) après un déclenchement asynchrone peut échouer de façon imprévisible ; préférer findByText avec await.",
+      "concept_tested": "erreur_getbytext_apres_action_asynchrone"
+    },
+    {
+      "id_temp": "test-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'un test de composant basique.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vérifier le changement attendu via une assertion comme expect(...).toBeTruthy()" },
+        { "id": "b", "text": "Rendre le composant à tester via render(...)" },
+        { "id": "c", "text": "Simuler une interaction sur cet élément via fireEvent" },
+        { "id": "d", "text": "Retrouver un élément visible pour l'utilisateur via une requête comme getByText" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On rend d'abord le composant à tester via render(...), puis on retrouve un élément visible pour l'utilisateur via une requête comme getByText. On simule ensuite une interaction sur cet élément via fireEvent, avant de vérifier le changement attendu via une assertion comme expect(...).toBeTruthy().",
+      "wrong_answer_explanations": {},
+      "memory_tip": "render → retrouver un élément visible → simuler une interaction → vérifier le changement attendu.",
+      "concept_tested": "ordre_test_composant_basique"
+    },
+    {
+      "id_temp": "test-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Remplacer (mocker) un module comme fetch ou AsyncStorage dans un test permet d'isoler le composant testé des véritables appels réseau ou du véritable stockage de l'appareil, rendant les tests plus rapides et plus prévisibles, indépendamment de facteurs externes comme la disponibilité d'un serveur réel.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : mocker un module comme fetch ou AsyncStorage isole le composant testé des véritables appels réseau ou du véritable stockage, rendant les tests plus rapides et plus prévisibles.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément l'intérêt principal des mocks dans les tests, éviter une dépendance à des facteurs externes réels."
+      },
+      "memory_tip": "Mocker fetch ou AsyncStorage isole un test des facteurs externes réels, le rendant plus rapide et prévisible.",
+      "concept_tested": "role_mock_isolation"
+    },
+    {
+      "id_temp": "test-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la fonction simulant un appui dans un test.",
+      "code_snippet": "___.press(getByText('Incrémenter'));",
+      "choices": [
+        { "id": "a", "text": "simulate", "is_correct": false },
+        { "id": "b", "text": "fireEvent", "is_correct": true },
+        { "id": "c", "text": "trigger", "is_correct": false },
+        { "id": "d", "text": "userEvent", "is_correct": false }
+      ],
+      "correct_answer_explanation": "fireEvent.press(...) simule un appui de l'utilisateur sur l'élément retrouvé par une requête comme getByText, dans un test de composant React Native.",
+      "wrong_answer_explanations": {
+        "a": "simulate n'est pas le nom de la fonction standard de React Native Testing Library pour cet usage ; c'est fireEvent qui remplit ce rôle.",
+        "c": "trigger n'est pas le nom de la fonction standard de React Native Testing Library pour cet usage ; c'est fireEvent qui remplit ce rôle.",
+        "d": "userEvent est un concept plus associé à l'écosystème web de Testing Library ; pour React Native, c'est fireEvent qui est la fonction standard utilisée."
+      },
+      "memory_tip": "fireEvent.press(element) simule un appui de l'utilisateur sur un élément retrouvé dans le rendu.",
+      "concept_tested": "definition_fireevent"
+    },
+    {
+      "id_temp": "test-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi une dépendance excessive aux tests de type 'snapshot' (comparant l'intégralité de l'arbre de rendu généré à une version précédemment enregistrée) peut-elle devenir problématique à mesure qu'un composant évolue ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un test de snapshot ne peut techniquement être exécuté qu'une seule fois au total pour un même composant, tout au long de la vie du projet.", "is_correct": false },
+        { "id": "b", "text": "Parce que les tests de snapshot sont, par construction, incapables de détecter le moindre changement dans le rendu d'un composant, quelle que soit son ampleur.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un snapshot compare l'intégralité du rendu généré, y compris des détails potentiellement sans importance réelle pour le comportement testé ; un changement mineur et parfaitement anodin (comme un ajustement de style ou de structure interne) peut alors déclencher un échec de test, sans que ce changement corresponde à un véritable problème fonctionnel, rendant les échecs plus difficiles à interpréter et encourageant parfois à valider machinalement chaque nouveau snapshot sans réel examen.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un snapshot ne peut techniquement être comparé qu'à un autre snapshot généré sur un appareil strictement identique, rendant son usage impossible dans une équipe utilisant des machines différentes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un snapshot compare l'intégralité du rendu généré, y compris des détails potentiellement sans importance réelle. Un changement mineur et anodin peut alors déclencher un échec de test sans problème fonctionnel réel, rendant les échecs plus difficiles à interpréter et encourageant parfois à valider machinalement chaque nouveau snapshot sans réel examen.",
+      "wrong_answer_explanations": {
+        "a": "Un test de snapshot peut être exécuté un nombre illimité de fois, à chaque exécution de la suite de tests ; ce n'est absolument pas limité à une seule exécution totale.",
+        "b": "Les tests de snapshot détectent au contraire très facilement le moindre changement dans le rendu généré, même le plus mineur ; c'est justement leur trop grande sensibilité qui pose problème ici.",
+        "d": "Un snapshot peut généralement être comparé entre différentes machines, à condition que l'environnement de test soit cohérent ; ce n'est pas une limitation liée au matériel physique des développeurs."
+      },
+      "memory_tip": "Un snapshot compare tout le rendu, y compris des détails anodins, rendant les échecs parfois peu significatifs et difficiles à interpréter.",
+      "concept_tested": "limite_tests_snapshot"
+    },
+    {
+      "id_temp": "test-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi ce test risque-t-il d'échouer alors même que l'application, utilisée manuellement, fonctionne parfaitement bien ?",
+      "code_snippet": "test('affiche le message après validation', () => {\n  const { getByText } = render(<Formulaire />);\n  fireEvent.press(getByText('Valider'));\n  expect(getByText('Formulaire envoyé avec succès')).toBeTruthy();\n});\n\n// À l'intérieur de Formulaire, l'appui sur 'Valider' déclenche un appel réseau asynchrone\n// avant d'afficher le message 'Formulaire envoyé avec succès'.",
+      "choices": [
+        { "id": "a", "text": "Parce que fireEvent.press ne peut techniquement pas déclencher une fonction associée à un appel réseau asynchrone, contrairement à un appui réel de l'utilisateur sur l'appareil.", "is_correct": false },
+        { "id": "b", "text": "Parce que render ne peut techniquement afficher qu'un seul texte à la fois dans ses assertions, rendant impossible la vérification d'un message après une interaction.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un test utilisant à la fois fireEvent et une assertion expect ne peut techniquement pas cibler un composant nommé 'Formulaire', ce nom étant réservé par la bibliothèque de test.", "is_correct": false },
+        { "id": "d", "text": "Parce que getByText est une requête strictement synchrone, vérifiant immédiatement l'état du rendu tel qu'il est au moment de son appel, sans attendre la résolution de l'appel réseau asynchrone déclenché par fireEvent.press ; le message 'Formulaire envoyé avec succès' n'apparaît dans le rendu qu'une fois cet appel résolu, ce qui peut ne pas encore être le cas au moment précis de cette assertion synchrone.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "getByText est une requête strictement synchrone, vérifiant immédiatement l'état du rendu au moment de son appel, sans attendre la résolution de l'appel réseau asynchrone déclenché par fireEvent.press. Le message n'apparaît dans le rendu qu'une fois cet appel résolu, ce qui peut ne pas encore être le cas au moment précis de cette assertion synchrone.",
+      "wrong_answer_explanations": {
+        "a": "fireEvent.press déclenche parfaitement la fonction associée à l'appui, y compris une fonction initiant un appel réseau asynchrone ; ce n'est pas une limitation de fireEvent.",
+        "b": "render peut retourner de nombreuses fonctions de requête différentes, permettant de vérifier autant de textes différents que nécessaire au sein d'un même test.",
+        "c": "Un composant peut porter n'importe quel nom valide, y compris 'Formulaire' ; il n'existe aucun nom réservé par la bibliothèque de test empêchant de cibler un composant particulier."
+      },
+      "memory_tip": "getByText vérifie immédiatement l'état du rendu, sans attendre une mise à jour asynchrone survenant après l'interaction simulée.",
+      "concept_tested": "bug_assertion_synchrone_apres_action_asynchrone"
+    },
+    {
+      "id_temp": "test-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce test échoue de façon intermittente, alors que l'appui sur 'Valider' fonctionne parfaitement lorsqu'un utilisateur teste manuellement l'application. Quelle est la cause de ce problème, et comment le corriger ?",
+      "code_snippet": "1: test('affiche le message après validation', () => {\n2:   const { getByText } = render(<Formulaire />);\n3:   fireEvent.press(getByText('Valider'));\n4:   expect(getByText('Formulaire envoyé avec succès')).toBeTruthy();\n5: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 4 : l'assertion utilise getByText, une requête synchrone, immédiatement après fireEvent.press (ligne 3), sans attendre la résolution de l'appel réseau asynchrone déclenché par cet appui, contrairement au comportement réel de l'application qui affiche ce message une fois la réponse reçue. Il faudrait remplacer cette ligne par 'expect(await findByText('Formulaire envoyé avec succès')).toBeTruthy()' (avec findByText, une requête asynchrone, et la fonction de test elle-même déclarée async).", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : fireEvent.press ne peut techniquement être appelée qu'une seule fois par fichier de test, tout appel supplémentaire dans un autre test provoquant une erreur globale.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : render ne peut techniquement pas être appelée à l'intérieur d'une fonction de test nommée avec des espaces, comme 'affiche le message après validation'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un test ne peut techniquement contenir qu'une seule assertion expect au total, ce qui empêcherait ce test de fonctionner correctement dès sa première exécution.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'assertion utilise getByText, une requête synchrone, immédiatement après fireEvent.press, sans attendre la résolution de l'appel réseau asynchrone déclenché par cet appui. Il faudrait remplacer cette ligne par 'expect(await findByText('Formulaire envoyé avec succès')).toBeTruthy()', avec findByText (une requête asynchrone) et la fonction de test elle-même déclarée async.",
+      "wrong_answer_explanations": {
+        "b": "fireEvent.press peut parfaitement être appelée dans de nombreux tests différents au sein d'un même fichier, sans aucune limitation à un seul appel global.",
+        "c": "render peut parfaitement être appelée à l'intérieur d'une fonction de test dont le nom contient des espaces ; ce n'est pas une contrainte technique.",
+        "d": "Un test peut parfaitement contenir plusieurs assertions expect successives ; ce n'est absolument pas limité à une seule assertion par test."
+      },
+      "memory_tip": "Une mise à jour asynchrone de l'interface nécessite findByText (avec await) plutôt que getByText, sous peine d'échec intermittent.",
+      "concept_tested": "erreur_getbytext_vs_findbytext"
+    },
+    {
+      "id_temp": "test-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément avancé des tests à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "getByText (synchrone)", "right": "Requête vérifiant immédiatement le rendu actuel, sans attendre un changement asynchrone ultérieur" },
+        { "left": "findByText (asynchrone)", "right": "Requête attendant qu'un élément apparaisse dans le rendu, adaptée à une mise à jour asynchrone de l'interface" },
+        { "left": "toBe / toEqual (matchers expect)", "right": "Fonctions d'assertion vérifiant qu'une valeur correspond exactement à celle attendue" },
+        { "left": "Mock d'un module (fetch, AsyncStorage...)", "right": "Remplacement d'une dépendance réelle par une version simulée, isolant le composant testé de facteurs externes" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent des aspects plus avancés des tests : la distinction synchrone/asynchrone entre requêtes, les matchers d'assertion, et le mock de dépendances externes.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "getByText est synchrone, findByText attend un changement asynchrone, les matchers vérifient une valeur, un mock isole une dépendance externe.",
+      "concept_tested": "elements_avances_tests_synthese"
+    },
+    {
+      "id_temp": "test-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi centrer ses tests sur le comportement visible par l'utilisateur, gérer correctement les mises à jour asynchrones de l'interface (via findByText plutôt que getByText lorsque nécessaire), et isoler les dépendances externes via des mocks sont-ils trois piliers d'une suite de tests fiable et maintenable pour une application React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'écrire un test de composant sans combiner simultanément ces trois éléments dans chaque fichier de test.", "is_correct": false },
+        { "id": "b", "text": "Parce que chacun de ces trois piliers prévient un type distinct de problème rencontré dans ce module : des tests centrés sur le comportement visible restent valides malgré des refactorisations internes, une gestion correcte de l'asynchrone évite des échecs intermittents difficiles à diagnostiquer (comme démontré avec getByText utilisée trop tôt), et l'isolation via des mocks rend les tests rapides et indépendants de facteurs externes comme un serveur ou un appareil réel ; ensemble, ils réduisent significativement les faux échecs et les faux succès d'une suite de tests.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois ces trois piliers maîtrisés, il devient inutile de continuer à tester manuellement l'application sur un appareil réel avant sa publication.", "is_correct": false },
+        { "id": "d", "text": "Parce que les mocks remplacent entièrement le besoin d'écrire la moindre assertion expect dans un test de composant.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chacun de ces trois piliers prévient un type distinct de problème : des tests centrés sur le comportement visible restent valides malgré des refactorisations internes, une gestion correcte de l'asynchrone évite des échecs intermittents difficiles à diagnostiquer, et l'isolation via des mocks rend les tests rapides et indépendants de facteurs externes. Ensemble, ils réduisent significativement les faux échecs et les faux succès d'une suite de tests.",
+      "wrong_answer_explanations": {
+        "a": "Un test de composant peut parfaitement être écrit en n'utilisant qu'un seul de ces éléments à la fois, selon le besoin réel ; ce n'est pas une obligation de les combiner systématiquement tous les trois.",
+        "c": "Une suite de tests automatisés bien conçue ne dispense jamais entièrement de tester manuellement l'application sur un appareil réel avant sa publication ; ce sont des pratiques complémentaires.",
+        "d": "Un mock isole une dépendance externe, mais ne remplace en rien le besoin d'écrire des assertions expect pour vérifier le comportement réel du composant testé."
+      },
+      "memory_tip": "Comportement visible, gestion correcte de l'asynchrone, et isolation via mocks réduisent ensemble les faux échecs et faux succès d'une suite de tests.",
+      "concept_tested": "importance_trois_piliers_tests_fiables"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Jest",
+      "short_definition": "Framework de test fournissant une structure (describe/it/test) et des fonctions d'assertion comme expect.",
+      "concrete_example": "test('additionne deux nombres', () => { expect(addition(2, 3)).toBe(5); });"
+    },
+    {
+      "term": "React Native Testing Library (render/fireEvent)",
+      "short_definition": "Bibliothèque facilitant le rendu et l'interrogation de composants React Native, centrée sur le comportement perçu par l'utilisateur.",
+      "concrete_example": "const { getByText } = render(<Bouton />); fireEvent.press(getByText('Valider'));"
+    },
+    {
+      "term": "getByText vs findByText",
+      "short_definition": "getByText vérifie immédiatement le rendu (synchrone) ; findByText attend qu'un élément apparaisse (asynchrone), adaptée aux mises à jour différées.",
+      "concrete_example": "expect(await findByText('Résultat')).toBeTruthy(); après une action déclenchant un appel réseau."
+    },
+    {
+      "term": "Mock (module simulé)",
+      "short_definition": "Remplacement d'une dépendance réelle (comme fetch ou AsyncStorage) par une version simulée, isolant le composant testé de facteurs externes.",
+      "concrete_example": "jest.mock('@react-native-async-storage/async-storage'); pour éviter un vrai accès au stockage pendant le test."
+    }
+  ]
+}

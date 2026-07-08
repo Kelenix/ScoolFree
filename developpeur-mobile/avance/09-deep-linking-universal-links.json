@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "avance",
+  "module": "Deep linking et Universal Links",
+  "lesson": {
+    "title": "Ouvrir l'application directement sur le bon écran",
+    "duration_estimate_minutes": 10,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un lien profond (comme monapp://produit/123) ouvre directement l'application sur un écran précis, plutôt que sur son écran d'accueil par défaut. Les Universal Links (iOS) et App Links (Android) utilisent de véritables URL https://, vérifiées via la propriété d'un domaine."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un Universal Link/App Link offre un repli élégant vers une page web si l'application n'est pas installée, contrairement à un schéma personnalisé qui peut échouer silencieusement. Un fichier de vérification de domaine (comme apple-app-site-association) prouve l'association entre le domaine et l'application."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un schéma d'URL personnalisé ne garantit aucune unicité : plusieurs applications différentes peuvent revendiquer le même préfixe, créant une ambiguïté sur l'application à ouvrir, contrairement à un Universal Link vérifié par la propriété d'un domaine."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Linking.addEventListener réagit à un lien reçu alors que l'application est déjà active ; Linking.getInitialURL récupère l'URL ayant servi à lancer l'application lors d'un démarrage à froid. Les deux doivent être gérés pour un deep linking fiable dans tous les cas."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un Universal Link vérifié par un domaine ressemble à une adresse postale officiellement enregistrée au cadastre ; un schéma personnalisé ressemble plutôt à un simple nom griffonné sur une boîte aux lettres, que n'importe qui pourrait revendiquer sans preuve réelle."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "deeplink-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce qu'un lien profond (deep link) dans le contexte d'une application mobile ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un lien (par exemple sous la forme monapp://produit/123) permettant d'ouvrir directement une application sur un écran précis et pertinent (comme la fiche d'un produit particulier), plutôt que de simplement lancer l'application sur son écran d'accueil par défaut.", "is_correct": true },
+        { "id": "b", "text": "Un lien ne pouvant techniquement fonctionner que si l'utilisateur a préalablement créé un compte au sein de l'application concernée, sans exception possible.", "is_correct": false },
+        { "id": "c", "text": "Un mécanisme remplaçant entièrement le besoin d'une navigation classique (Stack, Tab...) au sein de l'application, une fois mis en place.", "is_correct": false },
+        { "id": "d", "text": "Un lien ne pouvant techniquement être utilisé qu'au sein d'un message envoyé par SMS, jamais depuis un e-mail ou une page web.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un lien profond permet d'ouvrir directement une application sur un écran précis et pertinent, plutôt que de simplement lancer l'application sur son écran d'accueil par défaut.",
+      "wrong_answer_explanations": {
+        "b": "Un lien profond peut parfaitement fonctionner sans compte préalable, selon la conception de l'application et de l'écran ciblé.",
+        "c": "Un lien profond s'appuie justement sur la navigation classique de l'application (Stack, Tab...) pour atteindre l'écran ciblé ; il ne la remplace absolument pas.",
+        "d": "Un lien profond peut être partagé via de nombreux canaux (SMS, e-mail, page web, réseau social...), sans être limité à un seul type de message."
+      },
+      "memory_tip": "Un lien profond ouvre directement un écran précis de l'application, pas seulement son écran d'accueil.",
+      "concept_tested": "definition_lien_profond"
+    },
+    {
+      "id_temp": "deeplink-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Contrairement à un lien profond utilisant un schéma d'URL personnalisé (comme monapp://), les Universal Links (iOS) et App Links (Android) reposent sur de véritables URL https://, offrant généralement un repli élégant vers une page web classique si l'application n'est pas installée, plutôt qu'un lien qui échoue silencieusement ou ne fait rien, comme cela peut arriver avec un schéma personnalisé.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : les Universal Links et App Links reposent sur de véritables URL https://, offrant un repli élégant vers une page web si l'application n'est pas installée.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est l'un des principaux avantages des Universal Links/App Links par rapport à un schéma d'URL personnalisé."
+      },
+      "memory_tip": "Un Universal Link/App Link offre un repli vers une page web si l'application n'est pas installée, contrairement à un schéma personnalisé.",
+      "concept_tested": "difference_universal_links_schema_personnalise"
+    },
+    {
+      "id_temp": "deeplink-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le terme désignant le fichier prouvant l'association entre un domaine et une application.",
+      "code_snippet": "Pour prouver la propriété d'un domaine et permettre l'utilisation d'Universal Links, il est généralement nécessaire d'héberger un fichier de ___ (comme apple-app-site-association) directement accessible sur ce domaine.",
+      "choices": [
+        { "id": "a", "text": "cache d'image", "is_correct": false },
+        { "id": "b", "text": "vérification de domaine", "is_correct": true },
+        { "id": "c", "text": "traduction automatique", "is_correct": false },
+        { "id": "d", "text": "compression d'assets", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un fichier de vérification de domaine (comme apple-app-site-association) prouve l'association entre un domaine et l'application mobile, permettant l'utilisation d'Universal Links.",
+      "wrong_answer_explanations": {
+        "a": "Un cache d'image concerne le stockage temporaire d'images déjà chargées, sans rapport avec la vérification de la propriété d'un domaine.",
+        "c": "La traduction automatique concerne la conversion de texte d'une langue à une autre, sans rapport avec la vérification de domaine.",
+        "d": "La compression d'assets concerne la réduction de la taille de fichiers, sans rapport avec la vérification de la propriété d'un domaine."
+      },
+      "memory_tip": "Un fichier de vérification de domaine prouve l'association entre un domaine et l'application, nécessaire pour les Universal Links.",
+      "concept_tested": "definition_fichier_verification_domaine"
+    },
+    {
+      "id_temp": "deeplink-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il concrètement lorsqu'un utilisateur appuie sur le lien 'https://monapplication.com/produit/123', en supposant que l'application soit déjà installée et correctement configurée pour gérer ce lien ?",
+      "code_snippet": "// Lien reçu : https://monapplication.com/produit/123\n\nfunction gererLienEntrant(url) {\n  const id = url.split('/produit/')[1];\n  navigation.navigate('Onglet Boutique', {\n    screen: 'DetailProduit',\n    params: { produitId: id }\n  });\n}",
+      "choices": [
+        { "id": "a", "text": "L'application s'ouvre uniquement sur son écran d'accueil par défaut, l'identifiant '123' extrait du lien n'étant techniquement jamais exploité par le code de gestion du lien entrant.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu se produit, la fonction split ne pouvant techniquement pas être utilisée pour extraire une portion d'une URL reçue via un lien profond.", "is_correct": false },
+        { "id": "c", "text": "L'application s'ouvre directement sur l'écran DetailProduit, imbriqué dans l'onglet 'Onglet Boutique' (grâce à la syntaxe de navigation imbriquée vue précédemment), avec l'identifiant '123' transmis comme paramètre 'produitId' ; l'utilisateur se retrouve donc directement sur la fiche du produit concerné, sans avoir à naviguer manuellement depuis l'écran d'accueil.", "is_correct": true },
+        { "id": "d", "text": "L'application affiche un message d'erreur générique indiquant que ce lien est invalide, tout lien contenant un chiffre après '/produit/' étant systématiquement rejeté par défaut.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'application s'ouvre directement sur l'écran DetailProduit, imbriqué dans l'onglet 'Onglet Boutique', avec l'identifiant '123' transmis comme paramètre 'produitId'. L'utilisateur se retrouve directement sur la fiche du produit concerné, sans avoir à naviguer manuellement.",
+      "wrong_answer_explanations": {
+        "a": "L'identifiant '123' est justement extrait via split, puis transmis comme paramètre 'produitId' à la navigation ; il est donc bien exploité par le code.",
+        "b": "La méthode split est une méthode standard de chaîne de caractères, parfaitement utilisable pour extraire une portion d'une URL reçue.",
+        "d": "Rien dans ce code ne rejette systématiquement un lien contenant un chiffre après '/produit/' ; au contraire, cet identifiant est précisément celui utilisé pour naviguer vers le produit concerné."
+      },
+      "memory_tip": "Un lien profond correctement géré extrait ses paramètres et navigue directement vers l'écran concerné, via la syntaxe de navigation imbriquée.",
+      "concept_tested": "fonctionnement_gestion_lien_entrant"
+    },
+    {
+      "id_temp": "deeplink-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept de deep linking à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Lien profond (schéma personnalisé)", "right": "Lien utilisant un préfixe propre à l'application (comme monapp://), sans garantie d'unicité entre applications différentes" },
+        { "left": "Universal Links / App Links", "right": "Liens utilisant de véritables URL https://, vérifiés via la propriété d'un domaine, avec un repli possible vers une page web" },
+        { "left": "Fichier de vérification de domaine", "right": "Fichier hébergé sur le domaine concerné, prouvant l'association entre ce domaine et l'application mobile" },
+        { "left": "Repli web (fallback)", "right": "Page web affichée lorsque l'application n'est pas installée sur l'appareil de l'utilisateur ayant suivi le lien" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent les bases du deep linking : le schéma personnalisé, les Universal Links/App Links plus robustes, le fichier de vérification, et le repli web en cas d'absence de l'application.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le schéma personnalisé n'est pas unique, les Universal Links/App Links sont vérifiés par domaine, avec un repli web si l'application est absente.",
+      "concept_tested": "elements_deep_linking"
+    },
+    {
+      "id_temp": "deeplink-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi les Universal Links (iOS) et App Links (Android) sont-ils généralement considérés comme plus fiables et plus robustes qu'un simple schéma d'URL personnalisé pour un lien profond ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un schéma d'URL personnalisé ne peut techniquement jamais contenir de paramètres supplémentaires, contrairement à un Universal Link, qui serait le seul format capable d'en transporter.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un Universal Link s'ouvre systématiquement plus rapidement qu'un lien utilisant un schéma personnalisé, indépendamment de la configuration de l'application.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un schéma d'URL personnalisé ne peut techniquement jamais être partagé par SMS ou par e-mail, contrairement à un Universal Link.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un Universal Link ou un App Link repose sur une vérification de la propriété réelle d'un domaine (via un fichier hébergé sur ce domaine), garantissant qu'une seule application légitime peut être associée à ce domaine précis ; un schéma d'URL personnalisé, à l'inverse, ne bénéficie d'aucune garantie d'unicité de ce type, plusieurs applications différentes pouvant potentiellement revendiquer le même préfixe personnalisé, créant une ambiguïté sur l'application qui doit réellement s'ouvrir.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un Universal Link ou App Link repose sur une vérification de la propriété réelle d'un domaine, garantissant qu'une seule application légitime peut y être associée. Un schéma d'URL personnalisé ne bénéficie d'aucune garantie d'unicité, plusieurs applications pouvant revendiquer le même préfixe, créant une ambiguïté.",
+      "wrong_answer_explanations": {
+        "a": "Un schéma d'URL personnalisé peut parfaitement contenir des paramètres supplémentaires (comme monapp://produit/123) ; ce n'est pas une exclusivité des Universal Links.",
+        "b": "La vitesse d'ouverture n'est pas la raison de la robustesse supérieure des Universal Links ; c'est la vérification de propriété du domaine qui en constitue l'avantage principal.",
+        "c": "Un schéma d'URL personnalisé peut parfaitement être partagé par SMS ou par e-mail, au même titre qu'un Universal Link ; ce n'est pas une limitation de ce format."
+      },
+      "memory_tip": "Un Universal Link/App Link garantit l'unicité via une vérification de domaine, contrairement à un schéma personnalisé sans garantie d'unicité.",
+      "concept_tested": "raison_robustesse_universal_links"
+    },
+    {
+      "id_temp": "deeplink-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Un utilisateur ayant installé les deux applications signale qu'appuyer sur un lien 'partage://contenu/42' provoque un comportement imprévisible, ouvrant parfois l'une des deux applications, parfois l'autre. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: // Fichier de configuration de l'application 'Recettes Maison' :\n2: schema_url_personnalise: \"partage\"\n3: \n4: // Fichier de configuration d'une application totalement différente, 'Partage Photo Express' :\n5: schema_url_personnalise: \"partage\"",
+      "choices": [
+        { "id": "a", "text": "Lignes 2 et 5 : les deux applications déclarent exactement le même schéma d'URL personnalisé ('partage') ; contrairement à un Universal Link vérifié par la propriété d'un domaine, un schéma personnalisé ne garantit techniquement aucune unicité entre applications différentes, ce qui peut amener le système d'exploitation à choisir arbitrairement (ou à demander à l'utilisateur de choisir) laquelle des deux applications ouvrir, expliquant ce comportement imprévisible.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : le mot 'partage' est un terme réservé par le système d'exploitation, ne pouvant techniquement jamais être utilisé comme schéma d'URL personnalisé par une application tierce.", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : une application ne peut techniquement déclarer un schéma d'URL personnalisé que si elle a été publiée après l'application concurrente utilisant ce même schéma, la seconde étant automatiquement rejetée par le store.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un commentaire mentionnant explicitement le nom d'une application ('Recettes Maison') dans un fichier de configuration provoquerait ce type de conflit avec une autre application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les deux applications déclarent exactement le même schéma d'URL personnalisé. Un schéma personnalisé ne garantit aucune unicité entre applications différentes, ce qui peut amener le système d'exploitation à choisir arbitrairement laquelle des deux applications ouvrir, expliquant ce comportement imprévisible. Utiliser un Universal Link vérifié par domaine aurait évité ce conflit.",
+      "wrong_answer_explanations": {
+        "b": "'partage' n'est pas un terme réservé par le système d'exploitation ; n'importe quelle application peut techniquement déclarer ce schéma, ce qui est justement la source du problème.",
+        "c": "Aucun store ne rejette automatiquement une application déclarant un schéma déjà utilisé par une autre ; les stores ne vérifient généralement pas l'unicité des schémas personnalisés entre applications.",
+        "d": "Un commentaire mentionnant un nom d'application n'a strictement aucune influence technique sur le comportement réel de résolution d'un schéma d'URL par le système d'exploitation."
+      },
+      "memory_tip": "Deux applications déclarant le même schéma personnalisé créent une ambiguïté que seule une vérification de domaine (Universal Link) peut éviter.",
+      "concept_tested": "erreur_ambiguite_schema_personnalise"
+    },
+    {
+      "id_temp": "deeplink-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques de mise en place d'un Universal Link.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Naviguer vers l'écran interne correspondant, en utilisant les informations extraites de cette URL" },
+        { "id": "b", "text": "Héberger un fichier de vérification de domaine sur le site web associé à l'application" },
+        { "id": "c", "text": "Analyser les paramètres de l'URL reçue lorsque l'application est ouverte via un tel lien" },
+        { "id": "d", "text": "Configurer l'application pour déclarer son association avec ce domaine vérifié" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On héberge d'abord un fichier de vérification de domaine sur le site web associé, puis on configure l'application pour déclarer son association avec ce domaine vérifié. On analyse ensuite les paramètres de l'URL reçue lorsque l'application est ouverte via un tel lien, avant de naviguer vers l'écran interne correspondant.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Héberger le fichier de vérification → déclarer l'association dans l'app → analyser l'URL reçue → naviguer vers l'écran correspondant.",
+      "concept_tested": "ordre_mise_en_place_universal_link"
+    },
+    {
+      "id_temp": "deeplink-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Lorsqu'un Universal Link ou un App Link est utilisé alors que l'application n'est pas installée sur l'appareil, l'utilisateur est généralement redirigé vers une page web classique (ou la fiche de l'application sur le store), plutôt que de rencontrer un lien cassé ou sans effet, comme cela pourrait se produire avec un simple schéma d'URL personnalisé.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : sans l'application installée, un Universal Link/App Link redirige généralement vers une page web classique ou la fiche du store, plutôt qu'un lien cassé.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément l'un des principaux avantages de ce mécanisme par rapport à un schéma d'URL personnalisé."
+      },
+      "memory_tip": "Sans l'application installée, un Universal Link/App Link redirige vers une page web ou le store, plutôt qu'un lien cassé.",
+      "concept_tested": "comportement_repli_universal_link"
+    },
+    {
+      "id_temp": "deeplink-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de l'API React Native gérant les liens entrants.",
+      "code_snippet": "L'API ___ de React Native permet notamment de récupérer l'URL ayant servi à ouvrir l'application (via getInitialURL) ou d'écouter un lien reçu alors que l'application est déjà active (via addEventListener).",
+      "choices": [
+        { "id": "a", "text": "Navigation", "is_correct": false },
+        { "id": "b", "text": "Linking", "is_correct": true },
+        { "id": "c", "text": "NetInfo", "is_correct": false },
+        { "id": "d", "text": "LocalAuthentication", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'API Linking de React Native permet de récupérer l'URL ayant servi à ouvrir l'application (getInitialURL) ou d'écouter un lien reçu alors que l'application est déjà active (addEventListener).",
+      "wrong_answer_explanations": {
+        "a": "Navigation (React Navigation) gère le déplacement entre écrans, mais ce n'est pas elle qui capte directement les liens entrants ; elle est utilisée ensuite pour naviguer vers l'écran ciblé.",
+        "c": "NetInfo détecte l'état de la connexion réseau, sans rapport avec la gestion des liens entrants.",
+        "d": "LocalAuthentication gère l'authentification biométrique, sans rapport avec la gestion des liens entrants."
+      },
+      "memory_tip": "Linking.getInitialURL récupère l'URL de lancement ; Linking.addEventListener écoute un lien reçu en cours d'exécution.",
+      "concept_tested": "definition_linking_api"
+    },
+    {
+      "id_temp": "deeplink-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il important de tester un lien profond à la fois lorsque l'application est déjà en cours d'exécution et lorsqu'elle est totalement fermée (démarrage à froid) avant d'ouvrir ce lien ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un lien profond ne peut techniquement fonctionner que si l'application est déjà en cours d'exécution au moment où l'utilisateur appuie dessus, un démarrage à froid étant systématiquement incompatible avec les liens profonds.", "is_correct": false },
+        { "id": "b", "text": "Parce que le comportement d'un lien profond est strictement identique dans ces deux scénarios, rendant ce test redondant et sans valeur ajoutée réelle.", "is_correct": false },
+        { "id": "c", "text": "Parce que ces deux scénarios peuvent nécessiter une gestion différente au sein du code : lorsque l'application est déjà active, un simple écouteur (comme Linking.addEventListener) suffit généralement à réagir au lien reçu, tandis qu'un démarrage à froid nécessite généralement de récupérer explicitement l'URL initiale ayant servi à lancer l'application (via une fonction comme Linking.getInitialURL) pour initialiser correctement l'état de navigation dès le premier affichage, une étape parfois oubliée si seul le scénario 'application déjà active' a été testé.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un démarrage à froid déclenché par un lien profond provoque systématiquement un plantage immédiat de l'application, quelle que soit la configuration mise en place par le développeur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ces deux scénarios peuvent nécessiter une gestion différente : un écouteur suffit généralement lorsque l'application est déjà active, tandis qu'un démarrage à froid nécessite de récupérer explicitement l'URL initiale via Linking.getInitialURL, une étape parfois oubliée si seul l'autre scénario a été testé.",
+      "wrong_answer_explanations": {
+        "a": "Un lien profond peut parfaitement fonctionner lors d'un démarrage à froid, à condition de gérer correctement Linking.getInitialURL ; ce n'est absolument pas incompatible.",
+        "b": "Le comportement de ces deux scénarios peut différer significativement au niveau du code nécessaire pour les gérer correctement, ce n'est pas redondant de tester les deux.",
+        "d": "Un démarrage à froid déclenché par un lien profond ne provoque aucun plantage automatique ; l'application se lance normalement, le risque étant plutôt de ne pas naviguer vers l'écran attendu si la gestion est incomplète."
+      },
+      "memory_tip": "Application active et démarrage à froid nécessitent des mécanismes différents (addEventListener vs getInitialURL) pour gérer un lien profond.",
+      "concept_tested": "raison_test_deux_scenarios_deep_link"
+    },
+    {
+      "id_temp": "deeplink-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un utilisateur ayant complètement fermé l'application appuie sur un lien profond. L'application se lance bien, mais reste bloquée sur son écran d'accueil par défaut, sans jamais naviguer vers l'écran attendu par le lien. Quelle est l'explication la plus probable de ce comportement ?",
+      "code_snippet": "useEffect(() => {\n  const abonnement = Linking.addEventListener('url', (evenement) => {\n    gererLienEntrant(evenement.url);\n  });\n\n  return () => abonnement.remove();\n}, []);\n\n// Aucun appel à Linking.getInitialURL() n'est présent ailleurs dans le code de l'application.",
+      "choices": [
+        { "id": "a", "text": "Linking.addEventListener ne fonctionne techniquement jamais, quelle que soit la situation, et devrait être remplacé intégralement par un mécanisme différent pour tout type de lien profond.", "is_correct": false },
+        { "id": "b", "text": "L'URL du lien profond est corrompue dès que l'application est totalement fermée au moment de l'appui sur ce lien, quel que soit le code mis en place par le développeur.", "is_correct": false },
+        { "id": "c", "text": "Le composant contenant ce useEffect n'est techniquement jamais monté lors d'un démarrage à froid déclenché par un lien profond, contrairement à un démarrage classique de l'application.", "is_correct": false },
+        { "id": "d", "text": "Linking.addEventListener('url', ...) ne réagit qu'aux liens reçus alors que l'application est déjà en cours d'exécution ; lors d'un démarrage à froid (application totalement fermée puis lancée directement via le lien), c'est l'URL initiale ayant servi à lancer l'application qui doit être récupérée séparément, via Linking.getInitialURL(), pour connaître ce lien et naviguer en conséquence ; en l'absence de cet appel, l'URL ayant déclenché ce lancement n'est jamais exploitée, et l'application reste sur son écran d'accueil par défaut.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Linking.addEventListener('url', ...) ne réagit qu'aux liens reçus alors que l'application est déjà en cours d'exécution. Lors d'un démarrage à froid, c'est l'URL initiale qui doit être récupérée séparément via Linking.getInitialURL(). En l'absence de cet appel, l'URL ayant déclenché ce lancement n'est jamais exploitée.",
+      "wrong_answer_explanations": {
+        "a": "Linking.addEventListener fonctionne parfaitement dans son cas d'usage prévu, réagir à un lien reçu pendant que l'application est déjà active ; ce n'est pas un mécanisme défaillant en soi.",
+        "b": "L'URL du lien profond n'est jamais corrompue automatiquement du simple fait que l'application soit fermée ; le problème vient de l'absence de récupération de cette URL via le bon mécanisme.",
+        "c": "Le composant contenant ce useEffect est bien monté normalement lors d'un démarrage à froid, comme lors de n'importe quel lancement de l'application ; le useEffect s'exécute donc normalement, mais son contenu ne couvre pas ce scénario."
+      },
+      "memory_tip": "Linking.addEventListener seul ne couvre pas le démarrage à froid ; Linking.getInitialURL est nécessaire pour ce scénario.",
+      "concept_tested": "bug_getinitialurl_manquant"
+    },
+    {
+      "id_temp": "deeplink-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Un lien profond fonctionne parfaitement lorsque l'application est déjà ouverte, mais échoue systématiquement à naviguer vers l'écran attendu lorsque l'application est lancée directement depuis ce lien (application préalablement fermée). Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function App() {\n2:   useEffect(() => {\n3:     const abonnement = Linking.addEventListener('url', (evenement) => {\n4:       gererLienEntrant(evenement.url);\n5:     });\n6: \n7:     return () => abonnement.remove();\n8:   }, []);\n9: \n10:   return <Navigation />;\n11: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 2-8 : seul Linking.addEventListener est utilisé, réagissant uniquement aux liens reçus pendant que l'application est déjà en cours d'exécution ; aucun appel à Linking.getInitialURL() n'est effectué pour récupérer l'URL ayant servi au lancement initial de l'application lors d'un démarrage à froid. Il faudrait également appeler Linking.getInitialURL() (par exemple au sein de ce même useEffect) et traiter son résultat de la même façon qu'un lien reçu via addEventListener.", "is_correct": true },
+        { "id": "b", "text": "Ligne 10 : le composant Navigation ne peut techniquement pas être combiné avec Linking.addEventListener au sein d'un même composant App.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : la chaîne 'url' transmise à addEventListener est incorrecte ; il faudrait utiliser 'deepLink' à la place pour que l'écouteur fonctionne correctement lors d'un démarrage à froid.", "is_correct": false },
+        { "id": "d", "text": "Ligne 7 : la fonction de nettoyage retournée par le useEffect empêche techniquement tout traitement d'un lien profond lors d'un démarrage à froid, quelle que soit sa configuration.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Seul Linking.addEventListener est utilisé, réagissant uniquement aux liens reçus pendant que l'application est déjà en cours d'exécution. Aucun appel à Linking.getInitialURL() n'est effectué pour récupérer l'URL du lancement initial lors d'un démarrage à froid. Il faudrait également appeler Linking.getInitialURL() et traiter son résultat de la même façon.",
+      "wrong_answer_explanations": {
+        "b": "Le composant Navigation peut parfaitement coexister avec Linking.addEventListener au sein d'un même composant App ; ce sont deux mécanismes indépendants et complémentaires.",
+        "c": "'url' est bien le nom d'événement standard utilisé par Linking.addEventListener ; ce n'est pas la cause du problème, qui vient de l'absence de gestion du démarrage à froid.",
+        "d": "La fonction de nettoyage retournée par un useEffect s'exécute uniquement au démontage du composant ou avant une ré-exécution de l'effet ; elle n'a aucun effet sur le traitement initial d'un lien profond lors d'un démarrage à froid."
+      },
+      "memory_tip": "Sans Linking.getInitialURL, un lien profond ne fonctionne pas lors d'un démarrage à froid, même si addEventListener fonctionne pour l'application déjà active.",
+      "concept_tested": "erreur_absence_getinitialurl"
+    },
+    {
+      "id_temp": "deeplink-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque mécanisme de gestion de lien profond à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Linking.getInitialURL", "right": "Récupère l'URL ayant servi à lancer l'application lors d'un démarrage à froid" },
+        { "left": "Linking.addEventListener", "right": "Réagit à un lien profond reçu alors que l'application est déjà en cours d'exécution" },
+        { "left": "Vérification de domaine", "right": "Garantit qu'une seule application légitime est associée à un domaine donné pour les Universal Links/App Links" },
+        { "left": "Ambiguïté de schéma personnalisé", "right": "Risque que plusieurs applications différentes revendiquent le même préfixe d'URL personnalisé, sans garantie d'unicité" }
+      ],
+      "correct_answer_explanation": "Ces mécanismes couvrent les deux scénarios essentiels du deep linking (démarrage à froid et application active), ainsi que les avantages et risques respectifs des Universal Links et des schémas personnalisés.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "getInitialURL gère le démarrage à froid, addEventListener gère l'application active, la vérification de domaine évite l'ambiguïté du schéma personnalisé.",
+      "concept_tested": "mecanismes_deep_linking_synthese"
+    },
+    {
+      "id_temp": "deeplink-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi privilégier les Universal Links/App Links (plutôt qu'un simple schéma personnalisé), tout en gérant soigneusement à la fois le démarrage à froid et l'application déjà active, constitue-t-il une approche robuste pour le deep linking d'une application mobile ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'utiliser un schéma d'URL personnalisé au sein d'une application ayant également mis en place des Universal Links, ces deux mécanismes étant mutuellement exclusifs.", "is_correct": false },
+        { "id": "b", "text": "Parce que les Universal Links/App Links éliminent le risque d'ambiguïté entre applications concurrentes revendiquant le même préfixe, contrairement à un schéma personnalisé (comme démontré dans ce module) ; et parce que gérer à la fois Linking.getInitialURL (démarrage à froid) et Linking.addEventListener (application déjà active) garantit que l'utilisateur atteint effectivement l'écran attendu, quel que soit l'état de l'application au moment où il suit le lien, plutôt que de fonctionner uniquement dans l'un des deux scénarios.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois les Universal Links correctement configurés, il devient inutile de continuer à tester l'application sur un appareil réel avant sa publication.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un schéma d'URL personnalisé est systématiquement plus rapide à ouvrir qu'un Universal Link, rendant ce dernier réservé uniquement aux applications ne nécessitant aucune rapidité d'ouverture.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les Universal Links/App Links éliminent le risque d'ambiguïté entre applications concurrentes, contrairement à un schéma personnalisé. Gérer à la fois getInitialURL et addEventListener garantit que l'utilisateur atteint l'écran attendu, quel que soit l'état de l'application au moment où il suit le lien.",
+      "wrong_answer_explanations": {
+        "a": "Une application peut parfaitement combiner un schéma personnalisé et des Universal Links simultanément ; ce ne sont absolument pas des mécanismes mutuellement exclusifs.",
+        "c": "La mise en place correcte des Universal Links ne dispense jamais de tester l'application sur un appareil réel, notamment pour vérifier le comportement réel du deep linking dans les deux scénarios.",
+        "d": "Aucune différence de vitesse d'ouverture significative ne justifie ce choix ; la robustesse (unicité, repli web) est la raison principale de préférer les Universal Links, pas la rapidité."
+      },
+      "memory_tip": "Universal Links évitent l'ambiguïté d'unicité, et gérer les deux scénarios (froid/actif) garantit d'atteindre l'écran attendu dans tous les cas.",
+      "concept_tested": "importance_universal_links_gestion_complete"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Lien profond (deep link)",
+      "short_definition": "Lien permettant d'ouvrir directement une application sur un écran précis, plutôt que sur son écran d'accueil par défaut.",
+      "concrete_example": "monapp://produit/123 ouvre directement la fiche du produit 123."
+    },
+    {
+      "term": "Universal Links / App Links",
+      "short_definition": "Liens utilisant de véritables URL https://, vérifiés via la propriété d'un domaine, avec repli possible vers une page web.",
+      "concrete_example": "https://monapplication.com/produit/123 ouvre l'application si installée, sinon la page web équivalente."
+    },
+    {
+      "term": "Linking.getInitialURL",
+      "short_definition": "Fonction récupérant l'URL ayant servi à lancer l'application lors d'un démarrage à froid.",
+      "concrete_example": "const url = await Linking.getInitialURL(); pour gérer un lien profond ayant déclenché le lancement de l'application."
+    },
+    {
+      "term": "Linking.addEventListener",
+      "short_definition": "Fonction réagissant à un lien profond reçu alors que l'application est déjà en cours d'exécution.",
+      "concrete_example": "Linking.addEventListener('url', (evenement) => { gererLienEntrant(evenement.url); });"
+    }
+  ]
+}

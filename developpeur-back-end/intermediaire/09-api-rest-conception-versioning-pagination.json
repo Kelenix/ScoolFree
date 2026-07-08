@@ -1,0 +1,351 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "intermediaire",
+  "module": "API REST — Conception (versioning, pagination, filtrage)",
+  "lesson": {
+    "title": "Concevoir une API qui évolue sans tout casser",
+    "duration_estimate_minutes": 7,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le versioning d'une API (comme /api/v1/produits) permet de faire évoluer son comportement sans casser les clients existants qui dépendent encore de l'ancienne version, en leur laissant le temps de migrer vers la nouvelle."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "La pagination limite le nombre de résultats renvoyés en une seule requête (comme 20 éléments par page), évitant de transférer et de traiter d'un coup un volume de données potentiellement énorme."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Le filtrage et le tri, exprimés via des paramètres de requête (comme ?categorie=electronique&tri=prix), permettent au client de préciser exactement quel sous-ensemble de données il souhaite recevoir, plutôt que de toujours recevoir l'intégralité d'une collection."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "La pagination fonctionne comme les résultats d'un moteur de recherche : plutôt que d'afficher des millions de résultats sur une seule page interminable, ils sont répartis par lots de 10 ou 20, avec la possibilité de naviguer vers la page suivante à la demande."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "api-conception-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi inclut-on souvent un numéro de version directement dans l'URL d'une API, comme /api/v1/produits ?",
+      "code_snippet": "GET /api/v1/produits\nGET /api/v2/produits",
+      "choices": [
+        { "id": "a", "text": "Cela permet de faire évoluer le comportement de l'API (en publiant une v2, par exemple) sans casser immédiatement les clients existants qui continuent d'utiliser la v1, leur laissant le temps de migrer.", "is_correct": true },
+        { "id": "b", "text": "Le numéro de version est requis par la spécification HTTP elle-même, sans exception possible.", "is_correct": false },
+        { "id": "c", "text": "Cela accélère automatiquement le traitement de toutes les requêtes, quel que soit leur contenu réel.", "is_correct": false },
+        { "id": "d", "text": "Cela remplace complètement le besoin de documenter les changements apportés à l'API au fil du temps.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une API évolue avec le temps : des champs peuvent changer de nom, des comportements peuvent être modifiés, des endpoints peuvent être restructurés. Sans versioning, ces changements casseraient immédiatement tous les clients existants qui n'auraient pas anticipé cette évolution. En introduisant une nouvelle version (v2) tout en maintenant l'ancienne (v1) disponible pendant une période de transition, les clients existants continuent de fonctionner normalement, avec le temps de migrer vers la nouvelle version à leur propre rythme.",
+      "wrong_answer_explanations": {
+        "b": "HTTP lui-même n'impose aucune exigence de versioning dans l'URL ; c'est une convention de conception d'API largement adoptée, mais pas une obligation du protocole sous-jacent.",
+        "c": "Le versioning n'a aucun impact direct sur la vitesse de traitement des requêtes ; c'est une pratique de gestion du cycle de vie de l'API, pas une optimisation de performance.",
+        "d": "Le versioning et la documentation sont deux pratiques complémentaires mais distinctes ; le versioning ne dispense jamais de documenter clairement les changements apportés entre les versions."
+      },
+      "memory_tip": "Le versioning permet de faire évoluer une API sans casser immédiatement les clients existants dépendant d'une version antérieure.",
+      "concept_tested": "raison_versioning_api"
+    },
+    {
+      "id_temp": "api-conception-002",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la pagination permet de limiter le nombre de résultats renvoyés en une seule requête, évitant de transférer et de traiter d'un coup un volume de données potentiellement très important.",
+      "code_snippet": "GET /api/produits?page=2&limite=20",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Sans pagination, une requête vers une collection contenant des milliers, voire des millions de lignes, renverrait l'intégralité de ces données en une seule réponse, un volume potentiellement énorme à transférer sur le réseau et à traiter côté client. La pagination, en limitant le nombre de résultats par page (ici, 20 éléments pour la page 2), rend chaque requête individuelle plus légère et plus rapide à traiter, tout en permettant de naviguer entre les différentes pages selon le besoin réel du client.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le rôle précis de la pagination, justement conçue pour éviter de transférer et traiter d'un coup un volume de données potentiellement énorme."
+      },
+      "memory_tip": "La pagination limite le volume de données transféré et traité par requête, en le répartissant sur plusieurs pages.",
+      "concept_tested": "role_pagination"
+    },
+    {
+      "id_temp": "api-conception-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le type de paramètre utilisé pour filtrer ou paginer une collection dans une API REST, plutôt que de l'inclure dans le chemin de l'URL.",
+      "code_snippet": "GET /api/produits___categorie=electronique&page=1",
+      "choices": [
+        { "id": "a", "text": "/", "is_correct": false },
+        { "id": "b", "text": "?", "is_correct": true },
+        { "id": "c", "text": "#", "is_correct": false },
+        { "id": "d", "text": ":", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le point d'interrogation (?) introduit les paramètres de requête (query parameters) d'une URL, utilisés conventionnellement pour filtrer, trier, ou paginer une collection, comme ?categorie=electronique&page=1. Ces paramètres sont distincts du chemin de l'URL lui-même (/api/produits), qui identifie la ressource ou la collection concernée, alors que les paramètres de requête précisent des options ou des filtres à appliquer sur cette collection.",
+      "wrong_answer_explanations": {
+        "a": "La barre oblique (/) sépare les segments du chemin d'une URL, identifiant une ressource précise, pas les paramètres de filtrage ou de pagination.",
+        "c": "Le dièse (#) introduit un fragment d'URL, généralement utilisé côté client (navigation dans une page), sans rapport avec les paramètres de requête envoyés au serveur.",
+        "d": "Les deux-points (:) sont utilisés dans la définition d'une route pour désigner un paramètre dynamique du chemin (comme /produits/:id), pas pour les paramètres de requête après le point d'interrogation."
+      },
+      "memory_tip": "Le point d'interrogation (?) introduit les paramètres de requête, utilisés pour filtrer, trier ou paginer une collection.",
+      "concept_tested": "syntaxe_parametres_requete_api"
+    },
+    {
+      "id_temp": "api-conception-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec cette collection de 45 produits, que renvoie cette requête paginée ?",
+      "code_snippet": "GET /api/produits?page=2&limite=20\n\n// La collection contient 45 produits au total, numérotés de 1 à 45.",
+      "choices": [
+        { "id": "a", "text": "Les produits numérotés de 1 à 20, correspondant à la toute première page, quel que soit le numéro de page demandé.", "is_correct": false },
+        { "id": "b", "text": "Les 45 produits en intégralité, la pagination n'ayant aucun effet réel sur le nombre de résultats renvoyés.", "is_correct": false },
+        { "id": "c", "text": "Les produits numérotés de 21 à 40, la deuxième tranche de 20 produits, correspondant à la page 2 demandée.", "is_correct": true },
+        { "id": "d", "text": "Une erreur, car la page 2 dépasserait le nombre total de produits disponibles.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec une limite de 20 éléments par page, la page 1 contiendrait les produits 1 à 20, et la page 2 (demandée ici) contient logiquement les 20 produits suivants, soit les produits numérotés de 21 à 40. La page 3 ne contiendrait alors que les 5 produits restants (41 à 45), la collection totale ne comptant que 45 produits.",
+      "wrong_answer_explanations": {
+        "a": "Le paramètre page=2 précise explicitement que l'on souhaite la deuxième tranche de résultats, pas la première ; la pagination doit refléter le numéro de page réellement demandé.",
+        "b": "La pagination limite justement le nombre de résultats renvoyés par requête à la valeur précisée (20 ici), plutôt que de toujours renvoyer l'intégralité de la collection.",
+        "d": "45 produits au total, avec 20 par page, donnent trois pages possibles (20, 20, puis 5) ; la page 2 reste donc parfaitement valide et atteignable dans ce contexte."
+      },
+      "memory_tip": "La page N d'une collection paginée contient les éléments situés entre (N-1) × limite + 1 et N × limite.",
+      "concept_tested": "calcul_contenu_page_paginee"
+    },
+    {
+      "id_temp": "api-conception-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque paramètre de requête courant d'une API REST à son rôle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "page / limite", "right": "Précise quelle tranche de résultats renvoyer, pour la pagination" },
+        { "left": "tri (sort)", "right": "Précise selon quelle colonne et quel ordre trier les résultats" },
+        { "left": "categorie (filtre)", "right": "Restreint les résultats à un sous-ensemble précis de la collection" },
+        { "left": "champs (fields)", "right": "Précise quelles colonnes inclure dans la réponse, réduisant son volume" }
+      ],
+      "correct_answer_explanation": "Ces paramètres de requête courants permettent au client de personnaliser précisément ce qu'il reçoit d'une API REST. La pagination limite le volume par requête. Le tri organise l'ordre des résultats. Le filtrage restreint la collection à un sous-ensemble pertinent. Et la sélection de champs réduit encore davantage le volume transféré, en ne renvoyant que les colonnes réellement nécessaires au client, plutôt que l'intégralité de chaque ressource.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "page/limite pagine, tri ordonne, filtre restreint, champs réduit le volume renvoyé par ressource.",
+      "concept_tested": "vocabulaire_parametres_conception_api"
+    },
+    {
+      "id_temp": "api-conception-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il recommandé d'inclure des métadonnées de pagination (comme le nombre total de pages ou d'éléments) dans la réponse d'une API paginée, plutôt que de renvoyer uniquement la liste des résultats de la page demandée ?",
+      "code_snippet": "{\n  \"donnees\": [ /* 20 produits */ ],\n  \"pagination\": { \"pageActuelle\": 2, \"totalPages\": 3, \"totalElements\": 45 }\n}",
+      "choices": [
+        { "id": "a", "text": "Ces métadonnées sont obligatoires selon la spécification HTTP, sans exception possible.", "is_correct": false },
+        { "id": "b", "text": "Ces métadonnées remplacent complètement le besoin d'inclure les données réelles demandées dans la réponse.", "is_correct": false },
+        { "id": "c", "text": "Ces métadonnées sont utiles uniquement pour des collections de moins de 10 éléments au total.", "is_correct": false },
+        { "id": "d", "text": "Sans ces informations, le client ne saurait pas combien de pages existent au total, ni s'il reste des résultats supplémentaires à récupérer, l'obligeant à deviner ou à faire des requêtes inutiles pour le découvrir.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Sans métadonnées de pagination, un client naviguant page par page ne saurait pas quand s'arrêter (a-t-il atteint la dernière page ?), ni combien de résultats existent au total pour éventuellement afficher un indicateur de progression à l'utilisateur final. Inclure ces informations (page actuelle, nombre total de pages, nombre total d'éléments) dans la réponse permet au client de construire une interface de navigation complète et informative, sans avoir à deviner ou à multiplier les requêtes juste pour obtenir ces informations de contexte.",
+      "wrong_answer_explanations": {
+        "a": "HTTP n'impose aucune structure de réponse particulière ; l'inclusion de métadonnées de pagination est une bonne pratique de conception d'API, pas une obligation du protocole lui-même.",
+        "b": "Les métadonnées de pagination accompagnent les données réelles demandées, elles ne les remplacent jamais ; une réponse paginée bien conçue inclut les deux éléments simultanément.",
+        "c": "Ces métadonnées sont particulièrement utiles justement pour de grandes collections, où naviguer sans repère deviendrait rapidement confus ; elles ne sont pas limitées aux petites collections."
+      },
+      "memory_tip": "Les métadonnées de pagination permettent au client de savoir combien de pages existent, sans deviner ni multiplier les requêtes inutiles.",
+      "concept_tested": "utilite_metadonnees_pagination"
+    },
+    {
+      "id_temp": "api-conception-007",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette API de filtrage laisse un client injecter n'importe quel nom de colonne arbitraire dans la clause de tri, un risque de sécurité. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: app.get(\"/produits\", (req, res) => {\n2:   const colonneTri = req.query.tri;\n3:   const requete = \"SELECT * FROM produits ORDER BY \" + colonneTri;\n4:   connexion.query(requete, (erreur, resultats) => res.send(resultats));\n5: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : la valeur de colonneTri, fournie directement par le client, est concaténée sans validation dans la clause ORDER BY, un nom de colonne ne pouvant généralement pas être passé en tant que paramètre lié classique, rendant cette approche vulnérable à une injection si elle n'est pas vérifiée contre une liste blanche de colonnes autorisées.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 2", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Contrairement aux valeurs classiques (comme un id ou un nom de recherche), un nom de colonne dans une clause ORDER BY ne peut généralement pas être fourni via un paramètre lié classique des requêtes préparées, car ce ne serait plus interprété comme un nom de colonne valide. Cela rend cette situation particulièrement risquée : sans validation explicite (par exemple, vérifier que colonneTri fait partie d'une liste blanche de colonnes autorisées comme ['nom', 'prix', 'date']), un attaquant pourrait fournir une valeur arbitraire, potentiellement dangereuse ou perturbatrice pour la requête.",
+      "wrong_answer_explanations": {
+        "b": "La déclaration de la route est syntaxiquement correcte ; le problème concerne le traitement de la valeur reçue plus loin dans le code.",
+        "c": "La récupération du paramètre de requête tri est syntaxiquement correcte ; le problème est l'absence de validation de cette valeur avant son utilisation.",
+        "d": "L'exécution de la requête et l'envoi de la réponse sont syntaxiquement corrects ; le problème réside dans la construction de la requête à la ligne précédente."
+      },
+      "memory_tip": "Un nom de colonne dans une clause ORDER BY doit être validé contre une liste blanche, car il ne peut généralement pas être protégé par un simple paramètre lié.",
+      "concept_tested": "risque_injection_nom_colonne_tri"
+    },
+    {
+      "id_temp": "api-conception-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes de traitement d'une requête vers une API paginée et filtrée.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le client envoie une requête avec des paramètres de filtrage, de tri et de pagination." },
+        { "id": "b", "text": "Le serveur valide ces paramètres (format attendu, valeurs autorisées)." },
+        { "id": "c", "text": "Le serveur construit une requête vers la base de données appliquant ces critères." },
+        { "id": "d", "text": "Le serveur renvoie les résultats de la page demandée, accompagnés des métadonnées de pagination." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Ce cycle illustre le traitement typique d'une requête vers une API paginée et filtrée : le client précise ses critères via des paramètres de requête, le serveur valide ces critères avant de les utiliser (pour éviter des valeurs invalides ou malveillantes), construit ensuite une requête appropriée vers la base de données, et renvoie enfin les résultats correspondants, accompagnés des métadonnées nécessaires pour que le client puisse naviguer efficacement dans l'ensemble de la collection.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Requête avec paramètres, validation côté serveur, construction de la requête base de données, puis réponse avec métadonnées.",
+      "concept_tested": "cycle_requete_api_paginee_filtree"
+    },
+    {
+      "id_temp": "api-conception-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : sans limite maximale imposée côté serveur sur la valeur du paramètre de pagination (comme limite=100000), un client pourrait forcer le serveur à traiter et renvoyer un volume de données disproportionné, à l'encontre même de l'objectif de la pagination.",
+      "code_snippet": "const limite = Math.min(parseInt(req.query.limite) || 20, 100);",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Si le serveur fait aveuglément confiance à la valeur de limite fournie par le client, sans plafond maximal, un client (malveillant ou simplement mal informé) pourrait demander une limite énorme, annulant l'intérêt même de la pagination et surchargeant potentiellement le serveur ou le réseau. Le code fourni illustre justement une bonne pratique : Math.min(..., 100) garantit que la limite effective ne dépassera jamais 100, quelle que soit la valeur demandée par le client, tout en offrant 20 comme valeur par défaut si aucune limite n'est précisée.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse sous-estimerait un risque réel : sans plafond maximal imposé côté serveur, un client pourrait effectivement demander un volume de données disproportionné, contournant l'objectif protecteur de la pagination."
+      },
+      "memory_tip": "Toujours plafonner côté serveur la valeur maximale de limite acceptée, indépendamment de ce que le client demande.",
+      "concept_tested": "necessite_plafond_limite_pagination"
+    },
+    {
+      "id_temp": "api-conception-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le terme désignant la pratique consistant à maintenir plusieurs versions d'une API disponibles simultanément, pendant une période de transition.",
+      "code_snippet": "/api/v1/produits et /api/v2/produits coexistent temporairement, une pratique appelée ___ de l'API.",
+      "choices": [
+        { "id": "a", "text": "chiffrement", "is_correct": false },
+        { "id": "b", "text": "versioning", "is_correct": true },
+        { "id": "c", "text": "pagination", "is_correct": false },
+        { "id": "d", "text": "authentification", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le versioning (ou versionnement) d'une API désigne la pratique consistant à maintenir plusieurs versions coexistantes, permettant aux clients existants de continuer à fonctionner avec une ancienne version pendant qu'une nouvelle version, potentiellement incompatible, est progressivement adoptée par les nouveaux développements.",
+      "wrong_answer_explanations": {
+        "a": "Le chiffrement concerne la protection des données en transit, un concept totalement distinct de la gestion des versions d'une API.",
+        "c": "La pagination concerne la limitation du nombre de résultats renvoyés par requête, un concept distinct de la gestion des versions coexistantes.",
+        "d": "L'authentification concerne la vérification de l'identité d'un client, un concept distinct de la gestion des versions coexistantes d'une API."
+      },
+      "memory_tip": "Le versioning permet à plusieurs versions d'une API de coexister temporairement, facilitant une transition progressive.",
+      "concept_tested": "definition_versioning_terme"
+    },
+    {
+      "id_temp": "api-conception-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence entre placer le numéro de version dans l'URL (/api/v1/produits) et le placer dans un en-tête HTTP personnalisé (comme Accept-Version: v1) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Ces deux approches produisent techniquement un résultat identique en tout point, sans aucune différence pratique.", "is_correct": false },
+        { "id": "b", "text": "Seule la version dans l'URL est reconnue par le protocole HTTP ; un en-tête personnalisé pour la version est toujours rejeté.", "is_correct": false },
+        { "id": "c", "text": "La version dans l'URL est visible et explicite pour quiconque consulte l'URL (facilitant les tests manuels ou le partage de liens), alors qu'un en-tête garde l'URL plus 'propre' mais rend la version moins visible sans inspecter les détails de la requête.", "is_correct": true },
+        { "id": "d", "text": "Un en-tête personnalisé pour la version ne peut être utilisé qu'avec la méthode POST, jamais avec GET.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ces deux approches sont toutes deux valides et utilisées en pratique, avec un compromis différent : inclure la version dans l'URL la rend immédiatement visible et facile à tester manuellement (en visitant simplement l'URL dans un navigateur, par exemple), tandis qu'un en-tête personnalisé garde des URL plus stables et 'propres' dans le temps, mais nécessite d'inspecter les en-têtes de la requête pour connaître la version réellement utilisée, un détail moins immédiatement visible.",
+      "wrong_answer_explanations": {
+        "a": "Ces deux approches ont des implications pratiques réelles et différentes, notamment sur la visibilité de la version et la stabilité des URL dans le temps ; elles ne sont pas strictement équivalentes en tout point.",
+        "b": "HTTP permet parfaitement l'utilisation d'en-têtes personnalisés ; un en-tête comme Accept-Version n'est jamais rejeté par le protocole lui-même, c'est au serveur de choisir de l'interpréter ou non selon sa propre conception.",
+        "d": "Un en-tête HTTP personnalisé peut être inclus dans une requête utilisant n'importe quelle méthode (GET, POST, ou autre) ; ce n'est pas une limitation propre à une méthode particulière."
+      },
+      "memory_tip": "Version dans l'URL : visible et facile à tester ; version en en-tête : URL plus stable, mais moins immédiatement visible.",
+      "concept_tested": "comparaison_versioning_url_vs_entete"
+    },
+    {
+      "id_temp": "api-conception-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec cette requête filtrant et triant une collection, dans quel ordre les critères sont-ils généralement appliqués par le serveur ?",
+      "code_snippet": "GET /api/produits?categorie=electronique&tri=prix&page=1&limite=10",
+      "choices": [
+        { "id": "a", "text": "D'abord la pagination, puis le filtrage, puis le tri, un ordre fixe imposé par la spécification HTTP elle-même.", "is_correct": false },
+        { "id": "b", "text": "Ces quatre paramètres sont totalement indépendants et n'ont aucune interaction logique entre eux.", "is_correct": false },
+        { "id": "c", "text": "L'ordre d'application dépend uniquement de l'ordre dans lequel les paramètres apparaissent dans l'URL elle-même.", "is_correct": false },
+        { "id": "d", "text": "D'abord le filtrage par catégorie (pour réduire l'ensemble aux produits électroniques), puis le tri par prix sur cet ensemble filtré, puis la pagination pour n'en renvoyer que la tranche demandée.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Logiquement, filtrer d'abord (ne garder que les produits électroniques) réduit l'ensemble de travail avant de le trier (par prix), puis la pagination s'applique en dernier sur ce résultat déjà filtré et trié, pour n'en renvoyer que la tranche demandée (la première page de 10 éléments ici). Appliquer ces étapes dans un ordre différent (comme paginer avant de filtrer) produirait des résultats incorrects ou incohérents, ne représentant pas fidèlement l'intention réelle de la requête.",
+      "wrong_answer_explanations": {
+        "a": "HTTP n'impose aucun ordre particulier d'application de ces critères ; c'est la logique métier de l'application (ou de la requête à la base de données) qui détermine cet ordre, généralement filtrage puis tri puis pagination.",
+        "b": "Ces paramètres sont au contraire fortement interdépendants dans leur application logique : paginer avant de filtrer, par exemple, donnerait un résultat incorrect ne représentant pas la bonne tranche de l'ensemble filtré.",
+        "c": "L'ordre des paramètres dans l'URL n'a généralement aucune importance ni influence sur l'ordre logique de traitement appliqué côté serveur, qui suit sa propre logique métier, indépendamment de l'ordre d'écriture dans l'URL."
+      },
+      "memory_tip": "Logiquement : filtrer d'abord, trier ensuite sur l'ensemble filtré, puis paginer en dernier sur ce résultat trié.",
+      "concept_tested": "ordre_logique_filtrage_tri_pagination"
+    },
+    {
+      "id_temp": "api-conception-013",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette API paginée renvoie systématiquement la première page, quel que soit le numéro de page demandé par le client. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: app.get(\"/produits\", (req, res) => {\n2:   const page = req.query.page;\n3:   const limite = 20;\n4:   const decalage = 0;\n5:   const requete = \"SELECT * FROM produits LIMIT \" + limite + \" OFFSET \" + decalage;\n6:   connexion.query(requete, (erreur, resultats) => res.send(resultats));\n7: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 4 : la variable decalage est fixée à 0 de façon rigide, sans jamais être calculée à partir du paramètre page réellement reçu, donc la requête renvoie toujours le tout début de la collection, peu importe la page demandée.", "is_correct": true },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 6", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La variable decalage (offset) devrait être calculée à partir du numéro de page réellement demandé, par exemple avec (page - 1) * limite, pour que la page 2 corresponde à un décalage de 20 (sautant les 20 premiers résultats déjà vus en page 1). Ici, decalage est fixé rigidement à 0, ignorant totalement la valeur de page reçue à la ligne 2, ce qui explique pourquoi la requête renvoie toujours les 20 premiers résultats de la collection, peu importe la page réellement demandée par le client.",
+      "wrong_answer_explanations": {
+        "a": "La récupération du paramètre page est syntaxiquement correcte ; le problème est que cette valeur récupérée n'est ensuite jamais réellement utilisée dans le calcul du décalage.",
+        "c": "La définition d'une limite fixe de 20 éléments par page est parfaitement raisonnable et correcte en elle-même.",
+        "d": "L'exécution de la requête et l'envoi de la réponse sont syntaxiquement corrects ; le problème vient du calcul erroné du décalage effectué avant cette exécution."
+      },
+      "memory_tip": "Le décalage (offset) d'une pagination doit être calculé à partir du numéro de page réellement reçu, jamais fixé de façon rigide.",
+      "concept_tested": "erreur_offset_fixe_ignore_page"
+    },
+    {
+      "id_temp": "api-conception-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque bonne pratique de conception d'API à sa justification.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Plafonner la valeur maximale de limite", "right": "Empêche un client de forcer un volume de données disproportionné" },
+        { "left": "Valider un nom de colonne de tri contre une liste blanche", "right": "Empêche l'injection d'un nom de colonne arbitraire ou dangereux" },
+        { "left": "Calculer le décalage à partir du numéro de page reçu", "right": "Garantit que chaque page renvoie bien la tranche correspondante" },
+        { "left": "Inclure des métadonnées de pagination dans la réponse", "right": "Permet au client de savoir combien de pages restent à parcourir" }
+      ],
+      "correct_answer_explanation": "Ces quatre bonnes pratiques couvrent les pièges les plus fréquents rencontrés lors de la conception d'une API paginée et filtrée. Elles partagent toutes le même objectif : offrir au client une navigation fiable et prévisible dans une collection de données, tout en protégeant le serveur contre des requêtes disproportionnées ou malveillantes.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ces bonnes pratiques offrent une navigation fiable au client, tout en protégeant le serveur contre des requêtes disproportionnées.",
+      "concept_tested": "synthese_bonnes_pratiques_conception_api"
+    },
+    {
+      "id_temp": "api-conception-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une pagination par curseur (cursor-based pagination, utilisant un identifiant de référence plutôt qu'un numéro de page) est-elle parfois préférée à une pagination par numéro de page classique pour de très grandes collections en évolution constante ?",
+      "code_snippet": "GET /api/produits?apres=id_1234&limite=20",
+      "choices": [
+        { "id": "a", "text": "La pagination par numéro de page peut produire des résultats incohérents (doublons ou éléments manqués) si des lignes sont ajoutées ou supprimées entre deux requêtes successives, alors qu'un curseur basé sur un identifiant stable reste cohérent même si la collection évolue entre-temps.", "is_correct": true },
+        { "id": "b", "text": "La pagination par curseur est techniquement incompatible avec le tri des résultats, contrairement à la pagination par numéro de page.", "is_correct": false },
+        { "id": "c", "text": "La pagination par curseur ne peut fonctionner qu'avec des collections de moins de 100 éléments au total.", "is_correct": false },
+        { "id": "d", "text": "La pagination par numéro de page est plus rapide dans absolument tous les contextes, sans aucune exception.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec une pagination par numéro de page classique (basée sur un OFFSET), si un élément est ajouté ou supprimé entre deux requêtes successives d'un même client, le décalage des lignes restantes peut provoquer l'apparition de doublons ou l'omission de certains éléments d'une page à l'autre. Une pagination par curseur, en revanche, s'appuie sur un identifiant de référence stable (comme le dernier id vu), garantissant que la page suivante démarre toujours précisément après cet élément, indépendamment des insertions ou suppressions survenues entre-temps ailleurs dans la collection.",
+      "wrong_answer_explanations": {
+        "b": "La pagination par curseur peut parfaitement être combinée avec un tri, à condition que le curseur soit défini de façon cohérente avec ce tri (par exemple, en combinant l'identifiant avec la valeur triée) ; ce n'est pas une incompatibilité technique.",
+        "c": "La pagination par curseur est justement particulièrement adaptée aux très grandes collections, en constante évolution ; ce n'est pas une technique limitée aux petites collections.",
+        "d": "La performance relative des deux approches dépend du contexte et de l'implémentation ; la pagination par numéro de page n'est pas systématiquement plus rapide dans tous les cas, notamment sur de très grandes tables où un OFFSET élevé peut devenir coûteux."
+      },
+      "memory_tip": "La pagination par curseur reste cohérente même si la collection évolue entre deux requêtes, contrairement à une pagination par numéro de page classique.",
+      "concept_tested": "avantage_pagination_curseur_vs_page"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Versioning d'API",
+      "short_definition": "Pratique de maintenir plusieurs versions coexistantes d'une API, facilitant une transition progressive.",
+      "concrete_example": "/api/v1/produits et /api/v2/produits peuvent coexister temporairement."
+    },
+    {
+      "term": "Pagination",
+      "short_definition": "Limitation du nombre de résultats renvoyés par requête, répartis sur plusieurs pages.",
+      "concrete_example": "?page=2&limite=20 demande la deuxième tranche de 20 résultats."
+    },
+    {
+      "term": "Filtrage",
+      "short_definition": "Restriction des résultats d'une collection à un sous-ensemble précis, via des paramètres de requête.",
+      "concrete_example": "?categorie=electronique ne renvoie que les produits de cette catégorie."
+    },
+    {
+      "term": "Pagination par curseur",
+      "short_definition": "Pagination basée sur un identifiant de référence stable, plutôt qu'un numéro de page.",
+      "concrete_example": "?apres=id_1234 demande les éléments suivant celui identifié par id_1234."
+    }
+  ]
+}

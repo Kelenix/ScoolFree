@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "intermediaire",
+  "module": "Débogage et outils de développement",
+  "lesson": {
+    "title": "Déboguer efficacement au-delà de console.log",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "console.log convient bien pour vérifier ponctuellement une valeur précise, mais ne permet pas d'explorer facilement l'ensemble de l'arbre de composants, l'historique des props et de l'état, ou le détail des requêtes réseau, contrairement à des outils dédiés comme React DevTools ou Flipper."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "React DevTools permet d'inspecter les props et l'état actuel de n'importe quel composant de l'arbre en cours d'exécution. Flipper regroupe en un seul endroit plusieurs vues complémentaires : réseau, mise en page, journaux, plantages."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "LogBox affiche directement, en superposition sur l'application, les erreurs et avertissements survenus, tandis que le terminal Metro conserve un flux continu de journaux utile pour retracer une séquence d'événements dans le temps."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Les source maps permettent de faire correspondre une trace d'erreur obtenue depuis le code transformé (empaqueté, minifié) livré en production avec les noms de fichiers et numéros de ligne du code source original, rendant possible le diagnostic d'un plantage malgré cette transformation."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Déboguer uniquement avec console.log ressemble à chercher un objet perdu à la seule lumière d'une lampe de poche, un point à la fois ; des outils comme React DevTools ou Flipper ressemblent plutôt à allumer la lumière de toute la pièce d'un coup."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "debug-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la principale limite de console.log lorsqu'il s'agit de déboguer un problème complexe impliquant plusieurs composants, leur état et leurs props ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "console.log convient bien pour vérifier ponctuellement une valeur précise à un instant donné, mais ne permet pas d'explorer facilement l'ensemble de l'arbre de composants, l'historique de leurs props et de leur état, ou le détail des requêtes réseau effectuées, contrairement à des outils dédiés comme React DevTools ou Flipper.", "is_correct": true },
+        { "id": "b", "text": "console.log ne peut techniquement afficher que des valeurs numériques, jamais des chaînes de caractères ou des objets JavaScript complexes.", "is_correct": false },
+        { "id": "c", "text": "console.log ralentit systématiquement le temps de compilation de l'application de plusieurs minutes à chaque appel, quel que soit son emplacement dans le code.", "is_correct": false },
+        { "id": "d", "text": "console.log ne fonctionne techniquement que sur la plateforme iOS, nécessitant un outil totalement différent pour déboguer une application Android.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "console.log convient bien pour vérifier ponctuellement une valeur précise à un instant donné, mais ne permet pas d'explorer facilement l'ensemble de l'arbre de composants, l'historique de leurs props et de leur état, ou le détail des requêtes réseau effectuées, contrairement à des outils dédiés comme React DevTools ou Flipper.",
+      "wrong_answer_explanations": {
+        "b": "console.log peut parfaitement afficher des chaînes de caractères, des objets, des tableaux ou tout autre type de valeur JavaScript, pas uniquement des nombres.",
+        "c": "console.log n'a aucun effet mesurable sur le temps de compilation de l'application ; son impact se limite à l'affichage d'informations dans la console au moment de son exécution.",
+        "d": "console.log fonctionne de façon identique sur iOS et Android ; ce n'est pas un outil limité à une seule plateforme."
+      },
+      "memory_tip": "console.log convient aux vérifications ponctuelles, mais pas à l'exploration complète de l'état et des props d'une application.",
+      "concept_tested": "limite_console_log"
+    },
+    {
+      "id_temp": "debug-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : React DevTools permet d'inspecter les props et l'état actuel de n'importe quel composant de l'arbre en cours d'exécution, sans avoir besoin d'ajouter temporairement des instructions console.log à divers endroits du code pour obtenir ces mêmes informations.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : React DevTools permet d'inspecter directement les props et l'état d'un composant, sans avoir besoin d'ajouter des console.log temporaires dans le code.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément l'un des principaux avantages de React DevTools par rapport à une exploration uniquement basée sur console.log."
+      },
+      "memory_tip": "React DevTools inspecte directement props et état, sans ajouter de console.log temporaires dans le code.",
+      "concept_tested": "avantage_react_devtools"
+    },
+    {
+      "id_temp": "debug-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de l'outil inspectant visuellement l'arbre de composants.",
+      "code_snippet": "___ permet d'inspecter visuellement l'arbre de composants d'une application React Native en cours d'exécution, en affichant les props et l'état de chaque composant sélectionné.",
+      "choices": [
+        { "id": "a", "text": "Metro", "is_correct": false },
+        { "id": "b", "text": "React DevTools", "is_correct": true },
+        { "id": "c", "text": "Babel", "is_correct": false },
+        { "id": "d", "text": "ESLint", "is_correct": false }
+      ],
+      "correct_answer_explanation": "React DevTools permet d'inspecter visuellement l'arbre de composants d'une application React Native en cours d'exécution, en affichant les props et l'état de chaque composant sélectionné.",
+      "wrong_answer_explanations": {
+        "a": "Metro est le bundler de React Native, responsable d'empaqueter le code JavaScript ; il ne fournit pas d'inspection visuelle de l'arbre de composants.",
+        "c": "Babel est un outil de transformation de code JavaScript, sans rapport avec l'inspection visuelle de composants en cours d'exécution.",
+        "d": "ESLint est un outil d'analyse statique du code, détectant des erreurs de style ou de syntaxe, sans rapport avec l'inspection de composants en cours d'exécution."
+      },
+      "memory_tip": "React DevTools inspecte visuellement l'arbre de composants, leurs props et leur état.",
+      "concept_tested": "definition_react_devtools"
+    },
+    {
+      "id_temp": "debug-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Qu'est-il possible de consulter directement dans React DevTools en sélectionnant ce composant CarteProduit affiché, sans modifier le code source ?",
+      "code_snippet": "function CarteProduit({ nom, prix }) {\n  const [favori, setFavori] = useState(false);\n  return (\n    <View>\n      <Text>{nom} - {prix}€</Text>\n    </View>\n  );\n}\n\n// Ce composant est sélectionné dans React DevTools pendant l'exécution de l'application.",
+      "choices": [
+        { "id": "a", "text": "Uniquement le code source complet du fichier définissant CarteProduit, sans aucune information sur ses valeurs actuelles.", "is_correct": false },
+        { "id": "b", "text": "Uniquement les styles CSS appliqués au composant, React DevTools ne donnant accès à aucune information relative aux props ou à l'état.", "is_correct": false },
+        { "id": "c", "text": "Les valeurs actuelles des props reçues (nom, prix) ainsi que la valeur actuelle de l'état interne du composant (favori, via le hook useState), permettant de vérifier en temps réel ce que le composant reçoit et gère, sans avoir à ajouter de console.log dans le code.", "is_correct": true },
+        { "id": "d", "text": "Uniquement le nombre total de fois où ce composant a été rendu depuis le tout premier lancement de l'application, sans accès à ses props ou son état actuels.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "React DevTools affiche les valeurs actuelles des props reçues (nom, prix) ainsi que la valeur actuelle de l'état interne du composant (favori), permettant de vérifier en temps réel ce que le composant reçoit et gère, sans avoir à ajouter de console.log dans le code.",
+      "wrong_answer_explanations": {
+        "a": "React DevTools ne se contente pas d'afficher le code source ; son intérêt principal est justement de montrer les valeurs actuelles (props, état) du composant en cours d'exécution.",
+        "b": "React DevTools donne accès aux props et à l'état d'un composant, en plus d'autres informations ; ce n'est absolument pas limité aux seuls styles visuels.",
+        "d": "React DevTools ne se limite pas à un simple compteur de rendus ; il permet d'inspecter en détail le contenu réel des props et de l'état du composant sélectionné."
+      },
+      "memory_tip": "React DevTools affiche en temps réel les props et l'état actuel d'un composant sélectionné, sans modification du code.",
+      "concept_tested": "fonctionnement_inspection_react_devtools"
+    },
+    {
+      "id_temp": "debug-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque outil de débogage à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "React DevTools", "right": "Outil permettant d'inspecter l'arbre de composants, leurs props et leur état, dans une application en cours d'exécution" },
+        { "left": "Flipper", "right": "Outil de bureau regroupant plusieurs fonctionnalités de débogage (réseau, mise en page, journaux, plantages) en un seul endroit" },
+        { "left": "LogBox", "right": "Superposition visuelle affichée directement dans l'application, montrant les erreurs et avertissements survenus pendant le développement" },
+        { "left": "Source maps", "right": "Fichiers permettant de faire correspondre le code transformé (empaqueté, minifié) livré à l'application avec le code source original, lisible par un humain" }
+      ],
+      "correct_answer_explanation": "Ces outils couvrent des besoins de débogage complémentaires : React DevTools pour les composants, Flipper pour une vue regroupée, LogBox pour les erreurs immédiates, et les source maps pour diagnostiquer des plantages en production.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "React DevTools inspecte les composants, Flipper regroupe plusieurs vues, LogBox signale immédiatement, les source maps traduisent le code minifié.",
+      "concept_tested": "elements_outils_debogage"
+    },
+    {
+      "id_temp": "debug-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi Flipper est-il souvent utilisé en complément de React DevTools et de console.log, plutôt qu'à leur place ou en étant totalement ignoré ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que Flipper remplace entièrement le besoin d'exécuter l'application sur un appareil ou un simulateur, en simulant l'intégralité de son comportement depuis un ordinateur de bureau.", "is_correct": false },
+        { "id": "b", "text": "Parce que Flipper interdit techniquement toute utilisation simultanée de console.log au sein d'une même session de débogage.", "is_correct": false },
+        { "id": "c", "text": "Parce que Flipper ne fonctionne techniquement qu'avec des applications ne contenant aucun composant React, uniquement du code natif pur.", "is_correct": false },
+        { "id": "d", "text": "Parce que Flipper regroupe en un seul endroit plusieurs vues complémentaires (inspection des requêtes réseau, de la mise en page, des journaux, des plantages...) qui, prises ensemble, couvrent des besoins de débogage plus larges que console.log ou React DevTools pris isolément, chacun de ces outils restant néanmoins utile pour des vérifications rapides et ciblées.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Flipper regroupe en un seul endroit plusieurs vues complémentaires (réseau, mise en page, journaux, plantages) qui, prises ensemble, couvrent des besoins de débogage plus larges que console.log ou React DevTools pris isolément, chacun restant néanmoins utile pour des vérifications rapides et ciblées.",
+      "wrong_answer_explanations": {
+        "a": "Flipper nécessite toujours une application réellement exécutée sur un appareil ou un simulateur ; il ne simule pas son comportement de façon totalement indépendante.",
+        "b": "Flipper n'interdit absolument pas l'utilisation simultanée de console.log ; les deux approches peuvent parfaitement être combinées pendant une même session de débogage.",
+        "c": "Flipper fonctionne parfaitement avec des applications React Native contenant de nombreux composants React ; ce n'est pas réservé au code natif pur."
+      },
+      "memory_tip": "Flipper regroupe plusieurs vues de débogage complémentaires, sans remplacer console.log ou React DevTools pour des vérifications ciblées.",
+      "concept_tested": "raison_complementarite_flipper"
+    },
+    {
+      "id_temp": "debug-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code, laissé tel quel après une session de débogage, pose un problème sérieux au-delà d'un simple encombrement de la console. Quel est ce problème ?",
+      "code_snippet": "1: async function connexion(email, motDePasse) {\n2:   console.log('Tentative de connexion avec', email, motDePasse);\n3:   const reponse = await fetch('https://api.exemple.com/connexion', {\n4:     method: 'POST',\n5:     body: JSON.stringify({ email, motDePasse })\n6:   });\n7:   return reponse.json();\n8: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : ce console.log affiche en clair le mot de passe de l'utilisateur ('motDePasse') dans les journaux de l'application ; au-delà d'un simple encombrement, cela expose une donnée particulièrement sensible dans des journaux potentiellement consultables (par exemple via des outils de collecte de logs), ce qui constitue un risque de sécurité sérieux, bien au-delà d'un console.log oublié affichant une donnée anodine.", "is_correct": true },
+        { "id": "b", "text": "Ligne 5 : JSON.stringify ne peut techniquement pas être utilisé pour transmettre un mot de passe dans le corps d'une requête réseau, quelle que soit la méthode utilisée.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : la méthode 'POST' ne peut techniquement pas être combinée avec une fonction async, provoquant un problème de sécurité indépendant du contenu du console.log.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : une fonction destinée à la connexion ne peut techniquement pas être nommée 'connexion', ce nom devant être réservé exclusivement à un composant d'interface.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ce console.log affiche en clair le mot de passe de l'utilisateur dans les journaux de l'application. Au-delà d'un simple encombrement, cela expose une donnée particulièrement sensible dans des journaux potentiellement consultables, ce qui constitue un risque de sécurité sérieux. Il faudrait retirer ce console.log, en particulier avant toute mise en production.",
+      "wrong_answer_explanations": {
+        "b": "JSON.stringify peut parfaitement être utilisé pour transmettre n'importe quelle donnée, y compris un mot de passe, dans le corps d'une requête réseau ; ce n'est pas la source du problème ici.",
+        "c": "La méthode 'POST' se combine parfaitement avec une fonction async ; ce n'est absolument pas une source de problème de sécurité indépendante du console.log.",
+        "d": "Une fonction peut porter n'importe quel nom valide choisi par le développeur, y compris 'connexion' ; ce n'est pas un nom réservé aux seuls composants d'interface."
+      },
+      "memory_tip": "Un console.log affichant une donnée sensible comme un mot de passe constitue un risque de sécurité, pas seulement un encombrement de la console.",
+      "concept_tested": "erreur_console_log_donnee_sensible"
+    },
+    {
+      "id_temp": "debug-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'une démarche de débogage systématique.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vérifier cette hypothèse en testant un correctif ciblé" },
+        { "id": "b", "text": "Reproduire le bug de façon fiable et répétable" },
+        { "id": "c", "text": "Formuler une hypothèse précise sur la cause probable du problème" },
+        { "id": "d", "text": "Inspecter l'état, les props ou les requêtes réseau réels au moment du problème, via un outil dédié comme React DevTools ou Flipper" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On reproduit d'abord le bug de façon fiable, puis on inspecte l'état, les props ou les requêtes réseau réels au moment du problème via un outil dédié. On formule ensuite une hypothèse précise sur la cause probable, avant de la vérifier en testant un correctif ciblé.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Reproduire le bug → inspecter avec un outil dédié → formuler une hypothèse → vérifier avec un correctif ciblé.",
+      "concept_tested": "ordre_demarche_debogage_systematique"
+    },
+    {
+      "id_temp": "debug-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Les source maps permettent de faire correspondre une trace d'erreur (stack trace) obtenue à partir du code transformé et livré (empaqueté, minifié) avec les noms de fichiers et numéros de ligne du code source original, rendant possible le diagnostic d'un plantage survenu en production malgré cette transformation du code.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : les source maps permettent de faire correspondre une trace d'erreur minifiée avec les noms de fichiers et numéros de ligne du code source original.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément le rôle des source maps, essentiel pour diagnostiquer un plantage survenu sur un build de production transformé."
+      },
+      "memory_tip": "Les source maps traduisent une trace d'erreur minifiée en noms de fichiers et lignes du code source d'origine.",
+      "concept_tested": "definition_source_maps"
+    },
+    {
+      "id_temp": "debug-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la superposition visuelle affichant erreurs et avertissements pendant le développement.",
+      "code_snippet": "___ est une superposition visuelle affichée directement par-dessus l'application pendant le développement, signalant immédiatement les erreurs et avertissements survenus, sans avoir à consulter un terminal séparé.",
+      "choices": [
+        { "id": "a", "text": "Metro", "is_correct": false },
+        { "id": "b", "text": "LogBox", "is_correct": true },
+        { "id": "c", "text": "Flipper", "is_correct": false },
+        { "id": "d", "text": "ESLint", "is_correct": false }
+      ],
+      "correct_answer_explanation": "LogBox est une superposition visuelle affichée directement par-dessus l'application pendant le développement, signalant immédiatement les erreurs et avertissements survenus.",
+      "wrong_answer_explanations": {
+        "a": "Metro est le bundler de React Native, générant les journaux du terminal, mais ce n'est pas lui qui affiche la superposition visuelle directement sur l'application.",
+        "c": "Flipper est un outil de bureau externe regroupant plusieurs vues de débogage, pas une superposition visuelle affichée directement sur l'application elle-même.",
+        "d": "ESLint est un outil d'analyse statique du code, sans rapport avec l'affichage d'erreurs en superposition sur l'application en cours d'exécution."
+      },
+      "memory_tip": "LogBox affiche en superposition sur l'application les erreurs et avertissements survenus pendant le développement.",
+      "concept_tested": "definition_logbox"
+    },
+    {
+      "id_temp": "debug-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quelle est la différence entre LogBox et les journaux affichés dans le terminal par Metro (le bundler de React Native), et pourquoi les deux restent-ils utiles ensemble ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "LogBox et les journaux du terminal Metro affichent rigoureusement les mêmes informations, sous une forme strictement identique, rendant l'un des deux totalement redondant.", "is_correct": false },
+        { "id": "b", "text": "LogBox ne peut afficher que des erreurs strictement liées au réseau, tandis que le terminal Metro n'affiche que des erreurs liées au style visuel des composants.", "is_correct": false },
+        { "id": "c", "text": "LogBox affiche directement, en superposition visuelle sur l'application elle-même, les erreurs et avertissements survenus, offrant une visibilité immédiate sans changer de fenêtre ; le terminal Metro, de son côté, conserve un flux continu de journaux (y compris des console.log ou des messages liés au bundler lui-même) souvent utile pour retracer une séquence d'événements dans le temps, au-delà de la dernière erreur affichée par LogBox.", "is_correct": true },
+        { "id": "d", "text": "LogBox remplace entièrement le terminal Metro depuis les versions récentes de React Native, ce dernier n'affichant plus aucune information utile au débogage.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "LogBox affiche directement, en superposition visuelle sur l'application, les erreurs et avertissements survenus, offrant une visibilité immédiate. Le terminal Metro conserve un flux continu de journaux, souvent utile pour retracer une séquence d'événements dans le temps, au-delà de la dernière erreur affichée par LogBox.",
+      "wrong_answer_explanations": {
+        "a": "LogBox et le terminal Metro n'affichent pas rigoureusement les mêmes informations sous la même forme ; l'un est une superposition visuelle ponctuelle, l'autre un flux continu de journaux.",
+        "b": "Ni LogBox ni le terminal Metro ne sont limités à un seul type d'erreur spécifique (réseau ou style) ; tous deux peuvent afficher des informations variées, notamment des console.log ou des erreurs de rendu.",
+        "d": "Le terminal Metro continue d'afficher des informations utiles, notamment les console.log et les messages liés au bundler lui-même, en complément de LogBox."
+      },
+      "memory_tip": "LogBox offre une visibilité immédiate en superposition ; le terminal Metro conserve un flux continu de journaux dans le temps.",
+      "concept_tested": "difference_logbox_terminal_metro"
+    },
+    {
+      "id_temp": "debug-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi la seconde version de cette trace d'erreur, obtenue grâce aux source maps, est-elle tellement plus utile pour diagnostiquer le plantage que la première ?",
+      "code_snippet": "// Trace d'erreur obtenue depuis une version release (production) de l'application, sans source maps configurées :\n// at t (index.android.bundle:1:284913)\n// at n (index.android.bundle:1:291042)\n\n// La même trace d'erreur, avec les source maps correctement configurées et fournies :\n// at validerFormulaire (EcranConnexion.js:42)\n// at onPress (BoutonValider.js:15)",
+      "choices": [
+        { "id": "a", "text": "Parce que la seconde version indique que le plantage n'a en réalité jamais eu lieu, contrairement à ce que suggérait la première version.", "is_correct": false },
+        { "id": "b", "text": "Parce que la seconde version provient nécessairement d'un appareil différent, plus récent, contrairement à la première version obtenue sur un appareil plus ancien.", "is_correct": false },
+        { "id": "c", "text": "Parce que la première version contient en réalité davantage d'informations techniques que la seconde, bien qu'elle soit moins lisible pour un humain non familier du code minifié.", "is_correct": false },
+        { "id": "d", "text": "Parce que la première version référence des noms de fonctions et des positions dans un fichier unique empaqueté et minifié (index.android.bundle), largement illisibles pour un humain, tandis que la seconde version, grâce aux source maps, retrouve les noms de fonctions et de fichiers d'origine (validerFormulaire dans EcranConnexion.js, onPress dans BoutonValider.js) ainsi que leurs numéros de ligne réels, permettant de localiser précisément l'endroit du code source à l'origine du plantage.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La première version référence des noms de fonctions et des positions dans un fichier unique empaqueté et minifié, largement illisibles pour un humain. La seconde version, grâce aux source maps, retrouve les noms de fonctions et de fichiers d'origine ainsi que leurs numéros de ligne réels, permettant de localiser précisément l'endroit du code source à l'origine du plantage.",
+      "wrong_answer_explanations": {
+        "a": "Les deux traces décrivent le même plantage réel ; les source maps ne changent rien au fait que le plantage a effectivement eu lieu, elles rendent seulement la trace lisible.",
+        "b": "Les deux traces peuvent parfaitement provenir du même appareil et du même plantage ; la différence vient uniquement de la présence ou non des source maps lors de leur interprétation.",
+        "c": "La première version ne contient pas plus d'informations techniques ; elle contient les mêmes informations fondamentales, simplement sous une forme illisible sans les source maps pour les retraduire."
+      },
+      "memory_tip": "Les source maps retrouvent les noms de fichiers et lignes d'origine à partir d'une trace d'erreur minifiée, autrement illisible.",
+      "concept_tested": "utilite_source_maps_diagnostic"
+    },
+    {
+      "id_temp": "debug-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "L'équipe de développement reçoit un rapport de plantage totalement illisible, ne permettant pas d'identifier la cause réelle du problème. Quelle est la cause de cette situation ?",
+      "code_snippet": "1: // Lors de la publication d'une nouvelle version de l'application :\n2: // - Le build de production (minifié) est généré et envoyé sur le store.\n3: // - Les fichiers de source maps générés en même temps ne sont ni conservés, ni transmis à l'outil de suivi des plantages.\n4: // \n5: // Une semaine plus tard, un plantage est signalé par plusieurs utilisateurs en production.",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : les fichiers de source maps générés lors du build de production n'ont été ni conservés, ni transmis à l'outil de suivi des plantages ; sans ces fichiers, il devient impossible de faire correspondre la trace d'erreur minifiée reçue avec le code source original, rendant le rapport de plantage quasiment illisible et le diagnostic beaucoup plus difficile.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : un build de production ne peut techniquement jamais générer de plantage en conditions réelles d'utilisation, contrairement à un build de développement.", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : un plantage signalé plus d'une semaine après la publication d'une version ne peut techniquement plus être diagnostiqué, quelle que soit la disponibilité des source maps.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : la génération d'un build de production est techniquement incompatible avec l'utilisation ultérieure d'un outil de suivi des plantages, ces deux processus s'excluant mutuellement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les fichiers de source maps générés lors du build de production n'ont été ni conservés, ni transmis à l'outil de suivi des plantages. Sans ces fichiers, il devient impossible de faire correspondre la trace d'erreur minifiée reçue avec le code source original, rendant le rapport de plantage quasiment illisible. Il faudrait conserver et transmettre systématiquement ces fichiers lors de chaque publication.",
+      "wrong_answer_explanations": {
+        "b": "Un build de production peut parfaitement générer un plantage en conditions réelles, au même titre qu'un build de développement ; ce n'est absolument pas exclu techniquement.",
+        "c": "Un plantage peut parfaitement être diagnostiqué plusieurs semaines après une publication, à condition de disposer des source maps correspondant à la version concernée ; le délai n'est pas la cause du problème ici.",
+        "d": "La génération d'un build de production et l'utilisation d'un outil de suivi des plantages sont parfaitement compatibles et couramment utilisées ensemble ; ce n'est absolument pas incompatible."
+      },
+      "memory_tip": "Ne pas conserver et transmettre les source maps d'un build de production rend les rapports de plantage ultérieurs illisibles.",
+      "concept_tested": "erreur_source_maps_non_conservees"
+    },
+    {
+      "id_temp": "debug-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque étape ou concept de débogage à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Reproduire un bug", "right": "Première étape d'une démarche de débogage systématique, condition nécessaire pour observer et comprendre le problème" },
+        { "left": "Formuler une hypothèse", "right": "Étape consistant à proposer une explication précise et vérifiable de la cause probable d'un bug observé" },
+        { "left": "LogBox vs journaux terminal Metro", "right": "Superposition visuelle immédiate sur l'application, complémentaire à un flux continu de journaux consultable dans le terminal" },
+        { "left": "Source maps", "right": "Fichiers permettant de retrouver les noms de fichiers et numéros de ligne d'origine à partir d'une trace d'erreur provenant d'un code transformé" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent une démarche de débogage complète : reproduire, inspecter, formuler une hypothèse, et disposer des bons outils (LogBox, terminal, source maps) pour diagnostiquer efficacement.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Reproduire, formuler une hypothèse, et disposer de LogBox/terminal/source maps forment une démarche de débogage complète.",
+      "concept_tested": "elements_demarche_debogage_synthese"
+    },
+    {
+      "id_temp": "debug-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi combiner des outils de débogage dédiés (React DevTools, Flipper, source maps) avec une démarche systématique (reproduire, inspecter, formuler une hypothèse, vérifier), plutôt que de se reposer uniquement sur des instructions console.log ajoutées au fil de l'eau, devient-il particulièrement important à mesure qu'une application grandit en complexité ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'utiliser console.log au sein d'une application contenant plus d'une dizaine de composants au total.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'à mesure qu'une application grandit, le nombre de composants, d'états et d'interactions possibles augmente fortement ; des instructions console.log ajoutées ponctuellement deviennent rapidement insuffisantes pour explorer efficacement cette complexité, tandis que des outils dédiés combinés à une démarche systématique permettent de localiser un problème de façon plus fiable et plus rapide, y compris pour des bugs difficiles à reproduire ou survenant uniquement en production, comme démontré avec l'exemple des source maps.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois ces outils maîtrisés, il devient inutile de jamais utiliser console.log, y compris pour une vérification rapide et ponctuelle d'une valeur simple.", "is_correct": false },
+        { "id": "d", "text": "Parce que Flipper et React DevTools corrigent automatiquement tout bug détecté, sans qu'aucune intervention du développeur ne soit nécessaire au-delà de leur simple installation.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "À mesure qu'une application grandit, le nombre de composants, d'états et d'interactions possibles augmente fortement. Des console.log ponctuels deviennent rapidement insuffisants, tandis que des outils dédiés combinés à une démarche systématique permettent de localiser un problème de façon plus fiable, y compris pour des bugs difficiles à reproduire ou survenant uniquement en production, comme démontré avec l'exemple des source maps.",
+      "wrong_answer_explanations": {
+        "a": "console.log reste parfaitement utilisable quel que soit le nombre de composants d'une application ; ce n'est jamais techniquement impossible.",
+        "c": "console.log reste utile pour des vérifications rapides et ponctuelles, même après avoir maîtrisé des outils plus avancés ; ce n'est pas rendu totalement inutile.",
+        "d": "Flipper et React DevTools facilitent l'inspection et le diagnostic, mais ne corrigent jamais automatiquement un bug ; l'intervention du développeur reste toujours nécessaire pour comprendre et corriger le problème."
+      },
+      "memory_tip": "Des outils dédiés combinés à une démarche systématique deviennent essentiels face à la complexité croissante d'une application.",
+      "concept_tested": "importance_outils_demarche_systematique"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "React DevTools",
+      "short_definition": "Outil permettant d'inspecter l'arbre de composants, leurs props et leur état, dans une application en cours d'exécution.",
+      "concrete_example": "Sélectionner un composant CarteProduit pour voir en direct ses props (nom, prix) et son état interne."
+    },
+    {
+      "term": "Flipper",
+      "short_definition": "Outil de bureau regroupant plusieurs fonctionnalités de débogage (réseau, mise en page, journaux, plantages) en un seul endroit.",
+      "concrete_example": "Inspecter le détail d'une requête réseau échouée directement depuis Flipper, sans ajouter de console.log."
+    },
+    {
+      "term": "LogBox",
+      "short_definition": "Superposition visuelle affichée directement dans l'application, montrant les erreurs et avertissements survenus pendant le développement.",
+      "concrete_example": "Un avertissement de prop manquante s'affiche immédiatement en superposition rouge sur l'écran en cours."
+    },
+    {
+      "term": "Source maps",
+      "short_definition": "Fichiers permettant de faire correspondre le code transformé (empaqueté, minifié) livré à l'application avec le code source original.",
+      "concrete_example": "Une trace d'erreur illisible (index.android.bundle:1:284913) retraduite en EcranConnexion.js:42 grâce aux source maps."
+    }
+  ]
+}

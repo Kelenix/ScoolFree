@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "avance",
+  "module": "Kubernetes — Réseaux et Ingress",
+  "lesson": {
+    "title": "Router le trafic externe et sécuriser les échanges internes",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un Service ClusterIP (le type par défaut) expose uniquement au sein du cluster ; NodePort expose sur un port de chaque nœud ; LoadBalancer provisionne un répartiteur de charge externe chez le fournisseur cloud. Un Ingress définit des règles de routage HTTP redirigeant le trafic externe vers différents Services via un point d'entrée partagé."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une ressource Ingress ne produit aucun effet tant qu'un contrôleur Ingress (comme celui basé sur nginx) n'est pas installé dans le cluster : c'est ce composant qui observe les ressources Ingress et configure effectivement le routage. Un unique Ingress évite de provisionner un répartiteur de charge externe distinct (et facturé séparément) pour chaque application."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Le DNS interne du cluster résout les Services selon le schéma 'nom-service.namespace', nécessaire pour joindre un Service situé dans un namespace différent de celui du Pod appelant. Un Ingress peut router selon le nom d'hôte ou selon le chemin d'URL (path-based), pour un même nom d'hôte."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Par défaut, sans NetworkPolicy définie, tous les Pods d'un cluster peuvent librement communiquer entre eux. Une NetworkPolicy restreint explicitement ces communications (par exemple, seuls les Pods portant un label précis peuvent contacter une base de données), limitant la propagation possible en cas de compromission d'un Pod."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un Ingress ressemble à un standard téléphonique unique redirigeant chaque appel vers le bon service selon le numéro composé ou le choix fait au menu vocal, plutôt qu'une ligne téléphonique directe et distincte pour chaque service de l'entreprise."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "k8s-reseaux-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Par défaut, quel type de Service Kubernetes est créé si aucun type n'est explicitement précisé ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "ClusterIP, qui expose le Service uniquement au sein du cluster, via une adresse IP interne stable, sans accès direct depuis l'extérieur du cluster.", "is_correct": true },
+        { "id": "b", "text": "LoadBalancer, qui provisionne systématiquement un répartiteur de charge externe chez le fournisseur cloud, même sans configuration supplémentaire.", "is_correct": false },
+        { "id": "c", "text": "NodePort, qui expose systématiquement le Service sur un port de chaque nœud du cluster, accessible depuis Internet par défaut.", "is_correct": false },
+        { "id": "d", "text": "Ingress, qui gère automatiquement le routage HTTP basé sur les noms d'hôte et les chemins d'URL, sans configuration supplémentaire.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans type explicitement précisé, un Service Kubernetes est créé par défaut en tant que ClusterIP, exposant une adresse IP interne stable accessible uniquement au sein du cluster, sans accès direct depuis l'extérieur, adapté à la communication entre composants internes de l'application.",
+      "wrong_answer_explanations": {
+        "b": "Un Service de type LoadBalancer nécessite d'être explicitement demandé ('type: LoadBalancer') ; il n'est jamais créé par défaut sans cette précision, car il provisionne une ressource externe facturée par le fournisseur cloud.",
+        "c": "Un Service de type NodePort nécessite lui aussi d'être explicitement demandé ; ce n'est pas non plus le type créé par défaut sans configuration.",
+        "d": "Ingress n'est pas un type de Service, mais une ressource distincte, nécessitant elle-même de référencer des Services existants (souvent de type ClusterIP) pour fonctionner."
+      },
+      "memory_tip": "ClusterIP est le type de Service par défaut, exposant uniquement au sein du cluster, sans accès direct depuis l'extérieur.",
+      "concept_tested": "type_service_par_defaut_clusterip"
+    },
+    {
+      "id_temp": "k8s-reseaux-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un Ingress permet de définir des règles de routage HTTP (basées sur le nom d'hôte ou le chemin d'URL) redirigeant le trafic externe vers différents Services internes au cluster, généralement via un unique point d'entrée partagé.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un Ingress définit des règles de routage HTTP basées sur le nom d'hôte ou le chemin d'URL, redirigeant le trafic externe entrant vers différents Services internes au cluster, généralement à travers un unique point d'entrée partagé (souvent associé à un seul répartiteur de charge externe).",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément le rôle central d'un Ingress dans un cluster Kubernetes."
+      },
+      "memory_tip": "Un Ingress route le trafic HTTP selon nom d'hôte ou chemin, vers plusieurs Services, via un point d'entrée partagé.",
+      "concept_tested": "definition_ingress"
+    },
+    {
+      "id_temp": "k8s-reseaux-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette explication du fonctionnement d'un Ingress.",
+      "code_snippet": "Une ressource Ingress ne produit aucun effet réel tant qu'un ___ (comme celui basé sur nginx) n'est pas installé dans le cluster, ce composant étant responsable d'observer les ressources Ingress et de configurer effectivement le routage du trafic en conséquence.",
+      "choices": [
+        { "id": "a", "text": "CoreDNS", "is_correct": false },
+        { "id": "b", "text": "contrôleur Ingress", "is_correct": true },
+        { "id": "c", "text": "kube-proxy", "is_correct": false },
+        { "id": "d", "text": "ReplicaSet", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un contrôleur Ingress (Ingress Controller) est le composant qui observe les ressources Ingress définies dans le cluster et configure effectivement le routage du trafic en conséquence. Sans lui, une ressource Ingress reste une simple déclaration d'intention, sans effet réel sur le trafic.",
+      "wrong_answer_explanations": {
+        "a": "CoreDNS assure la résolution de noms au sein du cluster (DNS interne) ; ce n'est pas le composant responsable de configurer le routage décrit par les ressources Ingress.",
+        "c": "kube-proxy gère le routage réseau de bas niveau entre Services et Pods au sein du cluster ; ce n'est pas le composant spécifique observant et appliquant les règles Ingress.",
+        "d": "Un ReplicaSet garantit qu'un nombre défini de Pods identiques est en cours d'exécution ; il n'a aucun rapport avec l'observation et l'application des règles Ingress."
+      },
+      "memory_tip": "Sans contrôleur Ingress installé, une ressource Ingress reste une déclaration sans effet réel sur le routage du trafic.",
+      "concept_tested": "necessite_controleur_ingress"
+    },
+    {
+      "id_temp": "k8s-reseaux-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Quel nom de domaine interne ce Pod du namespace 'monitoring' doit-il utiliser pour joindre de façon fiable le Service 'api' du namespace 'production' ?",
+      "code_snippet": "// Un Service nommé 'api' est créé dans le namespace 'production'.\n// Un Pod situé dans un AUTRE namespace, nommé 'monitoring', tente de le contacter.",
+      "choices": [
+        { "id": "a", "text": "'api', tout court, un nom de Service étant toujours résolu de façon identique quel que soit le namespace d'où provient la requête.", "is_correct": false },
+        { "id": "b", "text": "'production.api', l'ordre namespace puis nom de service étant celui attendu par le DNS interne du cluster.", "is_correct": false },
+        { "id": "c", "text": "'api.production.svc.cluster.local' (ou plus simplement 'api.production'), le DNS interne du cluster résolvant les Services selon un schéma \"nom-du-service.nom-du-namespace\", nécessaire ici puisque le Pod appelant se trouve dans un namespace différent de celui du Service ciblé.", "is_correct": true },
+        { "id": "d", "text": "Aucun nom de domaine ne peut techniquement permettre de joindre un Service situé dans un namespace différent de celui du Pod appelant.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le DNS interne du cluster (généralement CoreDNS) résout les Services selon un schéma standard 'nom-service.nom-namespace.svc.cluster.local' (souvent raccourci en 'nom-service.nom-namespace' en pratique). Un simple 'api' fonctionnerait uniquement si le Pod appelant se trouvait déjà dans le même namespace ('production') ; venant d'un namespace différent ('monitoring'), il faut explicitement préciser le namespace cible pour joindre ce Service de façon fiable.",
+      "wrong_answer_explanations": {
+        "a": "Un simple nom de Service sans précision de namespace n'est résolu de façon fiable que depuis le même namespace que ce Service ; depuis un namespace différent, cette résolution simplifiée échouerait.",
+        "b": "Le DNS interne du cluster suit l'ordre 'nom-service.nom-namespace', pas l'inverse ; 'production.api' ne correspond pas au schéma de résolution réellement utilisé.",
+        "d": "Il est parfaitement possible de joindre un Service situé dans un namespace différent, précisément grâce à ce schéma de nommage DNS complet incluant le namespace cible."
+      },
+      "memory_tip": "Le DNS interne résout un Service selon 'nom-service.nom-namespace', nécessaire pour joindre un Service depuis un namespace différent.",
+      "concept_tested": "resolution_dns_inter_namespace"
+    },
+    {
+      "id_temp": "k8s-reseaux-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque type de Service (ou ressource réseau) Kubernetes à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "ClusterIP", "right": "Expose le Service uniquement au sein du cluster, via une adresse IP interne stable" },
+        { "left": "NodePort", "right": "Expose le Service sur un port identique de chaque nœud du cluster, accessible depuis l'extérieur via ce port" },
+        { "left": "LoadBalancer", "right": "Provisionne un répartiteur de charge externe chez le fournisseur cloud, dirigeant le trafic vers le Service" },
+        { "left": "Ingress", "right": "Définit des règles de routage HTTP (nom d'hôte, chemin) redirigeant le trafic externe vers différents Services via un point d'entrée partagé" }
+      ],
+      "correct_answer_explanation": "Ces options couvrent différents niveaux d'exposition réseau d'une application Kubernetes, du plus interne (ClusterIP) au plus riche en fonctionnalités de routage (Ingress), en passant par des options d'exposition directe (NodePort, LoadBalancer).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "ClusterIP reste interne, NodePort expose sur chaque nœud, LoadBalancer provisionne un LB externe, Ingress route selon hôte/chemin via un point d'entrée partagé.",
+      "concept_tested": "types_services_kubernetes"
+    },
+    {
+      "id_temp": "k8s-reseaux-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi utilise-t-on généralement un unique Ingress plutôt que de créer un Service de type LoadBalancer distinct pour chacune des nombreuses applications hébergées sur un même cluster ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un cluster Kubernetes ne peut techniquement héberger qu'un seul Service de type LoadBalancer au total, quelle que soit sa taille.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un Ingress chiffre automatiquement tout le trafic entrant, contrairement à un Service de type LoadBalancer.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un Ingress élimine complètement le besoin de définir des Services pour chaque application du cluster.", "is_correct": false },
+        { "id": "d", "text": "Parce que chaque Service de type LoadBalancer provisionne généralement son propre répartiteur de charge externe facturé séparément par le fournisseur cloud ; un unique Ingress (associé à un seul répartiteur de charge externe) peut router le trafic vers de nombreuses applications différentes selon le nom d'hôte ou le chemin, réduisant ainsi le nombre de répartiteurs de charge externes nécessaires et donc les coûts associés.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Chaque Service de type LoadBalancer provisionne typiquement son propre répartiteur de charge externe, une ressource cloud facturée séparément. Utiliser un unique Ingress, associé à un seul répartiteur de charge externe (généralement celui du contrôleur Ingress lui-même), permet de router le trafic vers de nombreuses applications différentes selon le nom d'hôte ou le chemin demandé, réduisant considérablement le nombre de répartiteurs de charge externes nécessaires et donc les coûts associés.",
+      "wrong_answer_explanations": {
+        "a": "Un cluster Kubernetes peut techniquement héberger plusieurs Services de type LoadBalancer simultanément ; ce n'est pas une limitation technique stricte, mais un choix économique et organisationnel qui pousse à privilégier un Ingress unique.",
+        "b": "Un Ingress ne chiffre pas automatiquement le trafic par défaut ; le chiffrement TLS doit être configuré explicitement, que ce soit au niveau d'un Ingress ou d'un Service de type LoadBalancer.",
+        "c": "Un Ingress référence justement des Services existants (généralement de type ClusterIP) pour chaque application ; il ne supprime en rien le besoin de les définir, il évite seulement de multiplier les Services de type LoadBalancer."
+      },
+      "memory_tip": "Un Ingress unique évite de provisionner un répartiteur de charge externe distinct (et facturé séparément) pour chaque application du cluster.",
+      "concept_tested": "interet_ingress_vs_multiples_loadbalancer"
+    },
+    {
+      "id_temp": "k8s-reseaux-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi cette ressource Ingress ne produit-elle absolument aucun effet réel, malgré des règles de routage apparemment correctement définies ?",
+      "code_snippet": "1: # Une ressource Ingress est créée avec des règles de routage vers plusieurs Services.\n2: # Aucun contrôleur Ingress n'a jamais été installé sur ce cluster.\n3: # L'équipe s'attend à pouvoir accéder à ses applications via les noms d'hôte définis\n4: # dans cette ressource Ingress, mais aucune requête n'aboutit jamais.",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 4 : sans contrôleur Ingress installé dans le cluster (comme celui basé sur nginx), la ressource Ingress n'est qu'une simple déclaration d'intention, sans aucun composant réel pour l'observer et configurer effectivement le routage du trafic en conséquence ; il faut au préalable déployer un contrôleur Ingress compatible pour que ces règles produisent un effet concret.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1 : une ressource Ingress ne peut techniquement définir des règles de routage que vers un seul Service à la fois, jamais plusieurs.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : un nom d'hôte défini dans une ressource Ingress ne peut techniquement jamais être résolu, quel que soit le contrôleur installé.", "is_correct": false },
+        { "id": "d", "text": "Ligne 2 : un cluster Kubernetes installe toujours automatiquement un contrôleur Ingress par défaut dès sa création, rendant cette situation techniquement impossible.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une ressource Ingress décrit uniquement des règles de routage souhaitées ; elle nécessite un contrôleur Ingress réellement installé dans le cluster pour observer ces règles et configurer effectivement le routage du trafic en conséquence (par exemple via un proxy comme nginx). Sans ce contrôleur, la ressource Ingress reste une simple déclaration d'intention sans aucun effet concret sur le trafic réseau, expliquant pourquoi aucune requête n'aboutit malgré des règles apparemment correctement définies.",
+      "wrong_answer_explanations": {
+        "b": "Une ressource Ingress peut parfaitement définir des règles de routage vers plusieurs Services différents simultanément, selon différents noms d'hôte ou chemins ; ce n'est pas limité à un seul Service.",
+        "c": "Un nom d'hôte défini dans une ressource Ingress peut parfaitement être résolu et fonctionner, à condition qu'un contrôleur Ingress soit installé et qu'un enregistrement DNS externe pointe correctement vers son adresse.",
+        "d": "Un cluster Kubernetes n'installe jamais automatiquement un contrôleur Ingress par défaut ; ce composant doit être explicitement déployé par l'équipe, ce qui n'a manifestement pas été fait ici."
+      },
+      "memory_tip": "Une ressource Ingress reste sans effet réel tant qu'un contrôleur Ingress n'est pas installé pour l'observer et configurer effectivement le routage.",
+      "concept_tested": "risque_absence_controleur_ingress"
+    },
+    {
+      "id_temp": "k8s-reseaux-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes de mise en place d'un routage basé sur Ingress pour plusieurs applications.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Configurer le DNS externe pour pointer vers l'adresse IP du contrôleur Ingress" },
+        { "id": "b", "text": "Déployer les applications, chacune exposée via un Service de type ClusterIP" },
+        { "id": "c", "text": "Créer une ressource Ingress définissant les règles de routage vers ces Services" },
+        { "id": "d", "text": "Installer un contrôleur Ingress dans le cluster" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On déploie d'abord chaque application, exposée via un Service ClusterIP, puis on installe un contrôleur Ingress dans le cluster. Une ressource Ingress définit ensuite les règles de routage vers ces Services, et le DNS externe est finalement configuré pour pointer vers l'adresse IP exposée par ce contrôleur Ingress.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Déployer les Services → installer le contrôleur Ingress → définir les règles de routage → configurer le DNS externe.",
+      "concept_tested": "ordre_mise_en_place_ingress"
+    },
+    {
+      "id_temp": "k8s-reseaux-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Par défaut, dans un cluster Kubernetes sans aucune NetworkPolicy définie, tous les Pods sont totalement isolés les uns des autres et ne peuvent communiquer entre eux sous aucun prétexte.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux, et même l'inverse de la réalité : par défaut, sans la moindre NetworkPolicy définie, tous les Pods d'un cluster peuvent librement communiquer entre eux, sans restriction. Ce sont justement les NetworkPolicy qui permettent de restreindre explicitement ce comportement par défaut totalement ouvert.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : le comportement par défaut, sans NetworkPolicy, est justement une communication totalement ouverte entre tous les Pods, pas une isolation totale."
+      },
+      "memory_tip": "Sans NetworkPolicy, tous les Pods d'un cluster communiquent librement entre eux par défaut : c'est l'inverse d'une isolation totale.",
+      "concept_tested": "comportement_par_defaut_sans_networkpolicy"
+    },
+    {
+      "id_temp": "k8s-reseaux-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette définition d'une ressource Kubernetes dédiée à la sécurité réseau interne.",
+      "code_snippet": "Une ___ Kubernetes permet de restreindre explicitement les communications autorisées entre Pods (ou depuis/vers l'extérieur), un comportement par défaut totalement ouvert entre tous les Pods d'un cluster sans cette ressource.",
+      "choices": [
+        { "id": "a", "text": "ResourceQuota", "is_correct": false },
+        { "id": "b", "text": "NetworkPolicy", "is_correct": true },
+        { "id": "c", "text": "PodDisruptionBudget", "is_correct": false },
+        { "id": "d", "text": "ServiceAccount", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une NetworkPolicy restreint explicitement les communications réseau autorisées entre Pods (ou depuis/vers l'extérieur), un comportement par défaut totalement ouvert entre tous les Pods d'un cluster sans cette ressource.",
+      "wrong_answer_explanations": {
+        "a": "Une ResourceQuota limite la quantité totale de ressources (CPU, mémoire, nombre d'objets) utilisables au sein d'un namespace ; elle n'a aucun rapport avec la restriction des communications réseau entre Pods.",
+        "c": "Un PodDisruptionBudget limite le nombre de Pods pouvant être simultanément indisponibles lors d'opérations volontaires (comme une maintenance) ; ce n'est pas une ressource de sécurité réseau.",
+        "d": "Un ServiceAccount fournit une identité à un Pod pour interagir avec l'API Kubernetes ; ce n'est pas la ressource restreignant les communications réseau entre Pods."
+      },
+      "memory_tip": "Une NetworkPolicy restreint les communications entre Pods, un comportement ouvert par défaut sans elle.",
+      "concept_tested": "definition_networkpolicy"
+    },
+    {
+      "id_temp": "k8s-reseaux-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Un Ingress définit une règle routant 'boutique.exemple.com/api' vers un Service, et une autre règle routant 'boutique.exemple.com/images' vers un Service différent. De quel type de routage s'agit-il ici ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un routage basé exclusivement sur le nom d'hôte, le chemin d'URL n'ayant techniquement aucune influence sur la destination du trafic dans un Ingress.", "is_correct": false },
+        { "id": "b", "text": "Un routage basé exclusivement sur le port réseau utilisé par le client, quel que soit le chemin ou le nom d'hôte demandé.", "is_correct": false },
+        { "id": "c", "text": "Un routage basé sur le chemin d'URL (path-based routing) : pour un même nom d'hôte ('boutique.exemple.com'), le trafic est dirigé vers différents Services selon le chemin précis demandé ('/api' ou '/images'), une fonctionnalité propre à un Ingress opérant au niveau applicatif (couche 7).", "is_correct": true },
+        { "id": "d", "text": "Un routage aléatoire, un Ingress répartissant systématiquement le trafic de façon équitable entre tous les Services définis, indépendamment du chemin ou du nom d'hôte demandé.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ici, le nom d'hôte reste identique ('boutique.exemple.com') pour les deux règles ; c'est le chemin d'URL précis ('/api' ou '/images') qui détermine vers quel Service le trafic est dirigé. C'est un exemple de routage basé sur le chemin (path-based routing), une fonctionnalité propre à un Ingress opérant au niveau applicatif (couche 7), capable d'analyser le contenu réel de la requête HTTP.",
+      "wrong_answer_explanations": {
+        "a": "C'est justement l'inverse : le chemin d'URL est ici le facteur déterminant le routage, le nom d'hôte restant identique entre les deux règles.",
+        "b": "Aucun port réseau distinct n'est mentionné dans cet exemple ; le facteur de routage décrit est bien le chemin d'URL, pas un port.",
+        "d": "Un Ingress ne route jamais de façon aléatoire ; il applique précisément les règles définies (ici basées sur le chemin), de façon déterministe et prévisible."
+      },
+      "memory_tip": "Un même nom d'hôte avec des chemins différents routés vers des Services différents illustre le routage basé sur le chemin (path-based).",
+      "concept_tested": "routage_base_sur_chemin"
+    },
+    {
+      "id_temp": "k8s-reseaux-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Lesquels de ces trois Pods parviendront réellement à se connecter à 'base-de-donnees', compte tenu de cette NetworkPolicy ?",
+      "code_snippet": "# Une NetworkPolicy restreint le Pod 'base-de-donnees' pour n'accepter\n# des connexions entrantes QUE depuis les Pods portant le label 'app: api'.\n#\n# Trois Pods tentent de se connecter à 'base-de-donnees' :\n# - Pod A (label app: api)\n# - Pod B (label app: interface-admin)\n# - Pod C (label app: api)",
+      "choices": [
+        { "id": "a", "text": "Les trois Pods (A, B et C), une NetworkPolicy ne pouvant techniquement filtrer les connexions qu'en fonction de l'adresse IP, jamais des labels.", "is_correct": false },
+        { "id": "b", "text": "Aucun des trois Pods, une NetworkPolicy bloquant systématiquement toute connexion entrante vers le Pod qu'elle protège, sans aucune exception possible.", "is_correct": false },
+        { "id": "c", "text": "Seul le Pod B, une NetworkPolicy autorisant par défaut tous les Pods sauf ceux explicitement listés dans sa configuration.", "is_correct": false },
+        { "id": "d", "text": "Les Pods A et C uniquement, tous deux portant le label 'app: api' correspondant exactement à la règle d'autorisation définie par la NetworkPolicy ; le Pod B, portant un label différent ('app: interface-admin'), ne correspond pas à cette règle et voit donc sa connexion bloquée.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La NetworkPolicy autorise explicitement les connexions entrantes uniquement depuis les Pods portant le label 'app: api'. Les Pods A et C, portant précisément ce label, sont donc autorisés à se connecter. Le Pod B, portant le label différent 'app: interface-admin', ne correspond pas à cette règle d'autorisation et voit donc sa tentative de connexion bloquée par la NetworkPolicy.",
+      "wrong_answer_explanations": {
+        "a": "Une NetworkPolicy Kubernetes peut justement filtrer les connexions selon les labels des Pods (via des sélecteurs), pas uniquement selon l'adresse IP ; c'est même l'un de ses mécanismes de sélection les plus courants.",
+        "b": "Une NetworkPolicy peut définir des règles d'autorisation explicites permettant certaines connexions tout en bloquant les autres ; elle ne bloque pas systématiquement toute connexion sans aucune exception.",
+        "c": "C'est l'inverse : la NetworkPolicy autorise ici précisément les Pods portant le label 'app: api' (A et C), pas ceux portant un autre label comme B."
+      },
+      "memory_tip": "Une NetworkPolicy filtre selon les labels des Pods : seuls ceux correspondant exactement à la règle d'autorisation peuvent établir la connexion.",
+      "concept_tested": "filtrage_networkpolicy_par_labels"
+    },
+    {
+      "id_temp": "k8s-reseaux-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette règle Ingress expose accidentellement l'intégralité du trafic public de 'boutique.exemple.com' vers un service destiné à un usage interne uniquement. Quelle est la cause du problème ?",
+      "code_snippet": "1: apiVersion: networking.k8s.io/v1\n2: kind: Ingress\n3: spec:\n4:   rules:\n5:     - host: boutique.exemple.com\n6:       http:\n7:         paths:\n8:           - path: /\n9:             pathType: Prefix\n10:            backend:\n11:              service:\n12:                name: service-administration\n13:                port:\n14:                  number: 80",
+      "choices": [
+        { "id": "a", "text": "Lignes 8-9 : le chemin '/' avec 'pathType: Prefix' correspond à absolument toutes les requêtes reçues sur ce nom d'hôte (n'importe quel chemin commençant par '/'), redirigeant ainsi la totalité du trafic public vers 'service-administration', un service probablement destiné à un usage interne restreint plutôt qu'à un accès public généralisé sur ce domaine.", "is_correct": true },
+        { "id": "b", "text": "Ligne 12 : un service nommé 'service-administration' ne peut techniquement pas être référencé comme backend d'une règle Ingress.", "is_correct": false },
+        { "id": "c", "text": "Ligne 14 : le port 80 ne peut techniquement pas être utilisé comme port de destination d'une règle Ingress.", "is_correct": false },
+        { "id": "d", "text": "Ligne 5 : un nom d'hôte contenant le mot 'boutique' ne peut techniquement pas être associé à un service nommé 'administration'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le chemin '/' combiné à 'pathType: Prefix' correspond à absolument toutes les requêtes reçues sur ce nom d'hôte, quel que soit le chemin précis demandé après le domaine. Cette règle redirige donc la totalité du trafic public de 'boutique.exemple.com' vers 'service-administration', un service dont le nom suggère un usage interne restreint (administration), pas un accès public généralisé sur ce domaine grand public. Il faudrait restreindre ce chemin à une valeur bien plus spécifique (comme '/admin', avec une protection d'accès supplémentaire), plutôt qu'un chemin racine attrapant tout le trafic.",
+      "wrong_answer_explanations": {
+        "b": "Un service, quel que soit son nom (y compris 'service-administration'), peut parfaitement être référencé comme backend d'une règle Ingress ; ce n'est pas une restriction technique.",
+        "c": "Le port 80 est un port de destination parfaitement standard et valide pour une règle Ingress, couramment utilisé pour du trafic HTTP.",
+        "d": "Il n'existe aucune contrainte technique liant le nom d'hôte utilisé à celui du service backend référencé ; ces deux éléments sont totalement indépendants l'un de l'autre dans la configuration Ingress."
+      },
+      "memory_tip": "Un chemin '/' avec pathType Prefix capture absolument tout le trafic du nom d'hôte : à réserver à un usage réellement destiné à être totalement public.",
+      "concept_tested": "risque_chemin_prefix_racine_trop_large"
+    },
+    {
+      "id_temp": "k8s-reseaux-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept réseau Kubernetes à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "NetworkPolicy", "right": "Restreint explicitement les communications autorisées entre Pods, un comportement ouvert par défaut sans cette ressource" },
+        { "left": "DNS interne du cluster (CoreDNS)", "right": "Résout les noms de Service selon le schéma nom-service.namespace, permettant leur découverte au sein du cluster" },
+        { "left": "Routage basé sur le chemin (path-based)", "right": "Dirige le trafic vers différents Services selon le chemin d'URL demandé, pour un même nom d'hôte" },
+        { "left": "Routage basé sur le nom d'hôte (host-based)", "right": "Dirige le trafic vers différents Services selon le nom de domaine demandé par le client" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent la sécurité (NetworkPolicy) et le routage (DNS interne, path-based, host-based) du réseau au sein d'un cluster Kubernetes, chacun répondant à un besoin distinct de communication ou de restriction.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "NetworkPolicy restreint, DNS interne résout les Services, path-based route selon le chemin, host-based route selon le domaine.",
+      "concept_tested": "concepts_reseaux_kubernetes"
+    },
+    {
+      "id_temp": "k8s-reseaux-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il recommandé de définir des NetworkPolicy restreignant les communications entre Pods au sein d'un cluster Kubernetes, plutôt que de se fier uniquement à la sécurité du périmètre externe du cluster (comme un Ingress ou un pare-feu externe) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un Ingress ou un pare-feu externe ne peut techniquement filtrer aucune requête, quelle que soit sa configuration.", "is_correct": false },
+        { "id": "b", "text": "Parce que si un attaquant parvenait malgré tout à compromettre un seul Pod (par exemple via une faille applicative), l'absence de restriction interne lui permettrait de librement contacter n'importe quel autre Pod du cluster, y compris des ressources sensibles comme une base de données ; des NetworkPolicy limitent cette propagation potentielle, incarnant le principe de défense en profondeur déjà rencontré au niveau des VPC.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une NetworkPolicy remplace entièrement le besoin de sécuriser le périmètre externe du cluster via un Ingress ou un pare-feu.", "is_correct": false },
+        { "id": "d", "text": "Parce que tous les Pods d'un même cluster partagent techniquement toujours la même adresse IP, rendant tout filtrage de sécurité interne impossible sans NetworkPolicy.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Si un attaquant parvenait malgré tout à compromettre un seul Pod, l'absence de restriction interne lui permettrait de librement contacter n'importe quel autre Pod du cluster (comportement par défaut sans NetworkPolicy), y compris des ressources sensibles comme une base de données. Des NetworkPolicy limitent cette propagation potentielle en cas de compromission d'un Pod, incarnant le principe de défense en profondeur : plusieurs couches de protection indépendantes, déjà rencontré au niveau de la segmentation d'un VPC en sous-réseaux publics et privés.",
+      "wrong_answer_explanations": {
+        "a": "Un Ingress ou un pare-feu externe peut parfaitement filtrer le trafic entrant selon des règles précises ; ce n'est pas une incapacité technique totale, mais leur protection ne couvre que le périmètre externe, pas les communications internes entre Pods.",
+        "c": "Une NetworkPolicy protège les communications internes entre Pods ; elle ne remplace en rien la sécurisation du périmètre externe (Ingress, pare-feu), ces deux couches de protection restant complémentaires.",
+        "d": "Chaque Pod dispose de sa propre adresse IP distincte au sein du cluster ; ce n'est pas un partage d'adresse IP qui empêcherait un filtrage de sécurité interne sans NetworkPolicy."
+      },
+      "memory_tip": "Une NetworkPolicy limite la propagation possible en cas de compromission d'un Pod, un principe de défense en profondeur déjà vu au niveau des VPC.",
+      "concept_tested": "principe_defense_profondeur_networkpolicy"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Service ClusterIP",
+      "short_definition": "Type de Service Kubernetes par défaut, exposant uniquement au sein du cluster via une adresse IP interne stable.",
+      "concrete_example": "Un Service ClusterIP 'api' accessible uniquement depuis d'autres Pods du même cluster."
+    },
+    {
+      "term": "Ingress",
+      "short_definition": "Ressource définissant des règles de routage HTTP (nom d'hôte, chemin) vers différents Services via un point d'entrée partagé.",
+      "concrete_example": "Une règle routant boutique.exemple.com/api vers un Service, et /images vers un autre."
+    },
+    {
+      "term": "Contrôleur Ingress",
+      "short_definition": "Composant installé dans le cluster, observant les ressources Ingress et configurant effectivement le routage du trafic.",
+      "concrete_example": "Un contrôleur Ingress basé sur nginx, sans lequel les ressources Ingress restent sans effet réel."
+    },
+    {
+      "term": "NetworkPolicy",
+      "short_definition": "Ressource restreignant explicitement les communications réseau autorisées entre Pods, ouvertes par défaut sans elle.",
+      "concrete_example": "Une NetworkPolicy n'autorisant que les Pods 'app: api' à contacter le Pod 'base-de-donnees'."
+    }
+  ]
+}

@@ -332,6 +332,29 @@
   "settingsDeleteConfirmTitle": "Supprimer le compte ?",
   "settingsDeleteConfirmBody": "Cette action est irréversible. Toutes tes données (progression, historique, réglages) seront effacées.",
   "settingsEditName": "Modifier le nom",
+  "commonOpen": "Ouvrir",
+  "settingsSectionPublicProfile": "Profil public",
+  "settingsPublicProfileToggle": "Rendre mon profil public",
+  "settingsPublicProfileHint": "Partageable via un code. Tu choisis ce qui est visible.",
+  "settingsPublicShowParcours": "Afficher mes parcours",
+  "settingsPublicShowBadges": "Afficher mes badges",
+  "settingsPublicShowRank": "Afficher mon rang",
+  "settingsPublicShowStats": "Afficher mes statistiques",
+  "settingsPublicCode": "Mon code profil",
+  "settingsPublicView": "Voir mon profil public",
+  "settingsPublicOpen": "Ouvrir un profil",
+  "settingsPublicOpenHint": "Saisis un code profil",
+  "publicProfileTitle": "Profil public",
+  "publicProfileNotAvailable": "Ce profil n'est pas public ou n'existe pas.",
+  "publicProfileParcoursTitle": "Parcours",
+  "publicProfileModulesCompleted": "{count, plural, =0{Aucun module terminé} =1{1 module terminé} other{{count} modules terminés}}",
+  "@publicProfileModulesCompleted": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "publicProfileShareMessage": "Découvre mon profil ScoolFree ! Ouvre l'app, Paramètres → Ouvrir un profil, et saisis mon code : {code}",
+  "@publicProfileShareMessage": {
+    "placeholders": { "code": { "type": "String" } }
+  },
   "legalPrivacyBody": "Contenu de la politique de confidentialité à finaliser avant publication (traitement des données, base légale RGPD, droits d'accès/rectification/suppression, contact du responsable de traitement).",
   "legalTermsBody": "Conditions générales d'utilisation à finaliser avant publication (objet du service, compte, abonnement, responsabilités, droit applicable)."
 }

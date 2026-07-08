@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "intermediaire",
+  "module": "Introduction à Terraform (Infrastructure as Code)",
+  "lesson": {
+    "title": "Décrire l'infrastructure comme du code",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Terraform est un outil d'Infrastructure as Code permettant de décrire l'infrastructure souhaitée (serveurs, réseaux, bases de données...) dans des fichiers de configuration déclaratifs (.tf), puis de créer, modifier ou supprimer automatiquement les ressources correspondantes chez un ou plusieurs fournisseurs cloud."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Le flux de travail typique enchaîne 'terraform init' (initialisation, téléchargement des providers), 'terraform plan' (aperçu des changements sans les exécuter) puis 'terraform apply' (application réelle des changements). 'terraform destroy' supprime l'ensemble des ressources gérées par la configuration."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Le fichier d'état (terraform.tfstate) enregistre la correspondance entre la configuration et les ressources réelles existantes, permettant à Terraform de savoir quoi créer, modifier ou supprimer. Modifier manuellement une ressource en dehors de Terraform crée un écart ('drift') entre cet état et la réalité."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Avec une approche déclarative, Terraform détermine lui-même les actions nécessaires pour atteindre l'état décrit, quel que soit l'état de départ. Retirer un bloc de ressource d'un fichier .tf puis exécuter 'terraform apply' planifie et exécute la suppression réelle de cette ressource chez le fournisseur."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Créer manuellement des ressources via la console web d'un fournisseur cloud ressemble à recopier à la main un même formulaire pour chaque nouvel environnement, avec le risque d'une erreur de saisie à chaque fois. Terraform ressemble plutôt à un formulaire pré-rempli et réutilisable, garantissant que chaque environnement obtient exactement la même configuration."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "terraform-intro-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce que Terraform ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un outil d'Infrastructure as Code permettant de décrire l'infrastructure souhaitée (serveurs, réseaux, bases de données...) dans des fichiers de configuration déclaratifs, puis de créer, modifier ou supprimer automatiquement les ressources correspondantes chez un ou plusieurs fournisseurs cloud.", "is_correct": true },
+        { "id": "b", "text": "Un langage de programmation généraliste utilisé exclusivement pour développer des applications web.", "is_correct": false },
+        { "id": "c", "text": "Un service cloud unique remplaçant entièrement le besoin d'utiliser AWS, Azure ou Google Cloud.", "is_correct": false },
+        { "id": "d", "text": "Un outil de conteneurisation concurrent direct de Docker, utilisé pour empaqueter des applications.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Terraform permet de décrire l'infrastructure souhaitée dans des fichiers de configuration déclaratifs, puis de créer, modifier ou supprimer automatiquement les ressources réelles correspondantes chez un ou plusieurs fournisseurs cloud (AWS, Azure, GCP...), suivant les principes de l'Infrastructure as Code.",
+      "wrong_answer_explanations": {
+        "b": "Terraform utilise son propre langage de configuration déclaratif (HCL), distinct des langages de programmation généralistes utilisés pour développer des applications ; ce n'est pas un langage applicatif.",
+        "c": "Terraform ne remplace pas un fournisseur cloud ; il s'appuie au contraire sur des providers pour communiquer avec un ou plusieurs fournisseurs cloud existants et y créer des ressources.",
+        "d": "Terraform ne conteneurise rien ; il gère la création et la configuration de ressources d'infrastructure (qui peuvent éventuellement inclure des conteneurs, mais ce n'est pas son rôle principal ni exclusif)."
+      },
+      "memory_tip": "Terraform décrit l'infrastructure souhaitée en fichiers déclaratifs, puis crée réellement les ressources chez un fournisseur cloud.",
+      "concept_tested": "definition_terraform"
+    },
+    {
+      "id_temp": "terraform-intro-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Terraform est un outil déclaratif, ce qui signifie que l'on décrit l'état souhaité de l'infrastructure (le résultat final), plutôt que la séquence précise d'étapes permettant d'y parvenir.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : avec Terraform, on décrit l'état final souhaité de l'infrastructure (par exemple, 'cette instance doit exister avec cette configuration'), et c'est Terraform lui-même qui détermine les actions nécessaires pour atteindre cet état, plutôt que d'écrire soi-même la séquence précise de commandes à exécuter.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément la nature déclarative de Terraform qui le distingue d'une approche impérative où l'on décrirait soi-même chaque étape à exécuter."
+      },
+      "memory_tip": "Déclaratif = décrire le résultat souhaité ; Terraform détermine lui-même comment y parvenir.",
+      "concept_tested": "nature_declarative_terraform"
+    },
+    {
+      "id_temp": "terraform-intro-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la commande qui applique réellement les changements prévus, créant ou modifiant les ressources chez le fournisseur cloud.",
+      "code_snippet": "terraform init\nterraform plan\nterraform ___",
+      "choices": [
+        { "id": "a", "text": "plan", "is_correct": false },
+        { "id": "b", "text": "apply", "is_correct": true },
+        { "id": "c", "text": "init", "is_correct": false },
+        { "id": "d", "text": "validate", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'terraform apply' applique réellement les changements précédemment prévisualisés par 'terraform plan', créant, modifiant ou supprimant effectivement les ressources chez le fournisseur cloud concerné.",
+      "wrong_answer_explanations": {
+        "a": "'terraform plan' se contente d'afficher un aperçu des changements, sans les exécuter réellement ; ce n'est pas la commande qui applique effectivement ces changements.",
+        "c": "'terraform init' initialise le répertoire de travail (téléchargement des providers) ; elle ne crée ni ne modifie aucune ressource réelle.",
+        "d": "'terraform validate' vérifie uniquement la validité syntaxique de la configuration ; elle n'applique aucun changement réel à l'infrastructure."
+      },
+      "memory_tip": "init prépare, plan prévisualise, apply exécute réellement les changements.",
+      "concept_tested": "commande_terraform_apply"
+    },
+    {
+      "id_temp": "terraform-intro-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il lors de cette seconde exécution de 'terraform apply', sachant que rien n'a été modifié dans la configuration ?",
+      "code_snippet": "# Un fichier .tf décrit une seule ressource : une instance de calcul cloud.\n# 'terraform apply' est exécuté une première fois, créant cette instance.\n# Sans aucune modification du fichier .tf, 'terraform apply' est exécuté une seconde fois immédiatement après.",
+      "choices": [
+        { "id": "a", "text": "Une seconde instance identique est créée en plus de la première, Terraform ne détectant jamais qu'une ressource similaire existe déjà.", "is_correct": false },
+        { "id": "b", "text": "Terraform échoue systématiquement, refusant d'exécuter deux fois de suite la commande apply sans modification préalable de la configuration.", "is_correct": false },
+        { "id": "c", "text": "Terraform compare l'état actuel réel de l'infrastructure (enregistré dans son fichier d'état) à la configuration déclarée, constate qu'aucun changement n'est nécessaire (l'instance existe déjà telle que décrite), et n'effectue donc aucune action supplémentaire ; c'est le principe d'idempotence.", "is_correct": true },
+        { "id": "d", "text": "L'instance existante est automatiquement supprimée puis recréée à l'identique, à chaque nouvelle exécution de 'terraform apply', même sans modification de la configuration.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Terraform compare systématiquement l'état actuel enregistré (correspondant à l'infrastructure réelle) à la configuration déclarée dans les fichiers .tf. Si l'infrastructure existante correspond déjà exactement à ce qui est décrit, aucune action supplémentaire n'est nécessaire ni exécutée : c'est le principe d'idempotence, garantissant qu'exécuter plusieurs fois la même configuration produit le même résultat final, sans effet de bord indésirable.",
+      "wrong_answer_explanations": {
+        "a": "Terraform suit précisément l'état de chaque ressource via son fichier d'état, justement pour éviter de recréer une ressource déjà existante et conforme à la configuration.",
+        "b": "Rien n'empêche d'exécuter 'terraform apply' plusieurs fois de suite ; c'est même une pratique normale et attendue, notamment pour vérifier qu'aucun changement supplémentaire n'est nécessaire.",
+        "d": "Terraform ne recrée pas systématiquement une ressource déjà conforme ; il ne recrée une ressource que si un changement de configuration l'exige réellement (et encore, selon le type de changement, une simple modification en place peut parfois suffire)."
+      },
+      "memory_tip": "L'idempotence garantit qu'appliquer plusieurs fois la même configuration ne change rien de plus une fois l'état souhaité déjà atteint.",
+      "concept_tested": "principe_idempotence_terraform"
+    },
+    {
+      "id_temp": "terraform-intro-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque commande Terraform à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "terraform init", "right": "Initialise le répertoire de travail, téléchargeant les plugins nécessaires (providers)" },
+        { "left": "terraform plan", "right": "Affiche un aperçu des changements qui seraient appliqués, sans les exécuter réellement" },
+        { "left": "terraform apply", "right": "Applique réellement les changements prévus, créant ou modifiant les ressources chez le fournisseur" },
+        { "left": "terraform destroy", "right": "Supprime l'ensemble des ressources précédemment créées et gérées par cette configuration" }
+      ],
+      "correct_answer_explanation": "Ces quatre commandes couvrent le cycle de vie complet d'une configuration Terraform : initialiser l'environnement de travail, prévisualiser les changements, les appliquer réellement, et finalement supprimer l'ensemble des ressources gérées si nécessaire.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "init prépare, plan prévisualise, apply applique, destroy supprime tout ce qui est géré par la configuration.",
+      "concept_tested": "commandes_terraform_cycle_de_vie"
+    },
+    {
+      "id_temp": "terraform-intro-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "À quoi sert le fichier d'état (terraform.tfstate) généré et mis à jour par Terraform ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il contient uniquement une copie de sauvegarde du code source de l'application déployée par Terraform.", "is_correct": false },
+        { "id": "b", "text": "Il remplace entièrement le besoin d'écrire des fichiers de configuration .tf décrivant l'infrastructure souhaitée.", "is_correct": false },
+        { "id": "c", "text": "Il chiffre automatiquement toutes les communications entre Terraform et le fournisseur cloud utilisé.", "is_correct": false },
+        { "id": "d", "text": "Il enregistre la correspondance entre les ressources décrites dans la configuration et les ressources réelles existantes chez le fournisseur cloud, permettant à Terraform de savoir ce qui existe déjà, ce qui doit être créé, modifié ou supprimé lors des exécutions suivantes.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le fichier d'état enregistre la correspondance entre chaque ressource déclarée dans la configuration et son identifiant réel chez le fournisseur cloud, ainsi que ses attributs actuels connus. C'est en comparant cet état à la configuration déclarée que Terraform détermine, à chaque exécution, ce qui doit être créé, modifié ou supprimé.",
+      "wrong_answer_explanations": {
+        "a": "Le fichier d'état ne contient aucune copie du code source de l'application déployée ; il décrit uniquement l'infrastructure gérée par Terraform, pas le contenu applicatif qui y tourne.",
+        "b": "Le fichier d'état ne remplace en rien les fichiers .tf ; il complète leur usage en gardant la trace de ce qui a été réellement créé à partir d'eux, mais la configuration elle-même reste indispensable.",
+        "c": "Le fichier d'état ne joue aucun rôle de chiffrement des communications ; ce sujet relève de la configuration du provider et du fournisseur cloud lui-même, indépendamment du fichier d'état."
+      },
+      "memory_tip": "Le fichier d'état relie la configuration déclarée aux ressources réellement existantes, permettant à Terraform de savoir quoi changer.",
+      "concept_tested": "role_fichier_etat_tfstate"
+    },
+    {
+      "id_temp": "terraform-intro-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Quel problème cette pratique risque-t-elle de provoquer lors de la prochaine exécution de 'terraform plan' ou 'terraform apply' ?",
+      "code_snippet": "1: # Une instance cloud a été créée via Terraform (terraform apply).\n2: # Un administrateur se connecte ensuite directement à la console web\n3: # du fournisseur cloud, et modifie manuellement la taille de cette instance,\n4: # sans jamais repasser par Terraform ni modifier le fichier .tf correspondant.",
+      "choices": [
+        { "id": "a", "text": "Lignes 2-4 : le fichier d'état de Terraform ne reflète plus la réalité de l'infrastructure (un écart appelé 'drift'), car la modification a été faite en dehors de Terraform ; la prochaine exécution de 'terraform plan' risque de proposer de revenir à la configuration déclarée dans le fichier .tf, annulant potentiellement cette modification manuelle sans que l'administrateur ne s'y attende.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : il est techniquement impossible de se connecter à la console web d'un fournisseur cloud pour une ressource déjà créée par Terraform.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : une instance créée via Terraform ne peut techniquement plus jamais être modifiée par la suite, ni par Terraform, ni manuellement.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : le fichier .tf est automatiquement mis à jour en temps réel dès qu'une modification est faite manuellement sur la ressource correspondante.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Modifier une ressource directement via la console web, sans repasser par Terraform, crée un écart ('drift') entre le fichier d'état de Terraform (qui ignore ce changement) et la réalité de l'infrastructure. Lors de la prochaine exécution de 'terraform plan' (ou 'apply'), Terraform compare l'infrastructure réelle à la configuration déclarée dans le fichier .tf, qui n'a pas été mise à jour non plus : il risque donc de proposer de revenir à la configuration d'origine, annulant potentiellement la modification manuelle, sans que l'administrateur ne s'y attende nécessairement.",
+      "wrong_answer_explanations": {
+        "b": "Il est parfaitement possible de se connecter à la console web d'un fournisseur cloud pour consulter ou modifier une ressource, y compris une ressource initialement créée par Terraform ; ce n'est pas une impossibilité technique, mais une pratique risquant de créer un écart avec l'état de Terraform.",
+        "c": "Une ressource créée via Terraform peut parfaitement être modifiée par la suite, aussi bien via Terraform (en modifiant le fichier .tf) que manuellement (bien que cette seconde option soit déconseillée pour les raisons évoquées).",
+        "d": "Aucune synchronisation automatique de ce type n'existe ; le fichier .tf ne se met jamais à jour tout seul suite à une modification manuelle effectuée en dehors de Terraform."
+      },
+      "memory_tip": "Modifier manuellement une ressource gérée par Terraform crée un écart (drift) risquant d'être annulé lors du prochain plan/apply.",
+      "concept_tested": "risque_drift_modification_manuelle"
+    },
+    {
+      "id_temp": "terraform-intro-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'un premier déploiement avec Terraform.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Appliquer réellement les changements avec 'terraform apply'" },
+        { "id": "b", "text": "Écrire les fichiers de configuration .tf décrivant l'infrastructure souhaitée" },
+        { "id": "c", "text": "Prévisualiser les changements avec 'terraform plan'" },
+        { "id": "d", "text": "Initialiser le répertoire de travail avec 'terraform init'" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On commence par écrire les fichiers de configuration décrivant l'infrastructure souhaitée, puis on initialise le répertoire de travail (téléchargement des providers nécessaires). Les changements sont ensuite prévisualisés avec 'terraform plan', avant d'être réellement appliqués avec 'terraform apply'.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Écrire les fichiers .tf → init → plan (prévisualiser) → apply (exécuter réellement).",
+      "concept_tested": "ordre_workflow_terraform"
+    },
+    {
+      "id_temp": "terraform-intro-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Il est recommandé de modifier directement et manuellement le contenu du fichier terraform.tfstate avec un éditeur de texte, dès que l'on souhaite corriger une information qui y est enregistrée.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : modifier manuellement le fichier terraform.tfstate avec un éditeur de texte est une pratique risquée, pouvant facilement corrompre ce fichier ou créer des incohérences graves entre l'état enregistré et la réalité de l'infrastructure. Terraform propose des commandes dédiées (comme 'terraform state mv' ou 'terraform import') pour effectuer ce type de correction de façon plus sûre et contrôlée.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : modifier directement ce fichier à la main est une pratique déconseillée et risquée ; des commandes Terraform dédiées existent justement pour éviter ce type d'intervention manuelle directe."
+      },
+      "memory_tip": "Ne jamais modifier terraform.tfstate à la main : utiliser les commandes dédiées comme 'terraform state' ou 'terraform import'.",
+      "concept_tested": "risque_modification_manuelle_state"
+    },
+    {
+      "id_temp": "terraform-intro-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la commande qui affiche un aperçu des changements qui seraient appliqués, sans les exécuter réellement.",
+      "code_snippet": "terraform ___\n\n# Affiche un aperçu des changements qui seraient appliqués (ressources créées,\n# modifiées ou supprimées), sans les exécuter réellement.",
+      "choices": [
+        { "id": "a", "text": "apply", "is_correct": false },
+        { "id": "b", "text": "plan", "is_correct": true },
+        { "id": "c", "text": "init", "is_correct": false },
+        { "id": "d", "text": "destroy", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'terraform plan' calcule et affiche un aperçu détaillé des changements qui seraient appliqués (ressources à créer, modifier ou supprimer) en comparant la configuration déclarée à l'état actuel, sans jamais exécuter réellement ces changements sur l'infrastructure.",
+      "wrong_answer_explanations": {
+        "a": "'terraform apply' applique réellement les changements, contrairement à 'plan' qui se contente de les prévisualiser sans action réelle.",
+        "c": "'terraform init' initialise le répertoire de travail ; elle n'affiche aucun aperçu des changements à venir sur l'infrastructure.",
+        "d": "'terraform destroy' planifie et exécute la suppression de toutes les ressources gérées ; ce n'est pas une simple prévisualisation des changements."
+      },
+      "memory_tip": "terraform plan prévisualise sans agir ; terraform apply exécute réellement les changements.",
+      "concept_tested": "commande_terraform_plan"
+    },
+    {
+      "id_temp": "terraform-intro-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "En quoi l'approche déclarative de Terraform (décrire l'état souhaité) diffère-t-elle d'une approche impérative (décrire la séquence précise d'étapes à exécuter, comme un script shell classique) pour gérer une infrastructure ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une approche déclarative ne peut techniquement jamais être utilisée pour créer plus d'une seule ressource à la fois.", "is_correct": false },
+        { "id": "b", "text": "Une approche impérative garantit toujours un résultat strictement identique, quel que soit l'état initial de l'infrastructure avant son exécution.", "is_correct": false },
+        { "id": "c", "text": "Avec une approche déclarative, l'outil (Terraform) détermine lui-même les actions nécessaires pour atteindre l'état décrit, quel que soit l'état de départ de l'infrastructure, alors qu'une approche impérative nécessiterait d'écrire et de maintenir soi-même la logique précise de chaque action à effectuer, y compris pour gérer les différents états de départ possibles.", "is_correct": true },
+        { "id": "d", "text": "Une approche déclarative empêche techniquement toute possibilité de prévisualiser les changements avant de les appliquer réellement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec une approche déclarative comme celle de Terraform, on décrit uniquement le résultat final souhaité ; c'est l'outil lui-même qui détermine les actions concrètes nécessaires pour y parvenir, quel que soit l'état de départ réel de l'infrastructure. Une approche impérative (comme un script shell classique) nécessiterait au contraire d'écrire et de maintenir soi-même toute la logique conditionnelle gérant les différents cas de figure possibles selon l'état initial.",
+      "wrong_answer_explanations": {
+        "a": "Une approche déclarative peut décrire et créer autant de ressources que nécessaire au sein d'une même configuration ; ce n'est pas une limitation à une seule ressource.",
+        "b": "Un script impératif, au contraire, peut facilement produire des résultats différents selon l'état initial de l'infrastructure s'il n'a pas explicitement anticipé et géré chaque cas de figure possible, contrairement à l'approche déclarative qui délègue cette logique à l'outil.",
+        "d": "C'est justement l'inverse : 'terraform plan' permet précisément de prévisualiser les changements avant leur application réelle, une fonctionnalité rendue possible par la nature déclarative de Terraform."
+      },
+      "memory_tip": "Déclaratif : Terraform détermine lui-même le chemin vers l'état voulu ; impératif : il faut coder soi-même ce chemin, quel que soit l'état de départ.",
+      "concept_tested": "difference_declaratif_imperatif"
+    },
+    {
+      "id_temp": "terraform-intro-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va-t-il se passer concernant la base de données lors de cette exécution de 'terraform apply' ?",
+      "code_snippet": "# Le fichier .tf contenait initialement deux ressources : une instance de calcul\n# et une base de données.\n#\n# Un développeur supprime entièrement le bloc de configuration de la base de données\n# du fichier .tf (sans utiliser 'terraform destroy'), puis exécute 'terraform apply'.",
+      "choices": [
+        { "id": "a", "text": "Rien du tout ; la base de données continue d'exister indéfiniment, Terraform ignorant totalement les ressources retirées d'un fichier .tf.", "is_correct": false },
+        { "id": "b", "text": "Une erreur bloque immédiatement toute exécution de 'terraform apply', tant que la base de données n'a pas été supprimée manuellement au préalable.", "is_correct": false },
+        { "id": "c", "text": "La base de données est automatiquement dupliquée, Terraform interprétant sa disparition du fichier .tf comme une demande de sauvegarde supplémentaire.", "is_correct": false },
+        { "id": "d", "text": "Terraform constate que la base de données, présente dans son état actuel mais absente de la nouvelle configuration déclarée, ne devrait plus exister selon cette configuration ; il planifie et exécute donc sa suppression réelle chez le fournisseur cloud, conformément au principe déclaratif consistant à faire correspondre l'infrastructure réelle à ce qui est décrit.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Conformément au principe déclaratif de Terraform, celui-ci compare en permanence l'état actuel (incluant la base de données, créée lors d'un apply précédent) à la nouvelle configuration déclarée (qui ne mentionne plus cette ressource). Constatant cette différence, Terraform planifie et exécute la suppression réelle de la base de données lors de ce nouvel 'apply', afin de faire correspondre l'infrastructure réelle à ce qui est désormais décrit dans le fichier .tf. C'est pourquoi il est essentiel d'utiliser 'terraform plan' avant tout 'apply', afin de repérer ce type de suppression potentiellement non désirée.",
+      "wrong_answer_explanations": {
+        "a": "Terraform ne se contente pas d'ignorer les ressources retirées de la configuration ; il cherche activement à faire correspondre l'infrastructure réelle à la configuration actuelle, ce qui inclut la suppression des ressources qui n'y figurent plus.",
+        "b": "Terraform n'exige aucune suppression manuelle préalable ; c'est justement 'terraform apply' lui-même qui se charge de cette suppression, conformément à la configuration mise à jour.",
+        "c": "Terraform ne duplique ni ne sauvegarde automatiquement une ressource retirée de la configuration ; il planifie sa suppression réelle, pas sa duplication."
+      },
+      "memory_tip": "Retirer une ressource d'un fichier .tf puis exécuter apply la supprime réellement : toujours vérifier avec 'plan' avant d'appliquer.",
+      "concept_tested": "suppression_ressource_retiree_configuration"
+    },
+    {
+      "id_temp": "terraform-intro-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce fichier .tf, versionné dans le dépôt Git du projet, présente un risque de sécurité important. Lequel ?",
+      "code_snippet": "1: provider \"aws\" {\n2:   region     = \"eu-west-3\"\n3:   access_key = \"AKIAEXEMPLE1234567890\"\n4:   secret_key = \"motDePasseSecretReel1234567890\"\n5: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 3-4 : les identifiants d'accès au fournisseur cloud (access_key, secret_key) sont codés en dur directement dans le fichier .tf, lui-même versionné dans le dépôt Git ; ils devraient plutôt être fournis via des variables d'environnement ou un mécanisme d'identifiants sécurisé du fournisseur, jamais écrits en clair dans un fichier versionné.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : 'region = \"eu-west-3\"' ne peut techniquement pas être défini dans un bloc provider Terraform.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : un bloc provider nommé 'aws' ne peut techniquement être défini qu'une seule fois dans l'ensemble d'un projet Terraform, tous fichiers confondus.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : la clé 'secret_key' n'est techniquement pas reconnue par le provider AWS de Terraform.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les identifiants d'accès au fournisseur cloud (access_key, secret_key) sont codés en dur directement dans ce fichier .tf, lui-même versionné dans le dépôt Git du projet : ils se retrouvent donc visibles dans l'historique partagé du dépôt, exposant un accès potentiellement très large aux ressources cloud de l'organisation à quiconque y a accès. Ces identifiants devraient plutôt être fournis via des variables d'environnement, un fichier de configuration non versionné, ou un mécanisme d'identifiants sécurisé propre au fournisseur (comme un rôle IAM), jamais codés en dur dans un fichier de configuration versionné.",
+      "wrong_answer_explanations": {
+        "b": "'region' est un paramètre standard et parfaitement valide du bloc provider AWS de Terraform, définissant la région cloud cible des ressources créées.",
+        "c": "Un bloc provider peut techniquement être redéfini ou configuré avec des alias dans certains cas avancés (bien que ce ne soit pas le sujet ici) ; ce n'est pas une restriction stricte à une seule définition dans l'ensemble d'un projet.",
+        "d": "'secret_key' est justement un paramètre reconnu et attendu par le provider AWS de Terraform pour l'authentification ; le problème n'est pas sa reconnaissance technique, mais le fait de coder sa valeur réelle en dur dans un fichier versionné."
+      },
+      "memory_tip": "Ne jamais coder en dur des identifiants cloud dans un fichier .tf versionné : utiliser des variables d'environnement ou un mécanisme d'identifiants sécurisé.",
+      "concept_tested": "risque_identifiants_codes_en_dur_terraform"
+    },
+    {
+      "id_temp": "terraform-intro-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément d'un projet Terraform à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Fichier .tf (configuration)", "right": "Décrit les ressources d'infrastructure souhaitées, dans un langage déclaratif propre à Terraform" },
+        { "left": "variables.tf", "right": "Déclare des paramètres réutilisables, permettant d'adapter la configuration sans la modifier directement" },
+        { "left": "outputs.tf", "right": "Expose certaines valeurs résultant de l'infrastructure créée (comme une adresse IP), consultables après l'exécution" },
+        { "left": "Provider", "right": "Plugin permettant à Terraform de communiquer avec un fournisseur cloud ou un service précis (AWS, Azure, GCP...)" }
+      ],
+      "correct_answer_explanation": "Ces éléments structurent un projet Terraform typique : les fichiers .tf décrivent les ressources, variables.tf les rend paramétrables, outputs.tf expose des valeurs utiles après création, et les providers permettent la communication réelle avec chaque fournisseur cloud.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Les fichiers .tf décrivent, variables.tf paramètre, outputs.tf expose des résultats, le provider communique avec le fournisseur cloud.",
+      "concept_tested": "elements_projet_terraform"
+    },
+    {
+      "id_temp": "terraform-intro-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la gestion de l'infrastructure via Terraform (Infrastructure as Code) est-elle généralement préférable à la création manuelle de ressources via la console web d'un fournisseur cloud, en particulier lorsque plusieurs environnements (développement, staging, production) doivent être créés ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible de créer une ressource cloud directement depuis une console web, quel que soit le fournisseur utilisé.", "is_correct": false },
+        { "id": "b", "text": "Parce que la configuration Terraform, versionnée et réutilisable, garantit une infrastructure reproductible et cohérente entre plusieurs environnements, évitant les différences subtiles (oubli d'un paramètre, faute de frappe) qui peuvent survenir lors de créations manuelles répétées via une interface graphique.", "is_correct": true },
+        { "id": "c", "text": "Parce que Terraform élimine complètement le besoin de posséder un compte chez un fournisseur cloud pour créer des ressources.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une configuration Terraform s'exécute systématiquement plus rapidement qu'une création manuelle, quelle que soit la taille de l'infrastructure concernée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une configuration Terraform, versionnée et réutilisable, permet de recréer exactement la même infrastructure pour chaque environnement (développement, staging, production), simplement en appliquant la même configuration (avec d'éventuelles variables différentes). Cela évite les différences subtiles qui peuvent facilement survenir lors de créations manuelles répétées via une console web (un paramètre oublié, une faute de frappe dans un nom), sources fréquentes de bugs difficiles à diagnostiquer liés à des environnements qui divergent silencieusement.",
+      "wrong_answer_explanations": {
+        "a": "Toute console web d'un fournisseur cloud permet parfaitement de créer des ressources manuellement ; ce n'est pas une impossibilité technique, seulement une pratique moins reproductible à grande échelle.",
+        "c": "Un compte chez le fournisseur cloud reste nécessaire pour utiliser Terraform, qui s'appuie justement sur les identifiants de ce compte pour créer des ressources via son API.",
+        "d": "La vitesse d'exécution d'une configuration Terraform dépend de nombreux facteurs (nombre et type de ressources, réponse de l'API du fournisseur) ; ce n'est pas systématiquement plus rapide qu'une création manuelle pour une infrastructure très simple."
+      },
+      "memory_tip": "Une configuration Terraform versionnée garantit une infrastructure reproductible entre environnements, évitant les divergences d'une création manuelle répétée.",
+      "concept_tested": "interet_terraform_vs_console_manuelle"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Provider (Terraform)",
+      "short_definition": "Plugin permettant à Terraform de communiquer avec un fournisseur cloud ou un service précis.",
+      "concrete_example": "provider \"aws\" { region = \"eu-west-3\" } configure le provider AWS pour cette région."
+    },
+    {
+      "term": "Fichier d'état (terraform.tfstate)",
+      "short_definition": "Fichier enregistrant la correspondance entre la configuration déclarée et les ressources réelles existantes.",
+      "concrete_example": "Terraform consulte ce fichier pour savoir qu'une instance déjà créée n'a pas besoin d'être recréée."
+    },
+    {
+      "term": "terraform plan",
+      "short_definition": "Commande affichant un aperçu des changements qui seraient appliqués, sans les exécuter réellement.",
+      "concrete_example": "terraform plan indique '+ 1 à créer, ~ 1 à modifier, - 1 à détruire' avant tout apply."
+    },
+    {
+      "term": "Drift (dérive de configuration)",
+      "short_definition": "Écart entre l'état enregistré par Terraform et la réalité de l'infrastructure, souvent causé par une modification manuelle externe.",
+      "concrete_example": "Une taille d'instance modifiée manuellement via la console web crée un drift détecté au prochain terraform plan."
+    }
+  ]
+}

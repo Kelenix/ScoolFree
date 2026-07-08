@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "debutant",
+  "module": "Docker Compose de base",
+  "lesson": {
+    "title": "Orchestrer plusieurs conteneurs ensemble",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Docker Compose permet de décrire, dans un seul fichier docker-compose.yml, l'ensemble des services d'une application multi-conteneurs (comme une application web et sa base de données), et de les démarrer, arrêter ou reconfigurer ensemble avec une seule commande, plutôt que de gérer chaque conteneur séparément avec 'docker run'."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Docker Compose crée automatiquement un réseau dédié au projet, sur lequel chaque service est enregistré et peut résoudre les autres services par leur nom (via un DNS interne), sans qu'aucune adresse IP explicite ne soit nécessaire dans la configuration."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "L'option 'depends_on' garantit uniquement qu'un conteneur est démarré avant un autre, mais pas que le service à l'intérieur (comme une base de données) soit déjà prêt à accepter des connexions à ce moment précis ; l'application doit généralement prévoir sa propre logique de nouvelle tentative de connexion."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "'docker-compose up -d' crée et démarre tous les services en arrière-plan, 'docker-compose down' les arrête et les supprime (sans supprimer les volumes nommés par défaut), et 'docker-compose stop' se contente de les arrêter sans les supprimer, permettant de les redémarrer ensuite avec 'docker-compose start'."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Gérer plusieurs conteneurs un par un avec 'docker run' revient à démarrer manuellement chaque appareil d'un studio d'enregistrement dans le bon ordre. Docker Compose, c'est plutôt appuyer sur un seul bouton 'tout allumer' qui démarre chaque appareil dans le bon ordre et les connecte automatiquement entre eux."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "compose-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quel est l'intérêt principal de Docker Compose par rapport à la gestion manuelle de plusieurs conteneurs avec des commandes 'docker run' séparées ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Docker Compose permet de décrire, dans un seul fichier de configuration (docker-compose.yml), l'ensemble des services d'une application multi-conteneurs (comme une application web et sa base de données), et de les démarrer, arrêter ou reconfigurer ensemble avec une seule commande.", "is_correct": true },
+        { "id": "b", "text": "Docker Compose remplace entièrement Docker lui-même, rendant son installation inutile sur la machine.", "is_correct": false },
+        { "id": "c", "text": "Docker Compose ne peut gérer qu'un seul conteneur à la fois, exactement comme 'docker run'.", "is_correct": false },
+        { "id": "d", "text": "Docker Compose supprime automatiquement le besoin d'écrire un Dockerfile pour chaque service personnalisé.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Docker Compose permet de décrire, dans un seul fichier YAML, l'ensemble des services composant une application (par exemple une API, une base de données et un cache), avec leur configuration respective (image, ports, volumes, variables d'environnement...). Une seule commande ('docker-compose up' ou 'docker-compose down') suffit ensuite à démarrer ou arrêter l'ensemble cohérent de ces services.",
+      "wrong_answer_explanations": {
+        "b": "Docker Compose s'appuie sur Docker lui-même pour fonctionner ; il ne le remplace pas, mais orchestre plusieurs conteneurs Docker à partir d'un fichier de configuration unique.",
+        "c": "C'est précisément l'inverse : Docker Compose est justement conçu pour gérer plusieurs conteneurs ensemble comme un tout cohérent, contrairement à 'docker run' qui gère un conteneur à la fois.",
+        "d": "Un service Compose peut tout à fait nécessiter son propre Dockerfile si son image doit être construite sur mesure ; Compose orchestre les services, mais ne supprime pas le besoin de décrire la construction d'une image personnalisée."
+      },
+      "memory_tip": "Docker Compose = décrire plusieurs services dans un seul fichier, et les gérer ensemble avec une seule commande.",
+      "concept_tested": "interet_docker_compose"
+    },
+    {
+      "id_temp": "compose-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Dans un fichier docker-compose.yml, chaque service peut communiquer avec les autres services en utilisant leur nom de service comme nom d'hôte, sans connaître leur adresse IP.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : Docker Compose crée automatiquement un réseau dédié au projet, sur lequel chaque service est enregistré. Un service peut ainsi contacter un autre service directement par son nom (par exemple 'base-de-donnees'), Docker Compose résolvant automatiquement ce nom vers l'adresse interne du conteneur concerné, sans qu'aucune adresse IP explicite ne soit nécessaire dans la configuration.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément l'un des grands avantages du réseau créé automatiquement par Docker Compose entre les services d'un même projet."
+      },
+      "memory_tip": "Un service Compose peut toujours joindre un autre service par son simple nom, grâce au réseau et au DNS interne créés automatiquement.",
+      "concept_tested": "resolution_noms_services_compose"
+    },
+    {
+      "id_temp": "compose-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la commande permettant de créer et démarrer en arrière-plan tous les services définis dans docker-compose.yml.",
+      "code_snippet": "docker-compose ___ -d",
+      "choices": [
+        { "id": "a", "text": "build", "is_correct": false },
+        { "id": "b", "text": "up", "is_correct": true },
+        { "id": "c", "text": "start", "is_correct": false },
+        { "id": "d", "text": "create", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'docker-compose up -d' construit les images si nécessaire, crée les conteneurs, réseaux et volumes définis, puis démarre l'ensemble des services en arrière-plan (mode détaché grâce à -d), rendant immédiatement la main au terminal.",
+      "wrong_answer_explanations": {
+        "a": "'docker-compose build' construit les images des services définis avec une section 'build', mais ne les démarre pas ; ce n'est pas la commande adaptée pour créer ET démarrer les conteneurs.",
+        "c": "'docker-compose start' redémarre des conteneurs déjà créés précédemment, mais ne peut pas en créer de nouveaux à partir de rien ; ce n'est donc pas adapté pour un tout premier démarrage.",
+        "d": "'docker-compose create' n'est pas la commande standard pour ce cas d'usage ; 'up' est la commande combinant création et démarrage des services en une seule étape."
+      },
+      "memory_tip": "docker-compose up -d crée ET démarre tous les services définis, en arrière-plan.",
+      "concept_tested": "commande_docker_compose_up"
+    },
+    {
+      "id_temp": "compose-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que garantit réellement l'option 'depends_on' dans ce fichier docker-compose.yml concernant l'ordre de démarrage des conteneurs ?",
+      "code_snippet": "services:\n  base-de-donnees:\n    image: postgres\n  application:\n    image: mon-app\n    depends_on:\n      - base-de-donnees",
+      "choices": [
+        { "id": "a", "text": "Elle garantit que la base de données aura terminé son initialisation complète (par exemple, qu'elle acceptera déjà des connexions) avant que le conteneur 'application' ne démarre.", "is_correct": false },
+        { "id": "b", "text": "Elle empêche techniquement le conteneur 'application' de démarrer tant que le conteneur 'base-de-donnees' n'a pas été manuellement arrêté puis relancé.", "is_correct": false },
+        { "id": "c", "text": "Elle garantit uniquement que le conteneur 'base-de-donnees' est démarré (créé et lancé) avant le conteneur 'application', mais ne garantit pas que le service à l'intérieur (comme PostgreSQL) soit déjà prêt à accepter des connexions à ce moment précis.", "is_correct": true },
+        { "id": "d", "text": "Elle fusionne les deux conteneurs en un seul processus unique partageant la même mémoire.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'depends_on' contrôle uniquement l'ordre de démarrage des conteneurs eux-mêmes : le conteneur 'base-de-donnees' sera lancé avant le conteneur 'application'. Cela ne garantit toutefois pas que le processus PostgreSQL à l'intérieur ait terminé son initialisation et soit prêt à accepter des connexions au moment où 'application' démarre ; c'est à l'application elle-même de gérer d'éventuelles tentatives de reconnexion si la base n'est pas encore disponible.",
+      "wrong_answer_explanations": {
+        "a": "C'est une confusion fréquente : 'depends_on' n'attend que le démarrage du conteneur, pas la disponibilité réelle du service applicatif à l'intérieur de celui-ci.",
+        "b": "'depends_on' concerne uniquement l'ordre de démarrage initial des conteneurs, pas une dépendance à un redémarrage manuel ultérieur d'un des conteneurs.",
+        "d": "Chaque service Compose reste un conteneur totalement distinct et isolé ; 'depends_on' n'entraîne aucune fusion de processus ou de mémoire entre les conteneurs."
+      },
+      "memory_tip": "depends_on ordonne le démarrage des conteneurs, mais ne vérifie jamais que le service à l'intérieur est réellement prêt.",
+      "concept_tested": "limite_depends_on"
+    },
+    {
+      "id_temp": "compose-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque clé d'un fichier docker-compose.yml à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "services", "right": "Section listant chaque conteneur de l'application (nom, image ou build, configuration)" },
+        { "left": "ports", "right": "Relie un port de la machine hôte à un port à l'intérieur du conteneur pour ce service" },
+        { "left": "volumes", "right": "Monte un dossier ou un volume nommé pour persister des données au-delà de la vie du conteneur" },
+        { "left": "environment", "right": "Définit des variables d'environnement pour ce service précis" }
+      ],
+      "correct_answer_explanation": "Ces clés forment la structure de base d'un fichier docker-compose.yml : 'services' liste les conteneurs de l'application, 'ports' expose leurs ports, 'volumes' persiste leurs données, et 'environment' configure leurs variables d'environnement respectives.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "services liste les conteneurs, ports les expose, volumes persiste les données, environment configure chaque service.",
+      "concept_tested": "structure_docker_compose_yml"
+    },
+    {
+      "id_temp": "compose-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence entre 'docker-compose down' et 'docker-compose stop' ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il n'existe aucune différence ; les deux commandes ont exactement le même effet dans tous les cas.", "is_correct": false },
+        { "id": "b", "text": "'docker-compose stop' supprime définitivement les volumes de données, contrairement à 'docker-compose down'.", "is_correct": false },
+        { "id": "c", "text": "'docker-compose down' ne fait qu'arrêter les conteneurs sans jamais les supprimer, contrairement à 'docker-compose stop'.", "is_correct": false },
+        { "id": "d", "text": "'docker-compose stop' arrête les conteneurs en cours d'exécution sans les supprimer (ils peuvent être redémarrés avec 'docker-compose start'), alors que 'docker-compose down' arrête ET supprime les conteneurs ainsi que le réseau créé, sans toutefois supprimer les volumes nommés par défaut.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "'docker-compose stop' arrête simplement les conteneurs en cours d'exécution, sans les supprimer : ils peuvent être redémarrés ensuite avec 'docker-compose start', en conservant leur état. 'docker-compose down' va plus loin : il arrête ET supprime les conteneurs ainsi que le réseau créé par Compose pour ce projet, tout en préservant par défaut les volumes nommés (sauf si l'option -v est ajoutée pour les supprimer également).",
+      "wrong_answer_explanations": {
+        "b": "Ni 'stop' ni 'down' (sans l'option -v) ne suppriment les volumes de données par défaut ; c'est justement l'un des points communs entre ces deux commandes, contrairement à ce que ce choix suggère.",
+        "c": "C'est l'inverse : c'est 'docker-compose stop' qui se contente d'arrêter les conteneurs sans les supprimer, tandis que 'docker-compose down' les arrête ET les supprime."
+      },
+      "memory_tip": "stop arrête seulement (redémarrable avec start) ; down arrête ET supprime conteneurs et réseau, mais garde les volumes par défaut.",
+      "concept_tested": "difference_down_vs_stop"
+    },
+    {
+      "id_temp": "compose-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce fichier docker-compose.yml, versionné directement dans le dépôt Git du projet, pose un problème de sécurité. Lequel ?",
+      "code_snippet": "1: services:\n2:   application:\n3:     image: mon-app\n4:     environment:\n5:       DATABASE_PASSWORD: motDePasseSecret123\n6:   base-de-donnees:\n7:     image: postgres\n8:     environment:\n9:       POSTGRES_PASSWORD: motDePasseSecret123",
+      "choices": [
+        { "id": "a", "text": "Lignes 5 et 9 : le mot de passe de la base de données est codé en dur directement dans le fichier docker-compose.yml, lui-même versionné dans le dépôt Git ; ce secret se retrouve donc visible dans l'historique partagé du dépôt, au lieu d'être externalisé (par exemple via un fichier .env non versionné ou un gestionnaire de secrets).", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : 'image: mon-app' ne peut techniquement pas être utilisé pour un service nommé 'application'.", "is_correct": false },
+        { "id": "c", "text": "Ligne 7 : l'image 'postgres' ne peut techniquement pas être utilisée avec une variable d'environnement nommée POSTGRES_PASSWORD.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : la clé 'environment' ne peut techniquement contenir qu'une seule variable par service.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le mot de passe est codé en dur directement dans le fichier docker-compose.yml, qui est lui-même versionné dans le dépôt Git du projet. Ce secret se retrouve donc visible dans l'historique partagé du dépôt, accessible à quiconque y a accès, même si la valeur est modifiée par la suite. Une bonne pratique consiste à externaliser ce type de valeur sensible dans un fichier .env non versionné (ajouté à .gitignore) référencé via '${DATABASE_PASSWORD}', ou dans un gestionnaire de secrets dédié.",
+      "wrong_answer_explanations": {
+        "b": "Un service peut librement porter n'importe quel nom (comme 'application'), indépendamment du nom de l'image qu'il utilise ; ce n'est pas une contrainte technique de Docker Compose.",
+        "c": "POSTGRES_PASSWORD est justement la variable d'environnement standard et attendue par l'image officielle 'postgres' pour définir son mot de passe ; ce n'est pas une incompatibilité.",
+        "d": "La clé 'environment' d'un service peut contenir autant de variables que nécessaire ; il n'existe aucune limitation à une seule variable par service."
+      },
+      "memory_tip": "Un secret codé en dur dans un docker-compose.yml versionné reste exposé dans l'historique Git : externalise-le dans un .env non versionné.",
+      "concept_tested": "risque_secret_code_en_dur_compose"
+    },
+    {
+      "id_temp": "compose-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'un workflow Docker Compose au quotidien.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Arrêter et supprimer les services avec 'docker-compose down'" },
+        { "id": "b", "text": "Écrire le fichier docker-compose.yml décrivant les services" },
+        { "id": "c", "text": "Consulter les journaux avec 'docker-compose logs' en cas de problème" },
+        { "id": "d", "text": "Lancer tous les services avec 'docker-compose up -d'" },
+        { "id": "e", "text": "Vérifier l'état des services avec 'docker-compose ps'" }
+      ],
+      "correct_order": ["b", "d", "e", "c", "a"],
+      "correct_answer_explanation": "On commence par décrire les services dans docker-compose.yml, puis on les lance en arrière-plan. Un premier contrôle vérifie leur état, et les journaux sont consultés en cas de comportement inattendu. Les services sont finalement arrêtés et supprimés une fois le travail terminé.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Écrire le fichier → lancer les services → vérifier leur état → consulter les logs si besoin → arrêter et supprimer.",
+      "concept_tested": "ordre_workflow_docker_compose"
+    },
+    {
+      "id_temp": "compose-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Un fichier docker-compose.yml ne peut décrire qu'un seul service à la fois ; il est impossible d'y définir à la fois une application et sa base de données.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : un fichier docker-compose.yml peut décrire autant de services que nécessaire sous la clé 'services', chacun avec sa propre configuration. C'est justement l'un des principaux intérêts de Docker Compose que de pouvoir décrire ensemble, par exemple, une application, sa base de données et un cache, au sein d'un seul et même fichier.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : Docker Compose est précisément conçu pour décrire et orchestrer plusieurs services ensemble, pas un seul à la fois."
+      },
+      "memory_tip": "Un docker-compose.yml peut décrire autant de services que nécessaire : application, base de données, cache, etc.",
+      "concept_tested": "compose_plusieurs_services_possibles"
+    },
+    {
+      "id_temp": "compose-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la section de premier niveau du fichier docker-compose.yml qui déclare le volume nommé 'donnees-postgres' utilisé par le service base-de-donnees.",
+      "code_snippet": "services:\n  base-de-donnees:\n    image: postgres\n    volumes:\n      - donnees-postgres:/var/lib/postgresql/data\n\n___:\n  donnees-postgres:",
+      "choices": [
+        { "id": "a", "text": "networks", "is_correct": false },
+        { "id": "b", "text": "volumes", "is_correct": true },
+        { "id": "c", "text": "services", "is_correct": false },
+        { "id": "d", "text": "secrets", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un volume nommé référencé au sein d'un service (ici 'donnees-postgres') doit être déclaré dans une section de premier niveau nommée 'volumes', à côté de 'services'. Cette déclaration permet à Docker Compose de gérer ce volume comme une ressource persistante, indépendante du cycle de vie des conteneurs qui l'utilisent.",
+      "wrong_answer_explanations": {
+        "a": "'networks' est la section de premier niveau permettant de déclarer des réseaux personnalisés, pas des volumes nommés.",
+        "c": "'services' est la section listant les conteneurs de l'application eux-mêmes, pas les volumes nommés qu'ils utilisent.",
+        "d": "'secrets' est une section dédiée à la gestion de secrets (dans certains contextes comme Docker Swarm), pas à la déclaration de volumes nommés classiques."
+      },
+      "memory_tip": "Un volume nommé référencé dans un service doit être déclaré dans la section 'volumes' de premier niveau du fichier.",
+      "concept_tested": "declaration_volume_nomme_compose"
+    },
+    {
+      "id_temp": "compose-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Une équipe place un fichier '.env' à la racine du projet, contenant par exemple 'TAG_IMAGE=1.4.2', et l'utilise dans docker-compose.yml via '${TAG_IMAGE}'. Quel est l'intérêt de cette pratique ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le fichier .env chiffre automatiquement toutes les valeurs qu'il contient dès qu'il est utilisé par Docker Compose.", "is_correct": false },
+        { "id": "b", "text": "Cela empêche techniquement Docker Compose de fonctionner sans ce fichier .env présent, quel que soit le contenu du docker-compose.yml.", "is_correct": false },
+        { "id": "c", "text": "Cela permet de centraliser des valeurs de configuration variables (comme un tag de version ou un port) en dehors du fichier docker-compose.yml lui-même, facilitant leur modification selon l'environnement (développement, test, production) sans devoir modifier le fichier de configuration principal.", "is_correct": true },
+        { "id": "d", "text": "Cela remplace entièrement le besoin de définir la clé 'environment' pour les variables destinées aux conteneurs applicatifs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un fichier .env permet de centraliser des valeurs de configuration susceptibles de varier selon le contexte (tag de version d'image, port exposé, nom d'environnement...) en dehors du fichier docker-compose.yml principal. Il suffit alors de modifier ce fichier .env (différent par exemple entre développement et production) sans toucher au docker-compose.yml lui-même, qui référence ces valeurs via la syntaxe '${NOM_VARIABLE}'.",
+      "wrong_answer_explanations": {
+        "a": "Un fichier .env est un simple fichier texte en clair ; il ne chiffre absolument aucune des valeurs qu'il contient, ce qui justifie d'ailleurs de ne jamais y placer de secrets sans précaution supplémentaire pour un usage en production.",
+        "b": "Docker Compose peut parfaitement fonctionner sans fichier .env si le docker-compose.yml ne référence aucune variable de substitution de ce type ; ce fichier est optionnel, pas obligatoire dans l'absolu.",
+        "d": "Un fichier .env sert à substituer des valeurs dans le docker-compose.yml lui-même (comme un tag d'image) ; il ne remplace pas la clé 'environment', qui définit des variables d'environnement propres à l'intérieur d'un conteneur donné."
+      },
+      "memory_tip": "Un fichier .env centralise des valeurs variables référencées par ${NOM} dans docker-compose.yml, sans modifier ce fichier selon l'environnement.",
+      "concept_tested": "usage_fichier_env_compose"
+    },
+    {
+      "id_temp": "compose-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le service 'api' peut-il utiliser 'base-de-donnees' comme nom d'hôte dans son URL de connexion, alors qu'aucune adresse IP n'est jamais précisée nulle part dans ce fichier ?",
+      "code_snippet": "services:\n  api:\n    image: mon-api\n    environment:\n      URL_BASE_DE_DONNEES: postgres://base-de-donnees:5432/monapp\n  base-de-donnees:\n    image: postgres",
+      "choices": [
+        { "id": "a", "text": "Parce que 'base-de-donnees' est automatiquement traduit en 'localhost' par Docker Compose, quel que soit le nom réel du service.", "is_correct": false },
+        { "id": "b", "text": "Parce que Docker Compose remplace ce nom par l'adresse IP publique du serveur exécutant les conteneurs.", "is_correct": false },
+        { "id": "c", "text": "Parce que ce nom d'hôte fonctionne uniquement si les deux services sont physiquement exécutés sur la même machine que celle du développeur qui a écrit ce fichier.", "is_correct": false },
+        { "id": "d", "text": "Parce que Docker Compose crée automatiquement un réseau dédié à ce projet, sur lequel chaque service est enregistré et peut résoudre les autres services par leur nom (via un DNS interne), sans qu'aucune adresse IP explicite ne soit nécessaire.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Docker Compose crée automatiquement un réseau dédié au projet lors de son démarrage, et enregistre chaque service sur ce réseau avec son nom de service comme nom d'hôte résoluble via un DNS interne. Ainsi, le service 'api' peut contacter 'base-de-donnees' directement par ce nom, Docker Compose se chargeant de résoudre ce nom vers l'adresse interne réelle du conteneur concerné, sans configuration manuelle d'adresse IP.",
+      "wrong_answer_explanations": {
+        "a": "Docker Compose ne traduit jamais un nom de service en 'localhost' ; chaque conteneur possède sa propre adresse interne sur le réseau du projet, résolue via ce nom de service précis.",
+        "b": "Ce mécanisme fonctionne au sein du réseau interne créé par Docker Compose, indépendamment de toute adresse IP publique du serveur hébergeant les conteneurs.",
+        "c": "Ce mécanisme de résolution de noms fonctionne de la même façon quelle que soit la machine physique exécutant réellement les conteneurs, tant qu'ils appartiennent au même réseau Compose ; ce n'est pas propre à la machine du développeur ayant écrit le fichier."
+      },
+      "memory_tip": "Docker Compose crée un réseau dédié avec un DNS interne : chaque service se joint par son simple nom, jamais par une IP à configurer manuellement.",
+      "concept_tested": "reseau_dns_interne_compose"
+    },
+    {
+      "id_temp": "compose-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette configuration empêche 'docker-compose up' de démarrer correctement les deux services. Quelle est la cause du problème ?",
+      "code_snippet": "1: services:\n2:   frontend:\n3:     image: mon-frontend\n4:     ports:\n5:       - \"8080:80\"\n6:   backend:\n7:     image: mon-backend\n8:     ports:\n9:       - \"8080:3000\"",
+      "choices": [
+        { "id": "a", "text": "Lignes 5 et 9 : les deux services tentent de relier le même port 8080 de la machine hôte (l'un vers son port 80, l'autre vers son port 3000) ; un seul processus peut occuper un port donné de la machine hôte à la fois, ce qui provoque une erreur au démarrage du second service tentant d'utiliser ce port déjà occupé.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : 'image: mon-frontend' ne peut techniquement pas être combiné avec une section 'ports' dans le même service.", "is_correct": false },
+        { "id": "c", "text": "Ligne 7 : un service nommé 'backend' ne peut techniquement pas définir de ports différents de ceux du service 'frontend'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : la clé 'ports' ne peut techniquement être utilisée que par un seul service par fichier docker-compose.yml.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque mapping de port réserve un port précis de la machine hôte pour un conteneur donné. Ici, 'frontend' et 'backend' tentent tous deux d'utiliser le port hôte 8080 ('8080:80' et '8080:3000'). Un seul processus (ou conteneur) peut occuper ce port hôte à la fois : le second service à tenter de démarrer avec ce port déjà utilisé provoquera une erreur. Il faudrait attribuer des ports hôtes distincts à chaque service, par exemple '8080:80' pour frontend et '8081:3000' pour backend.",
+      "wrong_answer_explanations": {
+        "b": "La clé 'ports' peut parfaitement être combinée avec 'image' pour n'importe quel service ; ce n'est pas une incompatibilité technique.",
+        "c": "Chaque service peut définir ses propres ports indépendamment des autres services ; il n'existe pas de contrainte technique imposant des ports différents entre deux services nommés différemment, tant qu'ils n'entrent pas en collision sur le même port hôte.",
+        "d": "Plusieurs services d'un même fichier docker-compose.yml peuvent chacun définir leur propre section 'ports' ; ce n'est pas limité à un seul service par fichier."
+      },
+      "memory_tip": "Deux services ne peuvent pas relier le même port de la machine hôte : chaque port hôte utilisé doit rester unique parmi tous les services.",
+      "concept_tested": "conflit_port_hote_entre_services"
+    },
+    {
+      "id_temp": "compose-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque commande Docker Compose à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "docker-compose up -d", "right": "Crée et démarre en arrière-plan tous les services définis dans le fichier" },
+        { "left": "docker-compose down", "right": "Arrête et supprime les conteneurs et le réseau créés (sans supprimer les volumes nommés par défaut)" },
+        { "left": "docker-compose logs", "right": "Affiche les journaux de sortie combinés de tous les services (ou d'un service précis)" },
+        { "left": "docker-compose ps", "right": "Liste l'état actuel des services définis dans ce fichier" }
+      ],
+      "correct_answer_explanation": "Ces commandes couvrent le cycle de vie courant d'une application Compose : la démarrer (up), l'arrêter et la nettoyer (down), diagnostiquer un problème (logs), et vérifier l'état de ses services (ps).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "up démarre, down nettoie, logs diagnostique, ps affiche l'état des services.",
+      "concept_tested": "commandes_docker_compose_courantes"
+    },
+    {
+      "id_temp": "compose-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi Docker Compose est-il particulièrement utile pour l'intégration (onboarding) de nouveaux développeurs dans une équipe travaillant sur une application composée de plusieurs services (API, base de données, cache...) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que Docker Compose élimine complètement le besoin d'installer Docker sur la machine du nouveau développeur.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un simple 'docker-compose up' permet de démarrer l'ensemble de l'environnement de développement (API, base de données, cache...) de façon identique et reproductible, sans que chaque développeur n'ait à installer et configurer manuellement chacun de ces services sur sa propre machine.", "is_correct": true },
+        { "id": "c", "text": "Parce que Docker Compose écrit automatiquement l'intégralité du code source de l'application pour le nouveau développeur.", "is_correct": false },
+        { "id": "d", "text": "Parce que Docker Compose supprime entièrement le besoin de documentation technique pour comprendre l'architecture du projet.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans Docker Compose, chaque nouveau développeur devrait installer et configurer manuellement chaque service nécessaire (base de données, cache, éventuels autres composants), avec un risque de divergence de versions ou de configuration entre les machines. Avec un fichier docker-compose.yml partagé, un simple 'docker-compose up' démarre l'ensemble de cet environnement de façon identique et reproductible pour tout le monde, réduisant considérablement le temps et les frictions d'intégration.",
+      "wrong_answer_explanations": {
+        "a": "Docker (le moteur lui-même) reste nécessaire sur la machine pour exécuter les conteneurs orchestrés par Compose ; ce dernier ne remplace pas cette installation de base.",
+        "c": "Docker Compose orchestre des conteneurs à partir d'images et de configurations définies ; il n'écrit ni ne génère en rien le code source de l'application elle-même.",
+        "d": "Une documentation technique reste utile pour comprendre les choix d'architecture et le fonctionnement métier de l'application ; Docker Compose facilite le démarrage technique de l'environnement, mais ne remplace pas cette documentation."
+      },
+      "memory_tip": "Un docker-compose.yml partagé réduit l'onboarding à une seule commande, au lieu d'installer manuellement chaque service.",
+      "concept_tested": "interet_compose_onboarding_developpeurs"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "docker-compose.yml",
+      "short_definition": "Fichier de configuration décrivant l'ensemble des services d'une application multi-conteneurs.",
+      "concrete_example": "Un fichier décrivant les services 'api', 'base-de-donnees' et 'cache' d'une même application."
+    },
+    {
+      "term": "Service (Docker Compose)",
+      "short_definition": "Élément de configuration représentant un conteneur au sein d'un fichier docker-compose.yml.",
+      "concrete_example": "Le service 'base-de-donnees' utilise l'image 'postgres' et expose le port 5432."
+    },
+    {
+      "term": "Volume nommé",
+      "short_definition": "Volume Docker déclaré et géré par son nom, persistant des données indépendamment du cycle de vie des conteneurs.",
+      "concrete_example": "Le volume nommé 'donnees-postgres' conserve les données même après suppression du conteneur qui l'utilise."
+    },
+    {
+      "term": "Réseau Compose",
+      "short_definition": "Réseau créé automatiquement par Docker Compose, permettant aux services de se joindre par leur nom.",
+      "concrete_example": "Le service 'api' contacte 'base-de-donnees:5432', ce nom étant résolu via le DNS interne du réseau Compose."
+    }
+  ]
+}

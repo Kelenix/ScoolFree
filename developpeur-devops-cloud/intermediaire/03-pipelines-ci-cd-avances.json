@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "intermediaire",
+  "module": "Pipelines CI/CD avancés",
+  "lesson": {
+    "title": "Ordonner, paralléliser et sécuriser un pipeline",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un job peut déclarer une dépendance explicite envers un autre via 'needs: nom_du_job', garantissant qu'il ne démarre qu'une fois ce job terminé avec succès. Sans cette dépendance, les jobs d'un même pipeline s'exécutent par défaut en parallèle, indépendamment les uns des autres."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une stratégie matricielle ('strategy: matrix') exécute automatiquement le même job pour chaque combinaison de paramètres définie (par exemple plusieurs versions de Node.js et plusieurs systèmes d'exploitation), sans dupliquer manuellement la configuration pour chacune."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un cache (comme 'actions/cache') conserve certains fichiers entre les exécutions pour accélérer le pipeline, à condition que sa clé change réellement lorsque son contenu doit être invalidé (typiquement basée sur le hash d'un fichier de dépendances, jamais une valeur fixe)."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un 'environment' configuré avec des règles de protection (comme des reviewers requis) impose des conditions supplémentaires avant qu'un job de déploiement ne s'exécute réellement. Le paramètre 'concurrency' avec 'cancel-in-progress' évite que deux déploiements ne s'exécutent simultanément sur la même cible."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un pipeline sans 'needs' ressemble à plusieurs équipes travaillant chacune de leur côté sans se coordonner ; ajouter des dépendances explicites revient à établir un ordre clair de passation, garantissant qu'une équipe attend bien que la précédente ait terminé avant de commencer son propre travail."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "cicd-avance-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'apporte une matrice de build (matrix strategy) dans un pipeline CI/CD ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle permet d'exécuter automatiquement le même job plusieurs fois en parallèle, avec des combinaisons différentes de paramètres (comme plusieurs versions de Node.js ou plusieurs systèmes d'exploitation), sans dupliquer manuellement la configuration pour chaque combinaison.", "is_correct": true },
+        { "id": "b", "text": "Elle chiffre automatiquement toutes les données échangées entre les différents jobs d'un même pipeline.", "is_correct": false },
+        { "id": "c", "text": "Elle limite le pipeline à un seul job unique, quel que soit le nombre de configurations testées.", "is_correct": false },
+        { "id": "d", "text": "Elle remplace entièrement le besoin de définir des étapes (steps) à l'intérieur d'un job.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une stratégie matricielle génère automatiquement une exécution distincte du même job pour chaque combinaison de valeurs définie (par exemple, plusieurs versions de Node.js croisées avec plusieurs systèmes d'exploitation), évitant de dupliquer manuellement la configuration YAML pour chacune de ces combinaisons.",
+      "wrong_answer_explanations": {
+        "b": "Une matrice de build n'a aucun rapport avec le chiffrement des données ; elle concerne uniquement la génération automatique de combinaisons d'exécution d'un même job.",
+        "c": "C'est l'inverse : une matrice de build génère justement plusieurs exécutions distinctes (une par combinaison), pas un job unique limité à une seule configuration.",
+        "d": "Chaque exécution générée par une matrice contient toujours ses propres étapes (steps), définies normalement à l'intérieur du job ; la matrice ne remplace pas cette définition, elle la répète simplement pour chaque combinaison."
+      },
+      "memory_tip": "Une matrice génère automatiquement une exécution par combinaison de paramètres, sans dupliquer la configuration à la main.",
+      "concept_tested": "definition_matrix_strategy"
+    },
+    {
+      "id_temp": "cicd-avance-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un job peut déclarer une dépendance explicite envers un autre job du même pipeline (par exemple via 'needs: tests'), garantissant qu'il ne démarre qu'une fois ce job dépendant terminé avec succès.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : 'needs: nom_du_job' déclare une dépendance explicite envers un autre job du même pipeline, garantissant que le job qui la déclare n'est démarré qu'une fois le job dont il dépend terminé avec succès (par défaut, un échec du job dont on dépend empêche le démarrage du job dépendant).",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : 'needs' est précisément le mécanisme standard permettant d'ordonner explicitement l'exécution de jobs autrement indépendants et parallèles par défaut."
+      },
+      "memory_tip": "needs: nom_du_job garantit qu'un job attend la réussite d'un autre avant de démarrer.",
+      "concept_tested": "definition_needs"
+    },
+    {
+      "id_temp": "cicd-avance-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la clé permettant au job 'deploiement' de démarrer uniquement une fois le job 'tests' terminé avec succès.",
+      "code_snippet": "jobs:\n  tests:\n    runs-on: ubuntu-latest\n    steps:\n      - run: npm test\n  deploiement:\n    ___: tests\n    runs-on: ubuntu-latest\n    steps:\n      - run: ./deploy.sh",
+      "choices": [
+        { "id": "a", "text": "before", "is_correct": false },
+        { "id": "b", "text": "needs", "is_correct": true },
+        { "id": "c", "text": "after", "is_correct": false },
+        { "id": "d", "text": "requires", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'needs: tests' déclare que le job 'deploiement' dépend du job 'tests', garantissant qu'il ne démarre qu'une fois ce dernier terminé avec succès, plutôt que de s'exécuter en parallèle et indépendamment de son résultat.",
+      "wrong_answer_explanations": {
+        "a": "'before' n'est pas une clé reconnue par GitHub Actions pour exprimer une dépendance entre jobs.",
+        "c": "'after' n'est pas non plus une clé valide dans ce contexte ; 'needs' est la syntaxe standard pour ce besoin.",
+        "d": "'requires' n'est pas la clé reconnue par GitHub Actions ; la syntaxe correcte pour déclarer une dépendance entre jobs est 'needs'."
+      },
+      "memory_tip": "needs: nom_du_job est la clé standard pour ordonner l'exécution de deux jobs.",
+      "concept_tested": "syntaxe_needs"
+    },
+    {
+      "id_temp": "cicd-avance-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il concernant la première exécution du pipeline, déjà en cours, lorsque la seconde se déclenche ?",
+      "code_snippet": "concurrency:\n  group: deploiement-production\n  cancel-in-progress: true\n\n# Un développeur pousse deux commits coup sur coup sur la branche main,\n# déclenchant deux exécutions successives de ce pipeline de déploiement.",
+      "choices": [
+        { "id": "a", "text": "Les deux exécutions se déroulent intégralement en parallèle, jusqu'à leur terme, sans interaction entre elles.", "is_correct": false },
+        { "id": "b", "text": "La seconde exécution est automatiquement mise en file d'attente, sans jamais annuler la première, quelle que soit la configuration de concurrency.", "is_correct": false },
+        { "id": "c", "text": "La première exécution, encore en cours et appartenant au même groupe de concurrence 'deploiement-production', est automatiquement annulée dès le déclenchement de la seconde, grâce à 'cancel-in-progress: true', évitant que deux déploiements ne s'exécutent simultanément sur cette même cible.", "is_correct": true },
+        { "id": "d", "text": "Une erreur de configuration est levée, car un pipeline ne peut techniquement jamais être déclenché deux fois de suite pour une même branche.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'cancel-in-progress: true', combiné à un groupe de concurrence partagé ('deploiement-production'), fait que toute exécution déjà en cours appartenant à ce même groupe est automatiquement annulée dès qu'une nouvelle exécution du même groupe se déclenche. Cela évite que deux déploiements ne s'exécutent simultanément vers la même cible, ce qui pourrait provoquer des comportements imprévisibles.",
+      "wrong_answer_explanations": {
+        "a": "C'est justement ce que 'cancel-in-progress: true' empêche : les deux exécutions ne se déroulent pas indépendamment jusqu'à leur terme, la première étant annulée au profit de la seconde.",
+        "b": "Sans 'cancel-in-progress', une mise en file d'attente serait effectivement possible selon la configuration ; mais ici, cette option est bien activée (true), ce qui déclenche une annulation, pas une simple mise en attente.",
+        "d": "Il n'existe aucune restriction empêchant de déclencher un pipeline plusieurs fois de suite pour la même branche ; c'est justement pour gérer ce cas de figure que 'concurrency' existe."
+      },
+      "memory_tip": "concurrency + cancel-in-progress: true annule une exécution en cours dès qu'une nouvelle du même groupe se déclenche.",
+      "concept_tested": "concurrency_cancel_in_progress"
+    },
+    {
+      "id_temp": "cicd-avance-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque fonctionnalité avancée de pipeline à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "needs", "right": "Déclare qu'un job dépend d'un autre, attendant sa réussite avant de démarrer" },
+        { "left": "strategy: matrix", "right": "Exécute automatiquement le même job pour plusieurs combinaisons de paramètres en parallèle" },
+        { "left": "actions/cache", "right": "Conserve certains fichiers (comme des dépendances installées) entre les exécutions pour accélérer le pipeline" },
+        { "left": "concurrency", "right": "Contrôle le nombre d'exécutions simultanées autorisées pour un même groupe, avec possibilité d'annuler les précédentes" }
+      ],
+      "correct_answer_explanation": "Ces fonctionnalités répondent à des besoins distincts d'un pipeline avancé : ordonner des jobs (needs), tester plusieurs configurations (matrix), accélérer les exécutions (cache), et éviter des exécutions concurrentes indésirables (concurrency).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "needs ordonne, matrix multiplie les combinaisons, cache accélère, concurrency limite les exécutions simultanées.",
+      "concept_tested": "concepts_pipeline_avance"
+    },
+    {
+      "id_temp": "cicd-avance-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une équipe gérant plusieurs dépôts similaires créerait-elle un 'workflow réutilisable' (reusable workflow) ou une action composite, plutôt que de dupliquer la même configuration YAML dans chaque dépôt ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un workflow réutilisable s'exécute automatiquement plus rapidement qu'un workflow classique, quel que soit son contenu.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'il est techniquement impossible d'avoir plus d'un fichier de workflow par dépôt sans utiliser cette fonctionnalité.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un workflow réutilisable élimine complètement le besoin de tester les changements apportés à cette configuration commune.", "is_correct": false },
+        { "id": "d", "text": "Parce que centraliser une logique commune (comme une séquence de build et de tests standard) dans un seul workflow réutilisable évite de dupliquer et de maintenir séparément la même configuration dans chaque dépôt, simplifiant sa mise à jour future en un seul endroit.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Centraliser une logique commune à plusieurs dépôts (par exemple une séquence standard de build et de tests) dans un seul workflow réutilisable évite de dupliquer cette configuration dans chaque dépôt. Toute évolution future de cette logique commune (ajout d'une étape, correction d'un bug de configuration) ne nécessite alors une modification qu'à un seul endroit, plutôt que dans chaque dépôt concerné séparément.",
+      "wrong_answer_explanations": {
+        "a": "Un workflow réutilisable n'a aucun effet particulier sur la vitesse d'exécution ; il s'agit d'un mécanisme d'organisation et de partage de configuration, pas d'optimisation de performance.",
+        "b": "Un dépôt peut parfaitement contenir plusieurs fichiers de workflow distincts dans .github/workflows/, sans avoir besoin de recourir à des workflows réutilisables pour cela.",
+        "c": "Un changement apporté à un workflow réutilisable commun mérite au contraire d'être testé avec la même rigueur qu'un changement de code applicatif, puisqu'il impacte potentiellement plusieurs dépôts simultanément."
+      },
+      "memory_tip": "Un workflow réutilisable centralise une logique commune : une seule mise à jour suffit, au lieu de la dupliquer dans chaque dépôt.",
+      "concept_tested": "interet_workflow_reutilisable"
+    },
+    {
+      "id_temp": "cicd-avance-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette équipe constate qu'après avoir ajouté une nouvelle dépendance à package.json, celle-ci n'est jamais réellement installée lors des exécutions suivantes du pipeline, provoquant des erreurs de module manquant. Quelle est la cause ?",
+      "code_snippet": "1: - uses: actions/cache@v4\n2:   with:\n3:     path: node_modules\n4:     key: cache-node-modules",
+      "choices": [
+        { "id": "a", "text": "Ligne 4 : la clé de cache ('cache-node-modules') est une chaîne fixe, identique à chaque exécution, quel que soit le contenu réel de package.json ; le cache existant est donc toujours retrouvé et réutilisé tel quel, même après une modification des dépendances, empêchant toute réinstallation malgré le changement réel du fichier de dépendances.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : 'path: node_modules' ne peut techniquement pas être utilisé comme chemin de cache dans une action GitHub Actions.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : 'actions/cache@v4' ne peut techniquement être utilisée qu'une seule fois par pipeline, quel que soit le nombre de jobs.", "is_correct": false },
+        { "id": "d", "text": "Ligne 2 : la clé 'with' ne peut techniquement pas contenir un paramètre nommé 'key'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La clé de cache 'cache-node-modules' est une chaîne fixe, ne changeant jamais d'une exécution à l'autre, quel que soit le contenu réel de package.json. Le cache créé lors d'une première exécution est donc systématiquement retrouvé et réutilisé tel quel lors des exécutions suivantes, même après l'ajout d'une nouvelle dépendance, empêchant toute réinstallation réelle. Il faudrait baser cette clé sur le hash du fichier package-lock.json (par exemple via '${{ hashFiles(\\'package-lock.json\\') }}'), afin qu'elle change automatiquement dès que les dépendances changent réellement.",
+      "wrong_answer_explanations": {
+        "b": "'node_modules' est un chemin parfaitement valide et couramment utilisé pour mettre en cache les dépendances installées d'un projet Node.js.",
+        "c": "'actions/cache@v4' peut parfaitement être utilisée plusieurs fois au sein d'un même pipeline, y compris dans plusieurs jobs différents, chacun avec sa propre clé de cache.",
+        "d": "Le paramètre 'key' est précisément l'un des paramètres attendus et documentés de l'action 'actions/cache', permettant de définir la clé identifiant un cache donné."
+      },
+      "memory_tip": "Une clé de cache fixe ne change jamais : elle doit être basée sur le hash d'un fichier de dépendances pour être invalidée correctement.",
+      "concept_tested": "cle_cache_fixe_ne_invalide_jamais"
+    },
+    {
+      "id_temp": "cicd-avance-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre l'enchaînement de ces quatre jobs, chacun dépendant explicitement du précédent via 'needs'.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Job 'deploiement' (needs: build) s'exécute une fois 'build' terminé avec succès" },
+        { "id": "b", "text": "Job 'lint' vérifie la qualité du code, sans dépendance" },
+        { "id": "c", "text": "Job 'build' (needs: tests) s'exécute une fois 'tests' terminé avec succès" },
+        { "id": "d", "text": "Job 'tests' (needs: lint) s'exécute une fois 'lint' terminé avec succès" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "Le job 'lint' démarre en premier, sans dépendance. Le job 'tests' dépend de 'lint' et attend sa réussite. Le job 'build' dépend à son tour de 'tests', et le job 'deploiement' dépend enfin de 'build', formant une chaîne séquentielle claire malgré l'exécution parallèle par défaut des jobs sans dépendance déclarée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chaque 'needs' crée un maillon de la chaîne : lint → tests → build → déploiement, chacun attendant le précédent.",
+      "concept_tested": "chaine_dependances_needs"
+    },
+    {
+      "id_temp": "cicd-avance-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Sans dépendance explicite déclarée via 'needs', tous les jobs d'un même pipeline s'exécutent toujours automatiquement les uns après les autres, dans l'ordre où ils apparaissent dans le fichier YAML.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : sans dépendance explicite déclarée via 'needs', les jobs d'un même pipeline s'exécutent par défaut en parallèle, indépendamment de leur ordre d'apparition dans le fichier YAML. Seule une dépendance explicite ('needs') impose un ordre d'exécution précis entre deux jobs.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : l'ordre d'apparition dans le fichier YAML n'impose aucun ordre d'exécution réel entre les jobs ; seule une dépendance explicite via 'needs' le garantit."
+      },
+      "memory_tip": "Sans 'needs', les jobs s'exécutent en parallèle par défaut, peu importe leur ordre dans le fichier YAML.",
+      "concept_tested": "parallelisme_par_defaut_sans_needs"
+    },
+    {
+      "id_temp": "cicd-avance-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la clé permettant de définir une stratégie matricielle testant plusieurs versions de Node.js.",
+      "code_snippet": "jobs:\n  tests:\n    strategy:\n      ___:\n        version_node: [16, 18, 20]\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.version_node }}",
+      "choices": [
+        { "id": "a", "text": "parallel", "is_correct": false },
+        { "id": "b", "text": "matrix", "is_correct": true },
+        { "id": "c", "text": "versions", "is_correct": false },
+        { "id": "d", "text": "combinations", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'matrix' est la clé standard sous 'strategy' permettant de définir une matrice de valeurs, ici 'version_node: [16, 18, 20]', générant automatiquement une exécution distincte du job pour chacune des trois versions listées, référencées ensuite via '${{ matrix.version_node }}'.",
+      "wrong_answer_explanations": {
+        "a": "'parallel' n'est pas une clé reconnue par GitHub Actions pour définir une stratégie matricielle ; la clé correcte est 'matrix'.",
+        "c": "'versions' n'est pas non plus une clé standard reconnue à ce niveau ; c'est un nom de paramètre arbitraire qui pourrait exister à l'intérieur d'une matrice, mais pas la clé englobante elle-même.",
+        "d": "'combinations' n'est pas une clé reconnue par GitHub Actions dans ce contexte ; la syntaxe standard reste 'matrix'."
+      },
+      "memory_tip": "strategy: matrix: définit les paramètres dont chaque combinaison génère une exécution distincte du job.",
+      "concept_tested": "syntaxe_strategy_matrix"
+    },
+    {
+      "id_temp": "cicd-avance-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Dans GitHub Actions, on peut associer un job de déploiement à un 'environment' (comme 'production') configuré avec des règles de protection (reviewers requis, délai d'attente...). Quel est l'intérêt de cette fonctionnalité ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle chiffre automatiquement toutes les variables d'environnement utilisées par ce job, sans configuration supplémentaire.", "is_correct": false },
+        { "id": "b", "text": "Elle accélère automatiquement l'exécution de ce job précis par rapport aux autres jobs du même pipeline.", "is_correct": false },
+        { "id": "c", "text": "Elle permet d'imposer des conditions supplémentaires avant que ce job ne s'exécute réellement (comme l'approbation explicite d'un ou plusieurs reviewers désignés), ajoutant un point de contrôle humain pour les déploiements vers des environnements sensibles comme la production, sans devoir l'implémenter manuellement dans le script du job.", "is_correct": true },
+        { "id": "d", "text": "Elle empêche définitivement ce job de jamais accéder aux secrets définis pour l'ensemble du dépôt.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Associer un job à un 'environment' configuré avec des règles de protection (reviewers requis, délai d'attente...) impose ces conditions directement au niveau de la plateforme GitHub Actions, sans avoir à les implémenter manuellement dans le script du job lui-même. Cela ajoute un point de contrôle humain fiable et centralisé avant qu'un déploiement sensible (par exemple vers la production) ne s'exécute réellement.",
+      "wrong_answer_explanations": {
+        "a": "Un environment ne chiffre rien automatiquement ; il peut simplement restreindre l'accès à certains secrets spécifiques à cet environnement, en plus des règles de protection à l'exécution.",
+        "b": "Un environment configuré avec des règles de protection peut au contraire ralentir l'exécution du job (attente d'approbation), pas l'accélérer.",
+        "d": "Un environment peut au contraire donner accès à des secrets spécifiques à cet environnement (comme des identifiants de production), en plus (pas à la place) des secrets généraux du dépôt."
+      },
+      "memory_tip": "Un environment avec règles de protection ajoute un contrôle humain natif avant un déploiement sensible, sans le coder manuellement.",
+      "concept_tested": "environment_regles_protection"
+    },
+    {
+      "id_temp": "cicd-avance-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Combien d'exécutions distinctes de ce job seront déclenchées au total, sachant qu'aucune combinaison n'est exclue ?",
+      "code_snippet": "strategy:\n  matrix:\n    os: [ubuntu-latest, windows-latest]\n    version_node: [16, 18, 20]",
+      "choices": [
+        { "id": "a", "text": "2 exécutions, une seule par système d'exploitation, indépendamment du nombre de versions de Node.js listées.", "is_correct": false },
+        { "id": "b", "text": "3 exécutions, une seule par version de Node.js, indépendamment du nombre de systèmes d'exploitation listés.", "is_correct": false },
+        { "id": "c", "text": "5 exécutions (2 + 3), une par valeur listée au total, tous paramètres confondus.", "is_correct": false },
+        { "id": "d", "text": "6 exécutions (2 × 3), une pour chaque combinaison possible entre les 2 systèmes d'exploitation et les 3 versions de Node.js listées, une matrice combinant par défaut toutes les valeurs de chaque paramètre entre elles.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une matrice combine par défaut toutes les valeurs de chaque paramètre entre elles (produit cartésien), sauf exclusion explicite. Avec 2 systèmes d'exploitation et 3 versions de Node.js, cela donne 2 × 3 = 6 combinaisons distinctes, donc 6 exécutions du job, chacune avec une paire (système d'exploitation, version de Node.js) différente.",
+      "wrong_answer_explanations": {
+        "a": "Ce choix ignore à tort le second paramètre (version_node), qui multiplie également le nombre d'exécutions générées par la matrice.",
+        "b": "Ce choix ignore à tort le premier paramètre (os), qui multiplie également le nombre d'exécutions générées par la matrice.",
+        "c": "Une matrice ne fait pas la somme des valeurs de chaque paramètre, mais le produit de toutes leurs combinaisons possibles entre eux, sauf exclusion explicite."
+      },
+      "memory_tip": "Une matrice combine tous les paramètres entre eux par défaut : le nombre d'exécutions est le produit du nombre de valeurs de chaque paramètre.",
+      "concept_tested": "calcul_combinaisons_matrix"
+    },
+    {
+      "id_temp": "cicd-avance-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce pipeline échoue de façon intermittente, le job 'deploiement' signalant parfois que l'artifact 'build-resultat' est introuvable. Quelle est la cause probable ?",
+      "code_snippet": "1: jobs:\n2:   build:\n3:     runs-on: ubuntu-latest\n4:     steps:\n5:       - run: npm run build\n6:       - uses: actions/upload-artifact@v4\n7:         with:\n8:           name: build-resultat\n9:           path: dist/\n10:   deploiement:\n11:     runs-on: ubuntu-latest\n12:     steps:\n13:       - uses: actions/download-artifact@v4\n14:         with:\n15:           name: build-resultat\n16:       - run: ./deploy.sh",
+      "choices": [
+        { "id": "a", "text": "Lignes 10-16 : le job 'deploiement' ne déclare aucune dépendance (comme 'needs: build') envers le job 'build' ; sans cette dépendance explicite, les deux jobs peuvent s'exécuter en parallèle, et 'deploiement' peut alors tenter de télécharger l'artifact avant même que le job 'build' n'ait eu le temps de le publier via actions/upload-artifact.", "is_correct": true },
+        { "id": "b", "text": "Ligne 6 : 'actions/upload-artifact@v4' ne peut techniquement publier qu'un seul fichier à la fois, jamais un dossier comme 'dist/'.", "is_correct": false },
+        { "id": "c", "text": "Ligne 13 : 'actions/download-artifact@v4' ne peut techniquement être utilisée que dans le même job que celui ayant publié l'artifact.", "is_correct": false },
+        { "id": "d", "text": "Ligne 9 : 'path: dist/' ne peut techniquement pas être utilisé comme chemin dans la clé 'with' d'une action.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans 'needs: build' déclaré sur le job 'deploiement', les deux jobs peuvent s'exécuter en parallèle et indépendamment l'un de l'autre. Selon le timing exact de chaque exécution, 'deploiement' peut alors tenter de télécharger l'artifact 'build-resultat' avant même que le job 'build' n'ait eu le temps de terminer son étape 'npm run build' et de le publier via 'actions/upload-artifact', provoquant une erreur intermittente selon la rapidité relative de chaque job.",
+      "wrong_answer_explanations": {
+        "b": "'actions/upload-artifact' peut parfaitement publier un dossier entier (comme 'dist/') avec l'ensemble de son contenu, pas uniquement un fichier unique.",
+        "c": "'actions/download-artifact' est justement conçue pour récupérer, depuis un autre job du même pipeline, un artifact précédemment publié par 'actions/upload-artifact' ; c'est son usage principal, pas une limitation au même job.",
+        "d": "'path: dist/' est une valeur parfaitement valide pour ce paramètre, désignant simplement le dossier à publier comme artifact."
+      },
+      "memory_tip": "Sans 'needs', un job peut tenter de récupérer un artifact avant même que le job qui le publie n'ait terminé : la dépendance explicite est indispensable ici.",
+      "concept_tested": "absence_needs_artifact_introuvable"
+    },
+    {
+      "id_temp": "cicd-avance-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque fonctionnalité à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Environment (avec règles de protection)", "right": "Impose des conditions supplémentaires (comme l'approbation d'un reviewer) avant qu'un job de déploiement ne s'exécute réellement" },
+        { "left": "actions/upload-artifact / download-artifact", "right": "Publie puis récupère un fichier ou dossier produit par un job, pour le réutiliser dans un autre job du même pipeline" },
+        { "left": "matrix avec exclude", "right": "Retire certaines combinaisons spécifiques d'une matrice, autrement générées automatiquement par défaut" },
+        { "left": "Clé de cache", "right": "Détermine si un cache existant peut être réutilisé, généralement basée sur le hash d'un fichier de dépendances" }
+      ],
+      "correct_answer_explanation": "Ces fonctionnalités permettent d'affiner le comportement d'un pipeline avancé : contrôler l'accès humain à un déploiement (environment), partager des résultats entre jobs (artifacts), ajuster précisément une matrice (exclude), et garantir la fraîcheur d'un cache (clé de cache).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Environment contrôle l'accès humain, artifacts partagent des résultats entre jobs, exclude ajuste la matrice, la clé de cache garantit sa fraîcheur.",
+      "concept_tested": "fonctionnalites_avancees_pipeline"
+    },
+    {
+      "id_temp": "cicd-avance-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi des fonctionnalités avancées de pipeline comme 'needs', les matrices de build, le cache ou le contrôle de concurrence deviennent-elles particulièrement utiles à mesure qu'un projet et son équipe grandissent ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un petit projet avec une seule personne ne peut techniquement jamais utiliser de pipeline CI/CD, quelle que soit sa configuration.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'elles permettent de garder des pipelines rapides, fiables et correctement ordonnés malgré la complexité croissante (plus de jobs, plus de combinaisons à tester, plus de déploiements simultanés potentiels), évitant que le temps d'exécution ou le risque d'erreurs n'augmente de façon incontrôlée avec la taille du projet.", "is_correct": true },
+        { "id": "c", "text": "Parce que ces fonctionnalités deviennent obligatoires dès qu'un dépôt dépasse un nombre précis et universel de fichiers.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'elles remplacent entièrement le besoin d'une équipe de développement dédiée à la maintenance du pipeline.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "À mesure qu'un projet grandit (plus de jobs, plus de configurations à tester, plus de déploiements potentiellement simultanés), ces fonctionnalités avancées permettent de garder le pipeline rapide (grâce au cache et à la parallélisation), correctement ordonné (grâce à needs) et sûr (grâce au contrôle de concurrence et aux règles de protection d'environnement), évitant que sa complexité et son temps d'exécution n'augmentent de façon incontrôlée.",
+      "wrong_answer_explanations": {
+        "a": "Un petit projet avec une seule personne peut parfaitement utiliser un pipeline CI/CD simple, dès son tout premier commit ; ces fonctionnalités avancées deviennent utiles à mesure que la complexité augmente, mais ne sont pas un prérequis technique.",
+        "c": "Il n'existe aucun seuil universel et fixe de nombre de fichiers déclenchant une obligation technique d'utiliser ces fonctionnalités ; leur utilité croît progressivement avec la complexité réelle du projet.",
+        "d": "Ces fonctionnalités facilitent la maintenance d'un pipeline, mais ne remplacent en rien le besoin d'une équipe pour concevoir, surveiller et faire évoluer ce pipeline dans le temps."
+      },
+      "memory_tip": "Ces fonctionnalités avancées gardent un pipeline rapide, ordonné et sûr malgré la complexité croissante d'un projet qui grandit.",
+      "concept_tested": "interet_fonctionnalites_avancees_a_l_echelle"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "needs",
+      "short_definition": "Clé déclarant qu'un job dépend d'un autre, attendant sa réussite avant de démarrer.",
+      "concrete_example": "Le job 'deploiement' avec 'needs: tests' n'est lancé qu'après la réussite du job 'tests'."
+    },
+    {
+      "term": "Matrix (stratégie matricielle)",
+      "short_definition": "Génère automatiquement une exécution distincte d'un job pour chaque combinaison de paramètres définie.",
+      "concrete_example": "matrix: version_node: [16, 18, 20] génère trois exécutions du même job, une par version."
+    },
+    {
+      "term": "Concurrency",
+      "short_definition": "Contrôle le nombre d'exécutions simultanées autorisées pour un même groupe, avec possibilité d'annuler les précédentes.",
+      "concrete_example": "concurrency: group: deploiement-production, cancel-in-progress: true annule un déploiement en cours si un nouveau se déclenche."
+    },
+    {
+      "term": "Environment (GitHub Actions)",
+      "short_definition": "Contexte de déploiement pouvant être associé à des règles de protection, comme des reviewers requis.",
+      "concrete_example": "Un job de déploiement associé à l'environment 'production' attend l'approbation d'un reviewer avant de s'exécuter."
+    }
+  ]
+}

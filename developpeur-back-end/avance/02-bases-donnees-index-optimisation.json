@@ -1,0 +1,351 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "avance",
+  "module": "Bases de données — Index et optimisation des requêtes",
+  "lesson": {
+    "title": "Accélérer les requêtes sur de grandes tables",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Sans index, rechercher une ligne précise dans une table oblige le moteur de base de données à parcourir potentiellement toutes les lignes une par une (un balayage complet ou 'full scan'), un coût qui croît directement avec la taille de la table."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un index est une structure de données auxiliaire, organisée pour retrouver rapidement les lignes correspondant à une valeur précise d'une colonne, un peu comme l'index alphabétique à la fin d'un livre permet de retrouver un mot sans lire chaque page."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un index accélère les lectures (SELECT), mais ralentit légèrement les écritures (INSERT, UPDATE, DELETE), car chaque modification de la table nécessite aussi de mettre à jour les index concernés, un compromis à évaluer selon l'usage réel de la table."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Un index fonctionne comme l'index alphabétique à la fin d'un livre : sans lui, retrouver toutes les pages mentionnant un mot précis obligerait à lire le livre entier ; avec lui, on retrouve directement les pages concernées, au prix de la maintenance de cet index à chaque nouvelle édition du livre."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "index-optimisation-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que se passe-t-il lorsqu'une requête filtre sur une colonne sans index, dans une table contenant un très grand nombre de lignes ?",
+      "code_snippet": "SELECT * FROM utilisateurs WHERE email = 'alex@exemple.com';\n-- sans index sur la colonne email",
+      "choices": [
+        { "id": "a", "text": "Le moteur de base de données doit potentiellement parcourir chaque ligne de la table une par une (un balayage complet) pour trouver les correspondances, un coût qui croît directement avec la taille de la table.", "is_correct": true },
+        { "id": "b", "text": "La requête échoue systématiquement avec une erreur, car un index est techniquement obligatoire pour toute clause WHERE.", "is_correct": false },
+        { "id": "c", "text": "La base de données crée automatiquement un index temporaire avant chaque exécution de cette requête.", "is_correct": false },
+        { "id": "d", "text": "La requête s'exécute instantanément, indépendamment du nombre de lignes réellement présentes dans la table.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans index sur la colonne email, le moteur de base de données n'a aucun moyen rapide de savoir où se trouvent les lignes correspondant à la valeur recherchée : il doit donc examiner chaque ligne une par une (un balayage complet, ou 'full table scan') pour vérifier si elle correspond à la condition. Pour une table de quelques dizaines de lignes, ce coût reste négligeable, mais pour une table de plusieurs millions de lignes, ce balayage complet peut devenir très lent, un problème qu'un index approprié résoudrait en permettant de localiser directement les lignes concernées.",
+      "wrong_answer_explanations": {
+        "b": "Une clause WHERE fonctionne parfaitement sans index sur la colonne concernée ; la requête reste valide et s'exécute, simplement plus lentement sur une grande table, sans index adapté.",
+        "c": "Un moteur de base de données ne crée jamais automatiquement un index temporaire simplement pour exécuter une requête ponctuelle ; les index doivent être créés explicitement par le développeur ou l'administrateur de la base.",
+        "d": "Sans index adapté, le temps d'exécution d'une requête de recherche croît généralement avec le nombre de lignes de la table ; ce n'est absolument pas instantané pour une grande table sans index approprié."
+      },
+      "memory_tip": "Sans index adapté, une recherche sur une grande table peut nécessiter un balayage complet, coûteux et croissant avec la taille de la table.",
+      "concept_tested": "consequence_absence_index_grande_table"
+    },
+    {
+      "id_temp": "index-optimisation-002",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : un index accélère généralement les opérations de lecture (SELECT), mais ralentit légèrement les opérations d'écriture (INSERT, UPDATE, DELETE), car chaque modification de la table nécessite aussi de mettre à jour les index concernés.",
+      "code_snippet": "CREATE INDEX idx_email ON utilisateurs (email);",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Un index accélère considérablement les recherches basées sur la colonne indexée, en évitant un balayage complet de la table. Mais cet avantage a un coût : à chaque insertion, modification, ou suppression d'une ligne, la structure de l'index doit elle aussi être mise à jour pour rester cohérente avec les données réelles, ajoutant un travail supplémentaire à chaque écriture. C'est un compromis à évaluer : ajouter trop d'index sur une table fréquemment modifiée peut ralentir significativement ces opérations d'écriture.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait un compromis réel et bien documenté des index : leur bénéfice en lecture s'accompagne toujours d'un coût en écriture, du fait de la maintenance nécessaire de leur structure à chaque modification de données."
+      },
+      "memory_tip": "Un index accélère la lecture, mais ralentit l'écriture, car sa structure doit être maintenue à jour à chaque modification.",
+      "concept_tested": "compromis_index_lecture_ecriture"
+    },
+    {
+      "id_temp": "index-optimisation-003",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète l'instruction SQL permettant de créer un index sur la colonne email de la table utilisateurs.",
+      "code_snippet": "___ INDEX idx_email ON utilisateurs (email);",
+      "choices": [
+        { "id": "a", "text": "SELECT", "is_correct": false },
+        { "id": "b", "text": "CREATE", "is_correct": true },
+        { "id": "c", "text": "UPDATE", "is_correct": false },
+        { "id": "d", "text": "DELETE", "is_correct": false }
+      ],
+      "correct_answer_explanation": "CREATE INDEX est l'instruction SQL standard permettant de créer un nouvel index sur une ou plusieurs colonnes d'une table existante. Ici, CREATE INDEX idx_email ON utilisateurs (email); crée un index nommé idx_email sur la colonne email de la table utilisateurs, accélérant les futures recherches filtrant sur cette colonne précise.",
+      "wrong_answer_explanations": {
+        "a": "SELECT est utilisée pour lire des données existantes, pas pour créer une nouvelle structure comme un index.",
+        "c": "UPDATE modifie les valeurs de colonnes sur des lignes existantes, sans rapport avec la création d'une structure d'index.",
+        "d": "DELETE supprime des lignes existantes, sans rapport avec la création d'une structure d'index."
+      },
+      "memory_tip": "CREATE INDEX nom_index ON table (colonne); crée un nouvel index accélérant les recherches sur cette colonne.",
+      "concept_tested": "syntaxe_create_index"
+    },
+    {
+      "id_temp": "index-optimisation-004",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec un index déjà créé sur la colonne email, que se passe-t-il lors de l'exécution de cette requête de recherche ?",
+      "code_snippet": "CREATE INDEX idx_email ON utilisateurs (email);\n\nSELECT * FROM utilisateurs WHERE email = 'alex@exemple.com';",
+      "choices": [
+        { "id": "a", "text": "L'index est ignoré par cette requête, car un index ne peut techniquement être utilisé qu'avec la clause ORDER BY, jamais WHERE.", "is_correct": false },
+        { "id": "b", "text": "La requête échoue, car un index empêche techniquement toute lecture ultérieure sur la colonne concernée.", "is_correct": false },
+        { "id": "c", "text": "Le moteur de base de données utilise l'index pour localiser directement les lignes correspondantes, sans balayer l'intégralité de la table, rendant la recherche généralement bien plus rapide que sans cet index.", "is_correct": true },
+        { "id": "d", "text": "L'index accélère uniquement les opérations d'écriture sur cette table, sans aucun effet sur cette requête de lecture.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec un index sur la colonne email, le moteur de base de données peut consulter cette structure auxiliaire pour localiser rapidement les lignes dont la valeur d'email correspond à celle recherchée, sans avoir besoin d'examiner chaque ligne de la table une par une. Cela rend la recherche généralement bien plus rapide, en particulier pour de grandes tables, comparé à un balayage complet qui serait nécessaire sans cet index.",
+      "wrong_answer_explanations": {
+        "a": "Un index est très couramment utilisé avec la clause WHERE, précisément pour accélérer les recherches filtrées sur la colonne indexée ; ce n'est pas une utilisation limitée à ORDER BY.",
+        "b": "Un index n'empêche jamais la lecture de la colonne concernée ; il facilite au contraire cette lecture en accélérant la localisation des lignes pertinentes.",
+        "d": "Un index accélère principalement les opérations de lecture filtrées sur la colonne indexée, comme cette requête SELECT avec une clause WHERE ; son coût se situe plutôt du côté des écritures, pas l'inverse."
+      },
+      "memory_tip": "Un index sur une colonne filtrée par WHERE permet au moteur de localiser directement les lignes pertinentes, sans balayage complet.",
+      "concept_tested": "utilisation_index_requete_where"
+    },
+    {
+      "id_temp": "index-optimisation-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque concept lié aux index et à l'optimisation à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Index", "right": "Structure auxiliaire accélérant la recherche de lignes selon une colonne précise" },
+        { "left": "Balayage complet (full scan)", "right": "Examen de chaque ligne d'une table, faute d'index utilisable" },
+        { "left": "Coût en écriture d'un index", "right": "Chaque modification de la table nécessite aussi de mettre à jour l'index" },
+        { "left": "Plan d'exécution (EXPLAIN)", "right": "Décrit la stratégie choisie par le moteur pour exécuter une requête donnée" }
+      ],
+      "correct_answer_explanation": "Ces quatre notions permettent de comprendre et de diagnostiquer la performance d'une requête. Un index accélère la recherche, mais son absence oblige à un balayage complet plus coûteux sur de grandes tables. Chaque index ajouté a un coût en écriture, à mettre en balance avec son bénéfice en lecture. Et un plan d'exécution, consultable via une instruction comme EXPLAIN, révèle précisément la stratégie réellement choisie par le moteur pour une requête donnée, y compris si un index disponible a bien été utilisé ou non.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Un index accélère la recherche, un balayage complet l'examine ligne par ligne, chaque index a un coût en écriture, et EXPLAIN révèle la stratégie réelle choisie.",
+      "concept_tested": "vocabulaire_index_optimisation"
+    },
+    {
+      "id_temp": "index-optimisation-006",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il déconseillé d'ajouter un index sur absolument toutes les colonnes d'une table, même celles rarement utilisées dans une clause WHERE ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une table ne peut techniquement supporter qu'un seul index à la fois, quel que soit le système de base de données utilisé.", "is_correct": false },
+        { "id": "b", "text": "Ajouter un index sur une colonne modifie automatiquement et de façon permanente les valeurs qu'elle contient.", "is_correct": false },
+        { "id": "c", "text": "Les index ne fonctionnent techniquement qu'avec des colonnes de type texte, jamais avec des colonnes numériques.", "is_correct": false },
+        { "id": "d", "text": "Chaque index supplémentaire ajoute un coût de maintenance à chaque écriture (insertion, modification, suppression) sur la table, sans apporter de bénéfice réel si la colonne concernée n'est en réalité jamais utilisée pour filtrer ou trier des recherches.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Chaque index créé occupe de l'espace de stockage supplémentaire et doit être mis à jour à chaque écriture affectant la table, un coût réel qui s'accumule avec le nombre d'index présents. Si une colonne n'est en réalité jamais (ou très rarement) utilisée dans une clause WHERE, ORDER BY, ou une jointure, l'index créé dessus n'apporterait presque aucun bénéfice de lecture, tout en continuant à ralentir chaque écriture sur la table ; il vaut donc mieux réserver les index aux colonnes réellement sollicitées par les requêtes fréquentes de l'application.",
+      "wrong_answer_explanations": {
+        "a": "La plupart des systèmes de bases de données relationnelles permettent de créer de nombreux index sur une même table ; ce n'est pas une limitation technique à un seul index par table.",
+        "b": "Créer un index n'altère jamais les valeurs réelles stockées dans la colonne concernée ; il ajoute simplement une structure auxiliaire distincte, sans modifier les données elles-mêmes.",
+        "c": "Les index fonctionnent aussi bien avec des colonnes numériques que textuelles, ou même de type date ; ce n'est pas une limitation liée au type de données de la colonne."
+      },
+      "memory_tip": "Chaque index a un coût réel de maintenance en écriture ; il ne devrait être créé que sur des colonnes réellement sollicitées par les requêtes fréquentes.",
+      "concept_tested": "raison_eviter_index_excessifs"
+    },
+    {
+      "id_temp": "index-optimisation-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette requête, censée bénéficier d'un index existant sur la colonne email, reste lente sur une grande table. Quelle ligne pose problème ?",
+      "code_snippet": "1: CREATE INDEX idx_email ON utilisateurs (email);\n2:\n3: SELECT * FROM utilisateurs WHERE LOWER(email) = 'alex@exemple.com';",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : appliquer la fonction LOWER() directement sur la colonne email dans la clause WHERE empêche généralement le moteur d'utiliser l'index standard créé sur cette colonne, car l'index a été construit sur les valeurs brutes de email, pas sur leur version transformée par LOWER().", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 2", "is_correct": false },
+        { "id": "d", "text": "Aucune ligne ne pose problème, cette requête bénéficie normalement de l'index existant.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un index standard est construit sur les valeurs réelles et brutes d'une colonne. Lorsqu'une requête applique une fonction (comme LOWER()) directement sur cette colonne dans la clause WHERE, le moteur ne peut généralement plus utiliser cet index standard pour cette recherche précise, car il devrait comparer la valeur transformée à chaque valeur transformée de la colonne, ce que l'index existant ne permet pas directement. Il faudrait soit créer un index fonctionnel spécifique sur LOWER(email) (si le système le supporte), soit stocker une version normalisée de l'email dans une colonne dédiée et indexée séparément.",
+      "wrong_answer_explanations": {
+        "b": "La création de l'index elle-même est syntaxiquement correcte et fonctionnellement valide, sur la colonne email brute.",
+        "c": "Cette ligne est simplement une ligne vide séparant les deux instructions, sans effet sur le problème.",
+        "d": "Cette requête ne bénéficie généralement pas de l'index existant à cause de la fonction LOWER() appliquée directement sur la colonne indexée dans la condition de recherche."
+      },
+      "memory_tip": "Appliquer une fonction directement sur une colonne indexée dans une clause WHERE empêche généralement l'utilisation de l'index standard existant.",
+      "concept_tested": "erreur_fonction_colonne_empeche_index"
+    },
+    {
+      "id_temp": "index-optimisation-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets dans l'ordre la démarche typique de diagnostic et de résolution d'une requête lente sur une grande table.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Identifier la requête lente concernée, souvent via les journaux ou un outil de monitoring." },
+        { "id": "b", "text": "Consulter son plan d'exécution (via EXPLAIN) pour comprendre la stratégie actuelle du moteur." },
+        { "id": "c", "text": "Identifier si un balayage complet est effectué faute d'index adapté sur les colonnes filtrées." },
+        { "id": "d", "text": "Créer l'index approprié, puis vérifier que le plan d'exécution utilise désormais cet index." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Diagnostiquer une requête lente suit cette démarche progressive : on identifie d'abord la requête concernée, on consulte ensuite son plan d'exécution pour comprendre précisément comment le moteur la traite actuellement, on identifie si un balayage complet coûteux est effectué faute d'index adapté, puis on crée l'index approprié et on vérifie, en consultant à nouveau le plan d'exécution, que cet index est désormais bien utilisé, confirmant l'amélioration attendue.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Identifier la requête lente, consulter son plan d'exécution, repérer un balayage complet évitable, puis créer et vérifier l'index approprié.",
+      "concept_tested": "demarche_diagnostic_requete_lente"
+    },
+    {
+      "id_temp": "index-optimisation-009",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : la colonne servant de clé primaire d'une table est presque toujours automatiquement indexée par le système de gestion de base de données, sans nécessiter de créer explicitement un index supplémentaire dessus.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. La plupart des systèmes de gestion de bases de données relationnelles créent automatiquement un index sur la colonne définie comme clé primaire, précisément parce que cette colonne est très fréquemment utilisée pour rechercher une ligne précise (comme dans une jointure ou une recherche par id), et parce que la contrainte d'unicité de la clé primaire elle-même s'appuie souvent sur cette structure d'index pour être vérifiée efficacement.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait un comportement automatique très répandu parmi les systèmes de gestion de bases de données relationnelles, qui indexent presque toujours la clé primaire sans intervention explicite du développeur."
+      },
+      "memory_tip": "La clé primaire d'une table est presque toujours automatiquement indexée, sans besoin de le faire explicitement.",
+      "concept_tested": "index_automatique_cle_primaire"
+    },
+    {
+      "id_temp": "index-optimisation-010",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète l'instruction SQL permettant de consulter le plan d'exécution choisi par le moteur pour une requête donnée.",
+      "code_snippet": "___ SELECT * FROM utilisateurs WHERE email = 'alex@exemple.com';",
+      "choices": [
+        { "id": "a", "text": "DESCRIBE", "is_correct": false },
+        { "id": "b", "text": "EXPLAIN", "is_correct": true },
+        { "id": "c", "text": "ANALYZE", "is_correct": false },
+        { "id": "d", "text": "SHOW", "is_correct": false }
+      ],
+      "correct_answer_explanation": "EXPLAIN, placé devant une requête SQL, demande au moteur de révéler le plan d'exécution qu'il choisirait pour cette requête, sans réellement l'exécuter (ou en l'exécutant réellement selon la variante utilisée, comme EXPLAIN ANALYZE dans certains systèmes). Ce plan indique notamment si un index est utilisé, ou si un balayage complet de la table est nécessaire, une information précieuse pour diagnostiquer et optimiser une requête lente.",
+      "wrong_answer_explanations": {
+        "a": "DESCRIBE (dans certains systèmes) décrit plutôt la structure d'une table (ses colonnes et leurs types), pas le plan d'exécution d'une requête précise.",
+        "c": "ANALYZE, seul, met généralement à jour les statistiques internes utilisées par le moteur pour optimiser ses futurs plans d'exécution, mais ce n'est pas lui qui affiche directement le plan d'une requête donnée.",
+        "d": "SHOW est utilisé dans certains systèmes pour afficher des informations générales (comme la liste des tables), pas spécifiquement le plan d'exécution d'une requête précise."
+      },
+      "memory_tip": "EXPLAIN, placé devant une requête, révèle le plan d'exécution choisi par le moteur, y compris l'usage éventuel d'un index.",
+      "concept_tested": "syntaxe_explain_plan_execution"
+    },
+    {
+      "id_temp": "index-optimisation-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi un index composite (couvrant plusieurs colonnes, comme (nom, prenom)) peut-il être plus efficace qu'un index séparé sur chaque colonne, pour une requête filtrant simultanément sur ces deux colonnes ?",
+      "code_snippet": "CREATE INDEX idx_nom_prenom ON utilisateurs (nom, prenom);\n\nSELECT * FROM utilisateurs WHERE nom = 'Martin' AND prenom = 'Alex';",
+      "choices": [
+        { "id": "a", "text": "Un index séparé sur chaque colonne est techniquement interdit par la plupart des systèmes de bases de données relationnelles.", "is_correct": false },
+        { "id": "b", "text": "Un index composite fonctionne uniquement si les deux colonnes concernées contiennent exactement les mêmes valeurs.", "is_correct": false },
+        { "id": "c", "text": "Un index composite permet au moteur de localiser directement les lignes correspondant à la combinaison précise des deux critères, en une seule structure cohérente, plutôt que de devoir combiner les résultats de deux index séparés, une opération potentiellement moins efficace.", "is_correct": true },
+        { "id": "d", "text": "Un index composite élimine complètement le besoin de la clause WHERE dans la requête concernée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un index composite sur (nom, prenom) organise les données selon la combinaison de ces deux colonnes, permettant au moteur de localiser directement les lignes correspondant précisément à cette combinaison de critères (comme nom = 'Martin' ET prenom = 'Alex'), en une seule recherche efficace au sein de cette structure. Avec deux index séparés (un sur nom, un sur prenom), le moteur devrait potentiellement chercher les correspondances dans chacun séparément, puis combiner (intersecter) ces deux ensembles de résultats, une opération généralement moins directe et parfois moins performante qu'une recherche unique dans un index composite bien conçu pour ce scénario précis.",
+      "wrong_answer_explanations": {
+        "a": "Créer des index séparés sur différentes colonnes d'une même table est parfaitement autorisé et courant ; ce n'est absolument pas interdit par les systèmes de bases de données relationnelles.",
+        "b": "Un index composite fonctionne avec des colonnes contenant des valeurs différentes et indépendantes ; il n'exige aucunement que les colonnes indexées partagent les mêmes valeurs.",
+        "d": "Un index composite est une structure d'optimisation interne ; il ne remplace jamais la nécessité d'écrire une clause WHERE pour exprimer la condition de filtrage recherchée dans la requête."
+      },
+      "memory_tip": "Un index composite localise directement une combinaison précise de critères, plutôt que de devoir combiner les résultats de plusieurs index séparés.",
+      "concept_tested": "avantage_index_composite"
+    },
+    {
+      "id_temp": "index-optimisation-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec un index composite créé sur (nom, prenom), cette requête filtrant uniquement sur prenom (sans condition sur nom) bénéficie-t-elle pleinement de cet index ?",
+      "code_snippet": "CREATE INDEX idx_nom_prenom ON utilisateurs (nom, prenom);\n\nSELECT * FROM utilisateurs WHERE prenom = 'Alex';",
+      "choices": [
+        { "id": "a", "text": "Oui, un index composite fonctionne de façon totalement symétrique, quelle que soit la colonne filtrée parmi celles qui le composent.", "is_correct": false },
+        { "id": "b", "text": "Non, un index composite ne peut techniquement jamais être utilisé pour une clause WHERE, quelle que soit la colonne filtrée.", "is_correct": false },
+        { "id": "c", "text": "Oui, mais uniquement si la table contient moins de 1000 lignes au total.", "is_correct": false },
+        { "id": "d", "text": "Non, un index composite est généralement optimisé pour des recherches commençant par sa première colonne (nom ici) ; filtrer uniquement sur la seconde colonne (prenom) sans condition sur la première ne permet généralement pas d'exploiter pleinement cet index de la même façon.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un index composite comme (nom, prenom) est organisé en priorisant d'abord la colonne nom, puis prenom au sein de chaque groupe de même nom. Cette structure est très efficace pour des recherches commençant par nom (seul, ou combiné à prenom), mais beaucoup moins directement exploitable pour une recherche filtrant uniquement sur prenom, sans condition sur nom, car cette valeur est dispersée à travers toute la structure de l'index plutôt que regroupée de façon exploitable directement. Dans ce cas, un index séparé spécifiquement sur prenom serait plus adapté si ce type de requête est fréquent.",
+      "wrong_answer_explanations": {
+        "a": "Un index composite n'est pas symétrique : sa structure privilégie les recherches respectant l'ordre de ses colonnes, en commençant par la première, pas n'importe laquelle indifféremment.",
+        "b": "Un index composite peut parfaitement être utilisé pour une clause WHERE ; c'est justement sa fonction première, mais son efficacité dépend de l'ordre des colonnes filtrées par rapport à l'ordre de définition de l'index.",
+        "c": "Le comportement d'un index composite par rapport à l'ordre de ses colonnes ne dépend pas du nombre de lignes de la table ; c'est une question de structure de l'index, valable quelle que soit la taille de la table."
+      },
+      "memory_tip": "Un index composite est optimisé pour des recherches respectant l'ordre de ses colonnes, en commençant par la première.",
+      "concept_tested": "limite_index_composite_ordre_colonnes"
+    },
+    {
+      "id_temp": "index-optimisation-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette table accumule de nombreux index redondants, ralentissant inutilement chaque écriture. Quelle ligne illustre le problème le plus clairement ?",
+      "code_snippet": "1: CREATE INDEX idx_email ON utilisateurs (email);\n2: CREATE INDEX idx_email_2 ON utilisateurs (email);\n3: CREATE INDEX idx_nom ON utilisateurs (nom);",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : cet index est créé sur exactement la même colonne (email) que l'index défini à la ligne 1, un doublon totalement redondant qui n'apporte aucun bénéfice supplémentaire tout en ajoutant un coût de maintenance inutile à chaque écriture.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Aucune ligne ne pose problème, ces trois index sont tous parfaitement justifiés et non redondants.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 2 crée un second index (idx_email_2) sur exactement la même colonne (email) que l'index déjà créé à la ligne 1 (idx_email). Ce doublon n'apporte absolument aucun bénéfice de performance supplémentaire en lecture, puisqu'un seul index sur cette colonne suffit déjà à accélérer les recherches correspondantes, tout en ajoutant un coût de maintenance redondant à chaque écriture sur la table, sans aucune contrepartie utile. Il faudrait supprimer ce doublon inutile.",
+      "wrong_answer_explanations": {
+        "b": "Cet index sur la colonne email est parfaitement justifié en lui-même, pour accélérer les recherches filtrées sur cette colonne.",
+        "c": "Cet index sur la colonne nom cible une colonne différente des deux précédents ; il n'est pas redondant avec eux, à condition qu'il corresponde à un besoin réel de recherche sur cette colonne.",
+        "d": "La ligne 2 constitue bien un doublon redondant avec la ligne 1, sur exactement la même colonne, un problème réel qui devrait être corrigé."
+      },
+      "memory_tip": "Créer plusieurs index redondants sur la même colonne n'apporte aucun bénéfice supplémentaire, tout en ajoutant un coût de maintenance inutile.",
+      "concept_tested": "erreur_index_redondant"
+    },
+    {
+      "id_temp": "index-optimisation-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque situation liée aux index à sa conséquence ou sa bonne pratique correspondante.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Appliquer une fonction directement sur une colonne indexée dans WHERE", "right": "Empêche généralement l'utilisation de l'index standard existant" },
+        { "left": "Créer un index composite mal ordonné pour l'usage réel", "right": "N'apporte pas le bénéfice escompté pour les requêtes filtrant sur la seconde colonne seule" },
+        { "left": "Créer plusieurs index redondants sur la même colonne", "right": "Ajoute un coût de maintenance inutile, sans bénéfice supplémentaire" },
+        { "left": "Consulter le plan d'exécution avant d'optimiser", "right": "Permet de vérifier objectivement si un index est réellement utilisé" }
+      ],
+      "correct_answer_explanation": "Ces quatre situations illustrent des pièges et bonnes pratiques essentiels lors de la conception et de l'utilisation d'index. Elles partagent toutes la même idée centrale : un index n'est bénéfique que s'il est correctement conçu et réellement exploité par les requêtes de l'application, ce qui nécessite souvent de vérifier objectivement son usage réel plutôt que de supposer son efficacité.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Un index n'est bénéfique que s'il est correctement conçu et réellement exploité, ce qu'un plan d'exécution permet de vérifier objectivement.",
+      "concept_tested": "synthese_pieges_bonnes_pratiques_index"
+    },
+    {
+      "id_temp": "index-optimisation-015",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi la décision de créer un nouvel index doit-elle idéalement se baser sur l'observation réelle des requêtes fréquemment exécutées par une application, plutôt que sur une intuition générale sans données concrètes ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une intuition générale suffit toujours largement, l'observation réelle des requêtes n'apportant jamais d'information supplémentaire utile.", "is_correct": false },
+        { "id": "b", "text": "Sans observation concrète des requêtes réellement fréquentes et de leur performance actuelle, on risque de créer des index inutiles (ajoutant un coût sans bénéfice réel) ou de manquer des index réellement nécessaires (laissant des requêtes fréquentes rester lentes faute d'optimisation adaptée).", "is_correct": true },
+        { "id": "c", "text": "Il est techniquement impossible d'observer quelles requêtes sont réellement exécutées par une application en production.", "is_correct": false },
+        { "id": "d", "text": "Cette approche basée sur l'observation n'est pertinente que pour des applications de moins de 100 utilisateurs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Créer un index sans données concrètes sur les requêtes réellement exécutées revient à deviner, avec le risque de créer des index qui n'accélèrent aucune requête fréquente en pratique (un coût pur sans bénéfice), ou à l'inverse de manquer un index qui aurait réellement résolu un problème de lenteur affectant les utilisateurs réels de l'application. En observant les requêtes effectivement exécutées (via des journaux de requêtes lentes, des outils de monitoring, ou des plans d'exécution), on peut cibler précisément les optimisations qui apporteront un bénéfice mesurable et réel, plutôt que de procéder par supposition.",
+      "wrong_answer_explanations": {
+        "a": "L'observation concrète des requêtes réellement exécutées apporte une information précieuse et souvent différente de l'intuition initiale, notamment sur les requêtes réellement fréquentes ou lentes en pratique, une information qu'une simple intuition ne peut pas fournir de façon fiable.",
+        "c": "De nombreux outils (journaux de requêtes lentes, outils de monitoring de base de données) permettent précisément d'observer quelles requêtes sont réellement exécutées et à quelle fréquence dans une application en production.",
+        "d": "Cette approche basée sur l'observation reste pertinente quelle que soit la taille de l'application ; elle devient même particulièrement importante à mesure que le nombre d'utilisateurs et le volume de données croissent."
+      },
+      "memory_tip": "Créer un index doit se baser sur l'observation réelle des requêtes fréquentes, pas sur une intuition générale sans données concrètes.",
+      "concept_tested": "importance_observation_avant_optimisation"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Index",
+      "short_definition": "Structure auxiliaire accélérant la recherche de lignes selon une colonne précise.",
+      "concrete_example": "CREATE INDEX idx_email ON utilisateurs (email); accélère les recherches par email."
+    },
+    {
+      "term": "Balayage complet (full scan)",
+      "short_definition": "Examen de chaque ligne d'une table, faute d'index utilisable pour la requête.",
+      "concrete_example": "Sans index sur email, chaque ligne est vérifiée une par une pour trouver une correspondance."
+    },
+    {
+      "term": "Index composite",
+      "short_definition": "Index couvrant plusieurs colonnes, optimisé pour des recherches respectant leur ordre.",
+      "concrete_example": "CREATE INDEX idx_nom_prenom ON utilisateurs (nom, prenom);"
+    },
+    {
+      "term": "EXPLAIN",
+      "short_definition": "Instruction révélant le plan d'exécution choisi par le moteur pour une requête donnée.",
+      "concrete_example": "EXPLAIN SELECT * FROM utilisateurs WHERE email = '...'; révèle si un index est utilisé."
+    }
+  ]
+}

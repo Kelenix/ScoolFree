@@ -4,6 +4,69 @@
 > externes). Cochez au fur et à mesure. Le reste du projet avance sans bloquer
 > dessus tant que possible.
 
+## ✅ Migration `0010_user_progress` — APPLIQUÉE (2026-07-07)
+
+- [x] **`supabase/migrations/0010_user_progress.sql` appliquée manuellement** par l'utilisateur
+      sur `rscinqmfefdzczwehgvz`. **Vérifié** : table `public.user_progress` présente (21 colonnes
+      conformes à `exportSnapshot`), RLS active + 3 policies own-row, trigger `handle_new_user`
+      étendu, backfill OK (7 users → 7 lignes de progression).
+- [ ] **Reste** : rebuild + réinstaller l'app avec le code corrigé, puis test appareil
+      bout-en-bout (onboarding→compte→base ; quiz→XP en base ; reconnexion→restauration ;
+      premium→base).
+
+## 🔴🔴 CORRECTIF DÉFINITIF persistance & isolation des comptes (2026-07-08)
+
+> Cause racine des bugs « données de l'ancien compte après réinstallation », « code de parrainage
+> dupliqué », « onboarding=false en base » : le **stockage local faisait autorité**, était partagé
+> entre comptes, **restauré par l'auto-backup Android**, et le code de parrainage était généré
+> localement. Corrigé (ADR-011) : base = source de vérité, cache local **lié à un compte** (purge
+> au changement de compte), **backup Android désactivé**, code de parrainage **dérivé du compte**.
+> Build **1.0.1+4** (`app-release.aab`, 56,8 Mo) prêt.
+
+- [ ] **Appliquer la migration `0011_public_profiles.sql`** (⚠️ **pas encore faite** — `is_public`
+      absent en base). Indispensable : sans elle, `fetchProfile` échoue et la restauration depuis le
+      serveur ne marche pas. SQL Editor / `supabase db push`.
+- [ ] **Redéployer le build 1.0.1+4** en test fermé (l'ancien build ne contient AUCUN de ces
+      correctifs — la base montre encore onboarding=false pour les inscriptions du 08/07).
+- [ ] **Recommander aux testeurs de désinstaller/réinstaller** après la MAJ : l'auto-backup a pu
+      déjà semer des données locales de comptes précédents (le nouveau build ne les restaurera plus,
+      et purge au changement de compte, mais un état propre lève tout doute).
+- [ ] Vérifier après coup en base : nouvelle inscription → `onboarding_completed=true`,
+      `daily_goal_minutes`/`starting_level_code`/`recommended_profession_id` renseignés ; deux
+      comptes distincts → `public_code` différents.
+
+## 🟠 Profils publics (Inc-24) — appliquer la migration `0011` (2026-07-08)
+
+> Feature **profils publics opt-in** (INTAKE 5.2) : code app prêt (analyze 0 issue, 103 tests
+> verts). Nécessite la migration en base (nouvelles colonnes de visibilité + RPC
+> `get_public_profile`).
+
+- [ ] **Appliquer `supabase/migrations/0011_public_profiles.sql`** sur `rscinqmfefdzczwehgvz`
+      (SQL Editor / `supabase db push` / MCP hors mode auto). Idempotente.
+- [ ] Vérifier : colonnes `is_public`, `public_show_*`, `public_code` sur `public.users` ;
+      `select public.get_public_profile('<code>')` renvoie le profil (opt-in) ou NULL ;
+      `get_advisors(security)` sans nouvelle alerte.
+- ℹ️ La RLS de `users` reste own-row : la lecture inter-utilisateurs passe **uniquement** par la
+      RPC `security definer`, qui applique le gating de visibilité par section.
+
+## 🟠 Nouveaux métiers — appliquer le seed régénéré (2026-07-07)
+
+> Contenu ajouté : **Développeur Mobile**, **DevOps / Cloud**, et le niveau **avancé** du
+> **Développeur Back-End**. Le seed a été régénéré (`dart run tool/generate_seed.dart`) :
+> **4 métiers, 12 niveaux, 153 modules, 2300 questions, 793 termes de glossaire**. Le code app
+> est déjà à jour (slugs actifs dans la recommandation). **Reste à charger le contenu en base.**
+
+- [ ] **Appliquer le seed régénéré** sur `rscinqmfefdzczwehgvz` (idempotent, rejouable) :
+  - **SQL Editor** : exécuter `supabase/seed/parts/seed_part_01.sql` → `seed_part_16.sql`
+    **dans l'ordre** (16 parties, ~0,7 Mo chacune — limite de l'éditeur) ; ou
+  - **CLI / psql** : appliquer le fichier unique `supabase/seed/seed_content_generated.sql` (11 Mo).
+- [ ] Vérifier ensuite : `select slug from public.professions` → 4 slugs
+  (`developpeur-web-front-end`, `developpeur-backend`, `developpeur-mobile`, `devops-cloud`) ;
+  `count(*)` modules ≈ 153, questions ≈ 2300.
+- ℹ️ Slugs alignés app ↔ base : le dossier `developpeur-devops-cloud` est mappé sur le slug
+  **`devops-cloud`** (catalogue + poids de recommandation), et `developpeur-back-end` sur
+  **`developpeur-backend`**.
+
 ## ⭐ CHECKLIST PRODUCTION (résumé consolidé — 2026-07-03)
 
 > ⚠️ **Important** : la quasi-totalité de ces tâches se fait **AVANT** la mise en ligne
@@ -33,7 +96,7 @@
 
 ### 🌐 Volet PLATEFORMES — avant publication (vous seul, consoles en ligne)
 
-1. **Supabase** : seed parts 01→07 ; ré-exécuter `apply_all_migrations.sql` (0001→0009) ;
+1. **Supabase** : seed parts 01→**16** (4 métiers, 2026-07-07) ; ré-exécuter `apply_all_migrations.sql` (0001→**0010**) ;
    déployer Edge Function `delete-account` ; activer Email/Password (+ Confirm email) ;
    Google Sign-In (OAuth Google Cloud + SHA-1) ; modèles d'email FR.
    *(⚠️ celui-ci est nécessaire dès MAINTENANT en dev pour avoir le contenu réel)*

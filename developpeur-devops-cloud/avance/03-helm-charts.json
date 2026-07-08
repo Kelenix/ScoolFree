@@ -1,0 +1,357 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "avance",
+  "module": "Helm — Gestionnaire de paquets Kubernetes",
+  "lesson": {
+    "title": "Paramétrer et réutiliser des déploiements Kubernetes",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Helm empaquette un ensemble de manifestes Kubernetes sous forme de modèles réutilisables et paramétrables appelés charts, simplifiant leur installation, leur mise à jour et leur configuration selon différents environnements, sans dupliquer la structure complète des manifestes."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un chart contient Chart.yaml (métadonnées), values.yaml (valeurs par défaut des paramètres) et un dossier templates/ (modèles de manifestes avec des placeholders comme '{{ .Values.replicaCount }}'). Une valeur fournie via '--set' ou un fichier de valeurs alternatif surcharge celle définie par défaut."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "'helm install' crée une nouvelle release, 'helm upgrade' met à jour une release existante, et 'helm rollback' permet de revenir à une révision précédente en cas de problème détecté après une mise à jour, Helm conservant un historique des révisions successives de chaque release."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un chart peut déclarer des dépendances envers d'autres charts (sous-charts) dans Chart.yaml ; 'helm dependency update' télécharge ces sous-charts déclarés avant l'installation. Les valeurs sensibles ne devraient jamais être codées en clair dans un fichier de valeurs versionné, exactement comme pour tout autre secret."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un chart Helm ressemble à un formulaire administratif préimprimé et réutilisable : la structure du formulaire (le chart) reste identique, seules les informations remplies dans les champs (les valeurs) changent selon la personne ou la situation concernée."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "helm-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce que Helm, souvent décrit comme le 'gestionnaire de paquets' de Kubernetes ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un outil qui empaquette un ensemble de manifestes Kubernetes (Deployments, Services, ConfigMaps...) sous forme de modèles réutilisables et paramétrables (charts), simplifiant leur installation, leur mise à jour et leur configuration selon différents environnements.", "is_correct": true },
+        { "id": "b", "text": "Un service cloud qui héberge et exécute directement des conteneurs, sans jamais nécessiter de cluster Kubernetes sous-jacent.", "is_correct": false },
+        { "id": "c", "text": "Un langage de programmation remplaçant entièrement YAML pour définir des ressources Kubernetes.", "is_correct": false },
+        { "id": "d", "text": "Un outil de surveillance qui alerte automatiquement l'équipe en cas de panne d'un cluster Kubernetes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Helm empaquette un ensemble cohérent de manifestes Kubernetes sous forme de charts réutilisables et paramétrables, simplifiant leur installation, leur mise à jour et leur adaptation à différents environnements, sans devoir dupliquer et maintenir séparément des manifestes YAML quasiment identiques.",
+      "wrong_answer_explanations": {
+        "b": "Helm ne remplace pas Kubernetes ; il nécessite au contraire un cluster Kubernetes existant sur lequel installer les charts qu'il gère.",
+        "c": "Helm utilise toujours YAML pour ses templates et fichiers de valeurs, enrichis d'une syntaxe de templating (Go templates) ; il ne remplace pas YAML par un langage totalement différent.",
+        "d": "Helm n'est pas un outil de surveillance ou d'alerte ; son rôle concerne l'installation et la gestion paramétrée d'applications Kubernetes, pas leur observation en continu."
+      },
+      "memory_tip": "Helm empaquette des manifestes Kubernetes en charts réutilisables et paramétrables, simplifiant leur installation et leur adaptation.",
+      "concept_tested": "definition_helm"
+    },
+    {
+      "id_temp": "helm-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un chart Helm peut être installé plusieurs fois dans un même cluster, avec des valeurs de configuration différentes à chaque fois (par exemple un fichier values.yaml distinct par environnement), sans dupliquer les fichiers de manifestes eux-mêmes.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un même chart Helm peut être installé plusieurs fois (sous des noms de release différents), chaque installation pouvant utiliser des valeurs de configuration distinctes, sans jamais dupliquer la structure des templates eux-mêmes, qui reste unique et partagée.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément l'un des principaux intérêts de Helm, permettre une réutilisation paramétrée d'une même structure de déploiement."
+      },
+      "memory_tip": "Un même chart peut être installé plusieurs fois avec des valeurs différentes, sans jamais dupliquer les templates eux-mêmes.",
+      "concept_tested": "reutilisation_chart_avec_valeurs_differentes"
+    },
+    {
+      "id_temp": "helm-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette description d'un fichier essentiel d'un chart Helm.",
+      "code_snippet": "Le fichier ___ d'un chart Helm définit les valeurs par défaut des paramètres utilisés dans les templates (comme le nombre de replicas ou le tag de l'image), pouvant être surchargées lors de l'installation pour adapter le déploiement à un environnement précis.",
+      "choices": [
+        { "id": "a", "text": "Chart.yaml", "is_correct": false },
+        { "id": "b", "text": "values.yaml", "is_correct": true },
+        { "id": "c", "text": "requirements.yaml", "is_correct": false },
+        { "id": "d", "text": "README.md", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'values.yaml' définit les valeurs par défaut des paramètres référencés dans les templates du chart, pouvant être surchargées lors de l'installation (via '--set' ou un fichier de valeurs alternatif) pour adapter le déploiement à un environnement précis, sans modifier les templates eux-mêmes.",
+      "wrong_answer_explanations": {
+        "a": "'Chart.yaml' contient les métadonnées du chart (nom, version, description), pas les valeurs de configuration des paramètres utilisés dans les templates.",
+        "c": "'requirements.yaml' était un ancien mécanisme de déclaration de dépendances dans des versions antérieures de Helm ; ce n'est pas le fichier définissant les valeurs par défaut des paramètres.",
+        "d": "'README.md' est un simple fichier de documentation textuelle ; il n'a aucune fonction technique dans la définition des valeurs par défaut d'un chart."
+      },
+      "memory_tip": "values.yaml définit les valeurs par défaut des paramètres, surchargeables lors de l'installation selon l'environnement.",
+      "concept_tested": "definition_values_yaml"
+    },
+    {
+      "id_temp": "helm-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Quelle valeur de 'replicas' sera réellement appliquée au Deployment généré par cette installation ?",
+      "code_snippet": "# Extrait d'un template Helm (deployment.yaml) :\n# replicas: {{ .Values.replicaCount }}\n#\n# Contenu de values.yaml (valeurs par défaut) :\n# replicaCount: 2\n#\n# Commande d'installation utilisée :\n# helm install mon-app ./mon-chart --set replicaCount=5",
+      "choices": [
+        { "id": "a", "text": "2, la valeur par défaut définie dans values.yaml primant toujours sur toute valeur fournie via l'option --set.", "is_correct": false },
+        { "id": "b", "text": "7, Helm additionnant automatiquement la valeur par défaut et celle fournie via --set.", "is_correct": false },
+        { "id": "c", "text": "5, la valeur fournie explicitement via l'option '--set replicaCount=5' lors de l'installation surchargeant la valeur par défaut définie dans values.yaml pour cette installation précise.", "is_correct": true },
+        { "id": "d", "text": "Une erreur bloque l'installation, une valeur ne pouvant techniquement être définie qu'à un seul endroit à la fois (soit values.yaml, soit --set, jamais les deux dans un même chart).", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'option '--set replicaCount=5' fournie explicitement lors de l'installation surcharge la valeur par défaut (2) définie dans values.yaml, pour cette installation précise. Le template génère donc un Deployment avec 'replicas: 5', reflétant la valeur effectivement utilisée après surcharge.",
+      "wrong_answer_explanations": {
+        "a": "C'est l'inverse : une valeur fournie explicitement lors de l'installation (via --set ou un fichier de valeurs alternatif) surcharge justement la valeur par défaut de values.yaml, pas l'inverse.",
+        "b": "Helm ne combine ni n'additionne jamais automatiquement une valeur par défaut et une valeur fournie via --set ; la valeur fournie explicitement remplace simplement la valeur par défaut.",
+        "d": "Définir une valeur par défaut dans values.yaml puis la surcharger via --set lors de l'installation est un usage parfaitement standard et attendu de Helm, sans provoquer d'erreur."
+      },
+      "memory_tip": "Une valeur fournie via --set (ou un fichier de valeurs alternatif) surcharge toujours la valeur par défaut de values.yaml pour cette installation précise.",
+      "concept_tested": "surcharge_valeur_via_set"
+    },
+    {
+      "id_temp": "helm-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément d'un chart Helm à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Chart.yaml", "right": "Fichier de métadonnées décrivant le chart (nom, version, description)" },
+        { "left": "values.yaml", "right": "Fichier définissant les valeurs par défaut des paramètres utilisés dans les templates" },
+        { "left": "Dossier templates/", "right": "Contient les modèles de manifestes Kubernetes, avec des placeholders remplis à partir des valeurs fournies" },
+        { "left": "Release (Helm)", "right": "Instance spécifique et nommée d'un chart installée dans un cluster, avec sa propre configuration" }
+      ],
+      "correct_answer_explanation": "Ces éléments forment la structure de base d'un chart Helm : Chart.yaml le décrit, values.yaml le paramètre, templates/ contient sa structure réelle, et une release représente chaque instance concrète installée à partir de ce chart.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chart.yaml décrit, values.yaml paramètre, templates/ structure, release représente une instance installée concrète.",
+      "concept_tested": "elements_structure_chart_helm"
+    },
+    {
+      "id_temp": "helm-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une équipe utiliserait-elle un chart Helm unique avec plusieurs fichiers de valeurs (values-dev.yaml, values-staging.yaml, values-production.yaml), plutôt que de dupliquer intégralement les manifestes YAML pour chaque environnement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un chart Helm ne peut techniquement être installé que dans un seul environnement au total, rendant cette question sans objet.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un fichier de valeurs chiffre automatiquement les données sensibles qu'il contient, contrairement à un manifeste YAML dupliqué.", "is_correct": false },
+        { "id": "c", "text": "Parce que dupliquer des manifestes YAML complets pour chaque environnement est techniquement interdit par Kubernetes, quel que soit l'outil utilisé.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un chart unique, dont seules les valeurs changent d'un environnement à l'autre, évite de dupliquer et de maintenir séparément la structure complète des manifestes pour chaque environnement, réduisant le risque de divergence accidentelle entre eux et simplifiant toute évolution future de cette structure commune, à modifier à un seul endroit.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un chart unique, dont seules les valeurs varient selon l'environnement (dev, staging, production), évite de dupliquer et de maintenir séparément la structure complète des manifestes pour chacun. Cela réduit le risque de divergence accidentelle entre environnements et simplifie considérablement toute évolution future de cette structure commune, à modifier à un seul endroit plutôt que dans plusieurs copies distinctes.",
+      "wrong_answer_explanations": {
+        "a": "Un chart Helm peut au contraire être installé dans autant d'environnements et de clusters différents que nécessaire, chacun avec ses propres valeurs de configuration.",
+        "b": "Un fichier de valeurs Helm est un simple fichier YAML en texte clair ; il ne chiffre absolument rien automatiquement, qu'il s'agisse ou non de données sensibles.",
+        "c": "Rien n'interdit techniquement de dupliquer des manifestes YAML pour chaque environnement ; c'est simplement une pratique moins maintenable que l'usage d'un chart paramétré, pas une interdiction imposée par Kubernetes."
+      },
+      "memory_tip": "Un chart unique avec des valeurs différentes par environnement évite de dupliquer et de maintenir séparément la même structure de manifestes.",
+      "concept_tested": "interet_chart_unique_multi_environnements"
+    },
+    {
+      "id_temp": "helm-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce chart Helm, censé être réutilisable pour plusieurs environnements avec des besoins différents, pose un problème de conception. Lequel ?",
+      "code_snippet": "1: # templates/deployment.yaml\n2: apiVersion: apps/v1\n3: kind: Deployment\n4: spec:\n5:   replicas: 3\n6:   template:\n7:     spec:\n8:       containers:\n9:         - name: app\n10:          image: \"mon-app:1.4.2\"",
+      "choices": [
+        { "id": "a", "text": "Lignes 5 et 10 : le nombre de replicas et le tag de l'image sont codés en dur directement dans le template, plutôt que référencés via des placeholders comme '{{ .Values.replicaCount }}' et '{{ .Values.image.tag }}' ; cela empêche d'adapter ces valeurs selon l'environnement cible sans modifier directement le template lui-même, annulant l'intérêt principal de la paramétrisation via un fichier de valeurs.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : 'kind: Deployment' ne peut techniquement pas être utilisé à l'intérieur d'un template Helm.", "is_correct": false },
+        { "id": "c", "text": "Ligne 9 : un conteneur nommé 'app' ne peut techniquement pas être défini dans un template Helm.", "is_correct": false },
+        { "id": "d", "text": "Ligne 2 : le chemin 'templates/deployment.yaml' n'est techniquement pas reconnu par Helm comme un emplacement valide de template.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le nombre de replicas (3) et le tag de l'image (1.4.2) sont codés en dur directement dans le template, plutôt que référencés via des placeholders comme '{{ .Values.replicaCount }}' ou '{{ .Values.image.tag }}'. Cela empêche d'adapter ces valeurs selon l'environnement cible (par exemple plus de replicas en production qu'en développement, ou une version d'image différente) sans modifier directement le template lui-même, ce qui annule l'intérêt principal de la paramétrisation via un fichier de valeurs, censé permettre cette adaptation sans toucher aux templates.",
+      "wrong_answer_explanations": {
+        "b": "'kind: Deployment' est une structure YAML parfaitement standard et couramment utilisée à l'intérieur d'un template Helm ; ce n'est pas une restriction technique.",
+        "c": "Un conteneur peut porter n'importe quel nom valide, y compris 'app', à l'intérieur d'un template Helm ; il n'existe aucune restriction technique de ce type.",
+        "d": "'templates/deployment.yaml' est justement l'emplacement standard et attendu pour un template de Deployment au sein de la structure d'un chart Helm."
+      },
+      "memory_tip": "Coder en dur une valeur destinée à varier selon l'environnement (replicas, tag d'image) dans un template Helm annule l'intérêt de la paramétrisation via values.yaml.",
+      "concept_tested": "anti_pattern_valeur_codee_en_dur_template_helm"
+    },
+    {
+      "id_temp": "helm-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes de création et d'utilisation d'un chart Helm.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Mettre à jour la release plus tard avec 'helm upgrade'" },
+        { "id": "b", "text": "Créer la structure de base d'un chart (Chart.yaml, values.yaml, templates/)" },
+        { "id": "c", "text": "Installer le chart avec 'helm install', en surchargeant certaines valeurs selon l'environnement cible" },
+        { "id": "d", "text": "Écrire les templates en y insérant des placeholders référençant .Values" },
+        { "id": "e", "text": "Définir les valeurs par défaut dans values.yaml" }
+      ],
+      "correct_order": ["b", "d", "e", "c", "a"],
+      "correct_answer_explanation": "On crée d'abord la structure de base du chart, puis on écrit les templates avec leurs placeholders. Les valeurs par défaut sont définies dans values.yaml, avant d'installer le chart en surchargeant certaines valeurs selon l'environnement cible. La release peut ensuite être mise à jour plus tard avec 'helm upgrade'.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Structure de base → templates avec placeholders → valeurs par défaut → installation avec surcharges → mise à jour ultérieure.",
+      "concept_tested": "ordre_creation_utilisation_chart"
+    },
+    {
+      "id_temp": "helm-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Une fois qu'un chart Helm a été installé (helm install), il est impossible de le mettre à jour par la suite ; toute modification nécessite systématiquement de le désinstaller puis de le réinstaller entièrement depuis zéro.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : 'helm upgrade' permet de mettre à jour une release existante (nouvelle version du chart, ou simplement des valeurs différentes) sans jamais nécessiter de la désinstaller puis de la réinstaller entièrement depuis zéro. Helm gère cette mise à jour en place, conservant même un historique des révisions successives.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : 'helm upgrade' est justement la commande standard permettant de mettre à jour une release existante, sans passer par une désinstallation puis réinstallation complète."
+      },
+      "memory_tip": "helm upgrade met à jour une release existante en place, sans nécessiter de désinstallation puis réinstallation complète.",
+      "concept_tested": "mise_a_jour_release_sans_reinstallation"
+    },
+    {
+      "id_temp": "helm-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la commande permettant de mettre à jour une release existante avec une nouvelle valeur de configuration.",
+      "code_snippet": "helm ___ mon-application ./mon-chart --set replicaCount=5",
+      "choices": [
+        { "id": "a", "text": "install", "is_correct": false },
+        { "id": "b", "text": "upgrade", "is_correct": true },
+        { "id": "c", "text": "uninstall", "is_correct": false },
+        { "id": "d", "text": "create", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'helm upgrade mon-application ./mon-chart --set replicaCount=5' met à jour la release existante nommée 'mon-application' avec cette nouvelle valeur, sans avoir à la désinstaller au préalable.",
+      "wrong_answer_explanations": {
+        "a": "'helm install' crée une toute nouvelle release ; si 'mon-application' existe déjà, cette commande échouerait plutôt que de la mettre à jour.",
+        "c": "'helm uninstall' supprime entièrement une release existante ; ce n'est pas la commande permettant de la mettre à jour avec une nouvelle configuration.",
+        "d": "'helm create' génère la structure de base d'un nouveau chart vide ; elle n'a aucun rapport avec la mise à jour d'une release déjà installée."
+      },
+      "memory_tip": "helm upgrade met à jour une release déjà installée, avec de nouvelles valeurs ou une nouvelle version du chart.",
+      "concept_tested": "commande_helm_upgrade"
+    },
+    {
+      "id_temp": "helm-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi Helm conserve-t-il un historique des révisions successives (releases) d'une même installation, plutôt que de ne garder que la configuration actuellement appliquée ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que cet historique sert uniquement à des fins statistiques, sans aucune action possible dessus.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un chart Helm ne peut techniquement être installé qu'une seule fois dans toute son existence, cet historique documentant alors cette unique installation.", "is_correct": false },
+        { "id": "c", "text": "Parce que cet historique permet, via une commande comme 'helm rollback', de revenir facilement à une révision précédente en cas de problème détecté après une mise à jour, de façon analogue à un retour en arrière (rollback) pour un Deployment Kubernetes classique.", "is_correct": true },
+        { "id": "d", "text": "Parce que cet historique remplace entièrement le besoin de versionner les fichiers d'un chart dans un système de contrôle de version comme Git.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Conserver un historique des révisions successives d'une release permet, via 'helm rollback', de revenir facilement à une configuration antérieure connue et stable en cas de problème détecté après une mise à jour, un mécanisme conceptuellement analogue au retour en arrière (rollback) disponible pour un Deployment Kubernetes classique, mais appliqué au niveau de l'ensemble de la release Helm.",
+      "wrong_answer_explanations": {
+        "a": "Cet historique n'est pas qu'informatif ; il permet des actions concrètes, notamment revenir explicitement à une révision antérieure via 'helm rollback'.",
+        "b": "Un chart Helm peut au contraire être installé, mis à jour, puis à nouveau mis à jour de nombreuses fois au fil du temps ; l'historique documente justement cette succession de mises à jour, pas une installation unique.",
+        "d": "L'historique des releases Helm et le versionnage du code source d'un chart dans Git sont deux mécanismes complémentaires et distincts ; l'un ne remplace absolument pas l'autre."
+      },
+      "memory_tip": "L'historique des releases Helm permet un retour en arrière facile via 'helm rollback' en cas de problème après une mise à jour.",
+      "concept_tested": "interet_historique_releases_rollback"
+    },
+    {
+      "id_temp": "helm-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que fait concrètement 'helm dependency update' dans ce contexte, avant l'installation du chart principal ?",
+      "code_snippet": "# Chart.yaml du chart principal 'mon-application' liste une dépendance :\n# dependencies:\n#   - name: redis\n#     version: \"17.x.x\"\n#     repository: \"https://charts.exemple.com\"\n#\n# La commande 'helm dependency update' est exécutée avant 'helm install'.",
+      "choices": [
+        { "id": "a", "text": "Elle met à jour automatiquement le code source de l'application 'mon-application' elle-même, indépendamment de toute dépendance déclarée.", "is_correct": false },
+        { "id": "b", "text": "Elle supprime la dépendance 'redis' déclarée, considérant que les dépendances externes ne sont jamais réellement installées par Helm.", "is_correct": false },
+        { "id": "c", "text": "Elle ignore silencieusement toute dépendance déclarée dans Chart.yaml, celles-ci n'ayant qu'une valeur purement documentaire.", "is_correct": false },
+        { "id": "d", "text": "Elle télécharge le chart 'redis' correspondant à la version déclarée depuis le dépôt de charts indiqué, et le place dans le dossier des sous-charts ('charts/') du chart principal, afin qu'il soit installé automatiquement en même temps que 'mon-application' lors du prochain 'helm install'.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "'helm dependency update' télécharge effectivement le chart 'redis', correspondant à la version déclarée, depuis le dépôt de charts indiqué dans Chart.yaml, et le place dans le dossier des sous-charts du chart principal. Ce sous-chart sera alors installé automatiquement en même temps que le chart principal lors du prochain 'helm install', sans nécessiter d'installation séparée et manuelle de Redis.",
+      "wrong_answer_explanations": {
+        "a": "Cette commande ne touche en rien au code source de l'application principale elle-même ; elle concerne uniquement le téléchargement des sous-charts déclarés comme dépendances.",
+        "b": "Cette commande télécharge réellement le chart de la dépendance déclarée, elle ne la supprime absolument pas ; les dépendances Helm sont bien réellement installées, pas ignorées.",
+        "c": "Les dépendances déclarées dans Chart.yaml ne sont pas de simples annotations documentaires ; elles ont un effet concret via 'helm dependency update', qui télécharge réellement les sous-charts correspondants."
+      },
+      "memory_tip": "helm dependency update télécharge réellement les sous-charts déclarés, pour qu'ils soient installés automatiquement avec le chart principal.",
+      "concept_tested": "fonctionnement_helm_dependency_update"
+    },
+    {
+      "id_temp": "helm-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce fichier de valeurs, committé dans le même dépôt Git public que le chart Helm, présente un risque de sécurité. Pourquoi ?",
+      "code_snippet": "1: # values-production.yaml (committé dans le même dépôt Git public que le chart)\n2: database:\n3:   host: bdd-production.exemple.com\n4:   password: motDePasseReelProduction123",
+      "choices": [
+        { "id": "a", "text": "Ligne 4 : le mot de passe réel de la base de données de production est codé en clair dans ce fichier de valeurs, lui-même versionné dans un dépôt public ; ce secret se retrouve donc visible par quiconque a accès à ce dépôt, alors qu'il devrait être fourni séparément (via un gestionnaire de secrets Kubernetes natif, ou un mécanisme de secrets externe), jamais écrit en clair dans un fichier de valeurs versionné publiquement.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : un nom d'hôte ne peut techniquement jamais être défini dans un fichier de valeurs Helm.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : la clé 'database' ne peut techniquement pas contenir de sous-clés imbriquées comme 'host' ou 'password' dans un fichier de valeurs Helm.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un fichier nommé 'values-production.yaml' ne peut techniquement pas être utilisé comme fichier de valeurs Helm, seul 'values.yaml' étant un nom reconnu.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le mot de passe réel de la base de données de production est codé en clair directement dans ce fichier de valeurs, lui-même versionné dans un dépôt Git public. Ce secret se retrouve donc visible par quiconque a accès à ce dépôt, exactement comme n'importe quel autre secret codé en dur dans un fichier versionné publiquement. Il devrait plutôt être fourni séparément, via un mécanisme de secrets dédié (Secret Kubernetes natif, gestionnaire de secrets externe), jamais écrit en clair dans un fichier de valeurs partagé de cette façon.",
+      "wrong_answer_explanations": {
+        "b": "Un nom d'hôte peut parfaitement être défini dans un fichier de valeurs Helm ; ce n'est pas en soi un problème de sécurité, contrairement au mot de passe qui l'accompagne.",
+        "c": "Un fichier de valeurs Helm (au format YAML) supporte parfaitement des structures imbriquées avec des sous-clés, comme 'database.host' ou 'database.password' ; ce n'est pas une restriction technique.",
+        "d": "Un fichier de valeurs peut porter n'importe quel nom (comme 'values-production.yaml'), à condition d'être explicitement référencé via l'option '-f' lors de l'installation ou de la mise à jour ; ce n'est pas restreint au seul nom 'values.yaml'."
+      },
+      "memory_tip": "Un secret codé en clair dans un fichier de valeurs Helm versionné publiquement reste exposé, exactement comme dans tout autre fichier de configuration versionné.",
+      "concept_tested": "risque_secret_dans_values_yaml_public"
+    },
+    {
+      "id_temp": "helm-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque commande Helm à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "helm install", "right": "Installe un chart pour la première fois dans le cluster, créant une nouvelle release" },
+        { "left": "helm upgrade", "right": "Met à jour une release déjà existante avec une nouvelle configuration ou version du chart" },
+        { "left": "helm rollback", "right": "Revient à une révision précédente d'une release, en cas de problème détecté après une mise à jour" },
+        { "left": "Dépôt de charts (chart repository)", "right": "Emplacement centralisé où sont publiés et récupérés des charts Helm réutilisables" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent le cycle de vie complet d'une release Helm : sa création (install), sa mise à jour (upgrade), son éventuel retour en arrière (rollback), et la source depuis laquelle un chart peut être récupéré (dépôt de charts).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "install crée, upgrade met à jour, rollback revient en arrière, un dépôt de charts héberge des charts réutilisables.",
+      "concept_tested": "commandes_cycle_de_vie_helm"
+    },
+    {
+      "id_temp": "helm-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi Helm devient-il particulièrement utile lorsqu'une organisation doit déployer et maintenir de nombreuses applications similaires sur plusieurs clusters ou environnements Kubernetes ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que Kubernetes refuse techniquement d'exécuter la moindre application sans passer par un chart Helm, quelle que soit sa simplicité.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un chart Helm centralise et paramètre une structure de déploiement commune et réutilisable, évitant de dupliquer et de maintenir séparément des manifestes YAML quasiment identiques pour chaque application ou environnement, tout en offrant des mécanismes pratiques de mise à jour et de retour en arrière cohérents (releases, rollback).", "is_correct": true },
+        { "id": "c", "text": "Parce qu'Helm élimine complètement le besoin de comprendre les concepts de base de Kubernetes (Pods, Deployments, Services) avant de déployer une application.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un chart Helm ne peut techniquement être utilisé que par une seule application à la fois, simplifiant ainsi la gestion d'un grand nombre d'applications distinctes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un chart Helm centralise et paramètre une structure de déploiement commune, réutilisable pour de nombreuses applications ou environnements similaires, évitant de dupliquer et de maintenir séparément des manifestes quasiment identiques. Il apporte en plus des mécanismes pratiques et cohérents de gestion du cycle de vie d'un déploiement (releases, historique, retour en arrière), particulièrement précieux à mesure que le nombre d'applications et d'environnements gérés augmente.",
+      "wrong_answer_explanations": {
+        "a": "Kubernetes peut parfaitement exécuter des applications déployées via de simples manifestes YAML appliqués directement avec kubectl, sans jamais recourir à Helm ; ce n'est pas une obligation technique.",
+        "c": "Comprendre les concepts de base de Kubernetes (Pods, Deployments, Services) reste indispensable pour utiliser Helm efficacement, puisque les templates d'un chart décrivent justement ces mêmes ressources.",
+        "d": "Un chart Helm peut au contraire être installé plusieurs fois (releases distinctes) pour plusieurs applications ou instances différentes, ce n'est pas limité à une seule utilisation."
+      },
+      "memory_tip": "Helm centralise une structure de déploiement réutilisable, évitant la duplication de manifestes quasi identiques à grande échelle.",
+      "concept_tested": "interet_helm_a_grande_echelle"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Chart Helm",
+      "short_definition": "Modèle réutilisable et paramétrable empaquetant un ensemble de manifestes Kubernetes.",
+      "concrete_example": "Un chart 'mon-application' contenant Chart.yaml, values.yaml et un dossier templates/."
+    },
+    {
+      "term": "values.yaml",
+      "short_definition": "Fichier définissant les valeurs par défaut des paramètres utilisés dans les templates d'un chart.",
+      "concrete_example": "replicaCount: 2, surchargé à 5 via --set lors d'une installation en production."
+    },
+    {
+      "term": "Release (Helm)",
+      "short_definition": "Instance spécifique et nommée d'un chart installée dans un cluster, avec sa propre configuration.",
+      "concrete_example": "La release 'mon-app-production', installée à partir du chart 'mon-application' avec des valeurs de production."
+    },
+    {
+      "term": "helm rollback",
+      "short_definition": "Commande permettant de revenir à une révision précédente d'une release, en cas de problème après une mise à jour.",
+      "concrete_example": "helm rollback mon-application 2 revient à la deuxième révision de cette release."
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "avance",
+  "module": "Sécurité cloud — IAM et bonnes pratiques",
+  "lesson": {
+    "title": "Maîtriser qui peut faire quoi sur un compte cloud",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "L'IAM (Identity and Access Management) gère les identités (utilisateurs, applications, services) et définit précisément quelles actions elles sont autorisées à effectuer sur quelles ressources. L'authentification vérifie l'identité ('qui êtes-vous ?'), l'autorisation détermine ce qu'elle a le droit de faire ('qu'avez-vous le droit de faire ?')."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Attribuer un rôle IAM à une instance ou un service fournit des identifiants temporaires automatiquement renouvelés, sans clé d'accès permanente à stocker ou coder en dur, contrairement à des clés compromises qui restent exploitables indéfiniment jusqu'à révocation manuelle."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Le compte racine dispose de privilèges illimités et ne devrait être utilisé qu'exceptionnellement, avec authentification multifacteur activée, jamais partagé entre plusieurs personnes pour les opérations quotidiennes, sous peine de perdre toute traçabilité individuelle des actions effectuées."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Dans une politique IAM, un Deny explicite prime toujours sur n'importe quel Allow, un filet de sécurité prioritaire. La séparation des tâches répartit des responsabilités sensibles entre plusieurs personnes distinctes, évitant qu'une seule identité ne puisse agir seule sur des opérations critiques."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Le compte racine ressemble au passe-partout d'un immeuble, à conserver dans un coffre et à n'utiliser qu'en cas d'urgence ; les rôles IAM ressemblent plutôt à des badges temporaires donnant accès uniquement aux pièces réellement nécessaires à chaque personne, pour la durée de sa mission."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "iam-securite-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce que l'IAM (Identity and Access Management) dans un environnement cloud ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un service permettant de gérer les identités (utilisateurs, applications, services) et de définir précisément quelles actions elles sont autorisées à effectuer sur quelles ressources, au sein d'un compte cloud.", "is_correct": true },
+        { "id": "b", "text": "Un service de stockage de fichiers dédié exclusivement à la conservation de sauvegardes automatiques.", "is_correct": false },
+        { "id": "c", "text": "Un outil de surveillance qui alerte automatiquement en cas de panne d'une instance de calcul.", "is_correct": false },
+        { "id": "d", "text": "Un protocole réseau remplaçant entièrement le besoin de configurer un pare-feu ou un groupe de sécurité.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'IAM gère les identités d'un compte cloud (utilisateurs, applications, services) et définit précisément, via des politiques, quelles actions chacune est autorisée à effectuer sur quelles ressources précises, un mécanisme central de sécurité pour tout compte cloud.",
+      "wrong_answer_explanations": {
+        "b": "L'IAM ne stocke aucun fichier ni sauvegarde ; il gère exclusivement les identités et leurs permissions d'accès aux ressources.",
+        "c": "L'IAM n'a aucun rôle de surveillance ou d'alerte sur l'état de fonctionnement des ressources ; il concerne uniquement la gestion des identités et de leurs accès.",
+        "d": "L'IAM et les mécanismes réseau (pare-feu, groupes de sécurité) sont deux couches de sécurité complémentaires mais distinctes ; l'un ne remplace pas l'autre."
+      },
+      "memory_tip": "IAM = gérer les identités et définir précisément qui peut faire quoi sur quelles ressources.",
+      "concept_tested": "definition_iam"
+    },
+    {
+      "id_temp": "iam-securite-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : L'authentification vérifie l'identité d'un utilisateur ou d'un service ('qui êtes-vous ?'), tandis que l'autorisation détermine ce que cette identité, une fois authentifiée, est réellement autorisée à faire ('qu'avez-vous le droit de faire ?').",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : l'authentification et l'autorisation sont deux étapes distinctes et complémentaires. L'authentification vérifie qui est réellement l'identité qui se présente, tandis que l'autorisation détermine, une fois cette identité vérifiée, ce qu'elle a le droit de faire précisément.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est une distinction fondamentale de la sécurité des accès, souvent source de confusion mais bien réelle et importante à maîtriser."
+      },
+      "memory_tip": "Authentification = qui êtes-vous ; autorisation = qu'avez-vous le droit de faire, une fois identifié.",
+      "concept_tested": "distinction_authentification_autorisation"
+    },
+    {
+      "id_temp": "iam-securite-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette recommandation de sécurité pour une instance ou un service applicatif.",
+      "code_snippet": "Plutôt que de coder en dur des clés d'accès permanentes dans le code d'une application exécutée sur une instance cloud, il est recommandé d'attribuer à cette instance un ___ IAM, lui accordant automatiquement et temporairement les permissions nécessaires, sans qu'aucune clé d'accès statique ne soit jamais stockée ou codée en dur.",
+      "choices": [
+        { "id": "a", "text": "bucket", "is_correct": false },
+        { "id": "b", "text": "rôle", "is_correct": true },
+        { "id": "c", "text": "sous-réseau", "is_correct": false },
+        { "id": "d", "text": "webhook", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un rôle IAM attribué à une instance ou un service lui accorde automatiquement des identifiants temporaires et renouvelés, sans qu'aucune clé d'accès statique ne soit jamais codée en dur ou stockée dans une configuration, réduisant le risque d'exposition d'un identifiant permanent.",
+      "wrong_answer_explanations": {
+        "a": "Un bucket est un conteneur logique de stockage d'objets ; il n'a aucun rapport avec l'attribution de permissions IAM à une instance.",
+        "c": "Un sous-réseau est un concept réseau organisant des ressources au sein d'un VPC ; il n'a aucun rapport avec la gestion des permissions d'accès IAM.",
+        "d": "Un webhook est un mécanisme de notification HTTP ; il n'a aucun rapport avec l'attribution de permissions à une instance de calcul."
+      },
+      "memory_tip": "Un rôle IAM fournit des identifiants temporaires à une instance, sans jamais coder en dur de clé d'accès permanente.",
+      "concept_tested": "definition_role_iam_pour_instance"
+    },
+    {
+      "id_temp": "iam-securite-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que permet réellement cette politique IAM, par rapport au besoin réel de l'application ?",
+      "code_snippet": "// Politique IAM attachée à un rôle utilisé par une application de traitement d'images :\n// {\n//   \"Effect\": \"Allow\",\n//   \"Action\": \"*\",\n//   \"Resource\": \"*\"\n// }\n//\n// Cette application n'a en réalité besoin que de lire et écrire des objets\n// dans un unique bucket de stockage précis.",
+      "choices": [
+        { "id": "a", "text": "Exactement ce dont l'application a besoin, ni plus ni moins, cette syntaxe étant simplement la façon standard de cibler un bucket précis.", "is_correct": false },
+        { "id": "b", "text": "Rien du tout, une politique IAM utilisant le symbole \"*\" étant automatiquement rejetée et sans aucun effet par les fournisseurs cloud modernes.", "is_correct": false },
+        { "id": "c", "text": "Bien plus que nécessaire : cette politique autorise absolument toutes les actions ('Action: *') sur absolument toutes les ressources du compte ('Resource: *'), alors que l'application n'a besoin que d'un accès en lecture et écriture à un unique bucket précis ; en cas de compromission de cette application, un attaquant hériterait potentiellement d'un contrôle total sur l'ensemble des ressources du compte cloud.", "is_correct": true },
+        { "id": "d", "text": "Un accès limité uniquement aux services de stockage d'objets, le symbole \"*\" étant automatiquement restreint à cette seule catégorie de services par tous les fournisseurs cloud.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'Action: \"*\"' et 'Resource: \"*\"' autorisent absolument toutes les actions possibles sur absolument toutes les ressources du compte, bien au-delà du simple besoin de lecture et écriture sur un unique bucket. En cas de compromission de cette application (faille exploitée, identifiants volés), un attaquant hériterait potentiellement d'un contrôle total sur l'ensemble des ressources du compte cloud, un risque disproportionné par rapport au besoin réel et minimal de l'application.",
+      "wrong_answer_explanations": {
+        "a": "Cibler précisément un bucket se ferait via une valeur de 'Resource' spécifique (comme un ARN précis), pas via le caractère générique '*' qui englobe au contraire absolument toutes les ressources sans distinction.",
+        "b": "Les caractères génériques '*' sont parfaitement acceptés et appliqués littéralement par les systèmes IAM des fournisseurs cloud ; ils ne sont jamais rejetés automatiquement, ce qui rend justement leur usage excessif si risqué.",
+        "d": "Le symbole '*' dans le champ Action n'est restreint à aucune catégorie de services particulière ; il englobe littéralement toutes les actions possibles de tous les services du fournisseur cloud."
+      },
+      "memory_tip": "Action: * et Resource: * accordent un accès total sur tout le compte, bien au-delà du besoin réel d'une application limitée à un seul bucket.",
+      "concept_tested": "risque_politique_iam_trop_permissive"
+    },
+    {
+      "id_temp": "iam-securite-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept IAM à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "IAM (Identity and Access Management)", "right": "Gère les identités et définit précisément les actions qu'elles sont autorisées à effectuer sur quelles ressources" },
+        { "left": "Authentification", "right": "Vérifie l'identité d'un utilisateur ou d'un service ('qui êtes-vous ?')" },
+        { "left": "Autorisation", "right": "Détermine ce qu'une identité authentifiée est réellement autorisée à faire ('qu'avez-vous le droit de faire ?')" },
+        { "left": "Moindre privilège (IAM)", "right": "N'accorde à chaque identité que les permissions strictement nécessaires à son besoin réel, rien de plus" }
+      ],
+      "correct_answer_explanation": "Ces concepts forment la base de la sécurité des accès dans le cloud : l'IAM gère l'ensemble, l'authentification et l'autorisation en sont les deux étapes distinctes, et le moindre privilège en guide la configuration concrète.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "IAM gère tout, authentification vérifie l'identité, autorisation détermine les droits, moindre privilège limite ces droits au strict nécessaire.",
+      "concept_tested": "concepts_fondamentaux_iam"
+    },
+    {
+      "id_temp": "iam-securite-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il recommandé d'attribuer un rôle IAM à une instance de calcul ou à un service applicatif, plutôt que de lui fournir des clés d'accès permanentes (access keys) codées en dur ou stockées dans un fichier de configuration ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un rôle IAM chiffre automatiquement toutes les communications réseau de l'instance, contrairement à des clés d'accès permanentes.", "is_correct": false },
+        { "id": "b", "text": "Parce que des clés d'accès permanentes ne peuvent techniquement jamais être utilisées par une application, quel que soit le fournisseur cloud.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un rôle IAM élimine complètement le besoin de définir la moindre permission pour cette instance ou ce service.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un rôle IAM fournit des identifiants temporaires automatiquement renouvelés, sans qu'aucune valeur statique et durable ne soit jamais stockée ou codée en dur quelque part (donc rien à exposer en cas de fuite de configuration ou de code source), contrairement à des clés d'accès permanentes qui, une fois compromises, restent exploitables indéfiniment jusqu'à leur révocation manuelle explicite.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un rôle IAM fournit des identifiants temporaires automatiquement renouvelés, sans jamais stocker ni coder en dur de valeur statique et durable. En cas de fuite accidentelle de configuration ou de code source, il n'y a donc rien de permanent à exposer. Des clés d'accès permanentes, une fois compromises, restent au contraire exploitables indéfiniment jusqu'à leur révocation manuelle explicite, un risque bien plus important et durable.",
+      "wrong_answer_explanations": {
+        "a": "Un rôle IAM ne chiffre en rien automatiquement les communications réseau ; son intérêt concerne exclusivement la gestion des identifiants d'accès, pas le chiffrement du trafic.",
+        "b": "Des clés d'accès permanentes peuvent parfaitement être utilisées techniquement par une application ; ce n'est pas une impossibilité technique, seulement une pratique de sécurité moins robuste qu'un rôle IAM.",
+        "c": "Un rôle IAM nécessite tout autant de définir précisément les permissions qui lui sont associées (via une politique) ; il ne dispense en rien de cette étape essentielle."
+      },
+      "memory_tip": "Un rôle IAM fournit des identifiants temporaires, sans rien de permanent à exposer en cas de fuite, contrairement à des clés d'accès codées en dur.",
+      "concept_tested": "interet_role_iam_vs_cles_permanentes"
+    },
+    {
+      "id_temp": "iam-securite-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette pratique présente plusieurs risques majeurs de sécurité et de traçabilité. Lesquels ?",
+      "code_snippet": "1: # L'équipe entière (12 développeurs) partage un unique identifiant :\n2: # le compte racine (root account) du compte cloud de l'organisation,\n3: # utilisé quotidiennement pour toutes les opérations de développement et de déploiement.\n4: # Aucune authentification multifacteur (MFA) n'est activée sur ce compte.",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 4 : le compte racine dispose de privilèges illimités sur l'ensemble du compte cloud et ne devrait être utilisé qu'exceptionnellement, jamais pour les opérations quotidiennes ; le partager entre 12 personnes rend impossible de savoir qui a réellement effectué une action précise (perte de traçabilité), et l'absence de MFA sur un compte disposant de privilèges aussi étendus expose l'organisation à un risque de compromission totale en cas de vol de ce seul identifiant partagé.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : un compte cloud ne peut techniquement être utilisé que par une seule personne au total, quelle que soit sa configuration.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : l'authentification multifacteur ne peut techniquement jamais être activée sur un compte racine, quel que soit le fournisseur cloud.", "is_correct": false },
+        { "id": "d", "text": "Ligne 2 : un compte racine ne peut techniquement pas être utilisé pour des opérations de développement, uniquement pour la facturation.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le compte racine dispose de privilèges illimités sur l'ensemble du compte cloud et devrait être réservé à un usage exceptionnel (comme certaines opérations de facturation ou de configuration initiale), jamais aux opérations quotidiennes. Le partager entre 12 personnes rend impossible d'identifier qui a réellement effectué une action précise, une perte totale de traçabilité individuelle. L'absence de MFA sur un compte disposant de privilèges aussi étendus expose en plus l'organisation à un risque de compromission totale en cas de vol de ce seul identifiant partagé, sans aucune protection supplémentaire.",
+      "wrong_answer_explanations": {
+        "b": "Un compte cloud peut techniquement être utilisé par plusieurs identités distinctes (via des utilisateurs IAM individuels ou des rôles) ; ce n'est pas limité à une seule personne, c'est justement l'usage du compte racine partagé qui pose problème ici.",
+        "c": "L'authentification multifacteur peut et devrait justement être activée sur un compte racine, précisément parce qu'il dispose de privilèges aussi étendus ; ce n'est pas une impossibilité technique.",
+        "d": "Un compte racine peut techniquement être utilisé pour n'importe quelle opération sur le compte cloud, y compris de développement ; le problème n'est pas une restriction technique, mais une pratique risquée à éviter."
+      },
+      "memory_tip": "Le compte racine, aux privilèges illimités, ne devrait jamais être partagé ni utilisé quotidiennement, et doit systématiquement être protégé par MFA.",
+      "concept_tested": "risque_usage_quotidien_compte_racine_partage"
+    },
+    {
+      "id_temp": "iam-securite-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes de mise en place d'une bonne discipline IAM pour une équipe.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Activer la journalisation d'audit pour tracer les actions effectuées par chaque identité" },
+        { "id": "b", "text": "Sécuriser le compte racine (activer le MFA, cesser de l'utiliser au quotidien)" },
+        { "id": "c", "text": "Attacher à chacune une politique respectant le principe du moindre privilège" },
+        { "id": "d", "text": "Créer des identités IAM individuelles distinctes pour chaque personne ou service" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On sécurise d'abord le compte racine, puis on crée des identités IAM individuelles distinctes pour chaque personne ou service. Une politique respectant le moindre privilège est attachée à chacune, et la journalisation d'audit est enfin activée pour tracer les actions effectuées.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Sécuriser le compte racine → créer des identités individuelles → leur attacher des politiques minimales → activer la journalisation d'audit.",
+      "concept_tested": "ordre_mise_en_place_discipline_iam"
+    },
+    {
+      "id_temp": "iam-securite-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Une fois qu'un rôle IAM est attribué à une instance de calcul, les identifiants temporaires qu'il fournit restent valables indéfiniment, exactement comme des clés d'accès permanentes classiques.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : les identifiants fournis par un rôle IAM sont temporaires et automatiquement renouvelés régulièrement par le fournisseur cloud, contrairement à des clés d'accès permanentes qui restent valables indéfiniment jusqu'à leur révocation manuelle explicite.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : c'est précisément la caractéristique distinctive et l'un des principaux intérêts d'un rôle IAM, fournir des identifiants temporaires et renouvelés, pas permanents."
+      },
+      "memory_tip": "Les identifiants fournis par un rôle IAM sont temporaires et automatiquement renouvelés, contrairement à des clés d'accès permanentes.",
+      "concept_tested": "caractere_temporaire_identifiants_role_iam"
+    },
+    {
+      "id_temp": "iam-securite-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette description d'un service enregistrant les actions effectuées sur un compte cloud.",
+      "code_snippet": "Un service de ___ enregistre systématiquement chaque action effectuée via l'API du fournisseur cloud (qui, quand, quelle action, sur quelle ressource), permettant de reconstituer après coup l'historique complet des opérations effectuées sur un compte cloud, y compris par les identités IAM elles-mêmes.",
+      "choices": [
+        { "id": "a", "text": "load balancer", "is_correct": false },
+        { "id": "b", "text": "journal d'audit", "is_correct": true },
+        { "id": "c", "text": "sous-réseau privé", "is_correct": false },
+        { "id": "d", "text": "cache", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un journal d'audit (audit trail) enregistre systématiquement chaque action effectuée via l'API du fournisseur cloud, permettant de reconstituer après coup l'historique complet des opérations effectuées sur un compte cloud, y compris celles réalisées par les identités IAM elles-mêmes, un outil essentiel pour détecter un usage suspect ou non autorisé.",
+      "wrong_answer_explanations": {
+        "a": "Un load balancer distribue le trafic réseau entre plusieurs cibles ; il n'a aucun rapport avec l'enregistrement des actions effectuées via l'API du fournisseur cloud.",
+        "c": "Un sous-réseau privé est un concept réseau organisant des ressources ; il n'a aucun rapport avec la journalisation des actions IAM.",
+        "d": "Un cache conserve temporairement des données pour accélérer leur accès ultérieur ; il n'a aucun rapport avec l'enregistrement systématique des actions effectuées sur un compte cloud."
+      },
+      "memory_tip": "Un journal d'audit enregistre systématiquement qui a fait quoi, quand, sur quelle ressource, y compris pour les identités IAM elles-mêmes.",
+      "concept_tested": "definition_journal_audit_iam"
+    },
+    {
+      "id_temp": "iam-securite-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Qu'entend-on par le principe de 'séparation des tâches' (separation of duties) appliqué à la gestion des accès IAM d'une organisation ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le principe consistant à s'assurer qu'une seule et même personne dispose de tous les droits nécessaires pour accomplir n'importe quelle tâche seule, sans dépendre de personne d'autre.", "is_correct": false },
+        { "id": "b", "text": "Le principe consistant à interdire à toute personne de l'organisation d'accéder à plus d'une seule ressource cloud à la fois.", "is_correct": false },
+        { "id": "c", "text": "Le principe consistant à répartir des responsabilités sensibles (comme approuver un changement ET le déployer soi-même en production) entre plusieurs personnes ou rôles distincts, réduisant le risque qu'une seule identité compromise ou malveillante ne puisse agir seule sur des opérations critiques sans aucun contrôle croisé.", "is_correct": true },
+        { "id": "d", "text": "Le principe consistant à donner à chaque nouvel employé un accès complet et illimité à toutes les ressources du compte cloud dès son premier jour.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La séparation des tâches répartit des responsabilités sensibles entre plusieurs personnes ou rôles distincts (par exemple, la personne qui approuve un changement n'est pas la même que celle qui le déploie effectivement en production), réduisant le risque qu'une seule identité, compromise ou malveillante, ne puisse agir seule sur des opérations critiques sans aucun contrôle croisé indépendant.",
+      "wrong_answer_explanations": {
+        "a": "C'est l'exact opposé du principe recherché : la séparation des tâches vise justement à éviter qu'une seule personne ne cumule tous les droits nécessaires pour agir seule sur une opération sensible.",
+        "b": "Ce principe ne concerne pas un nombre limite de ressources accessibles simultanément ; il concerne la répartition de responsabilités distinctes entre plusieurs personnes pour des opérations sensibles.",
+        "d": "C'est également l'inverse de ce principe et du moindre privilège en général : un nouvel employé devrait recevoir uniquement les accès strictement nécessaires à son rôle, pas un accès complet et illimité dès son arrivée."
+      },
+      "memory_tip": "La séparation des tâches répartit des responsabilités sensibles entre plusieurs personnes distinctes, évitant qu'une seule identité n'agisse seule sans contrôle croisé.",
+      "concept_tested": "definition_separation_des_taches"
+    },
+    {
+      "id_temp": "iam-securite-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Cette tentative de suppression va-t-elle réussir, sachant que ces deux politiques contradictoires sont toutes deux attachées au même utilisateur ?",
+      "code_snippet": "// Un utilisateur IAM a deux politiques attachées :\n// Politique 1 : Allow sur l'action 's3:DeleteObject' pour le bucket 'archives'\n// Politique 2 : Deny explicite sur l'action 's3:DeleteObject' pour le bucket 'archives'\n//\n// Cet utilisateur tente de supprimer un objet de ce bucket.",
+      "choices": [
+        { "id": "a", "text": "Oui, car une politique de type Allow prime toujours sur toute politique Deny, quelle que soit la configuration IAM du fournisseur.", "is_correct": false },
+        { "id": "b", "text": "Cela dépend uniquement de l'ordre dans lequel ces deux politiques ont été attachées à l'utilisateur, la plus récente l'emportant systématiquement.", "is_correct": false },
+        { "id": "c", "text": "Une erreur de configuration bloque l'utilisateur de toute action, deux politiques contradictoires ne pouvant techniquement jamais être attachées simultanément à la même identité.", "is_correct": false },
+        { "id": "d", "text": "Non, la tentative de suppression échouera : dans la quasi-totalité des systèmes IAM cloud, un Deny explicite prime toujours sur n'importe quel Allow, quelles que soient les autres politiques attachées à cette identité, ce mécanisme étant conçu comme un filet de sécurité prioritaire pour bloquer explicitement une action sensible, indépendamment d'autorisations plus larges accordées par ailleurs.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Dans la quasi-totalité des systèmes IAM cloud, un Deny explicite est prioritaire sur n'importe quel Allow, quelles que soient les autres politiques attachées à une même identité. Ce comportement est intentionnel : il permet de bloquer explicitement et de façon fiable une action sensible (comme supprimer des archives), même si une autre politique plus large accorderait autrement cette permission, offrant un filet de sécurité prioritaire et prévisible.",
+      "wrong_answer_explanations": {
+        "a": "C'est l'inverse du comportement réel des systèmes IAM cloud : un Deny explicite prime systématiquement sur un Allow, pas l'inverse.",
+        "b": "L'évaluation des politiques IAM ne dépend généralement pas de l'ordre chronologique d'attachement des politiques ; c'est la présence d'un Deny explicite, indépendamment de son ancienneté, qui prime toujours.",
+        "c": "Il est parfaitement possible d'attacher simultanément des politiques Allow et Deny apparemment contradictoires à une même identité ; c'est même une pratique intentionnelle pour bloquer explicitement certaines actions sensibles malgré des autorisations plus larges accordées ailleurs."
+      },
+      "memory_tip": "Un Deny explicite prime toujours sur un Allow dans l'évaluation des politiques IAM, quel que soit l'ordre d'attachement.",
+      "concept_tested": "priorite_deny_explicite_sur_allow"
+    },
+    {
+      "id_temp": "iam-securite-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette politique, censée n'autoriser l'accès qu'au bucket 'donnees-client-production', présente un problème de portée. Lequel ?",
+      "code_snippet": "1: {\n2:   \"Effect\": \"Allow\",\n3:   \"Action\": \"s3:GetObject\",\n4:   \"Resource\": \"arn:aws:s3:::donnees-client*\"\n5: }\n6: \n7: # Deux buckets existent réellement dans le compte :\n8: # - donnees-client-production (contenant des données sensibles réelles)\n9: # - donnees-client-test-interne (contenant des données de test, accessible à une équipe plus large)",
+      "choices": [
+        { "id": "a", "text": "Ligne 4 : le caractère générique '*' à la fin de 'donnees-client*' fait correspondre cette règle à absolument tous les noms de bucket commençant par ce préfixe, y compris 'donnees-client-test-interne', qui n'était pourtant pas la cible visée ; cette politique accorde donc un accès non intentionnel à ce second bucket, en plus de celui réellement souhaité.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : l'action 's3:GetObject' ne peut techniquement pas être utilisée avec un caractère générique dans le champ Resource.", "is_correct": false },
+        { "id": "c", "text": "Ligne 8 : un bucket ne peut techniquement pas contenir le mot 'production' dans son nom si un autre bucket du même compte contient le mot 'test'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 9 : deux buckets distincts ne peuvent techniquement jamais partager un préfixe commun dans leur nom au sein d'un même compte cloud.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le caractère générique '*' à la fin de 'donnees-client*' correspond à absolument tout nom de bucket commençant par ce préfixe, y compris 'donnees-client-test-interne', qui n'était pourtant pas la cible visée par cette politique. Celle-ci accorde donc un accès non intentionnel à ce second bucket, potentiellement à des personnes ou services n'ayant besoin d'accéder qu'au bucket de production. Il aurait fallu cibler précisément 'arn:aws:s3:::donnees-client-production' (sans caractère générique), pour limiter strictement la portée de cette politique au bucket réellement visé.",
+      "wrong_answer_explanations": {
+        "b": "L'action 's3:GetObject' peut parfaitement être combinée avec un caractère générique dans le champ Resource ; ce n'est pas une incompatibilité technique, mais une question de portée trop large dans ce cas précis.",
+        "c": "Un nom de bucket peut parfaitement contenir le mot 'production', indépendamment de l'existence d'un autre bucket contenant le mot 'test' dans le même compte ; il n'existe aucune restriction technique de ce type.",
+        "d": "Deux buckets distincts peuvent parfaitement partager un préfixe commun dans leur nom (comme 'donnees-client-' ici) ; c'est même une pratique de nommage courante, ce qui rend justement l'usage imprudent d'un caractère générique risqué dans ce contexte."
+      },
+      "memory_tip": "Un caractère générique dans le champ Resource d'une politique IAM peut correspondre à des ressources non intentionnellement visées, partageant simplement un préfixe de nom commun.",
+      "concept_tested": "risque_wildcard_resource_trop_large"
+    },
+    {
+      "id_temp": "iam-securite-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Politique IAM (Allow/Deny)", "right": "Définit explicitement les actions autorisées ou refusées sur des ressources précises ; un Deny explicite prime toujours sur un Allow" },
+        { "left": "Rôle IAM (pour un service)", "right": "Fournit des identifiants temporaires automatiquement renouvelés à une instance ou un service, sans clé permanente à stocker" },
+        { "left": "Séparation des tâches", "right": "Répartit des responsabilités sensibles entre plusieurs personnes ou rôles distincts, évitant qu'une seule identité n'agisse seule sur des opérations critiques" },
+        { "left": "Journal d'audit", "right": "Enregistre systématiquement chaque action effectuée via l'API du fournisseur cloud, permettant de reconstituer l'historique complet" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent la définition des permissions (politiques), leur attribution à des services (rôles), la répartition organisationnelle des responsabilités (séparation des tâches), et la traçabilité des actions effectuées (journal d'audit).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Politique définit les permissions, rôle les fournit temporairement à un service, séparation des tâches répartit les responsabilités, journal d'audit trace tout.",
+      "concept_tested": "concepts_iam_synthese"
+    },
+    {
+      "id_temp": "iam-securite-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une discipline rigoureuse de gestion des identités et des accès (IAM) devient-elle particulièrement critique à mesure que le nombre de personnes, de services et de ressources gérées dans le cloud d'une organisation augmente ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une petite organisation avec peu de ressources cloud n'a techniquement jamais besoin de configurer la moindre politique IAM.", "is_correct": false },
+        { "id": "b", "text": "Parce que davantage de personnes, de services et de ressources multiplient les identités à gérer et les occasions d'accorder, par erreur ou par facilité, des permissions trop larges ; sans discipline rigoureuse (moindre privilège, rôles plutôt que clés permanentes, séparation des tâches, audit systématique), le risque qu'une identité compromise ou mal configurée n'expose une part importante du compte cloud augmente fortement avec l'échelle.", "is_correct": true },
+        { "id": "c", "text": "Parce que les fournisseurs cloud limitent techniquement le nombre total d'identités IAM pouvant exister dans un même compte, rendant cette discipline obligatoire au-delà d'un certain seuil fixe.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une organisation plus grande peut techniquement se permettre d'ignorer les bonnes pratiques IAM, un nombre d'employés élevé compensant automatiquement ce risque.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "À mesure que le nombre de personnes, de services et de ressources augmente, le nombre d'identités à gérer et les occasions d'accorder, par erreur ou par facilité, des permissions trop larges se multiplient également. Sans discipline rigoureuse (moindre privilège, rôles plutôt que clés permanentes, séparation des tâches, audit systématique), le risque qu'une seule identité compromise ou mal configurée n'expose une part importante du compte cloud augmente fortement avec cette échelle croissante.",
+      "wrong_answer_explanations": {
+        "a": "Même une petite organisation bénéficie de bonnes pratiques IAM de base ; simplement, les conséquences d'une négligence deviennent bien plus graves et difficiles à contenir à mesure que l'échelle augmente.",
+        "c": "Les fournisseurs cloud imposent généralement des limites techniques élevées mais pas de seuil fixe universel rendant une discipline IAM soudainement 'obligatoire' ; son importance croît progressivement avec la complexité réelle, pas un seuil arbitraire.",
+        "d": "Un nombre d'employés élevé n'a aucun effet compensatoire sur le risque lié à une mauvaise discipline IAM ; au contraire, davantage de personnes ayant potentiellement des accès mal maîtrisés augmente généralement la surface de risque, pas l'inverse."
+      },
+      "memory_tip": "Plus de personnes, de services et de ressources multiplient les occasions d'erreurs IAM : la discipline rigoureuse devient indispensable pour garder le contrôle à cette échelle.",
+      "concept_tested": "importance_discipline_iam_a_l_echelle"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "IAM (Identity and Access Management)",
+      "short_definition": "Service gérant les identités et définissant précisément les actions qu'elles peuvent effectuer sur quelles ressources.",
+      "concrete_example": "Une politique IAM autorisant un utilisateur à lire, mais pas à supprimer, les objets d'un bucket précis."
+    },
+    {
+      "term": "Moindre privilège (IAM)",
+      "short_definition": "Principe n'accordant à chaque identité que les permissions strictement nécessaires à son besoin réel.",
+      "concrete_example": "Un rôle applicatif limité à la lecture d'un seul bucket, plutôt qu'un accès total à toutes les ressources."
+    },
+    {
+      "term": "Rôle IAM (pour un service)",
+      "short_definition": "Fournit des identifiants temporaires automatiquement renouvelés à une instance ou un service, sans clé permanente.",
+      "concrete_example": "Une instance de calcul utilisant un rôle IAM pour accéder à un bucket, sans clé d'accès codée en dur."
+    },
+    {
+      "term": "Séparation des tâches",
+      "short_definition": "Répartit des responsabilités sensibles entre plusieurs personnes distinctes, évitant qu'une seule n'agisse seule.",
+      "concrete_example": "La personne qui approuve un déploiement en production n'est pas celle qui l'exécute elle-même."
+    }
+  ]
+}

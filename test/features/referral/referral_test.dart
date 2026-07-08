@@ -14,6 +14,16 @@ void main() {
     expect(RegExp(r'^[A-HJ-NP-Z2-9]{6}$').hasMatch(code), isTrue);
   });
 
+  test('accountReferralCode : déterministe et unique par compte', () {
+    const idA = 'be4a17cb-5788-441f-98fd-ee346839f1a6';
+    const idB = 'ed3f0db5-231c-4ac7-8941-7138d9871865';
+    // Déterministe : même id → même code (pas de hasard, pas de doublon fortuit).
+    expect(accountReferralCode(idA), accountReferralCode(idA));
+    // Distinct par compte : deux comptes → deux codes différents.
+    expect(accountReferralCode(idA), isNot(accountReferralCode(idB)));
+    expect(accountReferralCode(idA), 'BE4A17CB');
+  });
+
   group('redeem', () {
     late ProviderContainer container;
 

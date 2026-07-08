@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "debutant",
+  "module": "Introduction à Docker",
+  "lesson": {
+    "title": "Empaqueter une application dans un environnement isolé",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un conteneur Docker partage le noyau du système d'exploitation hôte et isole uniquement les processus et leurs dépendances, ce qui le rend beaucoup plus léger et rapide à démarrer qu'une machine virtuelle traditionnelle, qui embarque un système d'exploitation complet distinct."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une image Docker est un modèle en lecture seule contenant l'application et ses dépendances, décrit par un Dockerfile. Un conteneur est une instance en cours d'exécution créée à partir de cette image, et un registre comme Docker Hub permet de stocker et partager ces images."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "'docker run -d --name monserveur nginx' crée et démarre un conteneur en arrière-plan (mode détaché) ; sans l'option -d, le conteneur s'exécute au premier plan et bloque le terminal. L'option '-p 8080:80' relie un port de la machine hôte à un port à l'intérieur du conteneur."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Sans volume monté, les données stockées à l'intérieur d'un conteneur sont définitivement perdues à sa suppression. En production, mieux vaut aussi éviter de se fier uniquement au tag 'latest' d'une image, dont le contenu peut changer au fil du temps, au profit d'un tag de version précis et reproductible."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Une image Docker ressemble à la recette et aux ingrédients préemballés d'un plat ; un conteneur est le plat effectivement préparé et servi à partir de cette recette. On peut préparer plusieurs plats identiques (conteneurs) à partir de la même recette (image), et la recette elle-même reste inchangée tant qu'on ne la republie pas."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "docker-intro-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la principale différence entre un conteneur Docker et une machine virtuelle (VM) traditionnelle ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un conteneur partage le noyau du système d'exploitation hôte et isole uniquement les processus et leurs dépendances, ce qui le rend beaucoup plus léger et rapide à démarrer qu'une VM, qui embarque un système d'exploitation complet et distinct au-dessus d'un hyperviseur.", "is_correct": true },
+        { "id": "b", "text": "Un conteneur nécessite systématiquement plus de ressources qu'une machine virtuelle équivalente.", "is_correct": false },
+        { "id": "c", "text": "Une machine virtuelle ne peut techniquement exécuter qu'une seule application à la fois, contrairement à un conteneur.", "is_correct": false },
+        { "id": "d", "text": "Un conteneur et une machine virtuelle sont deux noms différents désignant exactement la même technologie.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un conteneur Docker partage directement le noyau du système d'exploitation de la machine hôte, isolant uniquement les processus, le système de fichiers et les dépendances de l'application, ce qui le rend très léger et rapide à démarrer (souvent en quelques secondes). Une machine virtuelle, elle, embarque un système d'exploitation complet et distinct, exécuté au-dessus d'un hyperviseur, ce qui la rend plus lourde en ressources et plus longue à démarrer.",
+      "wrong_answer_explanations": {
+        "b": "C'est l'inverse : un conteneur consomme généralement bien moins de ressources qu'une machine virtuelle équivalente, précisément parce qu'il ne duplique pas un système d'exploitation complet.",
+        "c": "Une machine virtuelle peut parfaitement exécuter plusieurs applications simultanément, tout comme un conteneur (bien que la pratique courante soit souvent une application principale par conteneur).",
+        "d": "Conteneurs et machines virtuelles sont deux technologies de virtualisation distinctes, avec des mécanismes d'isolation différents (partage du noyau hôte vs système d'exploitation complet séparé)."
+      },
+      "memory_tip": "Conteneur = partage le noyau de l'hôte, léger et rapide ; VM = système d'exploitation complet séparé, plus lourd.",
+      "concept_tested": "difference_conteneur_vm"
+    },
+    {
+      "id_temp": "docker-intro-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Une image Docker est un modèle en lecture seule contenant l'application et ses dépendances, à partir duquel un ou plusieurs conteneurs peuvent être créés et exécutés.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : une image Docker est un modèle figé et en lecture seule, contenant l'application, ses dépendances et sa configuration. Un ou plusieurs conteneurs indépendants peuvent être créés et exécutés à partir de cette même image, chacun ayant son propre état d'exécution.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément la définition d'une image Docker, distincte des conteneurs qui en sont des instances exécutées."
+      },
+      "memory_tip": "Une image est le modèle figé (lecture seule) ; un conteneur est une instance de ce modèle en cours d'exécution.",
+      "concept_tested": "definition_image_docker"
+    },
+    {
+      "id_temp": "docker-intro-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la commande permettant de créer et démarrer un nouveau conteneur à partir de l'image 'nginx'.",
+      "code_snippet": "docker ___ nginx",
+      "choices": [
+        { "id": "a", "text": "build", "is_correct": false },
+        { "id": "b", "text": "run", "is_correct": true },
+        { "id": "c", "text": "images", "is_correct": false },
+        { "id": "d", "text": "network", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'docker run nginx' télécharge l'image 'nginx' si elle n'est pas déjà présente localement, puis crée et démarre un nouveau conteneur à partir de celle-ci.",
+      "wrong_answer_explanations": {
+        "a": "'docker build' construit une nouvelle image à partir d'un Dockerfile ; ce n'est pas la commande utilisée pour créer et démarrer un conteneur à partir d'une image déjà existante.",
+        "c": "'docker images' liste les images présentes localement ; elle ne crée ni ne démarre aucun conteneur.",
+        "d": "'docker network' gère les réseaux Docker (création, liste, suppression) ; ce n'est pas la commande adaptée pour démarrer un conteneur."
+      },
+      "memory_tip": "docker run image_name crée ET démarre un conteneur à partir de cette image.",
+      "concept_tested": "commande_docker_run"
+    },
+    {
+      "id_temp": "docker-intro-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher approximativement 'docker ps' après ces deux commandes ?",
+      "code_snippet": "docker run -d --name monserveur nginx\ndocker ps",
+      "choices": [
+        { "id": "a", "text": "Rien du tout, car l'option -d empêche techniquement le conteneur d'apparaître dans la liste des conteneurs en cours d'exécution.", "is_correct": false },
+        { "id": "b", "text": "Une erreur, car un conteneur nommé explicitement ne peut techniquement pas être listé par 'docker ps'.", "is_correct": false },
+        { "id": "c", "text": "Une ligne listant le conteneur 'monserveur', basé sur l'image nginx, actuellement en cours d'exécution ('Up'), car l'option -d lance le conteneur en arrière-plan (mode détaché) sans bloquer le terminal, et 'docker ps' liste par défaut les conteneurs en cours d'exécution.", "is_correct": true },
+        { "id": "d", "text": "La liste de toutes les images Docker disponibles localement, y compris celles jamais utilisées pour créer un conteneur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'option -d ('detached') lance le conteneur en arrière-plan, rendant immédiatement la main au terminal, sans empêcher son exécution ni son apparition dans la liste des conteneurs actifs. 'docker ps' liste par défaut les conteneurs actuellement en cours d'exécution : le conteneur 'monserveur' y apparaîtra donc, avec un statut 'Up' indiquant qu'il tourne normalement.",
+      "wrong_answer_explanations": {
+        "a": "L'option -d ne masque en rien le conteneur de la liste ; elle change seulement la façon dont le terminal interagit avec lui (arrière-plan plutôt que premier plan bloquant).",
+        "b": "Nommer explicitement un conteneur via --name est une pratique parfaitement standard et n'empêche absolument pas son apparition dans 'docker ps'.",
+        "d": "'docker ps' liste les conteneurs, pas les images ; pour lister les images disponibles localement, il faudrait utiliser 'docker images'."
+      },
+      "memory_tip": "-d lance en arrière-plan sans bloquer le terminal ; docker ps liste les conteneurs en cours d'exécution, pas les images.",
+      "concept_tested": "mode_detache_et_docker_ps"
+    },
+    {
+      "id_temp": "docker-intro-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept Docker fondamental à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Image Docker", "right": "Modèle en lecture seule contenant l'application et ses dépendances" },
+        { "left": "Conteneur Docker", "right": "Instance en cours d'exécution créée à partir d'une image" },
+        { "left": "Dockerfile", "right": "Fichier texte décrivant les instructions pour construire une image Docker" },
+        { "left": "Registre (comme Docker Hub)", "right": "Dépôt centralisé où sont stockées et partagées les images Docker" }
+      ],
+      "correct_answer_explanation": "Ces quatre concepts s'articulent naturellement : un Dockerfile décrit comment construire une image, cette image est stockée et partagée via un registre, et un ou plusieurs conteneurs sont ensuite créés et exécutés à partir de cette image.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Dockerfile décrit l'image, l'image est stockée sur un registre, le conteneur est l'image en cours d'exécution.",
+      "concept_tested": "concepts_fondamentaux_docker"
+    },
+    {
+      "id_temp": "docker-intro-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi utilise-t-on l'option '-p 8080:80' lors du lancement d'un conteneur exécutant un serveur web écoutant sur le port 80 ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Pour limiter le conteneur à traiter au maximum 8080 requêtes avant de s'arrêter automatiquement.", "is_correct": false },
+        { "id": "b", "text": "Pour indiquer que le conteneur doit se reconstruire automatiquement toutes les 80 secondes.", "is_correct": false },
+        { "id": "c", "text": "Pour chiffrer automatiquement tout le trafic réseau échangé avec ce conteneur.", "is_correct": false },
+        { "id": "d", "text": "Pour relier le port 8080 de la machine hôte au port 80 à l'intérieur du conteneur, permettant d'accéder au serveur web du conteneur depuis l'extérieur via le port 8080 de l'hôte.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'option '-p HOTE:CONTENEUR' relie un port de la machine hôte à un port à l'intérieur du conteneur. '-p 8080:80' signifie que le port 80 du conteneur (sur lequel le serveur web écoute) est accessible depuis l'extérieur via le port 8080 de la machine hôte, par exemple en visitant http://localhost:8080.",
+      "wrong_answer_explanations": {
+        "a": "Cette option ne limite en rien le nombre de requêtes traitées par le conteneur ; elle définit uniquement une correspondance entre ports réseau.",
+        "b": "Cette option n'a aucun rapport avec un quelconque intervalle de reconstruction automatique du conteneur ; c'est purement une configuration de mise en correspondance de ports.",
+        "c": "La mise en correspondance de ports ne chiffre en rien le trafic réseau ; le chiffrement (par exemple via TLS) est une préoccupation totalement distincte, à gérer séparément si nécessaire."
+      },
+      "memory_tip": "-p hôte:conteneur relie un port de la machine hôte à un port à l'intérieur du conteneur, rien d'autre.",
+      "concept_tested": "mapping_de_ports_docker"
+    },
+    {
+      "id_temp": "docker-intro-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette équipe découvre après coup que toutes les données précédemment stockées dans la base ont disparu après avoir recréé le conteneur. Quelle est la cause du problème ?",
+      "code_snippet": "1: docker run -d --name basededonnees -e POSTGRES_PASSWORD=secret postgres\n2: # ... quelques semaines plus tard ...\n3: docker rm -f basededonnees\n4: docker run -d --name basededonnees -e POSTGRES_PASSWORD=secret postgres",
+      "choices": [
+        { "id": "a", "text": "Ligne 1 : le conteneur est lancé sans aucun volume monté pour persister les données de la base ; celles-ci sont stockées uniquement dans le système de fichiers interne du conteneur, définitivement perdu lors de sa suppression (ligne 3), avant que le nouveau conteneur (ligne 4) ne reparte d'un état complètement vide.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : 'docker rm -f' ne peut techniquement supprimer qu'un conteneur déjà arrêté, jamais un conteneur en cours d'exécution.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : il est techniquement impossible de recréer un conteneur portant le même nom qu'un conteneur précédemment supprimé.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : la variable d'environnement POSTGRES_PASSWORD ne peut techniquement pas être définie avec l'option -e.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans volume monté (option -v ou --mount), les données écrites par PostgreSQL sont stockées uniquement dans le système de fichiers interne au conteneur. Lorsque ce conteneur est supprimé (ligne 3), ces données disparaissent définitivement avec lui. Le nouveau conteneur créé ensuite (ligne 4), même portant le même nom et la même image, démarre avec une base de données complètement vide, sans aucun lien avec les données précédentes. La solution consiste à monter un volume Docker persistant pour le répertoire de données de PostgreSQL.",
+      "wrong_answer_explanations": {
+        "b": "'docker rm -f' (force) peut justement supprimer un conteneur en cours d'exécution, en l'arrêtant au préalable de force avant de le supprimer ; ce n'est pas une limitation technique.",
+        "c": "Rien n'empêche de recréer un conteneur portant le même nom qu'un conteneur précédemment supprimé, à condition que l'ancien ait bien été supprimé au préalable, ce qui est le cas ici (ligne 3).",
+        "d": "L'option -e est précisément la syntaxe standard de Docker pour définir une variable d'environnement à l'intérieur d'un conteneur au démarrage ; ce n'est pas une limitation technique."
+      },
+      "memory_tip": "Sans volume monté, toute donnée écrite dans un conteneur est perdue à sa suppression : les données persistantes doivent vivre dans un volume, pas dans le conteneur lui-même.",
+      "concept_tested": "perte_donnees_sans_volume_persistant"
+    },
+    {
+      "id_temp": "docker-intro-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques pour construire une image personnalisée et lancer un conteneur à partir de celle-ci.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Lancer un conteneur à partir de cette image avec 'docker run'" },
+        { "id": "b", "text": "Écrire un Dockerfile décrivant les instructions de construction" },
+        { "id": "c", "text": "Vérifier que l'image est bien présente avec 'docker images'" },
+        { "id": "d", "text": "Construire l'image avec 'docker build -t mon-app .'" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On commence par écrire le Dockerfile décrivant comment construire l'image, puis on la construit réellement avec 'docker build'. Une vérification avec 'docker images' confirme sa présence locale, avant de finalement lancer un conteneur à partir de cette image avec 'docker run'.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Écrire le Dockerfile → construire l'image → vérifier sa présence → lancer un conteneur à partir d'elle.",
+      "concept_tested": "ordre_construction_image_et_lancement"
+    },
+    {
+      "id_temp": "docker-intro-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Un conteneur Docker embarque systématiquement son propre noyau de système d'exploitation complet et indépendant, totalement distinct de celui de la machine hôte.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : un conteneur Docker partage directement le noyau du système d'exploitation de la machine hôte, sans embarquer son propre noyau distinct. C'est précisément ce partage qui rend les conteneurs beaucoup plus légers et rapides à démarrer qu'une machine virtuelle, laquelle embarque effectivement un système d'exploitation complet et séparé.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : c'est la caractéristique d'une machine virtuelle, pas d'un conteneur Docker, qui partage au contraire le noyau de l'hôte."
+      },
+      "memory_tip": "Un conteneur partage le noyau de l'hôte ; c'est la VM qui embarque un système d'exploitation complet et séparé.",
+      "concept_tested": "partage_noyau_hote_conteneur"
+    },
+    {
+      "id_temp": "docker-intro-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette explication du fonctionnement interne d'une image Docker.",
+      "code_snippet": "Chaque instruction d'un Dockerfile (comme RUN ou COPY) crée une nouvelle ___ dans l'image, réutilisée depuis le cache si elle n'a pas changé lors d'un nouveau build, accélérant ainsi la construction.",
+      "choices": [
+        { "id": "a", "text": "session", "is_correct": false },
+        { "id": "b", "text": "couche (layer)", "is_correct": true },
+        { "id": "c", "text": "branche", "is_correct": false },
+        { "id": "d", "text": "transaction", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une image Docker est constituée d'un empilement de couches (layers), chacune correspondant généralement à une instruction du Dockerfile. Si une couche n'a pas changé par rapport au build précédent (par exemple, aucune modification des fichiers copiés par une instruction COPY), Docker peut réutiliser cette couche depuis son cache, évitant de la reconstruire entièrement et accélérant ainsi le processus de build.",
+      "wrong_answer_explanations": {
+        "a": "Une 'session' n'est pas un terme utilisé pour décrire la structure interne d'une image Docker ; ce terme est plutôt associé à des connexions ou des états temporaires dans d'autres contextes.",
+        "c": "Une 'branche' est un concept de contrôle de version (comme avec Git), pas un élément de la structure en couches d'une image Docker.",
+        "d": "Une 'transaction' est un concept lié aux bases de données garantissant la cohérence d'un ensemble d'opérations ; cela n'a pas de rapport avec la structure en couches d'une image Docker."
+      },
+      "memory_tip": "Une image Docker est un empilement de couches réutilisables depuis le cache si elles n'ont pas changé.",
+      "concept_tested": "couches_layers_image_docker"
+    },
+    {
+      "id_temp": "docker-intro-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il généralement déconseillé, en production, de se fier uniquement au tag 'latest' d'une image Docker (comme 'nginx:latest') plutôt qu'à un tag de version précis (comme 'nginx:1.25.3') ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que le tag 'latest' est techniquement interdit par Docker Hub pour toute image destinée à un usage en production.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une image taguée 'latest' ne peut techniquement jamais être téléchargée plus d'une fois par le même serveur.", "is_correct": false },
+        { "id": "c", "text": "Parce que le contenu associé au tag 'latest' peut changer au fil du temps (une nouvelle version étant republiée sous ce même tag), rendant les déploiements moins reproductibles et prévisibles qu'avec un tag de version précis, qui désigne toujours exactement le même contenu figé.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'une image taguée avec un numéro de version précis s'exécute techniquement plus rapidement qu'une image taguée 'latest'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le tag 'latest' est simplement un nom conventionnel pouvant être réattribué à une nouvelle image à chaque nouvelle publication : son contenu réel peut donc changer au fil du temps, sans que cela soit toujours explicite. Un déploiement basé sur 'latest' peut ainsi récupérer une version différente d'une exécution à l'autre, rendant le comportement moins prévisible et plus difficile à reproduire exactement, contrairement à un tag de version précis qui désigne toujours le même contenu figé.",
+      "wrong_answer_explanations": {
+        "a": "Docker Hub n'interdit techniquement pas l'usage du tag 'latest' en production ; c'est une recommandation de bonne pratique liée à la reproductibilité, pas une interdiction technique imposée par la plateforme.",
+        "b": "Aucune limitation de ce type n'existe : une image, quel que soit son tag, peut être téléchargée autant de fois que nécessaire par n'importe quel serveur.",
+        "d": "Le tag associé à une image n'a aucun impact sur la vitesse d'exécution du conteneur qui en est issu ; ce n'est qu'une étiquette identifiant une version précise du contenu de l'image."
+      },
+      "memory_tip": "'latest' peut changer de contenu au fil du temps ; un tag de version précis reste figé et reproductible.",
+      "concept_tested": "risque_tag_latest_reproductibilite"
+    },
+    {
+      "id_temp": "docker-intro-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Sachant que ce conteneur nginx tourne en avant-plan (sans l'option -d), quand le message 'Cette ligne s'affiche-t-elle immédiatement ?' sera-t-il réellement affiché dans ce terminal ?",
+      "code_snippet": "docker run --name webserver nginx\necho \"Cette ligne s'affiche-t-elle immédiatement ?\"",
+      "choices": [
+        { "id": "a", "text": "Immédiatement, en même temps que le démarrage du conteneur, quelle que soit la présence ou non de l'option -d.", "is_correct": false },
+        { "id": "b", "text": "Jamais, car un conteneur lancé sans l'option -d empêche définitivement toute commande suivante de s'exécuter dans ce terminal.", "is_correct": false },
+        { "id": "c", "text": "Après exactement 10 secondes, un délai fixe imposé par Docker pour tout conteneur lancé sans l'option -d.", "is_correct": false },
+        { "id": "d", "text": "Seulement après que le conteneur nginx se soit arrêté (ou que l'utilisateur interrompe son exécution, par exemple via Ctrl+C), car sans l'option -d, le conteneur s'exécute au premier plan et bloque ce terminal tant qu'il tourne.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Sans l'option -d, 'docker run' exécute le conteneur au premier plan (foreground), attachant le terminal à ses sorties et bloquant l'exécution de toute commande suivante tant que le conteneur continue de tourner. La commande echo suivante ne s'exécutera donc qu'une fois le conteneur arrêté, que ce soit naturellement ou via une interruption manuelle comme Ctrl+C.",
+      "wrong_answer_explanations": {
+        "a": "C'est justement l'option -d (mode détaché) qui permettrait un affichage immédiat en rendant la main tout de suite ; sans elle, le terminal reste bloqué par le conteneur en premier plan.",
+        "b": "Le blocage n'est que temporaire, le temps que le conteneur tourne ; dès qu'il s'arrête (ou est interrompu), le terminal redevient disponible et la commande suivante s'exécute normalement.",
+        "c": "Docker n'impose aucun délai fixe de ce type ; la durée du blocage dépend uniquement de la durée réelle d'exécution du conteneur, pas d'une valeur arbitraire fixée à 10 secondes."
+      },
+      "memory_tip": "Sans -d, le conteneur tourne au premier plan et bloque le terminal jusqu'à son arrêt.",
+      "concept_tested": "execution_premier_plan_sans_option_d"
+    },
+    {
+      "id_temp": "docker-intro-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette image Docker présente un risque de sécurité important une fois publiée sur un registre, même privé. Quelle est la cause du problème ?",
+      "code_snippet": "1: FROM node:18\n2: ENV DATABASE_PASSWORD=motDePasseSecret123\n3: COPY . .\n4: RUN npm install\n5: CMD [\"node\", \"server.js\"]",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : le mot de passe est codé en dur directement dans le Dockerfile via une instruction ENV, ce qui l'intègre définitivement dans une couche de l'image ; quiconque a accès à l'image peut potentiellement retrouver ce secret en inspectant son historique de couches, même après une modification ultérieure du Dockerfile.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1 : l'image de base 'node:18' ne peut techniquement pas être utilisée pour construire une application contenant des informations sensibles.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : COPY . . ne peut techniquement pas être utilisé après une instruction ENV dans un Dockerfile.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : RUN npm install ne peut techniquement pas être exécuté après une instruction COPY.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Coder un secret en dur via une instruction ENV dans le Dockerfile l'intègre définitivement dans une couche de l'image construite. Même si ce mot de passe est retiré d'une version ultérieure du Dockerfile, la couche contenant l'ancienne valeur reste potentiellement consultable dans l'historique de l'image (par exemple via 'docker history'). Les secrets devraient plutôt être injectés au moment de l'exécution du conteneur (via une variable d'environnement passée à 'docker run', ou un gestionnaire de secrets dédié), jamais codés en dur dans le Dockerfile lui-même.",
+      "wrong_answer_explanations": {
+        "b": "'node:18' est une image de base parfaitement standard, sans aucune restriction particulière liée à des informations sensibles ; le risque vient de la manière dont le secret est intégré, pas de l'image de base choisie.",
+        "c": "L'instruction COPY peut parfaitement suivre une instruction ENV dans un Dockerfile ; il n'existe aucune contrainte d'ordre technique de ce type entre ces deux instructions.",
+        "d": "RUN npm install après une instruction COPY est au contraire l'ordre standard et attendu (copier le code source puis installer ses dépendances) ; ce n'est pas une source de problème."
+      },
+      "memory_tip": "Un secret codé en dur dans un Dockerfile reste potentiellement présent dans l'historique des couches de l'image, même après modification ultérieure.",
+      "concept_tested": "risque_secret_code_en_dur_dockerfile"
+    },
+    {
+      "id_temp": "docker-intro-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque commande Docker à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "docker ps", "right": "Liste les conteneurs actuellement en cours d'exécution" },
+        { "left": "docker stop", "right": "Arrête proprement un conteneur en cours d'exécution" },
+        { "left": "docker rm", "right": "Supprime définitivement un conteneur (généralement déjà arrêté)" },
+        { "left": "docker logs", "right": "Affiche les journaux de sortie produits par un conteneur" }
+      ],
+      "correct_answer_explanation": "Ces commandes couvrent le cycle de vie courant d'un conteneur : le lister (ps), l'arrêter proprement (stop), le supprimer définitivement (rm), et consulter ses journaux de sortie pour du diagnostic (logs).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "ps liste, stop arrête, rm supprime, logs affiche la sortie du conteneur.",
+      "concept_tested": "commandes_docker_gestion_conteneurs"
+    },
+    {
+      "id_temp": "docker-intro-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi Docker est-il souvent présenté comme une solution au problème classique du 'ça marche sur ma machine' rencontré entre développement et production ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un conteneur Docker modifie automatiquement le code source de l'application pour qu'il fonctionne sur n'importe quel serveur, quel que soit son système d'exploitation.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une image Docker embarque l'application avec très précisément toutes ses dépendances et sa configuration, garantissant que l'environnement d'exécution reste identique, qu'il s'agisse de la machine d'un développeur, d'un serveur de test ou de production.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'un conteneur Docker élimine complètement le besoin de tester une application avant sa mise en production.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un conteneur Docker ne peut techniquement s'exécuter que sur la machine exacte où l'image a été construite à l'origine.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le problème du 'ça marche sur ma machine' vient souvent de différences d'environnement (versions de dépendances, configuration système...) entre la machine d'un développeur et les serveurs de test ou de production. Une image Docker fige précisément l'application avec toutes ses dépendances et sa configuration : le même conteneur, basé sur la même image, s'exécute de façon identique quel que soit l'endroit où il est lancé, éliminant ces différences d'environnement comme source de bugs.",
+      "wrong_answer_explanations": {
+        "a": "Docker n'analyse ni ne modifie jamais le code source de l'application ; il embarque l'environnement d'exécution tel qu'il est défini dans le Dockerfile, sans adaptation automatique du code.",
+        "c": "Docker garantit la cohérence de l'environnement d'exécution, mais ne remplace en rien le besoin de tester le comportement fonctionnel de l'application elle-même avant sa mise en production.",
+        "d": "Une image Docker est justement conçue pour être portable et exécutable sur n'importe quelle machine disposant d'un moteur Docker compatible, pas uniquement sur la machine où elle a été construite."
+      },
+      "memory_tip": "Une image Docker fige l'environnement d'exécution : même image, même comportement, où qu'elle tourne.",
+      "concept_tested": "docker_resout_ca_marche_sur_ma_machine"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Conteneur Docker",
+      "short_definition": "Instance en cours d'exécution créée à partir d'une image, isolée mais partageant le noyau de l'hôte.",
+      "concrete_example": "docker run -d --name monserveur nginx crée et démarre un conteneur nommé 'monserveur'."
+    },
+    {
+      "term": "Image Docker",
+      "short_definition": "Modèle en lecture seule contenant l'application et ses dépendances, à partir duquel des conteneurs sont créés.",
+      "concrete_example": "L'image 'nginx:1.25.3' contient le serveur web nginx dans sa version 1.25.3."
+    },
+    {
+      "term": "Dockerfile",
+      "short_definition": "Fichier texte décrivant les instructions successives pour construire une image Docker.",
+      "concrete_example": "FROM node:18 puis COPY . . puis RUN npm install décrivent les étapes de construction d'une image."
+    },
+    {
+      "term": "Registre Docker",
+      "short_definition": "Dépôt centralisé où sont stockées et partagées les images Docker.",
+      "concrete_example": "Docker Hub est le registre public par défaut ; une entreprise peut aussi héberger un registre privé."
+    }
+  ]
+}

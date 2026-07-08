@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "avance",
+  "module": "Publication sur les stores",
+  "lesson": {
+    "title": "Préparer une soumission et déployer progressivement",
+    "duration_estimate_minutes": 10,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un déploiement progressif (staged rollout) rend une nouvelle version disponible progressivement, d'abord à un faible pourcentage d'utilisateurs, avant d'élargir vers l'ensemble des utilisateurs, plutôt qu'une diffusion immédiate à 100%."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "La version affichée à l'utilisateur (comme '1.2.0') et le numéro de build (un entier incrémenté en interne) sont deux identifiants distincts : plusieurs envois peuvent partager la même version affichée, mais chacun doit posséder un numéro de build unique."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Les stores exigent des métadonnées exactes (description, captures d'écran, politique de confidentialité) et une justification claire pour chaque permission sensible demandée ; une permission non justifiée ou une politique de confidentialité manquante sont des causes fréquentes de rejet."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Le délai de revue reste variable et relativement imprévisible. Un déploiement progressif limite l'exposition initiale à un bug non détecté avant publication, permettant d'interrompre la diffusion avant qu'elle n'atteigne l'ensemble des utilisateurs."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un déploiement progressif ressemble à goûter une nouvelle recette en petites portions avant de la servir à tous les invités : si quelque chose ne va pas, seule une petite partie en aura fait l'expérience avant que le service ne soit interrompu."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "store-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce qu'un déploiement progressif (staged/phased rollout) lors de la publication d'une nouvelle version sur un store d'applications ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une stratégie consistant à rendre une nouvelle version disponible progressivement, d'abord à un faible pourcentage d'utilisateurs (par exemple 10%), avant d'élargir progressivement cette diffusion vers l'ensemble des utilisateurs, plutôt que de la rendre immédiatement disponible à 100% des utilisateurs dès son approbation.", "is_correct": true },
+        { "id": "b", "text": "Une stratégie consistant à publier une application sur un seul store à la fois (d'abord l'App Store, puis le Play Store plusieurs mois plus tard), jamais sur les deux simultanément.", "is_correct": false },
+        { "id": "c", "text": "Une stratégie consistant à demander à chaque utilisateur de valider manuellement, un par un, l'installation d'une mise à jour avant qu'elle ne puisse être téléchargée.", "is_correct": false },
+        { "id": "d", "text": "Une stratégie remplaçant entièrement le besoin de faire réviser une application par Apple ou Google avant sa publication.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un déploiement progressif rend une nouvelle version disponible progressivement, d'abord à un faible pourcentage d'utilisateurs, avant d'élargir cette diffusion vers l'ensemble des utilisateurs, plutôt que de la rendre immédiatement disponible à 100%.",
+      "wrong_answer_explanations": {
+        "b": "Un déploiement progressif concerne la diffusion graduelle d'une version au sein d'un même store, pas le choix de publier ou non simultanément sur plusieurs stores différents.",
+        "c": "Un déploiement progressif ne nécessite aucune validation manuelle individuelle de la part de chaque utilisateur ; c'est un mécanisme géré automatiquement par le store, contrôlant le pourcentage d'utilisateurs concernés.",
+        "d": "Un déploiement progressif s'applique après l'approbation d'une application par la revue ; il ne remplace en rien ce processus de revue lui-même."
+      },
+      "memory_tip": "Un déploiement progressif diffuse une nouvelle version à un pourcentage croissant d'utilisateurs, plutôt qu'à 100% immédiatement.",
+      "concept_tested": "definition_deploiement_progressif"
+    },
+    {
+      "id_temp": "store-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : La version affichée à l'utilisateur (comme '1.2.0') et le numéro de build (un entier incrémenté en interne, comme vu dans un module précédent) sont deux identifiants distincts : plusieurs envois différents peuvent parfois partager la même version affichée, tout en devant chacun posséder un numéro de build unique et incrémenté.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : la version affichée et le numéro de build sont deux identifiants distincts ; plusieurs envois peuvent partager la même version affichée, mais chacun doit posséder un numéro de build unique.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément cette distinction qui permet de distinguer plusieurs soumissions internes correspondant à une même version visible par l'utilisateur."
+      },
+      "memory_tip": "La version affichée et le numéro de build sont deux identifiants distincts : plusieurs envois peuvent partager la même version, chacun avec un build unique.",
+      "concept_tested": "distinction_version_affichee_build"
+    },
+    {
+      "id_temp": "store-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le terme désignant le document exigé pour une application collectant des données.",
+      "code_snippet": "Avant de soumettre une application collectant des données personnelles, il est généralement obligatoire de fournir une ___ accessible, expliquant clairement quelles données sont collectées et dans quel but.",
+      "choices": [
+        { "id": "a", "text": "note de version", "is_correct": false },
+        { "id": "b", "text": "politique de confidentialité", "is_correct": true },
+        { "id": "c", "text": "grille tarifaire", "is_correct": false },
+        { "id": "d", "text": "charte graphique", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une politique de confidentialité est généralement exigée pour une application collectant des données personnelles, expliquant quelles données sont collectées et dans quel but.",
+      "wrong_answer_explanations": {
+        "a": "Une note de version décrit les changements apportés à une mise à jour, sans rapport avec l'explication de la collecte de données personnelles.",
+        "c": "Une grille tarifaire concerne les prix éventuels d'une application ou de ses fonctionnalités, sans rapport avec la collecte de données.",
+        "d": "Une charte graphique concerne l'identité visuelle d'une application, sans rapport avec l'explication de la collecte de données personnelles."
+      },
+      "memory_tip": "Une politique de confidentialité explique quelles données sont collectées et dans quel but, généralement exigée avant publication.",
+      "concept_tested": "definition_politique_confidentialite"
+    },
+    {
+      "id_temp": "store-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Quel est l'avantage concret d'avoir configuré ce déploiement à 10% plutôt qu'à 100% dès le départ, dans ce scénario précis ?",
+      "code_snippet": "// Une nouvelle version est publiée avec un déploiement progressif configuré à 10% des utilisateurs.\n// Un bug critique, affectant uniquement les appareils utilisant un ancien modèle spécifique, provoque un plantage systématique de l'application au démarrage pour les utilisateurs concernés.",
+      "choices": [
+        { "id": "a", "text": "Aucun avantage réel ; un déploiement à 10% expose exactement le même nombre absolu d'utilisateurs au bug qu'un déploiement à 100%, quelle que soit la taille de la base d'utilisateurs concernée.", "is_correct": false },
+        { "id": "b", "text": "Le déploiement à 10% empêche techniquement tout plantage de se produire, contrairement à un déploiement à 100%, qui provoquerait systématiquement ce type de bug.", "is_correct": false },
+        { "id": "c", "text": "Seuls 10% des utilisateurs sont exposés au bug avant qu'il soit détecté (par exemple via des rapports de plantage), ce qui permet de suspendre ou d'interrompre le déploiement avant qu'il n'atteigne l'ensemble des utilisateurs, limitant ainsi significativement le nombre total de personnes affectées par ce problème par rapport à une diffusion immédiate à 100%.", "is_correct": true },
+        { "id": "d", "text": "Le déploiement à 10% garantit techniquement qu'Apple ou Google détectera et corrigera eux-mêmes ce bug avant qu'il n'affecte le moindre utilisateur réel.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Seuls 10% des utilisateurs sont exposés au bug avant qu'il soit détecté, ce qui permet de suspendre ou d'interrompre le déploiement avant qu'il n'atteigne l'ensemble des utilisateurs, limitant significativement le nombre total de personnes affectées par rapport à une diffusion immédiate à 100%.",
+      "wrong_answer_explanations": {
+        "a": "Un déploiement à 10% limite justement le nombre absolu d'utilisateurs exposés avant détection, comparé à un déploiement immédiat à 100% qui exposerait l'ensemble de la base d'utilisateurs simultanément.",
+        "b": "Un déploiement progressif ne modifie en rien la présence ou l'absence d'un bug dans le code ; il limite seulement le nombre d'utilisateurs exposés à ce bug avant sa détection.",
+        "d": "Ni Apple ni Google ne détectent ou ne corrigent automatiquement un bug applicatif à la place de l'équipe de développement ; la détection repose généralement sur les rapports de plantage ou les retours des utilisateurs."
+      },
+      "memory_tip": "Un déploiement progressif limite le nombre d'utilisateurs exposés à un bug avant sa détection, permettant d'interrompre la diffusion à temps.",
+      "concept_tested": "avantage_deploiement_progressif_scenario"
+    },
+    {
+      "id_temp": "store-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept de publication sur un store à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Déploiement progressif (staged rollout)", "right": "Diffusion graduelle d'une nouvelle version à un pourcentage croissant d'utilisateurs, plutôt qu'à 100% immédiatement" },
+        { "left": "Version affichée vs numéro de build", "right": "La version affichée s'adresse à l'utilisateur (comme '1.2.0'), tandis que le numéro de build identifie chaque envoi de façon unique en interne" },
+        { "left": "Politique de confidentialité", "right": "Document expliquant quelles données sont collectées par l'application et dans quel but, généralement exigé avant publication" },
+        { "left": "Processus de revue (review guidelines)", "right": "Ensemble de règles vérifiées par Apple ou Google avant d'accepter la publication d'une application ou d'une mise à jour" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent les aspects essentiels d'une publication réussie : diffusion progressive, versioning, transparence sur les données, et respect des règles de revue.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Déploiement progressif diffuse graduellement, version/build distinguent l'affiché de l'interne, politique de confidentialité informe, revue vérifie les règles.",
+      "concept_tested": "elements_publication_stores"
+    },
+    {
+      "id_temp": "store-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une application demandant une permission sensible (comme l'accès à la caméra) sans justification claire dans sa description ou son texte explicatif est-elle une cause fréquente de rejet lors de la revue d'un store d'applications ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible pour une application de demander une permission sensible sans que celle-ci ne soit automatiquement refusée par le système d'exploitation lui-même, indépendamment de toute revue humaine.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une permission sensible demandée sans justification ralentit systématiquement et de façon mesurable le temps de démarrage de l'application, ce qui serait la véritable cause du rejet.", "is_correct": false },
+        { "id": "c", "text": "Parce que les stores d'applications interdisent purement et simplement à toute application d'utiliser la caméra ou tout autre capteur sensible, quelle que soit la justification fournie.", "is_correct": false },
+        { "id": "d", "text": "Parce que les stores d'applications cherchent à protéger les utilisateurs contre des demandes d'accès excessives ou peu transparentes à des données ou fonctionnalités sensibles ; une permission demandée sans explication claire de son utilité réelle au sein de l'application peut être perçue comme un signal d'usage abusif ou non justifié, ce qui motive un rejet lors de la revue jusqu'à ce que cette justification soit clarifiée.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Les stores d'applications cherchent à protéger les utilisateurs contre des demandes d'accès excessives ou peu transparentes. Une permission demandée sans explication claire de son utilité réelle peut être perçue comme un signal d'usage abusif, ce qui motive un rejet lors de la revue jusqu'à clarification.",
+      "wrong_answer_explanations": {
+        "a": "Le système d'exploitation n'empêche pas automatiquement une application de demander une permission ; c'est le processus de revue humaine (ou semi-automatisée) du store qui peut signaler cette demande comme problématique si elle n'est pas justifiée.",
+        "b": "Une demande de permission n'a aucun effet mesurable sur le temps de démarrage de l'application ; ce n'est absolument pas la raison motivant un rejet lors de la revue.",
+        "c": "Les stores d'applications autorisent parfaitement l'usage de la caméra ou d'autres capteurs sensibles, à condition que leur utilisation soit clairement justifiée et transparente pour l'utilisateur."
+      },
+      "memory_tip": "Une permission sensible sans justification claire peut être perçue comme un usage abusif, motivant un rejet lors de la revue.",
+      "concept_tested": "raison_rejet_permission_non_justifiee"
+    },
+    {
+      "id_temp": "store-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette configuration provoque un rejet lors de la revue de l'application par Apple. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: <!-- Extrait du fichier Info.plist (iOS) de l'application -->\n2: <key>NSLocationWhenInUseUsageDescription</key>\n3: <string></string>",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : la chaîne associée à NSLocationWhenInUseUsageDescription (le texte explicatif affiché à l'utilisateur lors de la demande de permission de géolocalisation) est vide ; Apple exige que ce texte explique clairement et de façon significative pourquoi l'application a besoin de cette permission, une chaîne vide ou non explicative constituant une cause fréquente de rejet lors de la revue.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : la clé NSLocationWhenInUseUsageDescription ne peut techniquement être utilisée que si l'application n'utilise la géolocalisation qu'en arrière-plan, jamais au premier plan.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : un fichier Info.plist ne peut techniquement contenir qu'une seule clé au total, ce qui provoquerait un rejet systématique dès qu'une seconde clé est ajoutée.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : une chaîne de caractères vide ('') n'est techniquement jamais acceptée par le format XML utilisé par Info.plist, quel que soit son contexte d'utilisation.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La chaîne associée à NSLocationWhenInUseUsageDescription est vide. Apple exige que ce texte explique clairement et de façon significative pourquoi l'application a besoin de cette permission, une chaîne vide constituant une cause fréquente de rejet lors de la revue. Il faudrait fournir un texte explicatif clair, comme 'Utilisée pour afficher les commerces à proximité de vous'.",
+      "wrong_answer_explanations": {
+        "b": "NSLocationWhenInUseUsageDescription concerne justement l'utilisation de la géolocalisation au premier plan (when in use) ; ce n'est pas réservé à un usage en arrière-plan.",
+        "c": "Un fichier Info.plist peut parfaitement contenir de très nombreuses clés simultanément ; ce n'est absolument pas limité à une seule clé au total.",
+        "d": "Une chaîne vide est parfaitement valide du point de vue du format XML lui-même ; le problème n'est pas syntaxique, mais lié à l'exigence d'Apple concernant le contenu explicatif attendu pour cette clé précise."
+      },
+      "memory_tip": "Un texte explicatif vide ou non significatif pour une demande de permission est une cause fréquente de rejet lors de la revue Apple.",
+      "concept_tested": "erreur_texte_permission_vide"
+    },
+    {
+      "id_temp": "store-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'une préparation soignée de soumission à un store.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une fois approuvée, envisager un déploiement progressif plutôt qu'une diffusion immédiate à 100%" },
+        { "id": "b", "text": "Rédiger des métadonnées claires et exactes (description, captures d'écran, politique de confidentialité)" },
+        { "id": "c", "text": "Soumettre l'application pour revue" },
+        { "id": "d", "text": "Vérifier que chaque permission demandée dispose d'une justification claire pour l'utilisateur et pour la revue" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On rédige d'abord des métadonnées claires et exactes, puis on vérifie que chaque permission demandée dispose d'une justification claire. On soumet ensuite l'application pour revue, avant d'envisager, une fois approuvée, un déploiement progressif plutôt qu'une diffusion immédiate à 100%.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Métadonnées claires → permissions justifiées → soumission pour revue → déploiement progressif une fois approuvée.",
+      "concept_tested": "ordre_preparation_soumission_store"
+    },
+    {
+      "id_temp": "store-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Le délai de revue d'une application par Apple ou par Google reste variable et relativement imprévisible (allant de quelques heures à plusieurs jours selon les périodes et la nature de la soumission) ; il est donc préférable de prévoir cette incertitude dans la planification d'une publication, plutôt que de supposer un délai fixe et garanti à l'avance.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : le délai de revue reste variable et relativement imprévisible, ce qui justifie d'anticiper cette incertitude dans la planification d'une publication.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : ni Apple ni Google ne garantissent un délai de revue fixe et prévisible à l'avance."
+      },
+      "memory_tip": "Le délai de revue reste variable et imprévisible ; il faut anticiper cette incertitude dans la planification d'une publication.",
+      "concept_tested": "variabilite_delai_revue"
+    },
+    {
+      "id_temp": "store-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le terme désignant une diffusion progressive limitant l'exposition initiale à un problème.",
+      "code_snippet": "Plutôt que de rendre une nouvelle version immédiatement disponible à 100% des utilisateurs, un ___ permet de limiter l'exposition initiale à un problème encore non détecté.",
+      "choices": [
+        { "id": "a", "text": "rollback complet", "is_correct": false },
+        { "id": "b", "text": "déploiement progressif", "is_correct": true },
+        { "id": "c", "text": "gel de version", "is_correct": false },
+        { "id": "d", "text": "changement de plateforme", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un déploiement progressif permet de limiter l'exposition initiale à un problème encore non détecté, en diffusant d'abord la nouvelle version à un pourcentage réduit d'utilisateurs.",
+      "wrong_answer_explanations": {
+        "a": "Un rollback complet consiste à revenir à une version précédente après avoir détecté un problème, une action différente d'une diffusion progressive préventive.",
+        "c": "Un gel de version évoque l'arrêt temporaire des changements sur une version, sans rapport avec une diffusion progressive à un pourcentage croissant d'utilisateurs.",
+        "d": "Un changement de plateforme concerne le passage d'un système d'exploitation à un autre, sans rapport avec une stratégie de diffusion progressive."
+      },
+      "memory_tip": "Un déploiement progressif limite l'exposition initiale à un problème, en diffusant d'abord à un pourcentage réduit d'utilisateurs.",
+      "concept_tested": "definition_deploiement_progressif_terme"
+    },
+    {
+      "id_temp": "store-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi un déploiement progressif est-il particulièrement précieux pour détecter un bug rare, affectant uniquement certains appareils ou certaines configurations spécifiques, avant qu'il n'affecte l'ensemble des utilisateurs ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un déploiement progressif garantit techniquement qu'un tel bug rare ne se produira jamais, quel que soit le pourcentage initial choisi pour la diffusion.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un déploiement progressif oblige techniquement chaque utilisateur concerné à signaler personnellement et immédiatement tout problème rencontré, avant même qu'il ne soit exposé à la nouvelle version.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un bug rare, lié à un appareil ou une configuration spécifique, peut ne toucher qu'une fraction des utilisateurs à un instant donné ; en limitant d'abord l'exposition à un faible pourcentage, l'équipe dispose d'une fenêtre pour détecter ce problème (par exemple via des rapports de plantage) et interrompre la diffusion avant qu'elle n'atteigne la totalité des utilisateurs, réduisant ainsi l'ampleur de l'impact par rapport à une diffusion immédiate et totale.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un déploiement progressif transforme automatiquement chaque bug rare détecté en un correctif appliqué instantanément, sans intervention de l'équipe de développement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un bug rare peut ne toucher qu'une fraction des utilisateurs à un instant donné. En limitant d'abord l'exposition à un faible pourcentage, l'équipe dispose d'une fenêtre pour détecter ce problème et interrompre la diffusion avant qu'elle n'atteigne la totalité des utilisateurs, réduisant l'ampleur de l'impact.",
+      "wrong_answer_explanations": {
+        "a": "Un déploiement progressif ne garantit absolument rien concernant l'existence ou non d'un bug ; il modifie seulement le nombre d'utilisateurs exposés avant sa détection.",
+        "b": "Un déploiement progressif n'oblige aucun utilisateur à signaler quoi que ce soit ; la détection repose généralement sur des mécanismes automatiques comme des rapports de plantage.",
+        "d": "Un déploiement progressif ne corrige jamais lui-même un bug détecté ; il permet seulement de limiter l'exposition en attendant qu'un correctif soit développé et publié par l'équipe."
+      },
+      "memory_tip": "Un déploiement progressif limite le nombre d'utilisateurs exposés à un bug rare avant sa détection, réduisant l'ampleur de l'impact.",
+      "concept_tested": "raison_valeur_deploiement_progressif_bug_rare"
+    },
+    {
+      "id_temp": "store-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "En quoi la situation aurait-elle été concrètement différente si cette version avait été déployée progressivement, en commençant par exemple à 10% des utilisateurs ?",
+      "code_snippet": "// Version 2.4.0 déployée immédiatement à 100% des utilisateurs (sans déploiement progressif)\n// Un bug critique, propre à un modèle d'appareil ancien représentant environ 5% de la base d'utilisateurs,\n// provoque un plantage systématique de l'application au démarrage pour les utilisateurs concernés,\n// détecté seulement deux jours après la publication.",
+      "choices": [
+        { "id": "a", "text": "La situation aurait été rigoureusement identique dans tous les cas, un déploiement progressif ne modifiant en rien la proportion réelle d'utilisateurs finalement affectés par un bug donné, quel que soit le moment de sa détection.", "is_correct": false },
+        { "id": "b", "text": "Un déploiement progressif aurait empêché techniquement ce bug de se produire, quelle que soit la configuration de l'appareil concerné par le problème.", "is_correct": false },
+        { "id": "c", "text": "Un déploiement progressif aurait automatiquement averti Apple ou Google du bug dès son apparition, sans qu'aucun rapport de plantage ne soit nécessaire de la part de l'équipe de développement.", "is_correct": false },
+        { "id": "d", "text": "Une plus petite proportion d'utilisateurs (parmi les 10% initiaux concernés par ce modèle d'appareil ancien) aurait été exposée au bug avant sa détection, potentiellement au bout d'un délai similaire ou plus court grâce à un volume de rapports de plantage plus rapidement significatif à cette échelle réduite ; la diffusion aurait alors pu être interrompue avant d'atteindre les 90% d'utilisateurs restants, réduisant significativement le nombre total de personnes affectées par rapport à une diffusion immédiate à 100%.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une plus petite proportion d'utilisateurs, parmi les 10% initiaux, aurait été exposée au bug avant sa détection. La diffusion aurait alors pu être interrompue avant d'atteindre les 90% restants, réduisant significativement le nombre total de personnes affectées par rapport à une diffusion immédiate à 100%.",
+      "wrong_answer_explanations": {
+        "a": "Un déploiement progressif modifie justement la proportion d'utilisateurs exposés avant détection, ce qui influence directement l'ampleur totale de l'impact du bug, contrairement à une diffusion immédiate à 100%.",
+        "b": "Un déploiement progressif n'a aucun effet sur l'existence du bug lui-même ; il agit uniquement sur le nombre d'utilisateurs exposés avant sa détection et sa correction.",
+        "c": "Ni Apple ni Google ne sont automatiquement informés d'un bug applicatif dès son apparition ; la détection repose sur les outils de suivi des plantages mis en place par l'équipe de développement elle-même."
+      },
+      "memory_tip": "Un déploiement progressif réduit le nombre total d'utilisateurs affectés par un bug, en limitant l'exposition avant sa détection.",
+      "concept_tested": "consequence_absence_deploiement_progressif"
+    },
+    {
+      "id_temp": "store-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Après la découverte d'un bug critique affectant une partie significative des utilisateurs, l'équipe réalise qu'elle n'a eu aucun moyen de limiter l'exposition à ce problème avant sa détection. Quelle est la cause de cette situation, au niveau de la configuration de publication ?",
+      "code_snippet": "1: // Configuration de publication de la version 2.4.0\n2: pourcentage_deploiement_initial: 100\n3: deploiement_progressif_active: false",
+      "choices": [
+        { "id": "a", "text": "Lignes 2-3 : le déploiement progressif est explicitement désactivé ('deploiement_progressif_active: false'), et le pourcentage de déploiement initial est directement fixé à 100 ; la nouvelle version a donc été rendue immédiatement disponible à l'ensemble des utilisateurs dès son approbation, sans aucune possibilité de limiter l'exposition à un bug non détecté avant la publication, contrairement à une configuration utilisant un déploiement progressif avec un pourcentage initial plus faible.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : la valeur 100 pour 'pourcentage_deploiement_initial' est techniquement invalide, seules les valeurs strictement inférieures à 50 étant acceptées par les stores d'applications.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : 'deploiement_progressif_active: false' provoque techniquement un rejet immédiat et systématique de la soumission par le store, indépendamment de tout bug ultérieur.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un commentaire de configuration ne peut techniquement pas mentionner un numéro de version précis comme '2.4.0', ce qui invaliderait l'ensemble du fichier de configuration.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le déploiement progressif est explicitement désactivé, et le pourcentage de déploiement initial est directement fixé à 100. La nouvelle version a donc été rendue immédiatement disponible à l'ensemble des utilisateurs dès son approbation, sans aucune possibilité de limiter l'exposition à un bug non détecté. Il faudrait activer le déploiement progressif avec un pourcentage initial plus faible.",
+      "wrong_answer_explanations": {
+        "b": "Une valeur de 100% pour le pourcentage de déploiement initial est parfaitement valide et acceptée par les stores ; ce n'est simplement pas la pratique la plus prudente, pas une valeur invalide.",
+        "c": "Désactiver le déploiement progressif n'entraîne aucun rejet automatique de la soumission par le store ; c'est une option de diffusion parfaitement valide, seulement plus risquée en cas de bug non détecté.",
+        "d": "Un commentaire dans un fichier de configuration peut parfaitement mentionner n'importe quelle information, y compris un numéro de version précis, sans invalider le reste du fichier."
+      },
+      "memory_tip": "Une configuration de publication à 100% dès le départ, sans déploiement progressif, ne laisse aucune marge pour limiter l'exposition à un bug non détecté.",
+      "concept_tested": "erreur_configuration_sans_deploiement_progressif"
+    },
+    {
+      "id_temp": "store-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept de publication avancée à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Déploiement progressif", "right": "Diffusion graduelle limitant l'exposition initiale à un problème non détecté avant publication" },
+        { "left": "Motif fréquent de rejet", "right": "Cause récurrente de refus lors de la revue, comme une permission non justifiée ou une politique de confidentialité manquante" },
+        { "left": "Version affichée (marketing)", "right": "Numéro visible par l'utilisateur, comme '1.2.0', communiquant l'évolution perçue de l'application" },
+        { "left": "Numéro de build (interne)", "right": "Identifiant unique et incrémenté de chaque envoi soumis au store, distinct de la version affichée" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les aspects avancés d'une publication réussie : limiter les risques après approbation, éviter les motifs fréquents de rejet, et bien distinguer version affichée et numéro de build.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le déploiement progressif limite les risques après approbation, un motif de rejet fréquent bloque avant, version et build restent distincts.",
+      "concept_tested": "concepts_publication_avancee_synthese"
+    },
+    {
+      "id_temp": "store-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la préparation soignée d'une soumission (métadonnées exactes, permissions justifiées, politique de confidentialité) combinée à une stratégie de déploiement progressif constitue-t-elle une approche particulièrement solide pour la publication d'une application mobile ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible de publier une application sur un store officiel sans combiner simultanément ces deux éléments, quelle que soit sa nature ou sa taille.", "is_correct": false },
+        { "id": "b", "text": "Parce que ces deux aspects réduisent des risques différents et complémentaires : une préparation soignée des métadonnées et permissions limite le risque de rejet lors de la revue elle-même (comme démontré avec l'exemple d'une permission non justifiée), tandis qu'un déploiement progressif limite l'ampleur de l'impact d'un problème non détecté avant publication, une fois l'application déjà approuvée et disponible ; combinées, ces deux pratiques réduisent les risques à la fois avant et après la mise à disposition effective d'une nouvelle version.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois ces deux éléments correctement mis en place, il devient inutile de continuer à tester l'application sur des appareils réels avant chaque nouvelle soumission.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un déploiement progressif remplace entièrement le besoin de préparer soigneusement les métadonnées et les permissions avant une soumission, ces deux pratiques étant en réalité redondantes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ces deux aspects réduisent des risques différents et complémentaires : une préparation soignée limite le risque de rejet lors de la revue elle-même, tandis qu'un déploiement progressif limite l'ampleur de l'impact d'un problème non détecté une fois l'application approuvée. Combinées, ces deux pratiques réduisent les risques avant et après la mise à disposition d'une nouvelle version.",
+      "wrong_answer_explanations": {
+        "a": "Une application peut techniquement être publiée sans déploiement progressif, en diffusion immédiate à 100% ; ce n'est pas une obligation technique des stores, seulement une pratique recommandée.",
+        "c": "Une préparation soignée et un déploiement progressif ne dispensent jamais de tester l'application sur des appareils réels avant chaque nouvelle soumission ; ce sont des pratiques complémentaires, pas substituables.",
+        "d": "Le déploiement progressif et la préparation des métadonnées/permissions répondent à deux besoins différents (limiter l'impact après publication vs éviter un rejet lors de la revue) ; ce ne sont absolument pas des pratiques redondantes."
+      },
+      "memory_tip": "Une préparation soignée limite le risque de rejet ; un déploiement progressif limite l'impact d'un problème une fois l'application approuvée.",
+      "concept_tested": "importance_combinaison_preparation_deploiement_progressif"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Déploiement progressif (staged rollout)",
+      "short_definition": "Diffusion graduelle d'une nouvelle version à un pourcentage croissant d'utilisateurs, plutôt qu'à 100% immédiatement.",
+      "concrete_example": "Une nouvelle version diffusée d'abord à 10% des utilisateurs, puis élargie progressivement après quelques jours sans incident."
+    },
+    {
+      "term": "Politique de confidentialité",
+      "short_definition": "Document expliquant quelles données sont collectées par l'application et dans quel but, généralement exigé avant publication.",
+      "concrete_example": "Une page web listant les données collectées (position, contacts...) et leur usage, liée depuis la fiche de l'application."
+    },
+    {
+      "term": "Version affichée vs numéro de build",
+      "short_definition": "La version affichée s'adresse à l'utilisateur (comme '1.2.0'), tandis que le numéro de build identifie chaque envoi de façon unique en interne.",
+      "concrete_example": "Version affichée '1.2.0' avec le numéro de build 47, puis un correctif renvoyé sous la même version '1.2.0' avec le build 48."
+    },
+    {
+      "term": "Processus de revue (review guidelines)",
+      "short_definition": "Ensemble de règles vérifiées par Apple ou Google avant d'accepter la publication d'une application ou d'une mise à jour.",
+      "concrete_example": "Un rejet pour texte de permission manquant, nécessitant une correction avant une nouvelle soumission."
+    }
+  ]
+}

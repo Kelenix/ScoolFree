@@ -1,0 +1,351 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "avance",
+  "module": "Architecture — Design patterns back-end (MVC, Repository, Singleton)",
+  "lesson": {
+    "title": "Organiser le code d'une application back-end",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le pattern MVC (Model-View-Controller) sépare une application en trois responsabilités distinctes : le Model gère les données, la View présente les résultats (souvent JSON pour une API), et le Controller orchestre la logique entre les deux."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Le pattern Repository isole la logique d'accès aux données (requêtes SQL ou appels à un ORM) derrière une interface dédiée, permettant au reste de l'application de manipuler les données sans connaître les détails de leur stockage réel."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Le pattern Singleton garantit qu'une classe ne possède qu'une seule instance partagée dans toute l'application, utile par exemple pour une connexion à une base de données réutilisée plutôt que recréée à chaque besoin."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Le pattern Repository fonctionne comme un guichet unique dans une administration : peu importe où sont réellement archivés les documents en interne, l'usager (le reste de l'application) s'adresse toujours au même guichet, sans se soucier des détails organisationnels internes."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "design-patterns-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Dans le pattern MVC appliqué à une API back-end, quel est le rôle du Controller ?",
+      "code_snippet": "class UtilisateurController {\n  async obtenirUtilisateur(req, res) {\n    const utilisateur = await UtilisateurModel.trouverParId(req.params.id);\n    res.json(utilisateur);\n  }\n}",
+      "choices": [
+        { "id": "a", "text": "Orchestrer la logique entre la requête reçue, l'accès aux données via le Model, et la construction de la réponse renvoyée au client.", "is_correct": true },
+        { "id": "b", "text": "Stocker directement et exclusivement les données persistantes de l'application, à la place du Model.", "is_correct": false },
+        { "id": "c", "text": "Définir exclusivement l'apparence visuelle des pages HTML renvoyées par le serveur.", "is_correct": false },
+        { "id": "d", "text": "Remplacer complètement le besoin d'un routeur pour associer une URL à une fonction de traitement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le Controller reçoit la requête (via une route), orchestre les actions nécessaires (comme demander une donnée au Model), puis construit et renvoie la réponse appropriée. Il fait le lien entre la couche de présentation (ou la réponse JSON, dans une API) et la couche de données, sans lui-même contenir la logique d'accès aux données ni les détails de présentation, chacune de ces responsabilités étant déléguée respectivement au Model et à la View.",
+      "wrong_answer_explanations": {
+        "b": "Le stockage et l'accès aux données persistantes relèvent du Model (ou d'un Repository sous-jacent), pas du Controller, qui se contente de l'orchestrer sans en porter la responsabilité directe.",
+        "c": "Dans une API REST typique (renvoyant du JSON plutôt que du HTML), la 'View' correspond souvent simplement au format de la réponse renvoyée, pas à une apparence visuelle ; ce n'est de toute façon pas le rôle du Controller.",
+        "d": "Le Controller est associé à une route par un routeur (comme celui d'Express), mais il ne remplace jamais ce mécanisme de routage lui-même ; les deux éléments sont complémentaires, pas interchangeables."
+      },
+      "memory_tip": "Le Controller orchestre entre la requête, le Model, et la réponse, sans porter lui-même la logique de stockage des données.",
+      "concept_tested": "role_controller_mvc"
+    },
+    {
+      "id_temp": "design-patterns-002",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : le pattern Repository isole la logique d'accès aux données derrière une interface dédiée, permettant de changer la source de données réelle (par exemple, passer d'une base SQL à une autre technologie) sans modifier le reste de l'application qui utilise ce Repository.",
+      "code_snippet": "class UtilisateurRepository {\n  async trouverParId(id) {\n    return db.query(\"SELECT * FROM utilisateurs WHERE id = ?\", [id]);\n  }\n}",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Le reste de l'application (comme un Controller) appelle simplement utilisateurRepository.trouverParId(id), sans jamais connaître les détails de la requête SQL réelle exécutée en interne. Si l'implémentation interne du Repository change (une autre base de données, une autre bibliothèque d'accès), le code appelant ce Repository n'a besoin d'aucune modification, tant que la signature de la méthode (son nom et ce qu'elle renvoie) reste identique, isolant efficacement ce détail d'implémentation du reste de l'application.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait l'objectif même du pattern Repository, précisément conçu pour isoler les détails d'accès aux données, permettant de les faire évoluer sans impacter le reste de l'application qui dépend de cette interface stable."
+      },
+      "memory_tip": "Le pattern Repository isole les détails d'accès aux données, permettant de les faire évoluer sans impacter le code appelant.",
+      "concept_tested": "avantage_isolation_repository"
+    },
+    {
+      "id_temp": "design-patterns-003",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le nom du pattern garantissant qu'une classe ne possède qu'une seule instance partagée dans toute l'application.",
+      "code_snippet": "class ConnexionBaseDeDonnees {\n  static instance;\n  static obtenirInstance() {\n    if (!ConnexionBaseDeDonnees.instance) {\n      ConnexionBaseDeDonnees.instance = new ConnexionBaseDeDonnees();\n    }\n    return ConnexionBaseDeDonnees.instance;\n  }\n}\n// Ce code illustre le pattern ___",
+      "choices": [
+        { "id": "a", "text": "Factory", "is_correct": false },
+        { "id": "b", "text": "Singleton", "is_correct": true },
+        { "id": "c", "text": "Observer", "is_correct": false },
+        { "id": "d", "text": "Decorator", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le pattern Singleton garantit qu'une classe ne possède qu'une seule instance partagée dans toute l'application. Ici, obtenirInstance() vérifie si une instance existe déjà (via la propriété statique instance) : si oui, elle la renvoie directement ; sinon, elle en crée une nouvelle et la mémorise pour les appels suivants, garantissant qu'un seul objet ConnexionBaseDeDonnees existe jamais, quel que soit le nombre d'appels à obtenirInstance().",
+      "wrong_answer_explanations": {
+        "a": "Le pattern Factory se concentre sur la création d'objets selon une logique déterminée, sans garantir une instance unique partagée ; ce n'est pas ce que ce code illustre.",
+        "c": "Le pattern Observer permet à des objets de s'abonner et d'être notifiés des changements d'un autre objet, un concept totalement distinct de la garantie d'une instance unique.",
+        "d": "Le pattern Decorator ajoute dynamiquement des fonctionnalités à un objet existant, sans rapport avec la garantie d'une instance unique partagée."
+      },
+      "memory_tip": "Le pattern Singleton garantit qu'une classe ne possède jamais qu'une seule instance partagée dans toute l'application.",
+      "concept_tested": "identification_pattern_singleton"
+    },
+    {
+      "id_temp": "design-patterns-004",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec cette classe Singleton, que renvoient ces deux appels successifs ?",
+      "code_snippet": "class Configuration {\n  static instance;\n  constructor() { this.valeur = Math.random(); }\n  static obtenirInstance() {\n    if (!Configuration.instance) {\n      Configuration.instance = new Configuration();\n    }\n    return Configuration.instance;\n  }\n}\n\nconst config1 = Configuration.obtenirInstance();\nconst config2 = Configuration.obtenirInstance();\nconsole.log(config1 === config2);",
+      "choices": [
+        { "id": "a", "text": "false, car chaque appel à obtenirInstance() crée systématiquement une nouvelle instance distincte.", "is_correct": false },
+        { "id": "b", "text": "Une erreur, car une classe Singleton ne peut techniquement jamais être appelée deux fois de suite.", "is_correct": false },
+        { "id": "c", "text": "true, car le second appel à obtenirInstance() renvoie l'instance déjà créée lors du premier appel, plutôt que d'en créer une nouvelle.", "is_correct": true },
+        { "id": "d", "text": "undefined, car la propriété statique instance n'est jamais correctement définie par cette implémentation.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le premier appel à obtenirInstance() trouve Configuration.instance vide (falsy), crée donc une nouvelle instance et la mémorise dans cette propriété statique. Le second appel trouve désormais cette propriété déjà définie, et la renvoie directement sans en créer une nouvelle. config1 et config2 référencent donc exactement le même objet en mémoire, rendant la comparaison config1 === config2 vraie (true), illustrant précisément la garantie d'unicité du pattern Singleton.",
+      "wrong_answer_explanations": {
+        "a": "C'est précisément ce que le pattern Singleton empêche : la vérification if (!Configuration.instance) garantit qu'une nouvelle instance n'est créée qu'une seule fois, jamais à chaque appel.",
+        "b": "Une classe Singleton peut être appelée autant de fois que nécessaire ; c'est même son usage normal et attendu, chaque appel renvoyant simplement la même instance unique déjà créée.",
+        "d": "La propriété statique instance est correctement assignée lors du premier appel (Configuration.instance = new Configuration();), puis correctement renvoyée lors des appels suivants ; elle n'est jamais undefined après le premier appel."
+      },
+      "memory_tip": "Un Singleton renvoie toujours la même instance à chaque appel, rendant une comparaison de référence (===) entre deux appels toujours vraie.",
+      "concept_tested": "comparaison_reference_instance_singleton"
+    },
+    {
+      "id_temp": "design-patterns-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque design pattern back-end à sa responsabilité principale.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Model (MVC)", "right": "Représente et gère les données de l'application" },
+        { "left": "Controller (MVC)", "right": "Orchestre la logique entre requête, données, et réponse" },
+        { "left": "Repository", "right": "Isole la logique d'accès aux données derrière une interface stable" },
+        { "left": "Singleton", "right": "Garantit qu'une classe ne possède qu'une seule instance partagée" }
+      ],
+      "correct_answer_explanation": "Ces quatre patterns répondent chacun à une préoccupation distincte de l'architecture back-end. Le Model et le Controller structurent la séparation des responsabilités au sein de MVC. Le Repository isole spécifiquement les détails d'accès aux données. Et le Singleton garantit l'unicité d'une ressource partagée, comme une connexion réutilisée à travers toute l'application.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Model gère les données, Controller orchestre, Repository isole l'accès aux données, Singleton garantit l'unicité d'une instance.",
+      "concept_tested": "correspondance_patterns_responsabilites"
+    },
+    {
+      "id_temp": "design-patterns-006",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi utiliser un Singleton pour une connexion à une base de données plutôt que de créer une nouvelle connexion à chaque requête traitée par l'application ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une base de données ne peut techniquement accepter qu'une seule connexion active à la fois, quel que soit le contexte.", "is_correct": false },
+        { "id": "b", "text": "Un Singleton chiffre automatiquement toutes les données échangées avec la base de données.", "is_correct": false },
+        { "id": "c", "text": "Utiliser un Singleton pour une connexion élimine complètement le besoin de gérer les erreurs de connexion.", "is_correct": false },
+        { "id": "d", "text": "Établir une nouvelle connexion à une base de données a un coût réel (temps, ressources réseau) ; réutiliser une connexion unique partagée, via un Singleton, évite de répéter inutilement ce coût pour chaque requête traitée.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Établir une connexion réseau à une base de données implique un échange initial (authentification, négociation) qui prend un temps mesurable. Si une nouvelle connexion était créée à chaque requête traitée par l'application, ce coût serait répété inutilement à chaque fois, ralentissant l'application. En utilisant un Singleton (ou plus couramment, un pool de connexions réutilisables, un concept apparenté), la même connexion (ou un petit nombre de connexions réutilisables) est établie une fois et réutilisée pour de nombreuses requêtes successives, évitant ce coût répétitif.",
+      "wrong_answer_explanations": {
+        "a": "La plupart des bases de données modernes acceptent parfaitement de nombreuses connexions simultanées ; ce n'est pas une limitation technique justifiant l'usage d'un Singleton, dont la motivation est plutôt liée à la performance et à l'efficacité des ressources.",
+        "b": "Un Singleton est un pattern de conception concernant l'unicité d'une instance ; il n'a aucun effet automatique sur le chiffrement des données échangées, qui dépendrait plutôt de la configuration de la connexion elle-même (comme SSL/TLS).",
+        "c": "Un Singleton garantit l'unicité de l'instance de connexion, mais ne dispense absolument pas de gérer les erreurs potentielles (connexion perdue, requête échouée), qui restent une préoccupation distincte et toujours nécessaire."
+      },
+      "memory_tip": "Un Singleton pour une connexion évite de répéter inutilement le coût réel d'établissement d'une nouvelle connexion à chaque requête.",
+      "concept_tested": "avantage_singleton_connexion_bdd"
+    },
+    {
+      "id_temp": "design-patterns-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette tentative d'implémentation du pattern Singleton échoue à garantir une instance unique. Quelle ligne pose problème ?",
+      "code_snippet": "1: class Configuration {\n2:   constructor() {\n3:     this.valeur = Math.random();\n4:   }\n5:   static obtenirInstance() {\n6:     return new Configuration();\n7:   }\n8: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 6 : obtenirInstance() crée systématiquement une toute nouvelle instance à chaque appel, sans jamais vérifier ni réutiliser une instance déjà créée précédemment, contrairement au principe même du Singleton.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Pour qu'un Singleton fonctionne correctement, obtenirInstance() doit vérifier si une instance existe déjà (généralement via une propriété statique) et la renvoyer si c'est le cas, plutôt que d'en créer systématiquement une nouvelle à chaque appel, comme le fait cette implémentation à la ligne 6. Il manque ici la logique de mémorisation et de vérification d'une instance déjà créée, essentielle pour garantir l'unicité recherchée par ce pattern.",
+      "wrong_answer_explanations": {
+        "b": "La déclaration du constructeur est syntaxiquement correcte ; le problème n'est pas dans la construction elle-même, mais dans l'absence de contrôle sur le nombre d'instances créées.",
+        "c": "L'assignation d'une valeur aléatoire dans le constructeur est syntaxiquement correcte et sans rapport direct avec le problème d'unicité de l'instance.",
+        "d": "La déclaration de la méthode statique obtenirInstance() est syntaxiquement correcte ; le problème est le contenu de cette méthode, qui ne vérifie jamais l'existence d'une instance précédente."
+      },
+      "memory_tip": "Un Singleton doit toujours vérifier l'existence d'une instance déjà créée avant d'en créer une nouvelle, sinon l'unicité recherchée n'est jamais garantie.",
+      "concept_tested": "erreur_singleton_sans_verification_instance"
+    },
+    {
+      "id_temp": "design-patterns-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets dans l'ordre les étapes du traitement d'une requête dans une architecture MVC combinée à un Repository.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le routeur associe l'URL et la méthode HTTP reçues à un Controller précis." },
+        { "id": "b", "text": "Le Controller appelle une méthode du Repository pour obtenir les données nécessaires." },
+        { "id": "c", "text": "Le Repository exécute la requête réelle vers la base de données et renvoie le résultat." },
+        { "id": "d", "text": "Le Controller construit et renvoie la réponse au client, à partir des données obtenues." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Ce cycle illustre le déroulement typique d'une requête dans une architecture combinant MVC et Repository : le routeur dirige d'abord la requête vers le Controller approprié, celui-ci délègue ensuite l'accès aux données au Repository plutôt que d'écrire lui-même une requête SQL, le Repository exécute la requête réelle et renvoie un résultat exploitable, et le Controller construit enfin la réponse à partir de ce résultat, sans jamais avoir eu à connaître les détails d'accès aux données sous-jacents.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Routeur dirige vers le Controller, qui délègue au Repository, qui accède aux données, puis le Controller construit la réponse finale.",
+      "concept_tested": "cycle_requete_mvc_repository"
+    },
+    {
+      "id_temp": "design-patterns-009",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : dans une architecture MVC bien respectée, un Controller ne devrait jamais contenir directement une requête SQL brute, cette responsabilité étant déléguée au Model ou à un Repository dédié.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Le Controller est censé se concentrer sur l'orchestration de la logique de traitement d'une requête (valider les entrées, appeler les bonnes méthodes, construire la réponse), sans porter lui-même la responsabilité des détails d'accès aux données. Mélanger une requête SQL brute directement dans un Controller viole la séparation des responsabilités visée par MVC, rendant le code plus difficile à tester isolément et à faire évoluer, notamment si la source de données venait à changer.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait un principe fondamental de la séparation des responsabilités en MVC, précisément conçue pour éviter que le Controller ne porte des responsabilités qui devraient revenir au Model ou à un Repository dédié."
+      },
+      "memory_tip": "Un Controller bien conçu délègue toujours l'accès aux données au Model ou à un Repository, sans contenir de requête SQL brute lui-même.",
+      "concept_tested": "separation_responsabilites_controller_donnees"
+    },
+    {
+      "id_temp": "design-patterns-010",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le nom de la lettre du pattern MVC responsable de la représentation des données renvoyées au client.",
+      "code_snippet": "Dans une API REST, la ___ correspond souvent simplement au format JSON de la réponse renvoyée.",
+      "choices": [
+        { "id": "a", "text": "Model", "is_correct": false },
+        { "id": "b", "text": "View", "is_correct": true },
+        { "id": "c", "text": "Controller", "is_correct": false },
+        { "id": "d", "text": "Route", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La View représente traditionnellement la présentation des données (dans une application web classique, une page HTML). Dans une API REST renvoyant du JSON plutôt que du HTML, ce rôle de 'présentation' se réduit souvent au simple format de la réponse structurée renvoyée (comme res.json(donnees)), sans mise en forme visuelle complexe, mais le principe de séparation reste le même : la View reste distincte de la logique métier (Controller) et de la gestion des données (Model).",
+      "wrong_answer_explanations": {
+        "a": "Le Model représente et gère les données elles-mêmes, pas leur format de présentation final au client.",
+        "c": "Le Controller orchestre la logique de traitement, mais ne représente pas lui-même le format de présentation des données renvoyées.",
+        "d": "Une route associe une URL et une méthode HTTP à un Controller ; ce n'est pas un des trois éléments constitutifs du pattern MVC lui-même."
+      },
+      "memory_tip": "La View représente la présentation des données ; dans une API REST, cela correspond souvent simplement au format JSON renvoyé.",
+      "concept_tested": "role_view_api_rest"
+    },
+    {
+      "id_temp": "design-patterns-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quel est l'avantage principal de tester un Controller en isolant le Repository qu'il utilise (via un mock), plutôt que de tester l'ensemble avec une vraie base de données ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Cela rend techniquement impossible tout bug dans la logique du Controller lui-même.", "is_correct": false },
+        { "id": "b", "text": "Cela élimine complètement le besoin de tester séparément le Repository lui-même, à un autre niveau.", "is_correct": false },
+        { "id": "c", "text": "Cela permet de tester rapidement et de façon reproductible la logique propre du Controller (validation, orchestration, construction de la réponse), sans dépendre de la disponibilité ou du contenu changeant d'une vraie base de données.", "is_correct": true },
+        { "id": "d", "text": "Cela est requis uniquement si l'application utilise une base de données NoSQL, jamais avec une base relationnelle.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En remplaçant le Repository réel par un mock dans le test du Controller, on isole précisément la logique propre au Controller (comment il traite une requête, valide des données, construit une réponse), indépendamment du comportement réel d'une base de données externe, potentiellement lente, indisponible, ou contenant des données changeantes. Le Repository lui-même peut ensuite être testé séparément (avec ses propres tests, éventuellement contre une base de données de test dédiée), chaque couche étant ainsi vérifiée isolément et de façon ciblée.",
+      "wrong_answer_explanations": {
+        "a": "Isoler le Repository via un mock permet de tester plus facilement le Controller, mais ne garantit absolument pas l'absence totale de bugs dans sa logique ; des erreurs de logique restent tout à fait possibles et doivent être couvertes par des assertions précises.",
+        "b": "Le Repository, bien qu'isolé lors du test du Controller, nécessite ses propres tests séparés pour vérifier qu'il interagit correctement avec la base de données réelle ou simulée ; l'un ne remplace jamais l'autre.",
+        "d": "Cette pratique de test par isolation via un mock s'applique de la même façon, quel que soit le type de base de données utilisée en interne par le Repository, relationnelle ou NoSQL."
+      },
+      "memory_tip": "Isoler le Repository via un mock permet de tester la logique propre du Controller, rapidement et indépendamment d'une vraie base de données.",
+      "concept_tested": "avantage_isolation_test_controller_repository"
+    },
+    {
+      "id_temp": "design-patterns-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce Repository et ce Controller utilisant un mock lors d'un test, que renvoie l'appel testé ?",
+      "code_snippet": "class UtilisateurController {\n  constructor(repository) {\n    this.repository = repository;\n  }\n  async obtenirNom(id) {\n    const utilisateur = await this.repository.trouverParId(id);\n    return utilisateur ? utilisateur.nom : \"Inconnu\";\n  }\n}\n\nconst mockRepository = { trouverParId: async () => null };\nconst controller = new UtilisateurController(mockRepository);\nconst resultat = await controller.obtenirNom(999);\nconsole.log(resultat);",
+      "choices": [
+        { "id": "a", "text": "undefined, car un mock ne peut techniquement jamais être utilisé à la place d'un vrai Repository.", "is_correct": false },
+        { "id": "b", "text": "Une erreur est levée, car le Controller ne peut pas fonctionner sans une connexion réelle à une base de données.", "is_correct": false },
+        { "id": "c", "text": "Le nom réel d'un utilisateur existant, car le mock est ignoré silencieusement au profit d'un vrai appel à la base de données.", "is_correct": false },
+        { "id": "d", "text": "\"Inconnu\", car le mockRepository renvoie null pour trouverParId(), déclenchant la branche par défaut de la condition ternaire.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le Controller reçoit un objet mockRepository en tant que dépendance (grâce à l'injection de dépendance via le constructeur), qui simule la méthode trouverParId() en renvoyant systématiquement null. La condition ternaire utilisateur ? utilisateur.nom : \"Inconnu\" évalue donc sa branche par défaut, puisque utilisateur vaut null (une valeur falsy), renvoyant la chaîne \"Inconnu\", exactement comme prévu par ce mock contrôlé pour ce scénario de test précis.",
+      "wrong_answer_explanations": {
+        "a": "Un mock est justement conçu pour remplacer un vrai Repository dans un contexte de test, respectant la même interface (ici, une méthode trouverParId) sans exécuter de vraie logique d'accès aux données.",
+        "b": "Le Controller ne dépend ici que de l'objet repository qui lui est fourni (via son constructeur), qu'il s'agisse d'un vrai Repository ou d'un mock respectant la même interface ; aucune connexion réelle n'est requise pour ce test.",
+        "c": "Le mock remplace complètement l'appel réel ; sa méthode trouverParId() simulée est bien celle exécutée ici, renvoyant systématiquement null comme configuré, sans jamais solliciter une vraie base de données."
+      },
+      "memory_tip": "Un mock respectant la même interface qu'un vrai Repository peut être injecté dans un Controller pour un test isolé et contrôlé.",
+      "concept_tested": "injection_dependance_mock_repository"
+    },
+    {
+      "id_temp": "design-patterns-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce Controller viole le principe de séparation des responsabilités de MVC en mélangeant plusieurs préoccupations distinctes. Quelle ligne illustre le plus directement ce problème ?",
+      "code_snippet": "1: class ProduitController {\n2:   async obtenirProduit(req, res) {\n3:     const resultat = await db.query(\"SELECT * FROM produits WHERE id = ?\", [req.params.id]);\n4:     const produit = resultat[0];\n5:     res.json(produit);\n6:   }\n7: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : le Controller exécute directement une requête SQL brute, une responsabilité qui devrait être déléguée à un Model ou un Repository dédié, plutôt que mélangée à la logique d'orchestration du Controller lui-même.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La ligne 3 mélange directement une requête SQL brute (une préoccupation d'accès aux données) avec la logique d'orchestration du Controller. Une architecture MVC bien respectée déléguerait cette requête à un Repository ou un Model dédié (comme ProduitRepository.trouverParId(req.params.id)), gardant le Controller concentré sur l'orchestration (recevoir la requête, appeler la bonne méthode, construire la réponse), sans connaître les détails précis de la requête SQL exécutée en interne.",
+      "wrong_answer_explanations": {
+        "b": "La déclaration de la méthode elle-même n'est pas le problème ; c'est son contenu, notamment la ligne suivante, qui viole la séparation des responsabilités attendue.",
+        "c": "Extraire le premier élément du résultat est une opération raisonnable une fois la donnée obtenue ; le problème est la façon dont cette donnée a été obtenue, à la ligne précédente.",
+        "d": "Renvoyer la réponse JSON avec les données obtenues est parfaitement conforme au rôle attendu d'un Controller ; ce n'est pas cette ligne qui pose problème."
+      },
+      "memory_tip": "Une requête SQL brute directement dans un Controller viole la séparation des responsabilités visée par MVC.",
+      "concept_tested": "violation_separation_responsabilites_sql_controller"
+    },
+    {
+      "id_temp": "design-patterns-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque bonne pratique d'architecture back-end à sa justification.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Déléguer l'accès aux données à un Repository", "right": "Isole les détails de stockage, facilitant les tests et l'évolution future" },
+        { "left": "Utiliser un Singleton pour une connexion partagée", "right": "Évite de répéter le coût réel d'établissement d'une nouvelle connexion" },
+        { "left": "Injecter un mock de Repository dans les tests d'un Controller", "right": "Permet de tester la logique du Controller isolément, sans vraie base de données" },
+        { "left": "Séparer clairement Model, View et Controller", "right": "Rend chaque responsabilité plus facile à comprendre, tester et faire évoluer séparément" }
+      ],
+      "correct_answer_explanation": "Ces quatre bonnes pratiques partagent un objectif commun : réduire le couplage entre les différentes responsabilités d'une application back-end, rendant chaque partie plus facile à comprendre, tester, et faire évoluer indépendamment des autres, plutôt que de tout mélanger dans un code monolithique difficile à maintenir.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ces bonnes pratiques réduisent le couplage entre responsabilités, rendant chaque partie plus facile à tester et faire évoluer séparément.",
+      "concept_tested": "synthese_bonnes_pratiques_architecture"
+    },
+    {
+      "id_temp": "design-patterns-015",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi une architecture trop rigide, appliquant strictement et systématiquement chaque pattern même pour une application très simple, peut-elle parfois devenir contre-productive ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les design patterns comme MVC ou Repository sont techniquement incompatibles entre eux et ne peuvent jamais être combinés dans un même projet.", "is_correct": false },
+        { "id": "b", "text": "Pour une application très simple avec peu de logique et peu de perspective d'évolution, l'ajout de multiples couches d'abstraction (Repository, Controller séparé, etc.) peut ajouter de la complexité et du code superflu, sans bénéfice réel proportionné au besoin effectif de l'application.", "is_correct": true },
+        { "id": "c", "text": "Appliquer des design patterns rend systématiquement une application plus lente à l'exécution, quel que soit le contexte.", "is_correct": false },
+        { "id": "d", "text": "Les design patterns ne sont utiles que pour des applications déjà en production depuis plus d'un an.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les design patterns résolvent des problèmes réels d'organisation et de maintenabilité, mais leur bénéfice doit être mis en balance avec la complexité qu'ils ajoutent. Pour une très petite application avec peu de logique métier et peu de perspective d'évolution significative, empiler plusieurs couches d'abstraction (Repository, Controller distinct du Model, etc.) peut ajouter davantage de code et d'indirection que de valeur réelle apportée, rendant paradoxalement le projet plus difficile à appréhender pour un besoin aussi simple. Le bon niveau d'abstraction dépend toujours du contexte réel du projet, pas d'une application mécanique et systématique de chaque pattern.",
+      "wrong_answer_explanations": {
+        "a": "MVC et Repository sont au contraire fréquemment combinés ensemble dans la pratique, comme illustré dans ce module ; ce ne sont pas des patterns incompatibles entre eux.",
+        "c": "L'application de design patterns a un impact négligeable sur la performance d'exécution dans l'immense majorité des cas ; leur coût réel est plutôt lié à la complexité et à la quantité de code ajoutée, pas à la vitesse d'exécution.",
+        "d": "Les design patterns peuvent être pertinents dès la conception initiale d'un projet, pas seulement après une longue période en production ; leur utilité dépend du contexte et de la complexité réelle du projet, pas de son ancienneté."
+      },
+      "memory_tip": "Le bon niveau d'abstraction dépend du contexte réel du projet ; appliquer systématiquement chaque pattern peut ajouter une complexité disproportionnée pour une application simple.",
+      "concept_tested": "risque_sur_ingenierie_patterns_excessifs"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "MVC (Model-View-Controller)",
+      "short_definition": "Pattern séparant une application en gestion des données, présentation, et orchestration.",
+      "concrete_example": "Le Controller reçoit la requête, le Model gère les données, la View présente le résultat."
+    },
+    {
+      "term": "Repository",
+      "short_definition": "Pattern isolant la logique d'accès aux données derrière une interface stable.",
+      "concrete_example": "UtilisateurRepository.trouverParId(id) cache les détails de la requête SQL réelle."
+    },
+    {
+      "term": "Singleton",
+      "short_definition": "Pattern garantissant qu'une classe ne possède qu'une seule instance partagée.",
+      "concrete_example": "Une connexion à une base de données réutilisée plutôt que recréée à chaque besoin."
+    },
+    {
+      "term": "Injection de dépendance",
+      "short_definition": "Technique fournissant les dépendances d'un objet depuis l'extérieur, plutôt que de les créer en interne.",
+      "concrete_example": "new UtilisateurController(repository) injecte le Repository dans le Controller."
+    }
+  ]
+}

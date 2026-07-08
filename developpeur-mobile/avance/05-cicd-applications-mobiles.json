@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "avance",
+  "module": "CI/CD pour applications mobiles",
+  "lesson": {
+    "title": "Automatiser la construction et la publication avec Fastlane",
+    "duration_estimate_minutes": 10,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une application mobile produit des fichiers binaires spécifiques à chaque plateforme (.ipa pour iOS, .apk/.aab pour Android), signés numériquement puis soumis à un processus de revue par Apple ou Google, contrairement à un déploiement web pouvant devenir immédiatement accessible après une pipeline réussie."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Fastlane automatise des tâches répétitives de construction et de publication (compilation, signature, envoi vers un store ou un canal bêta), réduisant les étapes manuelles sujettes à l'erreur. Une 'lane' est une séquence nommée d'étapes d'automatisation, comme 'beta' ou 'release'."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "La signature numérique repose sur des éléments sensibles (certificats et profils de provisionnement pour iOS, keystore pour Android) devant être gérés comme de véritables secrets dans le pipeline, jamais exposés en clair dans un dépôt versionné."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Oublier d'incrémenter automatiquement le numéro de build peut entraîner un rejet de l'envoi par le store, un même numéro ne pouvant généralement pas être soumis deux fois. Même une pipeline automatisée reste dépendante du processus de revue par Apple ou Google avant d'atteindre les utilisateurs."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un pipeline CI/CD mobile ressemble à une chaîne d'emballage automatisée avant l'envoi d'un colis : elle prépare, étiquette et scelle le colis efficacement, mais ne peut rien faire pour accélérer le contrôle douanier (la revue du store) qui reste, lui, hors de son contrôle direct."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "cicd-mobile-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "En quoi le CI/CD d'une application mobile diffère-t-il fondamentalement de celui d'une application web classique ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une application mobile produit des fichiers binaires spécifiques à chaque plateforme (comme un .ipa pour iOS ou un .apk/.aab pour Android), qui doivent être signés numériquement puis soumis à un processus de revue par Apple ou Google avant d'atteindre réellement les utilisateurs, contrairement à une application web dont le déploiement peut généralement rendre une nouvelle version immédiatement accessible une fois la pipeline terminée avec succès.", "is_correct": true },
+        { "id": "b", "text": "Le CI/CD d'une application mobile ne peut techniquement jamais inclure d'étape de test automatisé, contrairement à celui d'une application web, qui en dépend systématiquement.", "is_correct": false },
+        { "id": "c", "text": "Une application mobile ne peut techniquement jamais être construite (build) de façon automatisée, cette étape nécessitant obligatoirement une intervention manuelle sur chaque appareil cible.", "is_correct": false },
+        { "id": "d", "text": "Le CI/CD d'une application mobile élimine entièrement le besoin de gérer des versions ou des numéros de build, contrairement à une application web.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une application mobile produit des fichiers binaires spécifiques à chaque plateforme, signés numériquement puis soumis à un processus de revue par Apple ou Google, contrairement à une application web pouvant devenir immédiatement accessible après une pipeline réussie.",
+      "wrong_answer_explanations": {
+        "b": "Un pipeline CI/CD mobile peut parfaitement inclure des tests automatisés, au même titre qu'un pipeline web ; ce n'est absolument pas une limitation technique du mobile.",
+        "c": "La construction d'une application mobile peut parfaitement être automatisée au sein d'un pipeline CI/CD, sans nécessiter d'intervention manuelle sur un appareil physique pour cette étape.",
+        "d": "La gestion des versions et des numéros de build reste au contraire particulièrement importante pour une application mobile, notamment à cause des contraintes des stores officiels."
+      },
+      "memory_tip": "Un build mobile signé doit passer par une revue Apple/Google, contrairement à un déploiement web immédiatement accessible.",
+      "concept_tested": "difference_cicd_mobile_web"
+    },
+    {
+      "id_temp": "cicd-mobile-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Fastlane est un outil automatisant des tâches répétitives liées à la construction et à la publication d'une application mobile (compilation, signature numérique, envoi vers un store ou un canal de distribution bêta), réduisant ainsi le nombre d'étapes manuelles et sujettes à l'erreur humaine lors de chaque publication.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : Fastlane automatise des tâches répétitives de construction et de publication mobile, réduisant les étapes manuelles sujettes à l'erreur.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément l'objectif principal de Fastlane dans le contexte du développement mobile."
+      },
+      "memory_tip": "Fastlane automatise construction, signature et envoi d'une application mobile, réduisant les étapes manuelles.",
+      "concept_tested": "definition_fastlane"
+    },
+    {
+      "id_temp": "cicd-mobile-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le terme désignant une séquence nommée d'étapes d'automatisation dans Fastlane.",
+      "code_snippet": "Dans Fastlane, une séquence d'étapes d'automatisation nommée (comme 'beta' ou 'release') est appelée une ___.",
+      "choices": [
+        { "id": "a", "text": "pipeline", "is_correct": false },
+        { "id": "b", "text": "lane", "is_correct": true },
+        { "id": "c", "text": "route", "is_correct": false },
+        { "id": "d", "text": "stage", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une lane est le terme utilisé par Fastlane pour désigner une séquence nommée d'étapes d'automatisation, comme 'beta' ou 'release'.",
+      "wrong_answer_explanations": {
+        "a": "pipeline est un terme plus générique associé au CI/CD, mais ce n'est pas le terme spécifique utilisé par Fastlane pour désigner une séquence nommée d'étapes.",
+        "c": "route évoque la navigation entre écrans, sans rapport avec une séquence d'automatisation Fastlane.",
+        "d": "stage est un terme parfois utilisé dans d'autres outils CI/CD génériques, mais ce n'est pas le terme spécifique de Fastlane, qui utilise 'lane'."
+      },
+      "memory_tip": "Une lane est une séquence nommée d'étapes d'automatisation dans Fastlane.",
+      "concept_tested": "definition_lane"
+    },
+    {
+      "id_temp": "cicd-mobile-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Dans quel ordre ces quatre actions seront-elles exécutées lorsque la lane 'beta' est déclenchée ?",
+      "code_snippet": "# Définition conceptuelle d'une lane Fastlane nommée 'beta' :\nlane :beta do\n  run_tests\n  increment_build_number\n  build_app\n  upload_to_testflight\nend",
+      "choices": [
+        { "id": "a", "text": "Dans un ordre déterminé aléatoirement à chaque exécution, Fastlane ne garantissant techniquement aucun ordre précis entre les étapes d'une même lane.", "is_correct": false },
+        { "id": "b", "text": "Uniquement 'build_app' et 'upload_to_testflight' seront exécutées ; 'run_tests' et 'increment_build_number' seraient techniquement ignorées si elles apparaissent avant ces deux étapes.", "is_correct": false },
+        { "id": "c", "text": "Dans l'ordre exact où elles sont écrites : d'abord run_tests (exécution des tests automatisés), puis increment_build_number (incrémentation du numéro de build), puis build_app (construction de l'application), et enfin upload_to_testflight (envoi vers le canal de distribution bêta TestFlight).", "is_correct": true },
+        { "id": "d", "text": "Toutes les quatre actions s'exécutent simultanément, en parallèle, dès le déclenchement de la lane 'beta', sans aucun ordre séquentiel entre elles.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les étapes d'une lane Fastlane s'exécutent dans l'ordre exact où elles sont écrites : d'abord run_tests, puis increment_build_number, puis build_app, et enfin upload_to_testflight.",
+      "wrong_answer_explanations": {
+        "a": "Fastlane exécute les étapes d'une lane de façon strictement séquentielle, dans l'ordre où elles sont écrites, pas de façon aléatoire.",
+        "b": "Toutes les étapes écrites dans une lane sont exécutées, y compris les premières ; aucune n'est ignorée du simple fait de sa position dans la séquence.",
+        "d": "Les étapes d'une lane s'exécutent de façon séquentielle, l'une après l'autre, pas simultanément en parallèle."
+      },
+      "memory_tip": "Les étapes d'une lane Fastlane s'exécutent séquentiellement, dans l'ordre exact où elles sont écrites.",
+      "concept_tested": "fonctionnement_ordre_lane"
+    },
+    {
+      "id_temp": "cicd-mobile-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément de CI/CD mobile à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Fastlane", "right": "Outil automatisant des tâches répétitives de construction et de publication d'une application mobile" },
+        { "left": "Lane", "right": "Séquence nommée d'étapes d'automatisation définie dans Fastlane, comme 'beta' ou 'release'" },
+        { "left": "Signature numérique (code signing)", "right": "Processus garantissant l'authenticité d'une application, s'appuyant sur des certificats et profils de provisionnement (iOS) ou un keystore (Android)" },
+        { "left": "TestFlight / distribution bêta", "right": "Canal permettant de distribuer une version de test d'une application à un groupe restreint d'utilisateurs, avant sa publication complète" }
+      ],
+      "correct_answer_explanation": "Ces éléments forment la base du CI/CD mobile automatisé : Fastlane et ses lanes orchestrent les étapes, la signature garantit l'authenticité, et la distribution bêta permet un test restreint avant publication complète.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Fastlane orchestre via des lanes, la signature garantit l'authenticité, la distribution bêta teste avant la publication complète.",
+      "concept_tested": "elements_cicd_mobile"
+    },
+    {
+      "id_temp": "cicd-mobile-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la signature numérique (code signing) constitue-t-elle souvent un point sensible et délicat à automatiser correctement dans un pipeline CI/CD mobile ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible de signer numériquement une application mobile de façon automatisée, cette étape nécessitant obligatoirement une intervention humaine manuelle à chaque publication.", "is_correct": false },
+        { "id": "b", "text": "Parce que la signature numérique élimine automatiquement tout besoin ultérieur de tester l'application avant sa publication, rendant cette étape de tests superflue dans le pipeline.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une application signée numériquement ne peut techniquement plus jamais recevoir de mise à jour ultérieure, quelle que soit la nouvelle version publiée.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'elle repose sur des éléments sensibles (certificats et profils de provisionnement pour iOS, keystore pour Android) qui doivent être gérés comme de véritables secrets au sein du pipeline CI/CD, de façon comparable à d'autres secrets déjà rencontrés (comme des jetons d'API) ; une mauvaise gestion de ces éléments (comme leur inclusion directe dans le code source du dépôt) peut à la fois compromettre la sécurité de l'application et bloquer la publication si ces éléments viennent à expirer ou à être mal configurés.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La signature numérique repose sur des éléments sensibles qui doivent être gérés comme de véritables secrets au sein du pipeline CI/CD. Une mauvaise gestion de ces éléments peut compromettre la sécurité de l'application et bloquer la publication si ces éléments expirent ou sont mal configurés.",
+      "wrong_answer_explanations": {
+        "a": "La signature numérique peut parfaitement être automatisée au sein d'un pipeline CI/CD, à condition de gérer correctement les secrets qu'elle nécessite ; ce n'est pas une impossibilité technique.",
+        "b": "La signature numérique garantit l'authenticité de l'application, sans aucun rapport avec le besoin de tests ; ces deux préoccupations restent complémentaires et indépendantes.",
+        "c": "Une application signée numériquement peut parfaitement recevoir des mises à jour ultérieures, à condition d'être signée de nouveau avec la même identité (certificat ou keystore) à chaque nouvelle version."
+      },
+      "memory_tip": "Les certificats/keystore de signature doivent être gérés comme de véritables secrets au sein du pipeline CI/CD.",
+      "concept_tested": "raison_sensibilite_code_signing"
+    },
+    {
+      "id_temp": "cicd-mobile-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Un audit de sécurité signale un risque important lié à ce fichier de configuration. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: # Fichier de configuration du pipeline CI/CD, versionné dans le dépôt Git du projet\n2: keystore_password: \"MotDePasseReelDuKeystore123\"\n3: keystore_path: \"./cles/keystore-production.jks\"\n4: \n5: lane :release do\n6:   build_app\n7:   upload_to_play_store\nend",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : le mot de passe réel du keystore de production ('MotDePasseReelDuKeystore123') est écrit en clair directement dans un fichier de configuration versionné dans le dépôt Git du projet ; toute personne ayant accès à ce dépôt (y compris son historique) peut alors récupérer ce mot de passe sensible. Il faudrait stocker ce secret via un mécanisme dédié de gestion de secrets du pipeline CI/CD, plutôt que de l'écrire en clair dans un fichier versionné.", "is_correct": true },
+        { "id": "b", "text": "Ligne 6 : l'étape build_app ne peut techniquement pas être placée avant upload_to_play_store au sein d'une même lane, ce qui provoquerait ce risque de sécurité.", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : une lane nommée 'release' ne peut techniquement contenir que deux étapes au maximum, une troisième étape provoquant automatiquement une exposition du keystore.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : le chemin './cles/keystore-production.jks' ne peut techniquement pas être utilisé pour un keystore de production, seuls des chemins absolus étant acceptés pour des raisons de sécurité.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le mot de passe réel du keystore de production est écrit en clair directement dans un fichier de configuration versionné dans le dépôt Git. Toute personne ayant accès à ce dépôt peut alors récupérer ce mot de passe sensible. Il faudrait stocker ce secret via un mécanisme dédié de gestion de secrets du pipeline CI/CD.",
+      "wrong_answer_explanations": {
+        "b": "L'ordre build_app puis upload_to_play_store est au contraire l'ordre logique attendu ; ce n'est pas la cause du risque de sécurité identifié ici.",
+        "c": "Une lane peut parfaitement contenir plus de deux étapes ; il n'existe aucune limite technique de ce type dans Fastlane.",
+        "d": "Un chemin relatif comme './cles/keystore-production.jks' est parfaitement valide techniquement ; ce n'est pas la source du risque de sécurité identifié, qui concerne le mot de passe en clair."
+      },
+      "memory_tip": "Un mot de passe de keystore écrit en clair dans un fichier versionné expose ce secret à toute personne ayant accès au dépôt.",
+      "concept_tested": "erreur_secret_signature_en_clair"
+    },
+    {
+      "id_temp": "cicd-mobile-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'une lane Fastlane de type 'beta'.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Envoyer le binaire obtenu vers un canal de distribution bêta (TestFlight, Play Console interne)" },
+        { "id": "b", "text": "Exécuter les tests automatisés du projet" },
+        { "id": "c", "text": "Construire (build) et signer numériquement l'application" },
+        { "id": "d", "text": "Incrémenter le numéro de build de l'application" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On exécute d'abord les tests automatisés, puis on incrémente le numéro de build. On construit et signe ensuite l'application, avant d'envoyer le binaire obtenu vers un canal de distribution bêta.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Tests → incrémentation du build → construction et signature → envoi vers un canal de distribution bêta.",
+      "concept_tested": "ordre_lane_beta_typique"
+    },
+    {
+      "id_temp": "cicd-mobile-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Même une pipeline CI/CD mobile entièrement automatisée reste dépendante d'un processus de revue distinct, réalisé par Apple ou Google, avant qu'une nouvelle version de l'application n'atteigne réellement les utilisateurs finaux ; ce processus de revue ne fait pas partie de la pipeline CI/CD elle-même et ne peut techniquement pas être automatisé par l'équipe de développement, contrairement à un déploiement web classique pouvant devenir immédiatement accessible après une pipeline réussie.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : même une pipeline mobile automatisée reste dépendante d'un processus de revue distinct par Apple ou Google, non automatisable par l'équipe de développement.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est une différence fondamentale par rapport à un déploiement web classique, où la mise en ligne peut être immédiate après une pipeline réussie."
+      },
+      "memory_tip": "Le processus de revue Apple/Google reste distinct du pipeline CI/CD et non automatisable par l'équipe de développement.",
+      "concept_tested": "processus_revue_distinct_pipeline"
+    },
+    {
+      "id_temp": "cicd-mobile-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom du canal de distribution bêta pour iOS.",
+      "code_snippet": "___ est un canal de distribution permettant de proposer une version de test d'une application iOS à un groupe restreint d'utilisateurs, avant sa publication complète sur l'App Store.",
+      "choices": [
+        { "id": "a", "text": "Play Console", "is_correct": false },
+        { "id": "b", "text": "TestFlight", "is_correct": true },
+        { "id": "c", "text": "Metro", "is_correct": false },
+        { "id": "d", "text": "Flipper", "is_correct": false }
+      ],
+      "correct_answer_explanation": "TestFlight est le canal de distribution bêta d'Apple, permettant de proposer une version de test d'une application iOS à un groupe restreint d'utilisateurs.",
+      "wrong_answer_explanations": {
+        "a": "Play Console est la plateforme de gestion des applications Android, qui propose son propre mécanisme de test interne, mais ce n'est pas TestFlight, spécifique à iOS.",
+        "c": "Metro est le bundler JavaScript de React Native, sans rapport avec la distribution bêta d'une application iOS.",
+        "d": "Flipper est un outil de débogage, sans rapport avec la distribution bêta d'une application iOS."
+      },
+      "memory_tip": "TestFlight est le canal de distribution bêta d'Apple pour les applications iOS.",
+      "concept_tested": "definition_testflight"
+    },
+    {
+      "id_temp": "cicd-mobile-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi automatiser l'incrémentation du numéro de build (plutôt que de le modifier manuellement avant chaque publication) est-il particulièrement important dans un pipeline CI/CD mobile ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un numéro de build incrémenté manuellement provoque systématiquement un plantage immédiat de l'application chez tous les utilisateurs l'ayant déjà installée.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un numéro de build ne peut techniquement être modifié que par une personne disposant d'un accès administrateur complet au compte développeur Apple ou Google.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'oublier d'incrémenter manuellement ce numéro avant une nouvelle publication peut entraîner un rejet de l'envoi par le store (App Store ou Play Store), un même numéro de build ne pouvant généralement pas être soumis deux fois pour une même application ; automatiser cette incrémentation réduit ce risque d'erreur humaine, en particulier lorsque les publications deviennent fréquentes.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un numéro de build automatiquement incrémenté élimine entièrement le besoin de faire relire et approuver l'application par Apple ou Google avant sa publication.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Oublier d'incrémenter manuellement ce numéro avant une nouvelle publication peut entraîner un rejet de l'envoi par le store, un même numéro de build ne pouvant généralement pas être soumis deux fois. Automatiser cette incrémentation réduit ce risque d'erreur humaine, en particulier lorsque les publications deviennent fréquentes.",
+      "wrong_answer_explanations": {
+        "a": "Un numéro de build modifié manuellement n'a aucun effet sur le fonctionnement de l'application déjà installée chez les utilisateurs ; le risque concerne uniquement l'acceptation de la nouvelle publication par le store.",
+        "b": "Un numéro de build est une simple valeur numérique gérée dans le projet ou le pipeline ; sa modification ne nécessite aucun accès administrateur particulier au compte développeur.",
+        "d": "Le numéro de build n'a strictement aucun rapport avec le processus de revue d'Apple ou de Google ; ce dernier reste toujours nécessaire, quel que soit le mode de gestion de ce numéro."
+      },
+      "memory_tip": "Automatiser l'incrémentation du numéro de build évite un rejet du store dû à un doublon, un risque fréquent d'erreur manuelle.",
+      "concept_tested": "raison_automatisation_numero_build"
+    },
+    {
+      "id_temp": "cicd-mobile-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va-t-il probablement se passer lors de la seconde tentative de publication via cette lane, dans ce scénario ?",
+      "code_snippet": "lane :release do\n  build_app\n  upload_to_play_store\nend\n\n# Cette lane a été utilisée deux fois de suite pour publier deux corrections mineures successives,\n# sans jamais modifier manuellement le numéro de build entre les deux publications.",
+      "choices": [
+        { "id": "a", "text": "La seconde publication réussira normalement, le Play Store acceptant systématiquement plusieurs envois successifs partageant rigoureusement le même numéro de build.", "is_correct": false },
+        { "id": "b", "text": "L'application sera automatiquement retirée du Play Store à la suite de cette seconde tentative, quelle que soit la réponse du store à cet envoi.", "is_correct": false },
+        { "id": "c", "text": "Le numéro de build sera automatiquement incrémenté par le Play Store lui-même, sans aucune action nécessaire de la part de l'équipe de développement.", "is_correct": false },
+        { "id": "d", "text": "La seconde publication risque fort d'être rejetée par le Play Store, un même numéro de build ne pouvant généralement pas être soumis une seconde fois pour une même application ; cette lane ne contenant aucune étape d'incrémentation automatique du numéro de build (comme increment_build_number), et celui-ci n'ayant pas non plus été modifié manuellement entre les deux publications, l'envoi de la seconde version se fait probablement avec un numéro de build strictement identique à celui de la première, déjà utilisé.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Cette lane ne contient aucune étape d'incrémentation automatique du numéro de build, et celui-ci n'a pas non plus été modifié manuellement. L'envoi de la seconde version se fait donc probablement avec un numéro de build identique à celui de la première, déjà utilisé, ce qui risque fort de provoquer un rejet par le Play Store.",
+      "wrong_answer_explanations": {
+        "a": "Le Play Store rejette généralement un envoi partageant un numéro de build déjà utilisé pour la même application ; ce n'est pas accepté systématiquement.",
+        "b": "Un rejet d'un nouvel envoi ne provoque pas le retrait de la version déjà publiée précédemment ; l'application reste disponible dans sa version antérieure.",
+        "c": "Le Play Store ne modifie jamais lui-même le numéro de build d'une application ; c'est à l'équipe de développement (ou à son pipeline) de le gérer explicitement."
+      },
+      "memory_tip": "Sans incrémentation du numéro de build entre deux publications, la seconde risque d'être rejetée pour numéro déjà utilisé.",
+      "concept_tested": "consequence_numero_build_non_incremente"
+    },
+    {
+      "id_temp": "cicd-mobile-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Chaque nouvelle publication via cette lane échoue de façon répétée après la toute première, avec un message d'erreur du Play Store concernant un numéro de build déjà utilisé. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: lane :release do\n2:   build_app\n3:   upload_to_play_store\n4: end",
+      "choices": [
+        { "id": "a", "text": "Lignes 1-4 : cette lane ne contient aucune étape d'incrémentation automatique du numéro de build (comme increment_build_number) avant de construire et d'envoyer l'application ; sans cette étape, chaque nouvelle exécution de la lane tente de soumettre l'application avec un numéro de build resté identique à celui de la publication précédente, provoquant un rejet du Play Store. Il faudrait ajouter une étape increment_build_number avant build_app.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : upload_to_play_store ne peut techniquement être appelée qu'une seule fois au total pour une même application, quel que soit le contenu des publications suivantes.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : build_app ne peut techniquement pas être suivie d'une étape d'envoi vers un store dans la même lane, ces deux étapes devant obligatoirement être placées dans deux lanes distinctes.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : une lane ne peut techniquement porter le nom 'release' qu'une seule fois par projet, ce nom étant réservé à la toute première publication.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cette lane ne contient aucune étape d'incrémentation automatique du numéro de build avant de construire et d'envoyer l'application. Sans cette étape, chaque nouvelle exécution tente de soumettre l'application avec un numéro de build resté identique, provoquant un rejet du Play Store. Il faudrait ajouter une étape increment_build_number avant build_app.",
+      "wrong_answer_explanations": {
+        "b": "upload_to_play_store peut parfaitement être appelée plusieurs fois au cours de la vie d'un projet, à chaque nouvelle publication, à condition que le numéro de build diffère à chaque fois.",
+        "c": "build_app et une étape d'envoi vers un store peuvent parfaitement être combinées au sein d'une même lane ; c'est même l'organisation la plus courante et logique.",
+        "d": "Une lane peut être réutilisée un nombre illimité de fois sous le même nom, pour de nombreuses publications successives ; ce n'est absolument pas réservé à une seule utilisation."
+      },
+      "memory_tip": "Une lane sans increment_build_number réutilise le même numéro à chaque exécution, provoquant un rejet répété du store.",
+      "concept_tested": "erreur_lane_sans_increment_build_number"
+    },
+    {
+      "id_temp": "cicd-mobile-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept avancé de CI/CD mobile à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Numéro de build (incrémentation automatique)", "right": "Identifiant unique d'une publication, devant être incrémenté automatiquement pour éviter un rejet du store en cas de doublon" },
+        { "left": "Processus de revue (App Store/Play Store)", "right": "Étape de vérification réalisée par Apple ou Google, distincte du pipeline CI/CD lui-même, avant qu'une version n'atteigne les utilisateurs" },
+        { "left": "Gestion sécurisée des secrets de signature", "right": "Pratique consistant à ne jamais exposer certificats, profils de provisionnement ou keystore en clair dans un dépôt versionné" },
+        { "left": "Fastlane lane 'beta'", "right": "Séquence automatisée typique incluant tests, incrémentation du build, construction et envoi vers un canal de distribution restreint" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les points d'attention essentiels d'un pipeline CI/CD mobile fiable : gestion du numéro de build, prise en compte du processus de revue externe, sécurité des secrets de signature, et structuration d'une lane typique.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le numéro de build s'incrémente automatiquement, la revue reste externe au pipeline, les secrets de signature restent protégés, une lane 'beta' structure ces étapes.",
+      "concept_tested": "concepts_avances_cicd_mobile_synthese"
+    },
+    {
+      "id_temp": "cicd-mobile-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la mise en place d'un pipeline CI/CD mobile automatisé (avec des outils comme Fastlane) reste-t-elle précieuse, malgré l'existence d'un processus de revue par Apple ou Google qui, lui, ne peut pas être automatisé ni accéléré par l'équipe de développement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un pipeline CI/CD mobile automatisé élimine entièrement le délai du processus de revue d'Apple ou de Google, rendant chaque publication instantanément disponible.", "is_correct": false },
+        { "id": "b", "text": "Parce que même si le délai de revue par Apple ou Google échappe totalement au contrôle de l'équipe de développement, l'automatisation des étapes qui précèdent cette revue (tests, incrémentation du numéro de build, signature, construction, envoi) réduit considérablement les erreurs humaines répétitives (comme un numéro de build oublié ou un secret de signature mal géré, comme démontré dans ce module), et accélère la préparation de chaque nouvelle version, même si le délai final de mise à disposition dépend toujours en partie de ce processus de revue externe.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'un pipeline CI/CD mobile automatisé rend totalement inutile toute vérification manuelle ultérieure de l'application avant sa publication, quelle que soit la nature des changements apportés.", "is_correct": false },
+        { "id": "d", "text": "Parce que Fastlane, une fois configuré, se charge lui-même de convaincre Apple ou Google d'accélérer la revue de l'application, sans intervention humaine supplémentaire nécessaire.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Même si le délai de revue échappe totalement au contrôle de l'équipe de développement, l'automatisation des étapes qui précèdent cette revue réduit considérablement les erreurs humaines répétitives, et accélère la préparation de chaque nouvelle version, même si le délai final dépend toujours en partie de ce processus de revue externe.",
+      "wrong_answer_explanations": {
+        "a": "Un pipeline CI/CD automatisé n'a strictement aucun pouvoir sur le délai du processus de revue d'Apple ou de Google, qui reste externe et indépendant de la pipeline elle-même.",
+        "c": "Un pipeline automatisé ne rend jamais totalement inutile une vérification manuelle ultérieure ; des vérifications complémentaires (comme un test manuel sur appareil réel) restent souvent recommandées avant une publication importante.",
+        "d": "Fastlane est un outil d'automatisation technique côté développement ; il n'a aucune influence sur la décision ou la rapidité du processus de revue réalisé par Apple ou Google."
+      },
+      "memory_tip": "L'automatisation réduit les erreurs humaines et accélère la préparation de chaque version, même si le délai de revue reste hors du contrôle de l'équipe.",
+      "concept_tested": "importance_cicd_malgre_revue_externe"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Fastlane",
+      "short_definition": "Outil automatisant des tâches répétitives de construction et de publication d'une application mobile.",
+      "concrete_example": "Une lane Fastlane exécutant les tests, incrémentant le build, puis envoyant l'application vers TestFlight."
+    },
+    {
+      "term": "Lane",
+      "short_definition": "Séquence nommée d'étapes d'automatisation définie dans Fastlane, comme 'beta' ou 'release'.",
+      "concrete_example": "lane :beta do run_tests; increment_build_number; build_app; upload_to_testflight; end"
+    },
+    {
+      "term": "Signature numérique (code signing)",
+      "short_definition": "Processus garantissant l'authenticité d'une application, s'appuyant sur des certificats et profils de provisionnement (iOS) ou un keystore (Android).",
+      "concrete_example": "Un certificat de distribution iOS signant l'application avant son envoi vers l'App Store."
+    },
+    {
+      "term": "TestFlight / distribution bêta",
+      "short_definition": "Canal permettant de distribuer une version de test d'une application à un groupe restreint d'utilisateurs, avant sa publication complète.",
+      "concrete_example": "Une équipe interne teste une nouvelle fonctionnalité via TestFlight avant sa sortie publique sur l'App Store."
+    }
+  ]
+}

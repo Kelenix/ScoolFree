@@ -203,6 +203,80 @@ class ProgressService {
             : name.trim());
     return load(goalMinutes: goalMinutes);
   }
+
+  /// XP total actuellement stocké (sans recalcul de journée/semaine) — sert de
+  /// clé de fusion à la connexion (« le plus haut XP gagne »).
+  int get totalXp => _prefs.getInt(_kXp) ?? 0;
+
+  /// Exporte l'intégralité de la progression vers un snapshot (clés = colonnes
+  /// de `public.user_progress`), pour un miroir serveur sans perte.
+  Map<String, dynamic> exportSnapshot() => {
+        'total_xp': _prefs.getInt(_kXp) ?? 0,
+        'streak': _prefs.getInt(_kStreak) ?? 0,
+        'streak_freezes': _prefs.getInt(_kFreezes) ?? _initialFreezes,
+        'weekly_xp': _prefs.getInt(_kWeeklyXp) ?? 0,
+        'week_index': _prefs.getInt(_kWeekIdx),
+        'last_week_xp': _prefs.getInt(_kLastWeekXp) ?? 0,
+        'seconds_today': _prefs.getInt(_kSeconds) ?? 0,
+        'day_key': _prefs.getString(_kDay),
+        'quizzes_completed': _prefs.getInt(_kQuizzes) ?? 0,
+        'perfect_quizzes': _prefs.getInt(_kPerfect) ?? 0,
+        'total_correct': _prefs.getInt(_kCorrect) ?? 0,
+        'total_answered': _prefs.getInt(_kAnswered) ?? 0,
+        'total_seconds': _prefs.getInt(_kTotalSeconds) ?? 0,
+        'last_active_ms': _prefs.getInt(_kLastActive),
+        'first_launch_ms': _prefs.getInt(_kFirstLaunch),
+        'last_module_id': _prefs.getString(_kModuleId),
+        'last_module_title': _prefs.getString(_kModuleTitle),
+        'completed_module_ids': _loadCompleted().toList(),
+        'history': _loadHistory().map((h) => h.toJson()).toList(),
+      };
+
+  /// Réécrit la progression locale depuis un snapshot serveur (restauration à
+  /// la connexion / nouvel appareil). Ne touche pas au nom affiché (géré par le
+  /// compte). Les clés absentes du snapshot sont laissées inchangées.
+  Future<void> importSnapshot(Map<String, dynamic> s) async {
+    Future<void> setInt(String key, Object? v) async {
+      final n = (v as num?)?.toInt();
+      if (n == null) return;
+      await _prefs.setInt(key, n);
+    }
+
+    Future<void> setStr(String key, Object? v) async {
+      if (v is String && v.isNotEmpty) {
+        await _prefs.setString(key, v);
+      } else {
+        await _prefs.remove(key);
+      }
+    }
+
+    await setInt(_kXp, s['total_xp']);
+    await setInt(_kStreak, s['streak']);
+    await setInt(_kFreezes, s['streak_freezes']);
+    await setInt(_kWeeklyXp, s['weekly_xp']);
+    await setInt(_kWeekIdx, s['week_index']);
+    await setInt(_kLastWeekXp, s['last_week_xp']);
+    await setInt(_kSeconds, s['seconds_today']);
+    await setStr(_kDay, s['day_key']);
+    await setInt(_kQuizzes, s['quizzes_completed']);
+    await setInt(_kPerfect, s['perfect_quizzes']);
+    await setInt(_kCorrect, s['total_correct']);
+    await setInt(_kAnswered, s['total_answered']);
+    await setInt(_kTotalSeconds, s['total_seconds']);
+    await setInt(_kLastActive, s['last_active_ms']);
+    await setInt(_kFirstLaunch, s['first_launch_ms']);
+    await setStr(_kModuleId, s['last_module_id']);
+    await setStr(_kModuleTitle, s['last_module_title']);
+
+    final completed = (s['completed_module_ids'] as List?)
+            ?.map((e) => e.toString())
+            .toList() ??
+        const [];
+    await _prefs.setString(_kCompleted, jsonEncode(completed));
+
+    final history = (s['history'] as List?) ?? const [];
+    await _prefs.setString(_kHistory, jsonEncode(history));
+  }
 }
 
 final progressServiceProvider = Provider<ProgressService>((ref) {

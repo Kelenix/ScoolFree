@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "intermediaire",
+  "module": "Tests unitaires back-end — Introduction",
+  "lesson": {
+    "title": "Vérifier automatiquement que le code fait ce qu'il doit faire",
+    "duration_estimate_minutes": 7,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un test unitaire vérifie automatiquement qu'une petite unité de code (souvent une seule fonction) produit le résultat attendu pour des entrées données, sans avoir à tester manuellement chaque scénario à chaque modification du code."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une assertion est une vérification précise au sein d'un test, comme expect(resultat).toBe(valeurAttendue), qui fait échouer le test si la valeur réelle ne correspond pas à la valeur attendue."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un mock remplace une dépendance réelle (comme un appel à une base de données ou à une API externe) par une version simulée et contrôlée, permettant de tester une fonction de façon isolée, sans dépendre du comportement réel de ses dépendances externes."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Un test unitaire fonctionne comme un contrôle qualité automatisé sur une chaîne de production : chaque pièce (fonction) est vérifiée individuellement avant assemblage, permettant de détecter un défaut précis immédiatement, plutôt que de découvrir un problème seulement une fois le produit final assemblé."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "tests-unitaires-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Qu'est-ce qu'un test unitaire ?",
+      "code_snippet": "function addition(a, b) {\n  return a + b;\n}\n\ntest(\"addition de deux nombres\", () => {\n  expect(addition(2, 3)).toBe(5);\n});",
+      "choices": [
+        { "id": "a", "text": "Un test automatisé vérifiant qu'une petite unité de code (souvent une seule fonction) produit le résultat attendu pour des entrées données.", "is_correct": true },
+        { "id": "b", "text": "Un test manuel effectué une seule fois par un humain avant chaque mise en production d'une application.", "is_correct": false },
+        { "id": "c", "text": "Un outil mesurant exclusivement la vitesse d'exécution d'une application, sans vérifier son exactitude.", "is_correct": false },
+        { "id": "d", "text": "Un mécanisme remplaçant complètement le besoin d'écrire une documentation pour le code.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un test unitaire cible une petite unité isolée de code, généralement une seule fonction, et vérifie automatiquement (sans intervention humaine à chaque exécution) qu'elle produit le résultat attendu pour des entrées précises. Ici, le test vérifie qu'addition(2, 3) renvoie bien 5, et peut être réexécuté automatiquement à chaque modification du code pour s'assurer que ce comportement reste correct, un gain de fiabilité et de rapidité considérable par rapport à une vérification manuelle répétée.",
+      "wrong_answer_explanations": {
+        "b": "Un test unitaire est justement conçu pour être automatisé et réexécuté à volonté (souvent des centaines de fois par jour dans un projet actif), pas un contrôle manuel ponctuel effectué une seule fois par un humain.",
+        "c": "Un test unitaire vérifie l'exactitude fonctionnelle du code (le bon résultat pour une entrée donnée), pas sa vitesse d'exécution, qui relèverait plutôt de tests de performance distincts.",
+        "d": "Un test unitaire complète la documentation (en illustrant concrètement un comportement attendu), mais ne la remplace jamais complètement ; les deux répondent à des besoins différents."
+      },
+      "memory_tip": "Un test unitaire vérifie automatiquement qu'une fonction isolée produit le résultat attendu, réexécutable à volonté.",
+      "concept_tested": "definition_test_unitaire"
+    },
+    {
+      "id_temp": "tests-unitaires-002",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : une assertion, comme expect(resultat).toBe(valeurAttendue), fait échouer le test si la valeur réelle obtenue ne correspond pas à la valeur attendue précisée.",
+      "code_snippet": "expect(addition(2, 2)).toBe(4);",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Une assertion compare une valeur réelle (obtenue en exécutant le code testé) à une valeur attendue précisée par le développeur. Si ces deux valeurs correspondent, l'assertion réussit et le test continue normalement. Si elles diffèrent, l'assertion échoue, ce qui fait échouer le test dans son ensemble, signalant clairement que le code testé ne se comporte pas comme prévu pour ce scénario précis.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le mécanisme fondamental d'une assertion, précisément conçue pour comparer une valeur réelle à une valeur attendue et signaler un échec en cas de différence."
+      },
+      "memory_tip": "Une assertion compare une valeur réelle à une valeur attendue, faisant échouer le test en cas de différence.",
+      "concept_tested": "role_assertion"
+    },
+    {
+      "id_temp": "tests-unitaires-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la fonction utilisée dans de nombreux frameworks de test JavaScript (comme Jest) pour regrouper plusieurs tests liés à une même fonctionnalité.",
+      "code_snippet": "___(\"fonctions de calcul\", () => {\n  test(\"addition\", () => { /* ... */ });\n  test(\"soustraction\", () => { /* ... */ });\n});",
+      "choices": [
+        { "id": "a", "text": "group", "is_correct": false },
+        { "id": "b", "text": "describe", "is_correct": true },
+        { "id": "c", "text": "expect", "is_correct": false },
+        { "id": "d", "text": "assert", "is_correct": false }
+      ],
+      "correct_answer_explanation": "describe() regroupe logiquement plusieurs tests liés (comme ceux concernant les fonctions de calcul), améliorant la lisibilité et l'organisation d'une suite de tests, notamment dans les rapports d'exécution où les tests apparaissent regroupés sous ce même intitulé descriptif plutôt que listés de façon totalement plate et indifférenciée.",
+      "wrong_answer_explanations": {
+        "a": "'group' n'est pas la fonction standard utilisée par les frameworks de test JavaScript courants comme Jest pour ce regroupement ; le terme conventionnel est describe.",
+        "c": "expect() est utilisée pour formuler une assertion précise à l'intérieur d'un test, pas pour regrouper plusieurs tests entre eux.",
+        "d": "'assert' est un terme plus générique lié à la vérification d'une condition, utilisé différemment selon les bibliothèques ; ce n'est pas la fonction de regroupement standard de Jest."
+      },
+      "memory_tip": "describe() regroupe logiquement plusieurs tests liés, améliorant la lisibilité et l'organisation de la suite de tests.",
+      "concept_tested": "fonction_describe_regroupement"
+    },
+    {
+      "id_temp": "tests-unitaires-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec cette fonction et ce test, que se passe-t-il lors de l'exécution de la suite de tests ?",
+      "code_snippet": "function diviser(a, b) {\n  return a / b;\n}\n\ntest(\"division de 10 par 2\", () => {\n  expect(diviser(10, 2)).toBe(4);\n});",
+      "choices": [
+        { "id": "a", "text": "Le test réussit, car diviser(10, 2) renvoie bien une valeur numérique valide.", "is_correct": false },
+        { "id": "b", "text": "Le test génère une erreur de syntaxe, empêchant toute exécution de la suite de tests.", "is_correct": false },
+        { "id": "c", "text": "Le test échoue, car diviser(10, 2) renvoie réellement 5, alors que l'assertion attend la valeur 4, une valeur incorrecte fournie par erreur dans ce test.", "is_correct": true },
+        { "id": "d", "text": "Le test est ignoré silencieusement, sans jamais s'exécuter ni réussir ni échouer.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "diviser(10, 2) calcule effectivement 10 / 2, soit 5, pas 4. L'assertion expect(diviser(10, 2)).toBe(4) compare donc la valeur réelle (5) à la valeur attendue précisée (4), qui ne correspondent pas. Cette différence fait échouer le test, avec un message d'erreur clair indiquant généralement la valeur attendue et la valeur réellement obtenue, aidant à repérer que c'est ici la valeur attendue dans le test qui est erronée, pas la fonction diviser elle-même.",
+      "wrong_answer_explanations": {
+        "a": "diviser(10, 2) renvoie bien une valeur numérique valide (5), mais celle-ci ne correspond pas à la valeur attendue précisée dans l'assertion (4), ce qui fait échouer le test, pas réussir.",
+        "b": "Ce code est syntaxiquement valide ; l'échec du test est un échec logique d'assertion, pas une erreur de syntaxe empêchant l'exécution.",
+        "d": "Ce test s'exécute normalement et produit un résultat concret (un échec), il n'est jamais ignoré silencieusement."
+      },
+      "memory_tip": "Un test échoue lorsque la valeur réelle obtenue diffère de la valeur attendue précisée dans l'assertion, quelle que soit la cause de cette différence.",
+      "concept_tested": "echec_assertion_valeur_incorrecte"
+    },
+    {
+      "id_temp": "tests-unitaires-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque terme lié aux tests unitaires à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "test() / it()", "right": "Définit un cas de test individuel, avec une description et une vérification" },
+        { "left": "describe()", "right": "Regroupe logiquement plusieurs tests liés à une même fonctionnalité" },
+        { "left": "expect().toBe()", "right": "Formule une assertion comparant une valeur réelle à une valeur attendue" },
+        { "left": "Mock", "right": "Version simulée et contrôlée d'une dépendance réelle, pour isoler un test" }
+      ],
+      "correct_answer_explanation": "Ces quatre éléments forment le vocabulaire de base des tests unitaires en JavaScript. test() (ou it(), selon le framework) définit un cas de test précis. describe() regroupe logiquement des tests liés. expect().toBe() (ou d'autres méthodes d'assertion similaires) vérifie qu'une valeur correspond bien à ce qui est attendu. Et un mock remplace une dépendance réelle par une version contrôlée, permettant de tester une fonction isolément, sans dépendre du comportement réel de ses dépendances externes.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "test/it définit un cas, describe regroupe, expect vérifie, un mock isole des dépendances réelles.",
+      "concept_tested": "vocabulaire_base_tests_unitaires"
+    },
+    {
+      "id_temp": "tests-unitaires-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi utilise-t-on un mock pour remplacer un appel réel à une base de données lors du test unitaire d'une fonction qui en dépend ?",
+      "code_snippet": "jest.mock(\"./baseDeDonnees\");\nbaseDeDonnees.trouverUtilisateur.mockResolvedValue({ id: 1, nom: \"Alex\" });",
+      "choices": [
+        { "id": "a", "text": "Un mock rend le test plus rapide et indépendant d'une base de données réelle (potentiellement indisponible, lente, ou contenant des données changeantes), tout en permettant de contrôler précisément la valeur renvoyée pour tester différents scénarios de façon fiable et reproductible.", "is_correct": true },
+        { "id": "b", "text": "Un mock est requis uniquement pour tester des fonctions qui n'interagissent avec aucune base de données.", "is_correct": false },
+        { "id": "c", "text": "Un mock modifie réellement et de façon permanente les données de la base de données de production.", "is_correct": false },
+        { "id": "d", "text": "Un mock élimine complètement le besoin d'écrire des assertions dans le test concerné.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Tester une fonction dépendant d'une base de données réelle poserait plusieurs problèmes : lenteur (une vraie requête réseau ou disque), dépendance à un état externe changeant (les données pourraient différer d'une exécution à l'autre), et fragilité (le test échouerait si la base de données était temporairement indisponible, sans que ce soit un problème du code testé lui-même). Un mock remplace cet appel réel par une version simulée et entièrement contrôlée par le développeur, rendant le test rapide, reproductible, et focalisé uniquement sur la logique de la fonction testée, indépendamment du comportement réel de ses dépendances externes.",
+      "wrong_answer_explanations": {
+        "b": "Un mock est justement particulièrement utile pour tester des fonctions qui dépendent d'éléments externes comme une base de données ou une API ; ce n'est pas réservé aux fonctions sans aucune dépendance.",
+        "c": "Un mock est une simulation entièrement contenue dans l'environnement de test ; il n'a absolument aucun effet sur une vraie base de données de production, contrairement à un appel réel.",
+        "d": "Un mock remplace une dépendance externe, mais le test continue de nécessiter des assertions pour vérifier que la fonction testée se comporte correctement avec cette dépendance simulée."
+      },
+      "memory_tip": "Un mock rend un test rapide, reproductible et indépendant d'une dépendance externe réelle, tout en contrôlant précisément son comportement simulé.",
+      "concept_tested": "raison_utilisation_mock"
+    },
+    {
+      "id_temp": "tests-unitaires-007",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Ce test censé vérifier une fonction asynchrone passe systématiquement, même lorsque la fonction testée échoue réellement. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: test(\"recupererUtilisateur renvoie le bon nom\", () => {\n2:   const resultat = recupererUtilisateur(1);\n3:   expect(resultat).resolves.toHaveProperty(\"nom\", \"Alex\");\n4: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 2", "is_correct": false },
+        { "id": "b", "text": "Ligne 4", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : la fonction de test n'est pas déclarée avec async, et l'assertion asynchrone (resolves) à la ligne 3 n'est jamais attendue avec await ni retournée, donc le test se termine avant que cette assertion n'ait eu la chance de réellement s'exécuter et de potentiellement échouer.", "is_correct": true },
+        { "id": "d", "text": "Ligne 3", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Lorsqu'une assertion utilise .resolves (pour vérifier le résultat d'une Promise), le test doit soit être déclaré async avec un await devant cette assertion, soit retourner explicitement la Promise résultante, pour que le framework de test attende réellement sa résolution avant de considérer le test comme terminé. Ici, la fonction de test n'est ni async, ni ne retourne l'assertion ; le test se termine donc immédiatement, avant même que la vérification asynchrone n'ait eu l'occasion de s'exécuter et de potentiellement échouer, ce qui explique pourquoi il semble toujours réussir, même en cas d'échec réel.",
+      "wrong_answer_explanations": {
+        "a": "L'appel à recupererUtilisateur(1) est syntaxiquement correct ; le problème est la façon dont le résultat de cet appel est ensuite vérifié dans le test.",
+        "b": "La fermeture de la fonction de test est syntaxiquement correcte ; le problème concerne l'absence d'attente de l'assertion asynchrone avant cette fermeture.",
+        "d": "La syntaxe de l'assertion resolves.toHaveProperty() est correcte en elle-même ; le problème est qu'elle n'est jamais correctement attendue par le test englobant."
+      },
+      "memory_tip": "Une assertion sur une Promise (comme .resolves) doit toujours être attendue (await) ou retournée, sinon le test se termine avant qu'elle ne s'exécute réellement.",
+      "concept_tested": "erreur_assertion_asynchrone_non_attendue"
+    },
+    {
+      "id_temp": "tests-unitaires-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes d'écriture d'un test unitaire simple pour une fonction pure.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Identifier la fonction à tester et un scénario précis (entrées et résultat attendu)." },
+        { "id": "b", "text": "Écrire un bloc test() avec une description claire de ce scénario." },
+        { "id": "c", "text": "Appeler la fonction testée avec les entrées choisies, en stockant son résultat réel." },
+        { "id": "d", "text": "Formuler une assertion comparant ce résultat réel à la valeur attendue." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Écrire un test unitaire simple suit cette progression logique : identifier d'abord précisément quel scénario tester (quelles entrées, quel résultat attendu), écrire ensuite un bloc test() avec une description claire de ce scénario, appeler la fonction testée avec les entrées choisies pour obtenir un résultat réel, puis formuler une assertion vérifiant que ce résultat réel correspond bien à la valeur attendue définie au départ.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Identifier le scénario, écrire le test avec une description claire, appeler la fonction, puis vérifier le résultat avec une assertion.",
+      "concept_tested": "etapes_ecriture_test_unitaire_simple"
+    },
+    {
+      "id_temp": "tests-unitaires-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : une fonction pure (dont le résultat ne dépend que de ses arguments, sans effet de bord ni dépendance externe) est généralement plus simple à tester unitairement qu'une fonction dépendant de multiples éléments externes.",
+      "code_snippet": "function calculerTVA(prix, taux) {\n  return prix * taux;\n}",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Une fonction pure, comme calculerTVA(prix, taux), produit toujours le même résultat pour les mêmes arguments, sans dépendre d'un état externe (comme une base de données, l'heure actuelle, ou une variable globale modifiable). La tester revient simplement à vérifier que pour des entrées données, le résultat attendu est bien obtenu, sans avoir besoin de mocks ni de configuration complexe pour simuler un environnement ou des dépendances externes, contrairement à une fonction impure dont le comportement pourrait varier selon un contexte externe changeant.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait un avantage bien réel et documenté des fonctions pures, précisément plus simples à tester du fait de l'absence de dépendances externes ou d'effets de bord à simuler ou contrôler."
+      },
+      "memory_tip": "Une fonction pure est plus simple à tester, car son résultat ne dépend que de ses arguments, sans état externe à simuler.",
+      "concept_tested": "avantage_test_fonction_pure"
+    },
+    {
+      "id_temp": "tests-unitaires-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le terme désignant une version simulée et contrôlée d'une dépendance réelle, utilisée pour isoler un test.",
+      "code_snippet": "Un ___ remplace un appel réel à une API externe par une valeur simulée et contrôlée par le développeur.",
+      "choices": [
+        { "id": "a", "text": "schéma", "is_correct": false },
+        { "id": "b", "text": "mock", "is_correct": true },
+        { "id": "c", "text": "cookie", "is_correct": false },
+        { "id": "d", "text": "middleware", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un mock remplace une dépendance réelle (comme un appel à une API externe, une base de données, ou même l'heure système) par une version simulée dont le développeur contrôle entièrement le comportement, permettant de tester une fonction isolément, avec des scénarios précis et reproductibles, sans dépendre du comportement réel (et parfois imprévisible) de cette dépendance externe.",
+      "wrong_answer_explanations": {
+        "a": "Un schéma décrit la structure d'une base de données, sans rapport avec la simulation d'une dépendance dans un contexte de test.",
+        "c": "Un cookie est une donnée stockée côté navigateur, sans rapport avec la simulation d'une dépendance dans un contexte de test.",
+        "d": "Un middleware est une fonction de traitement intermédiaire dans une application Express, un concept distinct de la simulation d'une dépendance pour isoler un test."
+      },
+      "memory_tip": "Un mock simule une dépendance réelle de façon contrôlée, permettant d'isoler un test de son comportement réel imprévisible.",
+      "concept_tested": "definition_mock"
+    },
+    {
+      "id_temp": "tests-unitaires-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi teste-t-on généralement à la fois le cas de succès et un ou plusieurs cas d'échec pour une même fonction, plutôt que de se limiter uniquement au scénario où tout se passe bien ?",
+      "code_snippet": "test(\"division valide\", () => {\n  expect(diviser(10, 2)).toBe(5);\n});\n\ntest(\"division par zéro lève une erreur\", () => {\n  expect(() => diviser(10, 0)).toThrow();\n});",
+      "choices": [
+        { "id": "a", "text": "Tester uniquement le cas nominal est techniquement interdit par les frameworks de test comme Jest.", "is_correct": false },
+        { "id": "b", "text": "Les cas d'échec s'exécutent toujours plus rapidement que les cas de succès, justifiant leur priorité dans la suite de tests.", "is_correct": false },
+        { "id": "c", "text": "Un seul test de succès suffit toujours largement, tester les cas d'échec relève d'une pratique obsolète abandonnée par la plupart des équipes modernes.", "is_correct": false },
+        { "id": "d", "text": "Tester également les cas d'échec ou les cas limites garantit que la fonction se comporte correctement (par exemple, en levant une erreur appropriée) même dans des situations inattendues ou invalides, pas seulement dans le scénario idéal le plus simple.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Se limiter au scénario où tout se passe bien laisse dans l'ombre le comportement réel de la fonction face à des situations problématiques (une division par zéro, une entrée invalide, une ressource introuvable). Tester explicitement ces cas d'échec garantit que la fonction réagit de façon appropriée et prévisible (en levant une erreur claire, par exemple), plutôt que de produire un résultat incorrect ou un plantage inattendu, ce qui serait bien plus difficile à détecter sans un test dédié à ce scénario précis.",
+      "wrong_answer_explanations": {
+        "a": "Rien n'empêche techniquement de n'écrire qu'un seul test de succès ; c'est une pratique risquée et déconseillée, pas une interdiction technique des frameworks de test.",
+        "b": "La vitesse d'exécution d'un test ne dépend pas de la nature du scénario testé (succès ou échec), mais de la complexité réelle du code exécuté par ce test.",
+        "c": "Tester les cas d'échec et les cas limites reste une pratique recommandée et largement adoptée, pas une pratique obsolète ; c'est même souvent considéré comme aussi important que de tester le cas nominal."
+      },
+      "memory_tip": "Tester les cas d'échec garantit un comportement prévisible face à des situations problématiques, pas seulement dans le scénario idéal.",
+      "concept_tested": "importance_tester_cas_echec"
+    },
+    {
+      "id_temp": "tests-unitaires-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec cette fonction et ce test vérifiant qu'une erreur est bien levée, que se passe-t-il lors de l'exécution ?",
+      "code_snippet": "function diviser(a, b) {\n  if (b === 0) {\n    throw new Error(\"Division par zéro impossible\");\n  }\n  return a / b;\n}\n\ntest(\"division par zéro lève une erreur\", () => {\n  expect(() => diviser(10, 0)).toThrow(\"Division par zéro impossible\");\n});",
+      "choices": [
+        { "id": "a", "text": "Le test échoue, car diviser(10, 0) ne peut techniquement jamais lever d'erreur en JavaScript.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de syntaxe empêche l'exécution de ce test, car toThrow() n'est pas une méthode reconnue.", "is_correct": false },
+        { "id": "c", "text": "Le test échoue silencieusement, sans aucun message d'erreur explicite en cas de problème.", "is_correct": false },
+        { "id": "d", "text": "Le test réussit, car appeler diviser(10, 0) lève effectivement une erreur avec le message exact attendu, correctement vérifié par toThrow().", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La fonction diviser lève explicitement une erreur avec le message 'Division par zéro impossible' lorsque b vaut 0. L'assertion expect(() => diviser(10, 0)).toThrow(\"Division par zéro impossible\") vérifie précisément que l'appel à cette fonction (enveloppée dans une fonction anonyme pour permettre d'intercepter l'erreur levée) produit bien une erreur avec ce message exact. Puisque c'est effectivement le cas ici, le test réussit.",
+      "wrong_answer_explanations": {
+        "a": "JavaScript permet parfaitement de lever une erreur explicitement avec throw, comme le fait cette fonction lorsque b vaut 0 ; ce n'est pas techniquement impossible.",
+        "b": "toThrow() est une méthode d'assertion standard et reconnue par Jest, spécifiquement conçue pour vérifier qu'une fonction lève bien une erreur lors de son exécution.",
+        "c": "Un test Jest qui échoue affiche généralement un message d'erreur détaillé, précisant la différence entre le comportement attendu et le comportement réel observé ; il n'échoue jamais silencieusement sans aucune information."
+      },
+      "memory_tip": "expect(() => fonction()).toThrow(message) vérifie qu'un appel de fonction lève bien une erreur avec le message attendu.",
+      "concept_tested": "assertion_tothrow_erreur_attendue"
+    },
+    {
+      "id_temp": "tests-unitaires-013",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Ce test censé vérifier qu'une fonction lève une erreur échoue toujours, même quand la fonction se comporte correctement. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: function diviser(a, b) {\n2:   if (b === 0) throw new Error(\"Division par zéro\");\n3:   return a / b;\n4: }\n5:\n6: test(\"lève une erreur pour une division par zéro\", () => {\n7:   expect(diviser(10, 0)).toThrow();\n8: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 7 : diviser(10, 0) est appelée directement dans expect(), déclenchant immédiatement l'erreur avant même que toThrow() ne puisse l'intercepter ; il faudrait plutôt écrire expect(() => diviser(10, 0)).toThrow(), en enveloppant l'appel dans une fonction anonyme.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 6", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Pour que toThrow() puisse vérifier qu'une erreur est levée, l'appel de la fonction testée doit être enveloppé dans une fonction anonyme, comme () => diviser(10, 0), plutôt que d'être exécuté directement dans expect(). Si l'appel est fait directement (comme ici, à la ligne 7), l'erreur est levée immédiatement pendant l'évaluation de l'argument passé à expect(), avant même que Jest n'ait la possibilité de l'intercepter avec toThrow(), provoquant l'échec du test entier (l'erreur remontant directement, non interceptée par le mécanisme prévu à cet effet).",
+      "wrong_answer_explanations": {
+        "b": "La condition levant l'erreur en cas de division par zéro est syntaxiquement et logiquement correcte dans la fonction diviser elle-même.",
+        "c": "Le calcul de la division normale est syntaxiquement correct pour le cas où b n'est pas égal à zéro.",
+        "d": "La déclaration du test avec une description claire est syntaxiquement correcte ; le problème se situe dans la façon dont l'assertion est formulée à la ligne suivante."
+      },
+      "memory_tip": "Pour vérifier qu'une fonction lève une erreur avec toThrow(), il faut toujours l'envelopper dans une fonction anonyme, jamais l'appeler directement dans expect().",
+      "concept_tested": "erreur_appel_direct_sans_fonction_anonyme_tothrow"
+    },
+    {
+      "id_temp": "tests-unitaires-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque erreur courante lors de l'écriture de tests unitaires à sa conséquence.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Appeler directement une fonction risquée dans expect() plutôt que de l'envelopper", "right": "toThrow() ne peut jamais intercepter l'erreur, qui remonte directement" },
+        { "left": "Ne pas attendre (await) une assertion sur une Promise", "right": "Le test se termine avant que l'assertion asynchrone n'ait pu s'exécuter" },
+        { "left": "Ne tester que le scénario de succès, jamais les cas d'échec", "right": "Un comportement incorrect face à une entrée invalide pourrait passer inaperçu" },
+        { "left": "Dépendre d'un appel réel à une base de données dans un test", "right": "Test lent, fragile, et dépendant d'un état externe changeant" }
+      ],
+      "correct_answer_explanation": "Ces quatre erreurs courantes illustrent des pièges fréquents lors de l'écriture de tests unitaires en JavaScript. Elles partagent toutes une même conséquence sous-jacente : un test qui semble fonctionner correctement, mais qui en réalité ne vérifie pas ce qu'il est censé vérifier, ou qui devient fragile et peu fiable à cause d'une dépendance externe mal maîtrisée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ces erreurs courantes produisent des tests qui semblent fonctionner, mais qui ne vérifient pas réellement ce qu'ils sont censés vérifier.",
+      "concept_tested": "synthese_erreurs_courantes_tests_unitaires"
+    },
+    {
+      "id_temp": "tests-unitaires-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une suite de tests unitaires complète permet-elle de modifier du code existant avec davantage de confiance, sans craindre de casser silencieusement une fonctionnalité déjà en place ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les tests unitaires garantissent à 100% l'absence de tout bug possible dans l'application, sans aucune exception.", "is_correct": false },
+        { "id": "b", "text": "En réexécutant l'ensemble de la suite de tests après une modification, un comportement existant cassé par inadvertance déclenche généralement l'échec d'un ou plusieurs tests, signalant immédiatement le problème avant qu'il n'atteigne la production.", "is_correct": true },
+        { "id": "c", "text": "Les tests unitaires remplacent complètement le besoin de relire ou de faire réviser le code modifié par un collègue.", "is_correct": false },
+        { "id": "d", "text": "Une suite de tests unitaires ralentit systématiquement le développement, sans aucun bénéfice concret en contrepartie.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une suite de tests unitaires complète agit comme un filet de sécurité : après avoir modifié du code existant (pour corriger un bug, ajouter une fonctionnalité, ou refactoriser), réexécuter l'ensemble des tests permet de vérifier rapidement que les comportements précédemment validés fonctionnent toujours comme attendu. Si une modification casse involontairement un comportement existant, le test correspondant échoue immédiatement, signalant le problème avant qu'il ne soit découvert bien plus tard, potentiellement après un déploiement en production, où sa correction serait beaucoup plus coûteuse et risquée.",
+      "wrong_answer_explanations": {
+        "a": "Aucune suite de tests, aussi complète soit-elle, ne peut garantir l'absence totale de bugs ; elle réduit significativement le risque de régressions détectées, mais ne constitue jamais une preuve absolue et exhaustive de correction du code.",
+        "c": "Les tests unitaires et la revue de code par un collègue sont deux pratiques complémentaires mais distinctes ; les tests ne remplacent jamais l'intérêt d'un regard humain supplémentaire sur la qualité et la conception du code.",
+        "d": "Si l'écriture de tests demande un investissement initial de temps, elle accélère généralement le développement à moyen et long terme, en détectant rapidement les régressions plutôt que de les laisser s'accumuler silencieusement."
+      },
+      "memory_tip": "Une suite de tests réexécutée après une modification détecte rapidement une régression, avant qu'elle n'atteigne la production.",
+      "concept_tested": "avantage_tests_confiance_modification_code"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Test unitaire",
+      "short_definition": "Test automatisé vérifiant qu'une petite unité de code produit le résultat attendu.",
+      "concrete_example": "test(\"addition\", () => { expect(addition(2, 3)).toBe(5); });"
+    },
+    {
+      "term": "Assertion",
+      "short_definition": "Vérification comparant une valeur réelle à une valeur attendue au sein d'un test.",
+      "concrete_example": "expect(resultat).toBe(valeurAttendue); est une assertion classique."
+    },
+    {
+      "term": "Mock",
+      "short_definition": "Version simulée et contrôlée d'une dépendance réelle, utilisée pour isoler un test.",
+      "concrete_example": "jest.mock(\"./baseDeDonnees\"); remplace les appels réels par une simulation."
+    },
+    {
+      "term": "describe()",
+      "short_definition": "Fonction regroupant logiquement plusieurs tests liés à une même fonctionnalité.",
+      "concrete_example": "describe(\"fonctions de calcul\", () => { test(...); test(...); });"
+    },
+    {
+      "term": "Fonction pure",
+      "short_definition": "Fonction dont le résultat ne dépend que de ses arguments, sans effet de bord.",
+      "concrete_example": "function calculerTVA(prix, taux) { return prix * taux; } est une fonction pure."
+    }
+  ]
+}

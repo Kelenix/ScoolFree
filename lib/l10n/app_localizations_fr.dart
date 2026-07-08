@@ -813,6 +813,70 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsEditName => 'Modifier le nom';
 
   @override
+  String get commonOpen => 'Ouvrir';
+
+  @override
+  String get settingsSectionPublicProfile => 'Profil public';
+
+  @override
+  String get settingsPublicProfileToggle => 'Rendre mon profil public';
+
+  @override
+  String get settingsPublicProfileHint =>
+      'Partageable via un code. Tu choisis ce qui est visible.';
+
+  @override
+  String get settingsPublicShowParcours => 'Afficher mes parcours';
+
+  @override
+  String get settingsPublicShowBadges => 'Afficher mes badges';
+
+  @override
+  String get settingsPublicShowRank => 'Afficher mon rang';
+
+  @override
+  String get settingsPublicShowStats => 'Afficher mes statistiques';
+
+  @override
+  String get settingsPublicCode => 'Mon code profil';
+
+  @override
+  String get settingsPublicView => 'Voir mon profil public';
+
+  @override
+  String get settingsPublicOpen => 'Ouvrir un profil';
+
+  @override
+  String get settingsPublicOpenHint => 'Saisis un code profil';
+
+  @override
+  String get publicProfileTitle => 'Profil public';
+
+  @override
+  String get publicProfileNotAvailable =>
+      'Ce profil n\'est pas public ou n\'existe pas.';
+
+  @override
+  String get publicProfileParcoursTitle => 'Parcours';
+
+  @override
+  String publicProfileModulesCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modules terminés',
+      one: '1 module terminé',
+      zero: 'Aucun module terminé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String publicProfileShareMessage(String code) {
+    return 'Découvre mon profil ScoolFree ! Ouvre l\'app, Paramètres → Ouvrir un profil, et saisis mon code : $code';
+  }
+
+  @override
   String get legalPrivacyBody =>
       'Contenu de la politique de confidentialité à finaliser avant publication (traitement des données, base légale RGPD, droits d\'accès/rectification/suppression, contact du responsable de traitement).';
 

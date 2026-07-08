@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "debutant",
+  "module": "Introduction au développement mobile",
+  "lesson": {
+    "title": "Comprendre les approches et contraintes propres au mobile",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une application native est développée avec le langage et les outils spécifiques à une seule plateforme (Swift/Kotlin). Une application cross-platform (comme avec React Native) utilise un code source unique produisant de véritables composants natifs sur plusieurs plateformes. Une application hybride affiche son interface au sein d'une simple vue web (WebView)."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Les systèmes d'exploitation mobiles limitent volontairement et strictement ce qu'une application peut faire en arrière-plan, pour préserver la batterie. Toute capacité sensible (caméra, position, contacts) nécessite une permission explicite accordée par l'utilisateur, contrairement à un accès automatique et illimité."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "La fragmentation des appareils Android (grande diversité de tailles d'écran, de versions de système, de performances) impose de tester au-delà d'un unique simulateur haut de gamme avec une connexion idéale, pour éviter des problèmes qui n'apparaîtraient qu'une fois l'application réellement publiée."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Une zone tactile trop petite (bien en dessous des 44x44 points recommandés) rend un bouton difficile à toucher précisément avec un doigt. Avant sa publication, une application doit généralement passer par une revue effectuée par la plateforme (App Store, Google Play), vérifiant sa conformité à certaines règles."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Une application native ressemble à un costume sur mesure pour une seule personne ; une application cross-platform ressemble plutôt à un patron de couture unique adapté ensuite à plusieurs morphologies différentes, avec quelques ajustements spécifiques à chacune."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "intro-mobile-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la différence principale entre une application mobile native et une application mobile cross-platform (multiplateforme) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une application native est développée avec le langage et les outils spécifiques à une seule plateforme (Swift/Kotlin), tandis qu'une application cross-platform utilise un unique code source (comme avec React Native ou Flutter) pouvant s'exécuter sur plusieurs plateformes (iOS et Android), avec quelques adaptations spécifiques si nécessaire.", "is_correct": true },
+        { "id": "b", "text": "Une application native ne peut techniquement fonctionner que sur des tablettes, jamais sur des smartphones.", "is_correct": false },
+        { "id": "c", "text": "Une application cross-platform ne peut techniquement jamais accéder aux fonctionnalités natives d'un appareil, comme la caméra ou la géolocalisation.", "is_correct": false },
+        { "id": "d", "text": "Il n'existe aucune différence réelle entre ces deux approches, ces deux termes désignant exactement la même chose.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une application native est développée spécifiquement pour une seule plateforme, avec son langage et ses outils propres (Swift/Objective-C pour iOS, Kotlin/Java pour Android). Une application cross-platform utilise un code source unique, généralement partagé entre plusieurs plateformes, comme React Native permettant de cibler à la fois iOS et Android à partir d'une base de code commune, avec parfois quelques adaptations spécifiques nécessaires.",
+      "wrong_answer_explanations": {
+        "b": "Une application native fonctionne parfaitement sur des smartphones comme sur des tablettes ; ce n'est pas une limitation propre à ce type d'application.",
+        "c": "Une application cross-platform comme React Native peut parfaitement accéder aux fonctionnalités natives d'un appareil (caméra, géolocalisation...), généralement via des bibliothèques ou modules dédiés à cet effet.",
+        "d": "Ces deux approches diffèrent réellement par leur méthode de développement (code partagé ou non entre plateformes) et leurs compromis respectifs ; ce n'est pas un simple synonyme."
+      },
+      "memory_tip": "Native = un langage par plateforme ; cross-platform = un code source partagé produisant des composants natifs sur plusieurs plateformes.",
+      "concept_tested": "difference_native_cross_platform"
+    },
+    {
+      "id_temp": "intro-mobile-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : React Native permet d'écrire une application principalement en JavaScript (et JSX), tout en produisant des composants d'interface réellement natifs sur iOS et Android, plutôt que d'afficher l'application dans une simple vue web intégrée (WebView).",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : React Native traduit les composants décrits en JavaScript/JSX en véritables composants d'interface natifs sur chaque plateforme, contrairement à une application hybride qui afficherait plutôt son contenu au sein d'une simple vue web intégrée (WebView), ce qui distingue ces deux approches en termes de performance et d'apparence native.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément ce qui distingue React Native d'une approche hybride basée sur une WebView, un point souvent mis en avant pour justifier son adoption."
+      },
+      "memory_tip": "React Native produit de vrais composants natifs, contrairement à une application hybride affichée dans une simple WebView.",
+      "concept_tested": "react_native_composants_natifs"
+    },
+    {
+      "id_temp": "intro-mobile-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette définition d'un type d'application mobile.",
+      "code_snippet": "Une application ___ (comme celles construites avec Apache Cordova) affiche son interface au sein d'une vue web (WebView) intégrée dans une coquille native, exécutant en réalité du HTML, CSS et JavaScript comme un site web, contrairement à une application cross-platform comme React Native qui produit de véritables composants natifs.",
+      "choices": [
+        { "id": "a", "text": "native", "is_correct": false },
+        { "id": "b", "text": "hybride", "is_correct": true },
+        { "id": "c", "text": "serveur", "is_correct": false },
+        { "id": "d", "text": "statique", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une application hybride affiche son interface au sein d'une WebView intégrée dans une coquille native, exécutant en réalité du HTML, CSS et JavaScript comme le ferait un site web, contrairement à une application native ou cross-platform qui produit de véritables composants d'interface natifs.",
+      "wrong_answer_explanations": {
+        "a": "Une application native est développée spécifiquement avec le langage propre à une seule plateforme ; ce n'est pas celle décrite ici, qui repose au contraire sur une vue web intégrée.",
+        "c": "'Serveur' ne désigne pas un type d'application mobile ; ce terme concerne plutôt une machine ou un logiciel traitant des requêtes, sans rapport direct avec cette classification.",
+        "d": "'Statique' ne désigne pas non plus un type d'application mobile reconnu ; ce terme s'applique plutôt à des sites web sans contenu dynamique généré côté serveur."
+      },
+      "memory_tip": "Une application hybride affiche son contenu dans une WebView intégrée, contrairement aux vrais composants natifs d'une app cross-platform.",
+      "concept_tested": "definition_application_hybride"
+    },
+    {
+      "id_temp": "intro-mobile-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que risque-t-il de se passer visuellement si aucune adaptation n'est prévue pour cette largeur d'écran très différente ?",
+      "code_snippet": "// Un designer crée une maquette pour un écran de référence de 375 points de large\n// (iPhone standard). L'application est ensuite affichée sur une tablette dont\n// l'écran fait 768 points de large, sans qu'aucune adaptation de mise en page\n// n'ait été prévue pour cette largeur différente.",
+      "choices": [
+        { "id": "a", "text": "Rien du tout, une interface mobile s'adaptant toujours automatiquement et parfaitement à n'importe quelle taille d'écran, sans configuration supplémentaire.", "is_correct": false },
+        { "id": "b", "text": "L'application refusera systématiquement de s'afficher sur un écran dont la largeur dépasse 375 points, quel que soit l'appareil.", "is_correct": false },
+        { "id": "c", "text": "L'interface risque de paraître mal proportionnée (éléments trop petits, espacements incohérents, mise en page pensée pour un écran étroit étirée sur un écran bien plus large), un problème classique de fragmentation d'écrans nécessitant une réflexion sur la mise en page adaptative (responsive) dès la conception.", "is_correct": true },
+        { "id": "d", "text": "L'application affichera automatiquement une version entièrement différente et indépendante, spécialement conçue à l'avance pour chaque taille d'écran possible, sans intervention du développeur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans réflexion sur une mise en page adaptative, une interface conçue pour un écran étroit de référence (375 points) risque de paraître mal proportionnée une fois affichée sur un écran bien plus large (768 points) : éléments trop petits par rapport à l'espace disponible, espacements incohérents, mise en page qui n'exploite pas correctement la largeur supplémentaire. C'est un problème classique de fragmentation d'écrans, nécessitant une prise en compte explicite dès la conception, pas une adaptation magique et automatique.",
+      "wrong_answer_explanations": {
+        "a": "Une interface ne s'adapte jamais automatiquement et parfaitement sans un minimum de réflexion et de configuration (mise en page flexible, unités relatives, points de rupture) de la part du développeur ou du designer.",
+        "b": "Une application ne refuse jamais de s'afficher simplement parce que la largeur de l'écran diffère de celle de la maquette d'origine ; elle s'affiche, potentiellement avec des problèmes visuels si aucune adaptation n'a été prévue.",
+        "d": "Aucune version distincte n'est générée automatiquement pour chaque taille d'écran sans intervention du développeur ; une mise en page adaptative doit être explicitement conçue pour gérer ces variations."
+      },
+      "memory_tip": "Une mise en page pensée pour un seul écran de référence peut paraître mal proportionnée sur un écran de taille très différente, sans adaptation explicite prévue.",
+      "concept_tested": "risque_absence_mise_en_page_adaptative"
+    },
+    {
+      "id_temp": "intro-mobile-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque type d'application ou concept mobile à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Application native", "right": "Développée avec le langage et les outils spécifiques à une seule plateforme (Swift/Kotlin), performances optimales mais code non partagé entre plateformes" },
+        { "left": "Application cross-platform", "right": "Un code source unique (comme avec React Native) produit de véritables composants natifs sur plusieurs plateformes" },
+        { "left": "Application hybride", "right": "Affiche son interface au sein d'une vue web (WebView) intégrée dans une coquille native" },
+        { "left": "Magasin d'applications (app store)", "right": "Plateforme de distribution centralisée (App Store, Google Play) par laquelle une application est publiée et installée par les utilisateurs" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les principales approches de développement mobile (native, cross-platform, hybride) ainsi que le canal de distribution par lequel une application atteint finalement ses utilisateurs.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Native = un langage par plateforme, cross-platform = code partagé et composants natifs, hybride = WebView, app store = canal de distribution.",
+      "concept_tested": "concepts_approches_developpement_mobile"
+    },
+    {
+      "id_temp": "intro-mobile-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une équipe choisirait-elle souvent de développer avec un framework cross-platform comme React Native, plutôt que deux applications natives entièrement séparées (une en Swift pour iOS, une en Kotlin pour Android) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une application native ne peut techniquement jamais être publiée sur un magasin d'applications, contrairement à une application cross-platform.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un framework cross-platform garantit systématiquement de meilleures performances qu'une application native équivalente, quelle que soit la fonctionnalité concernée.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une application cross-platform élimine complètement le besoin de tester l'application séparément sur iOS et sur Android.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un unique code source partagé entre iOS et Android réduit considérablement le temps de développement et l'effort de maintenance par rapport à deux bases de code entièrement séparées, chacune nécessitant sa propre équipe ou expertise technique, au prix de certains compromis (accès à des fonctionnalités très spécifiques à une plateforme, performances parfois légèrement inférieures dans des cas extrêmes).", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un unique code source partagé entre iOS et Android réduit considérablement le temps de développement et l'effort de maintenance, comparé à deux bases de code entièrement séparées nécessitant chacune leur propre expertise technique. Ce choix implique certains compromis (accès parfois plus complexe à des fonctionnalités très spécifiques à une plateforme, performances parfois légèrement inférieures dans des cas extrêmes), mais reste souvent avantageux pour de nombreux projets.",
+      "wrong_answer_explanations": {
+        "a": "Une application native peut parfaitement être publiée sur un magasin d'applications, exactement comme une application cross-platform ; ce n'est pas une restriction technique.",
+        "b": "Un framework cross-platform n'offre pas systématiquement de meilleures performances qu'une application native équivalente ; dans certains cas extrêmes, l'inverse peut même être vrai, ce n'est pas l'argument justifiant ce choix.",
+        "c": "Une application cross-platform doit tout de même être testée sur les deux plateformes cibles, certains comportements ou rendus pouvant différer malgré un code source partagé ; ce n'est pas un besoin totalement éliminé."
+      },
+      "memory_tip": "Un code source partagé réduit le temps de développement et de maintenance par rapport à deux applications natives séparées, au prix de certains compromis.",
+      "concept_tested": "interet_cross_platform_vs_deux_natives"
+    },
+    {
+      "id_temp": "intro-mobile-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Quel problème cette approche risque-t-elle de provoquer pour les utilisateurs Android de cette application ?",
+      "code_snippet": "1: # Une équipe développe une application cross-platform avec React Native.\n2: # Par souci de simplicité, elle reprend à l'identique, pour Android ET iOS,\n3: # les conventions de navigation et les icônes typiques d'iOS (comme le bouton\n4: # de retour toujours positionné en haut à gauche avec la flèche caractéristique d'iOS),\n5: # sans jamais adapter ces éléments aux conventions habituelles d'Android.",
+      "choices": [
+        { "id": "a", "text": "Lignes 2 à 5 : les utilisateurs Android, habitués aux conventions propres à leur plateforme (comme le bouton de retour matériel/logiciel géré différemment, ou des motifs d'interface Material Design distincts), risquent de trouver l'application peu familière ou peu intuitive, un framework cross-platform comme React Native n'empêchant pas de devoir adapter certains éléments d'interface aux conventions spécifiques de chaque plateforme pour une expérience utilisateur cohérente.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : une icône ne peut techniquement jamais être affichée de façon identique sur iOS et sur Android, quel que soit le framework utilisé.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : React Native ne peut techniquement pas être utilisé pour développer une application ciblant à la fois iOS et Android simultanément.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : un bouton de retour ne peut techniquement jamais être positionné en haut à gauche d'un écran Android, quelle que soit la configuration choisie.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les utilisateurs Android, habitués aux conventions propres à leur plateforme (comme la gestion du bouton de retour matériel/logiciel, ou les motifs d'interface Material Design), risquent de trouver une application reprenant systématiquement les conventions iOS peu familière ou peu intuitive. Un framework cross-platform comme React Native permet de partager le code, mais n'empêche pas, et n'élimine pas le besoin, d'adapter certains éléments d'interface aux conventions spécifiques de chaque plateforme pour offrir une expérience véritablement cohérente et familière à chaque type d'utilisateur.",
+      "wrong_answer_explanations": {
+        "b": "Une icône peut parfaitement être affichée de façon identique sur les deux plateformes si le développeur le choisit ; ce n'est pas une impossibilité technique, c'est justement le choix (discutable) fait ici.",
+        "c": "React Native est précisément conçu pour développer des applications ciblant à la fois iOS et Android à partir d'un code source largement partagé ; ce n'est absolument pas une impossibilité technique.",
+        "d": "Un bouton peut techniquement être positionné n'importe où sur un écran Android, y compris en haut à gauche ; le problème n'est pas une impossibilité technique, mais un choix de conception qui s'éloigne des conventions habituelles attendues par les utilisateurs Android."
+      },
+      "memory_tip": "Un code partagé entre iOS et Android n'élimine pas le besoin d'adapter certains éléments d'interface aux conventions propres à chaque plateforme.",
+      "concept_tested": "risque_ignorer_conventions_plateforme"
+    },
+    {
+      "id_temp": "intro-mobile-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les grandes étapes typiques du cycle de vie d'une application mobile, de l'idée initiale à sa publication.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Soumettre l'application aux magasins d'applications pour publication" },
+        { "id": "b", "text": "Concevoir les maquettes et l'expérience utilisateur de l'application" },
+        { "id": "c", "text": "Tester l'application sur les différentes plateformes et tailles d'écran ciblées" },
+        { "id": "d", "text": "Développer l'application selon l'approche choisie (native, cross-platform ou hybride)" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On conçoit d'abord les maquettes et l'expérience utilisateur, puis on développe l'application selon l'approche choisie. Elle est ensuite testée sur les différentes plateformes et tailles d'écran ciblées, avant d'être finalement soumise aux magasins d'applications pour publication.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Concevoir → développer → tester sur plusieurs plateformes/écrans → soumettre aux magasins d'applications.",
+      "concept_tested": "ordre_cycle_vie_application_mobile"
+    },
+    {
+      "id_temp": "intro-mobile-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Une application mobile installée sur un smartphone dispose techniquement d'un accès illimité et automatique à l'ensemble des capteurs et données de l'appareil (caméra, géolocalisation, contacts...), sans qu'aucune autorisation explicite de l'utilisateur ne soit jamais nécessaire.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : les systèmes d'exploitation mobiles (iOS, Android) exigent une autorisation explicite de l'utilisateur avant qu'une application ne puisse accéder à des capacités ou données sensibles de l'appareil (caméra, position, contacts, microphone...), l'utilisateur pouvant d'ailleurs révoquer cette autorisation à tout moment depuis les réglages de l'appareil.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : un accès automatique et illimité de ce type n'existe pas sur les plateformes mobiles modernes, précisément pour protéger la vie privée des utilisateurs."
+      },
+      "memory_tip": "Toute capacité sensible d'un appareil mobile nécessite une permission explicite de l'utilisateur, jamais un accès automatique et illimité.",
+      "concept_tested": "necessite_permission_explicite_mobile"
+    },
+    {
+      "id_temp": "intro-mobile-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette description du processus précédant la disponibilité réelle d'une application sur un magasin d'applications.",
+      "code_snippet": "Avant qu'une application ne devienne réellement disponible au téléchargement sur un magasin d'applications comme l'App Store, elle doit généralement passer par un processus de ___ effectué par le fournisseur de la plateforme, vérifiant notamment sa conformité à certaines règles (sécurité, contenu, respect des directives de conception).",
+      "choices": [
+        { "id": "a", "text": "compilation", "is_correct": false },
+        { "id": "b", "text": "revue", "is_correct": true },
+        { "id": "c", "text": "chiffrement", "is_correct": false },
+        { "id": "d", "text": "indexation", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un processus de revue (review) effectué par le fournisseur de la plateforme vérifie la conformité de l'application à certaines règles (sécurité, contenu, respect des directives de conception) avant qu'elle ne devienne réellement disponible au téléchargement.",
+      "wrong_answer_explanations": {
+        "a": "La compilation transforme le code source en application exécutable ; c'est une étape technique de développement, pas le processus de vérification effectué par la plateforme avant publication.",
+        "c": "Le chiffrement protège la confidentialité de données ; ce n'est pas le processus de vérification de conformité effectué par un magasin d'applications avant publication.",
+        "d": "L'indexation concerne le référencement d'un contenu (par exemple pour la recherche) ; ce n'est pas le processus de vérification de conformité précédant la publication d'une application."
+      },
+      "memory_tip": "Une revue de la plateforme (App Store, Google Play) vérifie la conformité d'une application avant sa disponibilité réelle au téléchargement.",
+      "concept_tested": "processus_revue_app_store"
+    },
+    {
+      "id_temp": "intro-mobile-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi la gestion de l'exécution en arrière-plan (background execution) est-elle une préoccupation particulièrement importante et spécifique au développement mobile, comparée à une application web classique ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une application web ne peut techniquement jamais s'exécuter, même au premier plan, contrairement à une application mobile.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une application mobile ne peut techniquement jamais recevoir la moindre donnée une fois que l'utilisateur a quitté l'écran principal.", "is_correct": false },
+        { "id": "c", "text": "Parce que les systèmes d'exploitation mobiles (iOS, Android) limitent volontairement et strictement ce qu'une application peut faire lorsqu'elle n'est plus au premier plan, afin de préserver l'autonomie de la batterie et les ressources de l'appareil, une contrainte bien plus stricte et systématique que celle rencontrée par une application web classique dans un navigateur.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'une application mobile consomme systématiquement moins de batterie qu'une application web équivalente, quelle que soit son activité en arrière-plan.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les systèmes d'exploitation mobiles limitent volontairement et strictement ce qu'une application peut faire lorsqu'elle n'est plus au premier plan (arrêt ou ralentissement de certains traitements, restrictions sur les requêtes réseau...), afin de préserver l'autonomie de la batterie et les ressources partagées de l'appareil. Cette contrainte est bien plus stricte et systématique que celle rencontrée par un onglet de navigateur classique exécutant une application web, ce qui impose une réflexion spécifique sur le comportement en arrière-plan d'une application mobile.",
+      "wrong_answer_explanations": {
+        "a": "Une application web peut parfaitement s'exécuter au premier plan dans un navigateur ; ce n'est pas une impossibilité technique, cette affirmation est simplement fausse.",
+        "b": "Une application mobile peut recevoir certaines données en arrière-plan (comme des notifications push), mais dans des conditions et limites bien précises définies par le système, pas une impossibilité totale et absolue.",
+        "d": "La consommation de batterie dépend du comportement réel de chaque application, pas uniquement du fait qu'elle soit mobile ou web ; ce n'est pas une garantie systématique liée à la nature de l'application."
+      },
+      "memory_tip": "Les OS mobiles restreignent volontairement l'activité en arrière-plan pour préserver batterie et ressources, une contrainte bien plus stricte que pour une application web classique.",
+      "concept_tested": "contrainte_execution_arriere_plan_mobile"
+    },
+    {
+      "id_temp": "intro-mobile-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Quelle conséquence pratique ce choix de dimension risque-t-il d'avoir pour les utilisateurs de cette application ?",
+      "code_snippet": "// Un bouton d'action important est conçu avec une zone tactile de seulement\n// 20x20 points, sur un écran de smartphone standard.\n// Les recommandations des plateformes mobiles préconisent généralement\n// une zone tactile minimale d'environ 44x44 points pour un élément interactif.",
+      "choices": [
+        { "id": "a", "text": "Aucune conséquence, la taille d'une zone tactile n'ayant techniquement aucun effet sur la capacité d'un utilisateur à appuyer précisément dessus.", "is_correct": false },
+        { "id": "b", "text": "Le bouton deviendra automatiquement plus grand dès qu'un utilisateur tente d'appuyer dessus, quelle que soit sa taille définie initialement.", "is_correct": false },
+        { "id": "c", "text": "L'application refusera de s'installer sur un appareil si un seul de ses boutons est inférieur à 44x44 points, une vérification automatique bloquant systématiquement ce cas.", "is_correct": false },
+        { "id": "d", "text": "Les utilisateurs risquent d'avoir des difficultés à appuyer précisément sur ce bouton avec leur doigt (contrairement à un curseur de souris bien plus précis), pouvant entraîner des appuis manqués ou des appuis accidentels sur des éléments voisins, d'où la recommandation des plateformes mobiles de prévoir une zone tactile minimale confortable pour les éléments interactifs importants.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une zone tactile de seulement 20x20 points, bien en dessous des 44x44 points généralement recommandés, rend le bouton difficile à toucher précisément avec un doigt, contrairement à un curseur de souris bien plus précis. Cela peut entraîner des appuis manqués ou des appuis accidentels sur des éléments voisins, une source de frustration pour les utilisateurs, d'où l'importance de respecter les recommandations de taille minimale pour les éléments interactifs importants d'une interface mobile.",
+      "wrong_answer_explanations": {
+        "a": "La taille d'une zone tactile a un impact bien réel et documenté sur la facilité d'interaction, en particulier pour les utilisateurs ayant une dextérité réduite ou utilisant l'application en mouvement.",
+        "b": "Aucun mécanisme automatique de ce type n'existe ; la taille d'un élément interactif reste celle définie explicitement par le développeur, sans agrandissement automatique lors d'une tentative de toucher.",
+        "c": "Aucune vérification automatique de ce type ne bloque l'installation d'une application en fonction de la taille de ses éléments interactifs ; ces recommandations sont des bonnes pratiques de conception, pas des règles techniques bloquantes imposées par le système."
+      },
+      "memory_tip": "Une zone tactile trop petite rend un bouton difficile à toucher précisément avec un doigt : respecter une taille minimale confortable (souvent 44x44 points) reste une bonne pratique essentielle.",
+      "concept_tested": "importance_taille_zone_tactile"
+    },
+    {
+      "id_temp": "intro-mobile-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi cette stratégie de test limitée risque-t-elle de laisser passer des problèmes qui n'apparaîtront qu'une fois l'application publiée ?",
+      "code_snippet": "1: # Une équipe teste son application uniquement sur un unique simulateur\n2: # iPhone récent haut de gamme, avec une excellente connexion Wi-Fi stable.\n3: # L'application n'est jamais testée sur un appareil Android physique,\n4: # ni dans des conditions de réseau mobile plus lent ou instable.",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 4 : se limiter à un simulateur unique, sur une seule plateforme, avec une connexion réseau idéale, ne reflète absolument pas la diversité réelle des appareils (tailles d'écran, performances, versions de système d'exploitation) et des conditions réseau (mobile plus lent, instable, voire hors-ligne) rencontrées par les utilisateurs réels, en particulier sur Android où la fragmentation des appareils est très importante ; des problèmes de performance, d'affichage ou de gestion réseau risquent donc de n'apparaître qu'une fois l'application réellement publiée et utilisée dans des conditions bien plus variées.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : un simulateur ne peut techniquement jamais être utilisé pour tester une application mobile, seul un appareil physique étant valide.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : il est techniquement impossible de tester une application React Native sur un appareil Android physique, uniquement sur iOS.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : une connexion réseau instable ne peut techniquement jamais être simulée ou testée avant la publication réelle d'une application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Se limiter à un simulateur unique, sur une seule plateforme, avec une connexion réseau idéale, ne reflète absolument pas la diversité réelle des appareils (tailles d'écran, performances, versions de système d'exploitation) et des conditions réseau (mobile plus lent, instable, voire hors-ligne) rencontrées par les utilisateurs réels, en particulier sur Android où la fragmentation des appareils est très importante. Des problèmes de performance, d'affichage ou de gestion réseau risquent donc de n'apparaître qu'une fois l'application réellement publiée et utilisée dans des conditions bien plus variées que celles testées initialement.",
+      "wrong_answer_explanations": {
+        "b": "Un simulateur est un outil de test parfaitement valide et couramment utilisé en développement mobile ; ce n'est pas le problème ici, mais plutôt l'absence totale de test sur un appareil physique et sur l'autre plateforme.",
+        "c": "Une application React Native peut parfaitement être testée sur un appareil Android physique, exactement comme sur iOS ; ce n'est absolument pas une impossibilité technique.",
+        "d": "Des conditions de réseau instable ou lent peuvent parfaitement être simulées ou testées avant la publication réelle d'une application, via des outils dédiés ou des tests manuels en conditions réelles dégradées."
+      },
+      "memory_tip": "Tester uniquement sur un simulateur haut de gamme avec une connexion idéale ne reflète pas la diversité réelle des appareils et des conditions réseau des utilisateurs.",
+      "concept_tested": "risque_test_limite_simulateur_unique"
+    },
+    {
+      "id_temp": "intro-mobile-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept mobile à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Permission utilisateur", "right": "Autorisation explicite requise avant qu'une application puisse accéder à une capacité sensible de l'appareil (caméra, position...)" },
+        { "left": "Fragmentation des appareils Android", "right": "Grande diversité de tailles d'écran, de versions de système et de performances à prendre en compte lors du développement et des tests" },
+        { "left": "Exécution en arrière-plan", "right": "Activité limitée volontairement par le système d'exploitation mobile lorsque l'application n'est plus au premier plan, pour préserver la batterie" },
+        { "left": "Zone tactile minimale", "right": "Taille recommandée d'un élément interactif, garantissant qu'un utilisateur puisse y appuyer précisément avec le doigt" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent des contraintes propres au mobile à anticiper dès la conception : le contrôle d'accès (permissions), la diversité des appareils à tester (fragmentation), les limites du système en arrière-plan, et l'ergonomie tactile des éléments interactifs.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Permission contrôle l'accès, fragmentation impose de tester large, arrière-plan est limité par l'OS, zone tactile minimale garantit une interaction précise au doigt.",
+      "concept_tested": "contraintes_specifiques_mobile"
+    },
+    {
+      "id_temp": "intro-mobile-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il utile de comprendre ces contraintes propres au mobile (permissions, fragmentation des appareils, gestion de l'arrière-plan, zones tactiles) avant même de commencer à écrire du code avec un framework comme React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'aucune de ces contraintes n'a en réalité d'impact réel sur le code écrit avec React Native, ce framework les gérant toujours automatiquement et parfaitement sans aucune configuration.", "is_correct": false },
+        { "id": "b", "text": "Parce que ces contraintes influencent directement de nombreuses décisions de conception et d'implémentation concrètes (demander une permission au bon moment, prévoir une mise en page adaptative, dimensionner correctement les éléments interactifs, gérer le comportement de l'application en arrière-plan) ; les ignorer au moment de coder risquerait de produire une application techniquement fonctionnelle mais offrant une mauvaise expérience aux utilisateurs réels, sur des appareils et dans des conditions très variées.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'un framework cross-platform comme React Native ne peut techniquement pas être utilisé tant que ces contraintes n'ont pas été éliminées au préalable par une configuration système spécifique.", "is_correct": false },
+        { "id": "d", "text": "Parce que ces contraintes ne concernent en réalité que les applications natives, jamais les applications développées avec un framework cross-platform comme React Native.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ces contraintes influencent directement de nombreuses décisions concrètes de conception et d'implémentation : demander une permission au bon moment et avec la bonne justification, prévoir une mise en page adaptative aux différentes tailles d'écran, dimensionner correctement les éléments interactifs, ou encore gérer proprement le comportement de l'application en arrière-plan. Les ignorer au moment de coder risquerait de produire une application techniquement fonctionnelle en apparence, mais offrant une mauvaise expérience aux utilisateurs réels, confrontés à des appareils et des conditions d'usage très variés.",
+      "wrong_answer_explanations": {
+        "a": "React Native ne gère pas automatiquement et parfaitement l'ensemble de ces contraintes sans aucune réflexion ni configuration du développeur ; ce sont des décisions de conception qui restent à la charge de l'équipe de développement.",
+        "c": "React Native peut parfaitement être utilisé sans qu'aucune de ces contraintes n'ait été préalablement 'éliminée' ; ce sont des aspects à prendre en compte pendant le développement, pas des prérequis bloquants à résoudre avant de commencer à coder.",
+        "d": "Ces contraintes concernent tout autant les applications développées avec un framework cross-platform comme React Native que les applications natives ; elles sont liées au système d'exploitation mobile lui-même, pas à la technologie de développement choisie."
+      },
+      "memory_tip": "Ces contraintes mobiles influencent directement des décisions concrètes de conception : les ignorer produit une application fonctionnelle en apparence mais à l'expérience utilisateur dégradée.",
+      "concept_tested": "importance_comprendre_contraintes_avant_coder"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Application native",
+      "short_definition": "Développée avec le langage et les outils spécifiques à une seule plateforme mobile (Swift/Kotlin).",
+      "concrete_example": "Une application iOS écrite en Swift, utilisant exclusivement les outils et API d'Apple."
+    },
+    {
+      "term": "Application cross-platform",
+      "short_definition": "Utilise un code source unique produisant de véritables composants natifs sur plusieurs plateformes.",
+      "concrete_example": "Une application React Native partageant l'essentiel de son code entre iOS et Android."
+    },
+    {
+      "term": "Permission utilisateur (mobile)",
+      "short_definition": "Autorisation explicite requise avant qu'une application accède à une capacité sensible de l'appareil.",
+      "concrete_example": "Une demande d'autorisation d'accès à la caméra affichée avant la première utilisation de cette fonctionnalité."
+    },
+    {
+      "term": "Fragmentation (Android)",
+      "short_definition": "Grande diversité de tailles d'écran, de versions de système et de performances des appareils Android.",
+      "concrete_example": "Une même application testée sur un appareil d'entrée de gamme et un modèle haut de gamme récent."
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "debutant",
+  "module": "Introduction au Cloud Computing",
+  "lesson": {
+    "title": "Consommer l'informatique comme un service à la demande",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le cloud computing désigne la mise à disposition à la demande de ressources informatiques (serveurs, stockage, bases de données, réseaux...) via Internet, généralement facturées à l'usage, plutôt que d'acheter et de gérer soi-même du matériel physique dimensionné à l'avance."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "IaaS (Infrastructure as a Service) fournit des ressources d'infrastructure de base, laissant le client gérer le système et les applications. PaaS (Platform as a Service) fournit une plateforme prête à l'emploi pour développer et déployer, sans gérer le système sous-jacent. SaaS (Software as a Service) fournit une application complète et prête à l'emploi."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "L'élasticité permet d'augmenter ou de réduire rapidement la quantité de ressources utilisées selon la demande réelle, évitant de payer en continu pour une capacité dimensionnée pour un pic rarement atteint, contrairement à une infrastructure on-premise achetée à l'avance."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Le modèle de responsabilité partagée répartit la sécurité entre le fournisseur cloud (infrastructure sous-jacente, centres de données) et le client (configuration de ses ressources, code, données). Une région cloud regroupe plusieurs zones de disponibilité, des centres de données physiquement distincts isolés des pannes affectant les autres zones."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Posséder ses propres serveurs ressemble à acheter une voiture qu'on utilise rarement à sa pleine capacité ; le cloud ressemble plutôt à un service de location à la demande, où l'on paie uniquement pour le véhicule et la durée réellement utilisés, sans investissement initial ni gestion de l'entretien."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "cloud-intro-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que désigne le cloud computing ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "La mise à disposition à la demande de ressources informatiques (serveurs, stockage, bases de données, réseaux...) via Internet, généralement facturées à l'usage, plutôt que d'acheter et de gérer soi-même du matériel physique.", "is_correct": true },
+        { "id": "b", "text": "Un unique fournisseur d'hébergement web gratuit, accessible sans aucune inscription ni compte.", "is_correct": false },
+        { "id": "c", "text": "Un langage de programmation spécialisé utilisé exclusivement pour développer des applications mobiles.", "is_correct": false },
+        { "id": "d", "text": "Une technologie remplaçant entièrement le besoin d'une connexion Internet pour héberger une application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le cloud computing désigne la mise à disposition à la demande, via Internet, de ressources informatiques telles que des serveurs, du stockage, des bases de données ou des services réseau, généralement facturées selon l'usage réel, plutôt que via un investissement initial dans du matériel physique à gérer soi-même.",
+      "wrong_answer_explanations": {
+        "b": "Le cloud computing regroupe de nombreux fournisseurs différents (AWS, Azure, Google Cloud, et bien d'autres), presque toujours payants au-delà d'un usage minimal, pas un unique service gratuit sans inscription.",
+        "c": "Le cloud computing n'est pas un langage de programmation ; c'est un modèle de mise à disposition de ressources informatiques, utilisable avec de nombreux langages différents.",
+        "d": "Le cloud computing repose au contraire fondamentalement sur une connexion Internet pour accéder aux ressources hébergées à distance chez le fournisseur cloud."
+      },
+      "memory_tip": "Cloud computing = ressources informatiques à la demande via Internet, payées à l'usage, sans matériel physique à gérer soi-même.",
+      "concept_tested": "definition_cloud_computing"
+    },
+    {
+      "id_temp": "cloud-intro-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Le modèle de facturation 'pay-as-you-go' (paiement à l'usage) du cloud computing permet de ne payer que pour les ressources effectivement consommées, plutôt que d'investir à l'avance dans du matériel dimensionné pour un pic de charge hypothétique.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : le paiement à l'usage (pay-as-you-go) permet de ne facturer que les ressources réellement consommées (temps de calcul, stockage utilisé...), évitant l'investissement initial important nécessaire pour acheter du matériel physique dimensionné à l'avance pour un pic de charge qui ne se produira peut-être jamais.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément l'un des principaux avantages économiques mis en avant du modèle de paiement à l'usage propre au cloud computing."
+      },
+      "memory_tip": "Pay-as-you-go = payer selon l'usage réel, pas selon une capacité maximale achetée à l'avance.",
+      "concept_tested": "modele_facturation_pay_as_you_go"
+    },
+    {
+      "id_temp": "cloud-intro-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette définition d'un modèle de service cloud.",
+      "code_snippet": "Le modèle ___ met à disposition des ressources d'infrastructure de base (serveurs virtuels, stockage, réseau), laissant le client responsable de l'installation et de la gestion du système d'exploitation et des applications au-dessus.",
+      "choices": [
+        { "id": "a", "text": "SaaS", "is_correct": false },
+        { "id": "b", "text": "IaaS", "is_correct": true },
+        { "id": "c", "text": "PaaS", "is_correct": false },
+        { "id": "d", "text": "DaaS", "is_correct": false }
+      ],
+      "correct_answer_explanation": "IaaS (Infrastructure as a Service) fournit les ressources d'infrastructure de base (machines virtuelles, stockage, réseau), le client restant responsable de l'installation et de la gestion du système d'exploitation ainsi que des applications qu'il déploie par-dessus, contrairement à PaaS ou SaaS qui gèrent davantage de couches à la place du client.",
+      "wrong_answer_explanations": {
+        "a": "SaaS (Software as a Service) fournit une application complète et prête à l'emploi ; le client n'a alors même pas à gérer une infrastructure sous-jacente, contrairement à ce que décrit cette définition.",
+        "c": "PaaS (Platform as a Service) fournit une plateforme prête à l'emploi pour développer et déployer une application, sans que le client ait à gérer directement le système d'exploitation, contrairement à IaaS.",
+        "d": "DaaS n'est pas l'un des trois modèles de service cloud fondamentaux généralement présentés (IaaS, PaaS, SaaS) dans ce contexte introductif."
+      },
+      "memory_tip": "IaaS = infrastructure brute, le client gère lui-même le système d'exploitation et les applications par-dessus.",
+      "concept_tested": "definition_iaas"
+    },
+    {
+      "id_temp": "cloud-intro-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Combien ce service facturera-t-il approximativement pour cette utilisation, sachant que la facturation est arrondie à l'heure supérieure entamée ?",
+      "code_snippet": "// Un service cloud facture 0,05 $ par heure d'utilisation d'une instance,\n// arrondi à l'heure supérieure entamée.\n// Une instance est utilisée pendant 3 heures et 10 minutes exactement.",
+      "choices": [
+        { "id": "a", "text": "0,15 $ (3 heures complètes, sans tenir compte des 10 minutes supplémentaires).", "is_correct": false },
+        { "id": "b", "text": "0,50 $ (arrondi à un nombre rond, indépendamment de la durée réelle d'utilisation).", "is_correct": false },
+        { "id": "c", "text": "0,20 $ (4 heures facturées, car les 10 minutes supplémentaires entament une quatrième heure complète, elle-même facturée en entier selon la règle d'arrondi à l'heure supérieure).", "is_correct": true },
+        { "id": "d", "text": "0,05 $ (une seule heure facturée, quelle que soit la durée réelle d'utilisation au-delà).", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Avec un arrondi à l'heure supérieure entamée, toute fraction d'heure commencée est facturée comme une heure complète. 3 heures et 10 minutes entament donc une quatrième heure, qui est facturée intégralement : 4 heures × 0,05 $ = 0,20 $, même si seulement 10 minutes de cette quatrième heure ont été réellement utilisées.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignore la règle d'arrondi à l'heure supérieure entamée, qui facture bel et bien la quatrième heure commencée, même partiellement utilisée.",
+        "b": "Aucun arrondi à un nombre rond arbitraire de ce type n'est décrit ; seule la règle d'arrondi à l'heure supérieure entamée s'applique ici.",
+        "d": "La durée totale (3h10) dépasse largement une seule heure ; la règle d'arrondi facture chaque heure entamée, pas une seule heure fixe quelle que soit la durée réelle."
+      },
+      "memory_tip": "Arrondi à l'heure supérieure entamée : toute fraction d'heure commencée compte comme une heure entière facturée.",
+      "concept_tested": "calcul_facturation_arrondi_heure"
+    },
+    {
+      "id_temp": "cloud-intro-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque modèle ou concept cloud à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "IaaS (Infrastructure as a Service)", "right": "Fournit des ressources d'infrastructure de base (serveurs virtuels, stockage, réseau), gestion du système et des applications laissée au client" },
+        { "left": "PaaS (Platform as a Service)", "right": "Fournit une plateforme prête à l'emploi pour développer et déployer une application, sans gérer le système d'exploitation sous-jacent" },
+        { "left": "SaaS (Software as a Service)", "right": "Fournit une application complète, prête à l'emploi, accessible directement par l'utilisateur final via un navigateur" },
+        { "left": "Région cloud", "right": "Zone géographique regroupant l'infrastructure d'un fournisseur cloud, généralement composée de plusieurs zones de disponibilité" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les principaux niveaux de service du cloud (IaaS, PaaS, SaaS, du plus bas niveau géré par le client au plus haut niveau géré par le fournisseur) ainsi que l'organisation géographique de l'infrastructure via des régions cloud.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "IaaS : infrastructure brute ; PaaS : plateforme prête à déployer ; SaaS : application complète ; région : zone géographique de l'infrastructure.",
+      "concept_tested": "modeles_service_cloud_et_regions"
+    },
+    {
+      "id_temp": "cloud-intro-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que signifie le 'modèle de responsabilité partagée' souvent évoqué par les fournisseurs cloud (comme AWS, Azure ou GCP) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le fournisseur cloud est intégralement responsable de la sécurité de tout ce qui est déployé sur son infrastructure, y compris le code applicatif du client.", "is_correct": false },
+        { "id": "b", "text": "Le client est intégralement responsable de la sécurité physique des centres de données du fournisseur cloud.", "is_correct": false },
+        { "id": "c", "text": "Ce modèle ne s'applique qu'aux offres gratuites des fournisseurs cloud, jamais aux offres payantes.", "is_correct": false },
+        { "id": "d", "text": "La sécurité globale est partagée entre le fournisseur cloud (responsable de la sécurité de l'infrastructure sous-jacente, comme les centres de données et le matériel physique) et le client (responsable de la sécurité de ce qu'il configure et déploie lui-même, comme son code, ses données ou la configuration de ses ressources).", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le modèle de responsabilité partagée répartit clairement les responsabilités de sécurité : le fournisseur cloud sécurise l'infrastructure physique sous-jacente (centres de données, matériel, réseau global), tandis que le client reste responsable de la sécurité de ce qu'il configure et déploie lui-même sur cette infrastructure (code applicatif, données, configuration des accès et des ressources).",
+      "wrong_answer_explanations": {
+        "a": "Le fournisseur cloud ne peut techniquement pas être tenu responsable de failles introduites par le client dans son propre code applicatif ou sa propre configuration ; sa responsabilité concerne l'infrastructure sous-jacente qu'il gère lui-même.",
+        "b": "C'est l'inverse : c'est le fournisseur cloud qui reste responsable de la sécurité physique de ses propres centres de données, le client n'y ayant généralement même pas d'accès direct.",
+        "c": "Le modèle de responsabilité partagée s'applique de la même façon aux offres gratuites et payantes ; il ne dépend pas du modèle de facturation choisi."
+      },
+      "memory_tip": "Le fournisseur sécurise l'infrastructure ; le client sécurise ce qu'il configure et déploie lui-même par-dessus.",
+      "concept_tested": "modele_responsabilite_partagee"
+    },
+    {
+      "id_temp": "cloud-intro-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette stratégie annule en grande partie l'un des principaux avantages économiques du cloud computing. Lequel, et à quelle ligne cela apparaît-il ?",
+      "code_snippet": "1: # Stratégie cloud de l'entreprise\n2: # 1. Estimer le pic de trafic annuel maximal (Black Friday)\n3: # 2. Provisionner en permanence, toute l'année, une capacité de serveurs\n4: #    correspondant à ce pic maximal, même en dehors de cette période\n5: # 3. Ne jamais ajuster cette capacité à la baisse le reste de l'année",
+      "choices": [
+        { "id": "a", "text": "Lignes 3 à 5 : provisionner en permanence une capacité dimensionnée pour le pic maximal annuel, sans jamais l'ajuster à la baisse le reste de l'année, revient à payer en continu pour des ressources largement sous-utilisées la majeure partie du temps, annulant l'avantage de l'élasticité et du paiement à l'usage propres au cloud.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : il est techniquement impossible d'estimer un pic de trafic annuel dans un contexte cloud.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : une capacité de serveurs ne peut techniquement pas être provisionnée en permanence sur une infrastructure cloud.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : une entreprise ne peut techniquement pas définir de stratégie cloud sans l'intervention directe du fournisseur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Provisionner en permanence une capacité dimensionnée pour le pic maximal annuel, sans jamais l'ajuster à la baisse le reste de l'année, revient à payer continuellement pour des ressources largement surdimensionnées et sous-utilisées la majeure partie du temps. Cela annule justement l'un des principaux avantages économiques du cloud : l'élasticité, qui permettrait d'ajuster dynamiquement la capacité à la hausse pendant le pic (Black Friday) et à la baisse le reste de l'année, ne payant ainsi que pour les ressources réellement nécessaires à chaque instant.",
+      "wrong_answer_explanations": {
+        "b": "Estimer un pic de trafic annuel est une pratique tout à fait possible et courante en planification de capacité, cloud ou non ; ce n'est pas une impossibilité technique.",
+        "c": "Il est parfaitement possible de provisionner une capacité fixe en permanence sur une infrastructure cloud ; c'est justement le choix fait ici, qui pose problème d'un point de vue économique, pas technique.",
+        "d": "Une entreprise cliente définit elle-même sa propre stratégie d'utilisation des ressources cloud qu'elle consomme, sans nécessiter d'intervention directe et systématique du fournisseur pour cela."
+      },
+      "memory_tip": "Provisionner en permanence pour le pic maximal annule l'avantage de l'élasticité : mieux vaut ajuster la capacité à la demande réelle.",
+      "concept_tested": "anti_pattern_capacite_fixe_annule_elasticite"
+    },
+    {
+      "id_temp": "cloud-intro-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques du provisionnement à la demande (self-service) d'une ressource cloud.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "La ressource est provisionnée et rendue disponible en quelques minutes, sans intervention humaine du fournisseur" },
+        { "id": "b", "text": "Le client se connecte à la console ou à l'API du fournisseur cloud" },
+        { "id": "c", "text": "Le client est facturé selon son usage réel de cette ressource" },
+        { "id": "d", "text": "Le client sélectionne le type et la taille de ressource souhaités" }
+      ],
+      "correct_order": ["b", "d", "a", "c"],
+      "correct_answer_explanation": "Le client commence par se connecter à la console ou à l'API du fournisseur, puis sélectionne le type et la taille de ressource souhaités. Cette ressource est ensuite provisionnée automatiquement, sans intervention humaine du fournisseur, généralement en quelques minutes. Le client est enfin facturé selon son usage réel de cette ressource.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Connexion → sélection de la ressource → provisionnement automatique rapide → facturation selon l'usage réel.",
+      "concept_tested": "provisionnement_a_la_demande_self_service"
+    },
+    {
+      "id_temp": "cloud-intro-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Dans le cloud public, chaque client dispose obligatoirement d'un centre de données physique entièrement dédié et distinct de celui des autres clients.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : dans le cloud public, l'infrastructure physique (serveurs, stockage, réseau) est généralement partagée entre plusieurs clients différents (architecture multi-tenant), avec des mécanismes d'isolation logique garantissant que les ressources et les données de chaque client restent séparées des autres, sans pour autant nécessiter un centre de données physique entièrement dédié à un seul client.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : c'est plutôt la caractéristique d'un cloud privé dédié ou d'une infrastructure on-premise, pas du cloud public, qui repose au contraire sur une infrastructure physique partagée entre plusieurs clients."
+      },
+      "memory_tip": "Le cloud public partage l'infrastructure physique entre plusieurs clients, avec une isolation logique, pas un centre de données dédié par client.",
+      "concept_tested": "infrastructure_partagee_cloud_public"
+    },
+    {
+      "id_temp": "cloud-intro-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette définition d'un modèle de service cloud.",
+      "code_snippet": "Le modèle ___ fournit une plateforme prête à l'emploi pour développer et déployer une application (exécution, mise à l'échelle...), sans que le client n'ait à gérer directement le système d'exploitation ou les serveurs sous-jacents.",
+      "choices": [
+        { "id": "a", "text": "IaaS", "is_correct": false },
+        { "id": "b", "text": "PaaS", "is_correct": true },
+        { "id": "c", "text": "SaaS", "is_correct": false },
+        { "id": "d", "text": "réseau privé virtuel", "is_correct": false }
+      ],
+      "correct_answer_explanation": "PaaS (Platform as a Service) fournit une plateforme prête à l'emploi (environnement d'exécution, mise à l'échelle automatique...) pour développer et déployer une application, sans que le client n'ait à gérer directement le système d'exploitation ou les serveurs sous-jacents, contrairement à IaaS qui laisse cette responsabilité au client.",
+      "wrong_answer_explanations": {
+        "a": "IaaS laisse au contraire au client la responsabilité de gérer le système d'exploitation et les serveurs sous-jacents ; ce n'est donc pas ce modèle qui correspond à cette description.",
+        "c": "SaaS fournit une application complète et prête à l'emploi pour l'utilisateur final, un niveau encore plus élevé que PaaS, qui s'adresse davantage aux développeurs souhaitant déployer leur propre application.",
+        "d": "Un réseau privé virtuel est une ressource réseau isolée au sein d'un cloud ; ce n'est pas un modèle de service définissant le niveau de gestion d'une plateforme applicative."
+      },
+      "memory_tip": "PaaS = plateforme prête à déployer une application, sans gérer soi-même le système d'exploitation sous-jacent.",
+      "concept_tested": "definition_paas"
+    },
+    {
+      "id_temp": "cloud-intro-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "En quoi l'élasticité, une caractéristique clé du cloud computing, se distingue-t-elle d'une infrastructure traditionnelle hébergée sur des serveurs physiques achetés à l'avance (on-premise) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "L'élasticité désigne la capacité d'un serveur physique à changer automatiquement de localisation géographique selon la demande.", "is_correct": false },
+        { "id": "b", "text": "L'élasticité impose systématiquement l'achat d'un nombre fixe de serveurs supplémentaires dès la signature du contrat avec le fournisseur cloud.", "is_correct": false },
+        { "id": "c", "text": "L'élasticité permet d'augmenter ou de réduire rapidement la quantité de ressources utilisées en fonction de la demande réelle du moment, alors qu'une infrastructure on-premise nécessite généralement d'acheter à l'avance du matériel dimensionné pour un pic de charge anticipé, souvent sous-utilisé le reste du temps.", "is_correct": true },
+        { "id": "d", "text": "L'élasticité signifie qu'un fournisseur cloud ne peut techniquement facturer ses clients qu'une seule fois par an, quelle que soit leur consommation réelle.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'élasticité permet d'ajuster rapidement, à la hausse comme à la baisse, la quantité de ressources utilisées selon la demande réelle observée à un instant donné. Une infrastructure on-premise, à l'inverse, nécessite généralement d'acheter à l'avance du matériel physique dimensionné pour un pic de charge anticipé, ce matériel restant ensuite sous-utilisé la majeure partie du temps en dehors de ces pics.",
+      "wrong_answer_explanations": {
+        "a": "L'élasticité ne concerne aucun déplacement physique de matériel ; elle concerne l'ajustement de la quantité de ressources logiques allouées selon la demande.",
+        "b": "L'élasticité vise au contraire à éviter tout engagement fixe et permanent sur un nombre de ressources donné, permettant d'ajuster ce nombre dynamiquement selon les besoins réels.",
+        "d": "La fréquence de facturation d'un fournisseur cloud n'a aucun rapport avec le concept d'élasticité, qui concerne l'ajustement de la quantité de ressources utilisées, pas le rythme des factures émises."
+      },
+      "memory_tip": "Élasticité = ajuster la capacité à la demande réelle, contrairement à un achat de matériel fixe dimensionné à l'avance.",
+      "concept_tested": "concept_elasticite_cloud"
+    },
+    {
+      "id_temp": "cloud-intro-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "En comparant strictement ces deux montants sur 12 mois (sans tenir compte d'autres facteurs comme la maintenance ou la flexibilité), que peut-on calculer ?",
+      "code_snippet": "// Une entreprise hésite entre :\n// Option A (on-premise) : acheter des serveurs pour 120 000 € (paiement unique), utilisés pendant 5 ans\n// Option B (cloud) : payer 2 500 €/mois à l'usage, ajustable selon les besoins réels\n\n// Sur exactement 12 mois d'utilisation :",
+      "choices": [
+        { "id": "a", "text": "L'option cloud coûterait exactement 120 000 € sur 12 mois, un montant identique à l'option on-premise.", "is_correct": false },
+        { "id": "b", "text": "L'option on-premise coûterait 2 500 € sur 12 mois, un montant bien inférieur à l'option cloud.", "is_correct": false },
+        { "id": "c", "text": "Aucune comparaison numérique n'est possible entre un investissement unique (CapEx) et un paiement mensuel récurrent (OpEx), ces deux notions étant totalement incomparables.", "is_correct": false },
+        { "id": "d", "text": "L'option cloud coûterait 30 000 € sur 12 mois (2 500 € × 12), un montant très inférieur au paiement unique de 120 000 € de l'option on-premise sur cette même période, bien que ce dernier couvre en réalité 5 années d'utilisation prévue et non 12 mois seulement.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "2 500 € par mois pendant 12 mois donne 30 000 €, un montant très inférieur au paiement unique de 120 000 € de l'option on-premise. Il faut cependant garder à l'esprit que ces 120 000 € couvrent 5 années d'utilisation prévue du matériel (soit environ 24 000 €/an en moyenne sur cette durée), et non 12 mois seulement : une comparaison complète et rigoureuse nécessiterait de considérer la durée totale d'utilisation prévue, pas uniquement les 12 premiers mois.",
+      "wrong_answer_explanations": {
+        "a": "120 000 € correspond au paiement unique de l'option on-premise, pas au coût de l'option cloud sur 12 mois, qui se calcule à partir du montant mensuel indiqué (2 500 € × 12).",
+        "b": "2 500 € correspond au coût mensuel de l'option cloud, pas au coût total de l'option on-premise sur 12 mois ; c'est l'inverse de la situation réelle décrite ici.",
+        "c": "Une comparaison numérique reste possible et même utile entre CapEx (investissement initial) et OpEx (dépense récurrente), à condition de ramener les deux montants à une même base de temps, comme le fait ce calcul sur 12 mois."
+      },
+      "memory_tip": "2 500 €/mois × 12 = 30 000 € sur un an, à comparer prudemment à un investissement initial couvrant plusieurs années d'utilisation.",
+      "concept_tested": "comparaison_capex_opex"
+    },
+    {
+      "id_temp": "cloud-intro-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette architecture présente deux limites importantes que le cloud permettrait pourtant d'éviter. Lesquelles ?",
+      "code_snippet": "1: # Architecture de l'application\n2: # Tous les serveurs et la base de données sont hébergés\n3: # dans une seule région cloud, à Paris,\n4: # bien que 70% des utilisateurs se trouvent en Amérique du Sud et en Asie.\n5: # Aucune réplique n'existe dans une autre région.",
+      "choices": [
+        { "id": "a", "text": "Lignes 2 à 5 : héberger l'application dans une seule région, éloignée de la majorité des utilisateurs, augmente la latence perçue par ceux-ci ; de plus, l'absence de réplique dans une autre région constitue un point de défaillance unique, rendant l'ensemble du service indisponible en cas d'incident affectant cette région précise.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : une région cloud nommée 'Paris' ne peut techniquement héberger aucune base de données.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : un fournisseur cloud ne peut techniquement pas avoir de clients situés en dehors de la région où est hébergée son infrastructure.", "is_correct": false },
+        { "id": "d", "text": "Ligne 5 : il est techniquement impossible de répliquer une base de données dans plusieurs régions cloud différentes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Héberger l'ensemble de l'infrastructure dans une seule région, physiquement éloignée de la majorité des utilisateurs (Amérique du Sud et Asie alors que l'hébergement est à Paris), augmente la latence perçue par ces utilisateurs, les requêtes devant parcourir une plus longue distance réseau. De plus, l'absence de réplique dans une autre région constitue un point de défaillance unique : un incident affectant cette région précise (panne, catastrophe naturelle...) rendrait l'ensemble du service indisponible, alors que le cloud permettrait justement de répliquer l'infrastructure dans plusieurs régions pour limiter ce risque.",
+      "wrong_answer_explanations": {
+        "b": "Une région cloud comme Paris peut parfaitement héberger une base de données ; ce n'est pas une limitation technique du fournisseur.",
+        "c": "Un fournisseur cloud peut parfaitement avoir des clients dans le monde entier, y compris des utilisateurs situés loin de la région où est hébergée l'infrastructure choisie par une entreprise cliente ; ce n'est pas une contrainte imposée par le fournisseur.",
+        "d": "Répliquer une base de données dans plusieurs régions cloud est une pratique tout à fait possible et courante, précisément pour répondre à ce type de problématique de latence et de résilience géographique."
+      },
+      "memory_tip": "Une infrastructure limitée à une seule région, loin des utilisateurs et sans réplique, cumule latence élevée et point de défaillance unique.",
+      "concept_tested": "risque_region_unique_latence_et_resilience"
+    },
+    {
+      "id_temp": "cloud-intro-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque type de cloud ou concept géographique à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Cloud public", "right": "Infrastructure partagée entre plusieurs clients, gérée et exploitée par un fournisseur tiers" },
+        { "left": "Cloud privé", "right": "Infrastructure dédiée à une seule organisation, hébergée en interne ou par un prestataire dédié" },
+        { "left": "Cloud hybride", "right": "Combinaison d'une infrastructure on-premise ou privée avec des ressources de cloud public" },
+        { "left": "Zone de disponibilité", "right": "Centre de données physiquement distinct au sein d'une même région cloud, isolé des pannes affectant une autre zone" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les principaux types de déploiement cloud (public, privé, hybride) ainsi que l'organisation physique de l'infrastructure au sein d'une région, via des zones de disponibilité distinctes et isolées.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Public partage l'infrastructure, privé la dédie, hybride combine les deux ; une zone de disponibilité isole les pannes au sein d'une région.",
+      "concept_tested": "types_cloud_et_zones_disponibilite"
+    },
+    {
+      "id_temp": "cloud-intro-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une compréhension solide des concepts fondamentaux du cloud computing (IaaS/PaaS/SaaS, élasticité, régions...) est-elle particulièrement importante dans un rôle DevOps ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un rôle DevOps consiste exclusivement à choisir entre différents fournisseurs cloud, sans jamais interagir avec du code applicatif.", "is_correct": false },
+        { "id": "b", "text": "Parce que les décisions d'architecture, de déploiement, de coûts et de résilience d'une application reposent très largement sur ces concepts cloud, qu'il s'agisse de choisir le bon modèle de service, de dimensionner l'infrastructure, ou de répartir une application entre plusieurs régions pour la rendre plus résiliente.", "is_correct": true },
+        { "id": "c", "text": "Parce que tous les fournisseurs cloud utilisent exactement la même terminologie et les mêmes outils, rendant cette compréhension redondante une fois un seul fournisseur maîtrisé.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une application ne peut techniquement fonctionner que si elle est hébergée simultanément chez au moins trois fournisseurs cloud différents.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les décisions d'architecture (choix entre IaaS, PaaS ou SaaS selon les besoins), de coûts (paiement à l'usage, élasticité), et de résilience (répartition entre plusieurs régions ou zones de disponibilité) reposent directement sur ces concepts fondamentaux du cloud. Une équipe DevOps, souvent responsable de ces choix d'infrastructure et de déploiement, doit les maîtriser pour prendre des décisions éclairées adaptées aux besoins réels de l'application et de l'organisation.",
+      "wrong_answer_explanations": {
+        "a": "Un rôle DevOps implique très largement l'interaction avec du code (scripts d'automatisation, pipelines CI/CD, Infrastructure as Code) en plus des choix d'infrastructure ; ce n'est pas une activité limitée au seul choix d'un fournisseur cloud.",
+        "c": "Si les concepts fondamentaux (IaaS, PaaS, SaaS, élasticité...) sont largement partagés entre fournisseurs, la terminologie précise, les outils spécifiques et les modalités pratiques diffèrent bien souvent d'un fournisseur à l'autre.",
+        "d": "Une application peut parfaitement fonctionner en étant hébergée chez un seul fournisseur cloud ; l'utilisation de plusieurs fournisseurs simultanément (stratégie multi-cloud) est un choix possible, pas une obligation technique."
+      },
+      "memory_tip": "Les choix d'architecture, de coûts et de résilience d'une équipe DevOps reposent directement sur une bonne compréhension des concepts cloud fondamentaux.",
+      "concept_tested": "importance_concepts_cloud_pour_devops"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "IaaS (Infrastructure as a Service)",
+      "short_definition": "Modèle fournissant des ressources d'infrastructure de base, le client gérant lui-même le système et les applications.",
+      "concrete_example": "Louer une machine virtuelle chez un fournisseur cloud et y installer soi-même son système d'exploitation et son serveur web."
+    },
+    {
+      "term": "PaaS (Platform as a Service)",
+      "short_definition": "Modèle fournissant une plateforme prête à l'emploi pour développer et déployer une application.",
+      "concrete_example": "Déployer une application web sur une plateforme qui gère automatiquement l'exécution et la mise à l'échelle, sans configurer le serveur sous-jacent."
+    },
+    {
+      "term": "SaaS (Software as a Service)",
+      "short_definition": "Modèle fournissant une application complète et prête à l'emploi, accessible directement par l'utilisateur final.",
+      "concrete_example": "Utiliser une messagerie électronique en ligne accessible via un navigateur, sans rien installer ni gérer soi-même."
+    },
+    {
+      "term": "Modèle de responsabilité partagée",
+      "short_definition": "Répartition de la sécurité entre le fournisseur cloud (infrastructure) et le client (configuration, code, données).",
+      "concrete_example": "Le fournisseur sécurise ses centres de données ; le client configure correctement les accès à ses propres ressources cloud."
+    }
+  ]
+}

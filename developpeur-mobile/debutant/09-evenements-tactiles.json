@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "debutant",
+  "module": "Gestion des événements tactiles",
+  "lesson": {
+    "title": "Rendre une interface réactive au toucher",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "TouchableOpacity réduit temporairement l'opacité de son contenu pendant l'appui, fournissant un retour visuel confirmant que le geste a bien été détecté, avant de déclencher onPress une fois l'appui terminé."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une interface tactile mobile ne dispose d'aucun état de survol persistant comme le ':hover' web ; un retour visuel immédiat lors de l'appui est donc important pour confirmer à l'utilisateur que son geste a bien été pris en compte."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Pressable accepte une fonction en tant que prop style, recevant un objet contenant l'état 'pressed', permettant d'adapter précisément n'importe quelle propriété de style selon l'interaction en cours, plus flexible que la simple opacité de TouchableOpacity."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "onPressIn et onPressOut se déclenchent respectivement au début et à la fin d'un appui, tandis qu'onLongPress réagit à un appui prolongé. hitSlop agrandit la zone tactile réactive sans modifier la taille visuelle affichée. disabled empêche toute réaction aux interactions, y compris onPress."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un bouton tactile sans retour visuel ressemble à une sonnette silencieuse et sans lumière : on ne sait jamais si l'appui a été pris en compte. TouchableOpacity et Pressable ajoutent ce signal, indispensable en l'absence de survol à la souris."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "touch-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que fait le composant TouchableOpacity lorsqu'un utilisateur appuie dessus ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il réduit temporairement l'opacité de son contenu pendant la durée de l'appui, fournissant un retour visuel confirmant à l'utilisateur que son geste a bien été détecté, avant de déclencher la fonction fournie à sa prop onPress une fois l'appui terminé.", "is_correct": true },
+        { "id": "b", "text": "Il modifie automatiquement et de façon permanente la couleur de fond du composant, sans possibilité de revenir à son état initial.", "is_correct": false },
+        { "id": "c", "text": "Il empêche techniquement tout autre composant de la même interface de recevoir un appui tant qu'il n'a pas lui-même été relâché.", "is_correct": false },
+        { "id": "d", "text": "Il agit exactement comme un composant Text, sans offrir aucune interactivité tactile particulière.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "TouchableOpacity réduit temporairement l'opacité de son contenu pendant la durée de l'appui, fournissant un retour visuel confirmant à l'utilisateur que son geste a bien été détecté, avant de déclencher la fonction fournie à sa prop onPress une fois l'appui terminé.",
+      "wrong_answer_explanations": {
+        "b": "La réduction d'opacité de TouchableOpacity est temporaire, limitée à la durée de l'appui ; le composant retrouve son opacité normale une fois l'appui terminé.",
+        "c": "TouchableOpacity ne bloque aucun autre composant de l'interface ; chaque composant tactile gère ses propres interactions indépendamment des autres.",
+        "d": "TouchableOpacity offre justement une interactivité tactile propre, avec retour visuel et déclenchement de onPress, contrairement à Text qui n'est pas interactif par défaut."
+      },
+      "memory_tip": "TouchableOpacity réduit l'opacité pendant l'appui, un retour visuel confirmant que le geste a été détecté.",
+      "concept_tested": "definition_touchableopacity"
+    },
+    {
+      "id_temp": "touch-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Contrairement à une interface web utilisant une souris (où un état ':hover' peut indiquer qu'un élément est survolé avant même d'être cliqué), une interface tactile mobile ne dispose d'aucun état de survol persistant ; un retour visuel immédiat lors de l'appui (comme celui fourni par TouchableOpacity ou Pressable) est donc important pour confirmer à l'utilisateur que son geste a bien été détecté.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : une interface tactile mobile ne dispose d'aucun état de survol persistant comme le ':hover' web. Un retour visuel immédiat lors de l'appui est donc important pour confirmer à l'utilisateur que son geste a bien été détecté.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : l'absence de souris et donc de survol persistant est justement ce qui rend le retour visuel au toucher particulièrement important en mobile."
+      },
+      "memory_tip": "Sans état de survol à la souris, le retour visuel immédiat à l'appui confirme à l'utilisateur que son geste a été détecté.",
+      "concept_tested": "importance_retour_visuel_tactile"
+    },
+    {
+      "id_temp": "touch-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la prop déclenchant une action lors d'un appui prolongé.",
+      "code_snippet": "La prop ___ d'un composant tactile comme Pressable permet de déclencher une action lorsque l'utilisateur maintient un appui prolongé, plutôt qu'un simple appui bref.",
+      "choices": [
+        { "id": "a", "text": "onPress", "is_correct": false },
+        { "id": "b", "text": "onLongPress", "is_correct": true },
+        { "id": "c", "text": "onPressIn", "is_correct": false },
+        { "id": "d", "text": "onDoublePress", "is_correct": false }
+      ],
+      "correct_answer_explanation": "onLongPress déclenche une action lorsque l'utilisateur maintient un appui prolongé sur le composant, plutôt qu'un simple appui bref déclenchant onPress.",
+      "wrong_answer_explanations": {
+        "a": "onPress se déclenche après un appui bref et complet (posé puis relevé), pas spécifiquement après un appui prolongé.",
+        "c": "onPressIn se déclenche dès le tout début de l'appui, indépendamment de sa durée ; ce n'est pas spécifique à un appui prolongé.",
+        "d": "onDoublePress n'est pas une prop standard des composants tactiles de React Native ; un double appui nécessiterait une logique personnalisée."
+      },
+      "memory_tip": "onLongPress réagit spécifiquement à un appui maintenu, contrairement à onPress qui réagit à un appui bref.",
+      "concept_tested": "definition_onlongpress"
+    },
+    {
+      "id_temp": "touch-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il visuellement pendant que l'utilisateur maintient son doigt appuyé sur ce bouton, avant de le relâcher ?",
+      "code_snippet": "function Bouton() {\n  return (\n    <Pressable\n      style={({ pressed }) => ({\n        backgroundColor: pressed ? 'darkblue' : 'blue',\n        padding: 10\n      })}\n    >\n      <Text>Valider</Text>\n    </Pressable>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Rien ne change visuellement, la fonction transmise à la prop style de Pressable n'étant jamais réellement exécutée par React Native.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu se produit, la prop style de Pressable ne pouvant techniquement recevoir qu'un objet de style fixe, jamais une fonction.", "is_correct": false },
+        { "id": "c", "text": "Le fond du bouton passe de 'blue' à 'darkblue' pendant toute la durée de l'appui, car Pressable appelle la fonction fournie à sa prop style avec un objet contenant la valeur booléenne 'pressed' (true pendant l'appui), permettant d'adapter dynamiquement le style selon l'état d'interaction en cours.", "is_correct": true },
+        { "id": "d", "text": "Le texte 'Valider' disparaît temporairement pendant l'appui, remplacé par un indicateur de chargement générique fourni automatiquement par Pressable.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Pressable appelle la fonction fournie à sa prop style avec un objet contenant la valeur booléenne 'pressed' (true pendant l'appui). Le fond du bouton passe donc de 'blue' à 'darkblue' pendant toute la durée de l'appui, permettant d'adapter dynamiquement le style selon l'état d'interaction en cours.",
+      "wrong_answer_explanations": {
+        "a": "La fonction transmise à la prop style de Pressable est justement exécutée par React Native, à chaque changement d'état d'interaction (pressé ou non).",
+        "b": "La prop style de Pressable accepte parfaitement une fonction, recevant un objet contenant l'état 'pressed' ; c'est même l'un de ses principaux avantages par rapport à TouchableOpacity.",
+        "d": "Pressable ne fournit aucun indicateur de chargement automatique ; le contenu affiché reste celui défini explicitement par le développeur, ici le texte 'Valider'."
+      },
+      "memory_tip": "La prop style de Pressable peut être une fonction recevant { pressed }, permettant un style dynamique selon l'interaction.",
+      "concept_tested": "style_fonction_pressable"
+    },
+    {
+      "id_temp": "touch-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque composant ou prop tactile à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "TouchableOpacity", "right": "Composant tactile réduisant l'opacité de son contenu pendant l'appui, pour fournir un retour visuel simple" },
+        { "left": "Pressable", "right": "Composant tactile plus flexible, permettant un style ou un comportement dépendant précisément de l'état d'interaction (pressé ou non)" },
+        { "left": "onLongPress", "right": "Prop déclenchant une action lorsque l'utilisateur maintient un appui prolongé sur le composant" },
+        { "left": "hitSlop", "right": "Prop agrandissant la zone tactile réactive d'un composant, sans modifier sa taille visuelle affichée" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent les principaux mécanismes tactiles de React Native : TouchableOpacity et Pressable réagissent au toucher, onLongPress détecte un appui prolongé, et hitSlop élargit la zone réactive.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "TouchableOpacity et Pressable réagissent au toucher, onLongPress détecte un appui prolongé, hitSlop élargit la zone réactive.",
+      "concept_tested": "elements_tactiles_react_native"
+    },
+    {
+      "id_temp": "touch-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "À quoi sert la prop hitSlop sur un composant tactile comme TouchableOpacity ou Pressable ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle définit la couleur affichée pendant l'appui, remplaçant ainsi la nécessité de calculer soi-même un style conditionnel.", "is_correct": false },
+        { "id": "b", "text": "Elle limite la fréquence à laquelle un utilisateur peut appuyer sur le même composant, empêchant les appuis répétés trop rapprochés.", "is_correct": false },
+        { "id": "c", "text": "Elle convertit automatiquement n'importe quel composant, y compris un simple View, en composant capable de répondre à un appui, sans autre configuration nécessaire.", "is_correct": false },
+        { "id": "d", "text": "Elle agrandit la zone tactile réactive d'un composant au-delà de ses limites visuelles affichées, permettant par exemple de faciliter l'appui sur une petite icône, sans pour autant modifier sa taille ou son apparence visuelle à l'écran.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "hitSlop agrandit la zone tactile réactive d'un composant au-delà de ses limites visuelles affichées, permettant par exemple de faciliter l'appui sur une petite icône, sans pour autant modifier sa taille ou son apparence visuelle à l'écran.",
+      "wrong_answer_explanations": {
+        "a": "hitSlop n'a aucun rapport avec la couleur affichée pendant l'appui ; c'est une propriété de style séparée (comme le style fonction de Pressable) qui gère cet aspect.",
+        "b": "hitSlop ne limite aucune fréquence d'appui ; une telle limitation nécessiterait une logique personnalisée distincte, par exemple via un état ou un délai.",
+        "c": "hitSlop s'applique uniquement à un composant déjà tactile (comme TouchableOpacity ou Pressable) ; elle ne transforme pas un View non tactile en composant réactif au toucher."
+      },
+      "memory_tip": "hitSlop agrandit la zone tactile réactive, sans changer la taille visuelle affichée du composant.",
+      "concept_tested": "definition_hitslop"
+    },
+    {
+      "id_temp": "touch-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Appuyer sur ce bouton ne déclenche jamais la fonction onValider, bien qu'aucune erreur ne s'affiche. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function BoutonValider({ onValider }) {\n2:   return (\n3:     <View onPress={onValider}>\n4:       <Text>Valider</Text>\n5:     </View>\n6:   );\n7: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : le composant View ne gère techniquement aucune interaction tactile et ignore silencieusement toute prop onPress qui lui est transmise ; pour réagir à un appui, il faut utiliser un composant tactile dédié comme TouchableOpacity ou Pressable, qui prennent réellement en charge cette prop.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1 : une fonction reçue en prop (comme onValider) ne peut techniquement jamais être renommée ou utilisée sous un autre nom à l'intérieur du composant qui la reçoit.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : un composant Text ne peut techniquement pas être un enfant direct d'un composant recevant une prop onPress, quel que soit ce composant.", "is_correct": false },
+        { "id": "d", "text": "Ligne 2 : un composant fonctionnel destiné à réagir à un appui doit obligatoirement être déclaré comme une classe, jamais comme une fonction.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le composant View ne gère techniquement aucune interaction tactile et ignore silencieusement toute prop onPress qui lui est transmise. Pour réagir à un appui, il faut utiliser un composant tactile dédié comme TouchableOpacity ou Pressable, qui prennent réellement en charge cette prop. Il faudrait remplacer le View par un Pressable ou un TouchableOpacity à la ligne 3.",
+      "wrong_answer_explanations": {
+        "b": "Une fonction reçue en prop peut parfaitement être utilisée telle quelle (ou renommée localement) à l'intérieur du composant qui la reçoit ; ce n'est pas une contrainte technique en cause ici.",
+        "c": "Un composant Text peut parfaitement être l'enfant d'un composant tactile recevant une prop onPress, comme un Pressable ou un TouchableOpacity ; ce n'est absolument pas interdit.",
+        "d": "Un composant fonctionnel peut parfaitement réagir à un appui, à condition d'utiliser un composant tactile adapté (Pressable, TouchableOpacity) ; il n'existe aucune obligation d'utiliser une classe pour cela."
+      },
+      "memory_tip": "View ignore silencieusement une prop onPress ; utiliser Pressable ou TouchableOpacity pour réagir réellement à un appui.",
+      "concept_tested": "erreur_view_sans_gestion_tactile"
+    },
+    {
+      "id_temp": "touch-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques de construction d'un bouton tactile personnalisé avec Pressable.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Ajouter éventuellement une prop hitSlop pour agrandir la zone tactile réactive" },
+        { "id": "b", "text": "Envelopper le contenu à rendre interactif dans un composant Pressable" },
+        { "id": "c", "text": "Adapter le style du composant selon l'état pressé, via une fonction transmise à sa prop style" },
+        { "id": "d", "text": "Fournir une fonction à la prop onPress du Pressable" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On enveloppe d'abord le contenu dans un Pressable, puis on lui fournit une fonction via onPress. On adapte ensuite le style selon l'état pressé via une fonction transmise à la prop style, avant d'ajouter éventuellement une prop hitSlop pour agrandir la zone tactile réactive.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Envelopper dans Pressable → fournir onPress → styliser selon l'état pressé → ajouter hitSlop si nécessaire.",
+      "concept_tested": "ordre_construction_bouton_pressable"
+    },
+    {
+      "id_temp": "touch-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Les props onPressIn et onPressOut se déclenchent respectivement au tout début et à la toute fin d'un appui tactile, tandis que onPress ne se déclenche qu'après un appui complet (le doigt étant posé puis relevé alors qu'il se trouve toujours sur le composant), ce qui en fait des événements distincts et complémentaires.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : onPressIn et onPressOut se déclenchent respectivement au début et à la fin d'un appui, tandis qu'onPress ne se déclenche qu'après un appui complet, réussi sur le composant. Ce sont des événements distincts, utiles pour des besoins différents.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : ces trois événements couvrent des moments différents du cycle d'un appui tactile, et peuvent être utilisés ensemble ou séparément selon le besoin."
+      },
+      "memory_tip": "onPressIn démarre l'appui, onPressOut le termine, onPress ne réagit qu'à un appui complet et réussi.",
+      "concept_tested": "distinction_onpressin_onpressout_onpress"
+    },
+    {
+      "id_temp": "touch-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la prop agrandissant la zone tactile réactive d'un composant.",
+      "code_snippet": "La prop ___ permet d'agrandir la zone tactile réactive d'un composant, au-delà de sa taille visuelle affichée à l'écran, sans modifier son apparence.",
+      "choices": [
+        { "id": "a", "text": "touchArea", "is_correct": false },
+        { "id": "b", "text": "hitSlop", "is_correct": true },
+        { "id": "c", "text": "pressArea", "is_correct": false },
+        { "id": "d", "text": "expandTouch", "is_correct": false }
+      ],
+      "correct_answer_explanation": "hitSlop permet d'agrandir la zone tactile réactive d'un composant, au-delà de sa taille visuelle affichée à l'écran, sans modifier son apparence, ce qui est utile notamment pour les petites icônes.",
+      "wrong_answer_explanations": {
+        "a": "touchArea n'est pas le nom de la prop standard de React Native pour cet usage ; c'est hitSlop qui remplit ce rôle.",
+        "c": "pressArea n'est pas une prop standard de React Native ; c'est hitSlop qui permet d'agrandir la zone tactile réactive.",
+        "d": "expandTouch n'est pas le nom de la prop standard de React Native pour cet usage ; c'est hitSlop qui remplit ce rôle."
+      },
+      "memory_tip": "hitSlop agrandit la zone tactile réactive d'un composant, sans modifier son apparence visuelle.",
+      "concept_tested": "identification_hitslop"
+    },
+    {
+      "id_temp": "touch-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi Pressable est-il souvent préféré à TouchableOpacity lorsqu'un comportement ou un style de retour visuel plus personnalisé est nécessaire, au-delà d'une simple réduction d'opacité ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que TouchableOpacity ne peut techniquement contenir aucun composant Text à l'intérieur, contrairement à Pressable.", "is_correct": false },
+        { "id": "b", "text": "Parce que Pressable est le seul composant tactile de React Native capable de déclencher une fonction onPress, TouchableOpacity ne le pouvant techniquement pas.", "is_correct": false },
+        { "id": "c", "text": "Parce que Pressable accepte une fonction en tant que valeur de sa prop style (recevant un objet contenant l'état 'pressed'), permettant d'adapter précisément n'importe quelle propriété de style selon l'état d'interaction en cours, alors que TouchableOpacity se limite essentiellement à faire varier automatiquement l'opacité de son contenu pendant l'appui.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un composant Pressable consomme systématiquement moins de ressources qu'un TouchableOpacity, quel que soit le contenu affiché à l'intérieur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Pressable accepte une fonction en tant que valeur de sa prop style, recevant un objet contenant l'état 'pressed'. Cela permet d'adapter précisément n'importe quelle propriété de style (couleur, taille, ombre...) selon l'état d'interaction en cours, alors que TouchableOpacity se limite essentiellement à faire varier automatiquement l'opacité de son contenu pendant l'appui.",
+      "wrong_answer_explanations": {
+        "a": "TouchableOpacity peut parfaitement contenir un composant Text (ou tout autre composant) à l'intérieur ; ce n'est absolument pas une limitation de ce composant.",
+        "b": "TouchableOpacity peut parfaitement déclencher une fonction via sa prop onPress, au même titre que Pressable ; les deux composants prennent en charge cette prop.",
+        "d": "Il n'existe aucune garantie systématique que Pressable consomme moins de ressources que TouchableOpacity ; le choix entre les deux dépend surtout du niveau de personnalisation du retour visuel souhaité."
+      },
+      "memory_tip": "Pressable permet un style entièrement personnalisé via une fonction recevant l'état 'pressed', au-delà de la simple opacité de TouchableOpacity.",
+      "concept_tested": "avantage_pressable_vs_touchableopacity"
+    },
+    {
+      "id_temp": "touch-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Si la prop 'enCours' vaut true au moment où l'utilisateur appuie sur ce composant, que se passe-t-il ?",
+      "code_snippet": "function BoutonEnvoyer({ envoyer, enCours }) {\n  return (\n    <Pressable onPress={envoyer} disabled={enCours}>\n      <Text>{enCours ? 'Envoi...' : 'Envoyer'}</Text>\n    </Pressable>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "La fonction 'envoyer' est tout de même appelée normalement, la prop disabled n'ayant aucun effet réel sur le comportement de Pressable.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu se produit, un Pressable ne pouvant techniquement pas recevoir simultanément les props onPress et disabled.", "is_correct": false },
+        { "id": "c", "text": "Le texte affiché change immédiatement en 'Envoyer', quelle que soit la valeur de 'enCours', avant que 'envoyer' ne soit appelée.", "is_correct": false },
+        { "id": "d", "text": "La fonction 'envoyer' n'est pas appelée : lorsque disabled vaut true, Pressable ignore les interactions tactiles reçues, empêchant onPress de se déclencher, ce qui permet ici d'éviter un envoi multiple pendant qu'un envoi précédent est encore en cours.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Lorsque disabled vaut true (ici parce que 'enCours' vaut true), Pressable ignore les interactions tactiles reçues, empêchant onPress de se déclencher. Cela permet d'éviter un envoi multiple pendant qu'un envoi précédent est encore en cours, la fonction 'envoyer' n'étant donc pas appelée.",
+      "wrong_answer_explanations": {
+        "a": "La prop disabled a un effet réel et documenté sur Pressable : lorsqu'elle vaut true, les interactions tactiles sont ignorées, empêchant précisément l'appel de la fonction onPress.",
+        "b": "Un Pressable peut parfaitement recevoir simultanément onPress et disabled ; ces deux props sont complémentaires et couramment utilisées ensemble pour ce type de scénario.",
+        "c": "Le texte affiché dépend de la valeur de 'enCours' transmise en prop, qui ne change pas du simple fait que l'utilisateur appuie sur un bouton désactivé ; il resterait donc 'Envoi...' tant que 'enCours' reste true."
+      },
+      "memory_tip": "disabled={true} sur un composant tactile empêche onPress de se déclencher, même si l'utilisateur appuie dessus.",
+      "concept_tested": "comportement_disabled_pressable"
+    },
+    {
+      "id_temp": "touch-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce bouton reste toujours cliquable lorsque le formulaire est invalide, et devient au contraire injoignable dès que le formulaire est valide, l'inverse du comportement attendu. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function BoutonEnvoyer({ envoyer, formulaireValide }) {\n2:   return (\n3:     <Pressable onPress={envoyer} disabled={formulaireValide}>\n4:       <Text>Envoyer</Text>\n5:     </Pressable>\n6:   );\n7: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : la prop disabled est directement liée à 'formulaireValide', ce qui désactive le bouton précisément lorsque le formulaire est valide (et l'active lorsqu'il est invalide) ; la logique attendue est inversée. Il faudrait utiliser disabled={!formulaireValide} pour que le bouton soit désactivé uniquement lorsque le formulaire n'est pas valide.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1 : un composant fonctionnel ne peut techniquement recevoir qu'une seule prop de type booléen à la fois, jamais deux comme 'envoyer' et 'formulaireValide' simultanément.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : la prop disabled ne peut techniquement recevoir qu'une valeur littérale (true ou false), jamais une variable ou une expression calculée.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : un composant Text ne peut techniquement pas être l'unique enfant d'un Pressable disposant d'une prop disabled.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La prop disabled est directement liée à 'formulaireValide', ce qui désactive le bouton précisément lorsque le formulaire est valide (et l'active lorsqu'il est invalide) : la logique attendue est inversée. Il faudrait utiliser disabled={!formulaireValide} pour que le bouton soit désactivé uniquement lorsque le formulaire n'est pas valide.",
+      "wrong_answer_explanations": {
+        "b": "Un composant fonctionnel peut parfaitement recevoir plusieurs props booléennes simultanément ; ce n'est absolument pas une limitation technique.",
+        "c": "La prop disabled accepte parfaitement une variable ou une expression calculée (comme formulaireValide ou !formulaireValide), pas uniquement une valeur littérale fixe.",
+        "d": "Un composant Text peut parfaitement être l'unique enfant d'un Pressable, quelle que soit la valeur de sa prop disabled ; ce n'est pas une restriction technique."
+      },
+      "memory_tip": "Vérifier toujours le sens de la condition transmise à disabled : une inversion de logique désactive le bouton au mauvais moment.",
+      "concept_tested": "erreur_logique_inversee_disabled"
+    },
+    {
+      "id_temp": "touch-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque événement ou prop tactile à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "onPressIn", "right": "Événement déclenché au tout début d'un appui tactile, dès que le doigt touche le composant" },
+        { "left": "onPressOut", "right": "Événement déclenché à la toute fin d'un appui tactile, lorsque le doigt est relevé ou quitte la zone du composant" },
+        { "left": "disabled", "right": "Prop empêchant un composant tactile de réagir aux interactions, y compris le déclenchement de onPress" },
+        { "left": "style (fonction, Pressable)", "right": "Fonction recevant un objet contenant l'état 'pressed', permettant d'adapter dynamiquement le style selon l'interaction en cours" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent le cycle complet d'une interaction tactile personnalisée : onPressIn et onPressOut marquent le début et la fin de l'appui, disabled contrôle la réactivité globale, et la fonction style adapte l'apparence selon l'état d'interaction.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "onPressIn/onPressOut marquent le début/fin de l'appui, disabled contrôle la réactivité, la fonction style adapte l'apparence.",
+      "concept_tested": "evenements_props_tactiles_synthese"
+    },
+    {
+      "id_temp": "touch-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi porter une attention particulière au retour visuel et au comportement des composants tactiles (TouchableOpacity, Pressable, hitSlop, disabled...) est-il particulièrement important en développement mobile, plus que sur une interface pilotée à la souris ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'afficher plus d'un seul composant tactile par écran, quelle que soit la complexité de l'interface.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une interface tactile mobile ne dispose d'aucun état de survol persistant permettant à l'utilisateur d'anticiper une interaction avant de la déclencher ; un retour visuel clair pendant l'appui, une zone tactile suffisamment grande (via hitSlop si nécessaire), et un comportement cohérent des états désactivés deviennent donc essentiels pour que l'utilisateur comprenne immédiatement si son geste a bien été pris en compte.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois un composant tactile correctement configuré, il devient inutile de tester l'application sur un appareil réel avant sa publication.", "is_correct": false },
+        { "id": "d", "text": "Parce que TouchableOpacity et Pressable remplacent entièrement le besoin de gérer un état ou des props au sein du composant qui les utilise.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une interface tactile mobile ne dispose d'aucun état de survol persistant permettant à l'utilisateur d'anticiper une interaction avant de la déclencher. Un retour visuel clair pendant l'appui, une zone tactile suffisamment grande (via hitSlop si nécessaire), et un comportement cohérent des états désactivés deviennent donc essentiels pour que l'utilisateur comprenne immédiatement si son geste a bien été pris en compte, comme illustré tout au long de ce module.",
+      "wrong_answer_explanations": {
+        "a": "Un écran peut parfaitement contenir de nombreux composants tactiles simultanément ; ce n'est absolument pas limité à un seul par écran.",
+        "c": "Une configuration correcte des composants tactiles en code ne dispense jamais de tester l'application sur un appareil réel, les sensations tactiles réelles pouvant différer d'un simulateur.",
+        "d": "TouchableOpacity et Pressable gèrent les interactions tactiles, mais ne remplacent en rien la nécessité de gérer un état (comme 'enCours' ou 'formulaireValide') ou des props au sein du composant qui les utilise."
+      },
+      "memory_tip": "Sans état de survol à la souris, le retour visuel, la zone tactile suffisante et les états désactivés cohérents sont essentiels sur mobile.",
+      "concept_tested": "importance_globale_composants_tactiles"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "TouchableOpacity",
+      "short_definition": "Composant tactile réduisant l'opacité de son contenu pendant l'appui, pour fournir un retour visuel simple.",
+      "concrete_example": "<TouchableOpacity onPress={() => alert('Appuyé')}><Text>Valider</Text></TouchableOpacity>"
+    },
+    {
+      "term": "Pressable",
+      "short_definition": "Composant tactile flexible, permettant un style ou un comportement dépendant précisément de l'état d'interaction (pressé ou non).",
+      "concrete_example": "<Pressable style={({ pressed }) => ({ opacity: pressed ? 0.5 : 1 })}><Text>Valider</Text></Pressable>"
+    },
+    {
+      "term": "hitSlop",
+      "short_definition": "Prop agrandissant la zone tactile réactive d'un composant, sans modifier sa taille visuelle affichée.",
+      "concrete_example": "<Pressable hitSlop={10}><Icone nom=\"fermer\" /></Pressable> facilite l'appui sur une petite icône."
+    },
+    {
+      "term": "onLongPress",
+      "short_definition": "Prop déclenchant une action lorsque l'utilisateur maintient un appui prolongé sur le composant.",
+      "concrete_example": "<Pressable onLongPress={() => afficherOptions()}><Text>Message</Text></Pressable>"
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "debutant",
+  "module": "Appels réseau et API",
+  "lesson": {
+    "title": "Récupérer des données distantes avec fetch",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "fetch déclenche une requête réseau HTTP vers une URL donnée, et retourne une Promise se résolvant avec un objet représentant la réponse. Le contenu réel de cette réponse (par exemple au format JSON) doit être extrait via une étape supplémentaire, comme response.json(), qui retourne elle-même une Promise."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une requête réseau prend un temps variable et souvent perceptible par l'utilisateur. Un état de chargement (isLoading, via useState) permet d'afficher un indicateur visuel comme ActivityIndicator tant que la requête est en cours, évitant un écran qui semble figé."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Envelopper un appel à fetch dans un bloc try/catch permet de détecter et de gérer une erreur réseau (comme l'absence de connexion), plutôt que de laisser l'application se comporter de façon imprévisible."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un appel fetch placé directement dans le corps d'un composant s'exécute à chaque rendu ; combiné à une mise à jour d'état déclenchée par sa réponse, cela peut entraîner une boucle de requêtes répétées sans fin. Un useEffect avec un tableau de dépendances vide garantit une exécution unique, après le premier rendu."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "fetch ressemble à envoyer une lettre et attendre une réponse par courrier : recevoir l'enveloppe (la réponse) ne signifie pas encore avoir lu son contenu (response.json()) ; les deux étapes prennent chacune leur propre temps d'attente."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "reseau-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que fait fondamentalement l'appel fetch('https://api.exemple.com/produits') en React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il déclenche une requête réseau HTTP vers l'URL indiquée, et retourne une Promise se résolvant (une fois la réponse du serveur reçue) avec un objet représentant cette réponse, dont le contenu doit ensuite être extrait via une étape supplémentaire, comme response.json().", "is_correct": true },
+        { "id": "b", "text": "Il retourne immédiatement et de façon synchrone les données JSON demandées, sans aucune attente ni notion de promesse.", "is_correct": false },
+        { "id": "c", "text": "Il enregistre automatiquement l'URL fournie dans le stockage local de l'application, via AsyncStorage, avant même d'effectuer la moindre requête réseau.", "is_correct": false },
+        { "id": "d", "text": "Il ne peut être utilisé qu'à l'intérieur d'un composant Text, aucun autre composant ne pouvant déclencher un appel réseau.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "fetch déclenche une requête réseau HTTP vers l'URL indiquée, et retourne une Promise se résolvant, une fois la réponse du serveur reçue, avec un objet représentant cette réponse. Le contenu réel de cette réponse doit ensuite être extrait via une étape supplémentaire, comme response.json().",
+      "wrong_answer_explanations": {
+        "b": "fetch est fondamentalement asynchrone : il ne retourne jamais directement les données demandées de façon synchrone, mais une Promise à attendre via await ou .then.",
+        "c": "fetch n'a aucun rapport avec AsyncStorage ; c'est un mécanisme de requête réseau, totalement indépendant du stockage local persistant.",
+        "d": "fetch peut être appelé depuis n'importe quelle fonction JavaScript de l'application, pas uniquement à l'intérieur d'un composant Text ; ce n'est pas une restriction technique."
+      },
+      "memory_tip": "fetch retourne une Promise se résolvant avec la réponse ; il faut ensuite extraire son contenu via une étape supplémentaire comme response.json().",
+      "concept_tested": "definition_fetch"
+    },
+    {
+      "id_temp": "reseau-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : L'appel à fetch se résout une première fois lorsque les en-têtes de la réponse du serveur sont reçus, mais le contenu réel de cette réponse (par exemple au format JSON) doit être extrait via une étape supplémentaire, comme response.json(), qui retourne elle-même une nouvelle Promise à attendre séparément.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : fetch se résout une première fois avec un objet de réponse, mais son contenu doit être extrait via une étape supplémentaire comme response.json(), qui retourne elle-même une nouvelle Promise à attendre séparément.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : ce fonctionnement en deux étapes (réponse, puis contenu de la réponse) est une caractéristique fondamentale de fetch."
+      },
+      "memory_tip": "fetch se résout d'abord avec la réponse ; son contenu (via response.json()) nécessite une seconde attente distincte.",
+      "concept_tested": "double_etape_fetch"
+    },
+    {
+      "id_temp": "reseau-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la méthode extrayant le contenu JSON d'une réponse.",
+      "code_snippet": "const reponse = await fetch('https://api.exemple.com/produits');\nconst donnees = await reponse.___();",
+      "choices": [
+        { "id": "a", "text": "text", "is_correct": false },
+        { "id": "b", "text": "json", "is_correct": true },
+        { "id": "c", "text": "data", "is_correct": false },
+        { "id": "d", "text": "body", "is_correct": false }
+      ],
+      "correct_answer_explanation": "reponse.json() extrait et interprète le corps de la réponse comme du JSON, retournant une Promise se résolvant avec les données ainsi obtenues.",
+      "wrong_answer_explanations": {
+        "a": "reponse.text() existe bien, mais retourne le corps de la réponse sous forme de texte brut, sans l'interpréter comme du JSON.",
+        "c": "data n'est pas une méthode standard de l'objet réponse retourné par fetch ; c'est json() qui remplit ce rôle pour du contenu JSON.",
+        "d": "body est une propriété brute de l'objet réponse (un flux de données), pas une méthode retournant directement les données interprétées comme du JSON."
+      },
+      "memory_tip": "reponse.json() extrait et interprète le corps d'une réponse fetch comme du JSON.",
+      "concept_tested": "definition_response_json"
+    },
+    {
+      "id_temp": "reseau-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "En supposant que le serveur réponde avec un tableau JSON de 5 produits, qu'affiche console.log(donnees.length) ?",
+      "code_snippet": "async function chargerProduits() {\n  const reponse = await fetch('https://api.exemple.com/produits');\n  const donnees = await reponse.json();\n  console.log(donnees.length);\n}",
+      "choices": [
+        { "id": "a", "text": "Une Promise en attente, la propriété length n'étant techniquement jamais accessible sur une valeur obtenue via reponse.json().", "is_correct": false },
+        { "id": "b", "text": "undefined, fetch ne pouvant techniquement retourner un tableau contenant plusieurs éléments, uniquement un seul objet à la fois.", "is_correct": false },
+        { "id": "c", "text": "5, car reponse.json() est attendue via await, ce qui donne à 'donnees' la valeur réelle du tableau JSON renvoyé par le serveur (une fois celui-ci entièrement reçu et interprété), dont la propriété length reflète alors le nombre d'éléments qu'il contient.", "is_correct": true },
+        { "id": "d", "text": "0, un tableau obtenu via fetch étant toujours initialement vide, quel que soit le contenu réellement renvoyé par le serveur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "reponse.json() est attendue via await, ce qui donne à 'donnees' la valeur réelle du tableau JSON renvoyé par le serveur, une fois celui-ci entièrement reçu et interprété. Sa propriété length reflète alors le nombre d'éléments qu'il contient, soit 5.",
+      "wrong_answer_explanations": {
+        "a": "Le mot-clé await attend justement la résolution complète de reponse.json() ; 'donnees' contient donc la valeur réelle du tableau, sur laquelle length est parfaitement accessible.",
+        "b": "fetch peut parfaitement recevoir en réponse un tableau JSON contenant plusieurs éléments ; ce n'est absolument pas limité à un seul objet.",
+        "d": "Le tableau obtenu reflète exactement le contenu renvoyé par le serveur ; rien ne le réinitialise systématiquement à un tableau vide."
+      },
+      "memory_tip": "Une fois reponse.json() résolue via await, la variable contient les données réelles renvoyées par le serveur.",
+      "concept_tested": "fonctionnement_fetch_json_await"
+    },
+    {
+      "id_temp": "reseau-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément lié aux appels réseau à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "fetch", "right": "Fonction déclenchant une requête réseau HTTP vers une URL donnée, retournant une Promise se résolvant avec la réponse du serveur" },
+        { "left": "response.json()", "right": "Méthode extrayant et interprétant le corps d'une réponse comme du JSON, retournant elle-même une Promise" },
+        { "left": "État de chargement (isLoading)", "right": "Donnée d'état signalant qu'une requête réseau est en cours, permettant d'afficher un indicateur visuel adapté à l'utilisateur" },
+        { "left": "ActivityIndicator", "right": "Composant React Native affichant une icône de chargement animée, typiquement affichée pendant qu'une requête réseau est en cours" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent le cycle de base d'un appel réseau : fetch déclenche la requête, response.json() en extrait le contenu, et isLoading avec ActivityIndicator informent visuellement l'utilisateur de l'attente en cours.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "fetch déclenche, response.json() extrait, isLoading signale l'attente, ActivityIndicator l'affiche visuellement.",
+      "concept_tested": "elements_appels_reseau"
+    },
+    {
+      "id_temp": "reseau-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il important de gérer un état de chargement (comme isLoading, via useState) pendant qu'une requête réseau est en cours, plutôt que de laisser l'écran dans un état intermédiaire non explicite ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un état de chargement accélère techniquement la vitesse réelle de la requête réseau sous-jacente, en réduisant le temps de réponse du serveur.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'il est techniquement obligatoire d'utiliser un état de chargement pour que fetch fonctionne, une requête sans isLoading provoquant systématiquement une erreur.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un état de chargement remplace entièrement le besoin d'attendre la Promise retournée par fetch avant d'utiliser les données reçues.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une requête réseau prend un temps variable et souvent perceptible par l'utilisateur ; sans indication visuelle claire (comme un indicateur de chargement affiché tant qu'isLoading vaut true), l'écran peut sembler figé ou en panne pendant cette attente, ce qui nuit à l'expérience perçue de l'application.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une requête réseau prend un temps variable et souvent perceptible par l'utilisateur. Sans indication visuelle claire, comme un indicateur de chargement affiché tant qu'isLoading vaut true, l'écran peut sembler figé ou en panne pendant cette attente, ce qui nuit à l'expérience perçue de l'application.",
+      "wrong_answer_explanations": {
+        "a": "Un état de chargement n'a strictement aucun effet sur la vitesse réelle de la requête réseau ou du serveur ; il ne fait qu'informer visuellement l'utilisateur pendant l'attente.",
+        "b": "fetch fonctionne parfaitement sans aucun état de chargement associé ; isLoading est une bonne pratique d'expérience utilisateur, pas une exigence technique de fetch.",
+        "c": "Un état de chargement ne remplace en rien l'attente de la Promise retournée par fetch ; il s'agit de deux mécanismes complémentaires et indépendants."
+      },
+      "memory_tip": "Un état de chargement évite qu'un écran semble figé pendant l'attente, souvent perceptible, d'une requête réseau.",
+      "concept_tested": "importance_etat_chargement"
+    },
+    {
+      "id_temp": "reseau-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "L'indicateur de chargement (ActivityIndicator) reste affiché indéfiniment, même une fois les produits correctement récupérés et affichables. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function EcranProduits() {\n2:   const [chargement, setChargement] = useState(true);\n3:   const [produits, setProduits] = useState([]);\n4: \n5:   useEffect(() => {\n6:     async function charger() {\n7:       const reponse = await fetch('https://api.exemple.com/produits');\n8:       const donnees = await reponse.json();\n9:       setProduits(donnees);\n10:     }\n11:     charger();\n12:   }, []);\n13: \n14:   return chargement ? <ActivityIndicator /> : <FlatList data={produits} />;\n15: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 6-11 : la fonction charger met bien à jour 'produits' via setProduits, mais n'appelle jamais setChargement(false) une fois la requête terminée ; l'état 'chargement' restant indéfiniment à true (sa valeur initiale), le composant continue d'afficher l'ActivityIndicator plutôt que la FlatList.", "is_correct": true },
+        { "id": "b", "text": "Ligne 12 : le tableau vide ([]) transmis en second argument à useEffect empêche techniquement toute exécution du code qu'il contient, quel que soit son contenu.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : useState([]) ne peut techniquement pas être utilisé comme valeur initiale d'un état destiné à contenir des données reçues via fetch.", "is_correct": false },
+        { "id": "d", "text": "Ligne 14 : un opérateur ternaire (condition ? a : b) ne peut techniquement pas être utilisé pour choisir entre deux composants différents à afficher.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction charger met bien à jour 'produits' via setProduits, mais n'appelle jamais setChargement(false) une fois la requête terminée. L'état 'chargement' restant indéfiniment à true (sa valeur initiale), le composant continue d'afficher l'ActivityIndicator plutôt que la FlatList. Il faudrait ajouter setChargement(false) après la ligne 9.",
+      "wrong_answer_explanations": {
+        "b": "Un tableau de dépendances vide ([]) en second argument de useEffect signifie au contraire que le code qu'il contient s'exécute bien, mais une seule fois, après le premier rendu ; il n'empêche absolument pas cette exécution.",
+        "c": "useState([]) est parfaitement valide comme valeur initiale pour un état destiné à contenir un tableau de données, y compris celles reçues via fetch.",
+        "d": "Un opérateur ternaire est une syntaxe parfaitement valide et couramment utilisée pour choisir entre deux composants JSX différents à retourner selon une condition."
+      },
+      "memory_tip": "Oublier de repasser l'état de chargement à false une fois la requête terminée laisse l'indicateur de chargement affiché indéfiniment.",
+      "concept_tested": "erreur_chargement_jamais_desactive"
+    },
+    {
+      "id_temp": "reseau-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'un cycle complet d'appel réseau avec gestion du chargement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Mettre à jour l'état des données et repasser l'état de chargement à false" },
+        { "id": "b", "text": "Définir l'état de chargement à true avant de démarrer la requête" },
+        { "id": "c", "text": "Extraire le contenu de la réponse via response.json()" },
+        { "id": "d", "text": "Appeler fetch et attendre la réponse via await" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On définit d'abord l'état de chargement à true, puis on appelle fetch en attendant la réponse via await. On extrait ensuite le contenu de la réponse via response.json(), avant de mettre à jour l'état des données et de repasser l'état de chargement à false.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Chargement à true → fetch (await) → response.json() → mettre à jour les données et repasser le chargement à false.",
+      "concept_tested": "ordre_cycle_appel_reseau"
+    },
+    {
+      "id_temp": "reseau-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Envelopper un appel à fetch dans un bloc try/catch permet de détecter et de gérer une erreur réseau (comme l'absence de connexion internet), plutôt que de laisser l'application se comporter de façon imprévisible ou rester bloquée sans aucun retour pour l'utilisateur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : envelopper un appel à fetch dans un bloc try/catch permet de détecter et de gérer une erreur réseau, comme l'absence de connexion internet, plutôt que de laisser l'application se comporter de façon imprévisible.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : la gestion des erreurs réseau via try/catch est une bonne pratique essentielle pour la fiabilité perçue d'une application mobile."
+      },
+      "memory_tip": "try/catch autour d'un appel fetch permet de détecter et de gérer proprement une erreur réseau.",
+      "concept_tested": "gestion_erreur_reseau_try_catch"
+    },
+    {
+      "id_temp": "reseau-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le mot-clé permettant de capturer une erreur survenue dans un bloc try.",
+      "code_snippet": "async function charger() {\n  try {\n    const reponse = await fetch(url);\n    // ...\n  } ___ (erreur) {\n    console.log('Erreur réseau', erreur);\n  }\n}",
+      "choices": [
+        { "id": "a", "text": "then", "is_correct": false },
+        { "id": "b", "text": "catch", "is_correct": true },
+        { "id": "c", "text": "finally", "is_correct": false },
+        { "id": "d", "text": "error", "is_correct": false }
+      ],
+      "correct_answer_explanation": "catch capture une erreur survenue dans le bloc try précédent, permettant de la gérer explicitement, par exemple en l'affichant ou en mettant à jour un état d'erreur.",
+      "wrong_answer_explanations": {
+        "a": "then s'utilise avec la syntaxe basée sur les Promise directement chaînées, pas avec un bloc try, qui utilise catch pour capturer une erreur.",
+        "c": "finally exécute du code après un bloc try/catch, qu'une erreur ait été levée ou non, mais ne capture pas lui-même l'erreur ; c'est catch qui remplit ce rôle.",
+        "d": "error n'est pas un mot-clé de structure de contrôle en JavaScript ; c'est catch qui introduit le bloc capturant une erreur."
+      },
+      "memory_tip": "catch capture une erreur survenue dans le bloc try qui le précède.",
+      "concept_tested": "definition_catch"
+    },
+    {
+      "id_temp": "reseau-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi appelle-t-on généralement fetch à l'intérieur d'un useEffect (avec un tableau de dépendances vide, par exemple), plutôt que directement dans le corps de la fonction du composant, lorsqu'un écran doit charger des données dès son affichage ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'appeler fetch en dehors d'un useEffect, quel que soit le contexte d'utilisation.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un useEffect empêche automatiquement toute erreur réseau de se produire, contrairement à un appel effectué directement dans le corps du composant.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un appel effectué directement dans le corps de la fonction du composant s'exécute à chaque nouveau rendu ; combiné à une mise à jour d'état déclenchée par la réponse de fetch (qui provoque elle-même un nouveau rendu), cela peut entraîner un cycle de requêtes répétées sans fin, alors qu'un useEffect avec un tableau de dépendances vide garantit que le code qu'il contient ne s'exécute qu'une seule fois, après le tout premier rendu du composant.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un useEffect transforme automatiquement une requête fetch en une requête mise en cache localement via AsyncStorage, sans configuration supplémentaire.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un appel effectué directement dans le corps de la fonction du composant s'exécute à chaque nouveau rendu. Combiné à une mise à jour d'état déclenchée par la réponse de fetch (qui provoque elle-même un nouveau rendu), cela peut entraîner un cycle de requêtes répétées sans fin. Un useEffect avec un tableau de dépendances vide garantit que le code qu'il contient ne s'exécute qu'une seule fois, après le tout premier rendu du composant.",
+      "wrong_answer_explanations": {
+        "a": "fetch peut techniquement être appelé n'importe où dans du code JavaScript, y compris en dehors d'un useEffect ; le problème n'est pas une impossibilité technique, mais un risque de boucle de requêtes répétées.",
+        "b": "useEffect ne prévient absolument aucune erreur réseau ; la gestion des erreurs reste séparée, généralement via un bloc try/catch, indépendamment de l'utilisation ou non d'un useEffect.",
+        "d": "useEffect n'a aucun lien automatique avec AsyncStorage ; ce sont deux mécanismes totalement indépendants, l'un pour exécuter du code à un moment précis du cycle de vie, l'autre pour la persistance de données."
+      },
+      "memory_tip": "Un fetch dans le corps du composant peut boucler indéfiniment ; useEffect avec un tableau vide garantit une exécution unique après le premier rendu.",
+      "concept_tested": "raison_fetch_dans_useeffect"
+    },
+    {
+      "id_temp": "reseau-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Quel comportement problématique ce composant risque-t-il de provoquer, tel qu'il est actuellement écrit ?",
+      "code_snippet": "function EcranProduits() {\n  const [produits, setProduits] = useState([]);\n\n  fetch('https://api.exemple.com/produits')\n    .then(reponse => reponse.json())\n    .then(donnees => setProduits(donnees));\n\n  return <FlatList data={produits} />;\n}",
+      "choices": [
+        { "id": "a", "text": "Aucun problème particulier ; ce code est parfaitement équivalent à un appel effectué à l'intérieur d'un useEffect avec un tableau de dépendances vide.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu immédiate et bloquante, un composant fonctionnel ne pouvant techniquement jamais contenir d'appel à fetch directement dans son corps.", "is_correct": false },
+        { "id": "c", "text": "Le composant n'affichera jamais la FlatList, un appel à fetch placé directement dans le corps du composant empêchant systématiquement tout retour de JSX.", "is_correct": false },
+        { "id": "d", "text": "Un cycle de requêtes répétées sans fin : l'appel à fetch est exécuté à chaque rendu du composant (et non une seule fois) ; lorsque setProduits met à jour l'état une fois la réponse reçue, cela déclenche un nouveau rendu, qui relance un nouvel appel à fetch, qui, une fois résolu, déclenche à nouveau setProduits, et ainsi de suite indéfiniment.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'appel à fetch est exécuté à chaque rendu du composant, et non une seule fois. Lorsque setProduits met à jour l'état une fois la réponse reçue, cela déclenche un nouveau rendu, qui relance un nouvel appel à fetch, qui, une fois résolu, déclenche à nouveau setProduits, créant un cycle de requêtes répétées sans fin.",
+      "wrong_answer_explanations": {
+        "a": "C'est justement l'inverse : ce code n'est pas équivalent à un appel dans useEffect, précisément parce qu'il s'exécute à chaque rendu plutôt qu'une seule fois après le premier affichage.",
+        "b": "Un composant fonctionnel peut techniquement contenir un appel à fetch directement dans son corps, sans erreur de rendu immédiate ; le problème réel est le risque de boucle de requêtes, pas un blocage du rendu.",
+        "c": "Le composant retourne bien normalement son JSX (la FlatList) à chaque rendu ; l'appel à fetch n'empêche pas ce retour, il s'exécute simplement en plus, à chaque rendu."
+      },
+      "memory_tip": "Un fetch suivi d'une mise à jour d'état, placé directement dans le corps d'un composant, provoque une boucle de requêtes répétées sans fin.",
+      "concept_tested": "bug_boucle_infinie_fetch"
+    },
+    {
+      "id_temp": "reseau-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette application déclenche un très grand nombre de requêtes réseau vers la même URL en quelques secondes à peine, sans aucune action de l'utilisateur. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function EcranProduits() {\n2:   const [produits, setProduits] = useState([]);\n3: \n4:   fetch('https://api.exemple.com/produits')\n5:     .then(reponse => reponse.json())\n6:     .then(donnees => setProduits(donnees));\n7: \n8:   return <FlatList data={produits} keyExtractor={(item) => item.id} renderItem={({ item }) => <Text>{item.nom}</Text>} />;\n9: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 4-6 : l'appel à fetch est placé directement dans le corps de la fonction du composant, plutôt qu'à l'intérieur d'un useEffect ; il s'exécute donc à chaque nouveau rendu, et la mise à jour d'état déclenchée par setProduits (ligne 6) provoque justement un nouveau rendu, qui relance un nouvel appel à fetch, créant une boucle de requêtes répétées sans fin.", "is_correct": true },
+        { "id": "b", "text": "Ligne 8 : la prop keyExtractor de FlatList déclenche automatiquement un nouvel appel réseau à chaque élément affiché de la liste.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : useState([]) provoque techniquement un nouvel appel réseau automatique à chaque fois qu'il est utilisé comme valeur initiale d'un état.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : l'URL utilisée par fetch contient une erreur de syntaxe invisible, ce qui provoque un nouvel essai automatique et répété de la requête par React Native.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'appel à fetch est placé directement dans le corps de la fonction du composant, plutôt qu'à l'intérieur d'un useEffect. Il s'exécute donc à chaque nouveau rendu, et la mise à jour d'état déclenchée par setProduits provoque justement un nouveau rendu, qui relance un nouvel appel à fetch, créant une boucle de requêtes répétées sans fin. Il faudrait déplacer cet appel à l'intérieur d'un useEffect avec un tableau de dépendances vide.",
+      "wrong_answer_explanations": {
+        "b": "keyExtractor ne déclenche aucun appel réseau ; son unique rôle est de fournir un identifiant unique pour chaque élément affiché par la FlatList.",
+        "c": "useState([]) ne déclenche aucun appel réseau automatique ; c'est une simple initialisation d'état, indépendante de tout mécanisme réseau.",
+        "d": "L'URL utilisée est syntaxiquement valide ; le problème ne vient pas d'une erreur de syntaxe dans l'URL, mais de l'emplacement de l'appel fetch dans le code du composant."
+      },
+      "memory_tip": "Un fetch dans le corps du composant, combiné à une mise à jour d'état, provoque une boucle de requêtes répétées sans fin.",
+      "concept_tested": "erreur_fetch_hors_useeffect"
+    },
+    {
+      "id_temp": "reseau-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque mécanisme lié à la gestion d'un appel réseau à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "try/catch", "right": "Structure permettant de détecter et de gérer une erreur survenue lors d'un appel réseau, comme une absence de connexion" },
+        { "left": "isLoading (état de chargement)", "right": "État signalant qu'une requête est en cours, généralement remis à false une fois la réponse reçue ou une erreur survenue" },
+        { "left": "useEffect (appel au chargement de l'écran)", "right": "Mécanisme permettant d'exécuter un appel réseau une seule fois, après le premier affichage du composant, plutôt qu'à chaque rendu" },
+        { "left": "ActivityIndicator", "right": "Composant affichant une icône de chargement animée, typiquement affichée tant qu'une requête réseau est en cours" }
+      ],
+      "correct_answer_explanation": "Ces mécanismes couvrent la gestion complète et fiable d'un appel réseau : try/catch gère les erreurs, isLoading suit l'état d'avancement, useEffect contrôle le moment du déclenchement, et ActivityIndicator informe visuellement l'utilisateur.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "try/catch gère les erreurs, isLoading suit l'avancement, useEffect contrôle le déclenchement, ActivityIndicator informe visuellement.",
+      "concept_tested": "mecanismes_gestion_appel_reseau"
+    },
+    {
+      "id_temp": "reseau-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la bonne gestion du cycle complet d'un appel réseau (chargement, données reçues, erreur éventuelle) est-elle un prérequis essentiel avant d'aborder des sujets plus avancés comme la gestion hors-ligne ou l'authentification par jeton, étudiés dans les modules suivants ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'effectuer plus d'un seul appel réseau au total au cours de la vie d'une application mobile.", "is_correct": false },
+        { "id": "b", "text": "Parce que la quasi-totalité des fonctionnalités avancées d'une application mobile (authentification, synchronisation hors-ligne, notifications...) reposent sur des appels réseau similaires à ceux vus dans ce module ; une mauvaise gestion du chargement, des erreurs ou du moment où déclencher la requête (comme démontré avec le risque de boucle infinie) peut se répercuter directement sur la fiabilité de ces fonctionnalités plus avancées.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois ce cycle maîtrisé, il devient inutile d'apprendre par la suite à gérer un scénario où l'utilisateur perd sa connexion internet en cours d'utilisation.", "is_correct": false },
+        { "id": "d", "text": "Parce que fetch remplace entièrement le besoin d'AsyncStorage pour conserver des données de façon persistante entre deux lancements de l'application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La quasi-totalité des fonctionnalités avancées d'une application mobile reposent sur des appels réseau similaires à ceux vus dans ce module. Une mauvaise gestion du chargement, des erreurs ou du moment où déclencher la requête (comme démontré avec le risque de boucle infinie) peut se répercuter directement sur la fiabilité de ces fonctionnalités plus avancées, d'où l'importance de bien maîtriser ce cycle de base dès maintenant.",
+      "wrong_answer_explanations": {
+        "a": "Une application mobile peut effectuer un nombre quasiment illimité d'appels réseau au cours de sa vie ; ce n'est absolument pas limité à un seul appel.",
+        "c": "Cette maîtrise de base ne dispense en rien de continuer à apprendre à gérer des scénarios de perte de connexion, un sujet complémentaire abordé plus en détail dans un module ultérieur consacré au mode hors-ligne.",
+        "d": "fetch et AsyncStorage répondent à des besoins différents et complémentaires : fetch communique avec un serveur distant, tandis qu'AsyncStorage persiste des données localement sur l'appareil ; l'un ne remplace pas l'autre."
+      },
+      "memory_tip": "Le cycle de base d'un appel réseau (chargement, données, erreur) est le socle des fonctionnalités avancées comme l'authentification ou le mode hors-ligne.",
+      "concept_tested": "importance_cycle_reseau_avant_fonctionnalites_avancees"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "fetch",
+      "short_definition": "Fonction déclenchant une requête réseau HTTP vers une URL donnée, retournant une Promise se résolvant avec la réponse du serveur.",
+      "concrete_example": "const reponse = await fetch('https://api.exemple.com/produits');"
+    },
+    {
+      "term": "response.json()",
+      "short_definition": "Méthode extrayant et interprétant le corps d'une réponse fetch comme du JSON, retournant elle-même une Promise.",
+      "concrete_example": "const donnees = await reponse.json();"
+    },
+    {
+      "term": "État de chargement (isLoading)",
+      "short_definition": "Donnée d'état signalant qu'une requête réseau est en cours, permettant d'afficher un indicateur visuel adapté à l'utilisateur.",
+      "concrete_example": "const [chargement, setChargement] = useState(true); affiche un ActivityIndicator tant que chargement vaut true."
+    },
+    {
+      "term": "try/catch (erreur réseau)",
+      "short_definition": "Structure permettant de détecter et de gérer une erreur survenue lors d'un appel réseau, comme une absence de connexion.",
+      "concrete_example": "try { await fetch(url); } catch (erreur) { console.log('Erreur réseau', erreur); }"
+    }
+  ]
+}

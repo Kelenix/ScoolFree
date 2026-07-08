@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "avance",
+  "module": "Architecture d'application mobile",
+  "lesson": {
+    "title": "Séparer affichage, logique métier et accès aux données",
+    "duration_estimate_minutes": 10,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un composant écran mélangeant appels réseau, logique métier et affichage JSX devient rapidement difficile à tester, à réutiliser et à comprendre, augmentant le risque d'erreur à mesure que l'application grandit."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Extraire la logique d'appel réseau et la logique métier dans un hook personnalisé (comme useProduits) permet à cette logique d'être testée et réutilisée indépendamment du JSX propre à un écran particulier."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Centraliser les appels réseau dans un module de service dédié facilite la maintenance : un seul point de modification si l'URL ou le format des données change, plutôt que de répercuter ce changement dans chaque écran ayant dupliqué un appel similaire."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Selon le principe de direction des dépendances, la couche d'affichage devrait dépendre de la logique métier et des services, jamais l'inverse. Sans cette séparation, une logique dupliquée dans plusieurs écrans risque de diverger discrètement au fil des modifications."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Une architecture en couches ressemble à un restaurant où la salle (l'affichage), la cuisine (la logique métier) et le garde-manger (l'accès aux données) restent des espaces distincts : mélanger les trois dans une seule pièce rendrait le moindre changement de recette source de confusion généralisée."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "archi-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi est-il généralement déconseillé de mélanger, au sein d'un même composant écran, les appels réseau, la logique métier (règles de validation, calculs...) et l'affichage JSX, à mesure qu'une application grandit ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un composant mélangeant ces trois responsabilités devient rapidement difficile à tester, à réutiliser et à comprendre : la moindre modification d'une règle métier ou d'un appel réseau nécessite de parcourir un fichier volumineux combinant plusieurs préoccupations différentes, augmentant le risque d'erreur et rendant la maintenance plus coûteuse à mesure que l'application grandit.", "is_correct": true },
+        { "id": "b", "text": "Parce qu'il est techniquement impossible d'appeler fetch depuis un composant écran contenant également du JSX, une erreur de compilation se produisant systématiquement dans ce cas.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un composant mélangeant ces responsabilités s'affiche systématiquement plus lentement à l'écran, indépendamment de la complexité réelle de son contenu.", "is_correct": false },
+        { "id": "d", "text": "Parce que React Native interdit explicitement, au niveau du framework lui-même, de définir plus d'une seule fonction à l'intérieur d'un composant écran.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un composant mélangeant appels réseau, logique métier et affichage devient rapidement difficile à tester, à réutiliser et à comprendre. La moindre modification nécessite de parcourir un fichier volumineux combinant plusieurs préoccupations différentes, augmentant le risque d'erreur et le coût de maintenance.",
+      "wrong_answer_explanations": {
+        "b": "Il est parfaitement possible d'appeler fetch directement dans un composant contenant du JSX, sans aucune erreur de compilation ; le problème est une question de bonne organisation du code, pas de restriction technique.",
+        "c": "La vitesse d'affichage d'un composant dépend de sa logique de rendu réelle, pas simplement du fait que plusieurs responsabilités soient mélangées dans le même fichier.",
+        "d": "React Native n'impose aucune limite sur le nombre de fonctions définies à l'intérieur d'un composant écran ; ce n'est pas une contrainte du framework."
+      },
+      "memory_tip": "Mélanger réseau, logique métier et affichage dans un même écran augmente le risque d'erreur et le coût de maintenance à mesure que l'application grandit.",
+      "concept_tested": "raison_separation_preoccupations"
+    },
+    {
+      "id_temp": "archi-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Extraire la logique d'appel réseau et la logique métier associée dans un hook personnalisé (comme useProduits) permet à cette logique d'être testée et réutilisée indépendamment du JSX ou de l'affichage propre à un écran particulier.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un hook personnalisé isole la logique d'appel réseau et métier, la rendant testable et réutilisable indépendamment de l'affichage propre à un écran particulier.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément l'un des principaux avantages d'extraire cette logique dans un hook personnalisé plutôt que de la laisser mélangée dans le JSX d'un écran."
+      },
+      "memory_tip": "Un hook personnalisé isole la logique métier et réseau, la rendant testable et réutilisable indépendamment de l'affichage.",
+      "concept_tested": "avantage_hook_personnalise"
+    },
+    {
+      "id_temp": "archi-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le préfixe conventionnel du nom d'un hook personnalisé.",
+      "code_snippet": "function ___Produits() {\n  const [produits, setProduits] = useState([]);\n  // logique de récupération et de traitement des produits\n  return { produits };\n}",
+      "choices": [
+        { "id": "a", "text": "get", "is_correct": false },
+        { "id": "b", "text": "use", "is_correct": true },
+        { "id": "c", "text": "fetch", "is_correct": false },
+        { "id": "d", "text": "load", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un hook personnalisé est conventionnellement nommé avec le préfixe 'use' (comme useProduits), une convention permettant à React d'identifier ces fonctions comme des hooks et d'appliquer certaines vérifications.",
+      "wrong_answer_explanations": {
+        "a": "get n'est pas le préfixe conventionnel utilisé pour un hook personnalisé en React ; c'est 'use' qui remplit ce rôle.",
+        "c": "fetch n'est pas le préfixe conventionnel utilisé pour un hook personnalisé ; c'est un terme plutôt associé à un appel réseau spécifique.",
+        "d": "load n'est pas le préfixe conventionnel utilisé pour un hook personnalisé en React ; c'est 'use' qui remplit ce rôle."
+      },
+      "memory_tip": "Un hook personnalisé est conventionnellement nommé avec le préfixe 'use' (useProduits, useAuth...).",
+      "concept_tested": "convention_nommage_hook_personnalise"
+    },
+    {
+      "id_temp": "archi-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Quel est l'avantage principal de cette organisation, où EcranProduits n'appelle que useProduits(), par rapport à une version où tout ce code serait directement écrit à l'intérieur d'EcranProduits ?",
+      "code_snippet": "function useProduits() {\n  const [produits, setProduits] = useState([]);\n  const [chargement, setChargement] = useState(true);\n\n  useEffect(() => {\n    async function charger() {\n      const donnees = await ServiceProduits.recupererTous();\n      setProduits(donnees);\n      setChargement(false);\n    }\n    charger();\n  }, []);\n\n  return { produits, chargement };\n}\n\nfunction EcranProduits() {\n  const { produits, chargement } = useProduits();\n  if (chargement) return <ActivityIndicator />;\n  return <FlatList data={produits} />;\n}",
+      "choices": [
+        { "id": "a", "text": "EcranProduits s'affiche techniquement plus rapidement à l'écran grâce à cette organisation, indépendamment de la quantité réelle de données traitées.", "is_correct": false },
+        { "id": "b", "text": "Cette organisation empêche techniquement toute erreur de réseau de se produire lors de l'appel à ServiceProduits.recupererTous().", "is_correct": false },
+        { "id": "c", "text": "La logique de récupération et de gestion de l'état des produits (chargement, données) est isolée dans useProduits, un hook réutilisable et testable indépendamment de l'affichage ; EcranProduits se concentre uniquement sur la présentation, ce qui rend chacune des deux parties plus simple à comprendre, à modifier et à tester séparément.", "is_correct": true },
+        { "id": "d", "text": "Cette organisation rend impossible toute réutilisation de la logique de useProduits dans un autre écran, contrairement à une version où le code serait directement inclus dans EcranProduits.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La logique de récupération et de gestion de l'état des produits est isolée dans useProduits, un hook réutilisable et testable indépendamment de l'affichage. EcranProduits se concentre uniquement sur la présentation, ce qui rend chacune des deux parties plus simple à comprendre, modifier et tester séparément.",
+      "wrong_answer_explanations": {
+        "a": "Cette organisation n'a aucun effet sur la vitesse d'affichage réelle ; elle concerne uniquement la structuration et la lisibilité du code.",
+        "b": "Aucune organisation de code n'empêche une erreur réseau de se produire ; il faudrait une gestion d'erreur explicite (comme un bloc try/catch) pour cela, indépendamment de cette structuration.",
+        "d": "C'est justement l'inverse : isoler cette logique dans un hook réutilisable la rend au contraire plus facile à réutiliser dans un autre écran, contrairement à un code directement mélangé dans EcranProduits."
+      },
+      "memory_tip": "Isoler la logique dans un hook réutilisable simplifie à la fois cette logique et l'écran qui l'utilise, chacun se concentrant sur son propre rôle.",
+      "concept_tested": "avantage_separation_hook_ecran"
+    },
+    {
+      "id_temp": "archi-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque couche architecturale à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Couche UI (écrans/composants)", "right": "Partie du code responsable de l'affichage, se concentrant sur le rendu JSX à partir de données déjà préparées" },
+        { "left": "Couche logique métier (hooks personnalisés)", "right": "Partie du code gérant l'état, les règles et la logique applicative, indépendamment de tout affichage précis" },
+        { "left": "Couche d'accès aux données (services/API)", "right": "Partie du code centralisant les appels réseau ou de stockage, exposant des fonctions réutilisables plutôt que des appels dispersés" },
+        { "left": "Séparation des préoccupations", "right": "Principe consistant à isoler des responsabilités distinctes (affichage, logique, données) dans des parties de code séparées et indépendantes" }
+      ],
+      "correct_answer_explanation": "Ces trois couches et le principe qui les relie forment la base d'une architecture d'application mobile claire et maintenable.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "UI affiche, logique métier gère l'état et les règles, services centralisent l'accès aux données, séparation des préoccupations relie le tout.",
+      "concept_tested": "elements_architecture_couches"
+    },
+    {
+      "id_temp": "archi-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi centraliser les appels réseau dans un module de service dédié (comme un fichier api.js regroupant les fonctions d'accès à une API) est-il préférable à disperser des appels fetch directement dans chaque écran qui en a besoin ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un module de service dédié élimine automatiquement tout besoin de gérer un état de chargement ou d'erreur au sein des écrans qui l'utilisent.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'il est techniquement interdit d'appeler fetch directement à l'intérieur d'un composant écran, cette fonction étant réservée exclusivement à un module de service.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un module de service dédié transforme automatiquement chaque appel réseau en une notification push envoyée à l'utilisateur.", "is_correct": false },
+        { "id": "d", "text": "Parce que centraliser les appels réseau dans un seul endroit facilite la maintenance : si l'URL de base, le format des données, ou la logique d'authentification associée à ces appels doit changer, une seule modification centralisée suffit, plutôt que de devoir répercuter ce changement dans chaque écran ayant dupliqué un appel similaire ; cela facilite également le remplacement de ces appels réels par des versions simulées (mocks) lors de l'écriture de tests.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Centraliser les appels réseau dans un seul endroit facilite la maintenance : une seule modification centralisée suffit si l'URL de base ou le format des données change, plutôt que de répercuter ce changement dans chaque écran. Cela facilite aussi le remplacement de ces appels par des mocks lors des tests.",
+      "wrong_answer_explanations": {
+        "a": "Un module de service centralise l'appel réseau lui-même, mais ne dispense pas les écrans (ou les hooks qu'ils utilisent) de gérer un état de chargement ou d'erreur pour refléter ce résultat à l'utilisateur.",
+        "b": "fetch peut parfaitement être appelée directement dans un composant écran ; ce n'est pas techniquement interdit, seulement une pratique moins recommandée à mesure que le projet grandit.",
+        "c": "Un module de service centralise des appels réseau classiques, sans aucun rapport avec l'envoi automatique de notifications push."
+      },
+      "memory_tip": "Centraliser les appels réseau facilite la maintenance (un seul point de modification) et le remplacement par des mocks lors des tests.",
+      "concept_tested": "raison_centralisation_appels_reseau"
+    },
+    {
+      "id_temp": "archi-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Le total affiché sur l'écran de commande ne correspond jamais au total affiché précédemment sur l'écran du panier pour les mêmes articles, la TVA n'étant appliquée que dans un des deux cas. Quelle est la cause profonde de ce problème, au-delà de la simple différence entre les deux fonctions ?",
+      "code_snippet": "1: // Dans EcranPanier.js :\n2: async function calculerTotal(articles) {\n3:   return articles.reduce((total, a) => total + a.prix * a.quantite, 0) * 1.2; // TVA incluse\n4: }\n5: \n6: // Dans EcranCommande.js, un fichier totalement différent :\n7: async function calculerTotalCommande(articles) {\n8:   return articles.reduce((total, a) => total + a.prix * a.quantite, 0); // TVA oubliée ici\n9: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 2-8 : la règle de calcul du total (incluant la TVA) est dupliquée indépendamment dans deux fichiers d'écrans différents, plutôt que d'être centralisée dans une fonction unique partagée (par exemple au sein d'un module de logique métier ou de service) ; cette duplication a permis à une divergence de s'installer discrètement entre les deux versions, l'une incluant la TVA et l'autre l'ayant oubliée, sans qu'aucune structure ne garantisse leur cohérence.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : la méthode reduce ne peut techniquement pas être utilisée pour calculer un total incluant une taxe comme la TVA, uniquement pour des totaux simples sans taxe.", "is_correct": false },
+        { "id": "c", "text": "Ligne 8 : une fonction async ne peut techniquement pas retourner une valeur calculée via reduce, ce qui expliquerait la différence de résultat entre les deux fonctions.", "is_correct": false },
+        { "id": "d", "text": "Ligne 6 : un fichier nommé 'EcranCommande.js' ne peut techniquement pas contenir de logique de calcul, uniquement du code d'affichage JSX.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La règle de calcul du total est dupliquée indépendamment dans deux fichiers d'écrans différents, plutôt que d'être centralisée dans une fonction unique partagée. Cette duplication a permis à une divergence de s'installer discrètement entre les deux versions, sans qu'aucune structure ne garantisse leur cohérence. Il faudrait centraliser ce calcul dans une seule fonction partagée, utilisée par les deux écrans.",
+      "wrong_answer_explanations": {
+        "b": "La méthode reduce peut parfaitement être utilisée pour calculer un total incluant une taxe comme la TVA, en multipliant simplement le résultat final ; ce n'est pas une limitation technique.",
+        "c": "Une fonction async peut parfaitement retourner une valeur calculée via reduce, comme n'importe quelle autre valeur ; ce n'est pas la cause de la différence de résultat observée.",
+        "d": "Un fichier de composant écran peut parfaitement contenir de la logique de calcul en plus du code d'affichage JSX ; ce n'est pas une restriction technique, même si ce n'est pas la meilleure pratique architecturale."
+      },
+      "memory_tip": "Une règle métier dupliquée dans plusieurs écrans, sans centralisation, risque de diverger discrètement au fil des modifications.",
+      "concept_tested": "erreur_duplication_logique_metier"
+    },
+    {
+      "id_temp": "archi-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques de refactorisation d'un écran mélangeant toutes les responsabilités vers une architecture en couches.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Faire en sorte que l'écran n'appelle plus que ce hook personnalisé, en se concentrant uniquement sur l'affichage" },
+        { "id": "b", "text": "Identifier l'appel réseau et la logique métier mélangés directement dans un composant écran" },
+        { "id": "c", "text": "Extraire la logique d'état et métier restante dans un hook personnalisé utilisant ce service" },
+        { "id": "d", "text": "Extraire l'appel réseau dans une fonction de service dédiée" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On identifie d'abord l'appel réseau et la logique métier mélangés dans l'écran, puis on extrait l'appel réseau dans une fonction de service dédiée. On extrait ensuite la logique d'état et métier restante dans un hook personnalisé utilisant ce service, avant de faire en sorte que l'écran n'appelle plus que ce hook, en se concentrant uniquement sur l'affichage.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Identifier le mélange → extraire l'appel réseau en service → extraire la logique en hook → l'écran n'appelle plus que le hook.",
+      "concept_tested": "ordre_refactorisation_architecture_couches"
+    },
+    {
+      "id_temp": "archi-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Selon un principe général d'architecture, la couche d'affichage (écrans, composants) devrait dépendre de la logique métier et des services de données, et non l'inverse ; une fonction de service ne devrait donc pas, par exemple, importer un composant écran ou dépendre directement d'un état propre à l'interface utilisateur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : selon ce principe, la couche d'affichage dépend de la logique métier et des services, jamais l'inverse ; une fonction de service ne devrait pas dépendre d'un composant écran ou d'un état d'interface utilisateur.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : ce principe de direction des dépendances garantit que la logique métier et les services restent indépendants et réutilisables, indépendamment de l'affichage."
+      },
+      "memory_tip": "L'affichage dépend de la logique métier et des services, jamais l'inverse : un service ne dépend pas d'un composant écran.",
+      "concept_tested": "principe_direction_dependances"
+    },
+    {
+      "id_temp": "archi-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la couche centralisant les appels réseau.",
+      "code_snippet": "Plutôt que d'appeler fetch directement dans chaque écran, on centralise les appels réseau dans une ___ dédiée, comme un fichier api.js exposant des fonctions réutilisables.",
+      "choices": [
+        { "id": "a", "text": "couche de style", "is_correct": false },
+        { "id": "b", "text": "couche de service", "is_correct": true },
+        { "id": "c", "text": "couche de navigation", "is_correct": false },
+        { "id": "d", "text": "couche d'animation", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une couche de service centralise les appels réseau dans des fonctions réutilisables, plutôt que de les disperser directement dans chaque écran.",
+      "wrong_answer_explanations": {
+        "a": "Une couche de style concerne l'apparence visuelle des composants, sans rapport avec la centralisation des appels réseau.",
+        "c": "Une couche de navigation concerne le déplacement entre écrans, sans rapport avec la centralisation des appels réseau.",
+        "d": "Une couche d'animation concerne les transitions visuelles, sans rapport avec la centralisation des appels réseau."
+      },
+      "memory_tip": "Une couche de service centralise les appels réseau dans des fonctions réutilisables, plutôt que dispersées dans chaque écran.",
+      "concept_tested": "definition_couche_service"
+    },
+    {
+      "id_temp": "archi-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "En quoi la séparation entre couche UI, logique métier et accès aux données facilite-t-elle spécifiquement l'écriture de tests, en lien avec ce qui a été vu dans un module précédent sur les tests unitaires et de composants ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une architecture en couches élimine complètement le besoin d'écrire le moindre test, chaque couche étant automatiquement validée par sa seule séparation du reste du code.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un hook personnalisé ou une fonction de service, une fois isolés de l'affichage, ne peuvent techniquement plus jamais être appelés depuis un composant écran, garantissant ainsi leur fiabilité.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un hook personnalisé ou une fonction de service, isolés de l'affichage, peuvent généralement être testés directement, avec des assertions simples sur les valeurs qu'ils retournent ou les appels qu'ils effectuent, sans nécessiter de rendre un composant complet ni de simuler une interaction utilisateur via des outils comme render ou fireEvent ; cela permet des tests plus ciblés et souvent plus simples à écrire que des tests de composant complets.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'une architecture en couches rend automatiquement obsolète l'utilisation de React Native Testing Library, tout test devant désormais se limiter à la couche de service uniquement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un hook personnalisé ou une fonction de service, isolés de l'affichage, peuvent généralement être testés directement, avec des assertions simples, sans nécessiter de rendre un composant complet ni de simuler une interaction utilisateur. Cela permet des tests plus ciblés et souvent plus simples à écrire que des tests de composant complets.",
+      "wrong_answer_explanations": {
+        "a": "Une architecture en couches facilite l'écriture de tests, mais ne les rend absolument pas superflus ; des tests restent nécessaires pour vérifier le comportement réel de chaque couche.",
+        "b": "Un hook personnalisé ou une fonction de service isolés restent parfaitement appelables depuis un composant écran ; c'est même leur usage principal, l'isolation facilitant simplement leur test indépendant.",
+        "d": "React Native Testing Library reste tout à fait utile pour tester la couche d'affichage elle-même ; une architecture en couches ne la rend absolument pas obsolète, elle complète simplement les tests de logique isolée."
+      },
+      "memory_tip": "Une logique isolée (hook, service) se teste simplement, sans avoir à rendre un composant complet ni simuler une interaction utilisateur.",
+      "concept_tested": "raison_facilite_test_architecture_couches"
+    },
+    {
+      "id_temp": "archi-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Quelle conséquence concrète peut résulter de cette duplication du même appel réseau dans deux écrans différents, avec une gestion d'erreur incohérente entre les deux ?",
+      "code_snippet": "// Dans EcranProfil.js :\nasync function chargerUtilisateur(id) {\n  const reponse = await fetch(`https://api.exemple.com/utilisateurs/${id}`);\n  if (!reponse.ok) throw new Error('Erreur réseau');\n  return reponse.json();\n}\n\n// Dans EcranParametres.js, un fichier totalement différent :\nasync function recupererUtilisateur(id) {\n  const reponse = await fetch(`https://api.exemple.com/utilisateurs/${id}`);\n  return reponse.json(); // Pas de vérification de reponse.ok ici\n}",
+      "choices": [
+        { "id": "a", "text": "Aucune conséquence réelle ; les deux fonctions produisent nécessairement un résultat strictement identique dans absolument tous les cas, y compris en cas d'erreur serveur.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de compilation se produit systématiquement, deux fonctions différentes ne pouvant techniquement pas appeler la même URL dans un même projet.", "is_correct": false },
+        { "id": "c", "text": "Le serveur distant refuse automatiquement de répondre à la seconde requête, une même URL ne pouvant techniquement être appelée que par une seule fonction par projet.", "is_correct": false },
+        { "id": "d", "text": "En cas d'erreur serveur (comme un utilisateur introuvable), EcranProfil détectera l'erreur grâce à sa vérification de 'reponse.ok' et pourra réagir en conséquence (afficher un message d'erreur, par exemple), tandis qu'EcranParametres tentera d'interpréter directement une réponse d'erreur comme si elle contenait des données valides, risquant de provoquer un comportement incohérent ou un plantage inattendu propre à cet écran, alors qu'un service partagé aurait garanti une gestion d'erreur cohérente aux deux endroits.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "En cas d'erreur serveur, EcranProfil détectera l'erreur grâce à sa vérification de 'reponse.ok' et pourra réagir en conséquence, tandis qu'EcranParametres tentera d'interpréter directement une réponse d'erreur comme des données valides, risquant un comportement incohérent ou un plantage propre à cet écran. Un service partagé aurait garanti une gestion d'erreur cohérente aux deux endroits.",
+      "wrong_answer_explanations": {
+        "a": "Les deux fonctions produisent des résultats différents en cas d'erreur serveur, précisément à cause de cette gestion d'erreur incohérente ; ce n'est absolument pas sans conséquence.",
+        "b": "Deux fonctions différentes peuvent parfaitement appeler la même URL au sein d'un même projet, sans aucune erreur de compilation ; ce n'est pas une restriction technique.",
+        "c": "Un serveur distant répond normalement à chaque requête reçue, indépendamment du nombre de fonctions différentes l'appelant dans le code source du projet."
+      },
+      "memory_tip": "Une logique dupliquée avec une gestion d'erreur incohérente peut provoquer un comportement différent d'un écran à l'autre pour un même scénario.",
+      "concept_tested": "consequence_duplication_gestion_erreur"
+    },
+    {
+      "id_temp": "archi-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Un utilisateur supprimé provoque un plantage inattendu spécifiquement sur l'écran des paramètres, alors que l'écran de profil affiche correctement un message d'erreur dans le même scénario. Quelle est la cause profonde de cette différence de comportement ?",
+      "code_snippet": "1: // Dans EcranProfil.js :\n2: async function chargerUtilisateur(id) {\n3:   const reponse = await fetch(`https://api.exemple.com/utilisateurs/${id}`);\n4:   if (!reponse.ok) throw new Error('Erreur réseau');\n5:   return reponse.json();\n6: }\n7: \n8: // Dans EcranParametres.js, un fichier totalement différent :\n9: async function recupererUtilisateur(id) {\n10:   const reponse = await fetch(`https://api.exemple.com/utilisateurs/${id}`);\n11:   return reponse.json();\n12: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 2-11 : le même appel réseau vers l'API des utilisateurs est dupliqué indépendamment dans deux fichiers différents, avec une gestion d'erreur incohérente entre eux : EcranProfil vérifie 'reponse.ok' avant de traiter la réponse (ligne 4), tandis qu'EcranParametres ne le fait pas (ligne 11) ; cette absence de centralisation dans un service partagé a permis à cette incohérence de s'installer, provoquant un comportement différent d'un écran à l'autre pour un même scénario d'erreur.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : la méthode fetch ne peut techniquement être appelée qu'une seule fois par application, ce qui expliquerait ce comportement incohérent entre les deux écrans.", "is_correct": false },
+        { "id": "c", "text": "Ligne 11 : reponse.json() provoque systématiquement un plantage lorsqu'elle est appelée sans vérification préalable de 'reponse.ok', quel que soit le contenu réel de la réponse du serveur.", "is_correct": false },
+        { "id": "d", "text": "Ligne 9 : une fonction nommée différemment ('recupererUtilisateur' au lieu de 'chargerUtilisateur') ne peut techniquement pas effectuer le même appel réseau qu'une autre fonction portant un nom différent.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le même appel réseau est dupliqué indépendamment dans deux fichiers différents, avec une gestion d'erreur incohérente entre eux : EcranProfil vérifie 'reponse.ok' avant de traiter la réponse, tandis qu'EcranParametres ne le fait pas. Cette absence de centralisation dans un service partagé a permis à cette incohérence de s'installer. Il faudrait centraliser cet appel dans une fonction de service unique, avec une gestion d'erreur cohérente, utilisée par les deux écrans.",
+      "wrong_answer_explanations": {
+        "b": "fetch peut parfaitement être appelée un nombre illimité de fois au sein d'une même application, y compris depuis plusieurs fonctions différentes vers la même URL.",
+        "c": "reponse.json() ne provoque pas systématiquement un plantage sans vérification préalable ; le comportement dépend du contenu réel de la réponse, qui peut parfois être interprété de façon incohérente sans cette vérification, sans pour autant garantir un plantage systématique.",
+        "d": "Le nom donné à une fonction n'a strictement aucune influence sur sa capacité à effectuer un appel réseau identique à une autre fonction portant un nom différent ; ce n'est pas une contrainte technique."
+      },
+      "memory_tip": "Un appel réseau dupliqué sans centralisation permet à une gestion d'erreur incohérente de s'installer entre deux écrans différents.",
+      "concept_tested": "erreur_duplication_appel_reseau_gestion_erreur"
+    },
+    {
+      "id_temp": "archi-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément d'architecture à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Hook personnalisé (couche logique)", "right": "Isole la gestion d'état et les règles applicatives, réutilisable et testable indépendamment de l'affichage" },
+        { "left": "Service API (couche données)", "right": "Centralise les appels réseau ou de stockage dans des fonctions réutilisables, évitant leur duplication dans chaque écran" },
+        { "left": "Écran (couche UI)", "right": "Se concentre sur l'affichage, en s'appuyant sur des hooks personnalisés plutôt que sur une logique métier ou réseau directement intégrée" },
+        { "left": "Principe de direction des dépendances", "right": "L'affichage dépend de la logique métier et des services, jamais l'inverse" }
+      ],
+      "correct_answer_explanation": "Ces éléments résument l'architecture en couches vue dans ce module : hook personnalisé, service API et écran, reliés par le principe de direction des dépendances.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Hook isole la logique, service centralise les données, écran affiche, la dépendance va toujours de l'UI vers la logique et les services.",
+      "concept_tested": "elements_architecture_synthese"
+    },
+    {
+      "id_temp": "archi-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi cette discipline architecturale (séparer affichage, logique métier et accès aux données) devient-elle de plus en plus importante à mesure qu'une application grandit en taille ou qu'une équipe de développement s'agrandit ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible, au-delà d'une certaine taille de projet, d'écrire une application React Native sans adopter une architecture strictement identique pour tous les projets existants.", "is_correct": false },
+        { "id": "b", "text": "Parce que sans cette séparation, une logique dupliquée dans plusieurs écrans (comme un calcul métier ou un appel réseau similaire) risque de diverger discrètement au fil des modifications successives, comme démontré dans ce module avec des incohérences de calcul ou de gestion d'erreur ; une architecture en couches réduit ce risque en centralisant chaque responsabilité à un seul endroit, ce qui devient d'autant plus précieux qu'un projet grandit et qu'un plus grand nombre de personnes y contribuent simultanément.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois cette architecture en couches adoptée, il devient inutile de continuer à tester manuellement l'application avant sa publication, chaque couche étant automatiquement validée.", "is_correct": false },
+        { "id": "d", "text": "Parce que cette séparation élimine entièrement le besoin de documenter le fonctionnement de l'application, chaque couche étant censée s'expliquer intégralement d'elle-même.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans cette séparation, une logique dupliquée dans plusieurs écrans risque de diverger discrètement au fil des modifications, comme démontré dans ce module. Une architecture en couches réduit ce risque en centralisant chaque responsabilité à un seul endroit, ce qui devient d'autant plus précieux qu'un projet grandit et qu'un plus grand nombre de personnes y contribuent.",
+      "wrong_answer_explanations": {
+        "a": "Il n'existe aucune architecture strictement identique imposée à tous les projets React Native ; les principes de séparation peuvent s'appliquer de façons variées selon les besoins spécifiques de chaque projet.",
+        "c": "Une architecture en couches facilite les tests, mais ne dispense jamais de tester manuellement l'application avant sa publication, notamment pour vérifier le comportement réel sur des appareils physiques.",
+        "d": "Une bonne architecture facilite la compréhension du code, mais ne remplace jamais totalement le besoin de documentation, en particulier pour expliquer des choix ou des règles métier non évidentes à la simple lecture du code."
+      },
+      "memory_tip": "Sans centralisation, une logique dupliquée risque de diverger au fil du temps ; ce risque grandit avec la taille du projet et de l'équipe.",
+      "concept_tested": "importance_discipline_architecturale"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Couche UI (écrans/composants)",
+      "short_definition": "Partie du code responsable de l'affichage, se concentrant sur le rendu JSX à partir de données déjà préparées.",
+      "concrete_example": "Un composant EcranProduits qui se contente d'afficher une FlatList à partir des données fournies par un hook."
+    },
+    {
+      "term": "Hook personnalisé (couche logique)",
+      "short_definition": "Fonction préfixée par 'use' isolant la gestion d'état et les règles applicatives, réutilisable et testable indépendamment de l'affichage.",
+      "concrete_example": "useProduits() gérant le chargement et l'état des produits, utilisé par n'importe quel écran en ayant besoin."
+    },
+    {
+      "term": "Service / couche d'accès aux données",
+      "short_definition": "Module centralisant les appels réseau ou de stockage dans des fonctions réutilisables, évitant leur duplication dans chaque écran.",
+      "concrete_example": "Un fichier api.js exposant ServiceProduits.recupererTous(), utilisé par plusieurs hooks ou écrans différents."
+    },
+    {
+      "term": "Principe de direction des dépendances",
+      "short_definition": "L'affichage (UI) dépend de la logique métier et des services, jamais l'inverse.",
+      "concrete_example": "Une fonction de service ne doit jamais importer un composant écran ni dépendre de son état interne."
+    }
+  ]
+}

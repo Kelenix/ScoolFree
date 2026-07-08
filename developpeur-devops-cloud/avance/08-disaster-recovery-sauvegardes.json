@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "avance",
+  "module": "Reprise après sinistre et sauvegardes",
+  "lesson": {
+    "title": "Se préparer à survivre à un incident majeur",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le RTO (Recovery Time Objective) désigne la durée maximale acceptable pendant laquelle un service peut rester indisponible après un incident. Le RPO (Recovery Point Objective) désigne la quantité maximale de données qu'une organisation accepte de perdre définitivement, déterminant la fréquence minimale nécessaire des sauvegardes."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "La règle 3-2-1 recommande de conserver au moins trois copies des données, sur deux supports différents, dont au moins une copie dans un lieu géographiquement distinct, protégeant contre un sinistre régional affectant à la fois les données de production et leurs sauvegardes locales."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Une sauvegarde jamais testée par une restauration effective ne constitue pas une véritable garantie : de nombreux problèmes (fichier corrompu, processus cassé) ne se révèlent souvent qu'au moment d'une tentative de restauration réelle, idéalement découverts lors d'un test régulier plutôt qu'en plein incident."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Le spectre des stratégies de reprise après sinistre va du simple backup and restore (RTO long, coût minimal) au pilot light (éléments essentiels répliqués en continu), au warm standby (version réduite mais fonctionnelle déjà active), jusqu'au multi-site actif-actif (infrastructure complète déjà active en permanence, RTO très court mais coût élevé)."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un RTO court avec une infrastructure de secours toujours active ressemble à garder un véhicule de remplacement déjà prêt dans le garage, moteur chaud ; un RTO plus tolérant ressemble plutôt à devoir louer et préparer un véhicule seulement après la panne, moins coûteux au quotidien mais plus lent à mobiliser."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "dr-sauvegardes-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que désigne le RTO (Recovery Time Objective) dans un plan de reprise après sinistre ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "La durée maximale acceptable pendant laquelle un service peut rester indisponible après un incident, avant que sa restauration complète ne soit exigée.", "is_correct": true },
+        { "id": "b", "text": "La quantité maximale de données qu'une organisation accepte de perdre définitivement en cas d'incident, exprimée en volume de stockage.", "is_correct": false },
+        { "id": "c", "text": "Le nombre total de sauvegardes qu'une organisation doit conserver simultanément, quel que soit leur âge.", "is_correct": false },
+        { "id": "d", "text": "Le temps que met un fournisseur cloud à répondre à une demande de support technique en cas d'incident majeur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le RTO (Recovery Time Objective) désigne la durée maximale acceptable pendant laquelle un service peut rester indisponible après un incident, avant que sa restauration complète et son retour à un fonctionnement normal ne soient exigés par l'organisation.",
+      "wrong_answer_explanations": {
+        "b": "C'est plutôt la définition du RPO (Recovery Point Objective), qui concerne la quantité de données perdues, généralement mesurée en temps plutôt qu'en volume de stockage, pas la durée d'indisponibilité du service.",
+        "c": "Le RTO ne concerne pas le nombre de sauvegardes conservées ; c'est un objectif de durée d'indisponibilité maximale tolérée, indépendant du nombre de copies de sauvegarde existantes.",
+        "d": "Le RTO ne concerne pas la réactivité du support technique d'un fournisseur cloud ; c'est un objectif interne à l'organisation concernant la durée totale de restauration du service, quelle que soit l'origine de l'incident."
+      },
+      "memory_tip": "RTO = durée maximale acceptable d'indisponibilité avant restauration complète du service.",
+      "concept_tested": "definition_rto"
+    },
+    {
+      "id_temp": "dr-sauvegardes-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Le RPO (Recovery Point Objective) correspond à la quantité maximale de données (mesurée en temps, comme '1 heure de données') qu'une organisation accepte de perdre définitivement en cas d'incident, déterminant ainsi la fréquence minimale nécessaire des sauvegardes.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : le RPO définit la quantité maximale de données que l'organisation accepte de perdre définitivement, généralement exprimée en durée (comme '1 heure de données au maximum'). Un RPO d'une heure implique par exemple qu'il ne doit jamais s'écouler plus d'une heure entre deux sauvegardes réussies.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément la définition et l'usage pratique du RPO pour déterminer la fréquence de sauvegarde nécessaire d'un système."
+      },
+      "memory_tip": "Le RPO détermine la fréquence minimale de sauvegarde acceptable, exprimée en quantité de données (temps) tolérée à perdre.",
+      "concept_tested": "definition_rpo"
+    },
+    {
+      "id_temp": "dr-sauvegardes-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de cette règle de sauvegarde courante.",
+      "code_snippet": "La règle de sauvegarde '___' recommande de conserver au moins trois copies des données (l'originale plus deux sauvegardes), stockées sur deux supports différents, dont au moins une copie conservée dans un lieu géographiquement distinct.",
+      "choices": [
+        { "id": "a", "text": "1-2-3", "is_correct": false },
+        { "id": "b", "text": "3-2-1", "is_correct": true },
+        { "id": "c", "text": "2-2-2", "is_correct": false },
+        { "id": "d", "text": "5-1-1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La règle 3-2-1 recommande trois copies des données au total, sur deux supports de stockage différents, dont au moins une copie conservée dans un lieu géographiquement distinct, protégeant contre la perte simultanée de l'original et de ses sauvegardes en cas de sinistre localisé.",
+      "wrong_answer_explanations": {
+        "a": "'1-2-3' n'est pas l'ordre conventionnel utilisé pour désigner cette règle bien connue de sauvegarde.",
+        "c": "'2-2-2' n'est pas la règle de sauvegarde standard couramment recommandée dans ce domaine.",
+        "d": "'5-1-1' n'est pas non plus la convention standard ; la règle largement reconnue et enseignée reste 3-2-1."
+      },
+      "memory_tip": "3 copies, 2 supports différents, 1 copie dans un lieu géographiquement distinct : la règle 3-2-1.",
+      "concept_tested": "definition_regle_3_2_1"
+    },
+    {
+      "id_temp": "dr-sauvegardes-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Combien d'heures de données seront réellement perdues lors de la restauration à partir de cette dernière sauvegarde, et que cela révèle-t-il sur le RPO réel de ce système ?",
+      "code_snippet": "// Une base de données est sauvegardée automatiquement toutes les 6 heures.\n// Un incident survient et détruit la base de données à 14h32.\n// La dernière sauvegarde réussie remonte à 12h00.",
+      "choices": [
+        { "id": "a", "text": "Aucune donnée ne sera perdue, une sauvegarde toutes les 6 heures garantissant systématiquement une perte nulle, quel que soit le moment de l'incident.", "is_correct": false },
+        { "id": "b", "text": "6 heures de données seront perdues, car c'est exactement la fréquence configurée des sauvegardes, indépendamment du moment réel de l'incident.", "is_correct": false },
+        { "id": "c", "text": "Environ 2h32 de données seront perdues (de 12h00 à 14h32), ce qui révèle que le RPO réel de ce système est au mieux de 6 heures (la fréquence des sauvegardes), la perte réelle dépendant du moment précis de l'incident par rapport à la dernière sauvegarde réussie, pouvant aller de presque 0 à près de 6 heures.", "is_correct": true },
+        { "id": "d", "text": "12 heures de données seront perdues, le temps total écoulé devant systématiquement être doublé lors du calcul de la perte réelle de données.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Toutes les données créées ou modifiées entre la dernière sauvegarde réussie (12h00) et l'incident (14h32) sont perdues, soit environ 2h32 de données. Cela révèle que le RPO réel de ce système est au mieux égal à la fréquence des sauvegardes (6 heures), la perte effective dépendant du moment précis de l'incident par rapport à la dernière sauvegarde : elle pourrait être quasi nulle (incident juste après une sauvegarde) ou approcher les 6 heures (incident juste avant la sauvegarde suivante).",
+      "wrong_answer_explanations": {
+        "a": "Une sauvegarde périodique ne garantit jamais une perte nulle ; toute donnée créée après la dernière sauvegarde réussie et avant l'incident est définitivement perdue.",
+        "b": "La perte réelle dépend du moment précis de l'incident par rapport à la dernière sauvegarde réussie, pas systématiquement de la fréquence configurée elle-même ; ici, la perte réelle (2h32) est inférieure à cette fréquence de 6 heures.",
+        "d": "Il n'existe aucune règle de doublement du temps écoulé pour calculer la perte de données ; la perte réelle correspond simplement à la période entre la dernière sauvegarde réussie et l'incident."
+      },
+      "memory_tip": "La perte réelle de données dépend du moment précis de l'incident par rapport à la dernière sauvegarde réussie, jamais supérieure à la fréquence de sauvegarde configurée.",
+      "concept_tested": "calcul_perte_donnees_rpo"
+    },
+    {
+      "id_temp": "dr-sauvegardes-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept de reprise après sinistre à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "RTO (Recovery Time Objective)", "right": "Durée maximale acceptable d'indisponibilité d'un service après un incident, avant restauration complète exigée" },
+        { "left": "RPO (Recovery Point Objective)", "right": "Quantité maximale de données (en temps) qu'une organisation accepte de perdre définitivement en cas d'incident" },
+        { "left": "Sauvegarde incrémentale", "right": "Ne sauvegarde que les changements survenus depuis la dernière sauvegarde, réduisant le temps et l'espace nécessaires par rapport à une sauvegarde complète répétée" },
+        { "left": "Règle 3-2-1", "right": "Trois copies des données, sur deux supports différents, dont une copie conservée dans un lieu géographiquement distinct" }
+      ],
+      "correct_answer_explanation": "Ces concepts définissent les objectifs (RTO, RPO) et les moyens pratiques (sauvegarde incrémentale, règle 3-2-1) d'une stratégie de reprise après sinistre cohérente.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "RTO = durée d'indisponibilité tolérée ; RPO = données tolérées perdues ; incrémentale = ne sauvegarde que les changements ; 3-2-1 = trois copies, deux supports, un lieu distinct.",
+      "concept_tested": "concepts_reprise_apres_sinistre"
+    },
+    {
+      "id_temp": "dr-sauvegardes-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi affirme-t-on souvent qu'une sauvegarde jamais testée par une restauration effective ne peut pas être considérée comme une véritable garantie de reprise après sinistre ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une sauvegarde non testée s'efface techniquement toujours automatiquement au bout de 30 jours, quel que soit le support de stockage utilisé.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'il est techniquement impossible de sauvegarder des données sans les restaurer immédiatement après, dans la même opération.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une sauvegarde non testée ne peut techniquement jamais être stockée sur un support distinct de celui des données originales.", "is_correct": false },
+        { "id": "d", "text": "Parce que de nombreux problèmes (fichier corrompu, sauvegarde incomplète, processus de restauration mal documenté ou cassé, dépendances manquantes) ne se révèlent souvent qu'au moment d'une tentative de restauration réelle ; sans test régulier de cette restauration, une organisation peut découvrir, au pire moment possible (en plein incident réel), que sa sauvegarde censée la protéger est en réalité inutilisable.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "De nombreux problèmes potentiels (fichier corrompu, sauvegarde incomplète, processus de restauration mal documenté ou cassé, dépendances manquantes) ne se révèlent souvent qu'au moment d'une tentative de restauration réelle. Sans test régulier de cette restauration, une organisation risque de découvrir, précisément au moment le plus critique (en plein incident réel), que sa sauvegarde censée la protéger est en réalité inutilisable, rendant illusoire toute confiance placée en elle jusque-là.",
+      "wrong_answer_explanations": {
+        "a": "Une sauvegarde ne s'efface pas automatiquement après 30 jours par défaut ; sa durée de conservation dépend entièrement de la politique de rétention configurée explicitement.",
+        "b": "Sauvegarder des données et les restaurer sont deux opérations totalement distinctes et indépendantes, réalisables à des moments différents ; il n'existe aucune contrainte technique les liant systématiquement.",
+        "c": "Une sauvegarde peut parfaitement être stockée sur un support distinct des données originales, qu'elle ait été testée ou non par une restauration ; ce n'est pas une contrainte liée au test lui-même."
+      },
+      "memory_tip": "Une sauvegarde jamais restaurée réellement peut cacher des problèmes invisibles jusqu'au moment critique d'un incident réel : tester la restauration régulièrement est indispensable.",
+      "concept_tested": "importance_test_restauration_sauvegarde"
+    },
+    {
+      "id_temp": "dr-sauvegardes-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette stratégie de sauvegarde présente une faille importante en cas de sinistre régional majeur (panne étendue d'un centre de données, catastrophe naturelle...). Laquelle ?",
+      "code_snippet": "1: # Stratégie de sauvegarde de l'entreprise :\n2: # Les sauvegardes quotidiennes de la base de données de production sont stockées\n3: # dans un bucket de stockage situé dans la MÊME région cloud que la base de données\n4: # de production elle-même, sans aucune copie dans une autre région géographique.",
+      "choices": [
+        { "id": "a", "text": "Lignes 2 à 4 : les sauvegardes étant stockées dans la même région géographique que les données de production, un sinistre affectant cette région entière (panne étendue, catastrophe naturelle) risquerait de rendre à la fois les données de production ET leurs sauvegardes indisponibles ou détruites simultanément, ne respectant pas le principe d'une copie conservée dans un lieu géographiquement distinct (comme le recommande la règle 3-2-1).", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : un bucket de stockage ne peut techniquement jamais être utilisé pour stocker des sauvegardes de base de données.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : une sauvegarde quotidienne est techniquement toujours insuffisante, quelle que soit la région où elle est stockée.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : il est techniquement impossible de répliquer une sauvegarde vers une autre région géographique, quel que soit le fournisseur cloud.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Stocker les sauvegardes dans la même région géographique que les données de production expose l'organisation à un risque majeur : un sinistre affectant cette région entière (panne étendue de l'infrastructure du fournisseur, catastrophe naturelle) pourrait rendre indisponibles ou détruire simultanément à la fois les données de production ET leurs sauvegardes censées permettre une restauration. C'est précisément pour éviter ce scénario que la règle 3-2-1 recommande de conserver au moins une copie dans un lieu géographiquement distinct.",
+      "wrong_answer_explanations": {
+        "b": "Un bucket de stockage est justement un emplacement couramment utilisé et adapté pour stocker des sauvegardes de bases de données ; ce n'est pas une limitation technique.",
+        "c": "Une fréquence quotidienne peut être parfaitement suffisante selon le RPO réellement acceptable pour l'application concernée ; le problème ici concerne la localisation géographique des sauvegardes, pas leur fréquence.",
+        "d": "Il est parfaitement possible de répliquer une sauvegarde vers une autre région géographique chez la plupart des fournisseurs cloud ; ce n'est absolument pas une impossibilité technique, c'est justement ce qui manque dans cette stratégie."
+      },
+      "memory_tip": "Des sauvegardes stockées dans la même région que la production ne protègent pas contre un sinistre affectant cette région entière : il faut une copie géographiquement distincte.",
+      "concept_tested": "risque_sauvegarde_meme_region_production"
+    },
+    {
+      "id_temp": "dr-sauvegardes-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes de conception d'une stratégie de reprise après sinistre.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Tester régulièrement la restauration effective pour valider que ces objectifs sont réellement atteignables" },
+        { "id": "b", "text": "Définir les objectifs RTO et RPO acceptables pour chaque service critique" },
+        { "id": "c", "text": "Mettre en œuvre cette stratégie (sauvegardes automatiques, réplication géographique...)" },
+        { "id": "d", "text": "Choisir une stratégie de sauvegarde et de réplication adaptée à ces objectifs" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On définit d'abord les objectifs RTO et RPO acceptables pour chaque service critique, puis on choisit une stratégie adaptée à ces objectifs. Cette stratégie est ensuite mise en œuvre concrètement, avant de tester régulièrement la restauration effective pour valider que ces objectifs sont réellement atteignables en pratique.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Définir RTO/RPO → choisir la stratégie adaptée → la mettre en œuvre → tester régulièrement la restauration réelle.",
+      "concept_tested": "ordre_conception_strategie_dr"
+    },
+    {
+      "id_temp": "dr-sauvegardes-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Un RTO et un RPO extrêmement courts (quelques secondes) peuvent toujours être atteints gratuitement, quel que soit le service concerné, sans surcoût d'infrastructure particulier.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : atteindre un RTO et un RPO extrêmement courts nécessite généralement un surcoût d'infrastructure significatif (réplication en temps réel, infrastructure de secours déjà active en permanence, comme dans une stratégie multi-site actif-actif), un compromis important entre rapidité de reprise et coût à maintenir en continu.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : plus le RTO et le RPO visés sont courts, plus l'infrastructure de secours nécessaire doit généralement être maintenue prête et active en permanence, ce qui engendre un coût réel et souvent significatif."
+      },
+      "memory_tip": "Un RTO/RPO très court nécessite généralement un surcoût d'infrastructure significatif, pas une garantie gratuite quel que soit le service.",
+      "concept_tested": "cout_rto_rpo_courts"
+    },
+    {
+      "id_temp": "dr-sauvegardes-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de cette stratégie de reprise après sinistre.",
+      "code_snippet": "La stratégie de reprise après sinistre appelée ___ consiste à maintenir en permanence, dans une région de secours, uniquement les éléments essentiels et minimaux (comme une base de données répliquée en continu), le reste de l'infrastructure n'étant provisionné et démarré qu'au moment réel d'un sinistre, réduisant les coûts par rapport à une réplique complète et déjà active en permanence.",
+      "choices": [
+        { "id": "a", "text": "backup and restore", "is_correct": false },
+        { "id": "b", "text": "pilot light", "is_correct": true },
+        { "id": "c", "text": "warm standby", "is_correct": false },
+        { "id": "d", "text": "multi-site actif-actif", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La stratégie 'pilot light' maintient uniquement les éléments essentiels et minimaux (comme une base de données répliquée en continu) dans la région de secours, le reste de l'infrastructure applicative n'étant provisionné et démarré qu'au moment réel d'un sinistre, un compromis entre coût réduit et temps de reprise plus long qu'une réplique complète déjà active.",
+      "wrong_answer_explanations": {
+        "a": "'backup and restore' consiste simplement à restaurer des sauvegardes depuis zéro en cas de sinistre, sans maintenir en permanence le moindre élément déjà répliqué dans une région de secours ; c'est une stratégie encore plus minimale que 'pilot light'.",
+        "c": "'warm standby' maintient une version réduite mais fonctionnelle de l'ensemble de l'application déjà active, capable de traiter un trafic limité immédiatement, allant plus loin que 'pilot light' qui ne maintient que les éléments essentiels minimaux.",
+        "d": "'multi-site actif-actif' maintient une infrastructure de secours complète et déjà pleinement active en permanence, bien au-delà des éléments essentiels minimaux décrits ici."
+      },
+      "memory_tip": "Pilot light = seulement les éléments essentiels répliqués en continu, le reste provisionné uniquement au moment du sinistre.",
+      "concept_tested": "definition_pilot_light"
+    },
+    {
+      "id_temp": "dr-sauvegardes-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "En quoi une stratégie de reprise après sinistre 'warm standby' diffère-t-elle d'une stratégie 'pilot light' ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une stratégie 'warm standby' n'implique techniquement aucune réplication de données, contrairement à 'pilot light' qui repose entièrement sur la réplication continue.", "is_correct": false },
+        { "id": "b", "text": "Une stratégie 'warm standby' ne peut techniquement être mise en œuvre que dans une seule et même région géographique, contrairement à 'pilot light'.", "is_correct": false },
+        { "id": "c", "text": "Une stratégie 'warm standby' maintient une version réduite mais fonctionnelle de l'ensemble de l'application déjà active dans la région de secours (capable de traiter un trafic limité immédiatement), alors qu'une stratégie 'pilot light' ne maintient que les éléments essentiels minimaux (comme une base de données répliquée), nécessitant de provisionner et démarrer le reste de l'infrastructure applicative au moment du sinistre, ce qui rend 'warm standby' plus rapide à activer pleinement, mais aussi plus coûteux à maintenir en permanence.", "is_correct": true },
+        { "id": "d", "text": "Une stratégie 'warm standby' élimine complètement le besoin de définir un RTO ou un RPO pour l'application concernée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une stratégie 'warm standby' maintient une version réduite mais fonctionnelle de l'ensemble de l'application déjà active dans la région de secours, capable de traiter immédiatement un trafic limité. Une stratégie 'pilot light' ne maintient que les éléments essentiels minimaux (comme une base de données répliquée), le reste de l'infrastructure applicative devant être provisionné et démarré au moment réel du sinistre. 'Warm standby' est donc plus rapide à activer pleinement (RTO plus court), mais aussi plus coûteux à maintenir en permanence que 'pilot light'.",
+      "wrong_answer_explanations": {
+        "a": "Les deux stratégies impliquent généralement une réplication de données vers la région de secours ; ce n'est pas ce qui les distingue fondamentalement, mais plutôt l'étendue de l'infrastructure applicative maintenue active en parallèle.",
+        "b": "Les deux stratégies sont conçues pour être mises en œuvre entre plusieurs régions géographiques distinctes (une région principale et une région de secours) ; ce n'est pas une limitation propre à l'une ou l'autre.",
+        "d": "Chaque stratégie de reprise après sinistre continue de nécessiter la définition d'objectifs RTO et RPO propres, permettant justement de choisir la stratégie la plus adaptée parmi ce spectre de choix possibles."
+      },
+      "memory_tip": "Warm standby maintient déjà une version fonctionnelle réduite active ; pilot light ne maintient que les éléments essentiels, le reste étant démarré au moment du sinistre.",
+      "concept_tested": "difference_warm_standby_pilot_light"
+    },
+    {
+      "id_temp": "dr-sauvegardes-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que révèle cette comparaison sur la relation générale entre le RTO visé et le coût d'une stratégie de reprise après sinistre ?",
+      "code_snippet": "// Comparaison de deux stratégies de reprise après sinistre pour la même application :\n// Stratégie A (backup and restore) : RTO estimé de plusieurs heures, coût d'infrastructure de secours minimal\n// Stratégie B (multi-site actif-actif) : RTO estimé de quelques secondes, coût d'infrastructure de secours élevé\n// (infrastructure de secours déjà pleinement active en permanence, en parallèle de la production)",
+      "choices": [
+        { "id": "a", "text": "Aucune relation particulière, le coût d'une stratégie de reprise après sinistre étant toujours strictement identique, quel que soit le RTO visé.", "is_correct": false },
+        { "id": "b", "text": "Un RTO plus court entraîne systématiquement un coût d'infrastructure de secours plus faible, l'inverse de ce que suggère cette comparaison.", "is_correct": false },
+        { "id": "c", "text": "Le RTO visé n'a techniquement aucun rapport avec le coût d'infrastructure nécessaire pour l'atteindre, ces deux éléments étant complètement indépendants l'un de l'autre.", "is_correct": false },
+        { "id": "d", "text": "Cette comparaison illustre un compromis général observé dans la plupart des stratégies de reprise après sinistre : plus le RTO visé est court (reprise rapide), plus l'infrastructure de secours doit généralement être maintenue prête et active en permanence, ce qui augmente le coût ; à l'inverse, un RTO plus long et plus tolérant permet de maintenir une infrastructure de secours minimale et donc moins coûteuse.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Cette comparaison illustre un compromis général et récurrent dans les stratégies de reprise après sinistre : un RTO très court (comme celui du multi-site actif-actif) nécessite de maintenir une infrastructure de secours déjà pleinement active en permanence, ce qui engendre un coût élevé et continu. Un RTO plus long et plus tolérant (comme celui du backup and restore) permet à l'inverse de maintenir une infrastructure de secours minimale, réduisant considérablement les coûts, au prix d'un temps de reprise plus long en cas de sinistre réel.",
+      "wrong_answer_explanations": {
+        "a": "Cette comparaison montre justement une différence de coût significative entre les deux stratégies, directement liée à leur RTO respectif ; ce n'est pas un coût strictement identique dans tous les cas.",
+        "b": "C'est l'exact inverse de ce que montre cette comparaison : c'est le RTO le plus court (multi-site actif-actif) qui présente le coût d'infrastructure de secours le plus élevé, pas le plus faible.",
+        "c": "Le RTO visé et le coût d'infrastructure nécessaire sont au contraire étroitement liés dans la quasi-totalité des stratégies de reprise après sinistre, comme le montre précisément cette comparaison."
+      },
+      "memory_tip": "Plus le RTO visé est court, plus l'infrastructure de secours doit être prête en permanence, et plus son coût est généralement élevé.",
+      "concept_tested": "compromis_rto_cout_strategie_dr"
+    },
+    {
+      "id_temp": "dr-sauvegardes-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi ce plan de reprise après sinistre présente-t-il un risque important, malgré son existence documentée ?",
+      "code_snippet": "1: # Le plan de reprise après sinistre de l'entreprise est un document PDF détaillé,\n2: # rédigé il y a 3 ans par un employé ayant depuis quitté l'entreprise.\n3: # Ce document n'a jamais été mis à jour, ni testé en conditions réelles\n4: # par l'équipe actuelle, qui n'en a d'ailleurs jamais pris connaissance.",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 4 : un plan de reprise après sinistre non mis à jour depuis 3 ans (période durant laquelle l'infrastructure réelle a probablement évolué), jamais testé en conditions réelles, et inconnu de l'équipe actuelle qui devrait pourtant l'exécuter en cas d'incident, ne constitue en réalité qu'une illusion de préparation ; en cas de sinistre réel, l'équipe découvrirait probablement que ce document ne correspond plus à l'infrastructure actuelle et ne saurait pas comment l'appliquer concrètement, sous la pression d'un incident réel.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1 : un plan de reprise après sinistre ne peut techniquement jamais être rédigé au format PDF, uniquement dans un format executable directement par un script.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : un document rédigé par un employé ayant quitté l'entreprise devient techniquement invalide et s'autodétruit automatiquement après son départ.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : il est techniquement impossible pour une équipe de ne jamais avoir pris connaissance d'un document existant au sein de son organisation.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un plan de reprise après sinistre non mis à jour depuis 3 ans (période durant laquelle l'infrastructure réelle a très probablement évolué), jamais testé en conditions réelles, et totalement inconnu de l'équipe actuelle censée pourtant l'exécuter en cas d'incident, ne constitue en réalité qu'une illusion de préparation. En cas de sinistre réel, l'équipe découvrirait probablement, sous la pression d'un incident en cours, que ce document ne correspond plus à l'infrastructure actuelle et ne saurait pas comment l'appliquer concrètement, rendant ce plan quasiment inutile malgré son existence documentée.",
+      "wrong_answer_explanations": {
+        "b": "Un plan de reprise après sinistre peut parfaitement être rédigé sous forme de document PDF détaillé ; ce n'est absolument pas une restriction de format, même si des scripts automatisés peuvent aussi compléter ce type de documentation.",
+        "c": "Un document ne s'autodétruit jamais automatiquement du simple fait que son auteur ait quitté l'entreprise ; il reste parfaitement accessible et lisible, mais peut devenir obsolète faute de mise à jour, ce qui est le vrai problème ici.",
+        "d": "Il est malheureusement tout à fait possible, en pratique, qu'une équipe n'ait jamais pris connaissance d'un document existant au sein de son organisation, en particulier s'il n'a jamais été communiqué, formé ou testé avec elle ; ce n'est pas une impossibilité technique."
+      },
+      "memory_tip": "Un plan de reprise après sinistre non maintenu, jamais testé et inconnu de l'équipe actuelle n'offre qu'une illusion de préparation, pas une protection réelle.",
+      "concept_tested": "risque_plan_dr_non_maintenu_non_teste"
+    },
+    {
+      "id_temp": "dr-sauvegardes-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque stratégie ou pratique de reprise après sinistre à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Pilot light", "right": "Maintient uniquement les éléments essentiels minimaux (comme une base répliquée), le reste étant provisionné au moment du sinistre" },
+        { "left": "Warm standby", "right": "Maintient une version réduite mais fonctionnelle de l'application déjà active, capable de traiter un trafic limité immédiatement" },
+        { "left": "Multi-site actif-actif", "right": "Maintient une infrastructure de secours complète et déjà pleinement active en permanence, en parallèle de la production" },
+        { "left": "Test de restauration", "right": "Vérifie concrètement qu'une sauvegarde peut effectivement être restaurée, plutôt que de supposer sa fiabilité sans jamais la valider" }
+      ],
+      "correct_answer_explanation": "Ces stratégies forment un spectre allant du plus minimal (pilot light) au plus robuste et coûteux (multi-site actif-actif), le test de restauration restant une pratique essentielle quelle que soit la stratégie choisie.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Pilot light minimal, warm standby intermédiaire actif, multi-site actif-actif complet en permanence, test de restauration valide la fiabilité réelle quelle que soit la stratégie.",
+      "concept_tested": "spectre_strategies_reprise_apres_sinistre"
+    },
+    {
+      "id_temp": "dr-sauvegardes-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une organisation choisirait-elle des stratégies de reprise après sinistre différentes selon les services (certains en simple 'backup and restore', d'autres en 'multi-site actif-actif'), plutôt que d'appliquer systématiquement la stratégie la plus robuste à l'ensemble de son infrastructure ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'appliquer plus d'une seule stratégie de reprise après sinistre au sein d'une même organisation, quelle que soit sa taille.", "is_correct": false },
+        { "id": "b", "text": "Parce que la stratégie la plus robuste (comme le multi-site actif-actif) a aussi le coût le plus élevé ; adapter le choix de la stratégie à la criticité réelle et au RTO/RPO acceptable de chaque service permet d'allouer les investissements de résilience là où l'impact d'une indisponibilité serait réellement le plus grave, plutôt que de dépenser inutilement pour des services moins critiques pouvant tolérer un temps de reprise plus long.", "is_correct": true },
+        { "id": "c", "text": "Parce que le multi-site actif-actif est techniquement incompatible avec tout service jugé critique par une organisation.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une organisation ne peut techniquement choisir sa stratégie de reprise après sinistre qu'une seule fois, de façon irréversible, pour l'ensemble de son existence.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La stratégie la plus robuste (multi-site actif-actif) a également le coût le plus élevé à maintenir en permanence. Adapter le choix de la stratégie à la criticité réelle et au RTO/RPO acceptable de chaque service permet d'allouer les investissements de résilience là où l'impact d'une indisponibilité serait réellement le plus grave (comme un service de paiement critique), plutôt que de dépenser inutilement le même niveau de robustesse coûteuse pour des services moins critiques pouvant parfaitement tolérer un temps de reprise plus long.",
+      "wrong_answer_explanations": {
+        "a": "Une organisation peut parfaitement appliquer des stratégies de reprise après sinistre différentes selon les services, sans aucune restriction technique l'en empêchant ; c'est même une pratique courante et recommandée.",
+        "c": "Le multi-site actif-actif est au contraire souvent réservé précisément aux services les plus critiques d'une organisation, ceux justifiant l'investissement correspondant ; ce n'est pas une incompatibilité.",
+        "d": "Une organisation peut parfaitement revoir et faire évoluer sa stratégie de reprise après sinistre au fil du temps, service par service, selon l'évolution de ses besoins et de sa criticité réelle ; ce n'est pas un choix figé et irréversible."
+      },
+      "memory_tip": "Adapter la stratégie de reprise après sinistre à la criticité réelle de chaque service permet d'allouer les investissements de résilience là où l'impact serait le plus grave.",
+      "concept_tested": "adaptation_strategie_dr_selon_criticite"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "RTO (Recovery Time Objective)",
+      "short_definition": "Durée maximale acceptable pendant laquelle un service peut rester indisponible après un incident.",
+      "concrete_example": "Un RTO de 1 heure exige que le service soit restauré et fonctionnel dans l'heure suivant l'incident."
+    },
+    {
+      "term": "RPO (Recovery Point Objective)",
+      "short_definition": "Quantité maximale de données qu'une organisation accepte de perdre définitivement en cas d'incident.",
+      "concrete_example": "Un RPO d'une heure impose des sauvegardes au moins toutes les heures."
+    },
+    {
+      "term": "Règle 3-2-1",
+      "short_definition": "Trois copies des données, sur deux supports différents, dont une copie géographiquement distincte.",
+      "concrete_example": "L'original en production, une sauvegarde locale, et une sauvegarde répliquée dans une autre région."
+    },
+    {
+      "term": "Pilot light",
+      "short_definition": "Stratégie de reprise maintenant uniquement les éléments essentiels répliqués, le reste provisionné au moment du sinistre.",
+      "concrete_example": "Une base de données répliquée en continu dans une région de secours, sans serveurs applicatifs déjà démarrés."
+    }
+  ]
+}

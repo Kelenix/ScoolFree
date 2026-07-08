@@ -1,0 +1,351 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "intermediaire",
+  "module": "Sécurité Back-End — Validation des entrées et injections SQL",
+  "lesson": {
+    "title": "Ne jamais faire confiance aux données reçues",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Toute donnée provenant d'un client (formulaire, paramètre d'URL, corps de requête) doit être considérée comme potentiellement malveillante jusqu'à preuve du contraire. Valider ces données avant de les utiliser est une règle de sécurité fondamentale côté back-end."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une injection SQL survient lorsqu'une donnée non validée est directement concaténée dans une requête SQL, permettant à un attaquant d'y injecter ses propres instructions, potentiellement pour contourner une authentification ou extraire des données sensibles."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Les requêtes préparées (prepared statements), utilisant des paramètres liés plutôt qu'une concaténation directe de chaînes, empêchent structurellement l'injection SQL, en séparant clairement le code de la requête des données fournies par l'utilisateur."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Une requête préparée fonctionne comme un formulaire administratif avec des champs prédéfinis : peu importe ce qu'un utilisateur écrit dans un champ 'nom', ce texte reste cantonné à ce champ précis, incapable de modifier la structure ou les instructions du formulaire lui-même."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "securite-validation-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que risque cette requête SQL construite par concaténation directe d'une donnée utilisateur non validée ?",
+      "code_snippet": "const requete = \"SELECT * FROM utilisateurs WHERE nom = '\" + nomFourni + \"'\";",
+      "choices": [
+        { "id": "a", "text": "Une injection SQL, où un attaquant pourrait fournir une valeur de nomFourni contenant ses propres instructions SQL, modifiant le comportement réel de la requête exécutée.", "is_correct": true },
+        { "id": "b", "text": "Aucun risque particulier, tant que la base de données utilisée est correctement sauvegardée régulièrement.", "is_correct": false },
+        { "id": "c", "text": "Un ralentissement systématique et mesurable de l'exécution de la requête, sans risque de sécurité réel.", "is_correct": false },
+        { "id": "d", "text": "Une erreur de syntaxe garantie, empêchant systématiquement toute exécution de cette requête.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En concaténant directement nomFourni dans la chaîne de la requête SQL, un attaquant pourrait fournir une valeur comme ' OR '1'='1, transformant la requête en une condition toujours vraie, renvoyant potentiellement tous les utilisateurs plutôt qu'un seul. Pire, des injections plus sophistiquées pourraient permettre de lire, modifier, ou supprimer des données non censées être accessibles via ce point d'entrée précis. C'est le principe même d'une injection SQL : une donnée censée être une simple valeur devient interprétée comme du code SQL exécutable.",
+      "wrong_answer_explanations": {
+        "b": "Une sauvegarde régulière protège contre la perte de données, mais ne prévient absolument pas une injection SQL, qui peut exposer ou modifier des données en temps réel, bien avant qu'une sauvegarde ne soit utile.",
+        "c": "Le risque principal de cette pratique est un risque de sécurité (l'injection SQL), pas un problème de performance ; la concaténation elle-même n'est pas intrinsèquement plus lente qu'une requête préparée.",
+        "d": "Une requête construite par concaténation reste généralement syntaxiquement valide et s'exécute normalement dans la plupart des cas ; le danger est justement qu'elle s'exécute, mais avec un comportement détourné par l'attaquant, pas qu'elle échoue systématiquement."
+      },
+      "memory_tip": "Concaténer directement une donnée utilisateur dans une requête SQL permet à un attaquant d'y injecter ses propres instructions.",
+      "concept_tested": "risque_concatenation_injection_sql"
+    },
+    {
+      "id_temp": "securite-validation-002",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : les requêtes préparées (prepared statements), utilisant des paramètres liés plutôt qu'une concaténation directe, empêchent structurellement l'injection SQL.",
+      "code_snippet": "connexion.query(\"SELECT * FROM utilisateurs WHERE nom = ?\", [nomFourni]);",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Avec une requête préparée, la structure de la requête SQL (avec ses paramètres représentés par ? ou un nom précédé de :) est envoyée séparément des valeurs réelles fournies. Le moteur de base de données traite alors nomFourni strictement comme une valeur à comparer, jamais comme du code SQL à interpréter, peu importe son contenu, y compris s'il contient des caractères habituellement dangereux comme des guillemets ou des points-virgules.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le principe même des requêtes préparées, précisément conçues pour séparer structurellement le code SQL des données fournies, empêchant toute interprétation de ces données comme des instructions SQL."
+      },
+      "memory_tip": "Une requête préparée sépare structurellement le code SQL des données, empêchant toute donnée d'être interprétée comme du code.",
+      "concept_tested": "protection_requete_preparee"
+    },
+    {
+      "id_temp": "securite-validation-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le symbole conventionnel représentant un paramètre à lier dans une requête préparée avec de nombreuses bibliothèques SQL en Node.js.",
+      "code_snippet": "connexion.query(\"SELECT * FROM produits WHERE id = ___\", [idFourni]);",
+      "choices": [
+        { "id": "a", "text": "+", "is_correct": false },
+        { "id": "b", "text": "?", "is_correct": true },
+        { "id": "c", "text": "*", "is_correct": false },
+        { "id": "d", "text": "%", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le point d'interrogation (?) est le symbole conventionnel utilisé par de nombreuses bibliothèques SQL en Node.js (comme mysql2) pour représenter un paramètre dans une requête préparée, remplacé de façon sûre par la valeur correspondante fournie dans le tableau, sans jamais être interprété comme du code SQL.",
+      "wrong_answer_explanations": {
+        "a": "Le signe + est utilisé pour la concaténation de chaînes en JavaScript, la pratique risquée que les requêtes préparées cherchent justement à éviter.",
+        "c": "L'astérisque (*) est utilisé en SQL pour désigner 'toutes les colonnes' dans une clause SELECT, sans rapport avec la syntaxe des paramètres liés.",
+        "d": "Le symbole % est utilisé en SQL comme joker dans une clause LIKE, sans rapport avec la syntaxe des paramètres liés d'une requête préparée."
+      },
+      "memory_tip": "Le point d'interrogation (?) représente un paramètre à lier de façon sûre dans une requête préparée.",
+      "concept_tested": "syntaxe_parametre_requete_preparee"
+    },
+    {
+      "id_temp": "securite-validation-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Un attaquant fournit la valeur ' OR '1'='1 comme nom d'utilisateur dans cette requête construite par concaténation. Que se passe-t-il ?",
+      "code_snippet": "const requete = \"SELECT * FROM utilisateurs WHERE nom = '\" + nomFourni + \"' AND motDePasse = '\" + motDePasseFourni + \"'\";",
+      "choices": [
+        { "id": "a", "text": "La requête échoue systématiquement avec une erreur de syntaxe, empêchant toute exécution.", "is_correct": false },
+        { "id": "b", "text": "Rien ne change, car les guillemets simples sont automatiquement neutralisés par JavaScript avant l'exécution de la requête.", "is_correct": false },
+        { "id": "c", "text": "La condition WHERE nom = '' OR '1'='1' devient toujours vraie, potentiellement permettant à l'attaquant de contourner la vérification du mot de passe et d'être authentifié comme un utilisateur arbitraire.", "is_correct": true },
+        { "id": "d", "text": "Le serveur de base de données rejette automatiquement cette requête, la reconnaissant comme une tentative d'attaque.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En insérant ' OR '1'='1 comme valeur, la requête concaténée devient WHERE nom = '' OR '1'='1' AND motDePasse = '...'. La condition '1'='1' étant toujours vraie, et selon la précédence des opérateurs AND/OR, cette manipulation peut permettre de contourner la vérification normale, renvoyant potentiellement une ligne d'utilisateur sans jamais avoir fourni le bon mot de passe, un scénario classique d'injection SQL utilisé pour contourner une authentification.",
+      "wrong_answer_explanations": {
+        "a": "Cette requête modifiée reste généralement syntaxiquement valide pour le moteur SQL ; le danger est justement qu'elle s'exécute avec un comportement détourné, pas qu'elle échoue.",
+        "b": "JavaScript ne neutralise jamais automatiquement les guillemets dans une chaîne concaténée manuellement ; c'est précisément l'absence de cette protection qui rend l'injection possible.",
+        "d": "Un serveur de base de données classique ne dispose d'aucune détection automatique et générique des tentatives d'injection SQL ; il exécute simplement la requête syntaxiquement valide qu'il reçoit, sans jugement sur l'intention de son contenu."
+      },
+      "memory_tip": "Une injection classique utilise une condition toujours vraie (comme '1'='1') pour contourner une vérification d'authentification.",
+      "concept_tested": "exemple_injection_contournement_authentification"
+    },
+    {
+      "id_temp": "securite-validation-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque pratique de sécurité à son rôle dans la prévention des injections et données invalides.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Requête préparée", "right": "Sépare structurellement le code SQL des données fournies par l'utilisateur" },
+        { "left": "Validation des entrées", "right": "Vérifie qu'une donnée respecte un format ou un type attendu avant traitement" },
+        { "left": "Liste blanche (whitelist)", "right": "N'autorise que des valeurs explicitement prévues, rejetant tout le reste" },
+        { "left": "Principe du moindre privilège", "right": "Limite les droits d'accès d'un compte de base de données au strict nécessaire" }
+      ],
+      "correct_answer_explanation": "Ces quatre pratiques forment ensemble une défense en profondeur contre les injections et les données malveillantes. Les requêtes préparées empêchent structurellement l'injection SQL. La validation des entrées filtre les données invalides avant même qu'elles n'atteignent la base de données. Une liste blanche restreint les valeurs acceptées aux seules attendues. Et le principe du moindre privilège limite les dégâts possibles même si une injection venait malgré tout à réussir, en restreignant ce que le compte de base de données utilisé peut réellement faire.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Requête préparée, validation, liste blanche, moindre privilège : une défense en profondeur contre les données malveillantes.",
+      "concept_tested": "synthese_pratiques_securite_validation"
+    },
+    {
+      "id_temp": "securite-validation-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une approche par 'liste blanche' (n'autoriser explicitement que des valeurs précises) est-elle généralement préférée à une approche par 'liste noire' (interdire certains caractères ou motifs connus comme dangereux) pour valider une entrée utilisateur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une liste noire doit anticiper à l'avance tous les motifs dangereux possibles, un exercice presque impossible à réaliser exhaustivement, alors qu'une liste blanche définit précisément ce qui est autorisé, rejetant automatiquement tout le reste, y compris des attaques non anticipées.", "is_correct": true },
+        { "id": "b", "text": "Une liste blanche est techniquement plus rapide à exécuter par le processeur qu'une liste noire, quel que soit le contexte.", "is_correct": false },
+        { "id": "c", "text": "Une liste noire ne peut techniquement contenir aucun caractère spécial, contrairement à une liste blanche.", "is_correct": false },
+        { "id": "d", "text": "Une liste blanche est requise uniquement pour les formulaires HTML, jamais pour les API JSON.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une liste noire tente de bloquer tout ce qui est connu comme dangereux (certains caractères, certains motifs), mais un attaquant créatif peut souvent trouver une variante non anticipée par cette liste pour contourner la protection. Une liste blanche, à l'inverse, définit précisément l'ensemble des valeurs ou formats autorisés (comme un email respectant un format précis, ou un rôle parmi une liste fixe de valeurs possibles), rejetant automatiquement toute valeur ne correspondant pas exactement à ce qui est attendu, y compris des attaques totalement nouvelles et imprévues.",
+      "wrong_answer_explanations": {
+        "b": "La différence de performance entre une validation par liste blanche et par liste noire est généralement négligeable ; l'avantage réel de la liste blanche est sa robustesse face à des attaques non anticipées, pas la vitesse d'exécution.",
+        "c": "Une liste noire peut tout à fait inclure des caractères spéciaux dans les motifs qu'elle cherche à bloquer ; ce n'est pas une limitation technique de cette approche.",
+        "d": "La validation par liste blanche s'applique aussi bien aux données reçues via un formulaire HTML qu'à celles reçues dans le corps JSON d'une requête API ; ce n'est pas une technique limitée à un seul contexte de transmission."
+      },
+      "memory_tip": "Une liste blanche définit ce qui est autorisé (robuste face à l'imprévu) ; une liste noire tente de bloquer ce qui est dangereux (souvent incomplète).",
+      "concept_tested": "avantage_liste_blanche_vs_noire"
+    },
+    {
+      "id_temp": "securite-validation-007",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette route reste vulnérable à l'injection SQL malgré une tentative de protection. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: app.get(\"/utilisateurs\", (req, res) => {\n2:   const ville = req.query.ville;\n3:   const villeEchappee = ville.replace(/'/g, \"\");\n4:   const requete = \"SELECT * FROM utilisateurs WHERE ville = '\" + villeEchappee + \"'\";\n5:   connexion.query(requete, (erreur, resultats) => res.send(resultats));\n6: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : malgré la tentative de suppression des guillemets simples, la requête reste construite par concaténation directe plutôt que par une requête préparée avec un paramètre lié, laissant persister un risque d'injection via d'autres techniques non couvertes par ce filtrage partiel et fragile.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Supprimer manuellement certains caractères (comme les guillemets simples) est une approche fragile de type liste noire : elle ne couvre pas nécessairement toutes les techniques d'injection possibles (comme l'utilisation de guillemets doubles selon le système, de commentaires SQL, ou d'autres constructions). La seule protection réellement fiable et structurelle reste l'utilisation d'une requête préparée avec un paramètre lié, comme connexion.query(\"SELECT * FROM utilisateurs WHERE ville = ?\", [ville]), qui élimine le problème à la racine plutôt que de tenter de filtrer des cas particuliers.",
+      "wrong_answer_explanations": {
+        "a": "La déclaration de la route est syntaxiquement correcte ; le problème est la construction de la requête SQL plus loin dans le code.",
+        "b": "Récupérer le paramètre de requête ville est syntaxiquement correct ; le problème survient dans la façon dont cette valeur est ensuite utilisée pour construire la requête SQL.",
+        "c": "Cette tentative de filtrage, bien qu'insuffisante et fragile en elle-même, n'est pas syntaxiquement incorrecte ; le vrai problème est qu'elle ne remplace pas une requête préparée, la seule protection structurelle fiable."
+      },
+      "memory_tip": "Filtrer certains caractères connus comme dangereux reste une protection fragile ; seule une requête préparée élimine structurellement le risque d'injection.",
+      "concept_tested": "protection_fragile_filtrage_manuel"
+    },
+    {
+      "id_temp": "securite-validation-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes de traitement sûr d'une donnée utilisateur destinée à une requête SQL.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Recevoir la donnée fournie par le client, sans lui faire confiance par défaut." },
+        { "id": "b", "text": "Valider son format ou son type attendu (comme vérifier qu'un id est bien numérique)." },
+        { "id": "c", "text": "Construire la requête SQL avec un paramètre lié (?), plutôt qu'une concaténation directe." },
+        { "id": "d", "text": "Exécuter la requête préparée, en fournissant la donnée validée comme valeur du paramètre." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Traiter une donnée utilisateur de façon sûre suit cette progression logique : on la reçoit sans lui faire confiance par défaut, on valide son format attendu (une étape complémentaire à la protection contre l'injection, mais utile pour rejeter des données absurdes tôt), on construit la requête avec un paramètre lié plutôt qu'une concaténation risquée, et on exécute enfin cette requête préparée en fournissant la donnée comme simple valeur, jamais comme du code SQL interprétable.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Recevoir sans confiance, valider le format, construire avec un paramètre lié, puis exécuter : le traitement sûr d'une donnée destinée à SQL.",
+      "concept_tested": "etapes_traitement_sur_donnee_sql"
+    },
+    {
+      "id_temp": "securite-validation-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : valider une donnée uniquement côté client (dans le navigateur, avec du JavaScript) suffit à garantir la sécurité d'une application, sans qu'une validation supplémentaire côté serveur ne soit nécessaire.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. Une validation côté client améliore l'expérience utilisateur (retour immédiat sans attendre une réponse serveur), mais elle est entièrement contournable par un attaquant qui peut envoyer directement des requêtes au serveur (via un outil comme curl ou Postman), sans jamais passer par le navigateur ni exécuter le JavaScript de validation. La validation côté serveur reste donc absolument indispensable, car c'est la seule qu'un attaquant ne peut pas contourner : elle constitue la véritable barrière de sécurité.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse ignorerait un principe de sécurité fondamental : toute validation réalisée uniquement côté client peut être trivialement contournée par un attaquant qui communique directement avec le serveur, sans jamais passer par cette validation."
+      },
+      "memory_tip": "La validation côté client améliore l'expérience utilisateur, mais seule la validation côté serveur constitue une réelle protection de sécurité.",
+      "concept_tested": "insuffisance_validation_cote_client_seule"
+    },
+    {
+      "id_temp": "securite-validation-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le terme désignant une attaque où une donnée non validée, destinée à une requête SQL, est utilisée pour exécuter des instructions non prévues par le développeur.",
+      "code_snippet": "Une injection ___ survient lorsqu'une donnée non validée est interprétée comme du code exécutable plutôt que comme une simple valeur.",
+      "choices": [
+        { "id": "a", "text": "CSS", "is_correct": false },
+        { "id": "b", "text": "SQL", "is_correct": true },
+        { "id": "c", "text": "HTML", "is_correct": false },
+        { "id": "d", "text": "DNS", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une injection SQL est le nom donné à ce type d'attaque, où une donnée non validée est concaténée dans une requête SQL et interprétée comme faisant partie du code SQL exécutable, plutôt que comme une simple valeur à comparer ou insérer, permettant potentiellement à un attaquant de manipuler le comportement de la requête d'une façon non prévue par le développeur.",
+      "wrong_answer_explanations": {
+        "a": "CSS est un langage de mise en forme visuelle, sans rapport avec l'exécution de requêtes vers une base de données.",
+        "c": "Une injection de contenu HTML non validé correspond plutôt à une attaque XSS (cross-site scripting), un concept distinct de l'injection SQL, bien que partageant le même principe général de données non validées interprétées comme du code.",
+        "d": "DNS est un système de résolution de noms de domaine, sans rapport avec l'exécution de requêtes vers une base de données relationnelle."
+      },
+      "memory_tip": "Une injection SQL interprète une donnée non validée comme du code SQL exécutable, plutôt que comme une simple valeur.",
+      "concept_tested": "definition_injection_sql"
+    },
+    {
+      "id_temp": "securite-validation-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi appliquer le principe du moindre privilège au compte de base de données utilisé par une application back-end (par exemple, ne lui accorder que les droits de lecture et d'écriture strictement nécessaires, jamais de droits d'administration complets) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Cela accélère systématiquement et significativement l'exécution de chaque requête envoyée par l'application.", "is_correct": false },
+        { "id": "b", "text": "Cela est requis uniquement pour les bases de données contenant des informations financières, jamais pour les autres types de données.", "is_correct": false },
+        { "id": "c", "text": "Même si une injection SQL venait à réussir malgré les autres protections en place, un compte aux droits limités restreint considérablement les dégâts qu'un attaquant pourrait causer (par exemple, l'empêchant de supprimer des tables entières ou de créer de nouveaux comptes administrateurs).", "is_correct": true },
+        { "id": "d", "text": "Cela élimine complètement le besoin de valider les données ou d'utiliser des requêtes préparées.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le principe du moindre privilège consiste à n'accorder à un compte (ici, celui utilisé par l'application pour se connecter à la base de données) que les droits strictement nécessaires à son fonctionnement normal. Si, malgré les autres protections (validation, requêtes préparées), une injection SQL venait tout de même à réussir, un compte aux droits limités empêcherait l'attaquant d'aller au-delà de ce que l'application est censée faire elle-même, par exemple en l'empêchant de supprimer des tables entières, de modifier des permissions, ou de créer de nouveaux comptes, limitant ainsi l'ampleur des dégâts possibles.",
+      "wrong_answer_explanations": {
+        "a": "Le principe du moindre privilège concerne la sécurité et la limitation des dégâts possibles, pas la performance d'exécution des requêtes, qui n'est généralement pas affectée par le niveau de droits du compte utilisé.",
+        "b": "Ce principe de sécurité s'applique à toute base de données, quel que soit le type de données qu'elle contient ; ce n'est pas une pratique réservée aux seules données financières.",
+        "d": "Le principe du moindre privilège est une couche de défense complémentaire, pas un substitut à la validation des données ou à l'utilisation de requêtes préparées, qui restent toutes deux indispensables par ailleurs."
+      },
+      "memory_tip": "Le moindre privilège limite les dégâts possibles si une injection réussissait malgré tout, en restreignant ce que le compte de base de données peut faire.",
+      "concept_tested": "principe_moindre_privilege"
+    },
+    {
+      "id_temp": "securite-validation-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec cette requête préparée, que se passe-t-il si un attaquant fournit la valeur ' OR '1'='1 comme nom d'utilisateur ?",
+      "code_snippet": "connexion.query(\n  \"SELECT * FROM utilisateurs WHERE nom = ?\",\n  [\"' OR '1'='1\"],\n  (erreur, resultats) => res.send(resultats)\n);",
+      "choices": [
+        { "id": "a", "text": "La condition devient toujours vraie, renvoyant tous les utilisateurs de la table, exactement comme avec une concaténation directe.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de syntaxe SQL est systématiquement levée, empêchant l'exécution de la requête.", "is_correct": false },
+        { "id": "c", "text": "Le serveur de base de données plante complètement en recevant cette valeur particulière.", "is_correct": false },
+        { "id": "d", "text": "La requête préparée traite cette chaîne entière comme une simple valeur littérale à comparer au champ nom ; aucun utilisateur ne portant ce nom exact (avec les guillemets et le OR inclus littéralement), le résultat est probablement une liste vide.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Avec une requête préparée, la valeur fournie dans le tableau de paramètres est toujours traitée comme une simple donnée à comparer, jamais comme du code SQL, peu importe son contenu. La chaîne \"' OR '1'='1\" est donc comparée littéralement à la colonne nom, comme si quelqu'un s'appelait réellement ainsi (guillemets et OR inclus dans le texte). Puisqu'aucun utilisateur ne porte probablement ce nom exact, la requête renvoie simplement un résultat vide, sans aucune manipulation de la logique de la requête, contrairement à ce qui se produirait avec une concaténation directe.",
+      "wrong_answer_explanations": {
+        "a": "C'est précisément le comportement qu'une requête préparée empêche : la valeur reste cantonnée à son rôle de donnée littérale, sans jamais modifier la structure logique de la requête SQL exécutée.",
+        "b": "La requête préparée reste parfaitement valide syntaxiquement, quel que soit le contenu de la valeur fournie en paramètre ; celle-ci est traitée comme une donnée, pas comme du code à analyser syntaxiquement.",
+        "c": "Une requête préparée traite cette valeur de façon totalement sûre et normale, sans provoquer aucun plantage du serveur de base de données, quel que soit son contenu."
+      },
+      "memory_tip": "Une requête préparée traite toute valeur fournie comme une donnée littérale, neutralisant toute tentative d'injection, quel que soit son contenu.",
+      "concept_tested": "neutralisation_injection_requete_preparee"
+    },
+    {
+      "id_temp": "securite-validation-013",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette route valide le format d'un email, mais reste vulnérable à l'injection SQL lors de la recherche associée. Sur quelle ligne se trouve le problème restant ?",
+      "code_snippet": "1: app.get(\"/utilisateurs\", (req, res) => {\n2:   const email = req.query.email;\n3:   if (!/^[^@]+@[^@]+\\.[^@]+$/.test(email)) {\n4:     return res.status(400).send(\"Email invalide\");\n5:   }\n6:   const requete = \"SELECT * FROM utilisateurs WHERE email = '\" + email + \"'\";\n7:   connexion.query(requete, (erreur, resultats) => res.send(resultats));\n8: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 6 : même après une validation de format réussie, la requête est encore construite par concaténation directe plutôt que par un paramètre lié, laissant persister un risque d'injection si le format validé permettait malgré tout des caractères dangereux (comme des guillemets dans certains formats d'email valides).", "is_correct": true },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 7", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Même si la validation de format à la ligne 3 rejette de nombreuses valeurs manifestement invalides, elle ne garantit pas nécessairement l'absence de tout caractère à risque pour une injection (selon la permissivité exacte de l'expression régulière utilisée). La véritable protection structurelle contre l'injection reste l'utilisation d'un paramètre lié, comme connexion.query(\"SELECT * FROM utilisateurs WHERE email = ?\", [email]), qui élimine le risque indépendamment de la validation de format, laquelle reste une bonne pratique complémentaire mais insuffisante à elle seule.",
+      "wrong_answer_explanations": {
+        "b": "La validation du format de l'email avec une expression régulière est une bonne pratique complémentaire, utile mais insuffisante à elle seule pour prévenir toute injection SQL.",
+        "c": "Renvoyer une erreur 400 en cas de format invalide est un comportement correct et approprié pour cette situation.",
+        "d": "L'appel à connexion.query() et l'envoi de la réponse sont syntaxiquement corrects ; le problème réside dans la construction de la requête à la ligne précédente, pas dans cet appel lui-même."
+      },
+      "memory_tip": "La validation de format est complémentaire, mais seule une requête préparée avec paramètre lié élimine structurellement le risque d'injection.",
+      "concept_tested": "validation_format_insuffisante_seule"
+    },
+    {
+      "id_temp": "securite-validation-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque situation à risque à sa conséquence potentielle ou sa correction appropriée.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Concaténation directe d'une donnée utilisateur dans une requête SQL", "right": "Permet potentiellement une injection SQL modifiant le comportement de la requête" },
+        { "left": "Filtrage manuel de certains caractères connus comme dangereux", "right": "Protection fragile, souvent contournable par une technique non anticipée" },
+        { "left": "Validation uniquement côté client, jamais côté serveur", "right": "Entièrement contournable par un attaquant communiquant directement avec le serveur" },
+        { "left": "Compte de base de données avec des droits d'administration complets", "right": "Amplifie les dégâts possibles en cas d'injection réussie malgré tout" }
+      ],
+      "correct_answer_explanation": "Ces quatre situations illustrent des erreurs de sécurité fréquentes et leurs conséquences potentielles. Elles partagent un point commun : chacune repose sur une confiance excessive envers une donnée ou une protection partielle, plutôt que sur une défense structurelle et systématique (requêtes préparées, validation côté serveur, principe du moindre privilège) qui élimine le risque à la racine plutôt que de tenter de le limiter après coup.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Ces erreurs partagent une confiance excessive envers une donnée ou une protection partielle, plutôt qu'une défense structurelle et systématique.",
+      "concept_tested": "synthese_risques_securite_validation"
+    },
+    {
+      "id_temp": "securite-validation-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi dit-on que la sécurité back-end repose souvent sur une approche de 'défense en profondeur', combinant plusieurs protections (validation, requêtes préparées, moindre privilège) plutôt que de se reposer sur une seule d'entre elles ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Combiner plusieurs protections est une exigence légale obligatoire pour toute application manipulant des données personnelles.", "is_correct": false },
+        { "id": "b", "text": "Une seule protection, aussi bonne soit-elle, peut échouer ou être contournée dans certains cas imprévus ; combiner plusieurs couches indépendantes réduit le risque qu'une faille unique compromette entièrement l'application.", "is_correct": true },
+        { "id": "c", "text": "Une seule protection suffirait largement, mais en combiner plusieurs est purement une question d'esthétique de code.", "is_correct": false },
+        { "id": "d", "text": "Chaque protection individuelle ralentit tellement l'application qu'il est nécessaire d'en ajouter plusieurs pour compenser les unes les autres.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Aucune protection individuelle n'est infaillible : une expression régulière de validation peut avoir un angle mort, une bibliothèque peut contenir un bug, un développeur peut oublier d'utiliser une requête préparée dans une route isolée. En combinant plusieurs protections indépendantes (validation des entrées, requêtes préparées, principe du moindre privilège), une défaillance ou un oubli à un niveau reste souvent rattrapé par un autre, plutôt que de compromettre immédiatement et entièrement l'application. C'est le principe de la défense en profondeur : ne jamais reposer la sécurité entière sur un seul mécanisme.",
+      "wrong_answer_explanations": {
+        "a": "Certaines réglementations imposent des obligations générales de sécurité, mais aucune loi n'impose techniquement une liste précise de mécanismes combinés ; la défense en profondeur est une bonne pratique technique, pas une obligation légale formelle.",
+        "c": "La combinaison de plusieurs protections a un objectif de sécurité réel et mesurable (réduire le risque de compromission totale), pas une simple motivation esthétique ou stylistique du code.",
+        "d": "Les protections comme la validation ou les requêtes préparées ont un coût de performance négligeable ; elles ne sont pas ajoutées pour se compenser mutuellement en vitesse, mais pour se renforcer mutuellement en sécurité."
+      },
+      "memory_tip": "La défense en profondeur combine plusieurs protections indépendantes, pour qu'une défaillance à un niveau soit rattrapée par un autre.",
+      "concept_tested": "defense_profondeur_securite"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Injection SQL",
+      "short_definition": "Attaque où une donnée non validée est interprétée comme du code SQL exécutable.",
+      "concrete_example": "Fournir ' OR '1'='1 comme nom peut transformer une condition en toujours vraie."
+    },
+    {
+      "term": "Requête préparée",
+      "short_definition": "Requête SQL utilisant des paramètres liés, séparant structurellement code et données.",
+      "concrete_example": "connexion.query(\"... WHERE id = ?\", [id]); empêche toute injection via id."
+    },
+    {
+      "term": "Liste blanche (whitelist)",
+      "short_definition": "Validation n'autorisant que des valeurs explicitement prévues, rejetant tout le reste.",
+      "concrete_example": "N'accepter qu'un rôle parmi ['utilisateur', 'admin'] est une validation par liste blanche."
+    },
+    {
+      "term": "Principe du moindre privilège",
+      "short_definition": "Limiter les droits d'un compte au strict nécessaire pour son fonctionnement.",
+      "concrete_example": "Un compte applicatif sans droit de suppression de table limite les dégâts d'une injection."
+    }
+  ]
+}

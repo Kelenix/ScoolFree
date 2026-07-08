@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "debutant",
+  "module": "Listes et données",
+  "lesson": {
+    "title": "Afficher des listes de façon performante avec FlatList",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "FlatList ne rend que les éléments actuellement visibles à l'écran (et quelques-uns à proximité immédiate), contrairement à un ScrollView qui rend immédiatement l'ensemble des éléments en mémoire, ce qui peut dégrader les performances avec une longue liste."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "renderItem détermine comment afficher chaque élément, tandis que keyExtractor retourne un identifiant unique et stable pour chaque élément, utilisé par React pour optimiser et fiabiliser le rendu, notamment après un ajout, une suppression ou un réordonnancement."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Utiliser l'index d'un élément comme keyExtractor est risqué : dès qu'un élément est ajouté, supprimé ou réordonné, les index de nombreux éléments changent alors qu'ils représentent toujours la même donnée réelle, ce qui peut désynchroniser l'affichage."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "SectionList organise les données en sections regroupées, chacune avec son propre en-tête. La prop extraData signale explicitement à FlatList qu'une valeur externe utilisée dans renderItem doit déclencher un nouveau rendu lorsqu'elle change."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "FlatList ressemble à un livre dont on ne charge que la page ouverte et les pages voisines, plutôt qu'à imprimer d'un coup l'intégralité d'un annuaire téléphonique avant de pouvoir le consulter."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "liste-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi utilise-t-on généralement le composant FlatList plutôt qu'un ScrollView combiné à la méthode map pour afficher une longue liste de données en React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que FlatList ne rend que les éléments actuellement visibles à l'écran (et quelques-uns à proximité immédiate), contrairement à un ScrollView qui rend immédiatement l'ensemble des éléments en mémoire, ce qui peut dégrader les performances avec une longue liste.", "is_correct": true },
+        { "id": "b", "text": "Parce qu'un ScrollView est techniquement incapable d'afficher plus de dix éléments au total, quelle que soit la méthode utilisée pour les générer.", "is_correct": false },
+        { "id": "c", "text": "Parce que FlatList est le seul composant React Native capable d'afficher du texte, contrairement à ScrollView qui ne peut afficher que des images.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un ScrollView combiné à map ne peut techniquement jamais afficher une liste contenant plus d'un seul type de donnée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "FlatList ne rend que les éléments actuellement visibles à l'écran, et quelques-uns à proximité immédiate, contrairement à un ScrollView qui rend immédiatement l'ensemble des éléments en mémoire. Cette différence peut avoir un impact important sur les performances avec une longue liste de données.",
+      "wrong_answer_explanations": {
+        "b": "Un ScrollView peut techniquement afficher un nombre d'éléments bien supérieur à dix ; ce n'est pas une limitation technique de ce composant, seulement un problème de performance avec de très longues listes.",
+        "c": "FlatList et ScrollView peuvent tous deux afficher du texte, des images, ou tout autre composant React Native ; ce n'est pas une distinction de type de contenu affichable.",
+        "d": "Un ScrollView combiné à map peut parfaitement afficher des éléments de types variés ; ce n'est pas une limitation technique propre à cette approche."
+      },
+      "memory_tip": "FlatList ne rend que les éléments visibles (et proches), contrairement à ScrollView qui rend tout immédiatement.",
+      "concept_tested": "avantage_flatlist_vs_scrollview"
+    },
+    {
+      "id_temp": "liste-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : FlatList applique une technique de rendu paresseux (souvent appelée virtualisation), n'affichant réellement que les éléments visibles à l'écran et quelques-uns à proximité immédiate, plutôt que l'ensemble des éléments de la liste simultanément.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : FlatList applique une virtualisation, n'affichant réellement que les éléments visibles à l'écran et quelques-uns à proximité, ce qui permet d'afficher efficacement de très longues listes sans dégrader les performances.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : cette virtualisation est précisément l'avantage principal de FlatList par rapport à un ScrollView classique pour de longues listes."
+      },
+      "memory_tip": "FlatList virtualise le rendu : seuls les éléments visibles (et proches) sont réellement affichés à un instant donné.",
+      "concept_tested": "virtualisation_flatlist"
+    },
+    {
+      "id_temp": "liste-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la prop de FlatList décrivant l'affichage de chaque élément.",
+      "code_snippet": "La prop ___ de FlatList reçoit une fonction déterminant comment afficher chaque élément de la liste de données fournie.",
+      "choices": [
+        { "id": "a", "text": "keyExtractor", "is_correct": false },
+        { "id": "b", "text": "renderItem", "is_correct": true },
+        { "id": "c", "text": "data", "is_correct": false },
+        { "id": "d", "text": "extraData", "is_correct": false }
+      ],
+      "correct_answer_explanation": "renderItem reçoit une fonction déterminant comment afficher chaque élément de la liste de données fournie à FlatList.",
+      "wrong_answer_explanations": {
+        "a": "keyExtractor retourne un identifiant unique pour chaque élément, mais ne détermine pas son affichage visuel.",
+        "c": "data fournit le tableau de données à afficher, mais ne définit pas comment chaque élément doit être rendu visuellement.",
+        "d": "extraData signale à FlatList qu'une valeur externe doit déclencher un nouveau rendu, mais ne décrit pas l'affichage de chaque élément."
+      },
+      "memory_tip": "renderItem définit comment afficher chaque élément d'une FlatList.",
+      "concept_tested": "definition_renderitem"
+    },
+    {
+      "id_temp": "liste-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Qu'affichera ce composant FlatList à l'écran ?",
+      "code_snippet": "const fruits = [\n  { id: 'a1', nom: 'Pomme' },\n  { id: 'a2', nom: 'Banane' }\n];\n\nfunction ListeFruits() {\n  return (\n    <FlatList\n      data={fruits}\n      keyExtractor={(item) => item.id}\n      renderItem={({ item }) => <Text>{item.nom}</Text>}\n    />\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Uniquement le premier élément du tableau fruits ('Pomme'), FlatList n'affichant par défaut que le tout premier élément d'une liste de données.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu, la prop keyExtractor étant techniquement incompatible avec un tableau d'objets contenant une clé nommée 'id'.", "is_correct": false },
+        { "id": "c", "text": "Deux lignes de texte, 'Pomme' puis 'Banane', chaque élément du tableau 'fruits' étant transmis à la fonction renderItem (qui affiche sa propriété nom), et identifié de façon unique via la fonction keyExtractor (qui retourne sa propriété id).", "is_correct": true },
+        { "id": "d", "text": "Le texte brut '[object Object]' répété deux fois, renderItem ne pouvant techniquement pas accéder aux propriétés internes d'un objet du tableau de données.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque élément du tableau 'fruits' est transmis à la fonction renderItem, qui affiche sa propriété nom, et identifié de façon unique via keyExtractor, qui retourne sa propriété id. L'écran affiche donc deux lignes : 'Pomme' puis 'Banane'.",
+      "wrong_answer_explanations": {
+        "a": "FlatList affiche l'ensemble des éléments du tableau de données fourni (de façon virtualisée), pas uniquement le premier élément.",
+        "b": "keyExtractor fonctionne parfaitement avec un tableau d'objets contenant une propriété comme 'id' ; c'est même l'usage le plus courant et recommandé de cette prop.",
+        "d": "renderItem accède parfaitement aux propriétés internes de chaque objet du tableau de données, via la déstructuration ({ item }) puis item.nom ; ce n'est absolument pas une limitation."
+      },
+      "memory_tip": "renderItem accède aux propriétés de chaque élément via { item }, et keyExtractor identifie chaque élément de façon unique.",
+      "concept_tested": "fonctionnement_flatlist_basique"
+    },
+    {
+      "id_temp": "liste-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément lié à l'affichage de listes à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "FlatList", "right": "Composant affichant une liste de données de façon performante, ne rendant que les éléments visibles à l'écran et quelques-uns à proximité" },
+        { "left": "keyExtractor", "right": "Fonction retournant un identifiant unique et stable pour chaque élément de la liste, utilisé par React pour optimiser et fiabiliser le rendu" },
+        { "left": "SectionList", "right": "Variante de liste organisant les données en sections regroupées, chacune pouvant afficher un en-tête distinct" },
+        { "left": "renderItem", "right": "Fonction déterminant comment afficher visuellement chaque élément individuel de la liste de données" }
+      ],
+      "correct_answer_explanation": "Ces éléments forment la base de l'affichage de listes performantes en React Native : FlatList virtualise le rendu, keyExtractor identifie chaque élément, SectionList regroupe par sections, et renderItem décrit l'affichage de chaque élément.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "FlatList virtualise, keyExtractor identifie, SectionList regroupe par sections, renderItem affiche chaque élément.",
+      "concept_tested": "elements_affichage_listes"
+    },
+    {
+      "id_temp": "liste-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la prop keyExtractor (ou la prop key sur les éléments d'une liste générée manuellement) est-elle si importante pour une liste de données, au-delà de la simple suppression d'un avertissement dans la console ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'elle détermine exclusivement la couleur de fond appliquée automatiquement à chaque élément affiché de la liste.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'elle est utilisée uniquement pour trier automatiquement les éléments de la liste par ordre alphabétique, indépendamment de leur ordre initial dans les données.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'elle empêche techniquement tout défilement de la liste tant qu'elle n'est pas correctement définie par le développeur.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'elle fournit à React un identifiant stable et unique permettant de savoir précisément quel élément affiché correspond à quelle donnée, même après un réordonnancement, un ajout ou une suppression dans la liste ; sans un identifiant fiable, React peut associer par erreur un état interne ou un composant existant à la mauvaise donnée après une telle modification.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "keyExtractor fournit à React un identifiant stable et unique permettant de savoir précisément quel élément affiché correspond à quelle donnée, même après un réordonnancement, un ajout ou une suppression. Sans un identifiant fiable, React peut associer par erreur un état interne ou un composant existant à la mauvaise donnée après une telle modification.",
+      "wrong_answer_explanations": {
+        "a": "keyExtractor n'a aucun rapport avec la couleur de fond des éléments ; c'est une propriété de style totalement indépendante, définie séparément dans renderItem.",
+        "b": "keyExtractor ne trie jamais automatiquement les éléments ; il se contente d'identifier chaque élément, l'ordre d'affichage restant déterminé par l'ordre du tableau de données fourni.",
+        "c": "Le défilement d'une FlatList fonctionne indépendamment de la présence ou non d'un keyExtractor correctement défini ; son absence entraîne plutôt des problèmes de fiabilité du rendu, pas un blocage du défilement."
+      },
+      "memory_tip": "keyExtractor garantit que React associe correctement chaque élément affiché à sa vraie donnée, même après réordonnancement.",
+      "concept_tested": "importance_keyextractor"
+    },
+    {
+      "id_temp": "liste-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Après la suppression d'une tâche au milieu de la liste, certains éléments affichent temporairement un comportement visuel incohérent (comme un état de sélection ou une animation qui ne correspond plus au bon élément). Quelle est la cause la plus probable de ce problème ?",
+      "code_snippet": "1: function ListeTaches({ taches, supprimerTache }) {\n2:   return (\n3:     <FlatList\n4:       data={taches}\n5:       keyExtractor={(item, index) => String(index)}\n6:       renderItem={({ item }) => (\n7:         <TouchableOpacity onPress={() => supprimerTache(item.id)}>\n8:           <Text>{item.libelle}</Text>\n9:         </TouchableOpacity>\n10:       )}\n11:     />\n12:   );\n13: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 5 : keyExtractor utilise l'index de l'élément dans le tableau comme identifiant, plutôt qu'un identifiant stable propre à la donnée (comme item.id) ; après suppression d'un élément, les index de tous les éléments suivants se décalent, ce qui peut amener React à associer à tort un état ou composant existant à une donnée différente de celle qu'il représentait auparavant.", "is_correct": true },
+        { "id": "b", "text": "Ligne 4 : la prop data de FlatList ne peut techniquement recevoir qu'un tableau ne contenant jamais plus de dix éléments simultanément.", "is_correct": false },
+        { "id": "c", "text": "Ligne 7 : un TouchableOpacity ne peut techniquement pas être utilisé à l'intérieur de la fonction renderItem d'une FlatList.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un composant recevant une fonction comme prop (ici supprimerTache) ne peut techniquement jamais l'utiliser à l'intérieur d'un renderItem.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "keyExtractor utilise l'index de l'élément dans le tableau comme identifiant, plutôt qu'un identifiant stable propre à la donnée (comme item.id). Après suppression d'un élément, les index de tous les éléments suivants se décalent, ce qui peut amener React à associer à tort un état ou composant existant à une donnée différente de celle qu'il représentait auparavant. Il faudrait utiliser keyExtractor={(item) => item.id} à la place.",
+      "wrong_answer_explanations": {
+        "b": "La prop data d'une FlatList peut recevoir un tableau de n'importe quelle taille, bien au-delà de dix éléments ; ce n'est pas une limitation technique.",
+        "c": "Un TouchableOpacity peut parfaitement être utilisé à l'intérieur de la fonction renderItem d'une FlatList ; c'est même un usage très courant pour rendre chaque élément interactif.",
+        "d": "Une fonction reçue en prop (comme supprimerTache) peut parfaitement être appelée à l'intérieur de renderItem ; ce n'est absolument pas une restriction technique."
+      },
+      "memory_tip": "Utiliser l'index comme keyExtractor est risqué dès que la liste peut être réordonnée, filtrée ou modifiée (ajout/suppression).",
+      "concept_tested": "erreur_index_comme_key"
+    },
+    {
+      "id_temp": "liste-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques de mise en place d'une FlatList affichant des données.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Définir la fonction keyExtractor retournant un identifiant stable pour chaque élément" },
+        { "id": "b", "text": "Préparer un tableau de données à afficher" },
+        { "id": "c", "text": "Transmettre ce tableau à la prop data du composant FlatList" },
+        { "id": "d", "text": "Définir la fonction renderItem décrivant l'affichage de chaque élément" }
+      ],
+      "correct_order": ["b", "c", "d", "a"],
+      "correct_answer_explanation": "On prépare d'abord un tableau de données, qu'on transmet ensuite à la prop data du composant FlatList. On définit ensuite la fonction renderItem décrivant l'affichage de chaque élément, avant de définir enfin la fonction keyExtractor retournant un identifiant stable pour chaque élément.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Préparer les données → les transmettre via data → définir renderItem → définir keyExtractor.",
+      "concept_tested": "ordre_mise_en_place_flatlist"
+    },
+    {
+      "id_temp": "liste-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Contrairement à FlatList qui affiche une liste plate d'éléments, SectionList permet d'organiser les données en sections distinctes, chacune pouvant afficher son propre en-tête (par exemple une lettre alphabétique regroupant des contacts).",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : SectionList permet d'organiser les données en sections distinctes, chacune pouvant afficher son propre en-tête, contrairement à FlatList qui affiche une liste plate sans regroupement.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément la différence principale entre FlatList (liste plate) et SectionList (données regroupées en sections avec en-têtes)."
+      },
+      "memory_tip": "SectionList regroupe les données en sections avec en-têtes ; FlatList affiche une liste plate sans regroupement.",
+      "concept_tested": "difference_flatlist_sectionlist"
+    },
+    {
+      "id_temp": "liste-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la prop retournant un identifiant unique pour chaque élément.",
+      "code_snippet": "La prop ___ de FlatList reçoit une fonction retournant, pour chaque élément, un identifiant unique et stable utilisé par React pour optimiser le rendu de la liste.",
+      "choices": [
+        { "id": "a", "text": "renderItem", "is_correct": false },
+        { "id": "b", "text": "keyExtractor", "is_correct": true },
+        { "id": "c", "text": "data", "is_correct": false },
+        { "id": "d", "text": "ItemSeparatorComponent", "is_correct": false }
+      ],
+      "correct_answer_explanation": "keyExtractor reçoit une fonction retournant, pour chaque élément, un identifiant unique et stable utilisé par React pour optimiser et fiabiliser le rendu de la liste.",
+      "wrong_answer_explanations": {
+        "a": "renderItem décrit l'affichage visuel de chaque élément, mais ne fournit aucun identifiant unique.",
+        "c": "data fournit le tableau de données à afficher, mais ne calcule aucun identifiant unique par élément.",
+        "d": "ItemSeparatorComponent définit un composant affiché entre chaque élément de la liste, sans rapport avec l'identification unique des éléments."
+      },
+      "memory_tip": "keyExtractor retourne un identifiant unique et stable pour chaque élément d'une FlatList.",
+      "concept_tested": "definition_keyextractor"
+    },
+    {
+      "id_temp": "liste-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi utiliser l'index d'un élément dans le tableau comme keyExtractor est-il particulièrement risqué lorsque la liste peut être filtrée, réordonnée ou modifiée dynamiquement (ajout, suppression), par rapport à une liste strictement statique qui ne change jamais ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un index numérique est techniquement toujours interprété comme une chaîne de caractères invalide par le composant FlatList.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un index change automatiquement de valeur à chaque nouveau rendu, même lorsque la liste de données reste rigoureusement identique et non modifiée.", "is_correct": false },
+        { "id": "c", "text": "Parce que l'index d'un élément dépend uniquement de sa position dans le tableau à un instant donné ; dès qu'un élément est ajouté, supprimé ou réordonné, les index de nombreux éléments changent alors qu'ils représentent toujours la même donnée réelle, ce qui peut amener React à réutiliser à tort un état interne ou un composant associé à une position plutôt qu'à la donnée qu'elle contenait réellement.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un index ne peut techniquement jamais être transmis en argument à la fonction keyExtractor, contrairement à une propriété comme item.id.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'index d'un élément dépend uniquement de sa position dans le tableau à un instant donné. Dès qu'un élément est ajouté, supprimé ou réordonné, les index de nombreux éléments changent alors qu'ils représentent toujours la même donnée réelle, ce qui peut amener React à réutiliser à tort un état interne ou un composant associé à une position plutôt qu'à la donnée qu'elle contenait réellement.",
+      "wrong_answer_explanations": {
+        "a": "Un index numérique est parfaitement accepté par keyExtractor (généralement converti en chaîne) ; ce n'est pas une valeur invalide ou rejetée par FlatList.",
+        "b": "Un index reste identique tant que la liste de données ne change pas ; ce n'est que lors d'une modification de la liste (ajout, suppression, réordonnancement) que les index se décalent, pas à chaque nouveau rendu sans changement.",
+        "d": "L'index de l'élément est justement l'un des arguments couramment transmis à la fonction keyExtractor (comme second paramètre), au même titre qu'une propriété comme item.id ; ce n'est pas techniquement interdit, seulement risqué dans certains contextes."
+      },
+      "memory_tip": "L'index dépend de la position, pas de la donnée réelle : un tableau modifié dynamiquement rend l'index comme clé peu fiable.",
+      "concept_tested": "risque_index_liste_dynamique"
+    },
+    {
+      "id_temp": "liste-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Après l'ajout d'un contact à la liste 'favoris' (mise à jour dans un composant parent), l'écran ne reflète pas immédiatement ce changement de couleur pour le contact concerné, tant qu'aucun autre changement de la prop 'contacts' n'a lieu. Quelle est l'explication la plus probable ?",
+      "code_snippet": "function ListeContacts({ contacts, favoris }) {\n  return (\n    <FlatList\n      data={contacts}\n      keyExtractor={(item) => item.id}\n      renderItem={({ item }) => (\n        <Text style={{ color: favoris.includes(item.id) ? 'gold' : 'black' }}>\n          {item.nom}\n        </Text>\n      )}\n    />\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "FlatList ne prend techniquement en compte que la prop data, ignorant systématiquement toute autre prop transmise au composant, y compris celles utilisées à l'intérieur de renderItem.", "is_correct": false },
+        { "id": "b", "text": "keyExtractor doit obligatoirement inclure la liste 'favoris' dans son calcul pour que FlatList détecte ce changement, une contrainte absente ici.", "is_correct": false },
+        { "id": "c", "text": "renderItem ne peut techniquement pas utiliser une prop externe comme 'favoris' à l'intérieur de son calcul de style, seule la donnée de l'élément (item) étant accessible.", "is_correct": false },
+        { "id": "d", "text": "FlatList optimise ses performances en évitant de recalculer le rendu de chaque élément tant que sa prop data (ou des props explicitement signalées via extraData) ne change pas ; ici, 'favoris' change indépendamment de 'contacts', sans être signalée à FlatList via la prop extraData, ce qui peut empêcher la mise à jour visuelle attendue des éléments concernés.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "FlatList optimise ses performances en évitant de recalculer le rendu de chaque élément tant que sa prop data (ou des props explicitement signalées via extraData) ne change pas. Ici, 'favoris' change indépendamment de 'contacts', sans être signalée à FlatList via la prop extraData, ce qui peut empêcher la mise à jour visuelle attendue des éléments concernés.",
+      "wrong_answer_explanations": {
+        "a": "FlatList ne se limite pas à ignorer les autres props transmises au composant parent ; le problème concerne spécifiquement son optimisation interne de rendu vis-à-vis des valeurs utilisées dans renderItem.",
+        "b": "keyExtractor n'a pas vocation à inclure des valeurs comme 'favoris' dans son calcul ; son rôle reste d'identifier chaque élément, pas de signaler des dépendances de rendu.",
+        "c": "renderItem peut parfaitement utiliser une prop externe comme 'favoris' (via une fermeture JavaScript classique) ; le problème n'est pas un accès impossible, mais un défaut de signalement à FlatList via extraData."
+      },
+      "memory_tip": "Une valeur externe utilisée dans renderItem (comme 'favoris') doit être signalée via extraData pour déclencher un nouveau rendu lorsqu'elle change.",
+      "concept_tested": "necessite_extradata"
+    },
+    {
+      "id_temp": "liste-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "La couleur d'un contact ne se met jamais à jour visuellement lorsqu'il est ajouté ou retiré de la liste 'favoris', bien que la donnée 'favoris' change réellement. Quelle est la cause de ce problème, et comment le corriger ?",
+      "code_snippet": "1: function ListeContacts({ contacts, favoris }) {\n2:   return (\n3:     <FlatList\n4:       data={contacts}\n5:       keyExtractor={(item) => item.id}\n6:       renderItem={({ item }) => (\n7:         <Text style={{ color: favoris.includes(item.id) ? 'gold' : 'black' }}>\n8:           {item.nom}\n9:         </Text>\n10:       )}\n11:     />\n12:   );\n13: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 3-11 : le composant FlatList n'est informé d'aucune dépendance vis-à-vis de la prop 'favoris', qui est utilisée à l'intérieur de renderItem sans être signalée à FlatList ; il faudrait ajouter la prop extraData={favoris} au FlatList, afin qu'il sache qu'un changement de cette valeur doit déclencher un nouveau rendu des éléments concernés.", "is_correct": true },
+        { "id": "b", "text": "Ligne 7 : il est techniquement impossible d'utiliser une expression conditionnelle (comme favoris.includes(item.id) ? 'gold' : 'black') à l'intérieur d'une propriété de style color.", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : keyExtractor doit obligatoirement retourner une valeur incluant à la fois l'id du contact et son statut favori pour que le composant fonctionne correctement.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : la prop data ne peut techniquement recevoir qu'un tableau ne contenant aucune référence à une autre variable externe comme 'favoris'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le composant FlatList n'est informé d'aucune dépendance vis-à-vis de la prop 'favoris', utilisée à l'intérieur de renderItem sans être signalée à FlatList. Il faudrait ajouter la prop extraData={favoris} au FlatList, afin qu'il sache qu'un changement de cette valeur doit déclencher un nouveau rendu des éléments concernés.",
+      "wrong_answer_explanations": {
+        "b": "Une expression conditionnelle est parfaitement valide à l'intérieur d'une propriété de style comme color ; ce n'est pas une syntaxe interdite.",
+        "c": "keyExtractor n'a pas besoin d'inclure le statut favori dans son calcul ; son rôle reste uniquement d'identifier chaque élément de façon unique et stable.",
+        "d": "La prop data peut parfaitement recevoir un tableau, indépendamment des autres variables externes utilisées ailleurs dans le composant, comme 'favoris' utilisée dans renderItem."
+      },
+      "memory_tip": "Ajouter extraData={favoris} signale à FlatList qu'un changement de 'favoris' doit déclencher un nouveau rendu des éléments concernés.",
+      "concept_tested": "erreur_extradata_manquant"
+    },
+    {
+      "id_temp": "liste-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque prop ou concept de liste avancée à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "extraData", "right": "Prop signalant explicitement à FlatList qu'une valeur externe utilisée dans renderItem doit déclencher un nouveau rendu lorsqu'elle change" },
+        { "left": "ListEmptyComponent", "right": "Composant affiché à la place de la liste lorsque le tableau de données fourni est vide" },
+        { "left": "ListHeaderComponent", "right": "Composant affiché avant le premier élément de la liste, une seule fois en haut" },
+        { "left": "sections (SectionList)", "right": "Tableau de groupes de données, chacun contenant un titre et ses propres éléments à afficher" }
+      ],
+      "correct_answer_explanation": "Ces props et concepts permettent d'enrichir l'affichage de listes : extraData force un nouveau rendu si besoin, ListEmptyComponent gère le cas vide, ListHeaderComponent ajoute un en-tête global, et sections structure les données groupées d'une SectionList.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "extraData force le rendu, ListEmptyComponent gère la liste vide, ListHeaderComponent ajoute un en-tête, sections structure une SectionList.",
+      "concept_tested": "props_avancees_listes"
+    },
+    {
+      "id_temp": "liste-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la performance du rendu d'une liste (via FlatList et ses mécanismes comme keyExtractor ou extraData) devient-elle un enjeu particulièrement important sur mobile, davantage que pour une simple page web statique ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'afficher plus de vingt éléments au total dans une application mobile, contrairement au web.", "is_correct": false },
+        { "id": "b", "text": "Parce que les appareils mobiles disposent généralement de ressources (mémoire, puissance de calcul, autonomie de batterie) plus limitées qu'un ordinateur de bureau ; rendre inutilement l'ensemble des éléments d'une longue liste, ou déclencher des rendus superflus faute d'un keyExtractor ou d'un extraData appropriés, peut dégrader sensiblement la fluidité perçue et la consommation de batterie de l'application.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois FlatList correctement configuré, il devient inutile de se soucier de la performance du reste de l'application.", "is_correct": false },
+        { "id": "d", "text": "Parce que keyExtractor et extraData remplacent entièrement le besoin d'utiliser useState pour gérer les données affichées dans une liste.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les appareils mobiles disposent généralement de ressources plus limitées qu'un ordinateur de bureau. Rendre inutilement l'ensemble des éléments d'une longue liste, ou déclencher des rendus superflus faute d'un keyExtractor ou d'un extraData appropriés, peut dégrader sensiblement la fluidité perçue et la consommation de batterie de l'application, d'où l'importance de ces mécanismes vus dans ce module.",
+      "wrong_answer_explanations": {
+        "a": "Il n'existe aucune limite technique de vingt éléments pour une liste affichée sur mobile ; FlatList est justement conçu pour gérer efficacement de très longues listes.",
+        "c": "Configurer correctement FlatList améliore la performance de cette liste spécifique, mais ne dispense absolument pas de se soucier de la performance globale du reste de l'application.",
+        "d": "keyExtractor et extraData sont des mécanismes d'optimisation du rendu d'une liste, complémentaires à useState, qui reste nécessaire pour gérer les données elles-mêmes (comme le tableau de contacts ou de favoris)."
+      },
+      "memory_tip": "Les ressources limitées d'un appareil mobile rendent les optimisations de liste (virtualisation, keyExtractor, extraData) particulièrement importantes.",
+      "concept_tested": "importance_performance_listes_mobile"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "FlatList",
+      "short_definition": "Composant affichant une liste de données de façon performante, ne rendant que les éléments visibles à l'écran et quelques-uns à proximité.",
+      "concrete_example": "<FlatList data={contacts} keyExtractor={(item) => item.id} renderItem={({ item }) => <Text>{item.nom}</Text>} />"
+    },
+    {
+      "term": "keyExtractor",
+      "short_definition": "Fonction retournant un identifiant unique et stable pour chaque élément d'une liste, utilisé par React pour optimiser et fiabiliser le rendu.",
+      "concrete_example": "keyExtractor={(item) => item.id} plutôt que l'index de l'élément dans le tableau."
+    },
+    {
+      "term": "SectionList",
+      "short_definition": "Variante de liste organisant les données en sections regroupées, chacune pouvant afficher un en-tête distinct.",
+      "concrete_example": "Une liste de contacts regroupés par initiale (A, B, C...), chaque lettre étant un en-tête de section."
+    },
+    {
+      "term": "extraData",
+      "short_definition": "Prop de FlatList signalant explicitement qu'une valeur externe utilisée dans renderItem doit déclencher un nouveau rendu lorsqu'elle change.",
+      "concrete_example": "<FlatList data={contacts} extraData={favoris} renderItem={...} /> pour refléter les changements de favoris."
+    }
+  ]
+}

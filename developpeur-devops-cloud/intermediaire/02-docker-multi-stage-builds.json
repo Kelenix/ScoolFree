@@ -1,0 +1,357 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "intermediaire",
+  "module": "Docker — Builds multi-étapes",
+  "lesson": {
+    "title": "Construire des images légères et propres",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un build multi-étapes définit plusieurs instructions FROM successives dans un même Dockerfile, chacune pouvant utiliser une image de base différente. Seule la dernière étape (plus les fichiers explicitement copiés depuis les précédentes) constitue l'image finale réellement publiée et déployée."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "'FROM node:18 AS builder' nomme une étape 'builder', réutilisable ensuite via 'COPY --from=builder chemin/source chemin/destination' dans une étape suivante, permettant de copier uniquement le résultat d'une compilation ou d'un build, sans les outils utilisés pour l'obtenir."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Les outils de build (compilateurs, dépendances de développement) inutiles à l'exécution de l'application déjà construite augmentent inutilement la taille de l'image et sa surface d'attaque potentielle. Une image finale basée sur une distribution minimale (comme Alpine) ou une image distroless réduit ce risque."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "'docker build --target=nom_etape' construit l'image uniquement jusqu'à l'étape nommée précisée, sans exécuter les étapes suivantes, utile par exemple pour déboguer une étape intermédiaire spécifique. Une image distroless va plus loin qu'Alpine en supprimant même le shell et le gestionnaire de paquets."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un build multi-étapes ressemble à un chantier de construction dont l'atelier de fabrication (grues, outils, échafaudages) reste séparé du bâtiment livré au client : seul le résultat fini est livré, jamais l'atelier ni ses outils de construction."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "multistage-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce qu'un build Docker multi-étapes (multi-stage build) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une technique consistant à définir plusieurs étapes FROM successives dans un même Dockerfile, chacune pouvant utiliser une image de base différente, permettant de ne conserver dans l'image finale que les fichiers réellement nécessaires à l'exécution, sans les outils utilisés uniquement pendant la construction.", "is_correct": true },
+        { "id": "b", "text": "Une technique consistant à construire la même image plusieurs fois en parallèle, pour accélérer le processus de build.", "is_correct": false },
+        { "id": "c", "text": "Une fonctionnalité permettant de fusionner automatiquement plusieurs images Docker existantes en une seule image finale.", "is_correct": false },
+        { "id": "d", "text": "Une technique interdisant l'utilisation de plus d'une seule instruction RUN par Dockerfile.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un build multi-étapes définit plusieurs instructions FROM successives, chacune démarrant une nouvelle étape avec sa propre image de base. Cela permet, par exemple, d'utiliser une image complète avec des outils de build pour une étape intermédiaire, puis de ne copier que le résultat de cette construction (via COPY --from) vers une étape finale basée sur une image plus légère, sans embarquer les outils de build dans l'image publiée.",
+      "wrong_answer_explanations": {
+        "b": "Un build multi-étapes ne construit pas la même image plusieurs fois en parallèle ; il s'agit d'étapes séquentielles différentes, chacune ayant un rôle distinct dans la construction finale.",
+        "c": "Un build multi-étapes ne fusionne pas des images Docker déjà existantes et publiées ; il définit plusieurs étapes de construction au sein d'un même Dockerfile, à partir de zéro.",
+        "d": "Chaque étape d'un build multi-étapes peut parfaitement contenir plusieurs instructions RUN ; il n'existe aucune limitation de ce type."
+      },
+      "memory_tip": "Plusieurs FROM = plusieurs étapes ; seule la dernière (plus ce qui en est explicitement copié) constitue l'image finale.",
+      "concept_tested": "definition_build_multi_etapes"
+    },
+    {
+      "id_temp": "multistage-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Dans un Dockerfile multi-étapes, l'instruction 'COPY --from=nom_etape' permet de copier des fichiers produits lors d'une étape précédente vers l'étape en cours de construction.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : 'COPY --from=nom_etape chemin/source chemin/destination' copie des fichiers ou dossiers produits par une étape précédente (identifiée par son nom, défini via 'FROM ... AS nom_etape') vers l'étape en cours de construction, sans avoir à reconstruire ni réinstaller quoi que ce soit.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément le mécanisme central permettant de transférer le résultat d'une étape de build vers une étape finale plus légère."
+      },
+      "memory_tip": "COPY --from=nom_etape transfère des fichiers déjà produits par une étape précédente, sans tout reconstruire.",
+      "concept_tested": "definition_copy_from"
+    },
+    {
+      "id_temp": "multistage-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète l'instruction permettant de nommer cette première étape de construction 'builder', afin de pouvoir y faire référence plus tard dans le Dockerfile.",
+      "code_snippet": "FROM node:18 ___ builder\nWORKDIR /app\nCOPY . .\nRUN npm install && npm run build",
+      "choices": [
+        { "id": "a", "text": "FOR", "is_correct": false },
+        { "id": "b", "text": "AS", "is_correct": true },
+        { "id": "c", "text": "IN", "is_correct": false },
+        { "id": "d", "text": "TO", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'FROM node:18 AS builder' nomme cette étape 'builder', permettant d'y faire référence plus tard dans le Dockerfile, par exemple via 'COPY --from=builder' dans une étape suivante, pour en récupérer le résultat de construction.",
+      "wrong_answer_explanations": {
+        "a": "'FOR' n'est pas un mot-clé valide de la syntaxe Dockerfile pour nommer une étape.",
+        "c": "'IN' n'est pas non plus un mot-clé reconnu par Docker pour associer un nom à une étape FROM.",
+        "d": "'TO' n'est pas un mot-clé Dockerfile valide dans ce contexte ; 'AS' est la syntaxe standard et unique pour nommer une étape."
+      },
+      "memory_tip": "FROM image AS nom_etape nomme une étape, réutilisable ensuite via COPY --from=nom_etape.",
+      "concept_tested": "syntaxe_nommage_etape_as"
+    },
+    {
+      "id_temp": "multistage-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Quelle est approximativement la taille de l'image finale réellement publiée et déployée, une fois ce build multi-étapes terminé ?",
+      "code_snippet": "# Étape 1 (builder) : image de base 'node:18' (environ 1 Go), installe les dépendances\n# de développement et compile l'application en fichiers statiques dans /app/dist\n#\n# Étape 2 (finale) : image de base 'nginx:alpine' (environ 40 Mo), copie uniquement\n# /app/dist depuis l'étape 'builder' via COPY --from=builder",
+      "choices": [
+        { "id": "a", "text": "Environ 1 Go, car l'image finale inclut systématiquement le contenu complet de toutes les étapes précédentes du Dockerfile, y compris 'builder'.", "is_correct": false },
+        { "id": "b", "text": "Environ 1,04 Go (1 Go + 40 Mo), les deux étapes étant systématiquement fusionnées dans l'image finale publiée.", "is_correct": false },
+        { "id": "c", "text": "Environ 40 Mo (la taille de base de 'nginx:alpine') plus les quelques fichiers statiques copiés depuis /app/dist, l'image finale ne contenant que le contenu de sa dernière étape ('nginx:alpine') et les fichiers explicitement copiés via COPY --from, sans les outils de développement ni les dépendances de l'étape 'builder'.", "is_correct": true },
+        { "id": "d", "text": "Une taille imprévisible, dépendant uniquement du nombre total d'instructions RUN utilisées dans l'ensemble du Dockerfile, indépendamment des images de base choisies.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Dans un build multi-étapes, l'image finale ne conserve que le contenu de sa dernière étape (ici 'nginx:alpine', environ 40 Mo), enrichi des fichiers explicitement copiés depuis les étapes précédentes via COPY --from (ici, les fichiers statiques de /app/dist). Les outils de développement, dépendances npm et l'image de base plus lourde de l'étape 'builder' (environ 1 Go) ne font absolument pas partie de l'image finale, ce qui explique le principal intérêt de cette technique.",
+      "wrong_answer_explanations": {
+        "a": "C'est exactement l'inverse du principe des builds multi-étapes : le contenu de l'étape 'builder' n'est justement pas automatiquement inclus dans l'image finale, sauf ce qui est explicitement copié via COPY --from.",
+        "b": "Aucune fusion automatique du contenu des deux étapes ne se produit ; seule la dernière étape (et les fichiers explicitement copiés) compose l'image finale, pas une addition des tailles des deux images de base.",
+        "d": "La taille de l'image finale dépend principalement de l'image de base choisie pour la dernière étape et des fichiers qui y sont copiés, pas simplement du nombre total d'instructions RUN présentes dans l'ensemble du Dockerfile."
+      },
+      "memory_tip": "L'image finale ne garde que la dernière étape et ce qui en est explicitement copié : le reste (outils de build, dépendances de dev) disparaît.",
+      "concept_tested": "taille_image_finale_multi_etapes"
+    },
+    {
+      "id_temp": "multistage-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept d'un build multi-étapes à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Étape de build (builder)", "right": "Étape intermédiaire contenant les outils et dépendances nécessaires uniquement à la construction, absente de l'image finale" },
+        { "left": "Étape finale", "right": "Dernière étape du Dockerfile, dont le contenu constitue l'image réellement publiée et déployée" },
+        { "left": "COPY --from=nom_etape", "right": "Copie des fichiers produits lors d'une étape précédente vers l'étape en cours de construction" },
+        { "left": "Image de base légère (comme alpine)", "right": "Image minimale utilisée pour l'étape finale, réduisant la taille et la surface d'attaque de l'image publiée" }
+      ],
+      "correct_answer_explanation": "Ces concepts s'articulent naturellement dans un build multi-étapes : l'étape de build prépare le résultat avec les outils nécessaires, COPY --from transfère ce résultat, et l'étape finale (basée sur une image légère) constitue l'image réellement publiée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "L'étape builder prépare, COPY --from transfère, l'étape finale (légère) est celle réellement publiée.",
+      "concept_tested": "concepts_build_multi_etapes"
+    },
+    {
+      "id_temp": "multistage-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il généralement souhaitable que l'image finale d'une application ne contienne pas les compilateurs ou outils de build (comme un compilateur C, ou les dépendances de développement npm) utilisés uniquement pendant sa construction ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un compilateur présent dans une image ralentit systématiquement l'exécution du code déjà compilé qu'elle contient.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'il est techniquement interdit par Docker Hub de publier une image contenant un compilateur.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une image contenant un compilateur ne peut techniquement jamais être déployée sur un serveur de production.", "is_correct": false },
+        { "id": "d", "text": "Parce que ces outils, inutiles à l'exécution de l'application déjà construite, augmentent inutilement la taille de l'image et sa surface d'attaque potentielle (un attaquant ayant compromis le conteneur pourrait par exemple s'en servir pour compiler et exécuter du code malveillant), sans apporter aucun bénéfice à l'exécution en production.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une fois l'application compilée ou construite, les outils ayant servi à cette construction (compilateurs, dépendances de développement) ne sont plus nécessaires à son exécution. Les conserver dans l'image finale augmente inutilement sa taille et sa surface d'attaque potentielle : un attaquant ayant compromis le conteneur pourrait par exemple exploiter la présence d'un compilateur pour construire et exécuter du code malveillant supplémentaire, ce qui serait bien plus difficile sans ces outils présents.",
+      "wrong_answer_explanations": {
+        "a": "La présence d'un compilateur dans une image n'a aucun impact sur la vitesse d'exécution du code déjà compilé ; le compilateur reste simplement inutilisé une fois le code construit.",
+        "b": "Docker Hub n'interdit techniquement pas la publication d'images contenant des compilateurs ; c'est une recommandation de bonne pratique de sécurité et d'optimisation, pas une règle imposée par la plateforme.",
+        "c": "Une image contenant un compilateur peut parfaitement être déployée en production ; ce n'est pas une impossibilité technique, seulement une pratique sous-optimale du point de vue de la taille et de la sécurité."
+      },
+      "memory_tip": "Un outil de build inutile à l'exécution n'apporte aucun bénéfice en production, seulement plus de poids et plus de surface d'attaque.",
+      "concept_tested": "risque_outils_build_dans_image_finale"
+    },
+    {
+      "id_temp": "multistage-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette image de production est inutilement volumineuse et contient des outils qui ne devraient pas s'y trouver. Quelle est la cause, et comment un build multi-étapes résoudrait-il ce problème ?",
+      "code_snippet": "1: FROM node:18\n2: WORKDIR /app\n3: COPY package.json .\n4: RUN npm install\n5: COPY . .\n6: RUN npm run build\n7: CMD [\"node\", \"dist/server.js\"]",
+      "choices": [
+        { "id": "a", "text": "Ligne 4 : 'npm install' installe toutes les dépendances (y compris celles de développement, comme les outils de build) directement dans l'image finale unique, alors qu'un build multi-étapes permettrait d'isoler cette installation et la compilation (ligne 6) dans une étape 'builder' distincte, ne copiant ensuite vers l'image finale que le résultat du build (dist/) et les seules dépendances réellement nécessaires à l'exécution.", "is_correct": true },
+        { "id": "b", "text": "Ligne 6 : 'npm run build' ne peut techniquement pas être exécuté dans un Dockerfile ne comportant qu'une seule étape FROM.", "is_correct": false },
+        { "id": "c", "text": "Ligne 7 : CMD ne peut techniquement pas référencer un fichier situé dans un dossier nommé 'dist'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : COPY package.json . ne peut techniquement pas précéder une instruction RUN npm install dans une image à une seule étape.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ce Dockerfile n'a qu'une seule étape FROM : toutes les dépendances installées (y compris celles de développement nécessaires uniquement à la construction, comme des outils de build ou de test) restent définitivement présentes dans l'image finale unique. Un build multi-étapes permettrait d'isoler l'installation complète et la compilation dans une étape 'builder' séparée, puis de ne copier vers l'image finale (basée sur une image plus légère) que le résultat du build (dist/) et, si nécessaire, uniquement les dépendances de production réellement utilisées à l'exécution.",
+      "wrong_answer_explanations": {
+        "b": "'npm run build' peut parfaitement être exécuté dans un Dockerfile à une seule étape FROM ; ce n'est pas une restriction technique, seulement une occasion manquée d'optimiser la taille de l'image.",
+        "c": "CMD peut parfaitement référencer un fichier situé dans n'importe quel dossier, y compris 'dist', tant que ce chemin est correct par rapport au répertoire de travail défini.",
+        "d": "Cet ordre (COPY package.json puis RUN npm install) est au contraire une bonne pratique standard pour optimiser le cache de build, indépendamment du nombre d'étapes du Dockerfile."
+      },
+      "memory_tip": "Sans étape 'builder' séparée, toutes les dépendances de développement restent embarquées dans l'unique image finale.",
+      "concept_tested": "anti_pattern_dockerfile_une_seule_etape"
+    },
+    {
+      "id_temp": "multistage-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes de construction d'un Dockerfile multi-étapes optimisé.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Copier uniquement les fichiers nécessaires depuis l'étape builder via COPY --from=builder" },
+        { "id": "b", "text": "Définir une première étape FROM ... AS builder avec une image incluant les outils de build" },
+        { "id": "c", "text": "Définir la commande de démarrage (CMD) dans cette étape finale" },
+        { "id": "d", "text": "Installer les dépendances et construire l'application dans cette étape" },
+        { "id": "e", "text": "Définir une seconde étape FROM avec une image de base légère pour l'exécution" }
+      ],
+      "correct_order": ["b", "d", "e", "a", "c"],
+      "correct_answer_explanation": "On définit d'abord une étape 'builder' avec une image incluant les outils nécessaires, dans laquelle on installe les dépendances et construit l'application. Une seconde étape, basée sur une image plus légère, copie ensuite uniquement les fichiers nécessaires depuis cette étape 'builder', avant de définir la commande de démarrage de cette étape finale.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Étape builder (outils + build) → étape finale légère → copie sélective depuis builder → commande de démarrage.",
+      "concept_tested": "ordre_construction_dockerfile_multi_etapes"
+    },
+    {
+      "id_temp": "multistage-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Dans un Dockerfile multi-étapes, toutes les étapes définies avant la dernière sont automatiquement incluses dans l'image finale, en plus de la dernière étape elle-même.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : seule la dernière étape définie dans le Dockerfile constitue l'image finale, enrichie uniquement des fichiers explicitement copiés depuis les étapes précédentes via COPY --from. Le reste du contenu des étapes intermédiaires (outils de build, dépendances de développement, fichiers non copiés) n'apparaît jamais dans l'image finale.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : c'est précisément l'inverse qui fait tout l'intérêt des builds multi-étapes, en n'incluant dans l'image finale que ce qui est réellement nécessaire, pas le contenu complet de toutes les étapes précédentes."
+      },
+      "memory_tip": "Seule la dernière étape (et ce qui en est explicitement copié) compose l'image finale, jamais le contenu complet des étapes précédentes.",
+      "concept_tested": "seule_derniere_etape_dans_image_finale"
+    },
+    {
+      "id_temp": "multistage-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète l'option permettant de construire l'image uniquement jusqu'à une étape nommée précise, sans exécuter les étapes suivantes du Dockerfile.",
+      "code_snippet": "docker build --___=builder -t mon-app-debug .\n\n# Construit uniquement l'image jusqu'à l'étape nommée 'builder',\n# utile par exemple pour déboguer cette étape spécifique.",
+      "choices": [
+        { "id": "a", "text": "stage", "is_correct": false },
+        { "id": "b", "text": "target", "is_correct": true },
+        { "id": "c", "text": "from", "is_correct": false },
+        { "id": "d", "text": "step", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'option '--target=nom_etape' de 'docker build' permet de construire l'image uniquement jusqu'à l'étape nommée précisée, sans exécuter les étapes suivantes du Dockerfile, ce qui est très pratique pour inspecter ou déboguer une étape intermédiaire spécifique (comme 'builder') isolément.",
+      "wrong_answer_explanations": {
+        "a": "'--stage' n'est pas une option reconnue par 'docker build' ; l'option correcte pour ce cas d'usage est '--target'.",
+        "c": "'--from' n'est pas non plus une option de 'docker build' pour ce cas d'usage ; 'FROM ... AS' est utilisé dans le Dockerfile lui-même, pas comme option de la commande build.",
+        "d": "'--step' n'est pas une option reconnue par Docker pour cibler une étape précise lors du build."
+      },
+      "memory_tip": "docker build --target=nom_etape s'arrête à l'étape nommée précisée, sans construire les étapes suivantes.",
+      "concept_tested": "option_docker_build_target"
+    },
+    {
+      "id_temp": "multistage-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Au-delà d'une image basée sur une distribution minimale comme Alpine, certaines équipes utilisent des images dites 'distroless' pour l'étape finale d'un build multi-étapes. Qu'apportent-elles de plus ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elles compilent automatiquement le code source de l'application à la place du développeur, sans aucune étape de build nécessaire.", "is_correct": false },
+        { "id": "b", "text": "Elles garantissent une compatibilité automatique avec absolument tous les langages de programmation existants, sans configuration supplémentaire.", "is_correct": false },
+        { "id": "c", "text": "Elles ne contiennent quasiment aucun outil ou composant système superflu (pas de shell, pas de gestionnaire de paquets, pas d'utilitaires système), réduisant encore davantage la surface d'attaque potentielle par rapport à une image minimale comme Alpine, qui contient tout de même un shell et quelques utilitaires de base.", "is_correct": true },
+        { "id": "d", "text": "Elles augmentent délibérément la taille de l'image finale, afin d'inclure davantage d'outils de diagnostic disponibles en production.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une image distroless va plus loin qu'une image minimale comme Alpine en supprimant quasiment tout composant système superflu (shell, gestionnaire de paquets, utilitaires courants), ne conservant que le strict nécessaire à l'exécution de l'application elle-même. Cela réduit encore davantage la surface d'attaque potentielle : même en cas de compromission du conteneur, un attaquant dispose de beaucoup moins d'outils déjà présents pour progresser (par exemple, pas de shell pour explorer le système).",
+      "wrong_answer_explanations": {
+        "a": "Une image distroless ne compile rien automatiquement ; elle sert uniquement d'environnement d'exécution minimal pour l'étape finale, après que la construction ait eu lieu dans une étape 'builder' séparée.",
+        "b": "Une image distroless est généralement adaptée à un langage ou un runtime précis (par exemple pour des binaires statiques ou une machine virtuelle Java) ; elle ne garantit aucune compatibilité universelle automatique avec tous les langages.",
+        "d": "C'est l'inverse : une image distroless vise justement à minimiser au maximum son contenu, y compris les outils de diagnostic, contrairement à ce que ce choix suggère."
+      },
+      "memory_tip": "Distroless va plus loin qu'Alpine : ni shell, ni gestionnaire de paquets, réduisant encore la surface d'attaque de l'image finale.",
+      "concept_tested": "concept_image_distroless"
+    },
+    {
+      "id_temp": "multistage-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que se passe-t-il lors de l'exécution de 'docker build' sur ce Dockerfile ?",
+      "code_snippet": "FROM node:18 AS builder\nWORKDIR /app\nCOPY . .\nRUN npm install && npm run build\n\nFROM nginx:alpine\nCOPY --from=buildeur /app/dist /usr/share/nginx/html",
+      "choices": [
+        { "id": "a", "text": "Le build réussit normalement, Docker corrigeant automatiquement les fautes de frappe évidentes dans les noms d'étapes référencées.", "is_correct": false },
+        { "id": "b", "text": "Le build réussit, mais l'image finale ne contient aucun fichier copié, sans qu'aucune erreur ne soit signalée.", "is_correct": false },
+        { "id": "c", "text": "Le build échoue dès la définition de la première étape FROM node:18 AS builder, avant même d'atteindre l'instruction COPY --from.", "is_correct": false },
+        { "id": "d", "text": "Le build échoue au moment de l'instruction COPY --from=buildeur, car aucune étape nommée 'buildeur' n'existe dans ce Dockerfile (seule une étape nommée 'builder' a été définie) ; Docker signale une erreur explicite plutôt que de deviner ou de corriger silencieusement ce nom mal orthographié.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La première étape est nommée 'builder' (via 'AS builder'), mais l'instruction COPY --from référence 'buildeur', un nom différent (faute de frappe) qui ne correspond à aucune étape existante du Dockerfile. Docker signale une erreur explicite à ce moment précis du build, plutôt que de deviner l'intention du développeur ou de corriger silencieusement cette faute de frappe.",
+      "wrong_answer_explanations": {
+        "a": "Docker ne corrige jamais automatiquement les noms d'étapes mal orthographiés ; toute référence à une étape inexistante provoque une erreur explicite du build.",
+        "b": "Le build échoue réellement avec une erreur explicite à cette étape ; il ne se termine pas silencieusement avec une image finale simplement vide de fichiers copiés.",
+        "c": "La première étape 'FROM node:18 AS builder' est syntaxiquement et fonctionnellement valide ; le problème n'apparaît qu'au moment de l'instruction COPY --from référençant un nom d'étape incorrect."
+      },
+      "memory_tip": "Le nom référencé dans COPY --from doit correspondre exactement au nom défini via FROM ... AS, sous peine d'échec explicite du build.",
+      "concept_tested": "erreur_nom_etape_incorrect_copy_from"
+    },
+    {
+      "id_temp": "multistage-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette image, une fois construite et déployée, échoue au démarrage avec une erreur 'Cannot find module' dès qu'une dépendance de production (comme express) est utilisée par dist/server.js. Quelle est la cause du problème ?",
+      "code_snippet": "1: FROM node:18 AS builder\n2: WORKDIR /app\n3: COPY . .\n4: RUN npm install && npm run build\n5: \n6: FROM node:18-alpine\n7: WORKDIR /app\n8: COPY --from=builder /app/dist ./dist\n9: CMD [\"node\", \"dist/server.js\"]",
+      "choices": [
+        { "id": "a", "text": "Lignes 6 à 9 : l'étape finale copie uniquement le dossier 'dist' généré par le build, mais jamais le dossier 'node_modules' contenant les dépendances de production (comme express) nécessaires à l'exécution réelle du serveur ; il manque une instruction COPY --from=builder supplémentaire pour ce dossier (ou une réinstallation des seules dépendances de production dans l'étape finale).", "is_correct": true },
+        { "id": "b", "text": "Ligne 4 : npm run build ne peut techniquement pas être combiné avec npm install dans la même instruction RUN.", "is_correct": false },
+        { "id": "c", "text": "Ligne 8 : COPY --from=builder ne peut techniquement copier qu'un seul fichier à la fois, jamais un dossier entier.", "is_correct": false },
+        { "id": "d", "text": "Ligne 6 : 'node:18-alpine' ne peut techniquement pas être utilisée comme image de base d'une étape finale.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'étape finale ne copie que le dossier 'dist' (le résultat du build), mais jamais le dossier 'node_modules' contenant les dépendances de production réellement nécessaires à l'exécution du serveur (comme express). Sans ce dossier (ou une réinstallation explicite des seules dépendances de production via 'npm install --production' dans l'étape finale), toute tentative d'importer une dépendance de production échoue avec une erreur 'Cannot find module'. Il faudrait ajouter une instruction copiant également node_modules depuis l'étape builder, ou réinstaller uniquement les dépendances de production dans l'étape finale.",
+      "wrong_answer_explanations": {
+        "b": "Combiner npm install et npm run build dans une même instruction RUN via '&&' est une syntaxe parfaitement valide et courante en bash.",
+        "c": "COPY --from=builder peut parfaitement copier un dossier entier avec l'ensemble de son contenu, exactement comme une instruction COPY standard.",
+        "d": "'node:18-alpine' est une image de base tout à fait valide et courante pour une étape finale d'exécution Node.js, notamment pour sa taille réduite."
+      },
+      "memory_tip": "Copier uniquement le résultat du build (dist/) sans les dépendances de production nécessaires (node_modules) provoque des erreurs 'Cannot find module' à l'exécution.",
+      "concept_tested": "oubli_copie_dependances_production"
+    },
+    {
+      "id_temp": "multistage-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque commande ou concept à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "docker build --target=nom_etape", "right": "Construit l'image uniquement jusqu'à l'étape nommée précisée, sans exécuter les étapes suivantes" },
+        { "left": "Image de base alpine", "right": "Distribution Linux minimale, réduisant la taille de l'image tout en conservant un shell et des utilitaires de base" },
+        { "left": "Image distroless", "right": "Image minimale ne contenant quasiment aucun outil système superflu, ni shell, ni gestionnaire de paquets" },
+        { "left": "Taille de l'image finale", "right": "Déterminée uniquement par le contenu de la dernière étape du Dockerfile et des fichiers explicitement copiés depuis les étapes précédentes" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les leviers d'optimisation d'un build multi-étapes : cibler une étape précise pour le débogage (--target), choisir une image de base minimale (alpine) ou encore plus dépouillée (distroless), et comprendre ce qui détermine réellement la taille finale de l'image.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "--target cible une étape, alpine et distroless réduisent la taille (distroless allant plus loin), la taille finale dépend de la dernière étape et des copies explicites.",
+      "concept_tested": "concepts_optimisation_multi_etapes"
+    },
+    {
+      "id_temp": "multistage-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi l'usage de builds Docker multi-étapes est-il particulièrement bénéfique dans un contexte CI/CD où une nouvelle image est construite et déployée à chaque changement de code ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un build multi-étapes élimine complètement le besoin d'exécuter des tests automatisés avant la construction de l'image.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une image finale plus légère (ne contenant que le nécessaire à l'exécution) se transfère plus rapidement vers le registre puis vers les serveurs de déploiement, accélérant l'ensemble du pipeline CI/CD à chaque nouvelle construction et déploiement.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'un build multi-étapes garantit que le code source de l'application ne contient techniquement plus aucune erreur une fois l'image construite.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un build multi-étapes est le seul moyen technique de publier une image sur un registre Docker.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une image finale plus légère, produite grâce à un build multi-étapes, se transfère plus rapidement vers un registre puis vers les serveurs de déploiement, ce qui accélère concrètement chaque cycle de construction et de déploiement dans un pipeline CI/CD exécuté fréquemment, à chaque changement de code poussé par l'équipe.",
+      "wrong_answer_explanations": {
+        "a": "Un build multi-étapes ne remplace en rien le besoin de tests automatisés ; ces deux pratiques sont complémentaires et peuvent parfaitement coexister dans un même pipeline.",
+        "c": "Un build réussi (multi-étapes ou non) ne garantit en rien l'absence d'erreurs fonctionnelles dans le code ; seuls des tests adaptés permettent de vérifier ce comportement.",
+        "d": "Une image à une seule étape peut parfaitement être publiée sur un registre Docker ; un build multi-étapes n'est absolument pas un prérequis technique obligatoire pour cette publication."
+      },
+      "memory_tip": "Une image plus légère se transfère plus vite vers le registre et les serveurs, accélérant chaque cycle CI/CD.",
+      "concept_tested": "benefice_multi_etapes_pipeline_ci_cd"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Build multi-étapes",
+      "short_definition": "Technique définissant plusieurs instructions FROM successives dans un Dockerfile, seule la dernière composant l'image finale.",
+      "concrete_example": "Une étape 'builder' compile l'application, une étape finale légère n'en copie que le résultat."
+    },
+    {
+      "term": "Étape de build (builder)",
+      "short_definition": "Étape intermédiaire contenant les outils nécessaires uniquement à la construction, absente de l'image finale.",
+      "concrete_example": "FROM node:18 AS builder installe les dépendances et compile l'application."
+    },
+    {
+      "term": "COPY --from",
+      "short_definition": "Instruction copiant des fichiers produits par une étape précédente vers l'étape en cours de construction.",
+      "concrete_example": "COPY --from=builder /app/dist /usr/share/nginx/html copie le résultat du build vers l'étape finale."
+    },
+    {
+      "term": "Image distroless",
+      "short_definition": "Image minimale ne contenant quasiment aucun outil système superflu, ni shell, ni gestionnaire de paquets.",
+      "concrete_example": "gcr.io/distroless/nodejs comme image finale, sans shell accessible depuis l'intérieur du conteneur."
+    }
+  ]
+}

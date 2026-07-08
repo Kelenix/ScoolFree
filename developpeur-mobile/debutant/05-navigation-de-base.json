@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "debutant",
+  "module": "Navigation de base",
+  "lesson": {
+    "title": "Se déplacer entre les écrans avec un stack navigator",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un stack navigator organise les écrans comme une pile de cartes empilées : naviguer vers un nouvel écran l'ajoute au sommet de la pile, tandis que revenir en arrière (goBack) retire l'écran du sommet, révélant l'écran précédent."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Le NavigationContainer est le composant racine gérant l'état global de navigation de l'application. Stack.Navigator définit la pile de navigation, et chaque Stack.Screen associe un nom d'écran à un composant React à afficher."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "React Navigation transmet automatiquement les props navigation et route à tout composant enregistré comme écran. navigation expose des méthodes comme navigate() ou goBack() ; route expose notamment route.params, les données transmises lors de la navigation."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Depuis un écran, navigation.navigate('Details', { produitId: 42 }) navigue vers l'écran 'Details' en lui transmettant des données, récupérables dans l'écran de destination via route.params.produitId."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un stack navigator ressemble à une pile d'assiettes : poser une nouvelle assiette (naviguer vers un écran) l'ajoute au sommet ; retirer l'assiette du dessus (goBack) révèle celle juste en dessous, jamais directement celle tout en bas."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "nav-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que représente un 'stack navigator' (navigateur en pile) dans une application React Native utilisant React Navigation ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un mécanisme de navigation organisant les écrans comme une pile de cartes empilées : naviguer vers un nouvel écran l'ajoute au sommet de la pile, tandis que revenir en arrière retire l'écran du sommet, révélant l'écran précédent.", "is_correct": true },
+        { "id": "b", "text": "Un composant unique affichant simultanément tous les écrans de l'application côte à côte sur une même page.", "is_correct": false },
+        { "id": "c", "text": "Une base de données locale stockant l'historique de navigation de l'utilisateur pour une utilisation ultérieure hors ligne.", "is_correct": false },
+        { "id": "d", "text": "Un mécanisme remplaçant entièrement le besoin de composants comme View ou Text dans les écrans de l'application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un stack navigator organise les écrans comme une pile de cartes empilées : naviguer vers un nouvel écran l'ajoute au sommet de la pile, tandis que revenir en arrière (goBack) retire l'écran du sommet, révélant l'écran précédent, un peu comme une pile physique d'objets.",
+      "wrong_answer_explanations": {
+        "b": "Un stack navigator affiche un seul écran à la fois (celui au sommet de la pile), pas l'ensemble des écrans simultanément côte à côte.",
+        "c": "Un stack navigator ne stocke rien dans une base de données ; il gère un état de navigation en mémoire, généralement perdu au redémarrage de l'application.",
+        "d": "Un stack navigator organise le passage entre écrans, mais chaque écran continue d'utiliser normalement des composants comme View ou Text pour construire son interface."
+      },
+      "memory_tip": "Un stack navigator empile les écrans comme une pile de cartes : naviguer ajoute au sommet, goBack retire le sommet.",
+      "concept_tested": "definition_stack_navigator"
+    },
+    {
+      "id_temp": "nav-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Dans un stack navigator, naviguer vers un nouvel écran empile ce dernier au sommet de la pile des écrans, tandis qu'appeler navigation.goBack() retire l'écran actuellement au sommet, révélant ainsi l'écran précédent, de façon comparable à une pile de cartes.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : c'est précisément le fonctionnement d'un stack navigator, où navigate() empile un nouvel écran au sommet, et goBack() retire uniquement l'écran actuellement au sommet, révélant l'écran juste en dessous.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : ce comportement en pile (dernier arrivé, premier reparti) est le principe fondamental du stack navigator."
+      },
+      "memory_tip": "navigate() empile un écran au sommet ; goBack() retire uniquement l'écran du sommet.",
+      "concept_tested": "comportement_pile_navigation"
+    },
+    {
+      "id_temp": "nav-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la méthode permettant de naviguer vers un écran précis.",
+      "code_snippet": "Depuis un écran, l'appel navigation.___('Profil') permet de naviguer vers l'écran nommé 'Profil', en l'empilant au sommet de la pile de navigation.",
+      "choices": [
+        { "id": "a", "text": "goBack", "is_correct": false },
+        { "id": "b", "text": "navigate", "is_correct": true },
+        { "id": "c", "text": "render", "is_correct": false },
+        { "id": "d", "text": "push", "is_correct": false }
+      ],
+      "correct_answer_explanation": "navigation.navigate('Profil') permet de naviguer vers l'écran nommé 'Profil', en l'empilant au sommet de la pile de navigation. C'est la méthode de base pour se déplacer d'un écran à un autre.",
+      "wrong_answer_explanations": {
+        "a": "navigation.goBack() sert au contraire à revenir en arrière, en retirant l'écran actuel de la pile, pas à naviguer vers un nouvel écran.",
+        "c": "render n'est pas une méthode de l'objet navigation ; ce terme désigne plutôt, en général, le processus d'affichage d'un composant.",
+        "d": "navigation.push existe bien dans React Navigation et ajoute toujours une nouvelle instance d'écran à la pile (même si l'écran y figure déjà), une nuance plus avancée par rapport à navigate, qui peut réutiliser un écran déjà présent dans certains cas."
+      },
+      "memory_tip": "navigation.navigate('NomEcran') est la méthode de base pour se déplacer vers un autre écran.",
+      "concept_tested": "definition_navigate"
+    },
+    {
+      "id_temp": "nav-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il lorsque l'utilisateur appuie sur le texte 'Voir le produit' ?",
+      "code_snippet": "function EcranAccueil({ navigation }) {\n  return (\n    <TouchableOpacity onPress={() => navigation.navigate('Details', { produitId: 42 })}>\n      <Text>Voir le produit</Text>\n    </TouchableOpacity>\n  );\n}\n\nfunction EcranDetails({ route }) {\n  return <Text>Produit numéro {route.params.produitId}</Text>;\n}",
+      "choices": [
+        { "id": "a", "text": "Rien ne se produit, la fonction navigation.navigate ne pouvant techniquement pas recevoir un second argument contenant des données.", "is_correct": false },
+        { "id": "b", "text": "L'application navigue vers l'écran 'Details', mais la valeur 'produitId' est perdue, route.params ne pouvant techniquement jamais transmettre de données numériques.", "is_correct": false },
+        { "id": "c", "text": "L'application navigue vers l'écran 'Details', qui affiche alors le texte 'Produit numéro 42' ; le second argument transmis à navigation.navigate (un objet contenant produitId: 42) devient accessible dans l'écran de destination via route.params.produitId.", "is_correct": true },
+        { "id": "d", "text": "Une erreur de rendu se produira, un écran ne pouvant techniquement pas recevoir de prop nommée 'route' en React Navigation.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "navigation.navigate accepte un second argument optionnel : un objet de données transmis à l'écran de destination. Ici, { produitId: 42 } devient accessible dans EcranDetails via route.params.produitId, qui affiche donc 'Produit numéro 42'.",
+      "wrong_answer_explanations": {
+        "a": "navigation.navigate accepte parfaitement un second argument optionnel, un objet contenant les données à transmettre à l'écran de destination.",
+        "b": "route.params peut transmettre n'importe quel type de valeur JavaScript, y compris des nombres comme produitId: 42 ; ce n'est pas limité aux chaînes de caractères.",
+        "d": "route est justement l'une des deux props automatiquement transmises par React Navigation à chaque écran enregistré, au même titre que navigation ; ce n'est pas une source d'erreur."
+      },
+      "memory_tip": "Le second argument de navigate() devient accessible dans l'écran de destination via route.params.",
+      "concept_tested": "transmission_donnees_navigation"
+    },
+    {
+      "id_temp": "nav-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément de React Navigation à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Stack.Navigator", "right": "Composant définissant la pile de navigation et regroupant l'ensemble des écrans qu'elle contient" },
+        { "left": "Stack.Screen", "right": "Composant associant un nom d'écran à un composant React à afficher lorsque cet écran est actif" },
+        { "left": "navigation (prop)", "right": "Objet automatiquement transmis à chaque écran, exposant des méthodes comme navigate() ou goBack()" },
+        { "left": "route (prop)", "right": "Objet automatiquement transmis à chaque écran, exposant notamment les paramètres reçus via route.params" }
+      ],
+      "correct_answer_explanation": "Ces éléments forment la base de React Navigation : Stack.Navigator définit la pile, Stack.Screen enregistre chaque écran, et les props navigation/route donnent accès respectivement aux méthodes de navigation et aux données transmises.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Stack.Navigator définit la pile, Stack.Screen enregistre un écran, navigation agit, route transporte les données.",
+      "concept_tested": "elements_react_navigation"
+    },
+    {
+      "id_temp": "nav-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la prop navigation est-elle automatiquement accessible dans chaque composant écran enregistré via Stack.Screen, sans avoir besoin de la transmettre manuellement comme une prop classique ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que chaque composant écran doit obligatoirement appeler une fonction globale useNavigationManuelle() avant de pouvoir y accéder.", "is_correct": false },
+        { "id": "b", "text": "Parce que la prop navigation est en réalité stockée dans une variable globale partagée par l'ensemble de l'application, accessible sans aucun mécanisme particulier.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'il est techniquement obligatoire de déclarer chaque écran comme une classe, jamais comme une fonction, pour que cette prop soit transmise automatiquement.", "is_correct": false },
+        { "id": "d", "text": "Parce que React Navigation transmet automatiquement les props navigation et route à tout composant enregistré comme écran via Stack.Screen, ce mécanisme faisant partie intégrante du fonctionnement du navigateur, évitant ainsi d'avoir à transmettre manuellement ces objets à travers plusieurs niveaux de composants.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "React Navigation transmet automatiquement les props navigation et route à tout composant enregistré comme écran via Stack.Screen. Ce mécanisme fait partie intégrante du fonctionnement du navigateur, évitant ainsi d'avoir à transmettre manuellement ces objets à travers plusieurs niveaux de composants intermédiaires.",
+      "wrong_answer_explanations": {
+        "a": "Aucune fonction nommée 'useNavigationManuelle' n'existe ni n'est requise ; la prop navigation est transmise automatiquement par React Navigation, sans étape manuelle supplémentaire.",
+        "b": "La prop navigation n'est pas une variable globale partagée ; elle est transmise spécifiquement par React Navigation à chaque composant enregistré comme écran, selon un mécanisme propre à la bibliothèque.",
+        "c": "Un écran peut parfaitement être déclaré comme une fonction (l'usage le plus courant en React moderne) et recevoir automatiquement la prop navigation ; ce n'est absolument pas réservé aux classes."
+      },
+      "memory_tip": "React Navigation transmet automatiquement navigation et route à chaque écran enregistré via Stack.Screen.",
+      "concept_tested": "transmission_automatique_props_navigation"
+    },
+    {
+      "id_temp": "nav-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Une erreur survient lorsque l'utilisateur appuie sur 'Voir mon profil', indiquant que l'écran 'Profil' n'existe pas. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function EcranAccueil({ navigation }) {\n2:   return (\n3:     <TouchableOpacity onPress={() => navigation.navigate('Profil')}>\n4:       <Text>Voir mon profil</Text>\n5:     </TouchableOpacity>\n6:   );\n7: }\n8: \n9: // Dans Stack.Navigator :\n10: // <Stack.Screen name=\"Profile\" component={EcranProfil} />",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 et ligne 10 : le nom d'écran utilisé lors de l'appel à navigate ('Profil', ligne 3) ne correspond pas exactement au nom déclaré dans Stack.Screen ('Profile', ligne 10, en anglais) ; React Navigation identifie les écrans par correspondance exacte de leur nom, une différence de casse ou d'orthographe empêchant de retrouver l'écran visé.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : la fonction navigation.navigate ne peut techniquement accepter qu'un seul argument au total, jamais un nom d'écran seul sans second argument.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : un composant écran ne peut techniquement pas être déclenché depuis un TouchableOpacity, uniquement depuis un composant Button natif.", "is_correct": false },
+        { "id": "d", "text": "Ligne 10 : un Stack.Screen ne peut techniquement recevoir qu'un composant défini dans le même fichier que le Stack.Navigator, jamais un composant importé.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le nom d'écran utilisé lors de l'appel à navigate ('Profil', ligne 3) ne correspond pas exactement au nom déclaré dans Stack.Screen ('Profile', ligne 10). React Navigation identifie les écrans par correspondance exacte de leur nom : une différence d'orthographe empêche de retrouver l'écran visé, provoquant l'erreur. Il faudrait harmoniser les deux noms, par exemple en utilisant 'Profil' aux deux endroits.",
+      "wrong_answer_explanations": {
+        "b": "navigation.navigate accepte parfaitement un seul argument (le nom de l'écran) ou deux arguments (nom et données) ; ce n'est pas une limitation technique ici en cause.",
+        "c": "Un TouchableOpacity peut parfaitement déclencher un appel à navigation.navigate via sa prop onPress ; ce n'est absolument pas réservé au composant Button.",
+        "d": "Un Stack.Screen peut parfaitement recevoir un composant importé depuis un autre fichier ; il n'existe aucune obligation qu'il soit défini dans le même fichier que le Stack.Navigator."
+      },
+      "memory_tip": "Le nom passé à navigate() doit correspondre exactement (casse et orthographe) au nom déclaré dans Stack.Screen.",
+      "concept_tested": "erreur_nom_ecran_incorrect"
+    },
+    {
+      "id_temp": "nav-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques de mise en place d'une navigation de base entre écrans.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Appeler navigation.navigate('NomEcran') depuis un écran pour naviguer vers un autre" },
+        { "id": "b", "text": "Envelopper l'application dans un NavigationContainer" },
+        { "id": "c", "text": "Créer un navigateur en pile via createNativeStackNavigator()" },
+        { "id": "d", "text": "Définir chaque écran disponible via un composant Stack.Screen, à l'intérieur de Stack.Navigator" }
+      ],
+      "correct_order": ["b", "c", "d", "a"],
+      "correct_answer_explanation": "On enveloppe d'abord l'application dans un NavigationContainer, puis on crée un navigateur en pile via createNativeStackNavigator(). On définit ensuite chaque écran disponible via Stack.Screen à l'intérieur de Stack.Navigator, avant de pouvoir enfin appeler navigation.navigate depuis un écran pour se déplacer vers un autre.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "NavigationContainer → créer le Stack → définir les Stack.Screen → appeler navigate() depuis un écran.",
+      "concept_tested": "ordre_mise_en_place_navigation"
+    },
+    {
+      "id_temp": "nav-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Les données transmises en second argument à navigation.navigate (par exemple { produitId: 42 }) sont accessibles dans l'écran de destination via l'objet route.params, sans qu'il soit nécessaire de les transmettre par un autre mécanisme comme les props classiques.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : React Navigation transmet automatiquement les données passées en second argument de navigate() à l'écran de destination via l'objet route.params, sans nécessiter de mécanisme supplémentaire comme des props classiques transmises manuellement.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : route.params est précisément le mécanisme standard de React Navigation pour transmettre des données entre écrans lors d'une navigation."
+      },
+      "memory_tip": "route.params contient automatiquement les données transmises en second argument à navigation.navigate.",
+      "concept_tested": "route_params_mecanisme_automatique"
+    },
+    {
+      "id_temp": "nav-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la propriété contenant les données transmises lors de la navigation.",
+      "code_snippet": "Dans un écran de destination, les données transmises lors de la navigation sont accessibles via l'objet route.___, qui contient les valeurs passées en second argument à navigation.navigate.",
+      "choices": [
+        { "id": "a", "text": "data", "is_correct": false },
+        { "id": "b", "text": "params", "is_correct": true },
+        { "id": "c", "text": "props", "is_correct": false },
+        { "id": "d", "text": "state", "is_correct": false }
+      ],
+      "correct_answer_explanation": "route.params contient les valeurs passées en second argument à navigation.navigate, permettant à l'écran de destination de récupérer les données transmises lors de la navigation.",
+      "wrong_answer_explanations": {
+        "a": "route.data n'est pas la propriété standard utilisée par React Navigation pour transmettre des données entre écrans ; c'est route.params qui remplit ce rôle.",
+        "c": "route.props n'existe pas comme propriété standard de l'objet route dans React Navigation ; les données transmises se trouvent dans route.params.",
+        "d": "route.state n'est pas la propriété standard contenant les données de navigation transmises ; state évoque plutôt un état interne de composant, un concept différent."
+      },
+      "memory_tip": "route.params contient les données transmises lors d'un appel à navigation.navigate.",
+      "concept_tested": "definition_route_params"
+    },
+    {
+      "id_temp": "nav-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi tous les écrans d'une application React Navigation doivent-ils être enregistrés à l'intérieur d'un seul NavigationContainer racine, plutôt que dans plusieurs NavigationContainer indépendants répartis dans l'application ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un NavigationContainer consomme techniquement une quantité de mémoire si importante qu'un seul est supporté par appareil, indépendamment du nombre d'écrans.", "is_correct": false },
+        { "id": "b", "text": "Parce que chaque écran doit obligatoirement définir son propre NavigationContainer individuel pour être visible, un NavigationContainer partagé étant techniquement invalide.", "is_correct": false },
+        { "id": "c", "text": "Parce que le NavigationContainer gère l'état global de navigation de l'application (comme l'historique des écrans visités) ; avoir plusieurs instances indépendantes créerait des arborescences de navigation séparées et incohérentes entre elles, rendant impossible une navigation fluide et cohérente entre tous les écrans de l'application.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un NavigationContainer ne peut techniquement contenir qu'un seul Stack.Screen à la fois, nécessitant donc un NavigationContainer différent par écran.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le NavigationContainer gère l'état global de navigation de l'application, comme l'historique des écrans visités. Avoir plusieurs instances indépendantes créerait des arborescences de navigation séparées et incohérentes entre elles, rendant impossible une navigation fluide et cohérente entre tous les écrans de l'application.",
+      "wrong_answer_explanations": {
+        "a": "La consommation mémoire d'un NavigationContainer n'est pas la raison de cette contrainte ; c'est la cohérence de l'état de navigation global qui impose un unique NavigationContainer racine.",
+        "b": "C'est l'inverse : un NavigationContainer unique doit englober l'ensemble des écrans de l'application, pas un NavigationContainer distinct par écran.",
+        "d": "Un NavigationContainer peut englober un Stack.Navigator contenant lui-même de nombreux Stack.Screen ; il n'est absolument pas limité à un seul écran."
+      },
+      "memory_tip": "Un seul NavigationContainer racine garantit un état de navigation global cohérent pour toute l'application.",
+      "concept_tested": "importance_navigationcontainer_unique"
+    },
+    {
+      "id_temp": "nav-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "En partant de l'écran A, un utilisateur navigue vers B, puis vers C, puis appuie sur 'Retour' depuis C. Sur quel écran se retrouve-t-il alors ?",
+      "code_snippet": "function EcranA({ navigation }) {\n  return (\n    <TouchableOpacity onPress={() => navigation.navigate('B')}>\n      <Text>Aller vers B</Text>\n    </TouchableOpacity>\n  );\n}\n\nfunction EcranB({ navigation }) {\n  return (\n    <TouchableOpacity onPress={() => navigation.navigate('C')}>\n      <Text>Aller vers C</Text>\n    </TouchableOpacity>\n  );\n}\n\nfunction EcranC({ navigation }) {\n  return (\n    <TouchableOpacity onPress={() => navigation.goBack()}>\n      <Text>Retour</Text>\n    </TouchableOpacity>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Sur l'écran A directement, goBack() retirant systématiquement l'intégralité de la pile de navigation en une seule fois, quel que soit le nombre d'écrans empilés.", "is_correct": false },
+        { "id": "b", "text": "Toujours sur l'écran C, goBack() n'ayant aucun effet lorsqu'il est appelé depuis le dernier écran empilé.", "is_correct": false },
+        { "id": "c", "text": "Une erreur se produit, goBack() ne pouvant techniquement être appelé que depuis le tout premier écran de la pile (A), jamais depuis un écran empilé ultérieurement.", "is_correct": false },
+        { "id": "d", "text": "Sur l'écran B, car la pile de navigation contient alors A, B et C (empilés dans cet ordre) ; goBack() retire uniquement l'écran actuellement au sommet de la pile (C), révélant l'écran juste en dessous (B), sans revenir directement jusqu'à A.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Après les navigations successives, la pile contient A, B puis C (C au sommet). goBack() retire uniquement l'écran actuellement au sommet (C), révélant l'écran juste en dessous, soit B. L'utilisateur ne revient donc pas directement jusqu'à A, mais s'arrête sur B.",
+      "wrong_answer_explanations": {
+        "a": "goBack() retire uniquement l'écran au sommet de la pile à chaque appel, pas l'intégralité de la pile en une seule fois ; il faudrait appeler goBack() deux fois pour revenir jusqu'à A.",
+        "b": "goBack() a bien un effet depuis n'importe quel écran empilé (sauf le tout premier) : il retire l'écran actuel, révélant celui juste en dessous.",
+        "c": "goBack() peut parfaitement être appelé depuis n'importe quel écran empilé après le premier ; ce n'est pas réservé au premier écran de la pile."
+      },
+      "memory_tip": "goBack() retire un seul écran à la fois, celui actuellement au sommet de la pile.",
+      "concept_tested": "goback_retire_un_seul_niveau"
+    },
+    {
+      "id_temp": "nav-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette application provoque une erreur au démarrage, liée à la navigation. Quelle est la cause la plus probable de ce problème ?",
+      "code_snippet": "1: function App() {\n2:   const Stack = createNativeStackNavigator();\n3:   return (\n4:     <Stack.Navigator>\n5:       <Stack.Screen name=\"Accueil\" component={EcranAccueil} />\n6:       <Stack.Screen name=\"Profil\" component={EcranProfil} />\n7:     </Stack.Navigator>\n8:   );\n9: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 3 à 8 : le Stack.Navigator n'est enveloppé dans aucun composant NavigationContainer ; ce composant racine est nécessaire pour gérer l'état global de navigation de l'application, et son absence provoque une erreur au démarrage.", "is_correct": true },
+        { "id": "b", "text": "Ligne 5 : un Stack.Screen ne peut techniquement pas porter le nom 'Accueil' ; seuls des noms en anglais comme 'Home' seraient acceptés par React Navigation.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : la fonction createNativeStackNavigator() ne peut techniquement être appelée qu'à l'extérieur de tout composant fonctionnel, jamais à l'intérieur.", "is_correct": false },
+        { "id": "d", "text": "Ligne 6 : il est techniquement impossible de déclarer plus d'un seul Stack.Screen à l'intérieur d'un même Stack.Navigator.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le Stack.Navigator n'est enveloppé dans aucun composant NavigationContainer. Ce composant racine est nécessaire pour gérer l'état global de navigation de l'application, et son absence provoque une erreur au démarrage. Il faudrait envelopper l'ensemble du Stack.Navigator dans un NavigationContainer.",
+      "wrong_answer_explanations": {
+        "b": "Un Stack.Screen peut porter n'importe quel nom valide choisi par le développeur, y compris en français comme 'Accueil' ; ce n'est pas limité à des noms en anglais.",
+        "c": "createNativeStackNavigator() est couramment appelée à l'intérieur d'un composant fonctionnel (ou en dehors, selon les conventions du projet) ; ce n'est pas une contrainte technique bloquante ici en cause.",
+        "d": "Un Stack.Navigator peut parfaitement contenir de nombreux Stack.Screen simultanément ; ce n'est absolument pas limité à un seul écran."
+      },
+      "memory_tip": "Un Stack.Navigator doit toujours être enveloppé dans un NavigationContainer racine, sous peine d'erreur au démarrage.",
+      "concept_tested": "erreur_navigationcontainer_manquant"
+    },
+    {
+      "id_temp": "nav-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément de navigation à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "NavigationContainer", "right": "Composant racine gérant l'état global de navigation de l'ensemble de l'application" },
+        { "left": "Stack.Navigator", "right": "Composant définissant la pile de navigation et regroupant l'ensemble des écrans qu'elle contient" },
+        { "left": "navigation.navigate('Ecran')", "right": "Méthode empilant un nouvel écran au sommet de la pile de navigation" },
+        { "left": "navigation.goBack()", "right": "Méthode retirant l'écran actuellement au sommet de la pile, révélant l'écran précédent" }
+      ],
+      "correct_answer_explanation": "Ces éléments forment la structure complète d'une navigation de base : NavigationContainer englobe tout, Stack.Navigator définit la pile, navigate() empile, et goBack() dépile.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "NavigationContainer englobe, Stack.Navigator structure la pile, navigate() empile, goBack() dépile.",
+      "concept_tested": "elements_navigation_synthese"
+    },
+    {
+      "id_temp": "nav-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la navigation entre écrans constitue-t-elle un aspect fondamental de la quasi-totalité des applications mobiles, justifiant l'apprentissage précoce d'un mécanisme comme le stack navigator ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible de publier une application mobile sur un store officiel si elle ne contient qu'un seul écran, quel que soit son contenu.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une application mobile typique regroupe plusieurs écrans distincts (accueil, détails, profil...) entre lesquels l'utilisateur doit pouvoir se déplacer de façon fluide et prévisible ; sans un mécanisme de navigation structuré comme le stack navigator, gérer manuellement l'affichage conditionnel de dizaines d'écrans deviendrait rapidement complexe et source d'erreurs.", "is_correct": true },
+        { "id": "c", "text": "Parce que la navigation entre écrans remplace entièrement le besoin de gérer un état ou des props au sein de l'application.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une fois la navigation de base maîtrisée, il devient inutile d'apprendre par la suite des mécanismes de navigation plus avancés comme les onglets ou les menus tiroirs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une application mobile typique regroupe plusieurs écrans distincts entre lesquels l'utilisateur doit pouvoir se déplacer de façon fluide et prévisible. Sans un mécanisme de navigation structuré comme le stack navigator, gérer manuellement l'affichage conditionnel de dizaines d'écrans deviendrait rapidement complexe et source d'erreurs, d'où l'importance de maîtriser ce mécanisme dès le début.",
+      "wrong_answer_explanations": {
+        "a": "Il est parfaitement possible de publier une application mobile ne contenant qu'un seul écran ; ce n'est pas une exigence technique des stores officiels.",
+        "c": "La navigation entre écrans est complémentaire à la gestion d'état et de props, pas un remplacement : chaque écran continue de gérer son propre état et de recevoir des props comme n'importe quel composant.",
+        "d": "Maîtriser la navigation de base ne rend absolument pas inutile l'apprentissage de mécanismes plus avancés comme les onglets ou les menus tiroirs, qui répondent à des besoins d'organisation différents et complémentaires."
+      },
+      "memory_tip": "Une application mobile typique comporte plusieurs écrans ; un mécanisme de navigation structuré évite la complexité d'une gestion manuelle.",
+      "concept_tested": "importance_navigation_applications_mobiles"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Stack navigator",
+      "short_definition": "Mécanisme de navigation organisant les écrans comme une pile : naviguer empile un écran, revenir en arrière le retire.",
+      "concrete_example": "Depuis un écran d'accueil, naviguer vers un écran de détails l'empile au sommet de la pile."
+    },
+    {
+      "term": "NavigationContainer",
+      "short_definition": "Composant racine gérant l'état global de navigation de l'ensemble de l'application.",
+      "concrete_example": "L'application entière est enveloppée dans un unique <NavigationContainer> à sa racine."
+    },
+    {
+      "term": "navigation (prop) / navigate()",
+      "short_definition": "Objet automatiquement transmis à chaque écran, exposant des méthodes comme navigate() ou goBack() pour se déplacer entre écrans.",
+      "concrete_example": "navigation.navigate('Details', { produitId: 42 }) navigue vers l'écran Details avec des données."
+    },
+    {
+      "term": "route.params",
+      "short_definition": "Objet contenant les données transmises à un écran lors d'une navigation vers celui-ci.",
+      "concrete_example": "route.params.produitId récupère la valeur transmise via navigation.navigate('Details', { produitId: 42 })."
+    }
+  ]
+}

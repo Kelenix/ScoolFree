@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "intermediaire",
+  "module": "Images et médias",
+  "lesson": {
+    "title": "Optimiser l'affichage et le cache des images",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "resizeMode détermine comment une image s'adapte à son conteneur lorsque leurs proportions diffèrent : 'cover' remplit le conteneur en rognant si besoin, 'contain' affiche l'image entière sans rognage quitte à laisser des espaces vides, 'stretch' déforme l'image pour remplir exactement le conteneur."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une image chargée depuis une URL distante est généralement mise en cache, évitant de la retélécharger à chaque nouvel affichage de cette même URL, ce qui améliore les performances perçues lors des affichages ultérieurs."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Télécharger et décoder une image bien plus grande que nécessaire consomme inutilement bande passante, mémoire et temps de traitement, en particulier lorsque de nombreuses images de ce type doivent être affichées, comme dans une liste."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "onLoadStart et onLoadEnd permettent de savoir quand une image distante commence et termine son chargement, utile pour afficher un indicateur ou un espace réservé pendant l'attente, de façon comparable à un état de chargement réseau classique."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Charger une image en très haute résolution pour un petit avatar ressemble à imprimer une affiche grand format pour ensuite la découper en un minuscule autocollant : l'essentiel de l'effort et des ressources consommées est gaspillé par rapport au résultat réellement affiché."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "media-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que contrôle précisément la propriété resizeMode d'un composant Image lorsque les proportions de l'image ne correspondent pas exactement à celles de son conteneur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle détermine la façon dont l'image s'adapte à son conteneur lorsque ses proportions diffèrent : par exemple, 'cover' remplit entièrement le conteneur quitte à rogner une partie de l'image, tandis que 'contain' affiche l'image entière sans rognage, quitte à laisser des espaces vides, et 'stretch' déforme l'image pour remplir exactement le conteneur, sans respecter ses proportions d'origine.", "is_correct": true },
+        { "id": "b", "text": "Elle détermine exclusivement le format de fichier (JPEG, PNG...) dans lequel l'image doit être interprétée par React Native, indépendamment de sa taille d'affichage.", "is_correct": false },
+        { "id": "c", "text": "Elle définit le nombre maximal de fois qu'une même image peut être affichée simultanément au sein d'une même application.", "is_correct": false },
+        { "id": "d", "text": "Elle chiffre automatiquement le contenu de l'image affichée, empêchant toute copie ou capture d'écran de cette dernière par l'utilisateur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "resizeMode détermine la façon dont une image s'adapte à son conteneur lorsque ses proportions diffèrent : 'cover' remplit entièrement le conteneur quitte à rogner une partie de l'image, 'contain' affiche l'image entière sans rognage quitte à laisser des espaces vides, et 'stretch' déforme l'image pour remplir exactement le conteneur.",
+      "wrong_answer_explanations": {
+        "b": "resizeMode n'a aucun rapport avec le format de fichier de l'image (JPEG, PNG...) ; il concerne uniquement son adaptation visuelle à un conteneur de proportions différentes.",
+        "c": "resizeMode ne limite en rien le nombre d'affichages simultanés d'une même image ; ce n'est pas son rôle.",
+        "d": "resizeMode n'a aucun effet de chiffrement ou de protection contre la capture d'écran ; c'est une propriété purement visuelle d'adaptation de l'image à son conteneur."
+      },
+      "memory_tip": "resizeMode adapte l'image à son conteneur : cover rogne, contain laisse des espaces vides, stretch déforme.",
+      "concept_tested": "definition_resizemode"
+    },
+    {
+      "id_temp": "media-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Par défaut, une image chargée depuis une URL distante est généralement mise en cache par le système, ce qui évite de la retélécharger intégralement à chaque nouvel affichage de cette même URL, améliorant ainsi les performances perçues lors des affichages ultérieurs.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : une image distante est généralement mise en cache, évitant de la retélécharger intégralement à chaque nouvel affichage de cette même URL, ce qui améliore les performances perçues lors des affichages ultérieurs.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : ce mécanisme de cache est un comportement par défaut courant, réduisant les téléchargements répétés inutiles."
+      },
+      "memory_tip": "Une image distante est généralement mise en cache, évitant un nouveau téléchargement complet à chaque affichage ultérieur.",
+      "concept_tested": "cache_image_defaut"
+    },
+    {
+      "id_temp": "media-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète la valeur de resizeMode remplissant entièrement le cadre, quitte à rogner l'image.",
+      "code_snippet": "<Image\n  source={{ uri: 'https://exemple.com/photo.jpg' }}\n  style={{ width: 200, height: 200 }}\n  resizeMode=\"___\"\n/>\n// Remplit entièrement le cadre de 200x200, quitte à rogner une partie de l'image si ses proportions diffèrent.",
+      "choices": [
+        { "id": "a", "text": "contain", "is_correct": false },
+        { "id": "b", "text": "cover", "is_correct": true },
+        { "id": "c", "text": "stretch", "is_correct": false },
+        { "id": "d", "text": "center", "is_correct": false }
+      ],
+      "correct_answer_explanation": "resizeMode='cover' remplit entièrement le conteneur, quitte à rogner une partie de l'image si ses proportions diffèrent de celles du cadre.",
+      "wrong_answer_explanations": {
+        "a": "resizeMode='contain' affiche au contraire l'image entière sans rognage, quitte à laisser des espaces vides, pas en remplissant entièrement le cadre.",
+        "c": "resizeMode='stretch' remplit bien le cadre, mais en déformant l'image plutôt qu'en la rognant, ce qui altère ses proportions d'origine.",
+        "d": "resizeMode='center' affiche généralement l'image à sa taille d'origine centrée dans le conteneur, sans nécessairement le remplir entièrement."
+      },
+      "memory_tip": "resizeMode='cover' remplit entièrement le conteneur, quitte à rogner l'image.",
+      "concept_tested": "definition_resizemode_cover"
+    },
+    {
+      "id_temp": "media-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Comment cette image paysage (800x400) sera-t-elle visuellement affichée dans ce cadre carré de 200x200 avec resizeMode='contain' ?",
+      "code_snippet": "// Image originale au format large (paysage, 800x400), affichée dans un cadre carré de 200x200\n<Image source={{ uri: 'https://exemple.com/paysage.jpg' }} style={{ width: 200, height: 200 }} resizeMode=\"contain\" />",
+      "choices": [
+        { "id": "a", "text": "Elle remplira entièrement le cadre carré de 200x200, quitte à rogner une partie de sa largeur ou de sa hauteur d'origine pour y parvenir.", "is_correct": false },
+        { "id": "b", "text": "Elle sera déformée pour occuper exactement 200x200, perdant ses proportions d'origine (800:400, soit un ratio 2:1).", "is_correct": false },
+        { "id": "c", "text": "Elle sera affichée entièrement, sans rognage, réduite proportionnellement pour tenir dans le cadre de 200x200 tout en conservant son ratio d'origine (2:1) ; comme l'image est plus large que haute, elle occupera probablement toute la largeur du cadre (200) mais une hauteur réduite (environ 100), laissant un espace vide au-dessus et en dessous.", "is_correct": true },
+        { "id": "d", "text": "Une erreur de rendu se produit, resizeMode='contain' ne pouvant techniquement pas être utilisé avec une image dont les proportions diffèrent de celles de son conteneur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "resizeMode='contain' affiche l'image entière sans rognage, réduite proportionnellement pour tenir dans le cadre tout en conservant son ratio d'origine. Comme l'image est plus large que haute (ratio 2:1), elle occupera toute la largeur du cadre (200) mais une hauteur réduite (environ 100), laissant un espace vide au-dessus et en dessous.",
+      "wrong_answer_explanations": {
+        "a": "C'est le comportement de resizeMode='cover', pas de 'contain' ; 'contain' n'effectue justement aucun rognage de l'image.",
+        "b": "resizeMode='contain' conserve précisément le ratio d'origine de l'image, contrairement à 'stretch' qui la déformerait pour remplir exactement le cadre.",
+        "d": "resizeMode='contain' est justement conçu pour gérer les cas où les proportions de l'image diffèrent de celles de son conteneur, sans provoquer d'erreur de rendu."
+      },
+      "memory_tip": "resizeMode='contain' conserve le ratio d'origine, quitte à laisser des espaces vides dans le conteneur.",
+      "concept_tested": "fonctionnement_resizemode_contain"
+    },
+    {
+      "id_temp": "media-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque valeur ou mécanisme lié à l'affichage d'image à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "resizeMode='cover'", "right": "Remplit entièrement le conteneur, quitte à rogner une partie de l'image si ses proportions diffèrent" },
+        { "left": "resizeMode='contain'", "right": "Affiche l'image entière sans rognage, quitte à laisser des espaces vides si ses proportions diffèrent du conteneur" },
+        { "left": "resizeMode='stretch'", "right": "Déforme l'image pour remplir exactement le conteneur, sans respecter ses proportions d'origine" },
+        { "left": "Cache d'image", "right": "Mécanisme évitant de retélécharger intégralement une image déjà chargée depuis la même URL" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent les principales façons d'adapter une image à son conteneur (cover, contain, stretch), ainsi que le mécanisme de cache évitant les téléchargements répétés inutiles.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "cover rogne, contain laisse des espaces vides, stretch déforme, le cache évite un nouveau téléchargement.",
+      "concept_tested": "elements_affichage_image"
+    },
+    {
+      "id_temp": "media-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il préférable de servir une image dont la résolution correspond à peu près à sa taille d'affichage réelle, plutôt que de systématiquement charger l'image originale en très haute résolution, même pour un petit aperçu ou une miniature ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une image en haute résolution ne peut techniquement jamais être affichée correctement dans un petit conteneur, quel que soit le resizeMode utilisé.", "is_correct": false },
+        { "id": "b", "text": "Parce que resizeMode ne fonctionne techniquement qu'avec des images de résolution strictement inférieure à celle de l'écran de l'appareil.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une image en haute résolution est automatiquement convertie par React Native en une version basse résolution avant tout affichage, rendant ce choix sans conséquence réelle.", "is_correct": false },
+        { "id": "d", "text": "Parce que télécharger et décoder une image bien plus grande que nécessaire consomme inutilement de la bande passante réseau, de la mémoire, et du temps de traitement, en particulier lorsque de nombreuses images de ce type doivent être affichées simultanément ou successivement (par exemple dans une liste), ce qui peut dégrader sensiblement les performances et la fluidité perçues de l'application, surtout sur des appareils moins puissants ou une connexion réseau plus lente.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Télécharger et décoder une image bien plus grande que nécessaire consomme inutilement de la bande passante réseau, de la mémoire, et du temps de traitement, en particulier lorsque de nombreuses images de ce type doivent être affichées, ce qui peut dégrader sensiblement les performances et la fluidité perçues de l'application.",
+      "wrong_answer_explanations": {
+        "a": "Une image en haute résolution peut parfaitement être affichée correctement dans un petit conteneur via resizeMode ; le problème n'est pas un blocage d'affichage, mais un gaspillage de ressources.",
+        "b": "resizeMode fonctionne quelle que soit la résolution de l'image, qu'elle soit inférieure ou supérieure à celle de l'écran ; ce n'est pas une limitation technique de cette propriété.",
+        "c": "React Native ne convertit jamais automatiquement une image en une version basse résolution avant affichage ; le développeur doit lui-même veiller à servir une image de taille adaptée."
+      },
+      "memory_tip": "Une image bien plus grande que nécessaire gaspille bande passante, mémoire et temps de traitement, surtout en grand nombre.",
+      "concept_tested": "raison_taille_image_adaptee"
+    },
+    {
+      "id_temp": "media-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette liste d'avatars devient de plus en plus lente à faire défiler, et l'application consomme une quantité de mémoire anormalement élevée à mesure que l'utilisateur fait défiler la liste. Quelle est la cause la plus probable de ce problème ?",
+      "code_snippet": "1: function ListeAvatars({ utilisateurs }) {\n2:   return (\n3:     <FlatList\n4:       data={utilisateurs}\n5:       keyExtractor={(item) => item.id}\n6:       renderItem={({ item }) => (\n7:         <Image\n8:           source={{ uri: item.photoOriginaleHauteResolution }}\n9:           style={{ width: 40, height: 40, borderRadius: 20 }}\n10:         />\n11:       )}\n12:     />\n13:   );\n14: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 8 : chaque avatar affiché en 40x40 charge une image en très haute résolution ('photoOriginaleHauteResolution'), bien plus grande que nécessaire pour cet affichage ; télécharger et décoder autant d'images inutilement volumineuses, potentiellement pour de nombreux éléments de la liste, consomme une quantité excessive de mémoire et de bande passante, dégradant les performances de défilement. Il serait préférable de servir une version de l'image déjà redimensionnée à une taille proche de 40x40.", "is_correct": true },
+        { "id": "b", "text": "Ligne 9 : la propriété borderRadius ne peut techniquement être appliquée qu'à un composant View, jamais à un composant Image, ce qui provoquerait ce ralentissement.", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : keyExtractor ralentit techniquement le défilement d'une FlatList à chaque élément supplémentaire ajouté à la liste, indépendamment de la taille des images affichées.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : une FlatList ne peut techniquement afficher que des éléments de texte, l'affichage d'un composant Image en son sein provoquant systématiquement ce type de ralentissement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque avatar affiché en 40x40 charge une image en très haute résolution, bien plus grande que nécessaire pour cet affichage. Télécharger et décoder autant d'images inutilement volumineuses, pour de nombreux éléments de la liste, consomme une quantité excessive de mémoire et de bande passante, dégradant les performances de défilement. Il serait préférable de servir une version de l'image déjà redimensionnée à une taille proche de 40x40.",
+      "wrong_answer_explanations": {
+        "b": "borderRadius peut parfaitement être appliqué à un composant Image, au même titre qu'à un View ; ce n'est absolument pas une source de ralentissement.",
+        "c": "keyExtractor n'a aucun impact négatif sur la vitesse de défilement lié au nombre d'éléments ; son rôle est uniquement d'identifier chaque élément de façon unique et stable.",
+        "d": "Une FlatList peut parfaitement afficher des composants Image, au même titre que des composants Text ; ce n'est absolument pas une limitation technique de ce composant."
+      },
+      "memory_tip": "Charger des images en haute résolution pour de petits avatars dans une liste consomme mémoire et bande passante de façon disproportionnée.",
+      "concept_tested": "erreur_image_haute_resolution_dans_liste"
+    },
+    {
+      "id_temp": "media-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les bonnes pratiques typiques pour un affichage d'image optimisé.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Laisser le cache d'image géré par le système éviter un nouveau téléchargement lors des affichages suivants" },
+        { "id": "b", "text": "Déterminer la taille d'affichage réelle nécessaire pour l'image" },
+        { "id": "c", "text": "Définir un resizeMode adapté sur le conteneur d'affichage" },
+        { "id": "d", "text": "Servir une image déjà redimensionnée à une taille proche de cet affichage (via une ressource adaptée ou un service de redimensionnement)" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On détermine d'abord la taille d'affichage réelle nécessaire, puis on sert une image déjà redimensionnée à une taille proche de cet affichage. On définit ensuite un resizeMode adapté sur le conteneur, avant de laisser le cache d'image géré par le système éviter un nouveau téléchargement lors des affichages suivants.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Déterminer la taille nécessaire → servir une image redimensionnée → définir un resizeMode adapté → laisser le cache faire le reste.",
+      "concept_tested": "ordre_bonnes_pratiques_image"
+    },
+    {
+      "id_temp": "media-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Les événements comme onLoadStart et onLoadEnd d'un composant Image permettent de savoir précisément quand une image distante commence et termine son chargement, ce qui permet d'afficher un indicateur ou un espace réservé (placeholder) pendant cette attente, de façon comparable à la gestion d'un état de chargement lors d'un appel réseau classique.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : onLoadStart et onLoadEnd permettent de savoir précisément quand une image distante commence et termine son chargement, permettant d'afficher un indicateur ou un espace réservé pendant cette attente.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : ce mécanisme est directement comparable à la gestion d'un état de chargement (isLoading) déjà vue pour les appels réseau classiques."
+      },
+      "memory_tip": "onLoadStart et onLoadEnd permettent d'afficher un placeholder pendant le chargement d'une image distante.",
+      "concept_tested": "evenements_chargement_image"
+    },
+    {
+      "id_temp": "media-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la prop signalant la fin du chargement d'une image.",
+      "code_snippet": "<Image\n  source={{ uri: 'https://exemple.com/photo.jpg' }}\n  onLoadStart={() => setChargement(true)}\n  ___={() => setChargement(false)}\n/>",
+      "choices": [
+        { "id": "a", "text": "onError", "is_correct": false },
+        { "id": "b", "text": "onLoadEnd", "is_correct": true },
+        { "id": "c", "text": "onPress", "is_correct": false },
+        { "id": "d", "text": "onChange", "is_correct": false }
+      ],
+      "correct_answer_explanation": "onLoadEnd est appelée lorsque le chargement de l'image se termine, qu'il ait réussi ou échoué, permettant de désactiver un indicateur de chargement affiché entre-temps.",
+      "wrong_answer_explanations": {
+        "a": "onError est appelée spécifiquement en cas d'échec du chargement de l'image, pas systématiquement à la fin de tout chargement, réussi ou non.",
+        "c": "onPress réagit à un appui de l'utilisateur sur l'image, sans rapport avec la fin de son chargement.",
+        "d": "onChange n'est pas une prop standard du composant Image liée au chargement ; elle n'a pas de sens dans ce contexte."
+      },
+      "memory_tip": "onLoadEnd signale la fin du chargement d'une image, permettant de masquer un indicateur affiché pendant l'attente.",
+      "concept_tested": "definition_onloadend"
+    },
+    {
+      "id_temp": "media-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le fait de charger de nombreuses images non optimisées (haute résolution, non redimensionnées) au sein d'une FlatList affecte-t-il potentiellement bien plus sévèrement les performances qu'une seule grande image affichée isolément sur un écran statique ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une FlatList applique systématiquement un filtre de compression automatique à chaque image, ce qui ralentirait le défilement indépendamment de la résolution d'origine des images.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une FlatList ne peut techniquement afficher qu'un seul type de contenu à la fois (texte ou image, jamais les deux simultanément dans des éléments différents).", "is_correct": false },
+        { "id": "c", "text": "Parce que, même si une FlatList ne rend effectivement que les éléments visibles à l'écran et quelques-uns à proximité (grâce à sa virtualisation), l'utilisateur peut faire défiler de nombreux éléments successivement en peu de temps ; chaque nouvel élément affiché déclenche potentiellement le téléchargement et le décodage d'une image non optimisée, ce qui peut accumuler une charge de traitement bien plus importante dans un temps donné qu'une unique image chargée une seule fois sur un écran statique.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'une image affichée à l'intérieur d'une FlatList est automatiquement dupliquée en mémoire pour chaque élément de la liste, y compris ceux non visibles à l'écran, contrairement à une image affichée isolément.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Même si une FlatList ne rend effectivement que les éléments visibles à l'écran et quelques-uns à proximité, l'utilisateur peut faire défiler de nombreux éléments successivement en peu de temps. Chaque nouvel élément affiché déclenche potentiellement le téléchargement et le décodage d'une image non optimisée, ce qui peut accumuler une charge de traitement bien plus importante dans un temps donné qu'une unique image chargée une seule fois sur un écran statique.",
+      "wrong_answer_explanations": {
+        "a": "Une FlatList n'applique aucun filtre de compression automatique aux images qu'elle affiche ; elle se contente de rendre les composants fournis par renderItem, sans transformation d'image.",
+        "b": "Une FlatList peut parfaitement afficher simultanément du texte et des images au sein d'un même élément, ou des éléments de types variés dans une même liste.",
+        "d": "Grâce à sa virtualisation, une FlatList évite justement de garder en mémoire les éléments non visibles à l'écran ; ce n'est pas une duplication systématique de toutes les images, mais un chargement répété au fil du défilement qui pose problème ici."
+      },
+      "memory_tip": "Le défilement rapide d'une FlatList peut accumuler de nombreux chargements d'images non optimisées en peu de temps, plus coûteux qu'une seule image statique.",
+      "concept_tested": "raison_impact_severe_images_flatlist"
+    },
+    {
+      "id_temp": "media-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Au-delà du problème de résolution déjà évoqué, quel autre problème ce code présente-t-il, concernant spécifiquement l'affichage de chaque Image dans la liste ?",
+      "code_snippet": "function ListePhotos({ photos }) {\n  return (\n    <FlatList\n      data={photos}\n      keyExtractor={(item) => item.id}\n      renderItem={({ item }) => (\n        <Image source={{ uri: item.urlHauteResolution }} />\n      )}\n    />\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Aucun autre problème ; l'absence de propriété style sur un composant Image dans une FlatList n'a techniquement aucune conséquence visuelle ou fonctionnelle.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu bloquante se produit immédiatement, un composant Image ne pouvant techniquement jamais être utilisé sans une prop resizeMode explicitement définie.", "is_correct": false },
+        { "id": "c", "text": "La FlatList refuse d'afficher le moindre élément tant qu'aucune dimension n'est définie sur le tout premier Image de la liste, bloquant l'ensemble du rendu.", "is_correct": false },
+        { "id": "d", "text": "Aucune largeur ni hauteur n'est définie via le style du composant Image ; comme évoqué dans un module précédent concernant les images distantes, cela peut entraîner un affichage avec une taille nulle ou incohérente d'un élément à l'autre, en plus du problème de consommation excessive de mémoire lié à l'absence de redimensionnement de l'image source elle-même.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Aucune largeur ni hauteur n'est définie via le style du composant Image. Comme évoqué précédemment concernant les images distantes, cela peut entraîner un affichage avec une taille nulle ou incohérente d'un élément à l'autre, en plus du problème de consommation excessive de mémoire lié à l'absence de redimensionnement de l'image source elle-même.",
+      "wrong_answer_explanations": {
+        "a": "L'absence de style (width, height) a une conséquence bien réelle : sans dimensions explicites, une image distante peut ne jamais s'afficher correctement, comme déjà vu précédemment.",
+        "b": "Un composant Image peut parfaitement être utilisé sans prop resizeMode explicite (une valeur par défaut s'applique alors) ; ce n'est pas une erreur bloquante.",
+        "c": "Une FlatList continue d'afficher normalement ses éléments même si un Image particulier manque de dimensions explicites ; ce n'est pas un blocage de l'ensemble du rendu de la liste."
+      },
+      "memory_tip": "Sans largeur ni hauteur définies, une image distante peut s'afficher avec une taille nulle ou incohérente, en plus des problèmes de résolution.",
+      "concept_tested": "probleme_dimensions_manquantes_liste_images"
+    },
+    {
+      "id_temp": "media-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette liste de photos consomme une quantité de mémoire très élevée et certains éléments ne s'affichent pas avec une taille cohérente d'un élément à l'autre. Quelle est la cause combinée de ce problème ?",
+      "code_snippet": "1: function ListePhotos({ photos }) {\n2:   return (\n3:     <FlatList\n4:       data={photos}\n5:       keyExtractor={(item) => item.id}\n6:       renderItem={({ item }) => (\n7:         <Image source={{ uri: item.urlHauteResolution }} />\n8:       )}\n9:     />\n10:   );\n11: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 7 : chaque Image charge une URL en haute résolution ('urlHauteResolution') sans redimensionnement adapté à son usage réel dans la liste, et ne définit par ailleurs aucune largeur ni hauteur via son style ; la combinaison de ces deux manques provoque à la fois une consommation excessive de mémoire (image bien plus grande que nécessaire) et un affichage à taille incohérente ou nulle d'un élément à l'autre. Il faudrait à la fois servir une image de résolution adaptée et définir explicitement une largeur et une hauteur via le style.", "is_correct": true },
+        { "id": "b", "text": "Ligne 4 : la prop data d'une FlatList affichant des images ne peut techniquement contenir plus de dix éléments simultanément, un nombre supérieur provoquant ces symptômes.", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : keyExtractor doit obligatoirement inclure la résolution de l'image dans la valeur qu'elle retourne pour que la mémoire soit correctement gérée par React Native.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un composant recevant une prop nommée 'photos' ne peut techniquement pas afficher des images distantes, uniquement des images locales importées via require.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque Image charge une URL en haute résolution sans redimensionnement adapté, et ne définit aucune largeur ni hauteur via son style. La combinaison de ces deux manques provoque à la fois une consommation excessive de mémoire et un affichage à taille incohérente ou nulle d'un élément à l'autre. Il faudrait à la fois servir une image de résolution adaptée et définir explicitement une largeur et une hauteur via le style.",
+      "wrong_answer_explanations": {
+        "b": "La prop data d'une FlatList peut recevoir un tableau de n'importe quelle taille, bien au-delà de dix éléments ; ce n'est pas une limitation technique liée à ce problème.",
+        "c": "keyExtractor n'a aucun rôle dans la gestion de la mémoire liée à la résolution des images ; son rôle se limite à identifier chaque élément de façon unique.",
+        "d": "Un composant recevant une prop nommée 'photos' peut parfaitement afficher des images distantes via une URL ; il n'existe aucune contrainte liée au nom de la prop reçue."
+      },
+      "memory_tip": "Une image non redimensionnée et sans dimensions explicites cumule à la fois un problème de mémoire et un problème d'affichage incohérent.",
+      "concept_tested": "erreur_combinee_resolution_dimensions"
+    },
+    {
+      "id_temp": "media-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque mécanisme lié aux images à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "onLoadStart / onLoadEnd", "right": "Événements permettant de savoir quand une image distante commence et termine son chargement, utile pour afficher un indicateur pendant l'attente" },
+        { "left": "Cache d'image", "right": "Mécanisme évitant de retélécharger intégralement une image déjà chargée depuis la même URL" },
+        { "left": "Image redimensionnée (asset adapté)", "right": "Version d'une image dont la résolution correspond à peu près à sa taille d'affichage réelle, réduisant la consommation de mémoire et de bande passante" },
+        { "left": "resizeMode", "right": "Propriété déterminant comment une image s'adapte visuellement à un conteneur de proportions différentes" }
+      ],
+      "correct_answer_explanation": "Ces mécanismes couvrent les bonnes pratiques essentielles d'optimisation des images : signaler le chargement, éviter les téléchargements répétés, servir une taille adaptée, et adapter l'affichage visuel au conteneur.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "onLoadStart/onLoadEnd signalent le chargement, le cache évite les téléchargements répétés, l'image redimensionnée économise les ressources, resizeMode adapte l'affichage.",
+      "concept_tested": "mecanismes_images_synthese"
+    },
+    {
+      "id_temp": "media-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi l'optimisation des images (taille adaptée, resizeMode approprié, connaissance du cache) constitue-t-elle un enjeu de performance particulièrement important pour une application mobile affichant de nombreuses images, comme une liste de photos ou d'avatars ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'afficher plus d'une dizaine d'images au total au sein d'une même application mobile.", "is_correct": false },
+        { "id": "b", "text": "Parce que les appareils mobiles disposent de ressources (mémoire, bande passante, batterie) plus limitées qu'un ordinateur de bureau, et que l'affichage de nombreuses images non optimisées (surtout au sein d'une liste défilante) peut rapidement cumuler une charge de traitement bien supérieure à ce que l'appareil peut absorber confortablement, dégradant la fluidité perçue et pouvant même provoquer un plantage de l'application dans les cas les plus extrêmes.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois une image correctement redimensionnée, il devient inutile de définir explicitement une largeur et une hauteur via le style du composant Image.", "is_correct": false },
+        { "id": "d", "text": "Parce que le cache d'image remplace entièrement le besoin de redimensionner une image avant de l'afficher, quelle que soit sa résolution d'origine.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les appareils mobiles disposent de ressources plus limitées qu'un ordinateur de bureau. L'affichage de nombreuses images non optimisées, surtout au sein d'une liste défilante, peut rapidement cumuler une charge de traitement bien supérieure à ce que l'appareil peut absorber confortablement, dégradant la fluidité perçue et pouvant même provoquer un plantage de l'application dans les cas les plus extrêmes, comme démontré dans ce module.",
+      "wrong_answer_explanations": {
+        "a": "Il n'existe aucune limite technique d'une dizaine d'images pour une application mobile ; de nombreuses applications affichent des centaines voire des milliers d'images, à condition de bien les gérer.",
+        "c": "Redimensionner une image ne dispense absolument pas de définir explicitement une largeur et une hauteur via le style ; ce sont deux bonnes pratiques distinctes et complémentaires.",
+        "d": "Le cache d'image évite un nouveau téléchargement d'une même URL déjà chargée, mais ne redimensionne en rien l'image elle-même ; ce sont deux mécanismes différents et complémentaires."
+      },
+      "memory_tip": "Des ressources mobiles limitées rendent l'optimisation des images (taille, resizeMode, cache) essentielle, surtout dans une liste défilante.",
+      "concept_tested": "importance_optimisation_images_mobile"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "resizeMode",
+      "short_definition": "Propriété déterminant comment une image s'adapte visuellement à un conteneur de proportions différentes (cover, contain, stretch).",
+      "concrete_example": "<Image style={{ width: 100, height: 100 }} resizeMode=\"cover\" />"
+    },
+    {
+      "term": "Cache d'image",
+      "short_definition": "Mécanisme évitant de retélécharger intégralement une image déjà chargée depuis la même URL.",
+      "concrete_example": "Une image affichée une seconde fois sur un autre écran se charge quasi instantanément grâce au cache."
+    },
+    {
+      "term": "Image redimensionnée (asset adapté)",
+      "short_definition": "Version d'une image dont la résolution correspond à peu près à sa taille d'affichage réelle, réduisant la consommation de mémoire et de bande passante.",
+      "concrete_example": "Servir une miniature de 80x80 pour un avatar affiché en 40x40, plutôt que la photo originale en haute résolution."
+    },
+    {
+      "term": "onLoadStart / onLoadEnd",
+      "short_definition": "Événements du composant Image signalant respectivement le début et la fin du chargement d'une image distante.",
+      "concrete_example": "onLoadStart={() => setChargement(true)} onLoadEnd={() => setChargement(false)}"
+    }
+  ]
+}

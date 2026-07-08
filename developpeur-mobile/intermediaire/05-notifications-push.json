@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "intermediaire",
+  "module": "Notifications push",
+  "lesson": {
+    "title": "Distinguer notifications locales et notifications push",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une notification locale est programmée directement par l'application, sans serveur distant (par exemple un rappel dans quelques minutes). Une notification push est envoyée depuis un serveur distant, via un service de notifications, vers un appareil précis identifié par un jeton unique."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Comme pour la caméra ou la géolocalisation, une application doit demander explicitement la permission d'envoyer des notifications, cette permission devant être vérifiée avant de considérer qu'elles seront effectivement affichées."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Le jeton push (push token) est un identifiant unique associé à une installation précise de l'application sur un appareil donné, qu'un serveur distant utilise pour cibler cet appareil et lui envoyer une notification push."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "addNotificationReceivedListener réagit à la réception d'une notification au premier plan ; addNotificationResponseReceivedListener réagit à l'interaction de l'utilisateur avec une notification. Ces listeners doivent être retirés via remove() dans la fonction de nettoyage d'un useEffect, pour éviter leur accumulation lors de montages répétés."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Une notification locale ressemble à une alarme que l'on règle soi-même sur son propre réveil ; une notification push ressemble à un appel téléphonique reçu depuis l'extérieur, qui nécessite de connaître le bon numéro (le jeton) pour joindre précisément la bonne personne."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "notif-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle est la différence essentielle entre une notification locale et une notification push (distante) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une notification locale est programmée directement par l'application elle-même, sans intervention d'un serveur distant (par exemple un rappel programmé dans quelques minutes) ; une notification push est au contraire envoyée depuis un serveur distant, via un service de notifications, vers un appareil précis identifié par un jeton (token) unique.", "is_correct": true },
+        { "id": "b", "text": "Une notification locale ne peut techniquement jamais afficher de texte, contrairement à une notification push, qui serait seule capable d'afficher du contenu textuel.", "is_correct": false },
+        { "id": "c", "text": "Une notification push nécessite obligatoirement que l'utilisateur ait ouvert l'application au moment précis de son envoi, contrairement à une notification locale.", "is_correct": false },
+        { "id": "d", "text": "Une notification locale et une notification push sont strictement identiques sur le plan technique, ce terme désignant simplement une préférence de vocabulaire selon les équipes de développement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une notification locale est programmée directement par l'application elle-même, sans intervention d'un serveur distant. Une notification push est au contraire envoyée depuis un serveur distant, via un service de notifications, vers un appareil précis identifié par un jeton unique.",
+      "wrong_answer_explanations": {
+        "b": "Une notification locale peut parfaitement afficher du texte (titre, corps du message), au même titre qu'une notification push ; ce n'est pas une distinction de contenu affichable.",
+        "c": "Une notification push peut justement être envoyée et affichée sans que l'utilisateur ait besoin d'avoir ouvert l'application à ce moment précis ; c'est même l'un de ses principaux intérêts.",
+        "d": "Ces deux types de notifications diffèrent fondamentalement dans leur origine et leur mécanisme technique : l'une est déclenchée localement par l'application, l'autre provient d'un serveur distant via un jeton."
+      },
+      "memory_tip": "Une notification locale vient de l'application elle-même ; une notification push vient d'un serveur distant via un jeton unique.",
+      "concept_tested": "distinction_notification_locale_push"
+    },
+    {
+      "id_temp": "notif-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Tout comme pour la caméra ou la géolocalisation, une application doit généralement demander explicitement la permission d'envoyer des notifications à l'utilisateur, cette permission pouvant être accordée ou refusée, et devant être vérifiée avant de considérer que les notifications seront effectivement affichées.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : une application doit généralement demander explicitement la permission d'envoyer des notifications, cette permission devant être vérifiée avant de considérer qu'elles seront effectivement affichées.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : les notifications suivent le même principe de permission explicite que d'autres ressources sensibles comme la caméra ou la géolocalisation."
+      },
+      "memory_tip": "La permission de notifications doit être explicitement demandée et vérifiée, comme pour la caméra ou la géolocalisation.",
+      "concept_tested": "permission_notifications"
+    },
+    {
+      "id_temp": "notif-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la fonction programmant une notification locale.",
+      "code_snippet": "await Notifications.___({\n  content: { title: 'Rappel', body: 'N\\'oublie pas ta tâche !' },\n  trigger: { seconds: 60 }\n});",
+      "choices": [
+        { "id": "a", "text": "sendNotificationAsync", "is_correct": false },
+        { "id": "b", "text": "scheduleNotificationAsync", "is_correct": true },
+        { "id": "c", "text": "createNotificationAsync", "is_correct": false },
+        { "id": "d", "text": "requestNotificationsAsync", "is_correct": false }
+      ],
+      "correct_answer_explanation": "scheduleNotificationAsync programme une notification locale, décrite par son contenu (content) et le moment de son déclenchement (trigger).",
+      "wrong_answer_explanations": {
+        "a": "sendNotificationAsync n'est pas le nom standard de la fonction utilisée pour programmer une notification locale ; c'est scheduleNotificationAsync qui remplit ce rôle.",
+        "c": "createNotificationAsync n'est pas le nom standard de cette fonction ; scheduleNotificationAsync couvre à la fois la création et la programmation de la notification.",
+        "d": "requestNotificationsAsync évoque une demande de permission, pas la programmation d'une notification elle-même ; c'est un rôle distinct de celui de scheduleNotificationAsync."
+      },
+      "memory_tip": "scheduleNotificationAsync programme une notification locale avec un contenu et un déclencheur (trigger).",
+      "concept_tested": "definition_schedulenotificationasync"
+    },
+    {
+      "id_temp": "notif-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "À quel moment la notification 'Pause' apparaîtra-t-elle concrètement à l'utilisateur, en supposant que la permission ait déjà été accordée ?",
+      "code_snippet": "await Notifications.scheduleNotificationAsync({\n  content: { title: 'Pause', body: 'Prends une pause !' },\n  trigger: { seconds: 30 }\n});\nconsole.log('Notification programmée');",
+      "choices": [
+        { "id": "a", "text": "Immédiatement, dès l'exécution de scheduleNotificationAsync, indépendamment de la valeur indiquée dans 'trigger'.", "is_correct": false },
+        { "id": "b", "text": "Jamais automatiquement ; il faudrait un second appel explicite à une fonction d'affichage pour que cette notification programmée soit réellement montrée à l'utilisateur.", "is_correct": false },
+        { "id": "c", "text": "Environ 30 secondes après l'appel à scheduleNotificationAsync, le 'trigger' avec la clé 'seconds: 30' indiquant à l'application (ou au système) de déclencher l'affichage de cette notification programmée après ce délai.", "is_correct": true },
+        { "id": "d", "text": "Uniquement si l'utilisateur ouvre explicitement l'application dans les 30 secondes suivant l'appel, la notification étant sinon annulée automatiquement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le 'trigger' avec la clé 'seconds: 30' indique à l'application (ou au système) de déclencher l'affichage de cette notification programmée après ce délai. Elle apparaît donc environ 30 secondes après l'appel à scheduleNotificationAsync.",
+      "wrong_answer_explanations": {
+        "a": "La valeur du 'trigger' détermine précisément le délai avant affichage ; la notification n'apparaît pas immédiatement si un délai comme 'seconds: 30' est indiqué.",
+        "b": "scheduleNotificationAsync programme entièrement l'affichage futur de la notification ; aucun second appel n'est nécessaire pour qu'elle apparaisse réellement après le délai indiqué.",
+        "d": "La notification programmée s'affiche indépendamment du fait que l'utilisateur ait ouvert l'application ou non durant ce délai ; elle n'est pas automatiquement annulée si l'application reste fermée."
+      },
+      "memory_tip": "Le 'trigger' d'une notification programmée détermine précisément le délai avant son affichage réel.",
+      "concept_tested": "fonctionnement_trigger_notification_programmee"
+    },
+    {
+      "id_temp": "notif-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept de notification à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Notification locale", "right": "Notification programmée directement par l'application, sans intervention d'un serveur distant" },
+        { "left": "Notification push", "right": "Notification envoyée depuis un serveur distant, via un service de notifications, vers un appareil identifié par un jeton unique" },
+        { "left": "Jeton push (push token)", "right": "Identifiant unique associé à une installation de l'application sur un appareil donné, permettant de lui envoyer une notification push ciblée" },
+        { "left": "Listener de notification", "right": "Fonction enregistrée pour réagir à la réception ou à l'interaction avec une notification" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent les bases du système de notifications : local vs push selon l'origine, le jeton pour cibler un appareil précis, et les listeners pour réagir aux notifications.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Notification locale vs push selon l'origine, le jeton cible un appareil précis, les listeners réagissent aux notifications.",
+      "concept_tested": "elements_notifications"
+    },
+    {
+      "id_temp": "notif-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "À quoi sert précisément le jeton push (push token) obtenu par une application ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il sert exclusivement à chiffrer le contenu textuel affiché par chaque notification programmée localement, sans lien avec l'envoi de notifications distantes.", "is_correct": false },
+        { "id": "b", "text": "Il remplace entièrement le besoin de demander une permission de notifications à l'utilisateur, cette permission étant automatiquement accordée dès l'obtention du jeton.", "is_correct": false },
+        { "id": "c", "text": "Il sert uniquement à mesurer, à des fins statistiques internes, le nombre total de notifications déjà reçues par l'utilisateur depuis l'installation de l'application.", "is_correct": false },
+        { "id": "d", "text": "Il constitue un identifiant unique associé à une installation précise de l'application sur un appareil donné, qu'un serveur distant peut utiliser pour cibler cet appareil spécifique et lui envoyer une notification push, via le service de notifications compétent (comme Expo Push Service, APNs ou FCM selon le contexte).", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le jeton push constitue un identifiant unique associé à une installation précise de l'application sur un appareil donné, qu'un serveur distant peut utiliser pour cibler cet appareil spécifique et lui envoyer une notification push, via le service de notifications compétent.",
+      "wrong_answer_explanations": {
+        "a": "Le jeton push n'a aucun rôle de chiffrement du contenu des notifications locales ; il sert exclusivement à identifier un appareil pour l'envoi de notifications distantes.",
+        "b": "L'obtention d'un jeton push ne remplace en rien la nécessité de demander explicitement la permission de notifications ; ce sont deux étapes distinctes et toutes deux nécessaires.",
+        "c": "Le jeton push n'a aucune fonction de comptage statistique des notifications reçues ; il sert uniquement à identifier et cibler un appareil pour l'envoi ultérieur de notifications."
+      },
+      "memory_tip": "Le jeton push identifie de façon unique une installation d'application sur un appareil, permettant à un serveur de la cibler pour l'envoi de notifications push.",
+      "concept_tested": "role_jeton_push"
+    },
+    {
+      "id_temp": "notif-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Sur certains appareils, cette notification n'apparaît jamais à l'utilisateur, même après le délai indiqué. Quelle est la cause la plus probable de ce problème ?",
+      "code_snippet": "1: async function programmerRappel() {\n2:   await Notifications.scheduleNotificationAsync({\n3:     content: { title: 'Rappel', body: 'À ne pas manquer !' },\n4:     trigger: { seconds: 10 }\n5:   });\n6: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 1-6 : la fonction ne vérifie jamais, avant de programmer la notification, si la permission d'envoyer des notifications a bien été demandée et accordée par l'utilisateur ; sans cette vérification préalable (via une demande de permission dédiée), la notification programmée peut ne jamais s'afficher si la permission n'a pas été accordée.", "is_correct": true },
+        { "id": "b", "text": "Ligne 4 : la clé 'seconds' n'est techniquement jamais reconnue par l'objet 'trigger', seule une clé nommée 'delay' étant acceptée pour programmer un délai.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : un objet 'content' ne peut techniquement contenir qu'une seule propriété à la fois, comme 'title' ou 'body', jamais les deux simultanément.", "is_correct": false },
+        { "id": "d", "text": "Ligne 2 : scheduleNotificationAsync ne peut techniquement être appelée qu'une seule fois par application, un second appel provoquant systématiquement une erreur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction ne vérifie jamais, avant de programmer la notification, si la permission d'envoyer des notifications a bien été demandée et accordée par l'utilisateur. Sans cette vérification préalable, la notification programmée peut ne jamais s'afficher si la permission n'a pas été accordée. Il faudrait demander cette permission au préalable, puis vérifier son statut avant de programmer la notification.",
+      "wrong_answer_explanations": {
+        "b": "La clé 'seconds' est une clé reconnue et couramment utilisée dans l'objet 'trigger' pour programmer un délai en secondes ; ce n'est pas la cause du problème.",
+        "c": "Un objet 'content' peut parfaitement contenir simultanément 'title' et 'body', ainsi que d'autres propriétés ; ce n'est absolument pas limité à une seule propriété à la fois.",
+        "d": "scheduleNotificationAsync peut parfaitement être appelée plusieurs fois au cours de la vie d'une application, pour programmer différentes notifications ; ce n'est pas limité à un seul appel total."
+      },
+      "memory_tip": "Toujours vérifier la permission de notifications avant de programmer une notification, sous peine qu'elle ne s'affiche jamais.",
+      "concept_tested": "erreur_notification_sans_verification_permission"
+    },
+    {
+      "id_temp": "notif-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques de mise en place des notifications push.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le serveur utilise ce jeton pour envoyer une notification push ciblée à cet appareil" },
+        { "id": "b", "text": "Demander la permission d'envoyer des notifications à l'utilisateur" },
+        { "id": "c", "text": "Transmettre ce jeton à un serveur backend, pour un usage ultérieur" },
+        { "id": "d", "text": "Obtenir le jeton push identifiant l'appareil et l'installation de l'application" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On demande d'abord la permission de notifications, puis on obtient le jeton push identifiant l'appareil. On transmet ensuite ce jeton à un serveur backend, qui pourra plus tard l'utiliser pour envoyer une notification push ciblée à cet appareil.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Demander la permission → obtenir le jeton → le transmettre au serveur → le serveur envoie une notification ciblée.",
+      "concept_tested": "ordre_mise_en_place_notifications_push"
+    },
+    {
+      "id_temp": "notif-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : addNotificationReceivedListener réagit à la réception d'une notification pendant que l'application est ouverte au premier plan, tandis qu'addNotificationResponseReceivedListener réagit spécifiquement au moment où l'utilisateur interagit avec une notification (par exemple en appuyant dessus), ce qui en fait deux écouteurs répondant à des moments distincts du cycle de vie d'une notification.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : addNotificationReceivedListener réagit à la réception au premier plan, tandis qu'addNotificationResponseReceivedListener réagit à l'interaction de l'utilisateur avec la notification, deux moments distincts du cycle de vie d'une notification.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : ces deux écouteurs répondent à des besoins complémentaires, l'un pour la réception, l'autre pour l'interaction."
+      },
+      "memory_tip": "addNotificationReceivedListener réagit à la réception ; addNotificationResponseReceivedListener réagit à l'interaction de l'utilisateur.",
+      "concept_tested": "distinction_listeners_notification"
+    },
+    {
+      "id_temp": "notif-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la fonction réagissant à l'interaction de l'utilisateur avec une notification.",
+      "code_snippet": "Notifications.___(reponse => {\n  console.log('Notification touchée par l\\'utilisateur', reponse);\n});",
+      "choices": [
+        { "id": "a", "text": "addNotificationReceivedListener", "is_correct": false },
+        { "id": "b", "text": "addNotificationResponseReceivedListener", "is_correct": true },
+        { "id": "c", "text": "scheduleNotificationAsync", "is_correct": false },
+        { "id": "d", "text": "requestPermissionsAsync", "is_correct": false }
+      ],
+      "correct_answer_explanation": "addNotificationResponseReceivedListener réagit spécifiquement au moment où l'utilisateur interagit avec une notification, par exemple en appuyant dessus.",
+      "wrong_answer_explanations": {
+        "a": "addNotificationReceivedListener réagit à la réception d'une notification au premier plan, pas spécifiquement à l'interaction de l'utilisateur avec elle.",
+        "c": "scheduleNotificationAsync programme une notification locale ; elle ne réagit à aucune interaction utilisateur ultérieure.",
+        "d": "requestPermissionsAsync (ou son équivalent pour les notifications) demande une permission ; elle ne réagit pas à l'interaction avec une notification déjà affichée."
+      },
+      "memory_tip": "addNotificationResponseReceivedListener réagit à l'interaction de l'utilisateur avec une notification, comme un appui dessus.",
+      "concept_tested": "definition_addnotificationresponsereceivedlistener"
+    },
+    {
+      "id_temp": "notif-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il recommandé de retirer (via leur méthode remove()) les listeners de notification enregistrés via addNotificationReceivedListener ou addNotificationResponseReceivedListener, généralement dans la fonction de nettoyage d'un useEffect ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un listener de notification non retiré empêche techniquement toute notification future d'être reçue par l'application, quelle que soit sa configuration.", "is_correct": false },
+        { "id": "b", "text": "Parce que retirer un listener de notification est une étape strictement obligatoire pour que le jeton push de l'appareil reste valide dans le temps.", "is_correct": false },
+        { "id": "c", "text": "Parce que, comme pour tout abonnement mis en place dans un useEffect (à l'image du suivi de position vu précédemment), un listener non retiré peut s'accumuler si le composant se monte et se démonte plusieurs fois au cours de la vie de l'application, provoquant potentiellement l'exécution du même traitement plusieurs fois pour une seule notification reçue ou touchée, ou le maintien d'une référence à un composant qui n'existe plus.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un listener de notification consomme systématiquement une quantité de données mobiles équivalente à l'envoi d'une notification push complète, à chaque fois qu'il reste actif sans être retiré.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Comme pour tout abonnement mis en place dans un useEffect, un listener non retiré peut s'accumuler si le composant se monte et se démonte plusieurs fois au cours de la vie de l'application, provoquant potentiellement l'exécution du même traitement plusieurs fois pour une seule notification reçue ou touchée, ou le maintien d'une référence à un composant qui n'existe plus.",
+      "wrong_answer_explanations": {
+        "a": "Un listener non retiré n'empêche absolument pas la réception de notifications futures ; il continue au contraire de réagir, potentiellement en trop grand nombre à cause de l'accumulation.",
+        "b": "Retirer un listener de notification n'a aucun rapport avec la validité du jeton push dans le temps ; ce sont deux mécanismes totalement indépendants.",
+        "d": "Un listener de notification actif ne consomme aucune donnée mobile comparable à l'envoi d'une notification push complète ; il s'agit d'un simple mécanisme d'écoute local, sans coût réseau associé."
+      },
+      "memory_tip": "Un listener de notification non retiré peut s'accumuler à chaque montage du composant, dupliquant le traitement d'une même notification.",
+      "concept_tested": "importance_retrait_listener_notification"
+    },
+    {
+      "id_temp": "notif-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Si ce composant EcranAccueil est monté puis démonté trois fois au cours de l'utilisation de l'application (par exemple en changeant plusieurs fois d'écran puis en y revenant), que risque-t-il de se produire à la réception d'une seule notification ultérieure, une fois EcranAccueil affiché pour la troisième fois ?",
+      "code_snippet": "function EcranAccueil() {\n  useEffect(() => {\n    Notifications.addNotificationReceivedListener(notification => {\n      console.log('Reçue :', notification.request.content.title);\n    });\n  }, []);\n\n  return <Texte />;\n}",
+      "choices": [
+        { "id": "a", "text": "Rien de particulier ; React Native retire toujours automatiquement les listeners précédemment enregistrés dès qu'un composant qui les a créés est démonté, quel que soit le nombre de montages successifs.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu bloquante se produit immédiatement au troisième montage du composant, un même listener ne pouvant techniquement être enregistré plus de deux fois au total.", "is_correct": false },
+        { "id": "c", "text": "Seul le tout premier listener enregistré reste actif ; les listeners enregistrés lors des montages suivants sont automatiquement ignorés par le service de notifications.", "is_correct": false },
+        { "id": "d", "text": "Le message 'Reçue : ...' risque de s'afficher plusieurs fois dans la console (potentiellement jusqu'à trois fois) pour une seule notification reçue, car chaque montage du composant enregistre un nouveau listener sans jamais retirer les précédents, ceux-ci s'accumulant au fil des montages successifs.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le message 'Reçue : ...' risque de s'afficher plusieurs fois dans la console pour une seule notification reçue, car chaque montage du composant enregistre un nouveau listener sans jamais retirer les précédents, ceux-ci s'accumulant au fil des montages successifs (potentiellement jusqu'à trois listeners actifs simultanément).",
+      "wrong_answer_explanations": {
+        "a": "React Native ne retire jamais automatiquement un listener enregistré via une bibliothèque externe comme celle des notifications ; c'est au développeur de le retirer explicitement, via une fonction de nettoyage.",
+        "b": "Aucune limite technique n'empêche d'enregistrer plusieurs fois le même type de listener ; le problème n'est pas une erreur bloquante, mais une accumulation silencieuse de listeners actifs.",
+        "c": "Tous les listeners enregistrés successivement restent actifs simultanément, tant qu'ils ne sont pas explicitement retirés ; aucun n'est automatiquement ignoré par le service de notifications."
+      },
+      "memory_tip": "Sans retrait explicite, chaque montage d'un composant accumule un nouveau listener, dupliquant le traitement d'une même notification reçue.",
+      "concept_tested": "accumulation_listener_sans_nettoyage"
+    },
+    {
+      "id_temp": "notif-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Après plusieurs allers-retours de l'utilisateur vers cet écran, une seule notification reçue déclenche plusieurs fois l'affichage du message dans la console. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function EcranAccueil() {\n2:   useEffect(() => {\n3:     Notifications.addNotificationReceivedListener(notification => {\n4:       console.log('Reçue :', notification.request.content.title);\n5:     });\n6:   }, []);\n7: \n8:   return <Texte />;\n9: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 2-6 : le useEffect ne retourne aucune fonction de nettoyage retirant le listener précédemment enregistré via addNotificationReceivedListener ; à chaque nouveau montage du composant, un nouveau listener s'ajoute aux précédents (jamais retirés), si bien qu'une seule notification reçue déclenche autant d'exécutions du message que de listeners actuellement accumulés. Il faudrait conserver la référence retournée par addNotificationReceivedListener et appeler sa méthode remove() dans une fonction de nettoyage retournée par le useEffect.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : addNotificationReceivedListener ne peut techniquement recevoir qu'une fonction de rappel ne contenant aucun appel à console.log en son sein.", "is_correct": false },
+        { "id": "c", "text": "Ligne 6 : le tableau de dépendances vide ([]) provoque techniquement l'exécution de la fonction de rappel plusieurs fois pour une seule notification reçue, indépendamment du nombre de montages du composant.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : la propriété 'content.title' d'une notification ne peut techniquement être lue qu'une seule fois au total par application, un second accès provoquant une erreur silencieuse.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le useEffect ne retourne aucune fonction de nettoyage retirant le listener précédemment enregistré via addNotificationReceivedListener. À chaque nouveau montage du composant, un nouveau listener s'ajoute aux précédents, jamais retirés, si bien qu'une seule notification reçue déclenche autant d'exécutions du message que de listeners actuellement accumulés. Il faudrait conserver la référence retournée par addNotificationReceivedListener et appeler sa méthode remove() dans une fonction de nettoyage retournée par le useEffect.",
+      "wrong_answer_explanations": {
+        "b": "addNotificationReceivedListener peut parfaitement recevoir une fonction de rappel contenant un appel à console.log, ou n'importe quel autre traitement ; ce n'est absolument pas une restriction technique.",
+        "c": "Un tableau de dépendances vide signifie que l'effet ne s'exécute qu'une seule fois par montage du composant ; le problème vient du nombre de montages successifs du composant lui-même, pas d'une exécution multiple au sein d'un même montage.",
+        "d": "La propriété 'content.title' d'une notification peut parfaitement être lue autant de fois que nécessaire, sans aucune limitation technique liée à un nombre d'accès total."
+      },
+      "memory_tip": "Sans remove() dans la fonction de nettoyage, chaque montage du composant ajoute un nouveau listener aux précédents, jamais retirés.",
+      "concept_tested": "erreur_absence_nettoyage_listener_notification"
+    },
+    {
+      "id_temp": "notif-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément lié aux notifications à sa description ou conséquence.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "addNotificationReceivedListener", "right": "Écouteur réagissant à la réception d'une notification pendant que l'application est au premier plan" },
+        { "left": "addNotificationResponseReceivedListener", "right": "Écouteur réagissant à l'interaction de l'utilisateur avec une notification, comme un appui dessus" },
+        { "left": "Jeton push non transmis au serveur", "right": "Cause empêchant un serveur distant d'envoyer une notification push ciblée à un appareil précis" },
+        { "left": "Listener non retiré (sans remove())", "right": "Cause fréquente d'accumulation de traitements dupliqués lors de montages/démontages répétés d'un composant" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent les deux principaux listeners de notification et deux causes fréquentes de dysfonctionnement : un jeton non transmis empêche l'envoi ciblé, et un listener non retiré cause une duplication de traitement.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "addNotificationReceivedListener pour la réception, addNotificationResponseReceivedListener pour l'interaction ; jeton non transmis et listener non retiré sont deux causes fréquentes de bugs.",
+      "concept_tested": "elements_notifications_synthese"
+    },
+    {
+      "id_temp": "notif-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la compréhension combinée de la distinction locale/push, du rôle du jeton push, et du nettoyage rigoureux des listeners de notification est-elle importante pour construire un système de notifications fiable dans une application mobile ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'utiliser plus d'un seul type de notification (locale ou push) au sein d'une même application mobile.", "is_correct": false },
+        { "id": "b", "text": "Parce que chacun de ces éléments correspond à une source potentielle de dysfonctionnement discret mais impactant : confondre notification locale et push peut mener à un mauvais choix d'implémentation, un jeton jamais transmis au serveur empêche tout envoi ciblé réel, et des listeners jamais retirés peuvent provoquer des traitements dupliqués difficiles à diagnostiquer, comme démontré dans ce module ; leur maîtrise combinée est donc nécessaire pour un système de notifications réellement fiable.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois ces trois éléments maîtrisés, il devient inutile de demander une permission explicite à l'utilisateur avant d'envoyer la moindre notification.", "is_correct": false },
+        { "id": "d", "text": "Parce que le jeton push remplace entièrement le besoin d'un serveur backend pour envoyer des notifications à un ensemble d'utilisateurs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chacun de ces éléments correspond à une source potentielle de dysfonctionnement discret mais impactant : confondre notification locale et push peut mener à un mauvais choix d'implémentation, un jeton jamais transmis au serveur empêche tout envoi ciblé réel, et des listeners jamais retirés peuvent provoquer des traitements dupliqués difficiles à diagnostiquer. Leur maîtrise combinée est donc nécessaire pour un système de notifications réellement fiable.",
+      "wrong_answer_explanations": {
+        "a": "Une application peut parfaitement combiner notifications locales et notifications push selon ses besoins ; ce n'est absolument pas limité à un seul type.",
+        "c": "La permission de notifications reste nécessaire indépendamment de la maîtrise de ces trois éléments ; ce n'est jamais rendu superflu, quel que soit le niveau de maîtrise technique atteint.",
+        "d": "Le jeton push identifie un appareil, mais ne remplace pas le rôle d'un serveur backend, qui reste nécessaire pour décider quand et à qui envoyer une notification push."
+      },
+      "memory_tip": "Distinction locale/push, jeton transmis au serveur, et listeners correctement retirés : trois piliers d'un système de notifications fiable.",
+      "concept_tested": "importance_maitrise_combinee_notifications"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Notification locale",
+      "short_definition": "Notification programmée directement par l'application, sans intervention d'un serveur distant.",
+      "concrete_example": "Notifications.scheduleNotificationAsync({ content: {...}, trigger: { seconds: 60 } })"
+    },
+    {
+      "term": "Notification push",
+      "short_definition": "Notification envoyée depuis un serveur distant, via un service de notifications, vers un appareil identifié par un jeton unique.",
+      "concrete_example": "Un serveur envoie une notification 'Nouveau message' à un utilisateur précis via son jeton push."
+    },
+    {
+      "term": "Jeton push (push token)",
+      "short_definition": "Identifiant unique associé à une installation de l'application sur un appareil donné, permettant de lui envoyer une notification push ciblée.",
+      "concrete_example": "Transmettre le jeton obtenu à un serveur backend, qui l'associe au compte utilisateur correspondant."
+    },
+    {
+      "term": "Listener de notification",
+      "short_definition": "Fonction enregistrée pour réagir à la réception ou à l'interaction avec une notification, à retirer via remove() en fin de vie du composant.",
+      "concrete_example": "Notifications.addNotificationResponseReceivedListener(reponse => { ... }); puis abonnement.remove();"
+    }
+  ]
+}

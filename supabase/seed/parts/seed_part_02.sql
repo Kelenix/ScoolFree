@@ -1,4 +1,4 @@
--- ScoolFree seed — partie 02/07 (généré). Executer les parties dans le bon ordre (01 -> 07) dans le SQL Editor.
+-- ScoolFree seed — partie 02/16 (généré). Executer les parties dans le bon ordre (01 -> 16) dans le SQL Editor.
 begin;
 insert into public.question_choices (id, question_id, choice_key, content_code, is_correct, correct_order, sort_order) values ('c5a3e43d-5f99-5bcd-96b8-97b0cc35b0d0', 'f7ebb06c-ee14-5557-be55-0eb32931a3a7', 'a', 'class MessageBienvenue extends HTMLElement {', false, 0, 0) on conflict (id) do update set content_code = excluded.content_code, correct_order = excluded.correct_order;
 insert into public.question_choices (id, question_id, choice_key, content_code, is_correct, correct_order, sort_order) values ('de956120-a743-5b46-9853-35779f7e7ca4', 'f7ebb06c-ee14-5557-be55-0eb32931a3a7', 'b', '  connectedCallback() {', false, 1, 1) on conflict (id) do update set content_code = excluded.content_code, correct_order = excluded.correct_order;

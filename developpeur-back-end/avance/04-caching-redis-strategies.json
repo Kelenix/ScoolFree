@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "avance",
+  "module": "Caching — Introduction à Redis et stratégies de cache",
+  "lesson": {
+    "title": "Éviter de recalculer ce qui a déjà été calculé",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un cache stocke temporairement le résultat d'une opération coûteuse (une requête de base de données, un calcul complexe), permettant de le réutiliser directement lors d'une demande identique suivante, sans refaire ce travail depuis le début."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Redis est une base de données en mémoire, extrêmement rapide, très souvent utilisée comme couche de cache devant une base de données relationnelle plus lente, stockant des paires clé-valeur accessibles quasi instantanément."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Une donnée en cache doit avoir une durée de vie (TTL, Time To Live) définie, après laquelle elle expire et doit être recalculée, évitant de servir indéfiniment une donnée potentiellement devenue obsolète."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Un cache fonctionne comme un pense-bête collé sur un bureau : plutôt que de rouvrir un dossier complet à chaque fois qu'on a besoin d'une information consultée récemment, on la note sur un post-it à portée de main, avec l'inconvénient que cette note doit être mise à jour ou jetée si l'information change."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "caching-redis-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Qu'est-ce qu'un cache, dans le contexte d'une application back-end ?",
+      "code_snippet": "const donnees = await cache.get(\"produits_populaires\");\nif (!donnees) {\n  const resultat = await baseDeDonnees.requeteCouteuse();\n  await cache.set(\"produits_populaires\", resultat, { ttl: 300 });\n}",
+      "choices": [
+        { "id": "a", "text": "Un mécanisme stockant temporairement le résultat d'une opération coûteuse, pour le réutiliser directement lors d'une demande identique suivante, sans refaire ce travail.", "is_correct": true },
+        { "id": "b", "text": "Une base de données remplaçant complètement le besoin d'une base de données relationnelle principale.", "is_correct": false },
+        { "id": "c", "text": "Un mécanisme de sécurité empêchant tout accès non autorisé à une API.", "is_correct": false },
+        { "id": "d", "text": "Un outil de compression réduisant automatiquement la taille de toutes les réponses HTTP envoyées.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un cache stocke temporairement le résultat d'une opération coûteuse (comme une requête complexe vers une base de données), pour le réutiliser directement lors d'une demande identique suivante, plutôt que de refaire ce travail depuis le début. Ici, le code vérifie d'abord si le résultat est déjà présent en cache ; s'il ne l'est pas, il exécute la requête coûteuse, puis stocke ce résultat en cache (avec une durée de vie de 300 secondes) pour accélérer les demandes suivantes du même contenu.",
+      "wrong_answer_explanations": {
+        "b": "Un cache complète une base de données principale, il ne la remplace jamais ; il stocke généralement une copie temporaire et rapide d'accès de certaines données, la source de vérité restant la base de données principale.",
+        "c": "Un cache concerne la performance et l'évitement de recalculs coûteux, pas le contrôle d'accès ou l'authentification, qui relèvent de mécanismes de sécurité totalement distincts.",
+        "d": "Un cache n'a aucun rapport avec la compression des réponses HTTP ; ce sont deux techniques d'optimisation différentes, poursuivant des objectifs distincts."
+      },
+      "memory_tip": "Un cache stocke temporairement un résultat coûteux, pour le réutiliser directement lors d'une demande identique suivante.",
+      "concept_tested": "definition_cache"
+    },
+    {
+      "id_temp": "caching-redis-002",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : Redis est une base de données en mémoire, extrêmement rapide, très souvent utilisée comme couche de cache devant une base de données relationnelle plus lente à interroger.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Redis stocke ses données principalement en mémoire vive (RAM), ce qui la rend beaucoup plus rapide à lire et à écrire qu'une base de données relationnelle classique stockant ses données sur disque. Cette rapidité en fait un choix très répandu pour implémenter une couche de cache : on y stocke temporairement des résultats fréquemment demandés, réduisant la charge sur la base de données principale, plus lente mais généralement plus durable et adaptée au stockage à long terme.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la caractéristique principale de Redis, précisément conçue pour offrir un accès extrêmement rapide en mémoire, ce qui en fait un choix privilégié pour le caching."
+      },
+      "memory_tip": "Redis stocke ses données en mémoire, offrant un accès très rapide, idéal pour une couche de cache devant une base de données plus lente.",
+      "concept_tested": "definition_redis"
+    },
+    {
+      "id_temp": "caching-redis-003",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète l'acronyme désignant la durée de vie d'une donnée en cache, après laquelle elle expire automatiquement.",
+      "code_snippet": "await cache.set(\"produits\", resultat, { ___: 300 });\n// expire après 300 secondes",
+      "choices": [
+        { "id": "a", "text": "url", "is_correct": false },
+        { "id": "b", "text": "ttl", "is_correct": true },
+        { "id": "c", "text": "api", "is_correct": false },
+        { "id": "d", "text": "orm", "is_correct": false }
+      ],
+      "correct_answer_explanation": "TTL (Time To Live) désigne la durée de vie d'une donnée en cache, exprimée souvent en secondes, après laquelle cette donnée expire automatiquement et doit être recalculée lors de la prochaine demande. Ici, ttl: 300 signifie que la donnée mise en cache reste valide pendant 300 secondes (5 minutes), après quoi une nouvelle requête devra être exécutée pour obtenir une valeur à nouveau fraîche.",
+      "wrong_answer_explanations": {
+        "a": "'url' désigne une adresse de ressource, sans rapport avec la durée de vie d'une donnée en cache.",
+        "c": "'api' désigne une interface de programmation, sans rapport avec la durée de vie d'une donnée en cache.",
+        "d": "'orm' désigne un outil de mapping objet-relationnel, sans rapport avec la durée de vie d'une donnée en cache."
+      },
+      "memory_tip": "TTL (Time To Live) définit la durée de vie d'une donnée en cache avant son expiration automatique.",
+      "concept_tested": "acronyme_ttl"
+    },
+    {
+      "id_temp": "caching-redis-004",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce code, que se passe-t-il lors du deuxième appel à cette fonction, immédiatement après le premier, avant l'expiration du TTL ?",
+      "code_snippet": "async function obtenirProduitsPopulaires() {\n  const enCache = await cache.get(\"produits_populaires\");\n  if (enCache) {\n    console.log(\"Depuis le cache\");\n    return enCache;\n  }\n  console.log(\"Calcul depuis la base de données\");\n  const resultat = await baseDeDonnees.requeteCouteuse();\n  await cache.set(\"produits_populaires\", resultat, { ttl: 300 });\n  return resultat;\n}\n\nawait obtenirProduitsPopulaires();\nawait obtenirProduitsPopulaires();",
+      "choices": [
+        { "id": "a", "text": "\"Calcul depuis la base de données\" s'affiche deux fois, le cache n'ayant aucun effet réel sur ce code.", "is_correct": false },
+        { "id": "b", "text": "Une erreur est levée au second appel, car une même clé de cache ne peut techniquement être lue qu'une seule fois.", "is_correct": false },
+        { "id": "c", "text": "\"Calcul depuis la base de données\" s'affiche au premier appel, puis \"Depuis le cache\" s'affiche au second appel, car la donnée mise en cache lors du premier appel est encore valide (le TTL de 300 secondes n'étant pas expiré).", "is_correct": true },
+        { "id": "d", "text": "\"Depuis le cache\" s'affiche aux deux appels, car le cache contient déjà une valeur par défaut avant même le premier appel.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Au premier appel, cache.get() ne trouve rien (la clé n'existe pas encore), donc le code exécute la requête coûteuse, affiche 'Calcul depuis la base de données', puis stocke le résultat en cache avec un TTL de 300 secondes. Immédiatement après, au second appel, cache.get() trouve cette fois la donnée fraîchement mise en cache (le TTL n'étant pas encore expiré), affiche 'Depuis le cache', et renvoie directement cette valeur sans refaire la requête coûteuse vers la base de données.",
+      "wrong_answer_explanations": {
+        "a": "Le cache a justement un effet réel ici : le second appel trouve la donnée déjà mise en cache lors du premier appel, évitant de refaire la requête coûteuse.",
+        "b": "Une clé de cache peut être lue autant de fois que nécessaire tant qu'elle reste valide (non expirée) ; ce n'est pas une lecture à usage unique.",
+        "d": "Avant le premier appel, aucune donnée n'existe encore pour cette clé de cache ; c'est justement pour cette raison que le premier appel doit exécuter la requête coûteuse, contrairement au second."
+      },
+      "memory_tip": "Le premier appel calcule et met en cache ; les appels suivants, tant que le TTL n'est pas expiré, réutilisent directement cette valeur en cache.",
+      "concept_tested": "comportement_deux_appels_successifs_cache"
+    },
+    {
+      "id_temp": "caching-redis-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque terme lié au caching à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Cache hit", "right": "La donnée demandée est trouvée dans le cache, sans besoin de la recalculer" },
+        { "left": "Cache miss", "right": "La donnée demandée n'est pas trouvée dans le cache, nécessitant un recalcul" },
+        { "left": "TTL", "right": "Durée de vie d'une donnée en cache, après laquelle elle expire automatiquement" },
+        { "left": "Invalidation de cache", "right": "Suppression explicite d'une donnée en cache devenue obsolète, avant même son expiration naturelle" }
+      ],
+      "correct_answer_explanation": "Ces quatre termes forment le vocabulaire de base du caching. Un cache hit signale un succès (la donnée était déjà disponible), un cache miss signale son absence (nécessitant un recalcul). Le TTL détermine la durée de vie naturelle d'une donnée en cache. Et l'invalidation permet de retirer explicitement une donnée devenue obsolète (par exemple après une modification de la donnée source), sans attendre l'expiration naturelle de son TTL.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Cache hit trouve, cache miss ne trouve pas, TTL détermine la durée de vie, l'invalidation retire une donnée obsolète avant expiration.",
+      "concept_tested": "vocabulaire_base_caching"
+    },
+    {
+      "id_temp": "caching-redis-006",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il important d'invalider (ou de mettre à jour) explicitement une donnée en cache lorsque sa source réelle change, plutôt que de se reposer uniquement sur l'expiration naturelle de son TTL ?",
+      "code_snippet": "async function modifierProduit(id, nouvellesDonnees) {\n  await baseDeDonnees.mettreAJour(id, nouvellesDonnees);\n  await cache.delete(\"produits_populaires\");\n}",
+      "choices": [
+        { "id": "a", "text": "Une donnée en cache ne peut techniquement jamais être supprimée avant l'expiration naturelle de son TTL.", "is_correct": false },
+        { "id": "b", "text": "L'invalidation explicite d'une donnée en cache modifie automatiquement la donnée correspondante dans la base de données principale.", "is_correct": false },
+        { "id": "c", "text": "Cette pratique n'a d'importance que pour des applications ne dépassant pas 10 utilisateurs simultanés.", "is_correct": false },
+        { "id": "d", "text": "Sans invalidation explicite, le cache continuerait à servir l'ancienne version de la donnée jusqu'à l'expiration naturelle de son TTL, ce qui pourrait présenter aux utilisateurs une information obsolète pendant cette période, parfois inacceptable selon le contexte.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Si un produit est modifié dans la base de données, mais que le cache conserve encore l'ancienne version jusqu'à l'expiration naturelle de son TTL (qui peut durer plusieurs minutes selon la configuration), les utilisateurs consultant cette donnée via le cache verraient une information périmée pendant toute cette période, ce qui peut être problématique selon le contexte (un prix incorrect affiché, par exemple). En invalidant explicitement (ou en mettant à jour) le cache dès que la donnée source change, comme dans cet exemple avec cache.delete() après la modification en base, on garantit que la prochaine lecture recalculera une valeur à jour, plutôt que de servir une donnée obsolète pendant toute la durée du TTL restant.",
+      "wrong_answer_explanations": {
+        "a": "Une donnée en cache peut généralement être explicitement supprimée à tout moment via une commande dédiée (comme cache.delete()), sans attendre l'expiration naturelle de son TTL ; c'est même une pratique courante et recommandée dans ce contexte.",
+        "b": "L'invalidation d'une donnée en cache agit uniquement sur la copie stockée dans le cache lui-même ; elle n'a aucun effet sur la base de données principale, qui doit être modifiée séparément (comme fait ici avec baseDeDonnees.mettreAJour() avant l'invalidation).",
+        "c": "Le risque de servir une donnée obsolète via un cache non invalidé concerne toute application utilisant du caching, quel que soit son nombre d'utilisateurs simultanés ; ce n'est pas une préoccupation limitée aux très petites applications."
+      },
+      "memory_tip": "Invalider explicitement le cache lors d'une modification évite de servir une donnée obsolète pendant toute la durée du TTL restant.",
+      "concept_tested": "importance_invalidation_explicite_cache"
+    },
+    {
+      "id_temp": "caching-redis-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette fonction censée mettre en cache un résultat coûteux laisse en réalité les utilisateurs recevoir des données obsolètes après une modification. Quelle ligne pose problème ?",
+      "code_snippet": "1: async function modifierProduit(id, nouvellesDonnees) {\n2:   await baseDeDonnees.mettreAJour(id, nouvellesDonnees);\n3:   console.log(\"Produit modifié avec succès\");\n4: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 4 : cette fonction modifie bien la base de données, mais n'invalide ni ne met à jour le cache correspondant, laissant les prochaines lectures via le cache renvoyer l'ancienne version de la donnée jusqu'à l'expiration naturelle de son TTL.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cette fonction met à jour correctement la base de données, mais omet complètement d'invalider (ou de mettre à jour) la donnée correspondante potentiellement présente en cache. Si une version de cette donnée était déjà mise en cache avant cette modification, les lectures suivantes via le cache continueraient à renvoyer l'ancienne version, jusqu'à l'expiration naturelle de son TTL, ce qui pourrait induire les utilisateurs en erreur avec une information périmée. Il faudrait ajouter un appel comme await cache.delete(\"produits_populaires\"); après la mise à jour en base.",
+      "wrong_answer_explanations": {
+        "b": "La mise à jour de la base de données elle-même est syntaxiquement correcte et fonctionnellement appropriée.",
+        "c": "Le message de confirmation affiché est syntaxiquement correct et sans rapport avec le problème d'invalidation du cache.",
+        "d": "La déclaration de la fonction est syntaxiquement correcte ; le problème est l'absence d'une étape d'invalidation du cache dans son corps."
+      },
+      "memory_tip": "Modifier une donnée source sans invalider le cache correspondant laisse les prochaines lectures via le cache renvoyer une version obsolète.",
+      "concept_tested": "erreur_absence_invalidation_cache_apres_modification"
+    },
+    {
+      "id_temp": "caching-redis-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets dans l'ordre les étapes typiques du pattern 'cache-aside' (ou 'lazy loading') couramment utilisé avec Redis.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vérifier si la donnée demandée est déjà présente dans le cache." },
+        { "id": "b", "text": "Si elle est présente (cache hit), la renvoyer directement sans consulter la base de données." },
+        { "id": "c", "text": "Si elle est absente (cache miss), exécuter la requête coûteuse vers la base de données." },
+        { "id": "d", "text": "Stocker ce résultat fraîchement obtenu dans le cache, avec un TTL approprié, avant de le renvoyer." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Le pattern cache-aside suit cette logique : on vérifie d'abord si la donnée est déjà en cache, on la renvoie directement si c'est le cas (cache hit), sinon (cache miss) on exécute la requête coûteuse vers la source réelle, puis on stocke ce résultat fraîchement obtenu dans le cache avant de le renvoyer, garantissant que la prochaine demande identique pourra bénéficier de cette valeur mise en cache, tant que son TTL reste valide.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Vérifier le cache, renvoyer directement si présent, sinon calculer puis stocker en cache avant de renvoyer : le pattern cache-aside classique.",
+      "concept_tested": "etapes_pattern_cache_aside"
+    },
+    {
+      "id_temp": "caching-redis-009",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : mettre en cache des données qui changent très fréquemment (comme un compteur de visiteurs en temps réel) apporte généralement moins de bénéfice que mettre en cache des données relativement stables (comme la liste des catégories d'un site).",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Le bénéfice du caching repose sur la réutilisation d'une valeur déjà calculée pour plusieurs demandes successives. Si une donnée change très fréquemment (à chaque seconde, par exemple), la valeur mise en cache devient rapidement obsolète, nécessitant soit un TTL très court (réduisant fortement le nombre de demandes pouvant réellement en bénéficier), soit une invalidation constante, limitant fortement l'intérêt du cache dans ce cas précis. À l'inverse, une donnée stable (changeant rarement) peut être mise en cache avec un TTL plus long, bénéficiant à un grand nombre de demandes successives avant de nécessiter un nouveau calcul.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait un principe important du caching : son bénéfice dépend directement de la fréquence de réutilisation possible d'une valeur, largement réduite pour des données changeant très fréquemment."
+      },
+      "memory_tip": "Le caching bénéficie surtout aux données relativement stables, réutilisables par de nombreuses demandes avant de devenir obsolètes.",
+      "concept_tested": "pertinence_cache_donnees_stables_vs_volatiles"
+    },
+    {
+      "id_temp": "caching-redis-010",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le terme désignant une demande dont la donnée est trouvée directement dans le cache, sans besoin de la recalculer.",
+      "code_snippet": "Un ___ (cache ___) signifie que la donnée demandée était déjà présente dans le cache.",
+      "choices": [
+        { "id": "a", "text": "miss", "is_correct": false },
+        { "id": "b", "text": "hit", "is_correct": true },
+        { "id": "c", "text": "delete", "is_correct": false },
+        { "id": "d", "text": "expire", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un cache hit désigne précisément une demande dont la donnée est trouvée directement dans le cache, sans besoin de recalculer ni de consulter la source originale, ce qui constitue le scénario recherché et bénéfique du caching, à l'opposé d'un cache miss où la donnée doit être calculée puis stockée pour les demandes suivantes.",
+      "wrong_answer_explanations": {
+        "a": "Un cache miss désigne l'inverse : une demande dont la donnée n'est pas trouvée dans le cache, nécessitant un recalcul.",
+        "c": "'delete' désigne une action de suppression explicite d'une donnée en cache, pas le résultat d'une demande trouvant une donnée déjà présente.",
+        "d": "'expire' désigne l'événement où une donnée en cache dépasse son TTL et devient invalide, pas le résultat d'une demande trouvant une donnée encore valide."
+      },
+      "memory_tip": "Un cache hit signifie que la donnée demandée était déjà présente et valide dans le cache.",
+      "concept_tested": "definition_cache_hit"
+    },
+    {
+      "id_temp": "caching-redis-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il risqué de mettre en cache des données extrêmement sensibles (comme un numéro de carte bancaire complet) dans un système de cache partagé comme Redis, sans précaution particulière ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Redis chiffre automatiquement et systématiquement toutes les données qu'il stocke, éliminant tout risque de ce type.", "is_correct": false },
+        { "id": "b", "text": "Redis est techniquement incapable de stocker des données numériques comme un numéro de carte bancaire.", "is_correct": false },
+        { "id": "c", "text": "Un système de cache, s'il n'est pas correctement sécurisé et isolé, pourrait exposer ces données sensibles à quiconque y aurait accès (un accès mal configuré, une faille du système de cache lui-même), un risque similaire à celui d'une base de données mal protégée.", "is_correct": true },
+        { "id": "d", "text": "Cette pratique n'a aucune conséquence réelle, un système de cache étant par nature totalement isolé et inaccessible de l'extérieur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un système de cache comme Redis reste un système de stockage de données, potentiellement accessible par plusieurs applications ou services au sein d'une infrastructure, et donc soumis aux mêmes risques de sécurité qu'une base de données classique (accès mal configuré, absence de chiffrement au repos, faille de sécurité) s'il n'est pas correctement sécurisé et isolé. Stocker des données extrêmement sensibles (comme un numéro de carte bancaire complet) sans précaution particulière (chiffrement, contrôle d'accès strict, minimisation des données réellement stockées) reproduit les mêmes risques qu'un stockage non sécurisé de ces données ailleurs dans le système.",
+      "wrong_answer_explanations": {
+        "a": "Redis ne chiffre pas automatiquement les données qu'il stocke par défaut ; toute protection de ce type doit être mise en place explicitement par le développeur ou l'administrateur système, elle n'est pas garantie nativement.",
+        "b": "Redis peut stocker n'importe quelle chaîne de caractères ou structure de données, y compris des valeurs numériques comme un numéro de carte bancaire ; ce n'est pas une limitation technique de ce système.",
+        "d": "Un système de cache n'est jamais totalement isolé par défaut ; il doit être explicitement configuré et sécurisé (contrôle d'accès réseau, authentification) pour limiter les risques d'accès non autorisé, exactement comme n'importe quel autre système de stockage."
+      },
+      "memory_tip": "Un système de cache reste soumis aux mêmes risques de sécurité qu'une base de données classique, s'il n'est pas correctement sécurisé et isolé.",
+      "concept_tested": "risque_donnees_sensibles_cache_partage"
+    },
+    {
+      "id_temp": "caching-redis-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce code utilisant un TTL de 10 secondes, que se passe-t-il si la fonction est appelée une première fois, puis une seconde fois après 15 secondes d'attente ?",
+      "code_snippet": "async function obtenirDonnees() {\n  const enCache = await cache.get(\"cle\");\n  if (enCache) {\n    return \"Depuis le cache : \" + enCache;\n  }\n  const resultat = await calculCouteux();\n  await cache.set(\"cle\", resultat, { ttl: 10 });\n  return \"Calculé : \" + resultat;\n}",
+      "choices": [
+        { "id": "a", "text": "Les deux appels renvoient \"Depuis le cache\", car une donnée mise en cache ne peut techniquement jamais expirer.", "is_correct": false },
+        { "id": "b", "text": "Les deux appels renvoient \"Calculé\", car un TTL de 10 secondes empêche systématiquement toute mise en cache réelle de fonctionner.", "is_correct": false },
+        { "id": "c", "text": "Une erreur est levée au second appel, car la clé de cache expirée provoque systématiquement une exception.", "is_correct": false },
+        { "id": "d", "text": "Le premier appel renvoie \"Calculé\" (la donnée n'existant pas encore en cache), et le second appel, effectué après 15 secondes (dépassant le TTL de 10 secondes), renvoie également \"Calculé\", car la donnée précédemment mise en cache a entre-temps expiré et dû être recalculée.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le premier appel ne trouve aucune donnée en cache (cache miss), exécute donc calculCouteux(), stocke le résultat avec un TTL de 10 secondes, et renvoie 'Calculé'. Après 15 secondes d'attente, ce TTL de 10 secondes est largement dépassé : la donnée a expiré et n'existe plus dans le cache. Le second appel constate donc à nouveau un cache miss, exécute de nouveau calculCouteux(), et renvoie également 'Calculé', illustrant le comportement attendu d'expiration après le délai configuré.",
+      "wrong_answer_explanations": {
+        "a": "Une donnée mise en cache avec un TTL expire bel et bien après ce délai configuré ; ce n'est absolument pas une donnée permanente et immuable.",
+        "b": "Un TTL de 10 secondes permet parfaitement au cache de fonctionner normalement durant cette fenêtre de 10 secondes ; le problème dans ce scénario est simplement que l'attente de 15 secondes dépasse cette fenêtre.",
+        "c": "Une clé de cache expirée est simplement traitée comme absente lors d'une lecture suivante (un cache miss classique), sans provoquer d'erreur ni d'exception particulière."
+      },
+      "memory_tip": "Une donnée en cache expirée après son TTL est traitée comme absente lors de la lecture suivante, déclenchant un nouveau calcul (cache miss).",
+      "concept_tested": "comportement_expiration_ttl_apres_delai"
+    },
+    {
+      "id_temp": "caching-redis-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce système de cache, utilisé pour des recommandations personnalisées par utilisateur, mélange par erreur les résultats entre différents utilisateurs. Quelle ligne pose problème ?",
+      "code_snippet": "1: async function obtenirRecommandations(utilisateurId) {\n2:   const enCache = await cache.get(\"recommandations\");\n3:   if (enCache) return enCache;\n4:   const resultat = await calculerRecommandations(utilisateurId);\n5:   await cache.set(\"recommandations\", resultat, { ttl: 300 });\n6:   return resultat;\n7: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 (et ligne 5, de façon liée) : la clé de cache utilisée (\"recommandations\") est identique pour tous les utilisateurs, alors qu'elle devrait inclure l'identifiant de l'utilisateur concerné (comme \"recommandations_\" + utilisateurId), sous peine de mélanger les résultats personnalisés de différents utilisateurs sous une seule et même clé partagée.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 6", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La clé de cache utilisée, \"recommandations\", est fixe et identique pour tous les utilisateurs, alors que le résultat de calculerRecommandations(utilisateurId) est censé être spécifique et personnalisé pour chaque utilisateur. Le premier utilisateur à appeler cette fonction stockera ses propres recommandations sous cette clé partagée, et tous les utilisateurs suivants (tant que le TTL n'est pas expiré) recevront à tort ces mêmes recommandations, au lieu des leurs. Il faudrait utiliser une clé unique par utilisateur, comme \"recommandations_\" + utilisateurId, pour isoler correctement les résultats de chacun.",
+      "wrong_answer_explanations": {
+        "b": "La déclaration de la fonction, recevant correctement utilisateurId en paramètre, est syntaxiquement correcte.",
+        "c": "L'appel à calculerRecommandations(utilisateurId) utilise correctement l'identifiant de l'utilisateur pour effectuer un calcul personnalisé ; le problème survient ensuite, lors du stockage de ce résultat sous une clé de cache non personnalisée.",
+        "d": "Le retour du résultat calculé est syntaxiquement correct ; le problème concerne la clé utilisée pour le mettre en cache, pas la valeur du résultat elle-même."
+      },
+      "memory_tip": "Une clé de cache partagée entre plusieurs contextes distincts (comme différents utilisateurs) mélange leurs résultats respectifs ; elle doit inclure un identifiant propre à chaque contexte.",
+      "concept_tested": "erreur_cle_cache_non_personnalisee"
+    },
+    {
+      "id_temp": "caching-redis-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque erreur de conception liée au caching à sa conséquence.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Absence d'invalidation après une modification de la donnée source", "right": "Les utilisateurs reçoivent une donnée obsolète jusqu'à l'expiration naturelle du TTL" },
+        { "left": "Clé de cache non personnalisée pour des données propres à chaque utilisateur", "right": "Mélange des résultats entre différents utilisateurs ou contextes" },
+        { "left": "Mise en cache de données changeant très fréquemment", "right": "Bénéfice réel du cache fortement réduit, voire négligeable" },
+        { "left": "Absence de sécurisation d'un cache contenant des données sensibles", "right": "Expose ces données aux mêmes risques qu'une base de données mal protégée" }
+      ],
+      "correct_answer_explanation": "Ces quatre erreurs de conception liées au caching illustrent des pièges fréquents lors de son implémentation. Elles partagent toutes la même leçon centrale : le caching, bien qu'efficace pour la performance, doit être conçu avec soin (invalidation appropriée, clés correctement personnalisées, adaptation au rythme réel de changement des données, sécurisation adéquate), sous peine d'introduire des bugs subtils ou des risques de sécurité, parfois plus difficiles à diagnostiquer qu'une simple lenteur.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le caching doit être conçu avec soin : invalidation appropriée, clés personnalisées, adaptation au rythme de changement, et sécurisation adéquate.",
+      "concept_tested": "synthese_erreurs_conception_caching"
+    },
+    {
+      "id_temp": "caching-redis-015",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le caching est-il souvent considéré comme l'une des optimisations les plus efficaces pour réduire la charge sur une base de données, sans nécessairement modifier la logique métier de l'application ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le caching remplace complètement le besoin d'une base de données pour toute application suffisamment optimisée.", "is_correct": false },
+        { "id": "b", "text": "En évitant de recalculer une même donnée demandée fréquemment, le caching réduit directement le nombre de requêtes réellement exécutées vers la base de données, sans nécessiter de modifier la logique métier existante, seulement d'ajouter une couche de stockage temporaire autour d'elle.", "is_correct": true },
+        { "id": "c", "text": "Le caching accélère automatiquement l'exécution de chaque requête individuelle vers la base de données elle-même.", "is_correct": false },
+        { "id": "d", "text": "Cette optimisation n'est pertinente que pour des applications gérant plus d'un million d'utilisateurs simultanés.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le caching agit comme une couche additionnelle autour de la logique métier existante, interceptant les demandes répétées avant qu'elles n'atteignent la base de données, sans nécessiter de réécrire ou de modifier profondément cette logique métier elle-même. En réduisant le nombre de requêtes réellement exécutées vers la base de données (celles dont le résultat est déjà disponible en cache), on diminue directement la charge globale sur cette base de données, ce qui peut apporter un gain de performance significatif pour un effort d'implémentation relativement contenu, comparé à une réécriture plus profonde de l'architecture existante.",
+      "wrong_answer_explanations": {
+        "a": "Le caching complète une base de données, il ne la remplace jamais ; la base de données reste la source de vérité durable, le cache n'étant qu'une copie temporaire et rapide d'accès de certaines données.",
+        "c": "Le caching n'accélère pas l'exécution individuelle d'une requête SQL elle-même (qui reste aussi rapide ou lente qu'auparavant) ; il évite simplement de devoir l'exécuter à nouveau lorsque le résultat est déjà disponible en cache.",
+        "d": "Le bénéfice du caching se manifeste dès qu'une donnée est demandée de façon répétée, quel que soit le nombre total d'utilisateurs de l'application ; ce n'est pas une optimisation réservée aux applications à très grande échelle uniquement."
+      },
+      "memory_tip": "Le caching réduit la charge sur la base de données en évitant des requêtes répétées, sans nécessiter de modifier la logique métier existante.",
+      "concept_tested": "avantage_caching_sans_modification_logique_metier"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Cache",
+      "short_definition": "Mécanisme stockant temporairement le résultat d'une opération coûteuse pour le réutiliser.",
+      "concrete_example": "await cache.set(\"produits\", resultat, { ttl: 300 }); stocke un résultat en cache."
+    },
+    {
+      "term": "Redis",
+      "short_definition": "Base de données en mémoire, extrêmement rapide, souvent utilisée comme couche de cache.",
+      "concrete_example": "Redis stocke des paires clé-valeur accessibles quasi instantanément."
+    },
+    {
+      "term": "TTL (Time To Live)",
+      "short_definition": "Durée de vie d'une donnée en cache, après laquelle elle expire automatiquement.",
+      "concrete_example": "{ ttl: 300 } fait expirer une donnée en cache après 300 secondes."
+    },
+    {
+      "term": "Cache hit / Cache miss",
+      "short_definition": "Succès (donnée trouvée) ou échec (donnée absente) d'une demande consultant le cache.",
+      "concrete_example": "Un cache hit renvoie directement la donnée ; un cache miss déclenche un recalcul."
+    },
+    {
+      "term": "Invalidation de cache",
+      "short_definition": "Suppression explicite d'une donnée en cache devenue obsolète, avant son expiration naturelle.",
+      "concrete_example": "await cache.delete(\"produits\"); invalide cette donnée après une modification en base."
+    }
+  ]
+}

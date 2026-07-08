@@ -1,0 +1,355 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "debutant",
+  "module": "Bases Linux et ligne de commande pour le DevOps",
+  "lesson": {
+    "title": "Naviguer et agir efficacement dans un terminal",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Les commandes de base comme 'ls' (lister), 'cd' (se déplacer), 'pwd' (afficher le chemin courant), 'cp'/'mv'/'rm' (copier/déplacer/supprimer) permettent de naviguer et d'agir sur le système de fichiers depuis un terminal, une compétence essentielle pour administrer des serveurs distants."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Chaque fichier possède des permissions pour son propriétaire, son groupe et les autres utilisateurs (lecture, écriture, exécution). La commande 'chmod' modifie ces permissions, par exemple 'chmod 755 script.sh' donne tous les droits au propriétaire, et seulement lecture/exécution aux autres."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Les opérateurs de redirection '>' (écrase le fichier) et '>>' (ajoute à la fin) permettent d'enregistrer la sortie d'une commande dans un fichier. Le pipe '|' transmet directement la sortie d'une commande en entrée d'une autre, permettant de chaîner des commandes comme 'cat fichier.log | grep erreur'."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Le symbole '&' à la fin d'une commande la lance en arrière-plan, rendant immédiatement la main au terminal pour la suite du script. Des commandes comme 'ps' et 'kill' permettent respectivement de lister les processus en cours et d'en arrêter un précis via son identifiant (PID)."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Le terminal est comme donner des instructions précises et écrites à un assistant très rapide mais totalement littéral : il exécute exactement ce qui est écrit, sans jamais deviner l'intention derrière une commande mal formulée, d'où l'importance de bien comprendre chaque commande avant de l'exécuter, en particulier celles qui suppriment des fichiers."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "linux-shell-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quelle commande permet d'afficher la liste des fichiers et dossiers contenus dans le répertoire courant ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "ls", "is_correct": true },
+        { "id": "b", "text": "cd", "is_correct": false },
+        { "id": "c", "text": "pwd", "is_correct": false },
+        { "id": "d", "text": "touch", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La commande 'ls' (list) affiche la liste des fichiers et dossiers contenus dans le répertoire courant (ou dans un répertoire précisé en argument), éventuellement enrichie de détails avec des options comme -l ou -a.",
+      "wrong_answer_explanations": {
+        "b": "'cd' (change directory) sert à se déplacer vers un autre répertoire, pas à afficher le contenu du répertoire courant.",
+        "c": "'pwd' (print working directory) affiche le chemin absolu du répertoire courant, pas la liste de son contenu.",
+        "d": "'touch' sert à créer un fichier vide ou à mettre à jour sa date de modification, pas à lister le contenu d'un répertoire."
+      },
+      "memory_tip": "ls = LiSter le contenu du répertoire courant.",
+      "concept_tested": "commande_ls"
+    },
+    {
+      "id_temp": "linux-shell-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : La commande 'pwd' affiche le chemin absolu du répertoire dans lequel on se trouve actuellement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : 'pwd' (print working directory) affiche précisément le chemin absolu complet du répertoire de travail courant, utile pour savoir exactement où l'on se trouve dans l'arborescence du système de fichiers.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est exactement le rôle de la commande pwd, très couramment utilisée pour se repérer dans un terminal."
+      },
+      "memory_tip": "pwd = Print Working Directory, affiche où l'on se trouve exactement.",
+      "concept_tested": "commande_pwd"
+    },
+    {
+      "id_temp": "linux-shell-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la commande qui donne au propriétaire les droits de lecture, écriture et exécution, et aux autres utilisateurs (groupe et reste du monde) uniquement les droits de lecture et exécution.",
+      "code_snippet": "chmod ___ script.sh",
+      "choices": [
+        { "id": "a", "text": "777", "is_correct": false },
+        { "id": "b", "text": "755", "is_correct": true },
+        { "id": "c", "text": "644", "is_correct": false },
+        { "id": "d", "text": "111", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En notation octale, chaque chiffre représente les droits (lecture=4, écriture=2, exécution=1, additionnés) respectivement pour le propriétaire, le groupe et les autres. '755' donne 7 (4+2+1 = lecture+écriture+exécution) au propriétaire, et 5 (4+1 = lecture+exécution, sans écriture) au groupe et aux autres.",
+      "wrong_answer_explanations": {
+        "a": "'777' donnerait les droits de lecture, écriture ET exécution à absolument tout le monde, y compris la possibilité de modifier le script pour n'importe quel utilisateur, ce qui est excessif ici.",
+        "c": "'644' donnerait lecture et écriture au propriétaire mais aucun droit d'exécution à personne, empêchant justement de lancer ce script en tant que programme exécutable.",
+        "d": "'111' ne donnerait que le droit d'exécution (sans lecture ni écriture) à tout le monde, y compris au propriétaire, ce qui est très inhabituel et ne correspond pas à la description demandée."
+      },
+      "memory_tip": "755 = propriétaire tout (rwx), groupe et autres seulement lecture+exécution (r-x).",
+      "concept_tested": "chmod_notation_octale"
+    },
+    {
+      "id_temp": "linux-shell-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher cette commande ?",
+      "code_snippet": "echo -e \"abricot\\nkiwi\\nfigue\\nraisin\\ncitron\" | grep \"a\"",
+      "choices": [
+        { "id": "a", "text": "abricot\\nkiwi\\nfigue\\nraisin\\ncitron (toutes les lignes, sans aucun filtrage)", "is_correct": false },
+        { "id": "b", "text": "kiwi\\nfigue\\ncitron (les lignes qui ne contiennent pas la lettre 'a')", "is_correct": false },
+        { "id": "c", "text": "abricot\\nraisin (uniquement les lignes contenant la lettre 'a')", "is_correct": true },
+        { "id": "d", "text": "Rien du tout, car grep ne peut techniquement pas être utilisé avec une entrée provenant d'un pipe.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "echo -e affiche chaque mot sur sa propre ligne, et le pipe '|' transmet cette sortie en entrée de grep. 'grep \"a\"' filtre alors uniquement les lignes contenant la lettre 'a' : 'abricot' et 'raisin' en contiennent une, contrairement à 'kiwi', 'figue' et 'citron' qui n'en contiennent aucune.",
+      "wrong_answer_explanations": {
+        "a": "grep filtre justement les lignes selon le motif recherché ; toutes les lignes ne sont donc pas affichées sans distinction.",
+        "b": "C'est l'inverse du résultat réel : ces trois mots sont précisément ceux qui NE contiennent PAS la lettre 'a', donc exclus du résultat de grep \"a\".",
+        "d": "grep est justement conçu pour filtrer une entrée standard provenant d'un pipe ; c'est l'un de ses usages les plus courants en ligne de commande."
+      },
+      "memory_tip": "grep \"motif\" filtre uniquement les lignes de l'entrée qui contiennent ce motif.",
+      "concept_tested": "grep_avec_pipe"
+    },
+    {
+      "id_temp": "linux-shell-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque commande shell à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "ls -l", "right": "Affiche la liste des fichiers avec des détails (permissions, taille, date...)" },
+        { "left": "cd ..", "right": "Remonte d'un niveau vers le répertoire parent" },
+        { "left": "grep motif fichier", "right": "Recherche les lignes d'un fichier correspondant à un motif donné" },
+        { "left": "chmod +x fichier", "right": "Ajoute le droit d'exécution à un fichier" }
+      ],
+      "correct_answer_explanation": "Ces commandes couvrent des besoins fréquents en ligne de commande : lister en détail le contenu d'un dossier, remonter dans l'arborescence, rechercher un motif précis dans un fichier, et modifier les permissions d'exécution d'un fichier.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "ls -l détaille, cd .. remonte, grep recherche, chmod +x rend exécutable.",
+      "concept_tested": "commandes_shell_courantes"
+    },
+    {
+      "id_temp": "linux-shell-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence entre l'opérateur '>' et l'opérateur '>>' lors de la redirection de la sortie d'une commande vers un fichier ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il n'existe aucune différence ; les deux opérateurs ont exactement le même effet dans tous les cas.", "is_correct": false },
+        { "id": "b", "text": "'>' ajoute le contenu à la fin du fichier existant, alors que '>>' écrase entièrement son contenu précédent.", "is_correct": false },
+        { "id": "c", "text": "'>' fonctionne uniquement avec des fichiers texte, alors que '>>' fonctionne uniquement avec des fichiers binaires.", "is_correct": false },
+        { "id": "d", "text": "'>' écrase entièrement le contenu existant du fichier de destination (ou le crée s'il n'existe pas), alors que '>>' ajoute la sortie à la fin du fichier existant, sans écraser son contenu précédent.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "'>' redirige la sortie d'une commande vers un fichier en écrasant entièrement son contenu précédent (ou en le créant s'il n'existe pas encore). '>>' redirige la sortie en l'ajoutant à la fin du fichier existant, préservant ainsi son contenu précédent, ce qui est particulièrement utile pour accumuler des logs au fil du temps.",
+      "wrong_answer_explanations": {
+        "b": "C'est exactement l'inverse : c'est '>' qui écrase le contenu existant, et '>>' qui l'ajoute à la fin sans l'écraser.",
+        "c": "Ni '>' ni '>>' ne sont limités à un type de fichier particulier ; les deux opérateurs fonctionnent de la même manière quel que soit le type de contenu redirigé."
+      },
+      "memory_tip": "> écrase (un seul chevron, table rase) ; >> ajoute à la suite (deux chevrons, on garde ce qui précède).",
+      "concept_tested": "redirection_ecrasement_vs_ajout"
+    },
+    {
+      "id_temp": "linux-shell-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce script de configuration initiale introduit un risque de sécurité important. Quelle ligne pose problème ?",
+      "code_snippet": "1: #!/bin/bash\n2: cp config.example.json config.json\n3: chmod 777 config.json\n4: echo \"Configuration prête\"",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : chmod 777 donne les droits de lecture, écriture ET exécution à absolument tous les utilisateurs du système sur ce fichier de configuration, permettant à n'importe quel utilisateur ou processus non autorisé de le lire ou de le modifier, ce qui est excessif et risqué si ce fichier contient des informations sensibles.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : cp ne peut techniquement pas être utilisé pour copier un fichier de configuration.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : le shebang #!/bin/bash ne peut techniquement pas être utilisé dans un script de configuration.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : echo ne peut techniquement pas afficher un message après une opération chmod.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "chmod 777 donne les droits de lecture, écriture et exécution à absolument tous les utilisateurs du système, y compris ceux n'ayant aucune raison légitime d'accéder à ce fichier. Pour un fichier de configuration susceptible de contenir des informations sensibles (identifiants, clés d'API...), c'est une pratique dangereuse : des permissions bien plus restrictives (comme 600, réservant l'accès au seul propriétaire) seraient largement préférables.",
+      "wrong_answer_explanations": {
+        "b": "cp est une commande parfaitement standard et adaptée pour copier un fichier, y compris un fichier de configuration, d'un nom vers un autre.",
+        "c": "Le shebang #!/bin/bash est une pratique standard indiquant l'interpréteur à utiliser pour exécuter le script ; il n'a aucune restriction liée au type de script.",
+        "d": "Rien n'empêche techniquement d'exécuter une commande echo après une commande chmod ; ce sont deux instructions indépendantes exécutées séquentiellement."
+      },
+      "memory_tip": "chmod 777 ouvre un fichier à absolument tout le monde : à éviter, surtout pour un fichier contenant des données sensibles.",
+      "concept_tested": "risque_chmod_777"
+    },
+    {
+      "id_temp": "linux-shell-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes pour rendre exécutable puis lancer un script fraîchement téléchargé nommé deploy.sh, situé dans le dossier courant.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Exécuter le script avec './deploy.sh'" },
+        { "id": "b", "text": "Vérifier les permissions actuelles du fichier avec 'ls -l deploy.sh'" },
+        { "id": "c", "text": "Vérifier à nouveau que le droit d'exécution a bien été ajouté avec 'ls -l deploy.sh'" },
+        { "id": "d", "text": "Ajouter le droit d'exécution avec 'chmod +x deploy.sh'" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On vérifie d'abord les permissions actuelles du fichier, puis on ajoute le droit d'exécution manquant avec chmod +x. Une seconde vérification confirme que ce droit a bien été ajouté, avant d'exécuter finalement le script avec './deploy.sh' (le './' précise qu'il s'agit du script situé dans le répertoire courant).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Vérifier les permissions → les corriger avec chmod +x → revérifier → exécuter avec ./.",
+      "concept_tested": "ordre_rendre_executable_et_lancer_script"
+    },
+    {
+      "id_temp": "linux-shell-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : La commande 'rm -rf' supprime un dossier et tout son contenu en le déplaçant préalablement dans une corbeille, permettant de le restaurer facilement en cas d'erreur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : 'rm -rf' supprime immédiatement et définitivement les fichiers et dossiers concernés (l'option -r rend l'opération récursive, -f force la suppression sans confirmation), sans passer par une corbeille ni aucun mécanisme de récupération intégré. Cette commande doit donc être utilisée avec une extrême prudence, en particulier avec des chemins ou des variables non vérifiés.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : 'rm -rf' ne déplace rien vers une corbeille, la suppression est immédiate et généralement irréversible sans sauvegarde préalable."
+      },
+      "memory_tip": "rm -rf est irréversible : pas de corbeille, pas de retour en arrière possible une fois exécuté.",
+      "concept_tested": "danger_rm_rf_irreversible"
+    },
+    {
+      "id_temp": "linux-shell-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la commande permettant de définir une variable d'environnement disponible pour les processus enfants lancés depuis ce terminal.",
+      "code_snippet": "___ API_KEY=abc123\n\necho $API_KEY",
+      "choices": [
+        { "id": "a", "text": "delete", "is_correct": false },
+        { "id": "b", "text": "export", "is_correct": true },
+        { "id": "c", "text": "import", "is_correct": false },
+        { "id": "d", "text": "return", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'export' transforme une variable shell classique en variable d'environnement, la rendant accessible non seulement dans le shell courant, mais aussi dans tous les processus enfants lancés depuis celui-ci (par exemple un script ou une application démarrée depuis ce terminal). Sans 'export', la variable resterait limitée au shell courant.",
+      "wrong_answer_explanations": {
+        "a": "'delete' n'est pas une commande ou un mot-clé bash valide pour définir une variable d'environnement.",
+        "c": "'import' n'est pas non plus un mot-clé bash reconnu pour cet usage ; ce terme est plutôt associé à d'autres langages de programmation.",
+        "d": "'return' sert à renvoyer une valeur de sortie depuis une fonction shell, pas à définir une variable d'environnement disponible pour des processus enfants."
+      },
+      "memory_tip": "export rend une variable visible par les processus enfants, pas seulement par le shell courant.",
+      "concept_tested": "export_variable_environnement"
+    },
+    {
+      "id_temp": "linux-shell-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Un processus Node.js identifié par le PID 4821 semble bloqué et ne répond plus. Quelle commande permet de lui envoyer un signal pour forcer son arrêt ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "ls -l 4821", "is_correct": false },
+        { "id": "b", "text": "grep 4821", "is_correct": false },
+        { "id": "c", "text": "kill -9 4821", "is_correct": true },
+        { "id": "d", "text": "chmod 4821", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'kill -9 4821' envoie le signal SIGKILL au processus portant l'identifiant (PID) 4821, forçant son arrêt immédiat par le système d'exploitation, même s'il ne répond plus normalement à une demande d'arrêt plus 'douce' (comme SIGTERM, envoyé par défaut sans l'option -9).",
+      "wrong_answer_explanations": {
+        "a": "'ls -l' affiche des détails sur des fichiers ou dossiers ; ce n'est pas une commande permettant d'agir sur un processus en cours d'exécution.",
+        "b": "'grep' recherche un motif dans du texte ; utilisé seul avec un PID, il ne permet ni de lister ni d'arrêter un processus.",
+        "d": "'chmod' modifie les permissions d'un fichier ; il n'a aucun rapport avec la gestion des processus en cours d'exécution."
+      },
+      "memory_tip": "kill -9 PID force l'arrêt immédiat d'un processus, même s'il ne répond plus à un arrêt normal.",
+      "concept_tested": "kill_arret_force_processus"
+    },
+    {
+      "id_temp": "linux-shell-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Dans quel ordre ces messages s'affichent-ils, sachant que 'sleep 10 &' lance cette commande en arrière-plan ?",
+      "code_snippet": "sleep 10 &\necho \"Commande lancée en arrière-plan\"\necho \"La suite du script continue immédiatement\"",
+      "choices": [
+        { "id": "a", "text": "Le script attend 10 secondes avant d'afficher le moindre message, car sleep bloque toujours l'exécution du script, avec ou sans le symbole &.", "is_correct": false },
+        { "id": "b", "text": "'La suite du script continue immédiatement' s'affiche en premier, avant 'Commande lancée en arrière-plan'.", "is_correct": false },
+        { "id": "c", "text": "Aucun message ne s'affiche tant que la commande sleep n'est pas terminée, quel que soit l'usage du symbole &.", "is_correct": false },
+        { "id": "d", "text": "'Commande lancée en arrière-plan' puis 'La suite du script continue immédiatement' s'affichent immédiatement l'un après l'autre, sans attendre les 10 secondes, car le symbole '&' lance 'sleep 10' en arrière-plan et rend immédiatement la main au script pour la suite de son exécution.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le symbole '&' à la fin d'une commande la lance en arrière-plan (en tant que processus séparé), sans bloquer l'exécution du script : la ligne suivante s'exécute immédiatement, sans attendre la fin des 10 secondes de sleep. Les deux messages echo s'affichent donc immédiatement, dans l'ordre où ils apparaissent dans le script, bien avant que 'sleep 10' ne se termine réellement en arrière-plan.",
+      "wrong_answer_explanations": {
+        "a": "C'est précisément le rôle du symbole '&' que d'éviter ce blocage : sans lui, sleep bloquerait effectivement le script, mais avec lui, l'exécution continue immédiatement.",
+        "b": "Les instructions d'un script bash s'exécutent séquentiellement dans l'ordre où elles apparaissent ; rien ne fait s'exécuter la troisième ligne avant la deuxième ici.",
+        "c": "Le symbole '&' a justement pour effet de ne pas bloquer l'affichage des messages suivants en attendant la fin de sleep."
+      },
+      "memory_tip": "Le symbole & à la fin d'une commande la lance en arrière-plan et rend immédiatement la main pour la suite du script.",
+      "concept_tested": "processus_arriere_plan_symbole_esperluette"
+    },
+    {
+      "id_temp": "linux-shell-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Si ce script est exécuté sans fournir d'argument (DOSSIER_TEMP reste vide), que va-t-il se passer, et pourquoi est-ce dangereux ?",
+      "code_snippet": "1: #!/bin/bash\n2: DOSSIER_TEMP=$1\n3: rm -rf $DOSSIER_TEMP/*\n4: echo \"Nettoyage terminé\"",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : si DOSSIER_TEMP est vide, la commande devient 'rm -rf /*', ce qui tente de supprimer récursivement le contenu de la racine du système de fichiers, un comportement catastrophique dû à l'absence de vérification que l'argument a bien été fourni.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : $1 ne peut techniquement pas être utilisé pour récupérer un argument passé au script.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : le shebang #!/bin/bash empêche techniquement toute utilisation de la commande rm dans ce script.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : echo ne peut techniquement pas s'exécuter après une commande rm -rf.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Si aucun argument n'est fourni, $1 est vide, donc DOSSIER_TEMP est vide. La ligne 'rm -rf $DOSSIER_TEMP/*' devient alors littéralement 'rm -rf /*', qui tente de supprimer récursivement et sans confirmation le contenu de la racine du système de fichiers, un comportement potentiellement catastrophique. Ce script devrait vérifier que DOSSIER_TEMP n'est pas vide (par exemple avec une condition explicite) avant d'exécuter une commande de suppression aussi destructrice.",
+      "wrong_answer_explanations": {
+        "b": "$1 est la syntaxe standard et parfaitement valide en bash pour récupérer le premier argument passé au script lors de son exécution.",
+        "c": "Le shebang #!/bin/bash indique simplement l'interpréteur à utiliser pour exécuter le script ; il n'impose aucune restriction sur les commandes utilisables, y compris rm.",
+        "d": "Rien n'empêche techniquement une commande echo de s'exécuter après une commande rm -rf ; ce sont deux instructions indépendantes exécutées l'une après l'autre."
+      },
+      "memory_tip": "Toujours vérifier qu'une variable utilisée dans une commande de suppression n'est jamais vide, sous peine de catastrophe (rm -rf /*).",
+      "concept_tested": "danger_variable_vide_rm_rf"
+    },
+    {
+      "id_temp": "linux-shell-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept shell à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Redirection >", "right": "Écrase le contenu du fichier de destination avec la sortie de la commande" },
+        { "left": "Redirection >>", "right": "Ajoute la sortie de la commande à la fin du fichier existant, sans l'écraser" },
+        { "left": "Pipe |", "right": "Transmet la sortie d'une commande directement en entrée d'une autre commande" },
+        { "left": "Variable d'environnement (export)", "right": "Rend une variable disponible pour les processus enfants lancés depuis le terminal" }
+      ],
+      "correct_answer_explanation": "Ces mécanismes permettent de chaîner et de contrôler le flux d'informations entre commandes et fichiers : rediriger la sortie vers un fichier (en l'écrasant ou en l'ajoutant), enchaîner des commandes via un pipe, ou propager des variables aux processus enfants via export.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "> écrase, >> ajoute, | enchaîne deux commandes, export propage une variable aux processus enfants.",
+      "concept_tested": "concepts_redirection_pipe_export"
+    },
+    {
+      "id_temp": "linux-shell-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une bonne maîtrise du terminal et des commandes shell de base est-elle particulièrement importante dans un contexte DevOps ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que la totalité des outils DevOps modernes (Docker, Kubernetes, Terraform...) fonctionnent exclusivement via une interface graphique, sans jamais recourir au terminal.", "is_correct": false },
+        { "id": "b", "text": "Parce que de nombreux outils DevOps (scripts de déploiement, pipelines CI/CD, conteneurs, serveurs distants) reposent sur des commandes shell exécutées automatiquement ou manuellement, rendant cette maîtrise indispensable pour comprendre, déboguer et automatiser ces processus.", "is_correct": true },
+        { "id": "c", "text": "Parce que le shell est la seule technologie informatique capable de se connecter à Internet parmi tous les outils existants.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un serveur en production ne peut techniquement jamais être configuré autrement qu'en tapant des commandes une par une, sans aucune automatisation possible.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "De nombreux outils et pratiques DevOps (scripts de déploiement, étapes d'un pipeline CI/CD, commandes exécutées à l'intérieur d'un conteneur, administration d'un serveur distant via SSH) reposent directement sur des commandes shell, exécutées automatiquement par des outils ou manuellement par une personne. Comprendre ces commandes est donc indispensable pour écrire, déboguer, ou simplement comprendre ce que fait réellement un script ou un pipeline.",
+      "wrong_answer_explanations": {
+        "a": "De nombreux outils DevOps proposent certes des interfaces graphiques complémentaires, mais reposent aussi très largement, voire exclusivement dans certains cas, sur des commandes shell exécutées en coulisses ou directement par l'utilisateur.",
+        "c": "Le shell n'est pas la seule technologie permettant une connexion réseau ; de nombreux langages et outils graphiques permettent également des connexions Internet.",
+        "d": "L'automatisation (scripts, pipelines CI/CD, Infrastructure as Code) vise justement à éviter de devoir taper manuellement chaque commande une par une sur un serveur en production."
+      },
+      "memory_tip": "Scripts de déploiement, pipelines CI/CD, conteneurs : tout repose souvent, en coulisses, sur des commandes shell.",
+      "concept_tested": "importance_shell_contexte_devops"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Permissions Unix (rwx)",
+      "short_definition": "Droits de lecture (r), écriture (w) et exécution (x) attribués au propriétaire, au groupe et aux autres utilisateurs d'un fichier.",
+      "concrete_example": "chmod 755 fichier.sh donne rwx au propriétaire, r-x au groupe et aux autres."
+    },
+    {
+      "term": "Redirection",
+      "short_definition": "Mécanisme envoyant la sortie d'une commande vers un fichier, via '>' (écrase) ou '>>' (ajoute à la fin).",
+      "concrete_example": "echo \"log\" >> fichier.log ajoute une ligne à la fin du fichier de log existant."
+    },
+    {
+      "term": "Pipe (|)",
+      "short_definition": "Opérateur transmettant directement la sortie d'une commande en entrée d'une autre commande.",
+      "concrete_example": "cat fichier.log | grep erreur affiche uniquement les lignes du fichier contenant le mot 'erreur'."
+    },
+    {
+      "term": "Variable d'environnement",
+      "short_definition": "Variable disponible pour un processus et ses processus enfants, définie via la commande export.",
+      "concrete_example": "export API_KEY=abc123 rend API_KEY accessible aux scripts lancés depuis ce terminal."
+    }
+  ]
+}

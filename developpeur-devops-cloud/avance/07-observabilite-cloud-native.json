@@ -1,0 +1,357 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "avance",
+  "module": "Observabilité cloud-native",
+  "lesson": {
+    "title": "Surveiller un système distribué et éphémère",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Prometheus collecte les métriques selon un modèle 'pull' : il interroge lui-même, à intervalles réguliers, un endpoint HTTP '/metrics' exposé par chaque application. Grafana construit des tableaux de bord visuels à partir de ces données, sans être lui-même responsable de leur collecte."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "OpenTelemetry est un standard ouvert et neutre définissant comment instrumenter une application pour produire logs, métriques et traces, évitant une dépendance forte à un unique fournisseur d'observabilité propriétaire (vendor lock-in)."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un label de métrique à trop forte cardinalité (comme un identifiant utilisateur unique) crée une série temporelle distincte par valeur, pouvant provoquer une explosion de cardinalité dégradant sévèrement les performances de Prometheus. La propagation du contexte de trace (en-têtes comme traceparent) doit être assurée à chaque appel sortant entre services pour relier leurs traces respectives."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Le paramètre 'for' d'une règle d'alerte Prometheus exige qu'une condition reste vraie pendant une durée minimale avant de déclencher réellement l'alerte, évitant les fausses alertes ponctuelles. Une alerte basée sur une moyenne globale peut masquer un problème localisé affectant une minorité de Pods, diluée statistiquement par la majorité des Pods sains."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Surveiller manuellement des Pods Kubernetes éphémères ressemble à vouloir compter à la main les passagers d'une gare où les trains arrivent et repartent en continu : un système automatisé de collecte et d'agrégation devient indispensable dès que l'échelle et le renouvellement constant dépassent ce qu'une observation manuelle peut suivre."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "observabilite-cn-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Comment Prometheus collecte-t-il généralement les métriques des applications qu'il surveille ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Selon un modèle 'pull' : Prometheus interroge lui-même, à intervalles réguliers, un endpoint HTTP exposé par chaque application (généralement /metrics), plutôt que d'attendre que les applications lui envoient elles-mêmes leurs métriques.", "is_correct": true },
+        { "id": "b", "text": "Selon un modèle où chaque application doit obligatoirement envoyer ses métriques par email à l'équipe d'exploitation.", "is_correct": false },
+        { "id": "c", "text": "En installant un agent propriétaire sur chaque machine, seul mécanisme possible pour transmettre la moindre métrique à Prometheus.", "is_correct": false },
+        { "id": "d", "text": "En lisant directement le code source de chaque application pour en déduire ses métriques, sans jamais interroger l'application en cours d'exécution.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Prometheus suit un modèle 'pull' : il interroge lui-même, à intervalles réguliers (scraping), un endpoint HTTP exposé par chaque application (généralement '/metrics'), plutôt que d'attendre passivement que les applications lui envoient (push) leurs métriques de leur propre initiative.",
+      "wrong_answer_explanations": {
+        "b": "Prometheus n'utilise jamais l'email comme mécanisme de collecte de métriques ; il s'appuie sur des requêtes HTTP régulières vers un endpoint dédié.",
+        "c": "Prometheus n'impose aucun agent propriétaire obligatoire ; il suffit qu'une application (ou un exporteur dédié) expose un endpoint '/metrics' au format attendu, sans installation d'agent spécifique dans de nombreux cas.",
+        "d": "Prometheus ne lit jamais le code source d'une application ; il interroge l'application réellement en cours d'exécution via son endpoint de métriques, reflétant son état réel à l'instant de l'interrogation."
+      },
+      "memory_tip": "Prometheus interroge lui-même (pull) un endpoint /metrics à intervalles réguliers, plutôt que d'attendre un envoi (push) des applications.",
+      "concept_tested": "modele_pull_prometheus"
+    },
+    {
+      "id_temp": "observabilite-cn-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Grafana est couramment utilisé comme outil de visualisation, construisant des tableaux de bord à partir de données provenant de sources comme Prometheus, sans être lui-même responsable de la collecte de ces métriques.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : Grafana se concentre sur la visualisation, interrogeant des sources de données existantes (comme Prometheus) pour construire des tableaux de bord, sans jamais collecter lui-même les métriques auprès des applications surveillées, ce rôle restant celui de Prometheus.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : Grafana et Prometheus jouent des rôles distincts et complémentaires, l'un visualisant, l'autre collectant et stockant les métriques."
+      },
+      "memory_tip": "Grafana visualise des données déjà collectées par une source comme Prometheus ; il ne collecte rien lui-même.",
+      "concept_tested": "role_grafana_visualisation"
+    },
+    {
+      "id_temp": "observabilite-cn-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette description de l'endpoint standard exposé par une application surveillée par Prometheus.",
+      "code_snippet": "Pour être surveillée par Prometheus, une application expose généralement un endpoint HTTP nommé '___', renvoyant ses métriques actuelles dans un format texte structuré que Prometheus vient interroger à intervalles réguliers.",
+      "choices": [
+        { "id": "a", "text": "/health", "is_correct": false },
+        { "id": "b", "text": "/metrics", "is_correct": true },
+        { "id": "c", "text": "/status", "is_correct": false },
+        { "id": "d", "text": "/admin", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'/metrics' est la convention standard largement adoptée pour l'endpoint exposant les métriques d'une application au format attendu par Prometheus, interrogé régulièrement par ce dernier.",
+      "wrong_answer_explanations": {
+        "a": "'/health' est généralement dédié à une vérification simple du bon fonctionnement de l'application (health check), pas à l'exposition détaillée de métriques au format Prometheus.",
+        "c": "'/status' n'est pas la convention standard utilisée par Prometheus ; cet endpoint pourrait exister pour d'autres usages, mais ce n'est pas celui interrogé par défaut pour les métriques.",
+        "d": "'/admin' désignerait typiquement une interface d'administration, pas un endpoint standard d'exposition de métriques pour Prometheus."
+      },
+      "memory_tip": "/metrics est la convention standard de l'endpoint interrogé régulièrement par Prometheus.",
+      "concept_tested": "convention_endpoint_metrics"
+    },
+    {
+      "id_temp": "observabilite-cn-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Quel problème ce choix de label 'utilisateur_id' risque-t-il de provoquer pour Prometheus ?",
+      "code_snippet": "// Une métrique Prometheus est définie ainsi :\n// http_requetes_total{utilisateur_id=\"...\", methode=\"...\", route=\"...\"}\n//\n// Le label 'utilisateur_id' prend une valeur différente pour chacun des\n// 2 millions d'utilisateurs distincts de l'application.",
+      "choices": [
+        { "id": "a", "text": "Aucun problème particulier, Prometheus étant conçu pour gérer un nombre de combinaisons de labels illimité, quelle que soit leur cardinalité.", "is_correct": false },
+        { "id": "b", "text": "Prometheus refusera simplement d'enregistrer cette métrique, un label ne pouvant techniquement jamais contenir un identifiant utilisateur.", "is_correct": false },
+        { "id": "c", "text": "Une explosion de cardinalité : chaque combinaison unique de valeurs de labels (ici, potentiellement jusqu'à 2 millions de séries temporelles distinctes rien que pour ce label) crée une série temporelle séparée à stocker et interroger, ce qui peut consommer une quantité de mémoire et de ressources considérable, dégradant significativement les performances de Prometheus, voire le faisant tomber en panne.", "is_correct": true },
+        { "id": "d", "text": "Le label 'utilisateur_id' est automatiquement ignoré par Prometheus dès qu'il détecte plus de 1000 valeurs distinctes possibles.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque combinaison unique de valeurs de labels crée une série temporelle distincte dans Prometheus. Avec un label comme 'utilisateur_id' prenant jusqu'à 2 millions de valeurs différentes, le nombre de séries temporelles à stocker et interroger explose, consommant une quantité de mémoire et de ressources considérable, un phénomène appelé 'explosion de cardinalité', pouvant sérieusement dégrader les performances de Prometheus, voire le faire tomber en panne par épuisement de ressources.",
+      "wrong_answer_explanations": {
+        "a": "Prometheus est justement connu pour être sensible à une cardinalité excessive des labels ; ce n'est absolument pas illimité ni sans conséquence pratique.",
+        "b": "Prometheus n'impose aucune restriction technique sur le contenu textuel d'un label ; il accepte parfaitement un identifiant utilisateur comme valeur, ce qui est justement la source du problème de cardinalité.",
+        "d": "Prometheus n'ignore aucun label automatiquement au-delà d'un seuil de valeurs distinctes ; il continue d'enregistrer toutes les séries temporelles générées, ce qui aggrave justement le problème de cardinalité au lieu de le limiter."
+      },
+      "memory_tip": "Un label à très forte cardinalité (comme un ID utilisateur) multiplie les séries temporelles stockées, pouvant provoquer une explosion de cardinalité.",
+      "concept_tested": "risque_explosion_cardinalite"
+    },
+    {
+      "id_temp": "observabilite-cn-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque outil ou concept de l'observabilité cloud-native à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Prometheus", "right": "Collecte et stocke des métriques selon un modèle pull, interrogeant régulièrement un endpoint exposé par chaque application" },
+        { "left": "Grafana", "right": "Construit des tableaux de bord visuels à partir de données provenant de sources comme Prometheus" },
+        { "left": "OpenTelemetry", "right": "Standard ouvert et neutre définissant comment instrumenter une application pour produire logs, métriques et traces" },
+        { "left": "PromQL", "right": "Langage de requête permettant d'interroger et d'agréger les métriques stockées par Prometheus" }
+      ],
+      "correct_answer_explanation": "Ces éléments forment un écosystème d'observabilité cloud-native courant : Prometheus collecte, PromQL interroge ces données, Grafana les visualise, et OpenTelemetry standardise la façon dont les applications produisent ces signaux.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Prometheus collecte, PromQL interroge, Grafana visualise, OpenTelemetry standardise l'instrumentation.",
+      "concept_tested": "concepts_ecosysteme_observabilite_cloud_native"
+    },
+    {
+      "id_temp": "observabilite-cn-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une équipe choisirait-elle d'instrumenter son application avec OpenTelemetry, un standard ouvert, plutôt qu'avec une bibliothèque propriétaire liée à un unique fournisseur d'observabilité ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une bibliothèque propriétaire ne peut techniquement jamais produire de métriques ou de traces, contrairement à OpenTelemetry.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'OpenTelemetry élimine complètement le besoin de choisir un outil de visualisation comme Grafana.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une instrumentation OpenTelemetry s'exécute techniquement toujours plus rapidement qu'une bibliothèque propriétaire équivalente.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un standard ouvert et neutre comme OpenTelemetry permet de changer d'outil ou de fournisseur d'observabilité par la suite sans devoir réinstrumenter entièrement le code de l'application, évitant une dépendance forte (vendor lock-in) à un unique fournisseur propriétaire dont l'instrumentation ne serait pas aisément réutilisable ailleurs.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "OpenTelemetry, en tant que standard ouvert et neutre, permet de changer d'outil ou de fournisseur d'observabilité (Prometheus, un autre backend de traces, un autre fournisseur commercial...) sans devoir réinstrumenter entièrement le code de l'application. Cela évite une dépendance forte (vendor lock-in) à un unique fournisseur propriétaire, dont l'instrumentation spécifique serait bien plus difficile à réutiliser ailleurs si l'équipe décidait de changer d'outil par la suite.",
+      "wrong_answer_explanations": {
+        "a": "Une bibliothèque propriétaire peut parfaitement produire des métriques et des traces ; ce n'est pas une impossibilité technique, seulement une solution moins portable qu'un standard ouvert.",
+        "b": "OpenTelemetry standardise la production de signaux d'observabilité (logs, métriques, traces), mais ne remplace en rien le besoin d'un outil de visualisation distinct comme Grafana pour les exploiter visuellement.",
+        "c": "La performance d'exécution d'une instrumentation dépend de nombreux facteurs d'implémentation, pas du simple fait qu'elle soit basée sur un standard ouvert ou une bibliothèque propriétaire ; ce n'est pas l'argument central en faveur d'OpenTelemetry."
+      },
+      "memory_tip": "OpenTelemetry évite le vendor lock-in : changer d'outil d'observabilité ne nécessite pas de réinstrumenter tout le code de l'application.",
+      "concept_tested": "interet_opentelemetry_standard_ouvert"
+    },
+    {
+      "id_temp": "observabilite-cn-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Malgré une instrumentation OpenTelemetry correctement configurée sur les deux services, les traces du service commande et celles du service paiement n'apparaissent jamais reliées entre elles dans l'outil de visualisation. Quelle est la cause probable ?",
+      "code_snippet": "1: app.post('/commande', async (req, res) => {\n2:   const spanCourant = trace.getActiveSpan();\n3:   const resultatPaiement = await axios.post('http://service-paiement/payer', req.body);\n4:   res.json(resultatPaiement.data);\n5: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : l'appel HTTP sortant vers 'service-paiement' n'utilise pas d'instrumentation ou de propagation automatique du contexte de trace (comme un client HTTP correctement instrumenté transmettant les en-têtes de trace, tels que 'traceparent') ; sans cette propagation, chaque service génère sa propre trace indépendante, sans lien entre elles, même si chacun est individuellement bien instrumenté.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : 'trace.getActiveSpan()' ne peut techniquement jamais être utilisé à l'intérieur d'une route Express asynchrone.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : res.json() ne peut techniquement pas être utilisé pour renvoyer les données reçues d'un appel à un autre service tracé.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : une route nommée '/commande' ne peut techniquement pas être instrumentée par OpenTelemetry.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque service peut être individuellement bien instrumenté (produisant ses propres spans et traces), mais sans propagation explicite du contexte de trace lors de l'appel HTTP sortant (via des en-têtes comme 'traceparent', normalement injectés automatiquement par une instrumentation correcte du client HTTP utilisé), le service receveur ('service-paiement') ne reçoit aucune information reliant sa propre trace à celle du service appelant ('commande'). Chacun génère alors sa propre trace indépendante, sans lien visible entre elles dans l'outil de visualisation, même si l'instrumentation de base est bien présente sur les deux services.",
+      "wrong_answer_explanations": {
+        "b": "'trace.getActiveSpan()' peut parfaitement être utilisé à l'intérieur d'une route asynchrone Express ; ce n'est pas une restriction technique de ce type.",
+        "c": "res.json() peut parfaitement retransmettre les données reçues d'un appel à un autre service, tracé ou non ; cela n'a aucun rapport avec la propagation du contexte de trace lui-même.",
+        "d": "N'importe quelle route Express, y compris '/commande', peut parfaitement être instrumentée par OpenTelemetry ; il n'existe aucune restriction de ce type sur le nom d'une route."
+      },
+      "memory_tip": "Sans propagation du contexte de trace (en-têtes comme traceparent) lors d'un appel sortant entre services, chaque service génère sa propre trace isolée, sans lien entre elles.",
+      "concept_tested": "absence_propagation_contexte_trace"
+    },
+    {
+      "id_temp": "observabilite-cn-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes de mise en place d'un écosystème d'observabilité cloud-native basique.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Définir des règles d'alerte basées sur des requêtes PromQL" },
+        { "id": "b", "text": "Instrumenter l'application avec OpenTelemetry pour produire logs, métriques et traces" },
+        { "id": "c", "text": "Configurer Prometheus pour scruter (scrape) régulièrement cet endpoint" },
+        { "id": "d", "text": "Exposer un endpoint '/metrics' interrogeable par Prometheus" },
+        { "id": "e", "text": "Construire des tableaux de bord Grafana visualisant ces métriques collectées" }
+      ],
+      "correct_order": ["b", "d", "c", "e", "a"],
+      "correct_answer_explanation": "On instrumente d'abord l'application, puis on expose un endpoint de métriques que Prometheus est configuré pour scruter régulièrement. Des tableaux de bord Grafana visualisent ensuite ces métriques collectées, avant de définir des règles d'alerte basées sur des requêtes PromQL.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Instrumenter → exposer /metrics → configurer le scraping Prometheus → visualiser dans Grafana → définir des alertes PromQL.",
+      "concept_tested": "ordre_mise_en_place_observabilite_cloud_native"
+    },
+    {
+      "id_temp": "observabilite-cn-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Prometheus stocke ses métriques indéfiniment, sans jamais appliquer de politique de rétention ni de suppression des données anciennes.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : Prometheus applique une politique de rétention configurable (souvent de quelques semaines par défaut), au-delà de laquelle les données les plus anciennes sont supprimées, évitant une croissance illimitée de l'espace de stockage utilisé.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : sans politique de rétention, l'espace de stockage nécessaire croîtrait indéfiniment ; Prometheus applique donc une durée de rétention configurable, au-delà de laquelle les données anciennes sont supprimées."
+      },
+      "memory_tip": "Prometheus applique une politique de rétention configurable, supprimant les données au-delà d'une durée définie.",
+      "concept_tested": "retention_donnees_prometheus"
+    },
+    {
+      "id_temp": "observabilite-cn-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la fonction PromQL décrite ici.",
+      "code_snippet": "La fonction PromQL '___()' calcule le taux moyen d'augmentation par seconde d'un compteur (counter) sur une période donnée, particulièrement utile pour transformer un total cumulatif (comme un nombre total de requêtes) en un débit exploitable (comme le nombre de requêtes par seconde).",
+      "choices": [
+        { "id": "a", "text": "sum", "is_correct": false },
+        { "id": "b", "text": "rate", "is_correct": true },
+        { "id": "c", "text": "count", "is_correct": false },
+        { "id": "d", "text": "avg", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'rate()' calcule le taux moyen d'augmentation par seconde d'un compteur sur une période donnée, transformant un total cumulatif brut (comme http_requetes_total) en un débit directement exploitable, comme le nombre de requêtes par seconde.",
+      "wrong_answer_explanations": {
+        "a": "'sum()' additionne des valeurs entre plusieurs séries temporelles ; ce n'est pas la fonction calculant un taux d'augmentation dans le temps d'un compteur donné.",
+        "c": "'count()' compte le nombre de séries temporelles présentes, pas un taux d'augmentation d'un compteur au fil du temps.",
+        "d": "'avg()' calcule une moyenne entre plusieurs séries ou valeurs ; ce n'est pas la fonction spécifiquement dédiée au calcul d'un taux d'augmentation par seconde d'un compteur."
+      },
+      "memory_tip": "rate() transforme un compteur cumulatif brut en un débit exploitable, comme un nombre de requêtes par seconde.",
+      "concept_tested": "fonction_promql_rate"
+    },
+    {
+      "id_temp": "observabilite-cn-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Dans un système à très fort trafic, on distingue parfois l'échantillonnage en tête (head-based sampling), qui décide de tracer une requête dès son entrée dans le système, de l'échantillonnage en fin de chaîne (tail-based sampling), qui attend la fin du traitement complet avant de décider si la trace doit être conservée. Quel est l'avantage principal du tail-based sampling ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il consomme systématiquement moins de ressources que le head-based sampling, quelle que soit la configuration utilisée.", "is_correct": false },
+        { "id": "b", "text": "Il élimine complètement le besoin de propager un contexte de trace entre les différents services impliqués.", "is_correct": false },
+        { "id": "c", "text": "Il permet de décider de conserver une trace en connaissant déjà son résultat final (par exemple si une erreur est survenue ou si la latence totale a dépassé un seuil), augmentant les chances de conserver précisément les traces les plus intéressantes à analyser (erreurs, requêtes lentes), plutôt que de décider aveuglément et aléatoirement dès l'entrée, sans connaître encore ce résultat.", "is_correct": true },
+        { "id": "d", "text": "Il garantit qu'absolument toutes les requêtes du système seront systématiquement tracées, sans aucune perte, contrairement au head-based sampling.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le tail-based sampling attend la fin du traitement complet d'une requête avant de décider si sa trace doit être conservée, connaissant donc déjà son résultat final (erreur survenue, latence totale mesurée...). Cela augmente les chances de conserver précisément les traces les plus intéressantes à analyser (erreurs, requêtes lentes), contrairement au head-based sampling, qui décide aveuglément et aléatoirement dès l'entrée de la requête, sans connaître encore ce résultat.",
+      "wrong_answer_explanations": {
+        "a": "Le tail-based sampling nécessite généralement de conserver temporairement en mémoire l'ensemble des spans d'une trace en cours, le temps de connaître son résultat final, ce qui peut consommer davantage de ressources que le head-based sampling, pas moins.",
+        "b": "La propagation du contexte de trace entre services reste nécessaire quelle que soit la stratégie d'échantillonnage choisie ; ce n'est pas un besoin éliminé par le tail-based sampling.",
+        "d": "Aucune des deux stratégies ne garantit de tracer systématiquement 100% des requêtes sans aucune perte ; l'échantillonnage, par définition, implique de ne conserver qu'une fraction des traces, quelle que soit la méthode utilisée."
+      },
+      "memory_tip": "Le tail-based sampling décide après coup, connaissant déjà le résultat, augmentant les chances de conserver les traces d'erreurs ou de requêtes lentes.",
+      "concept_tested": "avantage_tail_based_sampling"
+    },
+    {
+      "id_temp": "observabilite-cn-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Cette alerte va-t-elle réellement se déclencher, sachant que le seuil n'a été dépassé que pendant 30 secondes, bien en dessous des 5 minutes indiquées par 'for' ?",
+      "code_snippet": "# Règle d'alerte Prometheus :\n# expr: taux_erreur_http > 0.05\n# for: 5m\n#\n# Le taux d'erreur dépasse effectivement 0.05 (5%) pendant seulement 30 secondes,\n# avant de redescendre en dessous de ce seuil.",
+      "choices": [
+        { "id": "a", "text": "Oui, toute règle d'alerte Prometheus se déclenchant instantanément dès qu'un seuil est dépassé, quelle que soit la valeur du paramètre 'for'.", "is_correct": false },
+        { "id": "b", "text": "Oui, mais uniquement après un délai fixe et universel de 5 minutes après le retour sous le seuil, indépendamment de la configuration réelle de l'alerte.", "is_correct": false },
+        { "id": "c", "text": "Cela dépend uniquement du nombre total de requêtes reçues pendant ces 30 secondes, sans aucun rapport avec le paramètre 'for' de la règle.", "is_correct": false },
+        { "id": "d", "text": "Non, l'alerte ne se déclenchera pas : le paramètre 'for: 5m' exige que la condition ('taux_erreur_http > 0.05') reste vraie de façon continue pendant au moins 5 minutes avant que l'alerte ne soit effectivement déclenchée ; un dépassement de seulement 30 secondes, revenant ensuite sous le seuil, ne remplit pas cette condition de durée minimale.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le paramètre 'for: 5m' exige que la condition de l'expression ('taux_erreur_http > 0.05') reste vraie de façon continue pendant au moins 5 minutes avant que l'alerte ne soit réellement déclenchée. Un dépassement de seulement 30 secondes, suivi d'un retour sous le seuil, ne remplit jamais cette condition de durée minimale : l'alerte ne se déclenche donc pas, ce mécanisme étant justement conçu pour éviter les fausses alertes ponctuelles et transitoires.",
+      "wrong_answer_explanations": {
+        "a": "C'est justement le rôle du paramètre 'for' que d'éviter un déclenchement instantané dès le premier dépassement ; sans ce délai de confirmation, de nombreuses alertes transitoires et peu significatives se déclencheraient inutilement.",
+        "b": "Le paramètre 'for' définit une durée minimale pendant laquelle la condition doit rester vraie avant déclenchement, pas un délai fixe après le retour sous le seuil ; ici, la condition n'a jamais été vraie assez longtemps pour déclencher quoi que ce soit.",
+        "c": "Le nombre total de requêtes reçues n'a pas de rapport direct avec le mécanisme du paramètre 'for', qui concerne la durée pendant laquelle la condition de l'expression reste vraie, pas le volume de requêtes en tant que tel."
+      },
+      "memory_tip": "Le paramètre 'for' exige que la condition reste vraie en continu pendant la durée indiquée avant tout déclenchement réel de l'alerte.",
+      "concept_tested": "fonctionnement_parametre_for_alerte"
+    },
+    {
+      "id_temp": "observabilite-cn-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi cette alerte basée sur la latence moyenne risque-t-elle de ne jamais se déclencher, malgré la présence de 2 Pods clairement défaillants parmi les 20 ?",
+      "code_snippet": "1: # Alerte configurée sur la latence MOYENNE de l'ensemble des 20 Pods\n2: # d'un Deployment, avec un seuil de déclenchement à 500ms.\n3: # 18 Pods répondent normalement en 50ms ; 2 Pods, visiblement défaillants,\n4: # répondent en 4000ms chacun.",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 4 : la moyenne globale des 20 Pods (environ (18×50 + 2×4000) / 20 ≈ 445ms) reste juste en dessous du seuil de 500ms, car les 18 Pods rapides diluent statistiquement la lenteur des 2 Pods réellement défaillants ; une alerte basée sur une moyenne globale peut ainsi masquer un problème localisé affectant une minorité de Pods, contrairement à une surveillance par Pod individuel ou basée sur un percentile élevé (comme p99).", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : un seuil de 500ms ne peut techniquement jamais être configuré pour une métrique de latence dans Prometheus.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : il est techniquement impossible que deux Pods d'un même Deployment répondent avec des latences différentes des autres.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : une latence de 4000ms ne peut techniquement jamais être mesurée ni enregistrée par un système de monitoring cloud-native.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La moyenne globale des 20 Pods, calculée à environ 445ms ((18×50 + 2×4000) / 20), reste juste en dessous du seuil de 500ms, les 18 Pods rapides diluant statistiquement la lenteur réelle des 2 Pods défaillants. Une alerte basée sur cette moyenne globale masque donc un problème pourtant bien réel et localisé, affectant une minorité de Pods. Une surveillance par Pod individuel, ou une métrique basée sur un percentile élevé (comme p99, révélant la 'queue' des requêtes les plus lentes), détecterait bien mieux ce type de problème localisé.",
+      "wrong_answer_explanations": {
+        "b": "Un seuil de 500ms peut parfaitement être configuré pour n'importe quelle métrique de latence dans Prometheus ; ce n'est pas une limitation technique.",
+        "c": "Des Pods d'un même Deployment peuvent parfaitement présenter des latences différentes les uns des autres, notamment en cas de défaillance ou de problème localisé affectant seulement certains d'entre eux ; ce n'est pas une impossibilité technique.",
+        "d": "Une latence de 4000ms peut parfaitement être mesurée et enregistrée par un système de monitoring cloud-native ; il n'existe aucune limite technique de ce type empêchant cette valeur d'être observée."
+      },
+      "memory_tip": "Une alerte basée sur une moyenne globale peut masquer un problème localisé sur une minorité de Pods, diluée statistiquement par la majorité des Pods sains.",
+      "concept_tested": "risque_alerte_moyenne_globale_masque_probleme"
+    },
+    {
+      "id_temp": "observabilite-cn-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Cardinalité (métriques)", "right": "Nombre de combinaisons distinctes de valeurs de labels d'une métrique ; une cardinalité trop élevée dégrade les performances de Prometheus" },
+        { "left": "Échantillonnage tail-based", "right": "Décide de conserver une trace après avoir observé son résultat final, favorisant la conservation des traces d'erreurs ou de requêtes lentes" },
+        { "left": "Paramètre 'for' (règle d'alerte)", "right": "Exige qu'une condition reste vraie pendant une durée minimale avant de déclencher réellement l'alerte, évitant les fausses alertes ponctuelles" },
+        { "left": "Propagation du contexte de trace", "right": "Transmission des en-têtes de trace (comme traceparent) d'un service à l'autre, reliant leurs traces respectives en une seule trace distribuée" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent des enjeux avancés de l'observabilité cloud-native : la maîtrise du volume de données (cardinalité), la pertinence de l'échantillonnage (tail-based), la fiabilité des alertes (paramètre for), et la cohérence du traçage distribué (propagation de contexte).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Cardinalité limite le volume de séries, tail-based sampling privilégie les traces pertinentes, 'for' évite les fausses alertes, propagation relie les traces entre services.",
+      "concept_tested": "concepts_avances_observabilite_cloud_native"
+    },
+    {
+      "id_temp": "observabilite-cn-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi un écosystème d'observabilité cloud-native (Prometheus, Grafana, OpenTelemetry) devient-il particulièrement indispensable dans une architecture basée sur Kubernetes, avec de nombreux Pods éphémères répartis sur plusieurs nœuds ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que Kubernetes interdit techniquement toute autre méthode de surveillance que cet écosystème précis, quelle que soit l'application déployée.", "is_correct": false },
+        { "id": "b", "text": "Parce que la nature éphémère et dynamique des Pods (créés, détruits, replanifiés en permanence) rend impossible une surveillance manuelle ou statique classique ; un écosystème conçu pour collecter, agréger et visualiser automatiquement des métriques et des traces à travers de nombreuses instances changeantes devient indispensable pour garder une visibilité réelle sur le comportement du système.", "is_correct": true },
+        { "id": "c", "text": "Parce que Prometheus, Grafana et OpenTelemetry corrigent automatiquement tout bug détecté dans une application déployée sur Kubernetes.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un Pod Kubernetes ne peut techniquement produire aucune métrique ni aucune trace sans l'installation préalable de Prometheus directement à l'intérieur de chaque conteneur applicatif.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La nature éphémère et dynamique des Pods (créés, détruits et replanifiés en permanence, potentiellement sur des nœuds différents) rend totalement impraticable une surveillance manuelle ou statique classique (comme se connecter individuellement à chaque serveur). Un écosystème conçu pour collecter, agréger et visualiser automatiquement des métriques et des traces à travers ces nombreuses instances changeantes devient donc indispensable pour conserver une visibilité réelle et cohérente sur le comportement global du système.",
+      "wrong_answer_explanations": {
+        "a": "Kubernetes n'impose techniquement aucun écosystème d'observabilité précis ; Prometheus, Grafana et OpenTelemetry sont des choix courants et largement adoptés, mais pas les seuls possibles techniquement.",
+        "c": "Aucun de ces outils ne corrige automatiquement le moindre bug applicatif ; ils permettent seulement de détecter, visualiser et diagnostiquer des problèmes, la correction restant une action humaine.",
+        "d": "Une application peut produire des métriques et des traces sans que Prometheus ne soit installé à l'intérieur du conteneur lui-même ; il suffit d'exposer un endpoint compatible, Prometheus se chargeant ensuite de venir l'interroger depuis l'extérieur du conteneur."
+      },
+      "memory_tip": "La nature éphémère et dynamique des Pods rend une surveillance manuelle impraticable : un écosystème automatisé devient indispensable pour garder une visibilité réelle.",
+      "concept_tested": "interet_observabilite_cloud_native_kubernetes"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Prometheus",
+      "short_definition": "Système de collecte de métriques selon un modèle pull, interrogeant régulièrement un endpoint exposé par chaque application.",
+      "concrete_example": "Prometheus scrute l'endpoint /metrics de chaque Pod toutes les 15 secondes."
+    },
+    {
+      "term": "Grafana",
+      "short_definition": "Outil de visualisation construisant des tableaux de bord à partir de sources de données comme Prometheus.",
+      "concrete_example": "Un tableau de bord Grafana affichant l'évolution de la latence moyenne d'une application au fil du temps."
+    },
+    {
+      "term": "OpenTelemetry",
+      "short_definition": "Standard ouvert et neutre définissant comment instrumenter une application pour produire logs, métriques et traces.",
+      "concrete_example": "Une application instrumentée avec OpenTelemetry, exportable vers Prometheus ou un autre backend au choix."
+    },
+    {
+      "term": "Cardinalité (métriques)",
+      "short_definition": "Nombre de combinaisons distinctes de valeurs de labels d'une métrique.",
+      "concrete_example": "Un label utilisateur_id à 2 millions de valeurs distinctes provoque une explosion de cardinalité."
+    }
+  ]
+}

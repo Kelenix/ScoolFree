@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "intermediaire",
+  "module": "Hooks avancés",
+  "lesson": {
+    "title": "Maîtriser useEffect, useMemo et useCallback",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le tableau de dépendances d'un useEffect détermine à quel moment sa fonction doit être ré-exécutée : après chaque rendu si absent, une seule fois après le premier rendu s'il est vide, ou à chaque changement d'une valeur qu'il contient."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une fonction retournée depuis un useEffect sert de fonction de nettoyage (cleanup), exécutée avant une ré-exécution de l'effet et lors du démontage du composant, par exemple pour arrêter un minuteur ou retirer un abonnement."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "useMemo mémorise le résultat d'un calcul, évitant de le recalculer à chaque rendu tant que ses dépendances ne changent pas. useCallback mémorise la référence d'une fonction, évitant d'en recréer une nouvelle inutilement."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Une dépendance omise par erreur peut faire fonctionner un effet ou une fonction mémorisée avec une valeur devenue obsolète (fermeture obsolète, ou 'stale closure'). Un tableau de dépendances absent peut au contraire provoquer une ré-exécution à chaque rendu, avec un risque de boucle si l'effet met lui-même à jour un état."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Le tableau de dépendances ressemble à une liste d'ingrédients qu'un cuisinier surveille : tant qu'aucun n'a changé, il sert le même plat déjà préparé (mémorisation) ; dès qu'un ingrédient change, il retourne en cuisine pour le refaire."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "hooks-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que contrôle le tableau de dépendances (second argument) d'un useEffect ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il détermine à quel moment la fonction transmise à useEffect doit être ré-exécutée : après chaque rendu si ce tableau est absent, une seule fois après le premier rendu s'il est vide, ou chaque fois que l'une des valeurs qu'il contient change entre deux rendus successifs.", "is_correct": true },
+        { "id": "b", "text": "Il détermine exclusivement le style visuel appliqué au composant pendant l'exécution de l'effet, indépendamment de toute logique de rendu.", "is_correct": false },
+        { "id": "c", "text": "Il limite techniquement le nombre total de useEffect pouvant être déclarés au sein d'un même composant, un tableau vide autorisant un seul useEffect supplémentaire.", "is_correct": false },
+        { "id": "d", "text": "Il transmet des props supplémentaires au composant parent, de façon comparable à la transmission de props classique.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le tableau de dépendances détermine à quel moment la fonction transmise à useEffect doit être ré-exécutée : après chaque rendu si absent, une seule fois après le premier rendu s'il est vide, ou chaque fois que l'une des valeurs qu'il contient change entre deux rendus successifs.",
+      "wrong_answer_explanations": {
+        "b": "Le tableau de dépendances n'a aucun rapport avec le style visuel du composant ; il concerne uniquement la fréquence de ré-exécution de la fonction d'effet.",
+        "c": "Un composant peut parfaitement déclarer plusieurs useEffect indépendants, chacun avec son propre tableau de dépendances ; ce n'est absolument pas limité par la présence d'un tableau vide.",
+        "d": "Le tableau de dépendances ne transmet aucune prop à un composant parent ; les props se transmettent uniquement via l'attribut correspondant dans le JSX, indépendamment de useEffect."
+      },
+      "memory_tip": "Absent : à chaque rendu. Vide : une seule fois. Rempli : à chaque changement d'une des valeurs listées.",
+      "concept_tested": "definition_tableau_dependances_useeffect"
+    },
+    {
+      "id_temp": "hooks-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Une fonction retournée depuis le corps d'un useEffect sert de fonction de nettoyage (cleanup), exécutée juste avant que l'effet ne soit ré-exécuté (si ses dépendances ont changé), ainsi que lors du démontage du composant, ce qui permet par exemple d'arrêter un minuteur ou de retirer un abonnement précédemment mis en place.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : une fonction retournée depuis useEffect sert de fonction de nettoyage, exécutée avant une ré-exécution de l'effet et lors du démontage du composant, permettant par exemple d'arrêter un minuteur ou de retirer un abonnement.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : ce mécanisme de nettoyage est essentiel pour éviter des effets de bord persistants inutilement, comme un minuteur continuant de s'exécuter après la disparition du composant."
+      },
+      "memory_tip": "La fonction retournée par useEffect est une fonction de nettoyage, exécutée avant ré-exécution et au démontage.",
+      "concept_tested": "definition_fonction_nettoyage"
+    },
+    {
+      "id_temp": "hooks-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la fonction arrêtant un intervalle démarré via setInterval.",
+      "code_snippet": "useEffect(() => {\n  const id = setInterval(() => console.log('tic'), 1000);\n  return () => ___(id);\n}, []);",
+      "choices": [
+        { "id": "a", "text": "setTimeout", "is_correct": false },
+        { "id": "b", "text": "clearInterval", "is_correct": true },
+        { "id": "c", "text": "removeEventListener", "is_correct": false },
+        { "id": "d", "text": "clearTimeout", "is_correct": false }
+      ],
+      "correct_answer_explanation": "clearInterval(id) arrête l'intervalle précédemment démarré par setInterval, identifié par l'identifiant retourné lors de sa création.",
+      "wrong_answer_explanations": {
+        "a": "setTimeout démarre un délai unique, pas un intervalle répété ; ce n'est pas la fonction permettant d'arrêter un setInterval.",
+        "c": "removeEventListener retire un écouteur d'événement, pas un intervalle démarré via setInterval ; ce n'est pas la fonction adaptée ici.",
+        "d": "clearTimeout arrête un délai démarré via setTimeout, pas un intervalle répété démarré via setInterval ; c'est clearInterval qui remplit ce rôle."
+      },
+      "memory_tip": "clearInterval(id) arrête un intervalle précédemment démarré via setInterval.",
+      "concept_tested": "definition_clearinterval"
+    },
+    {
+      "id_temp": "hooks-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que se passe-t-il lorsque ce composant Minuteur est démonté (par exemple en quittant l'écran qui l'affiche) ?",
+      "code_snippet": "function Minuteur() {\n  const [secondes, setSecondes] = useState(0);\n\n  useEffect(() => {\n    const id = setInterval(() => {\n      setSecondes(s => s + 1);\n    }, 1000);\n\n    return () => clearInterval(id);\n  }, []);\n\n  return <Text>{secondes}</Text>;\n}",
+      "choices": [
+        { "id": "a", "text": "Le minuteur (setInterval) continue de s'exécuter indéfiniment en arrière-plan, aucune fonction de nettoyage n'étant jamais appelée par React lors du démontage d'un composant.", "is_correct": false },
+        { "id": "b", "text": "Une erreur se produit, un useEffect avec un tableau de dépendances vide ne pouvant techniquement pas retourner de fonction de nettoyage.", "is_correct": false },
+        { "id": "c", "text": "La fonction de nettoyage retournée par useEffect (ici () => clearInterval(id)) est automatiquement appelée par React au moment du démontage du composant, ce qui arrête le minuteur et évite qu'il continue à s'exécuter inutilement une fois le composant Minuteur disparu de l'écran.", "is_correct": true },
+        { "id": "d", "text": "Le composant se remonte automatiquement une seconde fois après son démontage, recréant indéfiniment un nouveau minuteur à chaque cycle.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction de nettoyage retournée par useEffect est automatiquement appelée par React au moment du démontage du composant, ce qui arrête le minuteur (via clearInterval) et évite qu'il continue à s'exécuter inutilement une fois le composant Minuteur disparu de l'écran.",
+      "wrong_answer_explanations": {
+        "a": "React appelle justement la fonction de nettoyage lors du démontage d'un composant ; ce mécanisme existe précisément pour éviter qu'un minuteur ou un abonnement continue de s'exécuter inutilement.",
+        "b": "Un useEffect avec un tableau de dépendances vide peut parfaitement retourner une fonction de nettoyage ; c'est même un usage très courant pour ce type d'effet exécuté une seule fois.",
+        "d": "Le démontage d'un composant ne provoque aucun remontage automatique ; le composant disparaît simplement, après exécution de la fonction de nettoyage associée à son useEffect."
+      },
+      "memory_tip": "La fonction de nettoyage d'un useEffect s'exécute automatiquement lors du démontage du composant.",
+      "concept_tested": "execution_nettoyage_demontage"
+    },
+    {
+      "id_temp": "hooks-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque hook avancé à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "useEffect", "right": "Hook exécutant une fonction en réaction à un rendu, selon un tableau de dépendances déterminant sa fréquence de ré-exécution" },
+        { "left": "useMemo", "right": "Hook mémorisant le résultat d'un calcul, évitant de le recalculer à chaque rendu tant que ses dépendances ne changent pas" },
+        { "left": "useCallback", "right": "Hook mémorisant la référence d'une fonction, évitant d'en recréer une nouvelle à chaque rendu tant que ses dépendances ne changent pas" },
+        { "left": "Tableau de dépendances", "right": "Liste de valeurs déterminant à quel moment un useEffect, un useMemo ou un useCallback doit être réévalué" }
+      ],
+      "correct_answer_explanation": "Ces trois hooks partagent le même mécanisme de tableau de dépendances : useEffect exécute un effet, useMemo mémorise un calcul, et useCallback mémorise une fonction.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "useEffect exécute un effet, useMemo mémorise un calcul, useCallback mémorise une fonction, tous pilotés par un tableau de dépendances.",
+      "concept_tested": "elements_hooks_avances"
+    },
+    {
+      "id_temp": "hooks-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi utilise-t-on useMemo pour envelopper un calcul particulièrement coûteux effectué à partir de données d'un composant ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'useMemo empêche techniquement tout nouveau rendu du composant, quelle que soit l'évolution de son état ou de ses props.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'useMemo transforme automatiquement un calcul synchrone en un calcul asynchrone exécuté en arrière-plan, sans bloquer l'interface.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'useMemo est la seule façon technique d'effectuer un calcul à l'intérieur d'un composant fonctionnel, tout calcul direct étant interdit sans lui.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'useMemo mémorise le résultat du calcul et ne le recalcule que si les dépendances indiquées changent réellement entre deux rendus ; sans cela, un calcul coûteux serait recalculé inutilement à chaque rendu du composant, même lorsque les données dont il dépend n'ont pas changé, ce qui pourrait ralentir perceptiblement l'interface.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "useMemo mémorise le résultat du calcul et ne le recalcule que si les dépendances indiquées changent réellement entre deux rendus. Sans cela, un calcul coûteux serait recalculé inutilement à chaque rendu du composant, même lorsque les données dont il dépend n'ont pas changé, ce qui pourrait ralentir perceptiblement l'interface.",
+      "wrong_answer_explanations": {
+        "a": "useMemo n'empêche absolument aucun nouveau rendu du composant ; il évite seulement de recalculer une valeur spécifique lors de ces rendus.",
+        "b": "useMemo ne transforme rien en calcul asynchrone ; le calcul reste synchrone, useMemo se contentant de mémoriser son résultat entre les rendus.",
+        "c": "Un calcul peut parfaitement être effectué directement dans le corps d'un composant fonctionnel, sans useMemo ; ce hook n'est qu'une optimisation, pas une obligation technique."
+      },
+      "memory_tip": "useMemo évite de recalculer un résultat coûteux à chaque rendu, tant que ses dépendances ne changent pas réellement.",
+      "concept_tested": "raison_usememo_calcul_couteux"
+    },
+    {
+      "id_temp": "hooks-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Lorsque la prop 'requete' change (par exemple, l'utilisateur tape un nouveau mot-clé), les résultats affichés ne se mettent jamais à jour pour refléter cette nouvelle recherche. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function Recherche({ requete }) {\n2:   const [resultats, setResultats] = useState([]);\n3: \n4:   useEffect(() => {\n5:     async function chercher() {\n6:       const reponse = await fetch('https://api.exemple.com/recherche?q=' + requete);\n7:       const donnees = await reponse.json();\n8:       setResultats(donnees);\n9:     }\n10:     chercher();\n11:   }, []);\n12: \n13:   return <FlatList data={resultats} />;\n14: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 11 : le tableau de dépendances de useEffect est vide ([]), ce qui signifie que l'effet ne s'exécute qu'une seule fois, après le tout premier rendu du composant ; un changement ultérieur de la prop 'requete' ne déclenche donc jamais une nouvelle exécution de cet effet. Il faudrait inclure 'requete' dans ce tableau, comme [requete], pour que l'effet se ré-exécute à chaque changement de cette prop.", "is_correct": true },
+        { "id": "b", "text": "Ligne 6 : la concaténation d'une chaîne de caractères et d'une prop comme 'requete' est techniquement interdite à l'intérieur d'une URL transmise à fetch.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : useState([]) ne peut techniquement pas être utilisé comme valeur initiale d'un état destiné à contenir des résultats de recherche provenant d'une API.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : un useEffect ne peut techniquement contenir une fonction async définie et appelée en son sein, comme 'chercher' ici.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le tableau de dépendances de useEffect est vide ([]), ce qui signifie que l'effet ne s'exécute qu'une seule fois, après le tout premier rendu du composant. Un changement ultérieur de la prop 'requete' ne déclenche donc jamais une nouvelle exécution de cet effet. Il faudrait inclure 'requete' dans ce tableau, comme [requete], pour que l'effet se ré-exécute à chaque changement de cette prop.",
+      "wrong_answer_explanations": {
+        "b": "La concaténation d'une chaîne de caractères avec une valeur comme 'requete' à l'intérieur d'une URL est parfaitement valide et couramment utilisée pour construire une URL dynamique.",
+        "c": "useState([]) est parfaitement valide comme valeur initiale pour un état destiné à contenir un tableau de résultats, quelle que soit leur origine (API ou autre).",
+        "d": "Un useEffect peut parfaitement contenir la définition et l'appel d'une fonction async en son sein ; c'est même le schéma standard recommandé pour effectuer un appel asynchrone dans un useEffect."
+      },
+      "memory_tip": "Une dépendance externe utilisée dans un useEffect (comme une prop) doit figurer dans son tableau de dépendances pour que l'effet réagisse à ses changements.",
+      "concept_tested": "erreur_dependance_manquante_useeffect"
+    },
+    {
+      "id_temp": "hooks-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre le fonctionnement typique d'un useEffect avec fonction de nettoyage.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Laisser React exécuter l'effet après le rendu, puis exécuter le nettoyage avant toute ré-exécution ou lors du démontage" },
+        { "id": "b", "text": "Définir la fonction à exécuter en effet, comme premier argument de useEffect" },
+        { "id": "c", "text": "Lister dans le tableau de dépendances toutes les valeurs externes utilisées par l'effet" },
+        { "id": "d", "text": "Retourner, si nécessaire, une fonction de nettoyage à l'intérieur de cette fonction" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On définit d'abord la fonction à exécuter en effet, en y retournant si nécessaire une fonction de nettoyage. On liste ensuite dans le tableau de dépendances toutes les valeurs externes utilisées par l'effet, avant de laisser React exécuter l'effet après le rendu, puis le nettoyage avant toute ré-exécution ou lors du démontage.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Définir la fonction d'effet → retourner un nettoyage si besoin → lister les dépendances → React gère l'exécution et le nettoyage.",
+      "concept_tested": "ordre_fonctionnement_useeffect_nettoyage"
+    },
+    {
+      "id_temp": "hooks-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : useMemo et useCallback n'empêchent pas eux-mêmes un composant de se re-rendre ; ils évitent seulement de recalculer une valeur ou de recréer une fonction inutilement lors de ces rendus, tant que les dépendances indiquées ne changent pas.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : useMemo et useCallback n'empêchent pas un composant de se re-rendre ; ils évitent seulement de recalculer une valeur ou de recréer une fonction inutilement lors de ces rendus.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : ces deux hooks sont des optimisations locales à une valeur ou une fonction précise, pas des mécanismes empêchant le rendu du composant lui-même."
+      },
+      "memory_tip": "useMemo et useCallback optimisent une valeur ou une fonction précise, sans empêcher le rendu du composant lui-même.",
+      "concept_tested": "limite_usememo_usecallback"
+    },
+    {
+      "id_temp": "hooks-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom du hook mémorisant la référence d'une fonction.",
+      "code_snippet": "const gererValidation = ___(() => {\n  validerFormulaire(donnees);\n}, [donnees]);",
+      "choices": [
+        { "id": "a", "text": "useMemo", "is_correct": false },
+        { "id": "b", "text": "useCallback", "is_correct": true },
+        { "id": "c", "text": "useEffect", "is_correct": false },
+        { "id": "d", "text": "useState", "is_correct": false }
+      ],
+      "correct_answer_explanation": "useCallback mémorise la référence d'une fonction, ici gererValidation, ne la recréant que si l'une des dépendances listées (ici 'donnees') change.",
+      "wrong_answer_explanations": {
+        "a": "useMemo mémorise le résultat d'un calcul (une valeur retournée par une fonction exécutée immédiatement), pas la référence d'une fonction elle-même sans l'exécuter.",
+        "c": "useEffect exécute un effet de bord en réaction à un rendu ; il ne retourne pas une fonction mémorisée utilisable comme gestionnaire d'événement.",
+        "d": "useState crée un état local, sans rapport avec la mémorisation de la référence d'une fonction."
+      },
+      "memory_tip": "useCallback mémorise la référence d'une fonction, ne la recréant que si ses dépendances changent.",
+      "concept_tested": "definition_usecallback"
+    },
+    {
+      "id_temp": "hooks-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quelle est la différence fondamentale entre useMemo et useCallback ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "useMemo ne peut être utilisé qu'à l'intérieur d'un useEffect, tandis que useCallback peut être utilisé n'importe où dans un composant fonctionnel.", "is_correct": false },
+        { "id": "b", "text": "useMemo mémorise exclusivement des valeurs numériques, tandis que useCallback mémorise exclusivement des fonctions retournant une chaîne de caractères.", "is_correct": false },
+        { "id": "c", "text": "useMemo mémorise le résultat d'un calcul (une valeur quelconque), recalculé uniquement si ses dépendances changent, tandis que useCallback mémorise la référence d'une fonction elle-même (sans l'exécuter), recréée uniquement si ses dépendances changent ; useCallback(fn, deps) est d'ailleurs équivalent à useMemo(() => fn, deps).", "is_correct": true },
+        { "id": "d", "text": "useMemo s'exécute uniquement lors du tout premier rendu du composant, tandis que useCallback s'exécute à chaque rendu, sans aucune possibilité de mémorisation réelle.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "useMemo mémorise le résultat d'un calcul (une valeur quelconque), recalculé uniquement si ses dépendances changent. useCallback mémorise la référence d'une fonction elle-même (sans l'exécuter), recréée uniquement si ses dépendances changent. useCallback(fn, deps) est d'ailleurs équivalent à useMemo(() => fn, deps).",
+      "wrong_answer_explanations": {
+        "a": "useMemo peut être utilisé n'importe où dans un composant fonctionnel, pas uniquement à l'intérieur d'un useEffect ; les deux hooks partagent d'ailleurs cette même flexibilité d'utilisation.",
+        "b": "useMemo peut mémoriser n'importe quel type de valeur (nombre, objet, tableau...), pas uniquement des nombres ; et useCallback mémorise des fonctions quel que soit leur type de retour, pas uniquement des chaînes de caractères.",
+        "d": "useMemo et useCallback réévaluent tous deux leur contenu à chaque rendu où leurs dépendances ont changé, pas uniquement lors du tout premier rendu ; c'est justement leur mécanisme de mémorisation conditionnelle."
+      },
+      "memory_tip": "useMemo mémorise une valeur calculée ; useCallback mémorise une fonction elle-même, sans l'exécuter.",
+      "concept_tested": "difference_usememo_usecallback"
+    },
+    {
+      "id_temp": "hooks-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Ce useEffect est déclaré sans aucun tableau de dépendances (ni tableau vide, ni valeurs listées). Quel comportement cela provoque-t-il ?",
+      "code_snippet": "function EcranRecherche({ requete }) {\n  const [resultats, setResultats] = useState([]);\n\n  useEffect(() => {\n    async function chercher() {\n      const reponse = await fetch('https://api.exemple.com/recherche?q=' + requete);\n      const donnees = await reponse.json();\n      setResultats(donnees);\n    }\n    chercher();\n  });\n\n  return <FlatList data={resultats} />;\n}",
+      "choices": [
+        { "id": "a", "text": "Un comportement strictement identique à un tableau de dépendances vide ([]) : l'effet ne s'exécute qu'une seule fois, après le tout premier rendu du composant.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de compilation immédiate, useEffect exigeant obligatoirement un tableau de dépendances comme second argument, qu'il soit vide ou non.", "is_correct": false },
+        { "id": "c", "text": "L'effet ne s'exécute jamais, l'absence de tableau de dépendances étant interprétée par React comme une désactivation complète de l'effet.", "is_correct": false },
+        { "id": "d", "text": "L'effet s'exécute après chaque rendu du composant, sans exception ; comme il déclenche lui-même une mise à jour d'état via setResultats une fois la réponse reçue, chaque exécution provoque un nouveau rendu, qui redéclenche l'effet, créant un cycle de requêtes répétées sans fin, similaire au problème déjà rencontré avec un fetch placé directement dans le corps d'un composant.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'effet s'exécute après chaque rendu du composant, sans exception, en l'absence de tableau de dépendances. Comme il déclenche lui-même une mise à jour d'état via setResultats une fois la réponse reçue, chaque exécution provoque un nouveau rendu, qui redéclenche l'effet, créant un cycle de requêtes répétées sans fin.",
+      "wrong_answer_explanations": {
+        "a": "Un tableau vide ([]) et l'absence totale de tableau produisent des comportements très différents : le premier limite l'effet à une seule exécution, le second le ré-exécute à chaque rendu.",
+        "b": "useEffect peut parfaitement être appelé sans second argument ; ce n'est pas une erreur de compilation, seulement un comportement différent (exécution à chaque rendu) par rapport à un tableau vide ou rempli.",
+        "c": "L'absence de tableau de dépendances ne désactive absolument pas l'effet ; elle a au contraire pour conséquence de l'exécuter après chaque rendu, sans exception."
+      },
+      "memory_tip": "Un useEffect sans tableau de dépendances s'exécute à chaque rendu ; combiné à une mise à jour d'état, cela peut créer une boucle sans fin.",
+      "concept_tested": "consequence_useeffect_sans_tableau_dependances"
+    },
+    {
+      "id_temp": "hooks-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Après que la prop 'donnees' a changé plusieurs fois, un appui sur 'Valider' transmet toujours la toute première valeur de 'donnees' reçue par ce composant, jamais la plus récente. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function BoutonValidation({ donnees, onValider }) {\n2:   const validerEtEnvoyer = useCallback(() => {\n3:     onValider(donnees);\n4:   }, []);\n5: \n6:   return <TouchableOpacity onPress={validerEtEnvoyer}><Text>Valider</Text></TouchableOpacity>;\n7: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 4 : le tableau de dépendances de useCallback est vide ([]), ce qui signifie que la fonction validerEtEnvoyer n'est créée qu'une seule fois, lors du tout premier rendu, et n'est ensuite jamais recréée ; elle conserve alors indéfiniment la valeur de 'donnees' capturée lors de cette toute première création, une situation appelée fermeture obsolète (stale closure). Il faudrait inclure 'donnees' dans ce tableau, comme [donnees], pour que la fonction soit recréée à chaque changement de cette prop.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : useCallback ne peut techniquement recevoir qu'une fonction ne faisant appel à aucune prop du composant, comme 'onValider' ou 'donnees' ici.", "is_correct": false },
+        { "id": "c", "text": "Ligne 6 : un TouchableOpacity ne peut techniquement recevoir en onPress qu'une fonction créée directement dans le JSX, jamais une fonction mémorisée via useCallback.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un composant recevant simultanément deux props (comme 'donnees' et 'onValider') ne peut techniquement utiliser useCallback en son sein, cette combinaison provoquant systématiquement une erreur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le tableau de dépendances de useCallback est vide ([]), ce qui signifie que la fonction validerEtEnvoyer n'est créée qu'une seule fois, lors du tout premier rendu, et n'est ensuite jamais recréée. Elle conserve alors indéfiniment la valeur de 'donnees' capturée lors de cette toute première création, une situation appelée fermeture obsolète (stale closure). Il faudrait inclure 'donnees' dans ce tableau, comme [donnees], pour que la fonction soit recréée à chaque changement de cette prop.",
+      "wrong_answer_explanations": {
+        "b": "useCallback peut parfaitement recevoir une fonction faisant appel à des props du composant, comme 'onValider' ou 'donnees' ; c'est même l'usage le plus courant de ce hook.",
+        "c": "Un TouchableOpacity peut parfaitement recevoir en onPress une fonction mémorisée via useCallback, au même titre qu'une fonction créée directement dans le JSX ; ce n'est absolument pas une restriction technique.",
+        "d": "Un composant peut parfaitement utiliser useCallback tout en recevant plusieurs props simultanément ; ce n'est absolument pas une source d'erreur."
+      },
+      "memory_tip": "Un useCallback avec des dépendances incomplètes peut conserver une ancienne valeur capturée (fermeture obsolète), au lieu de refléter la valeur la plus récente.",
+      "concept_tested": "erreur_fermeture_obsolete_usecallback"
+    },
+    {
+      "id_temp": "hooks-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept lié aux hooks avancés à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Tableau de dépendances vide ([])", "right": "Indique qu'un useEffect (ou useMemo/useCallback) ne doit être exécuté qu'une seule fois, après le premier rendu" },
+        { "left": "Fonction de nettoyage (cleanup)", "right": "Fonction retournée par useEffect, exécutée avant une ré-exécution de l'effet ou lors du démontage du composant" },
+        { "left": "Fermeture obsolète (stale closure)", "right": "Situation où une fonction mémorisée conserve une ancienne valeur capturée, faute d'avoir été recréée suite à l'omission d'une dépendance" },
+        { "left": "useCallback(fn, deps)", "right": "Équivalent, en pratique, à useMemo(() => fn, deps), mémorisant la référence d'une fonction plutôt que sa valeur de retour" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les subtilités des hooks avancés : le tableau vide limite l'exécution, la fonction de nettoyage gère les effets de bord, la fermeture obsolète illustre un piège fréquent, et l'équivalence useCallback/useMemo clarifie leur relation.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Tableau vide = une seule exécution, cleanup gère les effets de bord, fermeture obsolète = dépendance oubliée, useCallback = useMemo appliqué à une fonction.",
+      "concept_tested": "concepts_hooks_avances_synthese"
+    },
+    {
+      "id_temp": "hooks-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la maîtrise précise du tableau de dépendances de useEffect, useMemo et useCallback est-elle si importante, au point de provoquer des bugs difficiles à diagnostiquer si elle est mal comprise ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'utiliser plus d'un seul de ces trois hooks au sein d'un même composant, quelle que soit sa complexité.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une dépendance omise par erreur peut faire fonctionner un effet, un calcul mémorisé ou une fonction mémorisée avec une valeur devenue obsolète (comme démontré avec la fermeture obsolète de useCallback ou le useEffect ignorant les changements de 'requete'), tandis qu'un tableau de dépendances totalement absent peut au contraire provoquer une ré-exécution à chaque rendu, avec un risque de cycle de mises à jour sans fin si l'effet déclenche lui-même une mise à jour d'état.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois ces trois hooks bien maîtrisés, il devient inutile de continuer à se soucier des performances de rendu du reste de l'application.", "is_correct": false },
+        { "id": "d", "text": "Parce que le tableau de dépendances détermine exclusivement l'ordre d'affichage des composants à l'écran, sans aucun rapport avec la logique interne du composant.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une dépendance omise par erreur peut faire fonctionner un effet, un calcul mémorisé ou une fonction mémorisée avec une valeur devenue obsolète, comme démontré avec la fermeture obsolète de useCallback ou le useEffect ignorant les changements de 'requete'. Un tableau de dépendances totalement absent peut au contraire provoquer une ré-exécution à chaque rendu, avec un risque de cycle de mises à jour sans fin si l'effet déclenche lui-même une mise à jour d'état.",
+      "wrong_answer_explanations": {
+        "a": "Un composant peut parfaitement utiliser plusieurs useEffect, useMemo et useCallback simultanément ; ce n'est absolument pas limité à un seul de ces hooks.",
+        "c": "Maîtriser ces trois hooks ne dispense en rien de continuer à se soucier des performances globales de rendu du reste de l'application ; ce sont des outils complémentaires, pas une solution universelle.",
+        "d": "Le tableau de dépendances n'a aucun rapport avec l'ordre d'affichage des composants à l'écran ; il concerne exclusivement la fréquence de réévaluation d'un effet, d'un calcul ou d'une fonction."
+      },
+      "memory_tip": "Une dépendance oubliée cause une valeur obsolète ; un tableau totalement absent cause une ré-exécution à chaque rendu, avec risque de boucle.",
+      "concept_tested": "importance_maitrise_dependances"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "useEffect (tableau de dépendances)",
+      "short_definition": "Liste de valeurs déterminant à quel moment la fonction d'un useEffect doit être ré-exécutée.",
+      "concrete_example": "useEffect(() => { ... }, [requete]); ré-exécute l'effet à chaque changement de 'requete'."
+    },
+    {
+      "term": "Fonction de nettoyage (cleanup)",
+      "short_definition": "Fonction retournée par useEffect, exécutée avant une ré-exécution de l'effet ou lors du démontage du composant.",
+      "concrete_example": "return () => clearInterval(id); arrête un minuteur lors du démontage du composant."
+    },
+    {
+      "term": "useMemo",
+      "short_definition": "Hook mémorisant le résultat d'un calcul, évitant de le recalculer à chaque rendu tant que ses dépendances ne changent pas.",
+      "concrete_example": "const total = useMemo(() => calculerTotal(articles), [articles]);"
+    },
+    {
+      "term": "useCallback",
+      "short_definition": "Hook mémorisant la référence d'une fonction, évitant d'en recréer une nouvelle à chaque rendu tant que ses dépendances ne changent pas.",
+      "concrete_example": "const gererAppui = useCallback(() => valider(donnees), [donnees]);"
+    }
+  ]
+}

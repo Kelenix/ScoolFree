@@ -1,0 +1,357 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "intermediaire",
+  "module": "Réseaux cloud — VPC et sécurité réseau",
+  "lesson": {
+    "title": "Isoler et protéger l'infrastructure avec un réseau privé",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un VPC (Virtual Private Cloud) est un réseau virtuel privé et isolé, défini par le client au sein de l'infrastructure du fournisseur cloud, généralement divisé en sous-réseaux publics (accessibles depuis Internet via une passerelle Internet) et privés (sans accès direct entrant depuis Internet)."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une passerelle NAT, placée dans un sous-réseau public, permet aux instances d'un sous-réseau privé d'initier des connexions sortantes vers Internet (par exemple pour des mises à jour), sans jamais permettre à Internet de les contacter directement, contrairement à une passerelle Internet classique."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un security group est 'stateful' : une règle autorisant une connexion entrante autorise automatiquement la réponse sortante correspondante. Une network ACL est 'stateless' et nécessite des règles explicites distinctes pour le trafic entrant et sortant, même pour une simple réponse."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un bastion host constitue un point d'entrée unique et surveillé pour accéder à des instances situées dans un sous-réseau privé, évitant de leur donner une adresse IP publique directe. La notation CIDR (comme 10.0.0.0/16) décrit une plage d'adresses IP selon la taille de son préfixe réseau."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un VPC segmenté en sous-réseaux publics et privés ressemble à un bâtiment avec un hall d'accueil ouvert au public et des bureaux sensibles accessibles uniquement depuis l'intérieur, via un accès contrôlé (le bastion host), plutôt qu'un unique open space où tout le monde entrerait directement depuis la rue."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "vpc-securite-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce qu'un VPC (Virtual Private Cloud) chez un fournisseur cloud ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un réseau virtuel privé et isolé, défini par le client au sein de l'infrastructure du fournisseur cloud, dans lequel il peut organiser ses ressources (instances, bases de données...) selon sa propre topologie réseau (sous-réseaux, routage, règles d'accès).", "is_correct": true },
+        { "id": "b", "text": "Un service exécutant automatiquement des sauvegardes de toutes les ressources cloud d'un compte, sans configuration réseau.", "is_correct": false },
+        { "id": "c", "text": "Un unique serveur physique dédié, hébergé exclusivement pour un seul client, sans partage d'infrastructure.", "is_correct": false },
+        { "id": "d", "text": "Un protocole de chiffrement remplaçant entièrement le besoin de configurer un pare-feu.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un VPC est un réseau virtuel privé et isolé, défini par le client lui-même au sein de l'infrastructure partagée du fournisseur cloud. Il permet d'organiser ses ressources selon sa propre topologie réseau : sous-réseaux, tables de routage, règles d'accès, à la manière d'un réseau d'entreprise classique, mais entièrement virtualisé.",
+      "wrong_answer_explanations": {
+        "b": "Un VPC concerne la définition d'une topologie réseau virtuelle ; il n'a aucun rapport avec un service de sauvegarde automatique des ressources d'un compte.",
+        "c": "Un VPC n'est pas un serveur physique dédié ; c'est une couche de virtualisation réseau, indépendante du matériel physique sous-jacent, potentiellement partagé entre plusieurs clients à un niveau plus bas.",
+        "d": "Un VPC ne remplace pas la configuration d'un pare-feu (comme les security groups ou network ACLs) ; ces mécanismes de contrôle d'accès restent nécessaires en complément du VPC lui-même."
+      },
+      "memory_tip": "Un VPC = un réseau virtuel privé et isolé, avec sa propre topologie définie par le client.",
+      "concept_tested": "definition_vpc"
+    },
+    {
+      "id_temp": "vpc-securite-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un VPC est généralement divisé en plusieurs sous-réseaux (subnets), certains désignés comme publics (accessibles depuis Internet) et d'autres comme privés (non directement accessibles depuis Internet).",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : diviser un VPC en sous-réseaux publics (accessibles depuis Internet via une passerelle Internet) et privés (sans accès direct entrant) est une pratique courante, permettant d'isoler les ressources sensibles (comme une base de données) des ressources devant être directement accessibles depuis l'extérieur (comme un serveur web).",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : cette segmentation en sous-réseaux publics et privés est précisément l'une des pratiques d'architecture réseau cloud les plus courantes et recommandées."
+      },
+      "memory_tip": "Un VPC segmenté en sous-réseaux publics et privés isole les ressources sensibles de celles directement exposées à Internet.",
+      "concept_tested": "segmentation_sous_reseaux_public_prive"
+    },
+    {
+      "id_temp": "vpc-securite-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette définition d'une ressource réseau essentielle d'un VPC.",
+      "code_snippet": "Une ___ est la ressource qui permet aux instances situées dans un sous-réseau public d'un VPC de communiquer directement avec Internet.",
+      "choices": [
+        { "id": "a", "text": "passerelle NAT", "is_correct": false },
+        { "id": "b", "text": "passerelle Internet", "is_correct": true },
+        { "id": "c", "text": "table de routage privée", "is_correct": false },
+        { "id": "d", "text": "zone de disponibilité", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une passerelle Internet (Internet Gateway) est la ressource qui permet aux instances d'un sous-réseau public de communiquer directement avec Internet, dans les deux sens (connexions entrantes et sortantes), à condition que la table de routage du sous-réseau pointe bien vers elle.",
+      "wrong_answer_explanations": {
+        "a": "Une passerelle NAT permet uniquement des connexions sortantes initiées depuis un sous-réseau privé, sans jamais permettre de connexions entrantes directes depuis Internet ; ce n'est pas la ressource décrite ici pour un sous-réseau public.",
+        "c": "Une 'table de routage privée' n'est pas une ressource standard nommée ainsi ; une table de routage dirige le trafic selon des règles, qu'elle soit associée à un sous-réseau public ou privé.",
+        "d": "Une zone de disponibilité désigne un emplacement physique distinct au sein d'une région cloud ; elle n'a pas de rapport direct avec la communication d'un sous-réseau avec Internet."
+      },
+      "memory_tip": "Une passerelle Internet permet une communication bidirectionnelle directe entre un sous-réseau public et Internet.",
+      "concept_tested": "definition_passerelle_internet"
+    },
+    {
+      "id_temp": "vpc-securite-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Cette instance de base de données peut-elle initier une connexion sortante vers Internet (par exemple pour télécharger une mise à jour), et peut-elle être directement contactée depuis Internet ?",
+      "code_snippet": "// Une instance de base de données est placée dans un sous-réseau privé,\n// sans passerelle Internet directement associée à sa table de routage.\n// Une passerelle NAT est configurée dans un sous-réseau public du même VPC,\n// et la table de routage du sous-réseau privé pointe vers cette passerelle NAT\n// pour tout le trafic sortant vers Internet.",
+      "choices": [
+        { "id": "a", "text": "Elle peut être directement contactée depuis Internet, mais ne peut jamais initier de connexion sortante, la passerelle NAT ne fonctionnant que dans ce sens.", "is_correct": false },
+        { "id": "b", "text": "Elle ne peut ni initier de connexion sortante, ni être contactée depuis Internet, la passerelle NAT étant réservée aux sous-réseaux publics uniquement.", "is_correct": false },
+        { "id": "c", "text": "Elle peut initier une connexion sortante vers Internet via la passerelle NAT (qui masque son adresse privée derrière une adresse publique pour ce trafic sortant), mais elle ne peut pas être directement contactée depuis Internet, une passerelle NAT ne permettant pas d'initier des connexions entrantes vers les ressources du sous-réseau privé qu'elle dessert.", "is_correct": true },
+        { "id": "d", "text": "Elle peut aussi bien initier des connexions sortantes qu'être directement contactée depuis Internet, une passerelle NAT fonctionnant exactement comme une passerelle Internet classique dans les deux sens.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une passerelle NAT permet uniquement à des ressources d'un sous-réseau privé d'initier des connexions sortantes vers Internet, en masquant leur adresse IP privée derrière une adresse publique partagée pour ce trafic sortant. Elle ne permet en revanche jamais d'initier une connexion entrante directe depuis Internet vers ces mêmes ressources : l'instance de base de données reste donc protégée de tout accès direct externe, tout en pouvant elle-même initier des connexions sortantes si nécessaire.",
+      "wrong_answer_explanations": {
+        "a": "C'est l'inverse du comportement réel d'une passerelle NAT, qui autorise justement les connexions sortantes initiées depuis le sous-réseau privé, sans jamais autoriser de connexions entrantes directes.",
+        "b": "Une passerelle NAT est justement conçue pour desservir un sous-réseau privé, lui permettant d'initier des connexions sortantes vers Internet ; ce n'est pas une ressource réservée aux sous-réseaux publics.",
+        "d": "Une passerelle NAT et une passerelle Internet ont des comportements fondamentalement différents : seule la passerelle Internet autorise des connexions entrantes directes, la passerelle NAT ne le permettant jamais."
+      },
+      "memory_tip": "Une passerelle NAT autorise les connexions sortantes depuis un sous-réseau privé, mais jamais de connexions entrantes directes depuis Internet.",
+      "concept_tested": "comportement_passerelle_nat"
+    },
+    {
+      "id_temp": "vpc-securite-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept réseau de VPC à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "VPC (Virtual Private Cloud)", "right": "Réseau virtuel privé et isolé, défini par le client au sein de l'infrastructure du fournisseur cloud" },
+        { "left": "Sous-réseau public", "right": "Sous-réseau dont la table de routage dirige le trafic vers une passerelle Internet, le rendant accessible depuis Internet" },
+        { "left": "Sous-réseau privé", "right": "Sous-réseau sans accès direct entrant depuis Internet, généralement utilisé pour des ressources sensibles comme une base de données" },
+        { "left": "Table de routage", "right": "Ensemble de règles déterminant vers où est dirigé le trafic réseau sortant d'un sous-réseau" }
+      ],
+      "correct_answer_explanation": "Ces concepts structurent l'architecture réseau d'un VPC : le VPC lui-même définit l'espace réseau global, les sous-réseaux publics et privés en organisent l'accessibilité, et les tables de routage déterminent concrètement où va le trafic de chaque sous-réseau.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le VPC définit l'espace global, les sous-réseaux en organisent l'accessibilité, la table de routage détermine où va le trafic.",
+      "concept_tested": "concepts_architecture_vpc"
+    },
+    {
+      "id_temp": "vpc-securite-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la principale différence entre un 'security group' (groupe de sécurité) et une 'network ACL' (liste de contrôle d'accès réseau) dans un VPC ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un security group ne peut techniquement s'appliquer qu'à un sous-réseau entier, jamais à une instance individuelle.", "is_correct": false },
+        { "id": "b", "text": "Une network ACL ne peut techniquement autoriser aucun trafic sortant, uniquement du trafic entrant.", "is_correct": false },
+        { "id": "c", "text": "Il n'existe aucune différence réelle entre ces deux mécanismes, si ce n'est leur nom.", "is_correct": false },
+        { "id": "d", "text": "Un security group est 'stateful' (avec état) : une règle autorisant une connexion entrante autorise automatiquement la réponse sortante correspondante, sans règle explicite supplémentaire ; une network ACL est 'stateless' (sans état) et nécessite des règles explicites distinctes pour le trafic entrant et le trafic sortant, même pour une simple réponse à une connexion déjà autorisée.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un security group, appliqué au niveau d'une instance, est 'stateful' : autoriser une connexion entrante autorise automatiquement la réponse sortante correspondante, sans configuration supplémentaire. Une network ACL, appliquée au niveau d'un sous-réseau, est 'stateless' : il faut définir explicitement des règles distinctes pour le trafic entrant et pour le trafic sortant, y compris pour autoriser une simple réponse à une connexion déjà acceptée en entrée.",
+      "wrong_answer_explanations": {
+        "a": "Un security group s'applique justement au niveau d'une instance individuelle (ou d'un groupe d'instances), pas nécessairement à un sous-réseau entier ; c'est plutôt la network ACL qui s'applique au niveau du sous-réseau.",
+        "b": "Une network ACL peut parfaitement définir des règles pour le trafic sortant, en plus du trafic entrant ; c'est justement sa nature 'stateless' qui impose de définir ces deux directions séparément.",
+        "c": "Ces deux mécanismes diffèrent réellement par leur portée (instance vs sous-réseau) et surtout par leur comportement stateful ou stateless, une différence fonctionnelle importante, pas seulement un nom différent."
+      },
+      "memory_tip": "Security group = stateful (la réponse est automatiquement autorisée) ; network ACL = stateless (chaque sens nécessite sa propre règle explicite).",
+      "concept_tested": "difference_security_group_network_acl"
+    },
+    {
+      "id_temp": "vpc-securite-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette architecture présente un risque de sécurité majeur. Pourquoi ?",
+      "code_snippet": "1: # Architecture réseau du projet\n2: # La base de données de production est placée dans un sous-réseau PUBLIC du VPC,\n3: # avec une table de routage pointant vers une passerelle Internet.\n4: # Son groupe de sécurité autorise les connexions entrantes sur le port 5432\n5: # (PostgreSQL) depuis 0.0.0.0/0.",
+      "choices": [
+        { "id": "a", "text": "Lignes 2 à 5 : la base de données est placée dans un sous-réseau public, directement accessible depuis Internet via la passerelle Internet, et son groupe de sécurité autorise en plus les connexions sur son port depuis absolument n'importe quelle adresse IP (0.0.0.0/0) ; elle devrait plutôt être placée dans un sous-réseau privé, sans accès direct depuis Internet, avec un accès limité aux seules ressources internes en ayant réellement besoin (comme le serveur applicatif).", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : une table de routage ne peut techniquement pas pointer vers une passerelle Internet pour un sous-réseau contenant une base de données.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : le port 5432 ne peut techniquement pas être utilisé par un groupe de sécurité, ce port étant réservé exclusivement à un usage interne au fournisseur cloud.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : une architecture réseau ne peut techniquement pas être décrite dans un simple commentaire de configuration.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cumuler un placement dans un sous-réseau public (directement accessible depuis Internet) et un groupe de sécurité autorisant les connexions sur le port de la base de données depuis absolument n'importe quelle adresse IP (0.0.0.0/0) expose cette base de données de production à des tentatives de connexion (et d'attaque) venant du monde entier. Une base de données devrait être placée dans un sous-réseau privé, sans route vers une passerelle Internet, avec un accès réseau limité aux seules ressources internes en ayant réellement besoin, comme le serveur applicatif qui s'y connecte.",
+      "wrong_answer_explanations": {
+        "b": "Une table de routage peut techniquement pointer vers une passerelle Internet pour n'importe quel sous-réseau, y compris celui contenant une base de données ; le problème est que ce choix architectural expose inutilement cette ressource sensible, pas une impossibilité technique.",
+        "c": "Le port 5432 est le port standard utilisé par PostgreSQL et peut parfaitement être référencé dans une règle de groupe de sécurité ; ce n'est pas un port réservé à un usage interne au fournisseur cloud.",
+        "d": "Documenter une architecture réseau via des commentaires est une pratique parfaitement normale ; le problème réel concerne le choix architectural décrit, pas la façon dont il est documenté."
+      },
+      "memory_tip": "Une base de données ne devrait jamais être placée dans un sous-réseau public avec un accès ouvert à 0.0.0.0/0 : privilégier un sous-réseau privé avec un accès restreint.",
+      "concept_tested": "risque_base_donnees_sous_reseau_public"
+    },
+    {
+      "id_temp": "vpc-securite-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes de mise en place d'une architecture VPC de base, sécurisée et fonctionnelle.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Configurer une passerelle NAT pour permettre au sous-réseau privé d'initier des connexions sortantes vers Internet" },
+        { "id": "b", "text": "Créer le VPC avec sa plage d'adresses IP" },
+        { "id": "c", "text": "Placer le serveur applicatif dans le sous-réseau public, et la base de données dans le sous-réseau privé" },
+        { "id": "d", "text": "Créer un sous-réseau public et un sous-réseau privé" },
+        { "id": "e", "text": "Associer une passerelle Internet à la table de routage du sous-réseau public" }
+      ],
+      "correct_order": ["b", "d", "e", "c", "a"],
+      "correct_answer_explanation": "On crée d'abord le VPC, puis ses sous-réseaux publics et privés. Une passerelle Internet est associée à la table de routage du sous-réseau public, avant de placer chaque ressource dans le sous-réseau approprié selon sa sensibilité. Une passerelle NAT est enfin configurée pour permettre au sous-réseau privé d'initier des connexions sortantes si nécessaire.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Créer le VPC → créer les sous-réseaux → associer la passerelle Internet au public → placer les ressources selon leur sensibilité → configurer la passerelle NAT pour le privé.",
+      "concept_tested": "ordre_mise_en_place_vpc"
+    },
+    {
+      "id_temp": "vpc-securite-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Une fois qu'une règle de security group autorise une connexion entrante sur un port donné, il faut systématiquement ajouter une règle distincte et explicite pour autoriser la réponse sortante correspondante, sans quoi cette réponse est bloquée.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : un security group est 'stateful', ce qui signifie qu'une règle autorisant une connexion entrante autorise automatiquement la réponse sortante correspondante à cette même connexion, sans nécessiter de règle explicite supplémentaire. Cette exigence de règles distinctes pour chaque direction décrit plutôt le comportement 'stateless' d'une network ACL, pas celui d'un security group.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse pour un security group, précisément 'stateful' ; c'est la network ACL, 'stateless', qui nécessiterait effectivement des règles distinctes pour chaque sens du trafic."
+      },
+      "memory_tip": "Un security group (stateful) autorise automatiquement la réponse à une connexion déjà acceptée : pas besoin de règle sortante distincte.",
+      "concept_tested": "comportement_stateful_security_group"
+    },
+    {
+      "id_temp": "vpc-securite-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la notation utilisée pour décrire une plage d'adresses IP comme '10.0.0.0/16'.",
+      "code_snippet": "La notation '10.0.0.0/16' décrit une plage d'adresses IP, où le nombre après le symbole '/' (ici 16) indique la taille du préfixe réseau fixe, déterminant combien d'adresses IP différentes sont disponibles dans cette plage. Cette notation s'appelle la notation ___.",
+      "choices": [
+        { "id": "a", "text": "DNS", "is_correct": false },
+        { "id": "b", "text": "CIDR", "is_correct": true },
+        { "id": "c", "text": "SSH", "is_correct": false },
+        { "id": "d", "text": "TLS", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La notation CIDR (Classless Inter-Domain Routing) décrit une plage d'adresses IP sous la forme adresse/préfixe, où le nombre après le '/' indique la taille fixe du préfixe réseau, déterminant combien d'adresses restent disponibles dans le reste de la plage (par exemple, un préfixe /16 laisse davantage d'adresses disponibles qu'un préfixe /24).",
+      "wrong_answer_explanations": {
+        "a": "DNS (Domain Name System) est le système de résolution de noms de domaine en adresses IP ; ce n'est pas la notation utilisée pour décrire une plage d'adresses IP elle-même.",
+        "c": "SSH est un protocole de connexion sécurisée à distance ; il n'a aucun rapport avec la notation décrivant une plage d'adresses IP.",
+        "d": "TLS est un protocole de chiffrement des communications réseau ; il n'a aucun rapport non plus avec cette notation de plage d'adresses."
+      },
+      "memory_tip": "La notation CIDR (adresse/préfixe) décrit une plage d'adresses IP, comme dans 10.0.0.0/16.",
+      "concept_tested": "definition_notation_cidr"
+    },
+    {
+      "id_temp": "vpc-securite-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi une équipe mettrait-elle en place un 'bastion host' (ou serveur relais/jump box) pour accéder à des instances situées dans un sous-réseau privé, plutôt que de leur donner directement une adresse IP publique ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une instance dans un sous-réseau privé ne peut techniquement jamais recevoir la moindre connexion SSH, même via un bastion host.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un bastion host chiffre automatiquement l'intégralité des données stockées sur les instances privées auxquelles il donne accès.", "is_correct": false },
+        { "id": "c", "text": "Parce que le bastion host constitue un point d'entrée unique, exposé et surveillé, à travers lequel transitent les connexions vers les instances privées, évitant ainsi de donner une adresse IP publique directe à chacune de ces instances sensibles, réduisant leur exposition individuelle depuis Internet.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un bastion host remplace entièrement le besoin de configurer des groupes de sécurité sur les instances privées qu'il protège.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un bastion host centralise l'accès aux instances privées en un point d'entrée unique, spécifiquement exposé et surveillé (souvent avec une authentification renforcée et une journalisation détaillée des connexions). Cela évite de donner une adresse IP publique directe à chaque instance privée, réduisant considérablement leur exposition individuelle depuis Internet, tout en concentrant l'effort de sécurisation et de surveillance sur ce point d'entrée unique.",
+      "wrong_answer_explanations": {
+        "a": "Une instance dans un sous-réseau privé peut parfaitement recevoir une connexion SSH, à condition qu'elle provienne d'une source autorisée à l'intérieur du réseau, comme précisément le bastion host lui-même.",
+        "b": "Un bastion host ne chiffre en rien les données stockées sur les instances auxquelles il donne accès ; il sécurise uniquement le point d'entrée des connexions, pas le contenu stocké sur les instances.",
+        "d": "Un bastion host complète les groupes de sécurité des instances privées (qui doivent notamment n'autoriser les connexions SSH que depuis le bastion host lui-même), il ne les remplace absolument pas."
+      },
+      "memory_tip": "Un bastion host centralise et surveille l'accès aux instances privées, évitant de leur donner une adresse IP publique individuelle.",
+      "concept_tested": "interet_bastion_host"
+    },
+    {
+      "id_temp": "vpc-securite-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Combien de sous-réseaux /24 distincts peut-on théoriquement créer au maximum à partir de ce VPC en /16, sans tenir compte des adresses réservées par le fournisseur ?",
+      "code_snippet": "// Le VPC utilise la plage d'adresses 10.0.0.0/16 (environ 65 536 adresses IP possibles).\n// Il est divisé en plusieurs sous-réseaux, chacun utilisant un préfixe /24\n// (chaque sous-réseau /24 contient environ 256 adresses IP).",
+      "choices": [
+        { "id": "a", "text": "16 sous-réseaux, correspondant directement à la valeur du préfixe /16 du VPC.", "is_correct": false },
+        { "id": "b", "text": "24 sous-réseaux, correspondant directement à la valeur du préfixe /24 choisi pour chaque sous-réseau.", "is_correct": false },
+        { "id": "c", "text": "2 sous-réseaux, un VPC ne pouvant techniquement contenir qu'un nombre pair de sous-réseaux.", "is_correct": false },
+        { "id": "d", "text": "256 sous-réseaux (65 536 ÷ 256 = 256), le nombre total d'adresses du VPC en /16 étant divisé par le nombre d'adresses de chaque sous-réseau en /24.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un VPC en /16 dispose d'environ 65 536 adresses IP au total. Chaque sous-réseau en /24 en utilise environ 256. En divisant le total disponible par la taille de chaque sous-réseau (65 536 ÷ 256 = 256), on obtient le nombre maximal théorique de sous-réseaux /24 distincts pouvant être créés au sein de ce VPC, sans tenir compte des quelques adresses réservées par le fournisseur dans chaque sous-réseau.",
+      "wrong_answer_explanations": {
+        "a": "Le chiffre 16 correspond à la taille du préfixe du VPC lui-même, pas au nombre de sous-réseaux /24 qu'il peut contenir ; ces deux notions ne se confondent pas directement.",
+        "b": "Le chiffre 24 correspond à la taille du préfixe choisi pour chaque sous-réseau, pas au nombre total de sous-réseaux pouvant être créés à partir du VPC.",
+        "c": "Il n'existe aucune limitation technique imposant un nombre pair de sous-réseaux au sein d'un VPC ; ce nombre dépend uniquement de la taille respective du VPC et de chaque sous-réseau souhaité."
+      },
+      "memory_tip": "Le nombre maximal de sous-réseaux se calcule en divisant le nombre total d'adresses du VPC par le nombre d'adresses de chaque sous-réseau.",
+      "concept_tested": "calcul_nombre_sous_reseaux_cidr"
+    },
+    {
+      "id_temp": "vpc-securite-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi cette tentative de mise à jour échoue-t-elle précisément, alors que le serveur fonctionne normalement pour son trafic interne au VPC ?",
+      "code_snippet": "1: # Un serveur applicatif est placé dans un sous-réseau privé, sans passerelle NAT configurée\n2: # pour ce sous-réseau.\n3: # Une tentative de mise à jour de sécurité du système d'exploitation via une commande\n4: # de gestion de paquets échoue, le serveur ne parvenant à joindre aucun dépôt sur Internet.",
+      "choices": [
+        { "id": "a", "text": "Lignes 1-4 : sans passerelle NAT configurée pour ce sous-réseau privé, aucune instance qui s'y trouve ne peut initier de connexion sortante vers Internet (comme joindre un dépôt de paquets), même si elle continue de communiquer normalement avec d'autres ressources internes au VPC, qui ne nécessitent pas de sortie vers Internet.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : une commande de gestion de paquets ne peut techniquement jamais être exécutée sur une instance cloud, quel que soit le sous-réseau.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : un sous-réseau privé ne peut techniquement contenir aucun serveur applicatif, uniquement des bases de données.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : un dépôt de paquets sur Internet ne peut techniquement jamais être contacté depuis une infrastructure cloud, quel que soit le type de sous-réseau.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans passerelle NAT configurée pour ce sous-réseau privé, aucune instance qui s'y trouve ne dispose d'un chemin de sortie vers Internet, empêchant toute connexion sortante comme le téléchargement d'une mise à jour depuis un dépôt de paquets externe. Le trafic interne au VPC (vers d'autres ressources du même réseau privé, ne nécessitant pas de sortie vers Internet) continue en revanche de fonctionner normalement, puisqu'il ne dépend pas de la passerelle NAT. Ajouter une passerelle NAT à la table de routage de ce sous-réseau résoudrait ce problème.",
+      "wrong_answer_explanations": {
+        "b": "Une commande de gestion de paquets peut parfaitement être exécutée sur une instance cloud, y compris dans un sous-réseau privé ; le problème ici est l'absence de chemin réseau vers Internet, pas une impossibilité d'exécuter la commande elle-même.",
+        "c": "Un sous-réseau privé peut parfaitement contenir un serveur applicatif (c'est même une architecture courante pour des serveurs ne devant pas être directement exposés à Internet) ; ce n'est pas réservé aux seules bases de données.",
+        "d": "Un dépôt de paquets sur Internet peut parfaitement être contacté depuis une infrastructure cloud, à condition qu'un chemin réseau existe vers Internet (via une passerelle Internet ou NAT selon le type de sous-réseau) ; ce n'est pas une impossibilité technique universelle."
+      },
+      "memory_tip": "Sans passerelle NAT, un sous-réseau privé n'a aucun chemin de sortie vers Internet, même si son trafic interne au VPC continue de fonctionner normalement.",
+      "concept_tested": "absence_nat_bloque_sortie_internet"
+    },
+    {
+      "id_temp": "vpc-securite-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque mécanisme réseau à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Security group", "right": "Ensemble de règles de pare-feu 'stateful', appliqué au niveau d'une instance, autorisant automatiquement le trafic de retour d'une connexion déjà acceptée" },
+        { "left": "Network ACL", "right": "Ensemble de règles de pare-feu 'stateless', appliqué au niveau d'un sous-réseau, nécessitant des règles explicites distinctes pour le trafic entrant et sortant" },
+        { "left": "Bastion host", "right": "Point d'entrée unique et surveillé permettant d'accéder à des instances situées dans un sous-réseau privé" },
+        { "left": "Notation CIDR", "right": "Représentation d'une plage d'adresses IP, où le nombre après le '/' indique la taille du préfixe réseau fixe" }
+      ],
+      "correct_answer_explanation": "Ces mécanismes couvrent différentes couches de sécurité et d'organisation réseau d'un VPC : le security group filtre au niveau instance avec état, la network ACL filtre au niveau sous-réseau sans état, le bastion host centralise l'accès aux ressources privées, et la notation CIDR décrit les plages d'adresses utilisées.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Security group filtre par instance (stateful), network ACL par sous-réseau (stateless), bastion host centralise l'accès, CIDR décrit les plages d'adresses.",
+      "concept_tested": "mecanismes_securite_reseau_vpc"
+    },
+    {
+      "id_temp": "vpc-securite-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la segmentation d'un VPC en sous-réseaux publics et privés est-elle considérée comme une bonne pratique de sécurité, au-delà de la simple configuration des groupes de sécurité sur chaque instance individuellement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un groupe de sécurité mal configuré sur une seule instance ne peut techniquement jamais provoquer de faille de sécurité si l'instance se trouve dans un sous-réseau privé.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'elle ajoute une couche de protection supplémentaire (défense en profondeur) : même si un groupe de sécurité était mal configuré par erreur sur une ressource sensible placée dans un sous-réseau privé, celle-ci resterait tout de même inaccessible directement depuis Internet, faute de route existante vers une passerelle Internet pour ce sous-réseau.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'un sous-réseau privé chiffre automatiquement toutes les données qui y transitent, contrairement à un sous-réseau public.", "is_correct": false },
+        { "id": "d", "text": "Parce que la segmentation en sous-réseaux élimine complètement le besoin de configurer des groupes de sécurité sur les instances individuelles.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La segmentation en sous-réseaux publics et privés ajoute une couche de protection supplémentaire, indépendante des groupes de sécurité individuels : même si un groupe de sécurité était accidentellement mal configuré (par exemple trop permissif) sur une ressource sensible placée dans un sous-réseau privé, celle-ci resterait tout de même inaccessible directement depuis Internet, faute de route existante vers une passerelle Internet pour ce sous-réseau. C'est le principe de la défense en profondeur : plusieurs couches de protection indépendantes réduisent le risque qu'une seule erreur de configuration ne compromette totalement la sécurité.",
+      "wrong_answer_explanations": {
+        "a": "Un groupe de sécurité mal configuré reste un risque réel même dans un sous-réseau privé (par exemple pour un accès non autorisé depuis d'autres ressources internes au VPC) ; la segmentation réseau réduit ce risque, mais ne l'élimine pas totalement à elle seule.",
+        "c": "La segmentation en sous-réseaux publics et privés ne chiffre en rien automatiquement les données qui y transitent ; le chiffrement est un mécanisme distinct, à mettre en œuvre séparément si nécessaire.",
+        "d": "La segmentation en sous-réseaux ne remplace absolument pas le besoin de configurer des groupes de sécurité sur chaque instance ; ces deux mécanismes se complètent, ils ne s'excluent pas l'un l'autre."
+      },
+      "memory_tip": "La segmentation réseau ajoute une couche de défense en profondeur, indépendante des groupes de sécurité, réduisant l'impact d'une éventuelle erreur de configuration.",
+      "concept_tested": "principe_defense_en_profondeur_segmentation"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "VPC (Virtual Private Cloud)",
+      "short_definition": "Réseau virtuel privé et isolé, défini par le client au sein de l'infrastructure d'un fournisseur cloud.",
+      "concrete_example": "Un VPC en 10.0.0.0/16, divisé en sous-réseaux publics et privés pour une application web."
+    },
+    {
+      "term": "Sous-réseau public / privé",
+      "short_definition": "Sous-réseau accessible depuis Internet (public) ou sans accès direct entrant (privé), au sein d'un VPC.",
+      "concrete_example": "Le serveur web dans un sous-réseau public, la base de données dans un sous-réseau privé."
+    },
+    {
+      "term": "Passerelle NAT",
+      "short_definition": "Ressource permettant à un sous-réseau privé d'initier des connexions sortantes vers Internet, sans accès entrant direct.",
+      "concrete_example": "Une instance privée télécharge une mise à jour via la passerelle NAT, sans être elle-même joignable depuis Internet."
+    },
+    {
+      "term": "Bastion host",
+      "short_definition": "Point d'entrée unique et surveillé permettant d'accéder à des instances situées dans un sous-réseau privé.",
+      "concrete_example": "Un administrateur se connecte d'abord au bastion host, puis rebondit vers une instance privée depuis celui-ci."
+    }
+  ]
+}

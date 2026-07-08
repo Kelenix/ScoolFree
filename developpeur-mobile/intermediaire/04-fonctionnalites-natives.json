@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "intermediaire",
+  "module": "Fonctionnalités natives",
+  "lesson": {
+    "title": "Accéder à la caméra et à la géolocalisation en respectant les permissions",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "La caméra et la géolocalisation sont des ressources sensibles, potentiellement intrusives pour la vie privée. Les systèmes d'exploitation mobiles exigent qu'une application obtienne explicitement l'autorisation de l'utilisateur avant d'y accéder, autorisation pouvant être accordée ou refusée à tout moment."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Le statut d'une permission peut être accordé (granted), refusé (denied), ou pas encore déterminé. Il faut vérifier ce statut avant d'utiliser la fonctionnalité correspondante, plutôt que de supposer qu'elle est toujours accordée."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "getCurrentPositionAsync récupère la position actuelle une seule fois, ponctuellement. watchPositionAsync établit à l'inverse un suivi continu, appelant une fonction de rappel à chaque changement significatif de position."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "La précision (accuracy) demandée pour une géolocalisation représente un compromis entre précision obtenue et consommation de batterie. Un suivi continu (watchPositionAsync) doit être explicitement arrêté, généralement via la fonction de nettoyage d'un useEffect, pour éviter une consommation de batterie inutile après le démontage du composant."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Demander une permission ressemble à frapper avant d'entrer dans une pièce : l'utilisateur reste libre de refuser, et l'application doit s'adapter poliment à ce refus plutôt que de forcer l'entrée ou de rester plantée devant la porte sans explication."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "natif-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi une application React Native doit-elle explicitement demander une permission à l'exécution avant d'accéder à la caméra ou à la position géographique de l'utilisateur, plutôt que d'y accéder directement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que la caméra et la géolocalisation sont des ressources sensibles, potentiellement intrusives pour la vie privée de l'utilisateur ; les systèmes d'exploitation mobiles (iOS, Android) exigent qu'une application obtienne explicitement l'autorisation de l'utilisateur avant d'y accéder, cette autorisation pouvant être accordée ou refusée à tout moment.", "is_correct": true },
+        { "id": "b", "text": "Parce qu'il est techniquement impossible d'utiliser la caméra ou la géolocalisation sur un appareil mobile, ces fonctionnalités étant réservées exclusivement au système d'exploitation lui-même.", "is_correct": false },
+        { "id": "c", "text": "Parce que demander une permission accélère techniquement le temps de démarrage de l'application, indépendamment de la fonctionnalité réellement utilisée.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une application ne peut techniquement demander qu'une seule permission au total durant toute sa durée de vie, quelles que soient les fonctionnalités qu'elle propose.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La caméra et la géolocalisation sont des ressources sensibles, potentiellement intrusives pour la vie privée de l'utilisateur. Les systèmes d'exploitation mobiles exigent qu'une application obtienne explicitement l'autorisation de l'utilisateur avant d'y accéder, cette autorisation pouvant être accordée ou refusée à tout moment.",
+      "wrong_answer_explanations": {
+        "b": "Une application peut parfaitement utiliser la caméra ou la géolocalisation, à condition d'obtenir au préalable la permission nécessaire de l'utilisateur ; ce n'est absolument pas réservé au système d'exploitation.",
+        "c": "Demander une permission n'a aucun effet sur la vitesse de démarrage de l'application ; c'est une étape de sécurité et de respect de la vie privée, indépendante des performances de démarrage.",
+        "d": "Une application peut parfaitement demander de nombreuses permissions différentes au cours de sa durée de vie (caméra, géolocalisation, notifications...), chacune étant gérée indépendamment."
+      },
+      "memory_tip": "L'accès à des ressources sensibles comme la caméra ou la géolocalisation nécessite une permission explicite de l'utilisateur, à tout moment révocable.",
+      "concept_tested": "raison_permission_explicite"
+    },
+    {
+      "id_temp": "natif-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Le statut d'une permission (comme celle de la caméra ou de la géolocalisation) peut généralement prendre l'une de plusieurs valeurs distinctes, comme accordée, refusée, ou pas encore déterminée ; il est nécessaire de vérifier ce statut avant de tenter d'utiliser la fonctionnalité correspondante, plutôt que de supposer qu'elle est toujours accordée.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : le statut d'une permission peut être accordé, refusé, ou pas encore déterminé. Il est nécessaire de vérifier ce statut avant d'utiliser la fonctionnalité correspondante, plutôt que de supposer qu'elle est toujours accordée.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : cette vérification systématique du statut est une bonne pratique essentielle pour éviter des comportements imprévisibles."
+      },
+      "memory_tip": "Toujours vérifier le statut d'une permission (accordée, refusée, indéterminée) avant d'utiliser la fonctionnalité correspondante.",
+      "concept_tested": "statuts_permission"
+    },
+    {
+      "id_temp": "natif-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la fonction demandant la permission de géolocalisation.",
+      "code_snippet": "const { status } = await Location.___();",
+      "choices": [
+        { "id": "a", "text": "getCurrentPositionAsync", "is_correct": false },
+        { "id": "b", "text": "requestForegroundPermissionsAsync", "is_correct": true },
+        { "id": "c", "text": "watchPositionAsync", "is_correct": false },
+        { "id": "d", "text": "getPermissionsAsync", "is_correct": false }
+      ],
+      "correct_answer_explanation": "requestForegroundPermissionsAsync déclenche la demande de permission de géolocalisation auprès de l'utilisateur, retournant un statut indiquant si elle a été accordée ou refusée.",
+      "wrong_answer_explanations": {
+        "a": "getCurrentPositionAsync récupère la position actuelle, mais ne déclenche pas elle-même la demande de permission auprès de l'utilisateur.",
+        "c": "watchPositionAsync établit un suivi continu de la position, mais ne déclenche pas elle-même la demande de permission initiale.",
+        "d": "getPermissionsAsync (lorsqu'elle existe) vérifie généralement un statut déjà existant, sans nécessairement déclencher une nouvelle demande auprès de l'utilisateur, contrairement à requestForegroundPermissionsAsync."
+      },
+      "memory_tip": "requestForegroundPermissionsAsync déclenche la demande de permission de géolocalisation auprès de l'utilisateur.",
+      "concept_tested": "definition_requestforegroundpermissionsasync"
+    },
+    {
+      "id_temp": "natif-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Si l'utilisateur refuse la permission de géolocalisation lorsqu'elle lui est demandée, que se passe-t-il lors de l'exécution de cette fonction ?",
+      "code_snippet": "async function obtenirPosition() {\n  const { status } = await Location.requestForegroundPermissionsAsync();\n  if (status !== 'granted') {\n    console.log('Permission refusée');\n    return;\n  }\n  const position = await Location.getCurrentPositionAsync({});\n  console.log(position.coords.latitude);\n}",
+      "choices": [
+        { "id": "a", "text": "La fonction affiche tout de même les coordonnées de l'utilisateur, la permission n'étant vérifiée qu'à titre informatif, sans réel effet bloquant sur l'accès à la position.", "is_correct": false },
+        { "id": "b", "text": "Une erreur bloquante interrompt immédiatement l'application, la vérification du statut de permission ne pouvant techniquement pas être placée à l'intérieur d'une fonction async.", "is_correct": false },
+        { "id": "c", "text": "'Permission refusée' est affiché dans la console, et la fonction s'arrête immédiatement via l'instruction return, sans jamais appeler Location.getCurrentPositionAsync ; la position de l'utilisateur n'est donc jamais récupérée ni affichée dans ce cas.", "is_correct": true },
+        { "id": "d", "text": "La fonction attend indéfiniment que l'utilisateur change d'avis et accorde la permission, sans jamais afficher aucun message ni terminer son exécution.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'Permission refusée' est affiché dans la console, et la fonction s'arrête immédiatement via l'instruction return, sans jamais appeler Location.getCurrentPositionAsync. La position de l'utilisateur n'est donc jamais récupérée ni affichée dans ce cas.",
+      "wrong_answer_explanations": {
+        "a": "La vérification du statut a justement un effet bloquant réel ici : la condition 'status !== granted' provoque un retour anticipé, empêchant tout accès ultérieur à la position.",
+        "b": "La vérification d'un statut de permission peut parfaitement être placée à l'intérieur d'une fonction async ; ce n'est absolument pas une source d'erreur bloquante.",
+        "d": "La fonction ne reste pas en attente indéfiniment ; elle affiche immédiatement le message et se termine via return, sans attendre un éventuel changement d'avis de l'utilisateur."
+      },
+      "memory_tip": "Un statut différent de 'granted' doit interrompre le flux avant toute tentative d'accès à la fonctionnalité protégée par la permission.",
+      "concept_tested": "fonctionnement_verification_statut_permission"
+    },
+    {
+      "id_temp": "natif-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque statut ou fonction liée aux permissions et à la géolocalisation à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "granted", "right": "Statut indiquant que l'utilisateur a accordé la permission demandée" },
+        { "left": "denied", "right": "Statut indiquant que l'utilisateur a refusé la permission demandée" },
+        { "left": "requestForegroundPermissionsAsync", "right": "Fonction déclenchant la demande de permission de géolocalisation auprès de l'utilisateur" },
+        { "left": "getCurrentPositionAsync", "right": "Fonction récupérant, une seule fois, la position géographique actuelle de l'appareil" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent le cycle de base d'un accès à la géolocalisation : demander la permission, vérifier son statut (accordé ou refusé), puis récupérer la position si elle est accordée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "granted/denied indiquent le statut, requestForegroundPermissionsAsync demande la permission, getCurrentPositionAsync récupère la position.",
+      "concept_tested": "elements_permissions_geolocalisation"
+    },
+    {
+      "id_temp": "natif-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il préférable d'afficher un message explicatif clair lorsque l'utilisateur refuse une permission (comme la géolocalisation), plutôt que de laisser l'application échouer silencieusement ou se bloquer ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un message explicatif transforme automatiquement un refus de permission en une acceptation, sans nouvelle intervention de l'utilisateur.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'il est techniquement obligatoire d'afficher un message pour que le statut de la permission soit correctement mémorisé par le système d'exploitation.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un message explicatif accélère techniquement le traitement interne du refus par le système d'exploitation, contrairement à une simple absence de message.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un refus de permission est un choix légitime de l'utilisateur, qui peut survenir pour de nombreuses raisons ; sans indication claire de ce qui se passe et pourquoi une fonctionnalité reste indisponible, l'utilisateur peut percevoir l'application comme buguée ou peu fiable, alors qu'un message explicatif lui permet de comprendre la situation et, éventuellement, de revenir sur son choix via les réglages de l'appareil.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un refus de permission est un choix légitime de l'utilisateur, qui peut survenir pour de nombreuses raisons. Sans indication claire de ce qui se passe et pourquoi une fonctionnalité reste indisponible, l'utilisateur peut percevoir l'application comme buguée ou peu fiable, alors qu'un message explicatif lui permet de comprendre la situation et, éventuellement, de revenir sur son choix via les réglages de l'appareil.",
+      "wrong_answer_explanations": {
+        "a": "Un message explicatif n'a aucun pouvoir de transformer automatiquement un refus en acceptation ; seul l'utilisateur peut changer d'avis, généralement via les réglages système de son appareil.",
+        "b": "Le statut d'une permission est mémorisé par le système d'exploitation indépendamment de tout message affiché par l'application ; ce n'est pas une obligation technique liée à l'affichage d'un message.",
+        "c": "Un message explicatif n'a aucun effet sur la vitesse de traitement interne du refus par le système d'exploitation ; il concerne uniquement la communication avec l'utilisateur."
+      },
+      "memory_tip": "Un message explicatif après un refus de permission évite de donner l'impression d'une application buguée, et aide l'utilisateur à comprendre la situation.",
+      "concept_tested": "importance_message_explicatif_permission_refusee"
+    },
+    {
+      "id_temp": "natif-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cet appel provoque une erreur ou un comportement imprévisible sur certains appareils, notamment lorsque l'application est utilisée pour la toute première fois. Quelle est la cause la plus probable de ce problème ?",
+      "code_snippet": "1: async function prendrePhoto() {\n2:   const photo = await Camera.takePictureAsync();\n3:   console.log(photo.uri);\n4: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : la fonction ne vérifie jamais, avant d'appeler Camera.takePictureAsync(), si la permission d'accès à la caméra a bien été demandée et accordée par l'utilisateur ; sans cette vérification préalable (via une fonction comme requestCameraPermissionsAsync, puis la vérification du statut retourné), la tentative d'accès à la caméra peut échouer ou provoquer un comportement imprévisible si la permission n'a pas encore été accordée.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : Camera.takePictureAsync() ne peut techniquement être appelée qu'une seule fois par application, un second appel provoquant systématiquement une erreur.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : console.log ne peut techniquement pas afficher une propriété comme 'uri' provenant d'un objet retourné par une fonction de caméra.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : une fonction interagissant avec la caméra ne peut techniquement pas être déclarée avec le mot-clé async, ce mot-clé étant réservé aux appels réseau uniquement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction ne vérifie jamais, avant d'appeler Camera.takePictureAsync(), si la permission d'accès à la caméra a bien été demandée et accordée par l'utilisateur. Sans cette vérification préalable, la tentative d'accès à la caméra peut échouer ou provoquer un comportement imprévisible si la permission n'a pas encore été accordée. Il faudrait d'abord demander la permission via une fonction dédiée, puis vérifier son statut avant d'appeler takePictureAsync.",
+      "wrong_answer_explanations": {
+        "b": "Camera.takePictureAsync() peut parfaitement être appelée plusieurs fois au cours de la vie d'une application, à chaque fois qu'une nouvelle photo est nécessaire ; ce n'est absolument pas limité à un seul appel.",
+        "c": "console.log peut parfaitement afficher n'importe quelle propriété d'un objet, y compris 'uri' provenant d'un objet retourné par une fonction de caméra ; ce n'est pas une restriction technique.",
+        "d": "Le mot-clé async peut parfaitement être utilisé pour n'importe quelle fonction retournant une Promise, y compris une fonction interagissant avec la caméra ; il n'est pas réservé aux seuls appels réseau."
+      },
+      "memory_tip": "Toujours vérifier la permission avant d'accéder à la caméra ou à toute autre ressource native sensible, surtout au tout premier usage.",
+      "concept_tested": "erreur_acces_camera_sans_verification_permission"
+    },
+    {
+      "id_temp": "natif-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'un flux de demande de permission avant d'utiliser une fonctionnalité native.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Si la permission est refusée, afficher un message explicatif à la place" },
+        { "id": "b", "text": "Appeler la fonction de demande de permission correspondante (caméra, géolocalisation...)" },
+        { "id": "c", "text": "Vérifier le statut retourné par cette demande" },
+        { "id": "d", "text": "Si la permission est accordée, utiliser la fonctionnalité native concernée" }
+      ],
+      "correct_order": ["b", "c", "d", "a"],
+      "correct_answer_explanation": "On appelle d'abord la fonction de demande de permission correspondante, puis on vérifie le statut retourné par cette demande. Si la permission est accordée, on utilise la fonctionnalité native concernée ; si elle est refusée, on affiche un message explicatif à la place.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Demander la permission → vérifier le statut → utiliser la fonctionnalité si accordée, sinon expliquer le refus.",
+      "concept_tested": "ordre_flux_demande_permission"
+    },
+    {
+      "id_temp": "natif-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : La précision demandée pour une géolocalisation (accuracy) représente un compromis : une précision très élevée consomme généralement davantage de batterie et prend plus de temps à être obtenue, alors qu'une précision plus modeste, suffisante pour de nombreux usages, permet d'économiser ces ressources.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : la précision demandée pour une géolocalisation représente un compromis entre précision obtenue et consommation de batterie ou temps d'obtention.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : demander systématiquement la précision maximale sans en avoir réellement besoin peut inutilement pénaliser la batterie de l'appareil."
+      },
+      "memory_tip": "Une précision de géolocalisation plus élevée consomme généralement plus de batterie et prend plus de temps à obtenir.",
+      "concept_tested": "compromis_precision_geolocalisation"
+    },
+    {
+      "id_temp": "natif-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la fonction récupérant la position actuelle une seule fois.",
+      "code_snippet": "const position = await Location.___({});\nconsole.log(position.coords.latitude);",
+      "choices": [
+        { "id": "a", "text": "watchPositionAsync", "is_correct": false },
+        { "id": "b", "text": "getCurrentPositionAsync", "is_correct": true },
+        { "id": "c", "text": "requestForegroundPermissionsAsync", "is_correct": false },
+        { "id": "d", "text": "getLastKnownPositionAsync", "is_correct": false }
+      ],
+      "correct_answer_explanation": "getCurrentPositionAsync récupère, une seule fois, la position géographique actuelle de l'appareil, adaptée par exemple à l'affichage initial d'une carte.",
+      "wrong_answer_explanations": {
+        "a": "watchPositionAsync établit un suivi continu, appelant une fonction de rappel à chaque changement de position, pas une récupération ponctuelle unique.",
+        "c": "requestForegroundPermissionsAsync demande la permission de géolocalisation, mais ne récupère pas elle-même la position actuelle.",
+        "d": "getLastKnownPositionAsync (lorsqu'elle existe) retourne généralement une position mise en cache précédemment, potentiellement moins à jour que celle obtenue via getCurrentPositionAsync."
+      },
+      "memory_tip": "getCurrentPositionAsync récupère la position actuelle une seule fois, ponctuellement.",
+      "concept_tested": "definition_getcurrentpositionasync"
+    },
+    {
+      "id_temp": "natif-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Quelle est la différence essentielle entre Location.getCurrentPositionAsync et Location.watchPositionAsync, et quand privilégier l'une plutôt que l'autre ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "getCurrentPositionAsync ne peut techniquement être appelée qu'une seule fois par application, tandis que watchPositionAsync peut être appelée un nombre illimité de fois.", "is_correct": false },
+        { "id": "b", "text": "watchPositionAsync retourne systématiquement une position moins précise que getCurrentPositionAsync, quelle que soit la configuration utilisée.", "is_correct": false },
+        { "id": "c", "text": "getCurrentPositionAsync récupère la position actuelle une seule fois, ponctuellement, adaptée par exemple à l'affichage initial d'une carte ; watchPositionAsync, à l'inverse, établit un suivi continu, appelant une fonction de rappel à chaque changement significatif de position, plus adapté par exemple à une application de navigation en temps réel devant suivre un déplacement en cours.", "is_correct": true },
+        { "id": "d", "text": "getCurrentPositionAsync fonctionne uniquement sur iOS, tandis que watchPositionAsync fonctionne uniquement sur Android, les deux plateformes n'offrant pas les mêmes fonctions de géolocalisation.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "getCurrentPositionAsync récupère la position actuelle une seule fois, ponctuellement, adaptée par exemple à l'affichage initial d'une carte. watchPositionAsync, à l'inverse, établit un suivi continu, appelant une fonction de rappel à chaque changement significatif de position, plus adapté par exemple à une application de navigation en temps réel devant suivre un déplacement en cours.",
+      "wrong_answer_explanations": {
+        "a": "getCurrentPositionAsync peut parfaitement être appelée plusieurs fois au cours de la vie d'une application, à chaque fois qu'une position ponctuelle est nécessaire ; ce n'est pas limité à un seul appel.",
+        "b": "La précision retournée par watchPositionAsync dépend de la configuration (accuracy) fournie, pas d'une infériorité systématique par rapport à getCurrentPositionAsync.",
+        "d": "Ces deux fonctions sont disponibles aussi bien sur iOS que sur Android ; ce n'est absolument pas une distinction liée à la plateforme."
+      },
+      "memory_tip": "getCurrentPositionAsync est ponctuelle ; watchPositionAsync établit un suivi continu, appelant une fonction de rappel à chaque changement.",
+      "concept_tested": "difference_getcurrentposition_watchposition"
+    },
+    {
+      "id_temp": "natif-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Quel comportement problématique ce composant risque-t-il de provoquer une fois l'utilisateur ayant quitté l'écran EcranCarte ?",
+      "code_snippet": "function EcranCarte() {\n  useEffect(() => {\n    Location.watchPositionAsync({}, (position) => {\n      console.log(position.coords.latitude);\n    });\n  }, []);\n\n  return <Carte />;\n}",
+      "choices": [
+        { "id": "a", "text": "Aucun problème particulier ; watchPositionAsync s'arrête toujours automatiquement dès que le composant ayant déclenché l'appel est démonté, sans action supplémentaire nécessaire.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu se produit immédiatement à l'affichage du composant, watchPositionAsync ne pouvant techniquement pas être appelée à l'intérieur d'un useEffect.", "is_correct": false },
+        { "id": "c", "text": "Le composant Carte cesse immédiatement de s'afficher dès que watchPositionAsync est appelée, cette fonction bloquant systématiquement le rendu de tout composant l'utilisant.", "is_correct": false },
+        { "id": "d", "text": "Le suivi de position continue de s'exécuter en arrière-plan même après que l'utilisateur a quitté l'écran, car aucune fonction de nettoyage n'est retournée par le useEffect pour arrêter ce suivi (habituellement via la méthode remove() de l'abonnement retourné par watchPositionAsync) ; cela peut consommer inutilement de la batterie tant que ce suivi n'est pas explicitement arrêté.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le suivi de position continue de s'exécuter en arrière-plan même après que l'utilisateur a quitté l'écran, car aucune fonction de nettoyage n'est retournée par le useEffect pour arrêter ce suivi. Il faudrait conserver l'abonnement retourné par watchPositionAsync et appeler sa méthode remove() dans une fonction de nettoyage, afin d'arrêter le suivi lors du démontage du composant.",
+      "wrong_answer_explanations": {
+        "a": "watchPositionAsync ne s'arrête jamais automatiquement au démontage du composant ; il faut explicitement arrêter le suivi via la méthode remove() de l'abonnement retourné, dans une fonction de nettoyage.",
+        "b": "watchPositionAsync peut parfaitement être appelée à l'intérieur d'un useEffect ; c'est même l'emplacement recommandé pour ce type d'effet de bord déclenché à l'affichage du composant.",
+        "c": "watchPositionAsync n'a aucun effet bloquant sur le rendu du composant Carte ; elle s'exécute en arrière-plan, sans empêcher l'affichage normal du reste du composant."
+      },
+      "memory_tip": "Un suivi de position (watchPositionAsync) doit être explicitement arrêté via remove() dans la fonction de nettoyage d'un useEffect.",
+      "concept_tested": "bug_suivi_position_jamais_arrete"
+    },
+    {
+      "id_temp": "natif-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette application continue de suivre la position de l'utilisateur en arrière-plan bien après qu'il ait quitté l'écran EcranCarte, consommant une quantité de batterie anormalement élevée. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function EcranCarte() {\n2:   useEffect(() => {\n3:     Location.watchPositionAsync({}, (position) => {\n4:       console.log(position.coords.latitude);\n5:     });\n6:   }, []);\n7: \n8:   return <Carte />;\n9: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 2-6 : le useEffect ne retourne aucune fonction de nettoyage arrêtant le suivi de position démarré par watchPositionAsync ; il faudrait conserver l'abonnement retourné par cette fonction (généralement via await, dans une fonction async imbriquée) et appeler sa méthode remove() dans une fonction de nettoyage retournée par le useEffect, afin d'arrêter le suivi lors du démontage du composant.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : la fonction de rappel transmise à watchPositionAsync ne peut techniquement être appelée qu'une seule fois au total, quelle que soit la durée réelle du suivi de position.", "is_correct": false },
+        { "id": "c", "text": "Ligne 6 : le tableau de dépendances vide ([]) empêche techniquement watchPositionAsync de démarrer le moindre suivi de position, quelle que soit la configuration utilisée.", "is_correct": false },
+        { "id": "d", "text": "Ligne 8 : le composant Carte doit obligatoirement appeler lui-même Location.watchPositionAsync en son sein, un appel effectué depuis le composant parent EcranCarte étant techniquement sans effet.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le useEffect ne retourne aucune fonction de nettoyage arrêtant le suivi de position démarré par watchPositionAsync. Il faudrait conserver l'abonnement retourné par cette fonction et appeler sa méthode remove() dans une fonction de nettoyage retournée par le useEffect, afin d'arrêter le suivi lors du démontage du composant.",
+      "wrong_answer_explanations": {
+        "b": "La fonction de rappel transmise à watchPositionAsync est appelée à chaque changement significatif de position, potentiellement de nombreuses fois, pas une seule fois au total.",
+        "c": "Un tableau de dépendances vide signifie que l'effet ne s'exécute qu'une seule fois, après le premier rendu ; cela n'empêche absolument pas watchPositionAsync de démarrer normalement le suivi de position lors de cette unique exécution.",
+        "d": "Location.watchPositionAsync peut parfaitement être appelée depuis le composant parent EcranCarte, indépendamment du composant Carte affiché ; ce n'est pas une contrainte technique liée au composant précis appelant cette fonction."
+      },
+      "memory_tip": "Sans fonction de nettoyage arrêtant un abonnement watchPositionAsync, le suivi de position continue après le démontage du composant.",
+      "concept_tested": "erreur_absence_nettoyage_watchposition"
+    },
+    {
+      "id_temp": "natif-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept lié aux fonctionnalités natives à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "watchPositionAsync", "right": "Fonction établissant un suivi continu de la position, appelant une fonction de rappel à chaque changement significatif" },
+        { "left": "Compromis de précision (accuracy)", "right": "Arbitrage entre précision de la position obtenue et consommation de batterie ou temps d'obtention" },
+        { "left": "Permission refusée (denied)", "right": "Choix légitime de l'utilisateur nécessitant un message explicatif plutôt qu'un échec silencieux ou un blocage" },
+        { "left": "Nettoyage d'un abonnement de suivi", "right": "Action arrêtant un suivi de position en cours (via remove()), généralement effectuée dans la fonction de nettoyage d'un useEffect" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les bonnes pratiques d'utilisation de la géolocalisation continue : watchPositionAsync suit la position, l'accuracy arbitre précision et consommation, un refus doit être expliqué, et un suivi doit être proprement arrêté.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "watchPositionAsync suit en continu, accuracy arbitre précision/batterie, un refus s'explique, un suivi s'arrête via remove() en nettoyage.",
+      "concept_tested": "concepts_fonctionnalites_natives_synthese"
+    },
+    {
+      "id_temp": "natif-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la gestion rigoureuse des permissions et l'arrêt correct des fonctionnalités natives continues (comme le suivi de position) sont-elles particulièrement importantes en développement mobile, au-delà de la simple correction fonctionnelle du code ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible de publier une application sur un store officiel si elle demande ne serait-ce qu'une seule permission à l'utilisateur.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'elles touchent directement à la confiance de l'utilisateur (via un accès respectueux et transparent à des données sensibles comme sa position ou son image) et à des ressources limitées de l'appareil (comme la batterie) ; une permission mal gérée ou un suivi de position jamais arrêté peuvent dégrader l'expérience perçue de l'application, voire inciter l'utilisateur à la désinstaller.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois les permissions correctement demandées, il devient inutile de continuer à tester l'application sur différents appareils avant sa publication.", "is_correct": false },
+        { "id": "d", "text": "Parce que la gestion des permissions remplace entièrement le besoin de gérer un état de chargement lors de l'utilisation d'une fonctionnalité native comme la géolocalisation.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ces bonnes pratiques touchent directement à la confiance de l'utilisateur, via un accès respectueux et transparent à des données sensibles, et à des ressources limitées de l'appareil comme la batterie. Une permission mal gérée ou un suivi de position jamais arrêté peuvent dégrader l'expérience perçue de l'application, voire inciter l'utilisateur à la désinstaller, comme démontré dans les exemples de ce module.",
+      "wrong_answer_explanations": {
+        "a": "De très nombreuses applications publiées sur les stores officiels demandent des permissions (caméra, géolocalisation, notifications...) ; ce n'est absolument pas interdit, à condition de le faire de façon transparente et justifiée.",
+        "c": "Une gestion correcte des permissions ne dispense en rien de tester l'application sur différents appareils avant sa publication, ce test restant essentiel pour la qualité globale de l'application.",
+        "d": "La gestion des permissions et la gestion d'un état de chargement sont deux préoccupations complémentaires, pas substituables l'une à l'autre ; une fonctionnalité native peut nécessiter les deux simultanément."
+      },
+      "memory_tip": "Une permission mal gérée ou un suivi natif jamais arrêté nuisent à la confiance de l'utilisateur et aux ressources limitées de l'appareil.",
+      "concept_tested": "importance_gestion_permissions_ressources"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Statut de permission (granted/denied)",
+      "short_definition": "Résultat d'une demande de permission, indiquant si l'utilisateur l'a accordée (granted) ou refusée (denied).",
+      "concrete_example": "if (status !== 'granted') { afficherMessageExplicatif(); }"
+    },
+    {
+      "term": "requestForegroundPermissionsAsync",
+      "short_definition": "Fonction déclenchant la demande de permission de géolocalisation auprès de l'utilisateur.",
+      "concrete_example": "const { status } = await Location.requestForegroundPermissionsAsync();"
+    },
+    {
+      "term": "getCurrentPositionAsync",
+      "short_definition": "Fonction récupérant, une seule fois, la position géographique actuelle de l'appareil.",
+      "concrete_example": "const position = await Location.getCurrentPositionAsync({});"
+    },
+    {
+      "term": "watchPositionAsync",
+      "short_definition": "Fonction établissant un suivi continu de la position, appelant une fonction de rappel à chaque changement significatif, à arrêter explicitement via remove().",
+      "concrete_example": "const abonnement = await Location.watchPositionAsync({}, callback); puis abonnement.remove();"
+    }
+  ]
+}

@@ -5,6 +5,90 @@
 
 ---
 
+## ADR-011 — Isolation par compte du cache local + backup Android désactivé
+
+- **Date** : 2026-07-08
+- **Statut** : Accepté
+- **Décideur** : Claude (rôle : mobile-architect). Déclencheur : bug remonté par les tests —
+  après réinstallation + création d'un **nouveau** compte, les données de l'**ancien** compte
+  réapparaissaient, et le code de parrainage était **identique** entre plusieurs comptes.
+- **Contexte** : le stockage local (`SharedPreferences`) était traité comme source de vérité,
+  était **partagé entre comptes** sur l'appareil, **restauré par l'auto-backup Android** à la
+  réinstallation (`allowBackup` par défaut = true), et le code de parrainage était **généré
+  localement** (donc dupliqué / restauré).
+- **Décision** :
+  1. **Base = source de vérité** ; le local n'est qu'un **cache lié à un compte**. Une clé
+     `local.ownerUserId` marque le propriétaire du cache ; à la connexion, si le compte diffère,
+     le cache local est **purgé** (`SessionSyncService`) puis rechargé depuis le serveur → aucune
+     fuite d'un compte vers un autre.
+  2. **Backup Android désactivé** : `allowBackup="false"` + `dataExtractionRules` (API 31+) +
+     `backup_rules` (< 31) excluant `sharedpref`/`file`/`database` → une réinstallation repart
+     propre, la restauration se fait par la **reconnexion** au compte.
+  3. **Code de parrainage déterministe par compte** : `accountReferralCode(userId)` dérivé de
+     l'UUID du compte (unique, stable), plus aucune génération/stockage local comme vérité.
+- **Alternatives écartées** : purge du local au logout uniquement (fragile hors-ligne / si le
+  process est tué) ; garder l'auto-backup en excluant seulement certaines clés (fragile, oublis).
+- **Conséquences** : à la réinstallation sans reconnexion, les données locales-seules sont perdues
+  (attendu : elles vivent en base). Impose que le build corrigé soit **redéployé** (le build en
+  test fermé au 2026-07-08 ne contient pas ces correctifs → base montre encore onboarding=false).
+- **Impact** : fonctionnel majeur (intégrité des comptes) / confiance utilisateur.
+
+---
+
+## ADR-010 — Profils publics : lecture inter-utilisateurs via RPC SECURITY DEFINER
+
+- **Date** : 2026-07-08
+- **Statut** : Accepté
+- **Décideur** : Claude (rôle : mobile-architect / security-engineer).
+- **Contexte** : Inc-24 (INTAKE 5.2) exige un profil public **opt-in strict** avec **contrôle
+  granulaire** (parcours/badges/rang/stats). La RLS de `users` est own-row : un utilisateur ne peut
+  pas lire la ligne d'un autre. Exposer ces données ne doit pas ouvrir la table.
+- **Décision** : Garder la RLS `users` **inchangée** et exposer le profil public **uniquement** via
+  une RPC `get_public_profile(p_code)` `security definer` (migration 0011), qui : (a) renvoie NULL si
+  le profil n'est pas `is_public` ou si le code est inconnu ; (b) applique le **gating par section
+  côté serveur** (une donnée n'est renvoyée que si sa section — ou les badges qui en dérivent — est
+  visible). Code partageable stable `public_code` (dérivé de `md5(id)`, unique). Accès **par
+  partage + code** (pas de recherche/deep-link : périmètre Inc-25). Réutilise `rankForXp` et
+  `evaluateBadges` côté client via un `ProgressState` synthétique (pas de duplication de logique).
+- **Alternatives écartées** : (a) policy RLS SELECT « public » sur `users` → exposerait toute la
+  ligne et complexifierait le gating par colonne ; (b) table miroir `public_profiles` dénormalisée →
+  synchronisation en plus, pas nécessaire au volume actuel ; (c) recherche par nom → c'est Inc-25.
+- **Conséquences** : migration 0011 à appliquer en prod (comme 0010, écriture bloquée en mode auto →
+  application manuelle utilisateur). Le contrôle de visibilité est réellement appliqué en base (pas
+  seulement à l'affichage). Réglages hydratés à la connexion (serveur = autorité, ADR-009).
+- **Impact** : légal (RGPD — exposition de données, opt-in strict + granularité) / fonctionnel majeur.
+
+---
+
+## ADR-009 — Persistance serveur : couche de synchro local ↔ Supabase à la connexion
+
+- **Date** : 2026-07-07
+- **Statut** : Accepté
+- **Décideur** : Claude (rôle : mobile-architect / backend-engineer).
+- **Contexte** : Les tests fermés ont révélé que **rien** ne remontait en base (onboarding,
+  objectif, niveau, métier recommandé, premium, progression) et que la progression était perdue à
+  la reconnexion. Causes : l'onboarding précède la création du compte (donc `saveOnboarding`
+  s'exécutait sans session), et progression/premium n'étaient stockés que localement (aucune table
+  serveur de progression).
+- **Décision** : Le **stockage local reste le cache/offline** ; une **couche de synchro** pousse
+  chaque mutation vers Supabase et **hydrate le local à chaque connexion** (`SessionSyncService`
+  branché sur le listener d'auth). Nouvelle table `public.user_progress` (miroir de
+  `ProgressState`, RLS own-row, créée par le trigger `handle_new_user`). Règles de réconciliation :
+  progression = **« le plus haut XP gagne »** (fusion non destructive) ; premium = `local || serveur` ;
+  onboarding = local prioritaire s'il est terminé, sinon restauré depuis le serveur.
+- **Alternatives écartées** : (a) tout réécrire en « serveur source de vérité stricte » avec
+  chargement bloquant à l'ouverture → onboarding avant compte impossible, UX hors-ligne cassée ;
+  (b) déplacer l'onboarding après la création du compte → refonte du parcours + du routeur, plus
+  risqué ; (c) sync uniquement à la déconnexion → perte de données si l'app est tuée.
+- **Conséquences** : la migration `0010` doit être appliquée en prod pour activer la persistance de
+  la progression (les correctifs onboarding/premium sur `users` fonctionnent sans elle). Écritures
+  best-effort (échecs réseau avalés) : le local reste jouable hors-ligne, la base se resynchronise à
+  la connexion suivante. Auto-réparation des comptes existants au 1er lancement de l'app corrigée.
+- **Impact** : fonctionnel majeur / données (persistance) — pas d'impact financier direct (le
+  premium réel reste piloté par RevenueCat, ADR non modifié).
+
+---
+
 ## ADR-008 — Hors-ligne : assouplissement contrôlé de l'anti-triche via packs
 
 - **Date** : 2026-07-02

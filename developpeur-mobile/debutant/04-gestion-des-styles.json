@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "debutant",
+  "module": "Gestion des styles",
+  "lesson": {
+    "title": "Styliser une interface de façon adaptable",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "StyleSheet.create regroupe plusieurs styles nommés, référencés ensuite via ce nom (comme styles.titre) plutôt que redéfinis en ligne. Les propriétés de style utilisent le camelCase JavaScript ('backgroundColor'), jamais la syntaxe CSS classique avec tiret ('background-color')."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Les valeurs numériques des styles (comme width: 100) ne portent aucune unité explicite : elles représentent des pixels indépendants de la densité de l'écran, interprétés nativement selon la densité réelle de chaque appareil."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "L'API Dimensions permet de récupérer la largeur et la hauteur actuelles de l'écran, via Dimensions.get('window'). Une dimension en pourcentage (comme width: '80%') est calculée relativement au conteneur parent, s'adaptant automatiquement à différentes tailles d'écran."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Platform.OS indique la plateforme d'exécution ('ios' ou 'android'). Platform.select permet d'obtenir directement une valeur différente selon la plateforme, utile pour adapter certains styles sans dupliquer tout le code."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Styliser avec des valeurs fixes en pixels ressemble à coudre un vêtement à une seule taille : il ne conviendra qu'à une morphologie précise. Utiliser des pourcentages, Dimensions ou Flexbox revient à coudre un vêtement ajustable, qui s'adapte à des silhouettes variées, comme les écrans mobiles variés."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "styles-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce que StyleSheet.create, utilisé pour définir les styles d'un composant en React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une fonction fournie par React Native permettant de définir un objet regroupant plusieurs styles nommés, chacun étant ensuite référencé via ce nom (par exemple styles.titre) plutôt que redéfini directement en ligne dans le JSX.", "is_correct": true },
+        { "id": "b", "text": "Un composant visuel affichant une feuille de style éditable directement par l'utilisateur final de l'application.", "is_correct": false },
+        { "id": "c", "text": "Un fichier CSS externe, au format identique à celui utilisé en développement web classique, importé tel quel dans un composant React Native.", "is_correct": false },
+        { "id": "d", "text": "Une base de données stockant les préférences visuelles choisies par chaque utilisateur de l'application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "StyleSheet.create permet de définir un objet regroupant plusieurs styles nommés, chacun étant ensuite référencé via ce nom (par exemple styles.titre) plutôt que redéfini directement en ligne dans le JSX, ce qui améliore la lisibilité et la réutilisation des styles.",
+      "wrong_answer_explanations": {
+        "b": "StyleSheet.create n'est pas un composant visuel affichable ; c'est une fonction utilitaire manipulée dans le code, invisible pour l'utilisateur final.",
+        "c": "React Native n'utilise pas de fichiers CSS classiques ; les styles sont définis via des objets JavaScript, avec des propriétés en camelCase.",
+        "d": "StyleSheet.create ne stocke aucune préférence utilisateur ; c'est un simple regroupement de styles définis par le développeur dans le code source."
+      },
+      "memory_tip": "StyleSheet.create regroupe des styles nommés, référencés ensuite via leur nom plutôt que redéfinis en ligne.",
+      "concept_tested": "definition_stylesheet_create"
+    },
+    {
+      "id_temp": "styles-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Les valeurs numériques utilisées dans les styles React Native (comme width: 100) ne portent aucune unité explicite (pas de 'px') ; elles représentent des pixels indépendants de la densité de l'écran, interprétés nativement selon la densité réelle de chaque appareil.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : les valeurs numériques des styles React Native ne portent aucune unité explicite comme 'px'. Elles représentent des pixels indépendants de la densité de l'écran, une unité interprétée nativement selon la densité réelle de chaque appareil.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : contrairement au CSS web où l'on écrit souvent '100px', React Native attend simplement le nombre 100, sans unité, interprété comme un pixel indépendant de la densité de l'écran."
+      },
+      "memory_tip": "Les valeurs numériques de style en React Native n'ont pas d'unité explicite ; ce sont des pixels indépendants de la densité de l'écran.",
+      "concept_tested": "unites_style_react_native"
+    },
+    {
+      "id_temp": "styles-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de l'API permettant de récupérer la largeur actuelle de l'écran.",
+      "code_snippet": "Pour récupérer par exemple la largeur actuelle de l'écran de l'appareil, on peut utiliser l'appel ___.get('window').width.",
+      "choices": [
+        { "id": "a", "text": "Platform", "is_correct": false },
+        { "id": "b", "text": "Dimensions", "is_correct": true },
+        { "id": "c", "text": "StyleSheet", "is_correct": false },
+        { "id": "d", "text": "Layout", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'API Dimensions permet de récupérer la largeur et la hauteur actuelles de l'écran de l'appareil, via l'appel Dimensions.get('window').width (ou .height).",
+      "wrong_answer_explanations": {
+        "a": "Platform fournit des informations sur la plateforme d'exécution (iOS ou Android), pas sur les dimensions de l'écran.",
+        "c": "StyleSheet sert à regrouper des styles nommés ; il ne fournit aucune méthode pour récupérer les dimensions de l'écran.",
+        "d": "Layout n'est pas une API standard de React Native pour récupérer les dimensions de l'écran ; c'est Dimensions qui remplit ce rôle."
+      },
+      "memory_tip": "Dimensions.get('window') retourne un objet contenant la largeur et la hauteur actuelles de l'écran.",
+      "concept_tested": "definition_dimensions_api"
+    },
+    {
+      "id_temp": "styles-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Si le composant Bouton est utilisé avec la prop estActif définie à true, quelle couleur de fond sera appliquée à la View ?",
+      "code_snippet": "const styles = StyleSheet.create({\n  base: { padding: 10, backgroundColor: 'gray' },\n  actif: { backgroundColor: 'blue' }\n});\n\nfunction Bouton({ estActif }) {\n  return (\n    <View style={[styles.base, estActif && styles.actif]} />\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Gris, la propriété backgroundColor du style 'actif' n'ayant techniquement jamais d'effet lorsqu'elle est combinée à un autre style dans un tableau.", "is_correct": false },
+        { "id": "b", "text": "Aucune couleur ne sera appliquée, un tableau de styles ne pouvant techniquement contenir qu'un seul objet de style valide à la fois.", "is_correct": false },
+        { "id": "c", "text": "Bleu, car lorsqu'un tableau de styles est fourni à la prop style, les styles sont fusionnés dans l'ordre, chaque propriété définie dans un style ultérieur du tableau (ici 'actif', incluant backgroundColor: 'blue') remplaçant la même propriété définie dans un style antérieur (ici 'base', qui définissait backgroundColor: 'gray').", "is_correct": true },
+        { "id": "d", "text": "Une erreur de rendu se produira, l'expression 'estActif && styles.actif' n'étant techniquement pas une syntaxe valide à l'intérieur d'un tableau de styles.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Lorsqu'un tableau de styles est fourni à la prop style, les styles sont fusionnés dans l'ordre : chaque propriété définie dans un style ultérieur remplace la même propriété définie dans un style antérieur. Ici, 'actif' (backgroundColor: 'blue') est appliqué après 'base' (backgroundColor: 'gray'), donc la couleur finale est bleue.",
+      "wrong_answer_explanations": {
+        "a": "C'est l'inverse : le style ultérieur dans le tableau (ici 'actif') remplace bien la propriété commune définie dans le style antérieur ('base').",
+        "b": "Un tableau de styles peut parfaitement contenir plusieurs objets de style valides simultanément, fusionnés dans l'ordre ; ce n'est pas limité à un seul objet.",
+        "d": "L'expression 'condition && style' est une syntaxe JavaScript parfaitement valide et couramment utilisée dans un tableau de styles pour appliquer un style de façon conditionnelle."
+      },
+      "memory_tip": "Dans un tableau de styles, chaque style ultérieur remplace les propriétés communes définies par un style antérieur.",
+      "concept_tested": "composition_tableau_styles"
+    },
+    {
+      "id_temp": "styles-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque outil ou mécanisme de style à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "StyleSheet.create", "right": "Fonction regroupant plusieurs styles nommés, référencés ensuite via ce nom plutôt que redéfinis en ligne" },
+        { "left": "Dimensions", "right": "API permettant de récupérer la largeur et la hauteur actuelles de l'écran de l'appareil" },
+        { "left": "Platform.OS", "right": "Valeur indiquant la plateforme d'exécution actuelle ('ios' ou 'android'), utile pour adapter certains styles" },
+        { "left": "Tableau de styles ([styles.a, styles.b])", "right": "Mécanisme de composition fusionnant plusieurs styles dans l'ordre, chaque style ultérieur pouvant remplacer les propriétés communes d'un style antérieur" }
+      ],
+      "correct_answer_explanation": "Ces outils permettent ensemble de construire des styles organisés (StyleSheet.create), adaptables à la taille de l'écran (Dimensions), adaptables à la plateforme (Platform.OS), et composables (tableau de styles).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "StyleSheet.create regroupe, Dimensions mesure l'écran, Platform.OS identifie la plateforme, le tableau de styles compose.",
+      "concept_tested": "outils_gestion_styles"
+    },
+    {
+      "id_temp": "styles-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi utilise-t-on souvent des dimensions basées sur un pourcentage (comme width: '80%') plutôt que des valeurs fixes en pixels pour construire une mise en page adaptable à différents appareils ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une valeur en pourcentage est techniquement toujours convertie automatiquement en une valeur fixe identique de 100 pixels, quel que soit l'appareil.", "is_correct": false },
+        { "id": "b", "text": "Parce que les valeurs en pixels sont totalement interdites par React Native, seules les valeurs en pourcentage étant acceptées dans les styles.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une valeur en pourcentage empêche techniquement tout redimensionnement ultérieur du composant, contrairement à une valeur fixe en pixels.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une valeur en pourcentage est calculée relativement à la taille du conteneur parent, s'adaptant ainsi automatiquement à différentes tailles d'écran ou d'orientations, contrairement à une valeur fixe en pixels qui resterait identique quelle que soit la taille réelle de l'appareil, produisant potentiellement une mise en page mal proportionnée sur certains appareils.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une valeur en pourcentage est calculée relativement à la taille du conteneur parent, s'adaptant automatiquement à différentes tailles d'écran ou d'orientations. Une valeur fixe en pixels resterait identique quelle que soit la taille réelle de l'appareil, produisant potentiellement une mise en page mal proportionnée sur certains appareils.",
+      "wrong_answer_explanations": {
+        "a": "Une valeur en pourcentage n'est jamais convertie en une valeur fixe identique pour tous les appareils ; elle est au contraire recalculée relativement à la taille réelle du conteneur parent, qui varie selon l'appareil.",
+        "b": "Les valeurs fixes en pixels sont parfaitement acceptées par React Native ; ce n'est pas une syntaxe interdite, simplement moins adaptable aux différentes tailles d'écran.",
+        "c": "Une valeur en pourcentage n'empêche absolument pas un redimensionnement ultérieur ; elle se recalcule au contraire automatiquement si la taille du conteneur parent change."
+      },
+      "memory_tip": "Une dimension en pourcentage s'adapte à la taille du conteneur parent, contrairement à une valeur fixe en pixels.",
+      "concept_tested": "avantage_dimensions_pourcentage"
+    },
+    {
+      "id_temp": "styles-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "La couleur de fond attendue ('white') ne s'applique jamais à la carte utilisant ce style. Quelle est la cause du problème ?",
+      "code_snippet": "1: const styles = StyleSheet.create({\n2:   carte: {\n3:     padding: 12,\n4:     'background-color': 'white'\n5:   }\n6: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 4 : la propriété est écrite 'background-color' (syntaxe CSS classique avec un tiret), alors que React Native attend des noms de propriétés en camelCase, comme en JavaScript ('backgroundColor') ; une clé non reconnue comme 'background-color' est simplement ignorée, sans erreur bloquante.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : la propriété padding ne peut techniquement pas être définie avant une propriété de couleur dans un même objet de style.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : StyleSheet.create ne peut techniquement contenir qu'une seule propriété de style par objet nommé, jamais plusieurs simultanément.", "is_correct": false },
+        { "id": "d", "text": "Ligne 5 : la valeur 'white' n'est techniquement pas reconnue par React Native ; seule une valeur hexadécimale comme '#FFFFFF' serait acceptée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La propriété est écrite 'background-color' (syntaxe CSS classique avec un tiret), alors que React Native attend des noms de propriétés en camelCase, comme en JavaScript ('backgroundColor'). Une clé non reconnue comme 'background-color' est simplement ignorée, sans erreur bloquante, ce qui explique que la couleur ne s'applique jamais. Il faudrait corriger la ligne 4 en 'backgroundColor: \\'white\\''.",
+      "wrong_answer_explanations": {
+        "b": "L'ordre des propriétés au sein d'un objet de style n'a strictement aucune importance en JavaScript ; padding peut parfaitement être défini avant ou après n'importe quelle autre propriété.",
+        "c": "Un objet de style nommé au sein de StyleSheet.create peut parfaitement contenir plusieurs propriétés simultanément (comme padding et backgroundColor) ; ce n'est pas limité à une seule.",
+        "d": "La valeur 'white' est un nom de couleur parfaitement reconnu par React Native, au même titre que les valeurs hexadécimales comme '#FFFFFF' ; ce n'est pas la source du problème."
+      },
+      "memory_tip": "Les propriétés de style React Native s'écrivent en camelCase JavaScript ('backgroundColor'), jamais en syntaxe CSS avec tiret ('background-color').",
+      "concept_tested": "erreur_syntaxe_camelcase_style"
+    },
+    {
+      "id_temp": "styles-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques pour définir et appliquer un style à un composant.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Appliquer ce style au composant via sa prop style" },
+        { "id": "b", "text": "Importer StyleSheet depuis react-native" },
+        { "id": "c", "text": "Référencer un style précis via son nom, comme styles.titre" },
+        { "id": "d", "text": "Définir un objet de styles nommés via StyleSheet.create" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On importe d'abord StyleSheet, puis on définit un objet de styles nommés via StyleSheet.create. On référence ensuite un style précis via son nom (comme styles.titre), avant de l'appliquer finalement au composant via sa prop style.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Importer StyleSheet → définir les styles nommés → référencer un style par son nom → l'appliquer via la prop style.",
+      "concept_tested": "ordre_definition_application_style"
+    },
+    {
+      "id_temp": "styles-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Platform.OS permet de connaître la plateforme d'exécution actuelle ('ios' ou 'android'), ce qui permet par exemple d'appliquer des styles légèrement différents selon la plateforme, sans devoir maintenir deux bases de code entièrement séparées.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : Platform.OS retourne 'ios' ou 'android' selon la plateforme d'exécution, permettant d'adapter certains styles (par exemple une ombre différente entre iOS et Android) tout en conservant une seule base de code commune.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : Platform.OS est justement conçu pour permettre ce type d'adaptation ciblée selon la plateforme, sans dupliquer l'ensemble du code de l'application."
+      },
+      "memory_tip": "Platform.OS retourne 'ios' ou 'android', permettant d'adapter certains styles sans dupliquer toute la base de code.",
+      "concept_tested": "definition_platform_os"
+    },
+    {
+      "id_temp": "styles-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la méthode permettant d'obtenir directement une valeur différente selon la plateforme.",
+      "code_snippet": "L'expression Platform.___ permet d'obtenir directement une valeur parmi plusieurs, différente selon que l'application s'exécute sur iOS ou sur Android, en un seul appel plutôt qu'avec une condition explicite répétée à chaque usage.",
+      "choices": [
+        { "id": "a", "text": "OS", "is_correct": false },
+        { "id": "b", "text": "select", "is_correct": true },
+        { "id": "c", "text": "Version", "is_correct": false },
+        { "id": "d", "text": "Constants", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Platform.select({ ios: ..., android: ... }) permet d'obtenir directement une valeur différente selon la plateforme, en un seul appel plutôt qu'avec une condition explicite répétée basée sur Platform.OS à chaque usage.",
+      "wrong_answer_explanations": {
+        "a": "Platform.OS retourne simplement la chaîne 'ios' ou 'android' ; il faudrait ensuite écrire soi-même une condition pour choisir une valeur, contrairement à Platform.select qui le fait directement.",
+        "c": "Platform.Version fournit un numéro de version du système d'exploitation, pas un mécanisme de sélection de valeur selon la plateforme.",
+        "d": "Platform.Constants n'est pas la méthode standard utilisée pour sélectionner directement une valeur différente selon la plateforme ; c'est Platform.select qui remplit ce rôle."
+      },
+      "memory_tip": "Platform.select({ ios, android }) retourne directement la valeur correspondant à la plateforme actuelle.",
+      "concept_tested": "definition_platform_select"
+    },
+    {
+      "id_temp": "styles-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Au-delà de la simple lisibilité, quel avantage technique StyleSheet.create apporte-t-il par rapport à la définition de styles sous forme de simples objets JavaScript littéraux recréés à chaque rendu ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il transforme automatiquement chaque style en une classe CSS globale partagée par l'ensemble des composants de l'application, comme en développement web classique.", "is_correct": false },
+        { "id": "b", "text": "Il chiffre automatiquement les valeurs de style, empêchant toute inspection de l'interface par un outil de débogage externe.", "is_correct": false },
+        { "id": "c", "text": "Il permet à React Native de référencer chaque style via un identifiant, plutôt que de recréer un nouvel objet JavaScript à chaque rendu du composant ; cela peut réduire le travail de sérialisation des styles lors de leur transmission au code natif, et permet également à React Native de signaler certaines erreurs de style invalides dès la définition.", "is_correct": true },
+        { "id": "d", "text": "Il rend chaque style accessible et modifiable directement par n'importe quel composant de l'application, sans jamais avoir besoin de l'importer explicitement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "StyleSheet.create permet à React Native de référencer chaque style via un identifiant, plutôt que de recréer un nouvel objet JavaScript à chaque rendu du composant. Cela peut réduire le travail de sérialisation des styles lors de leur transmission au code natif, et permet également à React Native de signaler certaines erreurs de style invalides dès la définition, plutôt que silencieusement au moment du rendu.",
+      "wrong_answer_explanations": {
+        "a": "React Native ne produit pas de DOM ni de classes CSS globales ; StyleSheet.create reste un mécanisme interne à JavaScript, sans équivalent direct avec les classes CSS du web.",
+        "b": "StyleSheet.create ne chiffre absolument aucune valeur de style ; les styles restent parfaitement inspectables via les outils de débogage React Native habituels.",
+        "d": "Un style défini via StyleSheet.create doit toujours être explicitement importé (ou défini localement) et référencé dans le composant qui l'utilise ; il n'est pas automatiquement accessible partout sans import."
+      },
+      "memory_tip": "StyleSheet.create référence les styles par identifiant plutôt que de les recréer à chaque rendu, et permet une validation plus précoce des styles invalides.",
+      "concept_tested": "avantage_technique_stylesheet_create"
+    },
+    {
+      "id_temp": "styles-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Si la largeur de l'écran de l'appareil (Dimensions.get('window').width) est de 400, quelle sera la largeur appliquée au style 'carte' ?",
+      "code_snippet": "const { width } = Dimensions.get('window');\n\nconst styles = StyleSheet.create({\n  carte: {\n    width: width * 0.5\n  }\n});",
+      "choices": [
+        { "id": "a", "text": "400, la multiplication par 0.5 n'ayant techniquement aucun effet sur une valeur obtenue via Dimensions.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu, une valeur de style ne pouvant techniquement pas être calculée dynamiquement à partir d'une expression JavaScript.", "is_correct": false },
+        { "id": "c", "text": "0.5, seule la valeur littérale multipliée étant conservée, indépendamment de la largeur réelle de l'écran.", "is_correct": false },
+        { "id": "d", "text": "200, car la largeur récupérée dynamiquement via Dimensions.get('window').width (400) est multipliée par 0.5, permettant de calculer une largeur proportionnelle à la taille réelle de l'écran de l'appareil plutôt que d'utiliser une valeur fixe.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La largeur récupérée dynamiquement via Dimensions.get('window').width (400) est multipliée par 0.5, ce qui donne 200. Cette approche permet de calculer une largeur proportionnelle à la taille réelle de l'écran de l'appareil plutôt que d'utiliser une valeur fixe identique sur tous les appareils.",
+      "wrong_answer_explanations": {
+        "a": "La multiplication par 0.5 a bien un effet réel : elle réduit de moitié la valeur de largeur récupérée dynamiquement, ce n'est pas une opération ignorée.",
+        "b": "Une valeur de style peut parfaitement être calculée dynamiquement à partir d'une expression JavaScript, comme une multiplication ; ce n'est absolument pas une source d'erreur.",
+        "c": "La valeur finale correspond bien au résultat du calcul (400 * 0.5 = 200), pas à la seule valeur littérale du facteur de multiplication (0.5)."
+      },
+      "memory_tip": "Une largeur calculée dynamiquement via Dimensions permet d'obtenir une proportion réelle de la taille de l'écran, plutôt qu'une valeur fixe.",
+      "concept_tested": "calcul_dimension_dynamique"
+    },
+    {
+      "id_temp": "styles-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Sur un appareil dont l'écran est plus étroit que 350 unités de large, cette carte déborde de l'écran et devient partiellement invisible. Quelle est la cause de ce problème de conception ?",
+      "code_snippet": "1: const styles = StyleSheet.create({\n2:   carte: {\n3:     width: 350,\n4:     height: 200\n5:   }\n6: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : la largeur de la carte est fixée à une valeur absolue en pixels (350), indépendante de la taille réelle de l'écran de l'appareil ; sur un appareil à écran plus étroit, cette valeur fixe dépasse la largeur disponible, provoquant un débordement, alors qu'une largeur basée sur un pourcentage (comme '90%') ou calculée dynamiquement via Dimensions se serait adaptée à la taille réelle de l'écran.", "is_correct": true },
+        { "id": "b", "text": "Ligne 4 : il est techniquement impossible de définir une hauteur fixe en pixels dans un style React Native, seule une hauteur en pourcentage étant acceptée.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : StyleSheet.create ne peut techniquement pas être utilisé pour styliser un composant destiné à s'afficher sur plusieurs tailles d'écran différentes.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : la valeur 350 dépasse une limite technique maximale de 300 imposée par React Native pour la propriété width.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La largeur de la carte est fixée à une valeur absolue en pixels (350), indépendante de la taille réelle de l'écran de l'appareil. Sur un appareil à écran plus étroit, cette valeur fixe dépasse la largeur disponible, provoquant un débordement. Une largeur basée sur un pourcentage (comme '90%') ou calculée dynamiquement via Dimensions se serait adaptée à la taille réelle de l'écran, évitant ce problème.",
+      "wrong_answer_explanations": {
+        "b": "Une hauteur fixe en pixels est parfaitement valide et couramment utilisée en React Native ; ce n'est pas une syntaxe interdite.",
+        "c": "StyleSheet.create peut parfaitement être utilisé pour des composants destinés à s'afficher sur plusieurs tailles d'écran ; le problème vient du choix d'une valeur fixe, pas de l'outil utilisé pour définir le style.",
+        "d": "Il n'existe aucune limite technique maximale de 300 imposée par React Native pour la propriété width ; des valeurs bien supérieures sont parfaitement acceptées."
+      },
+      "memory_tip": "Une largeur fixe en pixels ne s'adapte à aucune taille d'écran ; préférer un pourcentage ou un calcul dynamique via Dimensions pour une mise en page adaptable.",
+      "concept_tested": "erreur_largeur_fixe_non_adaptable"
+    },
+    {
+      "id_temp": "styles-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque mécanisme de style adaptable à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Dimensions.get('window')", "right": "Retourne un objet contenant notamment la largeur et la hauteur actuelles de l'écran de l'appareil" },
+        { "left": "Platform.select({...})", "right": "Retourne directement une valeur différente selon la plateforme d'exécution (iOS ou Android), sans condition explicite répétée" },
+        { "left": "Valeur numérique sans unité (ex: width: 100)", "right": "Représente un pixel indépendant de la densité de l'écran, interprété nativement selon la densité réelle de chaque appareil" },
+        { "left": "Dimension en pourcentage (ex: width: '80%')", "right": "Valeur calculée relativement à la taille du conteneur parent, s'adaptant automatiquement à différentes tailles d'écran" }
+      ],
+      "correct_answer_explanation": "Ces mécanismes permettent ensemble de construire des interfaces adaptables : Dimensions mesure l'écran, Platform.select adapte selon la plateforme, les valeurs sans unité s'interprètent selon la densité de l'écran, et le pourcentage s'adapte au conteneur parent.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Dimensions mesure l'écran, Platform.select adapte à la plateforme, le pixel sans unité s'adapte à la densité, le pourcentage s'adapte au parent.",
+      "concept_tested": "mecanismes_style_adaptable"
+    },
+    {
+      "id_temp": "styles-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il important, dès la construction des premiers écrans, de privilégier des dimensions basées sur un pourcentage, sur Dimensions, ou sur Flexbox plutôt que des valeurs fixes en pixels codées en dur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'utiliser une seule valeur fixe en pixels n'importe où dans un style React Native, sous peine d'erreur bloquante.", "is_correct": false },
+        { "id": "b", "text": "Parce que les appareils mobiles présentent une grande diversité de tailles et de résolutions d'écran ; une mise en page reposant uniquement sur des valeurs fixes en pixels risque de mal s'adapter à certains appareils (débordement, éléments trop petits ou disproportionnés), alors qu'une approche basée sur le pourcentage, Dimensions ou Flexbox s'ajuste plus naturellement à la taille réelle de chaque écran.", "is_correct": true },
+        { "id": "c", "text": "Parce que les valeurs fixes en pixels ralentissent techniquement le temps de démarrage de l'application, contrairement aux valeurs en pourcentage.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une fois cette approche adoptée, il devient inutile de tester l'application sur plus d'un seul appareil avant sa publication.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les appareils mobiles présentent une grande diversité de tailles et de résolutions d'écran. Une mise en page reposant uniquement sur des valeurs fixes en pixels risque de mal s'adapter à certains appareils (comme démontré dans ce module avec le débordement de carte), alors qu'une approche basée sur le pourcentage, Dimensions ou Flexbox s'ajuste plus naturellement à la taille réelle de chaque écran.",
+      "wrong_answer_explanations": {
+        "a": "Une valeur fixe en pixels reste parfaitement valide techniquement dans un style React Native ; ce n'est pas interdit, simplement moins adaptable dans certains contextes.",
+        "c": "Le choix entre valeurs fixes en pixels et valeurs en pourcentage n'a aucun impact mesurable sur le temps de démarrage de l'application ; ce sont deux syntaxes de style traitées de façon comparable.",
+        "d": "Adopter des dimensions adaptables réduit certains risques, mais ne dispense absolument pas de tester l'application sur plusieurs appareils réels avant sa publication."
+      },
+      "memory_tip": "La diversité des tailles d'écran mobiles rend les valeurs fixes en pixels risquées ; préférer pourcentage, Dimensions ou Flexbox.",
+      "concept_tested": "importance_dimensions_adaptables"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "StyleSheet.create",
+      "short_definition": "Fonction regroupant plusieurs styles nommés, référencés ensuite via ce nom plutôt que redéfinis en ligne.",
+      "concrete_example": "const styles = StyleSheet.create({ titre: { fontSize: 20 } }); puis <Text style={styles.titre}>."
+    },
+    {
+      "term": "Dimensions",
+      "short_definition": "API permettant de récupérer la largeur et la hauteur actuelles de l'écran de l'appareil.",
+      "concrete_example": "const { width } = Dimensions.get('window'); pour connaître la largeur disponible."
+    },
+    {
+      "term": "Platform.OS / Platform.select",
+      "short_definition": "Mécanismes permettant d'adapter du code ou des styles selon la plateforme d'exécution (iOS ou Android).",
+      "concrete_example": "Platform.select({ ios: { shadowOpacity: 0.2 }, android: { elevation: 4 } }) pour une ombre adaptée à chaque plateforme."
+    },
+    {
+      "term": "Dimension en pourcentage",
+      "short_definition": "Valeur de style calculée relativement à la taille du conteneur parent, s'adaptant automatiquement à différentes tailles d'écran.",
+      "concrete_example": "width: '90%' occupe 90% de la largeur du conteneur parent, quelle que soit la taille réelle de l'écran."
+    }
+  ]
+}

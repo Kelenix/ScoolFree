@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "intermediaire",
+  "module": "ORM — Concepts et migrations",
+  "lesson": {
+    "title": "Manipuler une base de données via des objets",
+    "duration_estimate_minutes": 7,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un ORM (Object-Relational Mapping) est une bibliothèque qui traduit des objets du code (comme une classe Utilisateur) en lignes de tables relationnelles, et inversement, permettant de manipuler une base de données sans écrire directement de SQL brut."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une migration est un fichier décrivant une modification précise du schéma de la base de données (créer une table, ajouter une colonne), versionné comme du code, permettant de reproduire ou d'annuler ces changements de façon fiable sur différents environnements."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un modèle, dans un ORM, représente une table sous forme de classe ou d'objet JavaScript, avec des méthodes permettant de créer, lire, modifier ou supprimer des lignes sans écrire de requête SQL manuelle pour chaque opération courante."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Un ORM fonctionne comme un traducteur simultané entre deux langues : le développeur pense et écrit en objets JavaScript, l'ORM traduit silencieusement ces manipulations en requêtes SQL compréhensibles par la base de données, et inversement pour les résultats renvoyés."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "orm-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Qu'est-ce qu'un ORM (Object-Relational Mapping) ?",
+      "code_snippet": "const utilisateur = await Utilisateur.findOne({ where: { id: 5 } });",
+      "choices": [
+        { "id": "a", "text": "Une bibliothèque traduisant des objets du code en lignes de tables relationnelles, et inversement, permettant de manipuler une base de données sans écrire directement de SQL brut.", "is_correct": true },
+        { "id": "b", "text": "Un nouveau langage de requête remplaçant complètement SQL dans tous les contextes.", "is_correct": false },
+        { "id": "c", "text": "Un type de base de données NoSQL spécialisé dans le stockage d'objets JavaScript.", "is_correct": false },
+        { "id": "d", "text": "Un outil exclusivement dédié à la sauvegarde automatique d'une base de données.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un ORM (Object-Relational Mapping) fait le lien entre le monde orienté objet du code applicatif et le monde relationnel d'une base de données SQL. Il permet d'écrire des manipulations sous forme d'objets et de méthodes (comme Utilisateur.findOne()), que l'ORM traduit ensuite en requêtes SQL appropriées, exécutées sur la base de données, puis traduit les résultats obtenus en objets JavaScript exploitables directement dans le code.",
+      "wrong_answer_explanations": {
+        "b": "Un ORM ne remplace pas SQL ; il génère lui-même des requêtes SQL en coulisses, et il reste souvent possible d'écrire du SQL brut directement quand une manipulation plus fine ou spécifique est nécessaire.",
+        "c": "Un ORM n'est pas une base de données ; c'est une bibliothèque qui s'interface avec une base de données relationnelle existante (comme PostgreSQL ou MySQL), traduisant les manipulations entre les deux mondes.",
+        "d": "Un ORM ne s'occupe pas de sauvegarde de données ; son rôle est de faciliter la manipulation courante des données (lecture, écriture) via des objets, pas la gestion de sauvegardes."
+      },
+      "memory_tip": "Un ORM traduit entre objets JavaScript et lignes de tables relationnelles, dans les deux sens.",
+      "concept_tested": "definition_orm"
+    },
+    {
+      "id_temp": "orm-002",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : une migration décrit une modification précise du schéma de base de données, versionnée comme du code, permettant de reproduire ces changements de façon identique sur plusieurs environnements (développement, production).",
+      "code_snippet": "exports.up = (knex) => knex.schema.createTable(\"produits\", (table) => {\n  table.increments(\"id\");\n  table.string(\"nom\");\n});",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Une migration est un fichier de code (souvent versionné avec Git, comme le reste du code source) décrivant précisément une modification du schéma, comme la création d'une table ou l'ajout d'une colonne. En exécutant ces migrations dans l'ordre sur n'importe quel environnement (une nouvelle machine de développement, un serveur de production), on obtient un schéma de base de données identique et reproductible, plutôt que de devoir reproduire manuellement chaque modification.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la raison d'être principale des migrations, précisément conçues pour rendre les modifications de schéma reproductibles et versionnées, comme n'importe quel autre code source."
+      },
+      "memory_tip": "Une migration versionne une modification de schéma, la rendant reproductible sur différents environnements.",
+      "concept_tested": "definition_migration"
+    },
+    {
+      "id_temp": "orm-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le terme désignant, dans un ORM, la représentation d'une table sous forme de classe ou d'objet JavaScript.",
+      "code_snippet": "class Utilisateur extends ___ {\n  // définition des colonnes\n}",
+      "choices": [
+        { "id": "a", "text": "Modele", "is_correct": false },
+        { "id": "b", "text": "Model", "is_correct": true },
+        { "id": "c", "text": "Table", "is_correct": false },
+        { "id": "d", "text": "Schema", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Dans la plupart des ORM JavaScript (comme Sequelize), une classe étendant Model représente un modèle, c'est-à-dire une table de la base de données. Cette classe définit les colonnes attendues et expose des méthodes (comme findOne, create, update) permettant de manipuler les lignes de cette table sans écrire de requête SQL manuelle pour chaque opération courante.",
+      "wrong_answer_explanations": {
+        "a": "'Modele' (avec un accent, en français) n'est pas le nom de classe standard utilisé par les ORM JavaScript, qui utilisent généralement une terminologie anglaise comme Model.",
+        "c": "'Table' n'est généralement pas le nom de la classe de base à étendre pour créer un modèle dans les ORM JavaScript courants ; le terme technique standard est Model.",
+        "d": "'Schema' désigne plutôt la structure complète d'une base de données ou, dans certains contextes (comme Mongoose pour MongoDB), une définition de structure, mais ce n'est pas le terme utilisé pour représenter une table individuelle dans la plupart des ORM relationnels."
+      },
+      "memory_tip": "Une classe étendant Model représente typiquement une table dans un ORM JavaScript.",
+      "concept_tested": "terminologie_classe_model_orm"
+    },
+    {
+      "id_temp": "orm-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec cet ORM, que fait cet appel ?",
+      "code_snippet": "const nouveauProduit = await Produit.create({ nom: \"Clavier\", prix: 25 });",
+      "choices": [
+        { "id": "a", "text": "Il recherche un produit existant nommé 'Clavier' dans la table, sans en créer de nouveau.", "is_correct": false },
+        { "id": "b", "text": "Il supprime tous les produits existants nommés 'Clavier' de la table.", "is_correct": false },
+        { "id": "c", "text": "Il insère une nouvelle ligne dans la table produits, avec 'Clavier' comme nom et 25 comme prix, et renvoie l'objet créé.", "is_correct": true },
+        { "id": "d", "text": "Il modifie le prix de tous les produits existants pour qu'il vaille 25.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La méthode create(), fournie par la plupart des ORM sur un modèle, insère une nouvelle ligne dans la table correspondante, avec les valeurs fournies dans l'objet passé en argument. Ici, une nouvelle ligne est créée dans la table produits, avec nom valant 'Clavier' et prix valant 25, et la méthode renvoie généralement l'objet nouvellement créé, incluant souvent son id généré automatiquement par la base de données.",
+      "wrong_answer_explanations": {
+        "a": "create() insère toujours une nouvelle ligne ; pour rechercher une ligne existante sans en créer de nouvelle, il faudrait utiliser une méthode comme findOne(), pas create().",
+        "b": "create() ajoute des données, il n'en supprime jamais ; la suppression relèverait d'une méthode distincte comme destroy() ou delete(), selon l'ORM utilisé.",
+        "d": "create() insère une toute nouvelle ligne ; il ne modifie jamais les lignes déjà existantes, une opération qui relèverait plutôt d'une méthode comme update()."
+      },
+      "memory_tip": "La méthode create() d'un modèle ORM insère une nouvelle ligne, avec les valeurs fournies, et renvoie généralement l'objet créé.",
+      "concept_tested": "methode_create_orm"
+    },
+    {
+      "id_temp": "orm-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque méthode courante d'un ORM à son équivalent en opération CRUD.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "create()", "right": "Insère une nouvelle ligne (équivalent à INSERT INTO)" },
+        { "left": "findOne() / findAll()", "right": "Récupère une ou plusieurs lignes existantes (équivalent à SELECT)" },
+        { "left": "update()", "right": "Modifie une ou plusieurs lignes existantes (équivalent à UPDATE)" },
+        { "left": "destroy() / delete()", "right": "Supprime une ou plusieurs lignes existantes (équivalent à DELETE)" }
+      ],
+      "correct_answer_explanation": "Ces méthodes courantes d'un ORM correspondent directement aux quatre opérations CRUD vues avec SQL brut : create() pour insérer, findOne()/findAll() pour lire, update() pour modifier, et destroy() (ou delete(), selon l'ORM) pour supprimer. Cette correspondance directe permet de retrouver rapidement ses repères en passant du SQL brut à un ORM, ou inversement.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "create, find, update, destroy : les méthodes ORM correspondant directement aux opérations CRUD INSERT, SELECT, UPDATE, DELETE.",
+      "concept_tested": "correspondance_methodes_orm_crud"
+    },
+    {
+      "id_temp": "orm-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi les migrations sont-elles généralement préférées à des modifications manuelles et directes du schéma d'une base de données de production ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une modification manuelle directe est techniquement impossible sur une base de données en production, quel que soit le système utilisé.", "is_correct": false },
+        { "id": "b", "text": "Les migrations remplacent complètement le besoin de sauvegarder une base de données avant une modification importante.", "is_correct": false },
+        { "id": "c", "text": "Une migration s'exécute systématiquement plus rapidement qu'une modification manuelle équivalente.", "is_correct": false },
+        { "id": "d", "text": "Les migrations, versionnées comme du code, permettent de suivre précisément l'historique des changements de schéma, de les reproduire de façon identique sur plusieurs environnements, et de les annuler proprement si nécessaire.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une modification manuelle directe du schéma (via un client SQL, par exemple) n'est généralement pas tracée nulle part de façon fiable, rendant difficile de savoir précisément quels changements ont été appliqués, dans quel ordre, et comment les reproduire sur un autre environnement (une nouvelle machine de développement, un environnement de test). Les migrations, en tant que fichiers de code versionnés, documentent cet historique de façon explicite et permettent de rejouer (ou d'annuler) ces changements de façon fiable et reproductible, partout où l'application est déployée.",
+      "wrong_answer_explanations": {
+        "a": "Il reste tout à fait possible de modifier manuellement le schéma d'une base de données en production via un client SQL direct ; ce n'est techniquement pas impossible, seulement risqué et peu traçable, ce qui justifie la préférence pour les migrations.",
+        "b": "Les migrations et les sauvegardes sont deux pratiques complémentaires mais distinctes ; les migrations ne remplacent jamais le besoin de sauvegarder une base de données avant une modification structurelle importante, une précaution indépendante.",
+        "c": "La vitesse d'exécution d'une migration est généralement comparable à celle d'une modification manuelle équivalente ; l'avantage des migrations n'est pas la rapidité d'exécution, mais la traçabilité et la reproductibilité."
+      },
+      "memory_tip": "Les migrations versionnent l'historique des changements de schéma, les rendant reproductibles et réversibles sur tout environnement.",
+      "concept_tested": "avantage_migrations_vs_modification_manuelle"
+    },
+    {
+      "id_temp": "orm-007",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette migration ne peut jamais être annulée proprement, car elle ne définit qu'une seule direction de changement. Quelle ligne pose problème ?",
+      "code_snippet": "1: exports.up = (knex) => knex.schema.createTable(\"commentaires\", (table) => {\n2:   table.increments(\"id\");\n3:   table.text(\"contenu\");\n4: });\n5:\n6: // Fin du fichier de migration",
+      "choices": [
+        { "id": "a", "text": "Ligne 6 : le fichier ne définit qu'une fonction up (créant la table), sans définir la fonction down correspondante (qui devrait la supprimer), rendant impossible d'annuler proprement cette migration avec les outils standards prévus à cet effet.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une migration bien structurée définit généralement deux fonctions complémentaires : up, qui applique le changement (ici, créer la table), et down, qui l'annule (ici, supprimer cette même table, par exemple avec knex.schema.dropTable(\"commentaires\")). Sans cette fonction down, les outils de migration standards ne peuvent pas annuler ce changement de façon automatisée et fiable si nécessaire, par exemple en cas d'erreur découverte après l'application de la migration.",
+      "wrong_answer_explanations": {
+        "b": "La définition de la colonne id auto-incrémentée est syntaxiquement correcte.",
+        "c": "La définition de la colonne contenu de type texte est syntaxiquement correcte.",
+        "d": "La définition de la fonction up est syntaxiquement correcte et fonctionnellement complète pour créer la table."
+      },
+      "memory_tip": "Une migration bien conçue définit toujours ses deux fonctions complémentaires up et down, pour permettre une annulation propre.",
+      "concept_tested": "absence_fonction_down_migration"
+    },
+    {
+      "id_temp": "orm-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'ajout d'une nouvelle colonne à une table existante via une migration.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Générer un nouveau fichier de migration vide via l'outil en ligne de commande de l'ORM." },
+        { "id": "b", "text": "Définir la fonction up, ajoutant la nouvelle colonne à la table concernée." },
+        { "id": "c", "text": "Définir la fonction down, supprimant cette même colonne, pour permettre l'annulation." },
+        { "id": "d", "text": "Exécuter la migration pour appliquer effectivement ce changement au schéma de la base de données." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Ajouter une colonne via une migration suit cette progression logique : on génère d'abord un nouveau fichier de migration (souvent horodaté pour préserver l'ordre chronologique), on y définit la fonction up décrivant le changement souhaité, on définit la fonction down correspondante pour permettre une annulation propre si nécessaire, puis on exécute enfin cette migration pour appliquer réellement le changement au schéma de la base de données concernée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Générer le fichier, définir up puis down, puis exécuter la migration : les étapes typiques d'une modification de schéma versionnée.",
+      "concept_tested": "etapes_ajout_colonne_migration"
+    },
+    {
+      "id_temp": "orm-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : un ORM empêche complètement d'écrire du SQL brut, quelle que soit la situation, forçant systématiquement l'utilisation exclusive de ses propres méthodes.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'affirmation est fausse. La plupart des ORM proposent une méthode permettant d'exécuter du SQL brut directement (comme sequelize.query() dans Sequelize), pour les cas où une requête complexe serait difficile ou peu performante à exprimer via les méthodes habituelles de l'ORM. L'ORM simplifie les opérations courantes, mais ne verrouille généralement pas complètement l'accès au SQL natif lorsque c'est réellement nécessaire.",
+      "wrong_answer_explanations": {
+        "a": "Cette réponse surestimerait la rigidité des ORM courants, qui offrent presque toujours une échappatoire pour exécuter du SQL brut quand les méthodes habituelles ne suffisent pas à exprimer un besoin précis."
+      },
+      "memory_tip": "La plupart des ORM permettent d'exécuter du SQL brut en complément, pour les cas où leurs méthodes habituelles ne suffisent pas.",
+      "concept_tested": "possibilite_sql_brut_avec_orm"
+    },
+    {
+      "id_temp": "orm-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la fonction d'une migration permettant d'annuler le changement appliqué par la fonction up.",
+      "code_snippet": "exports.___ = (knex) => knex.schema.dropTable(\"commentaires\");",
+      "choices": [
+        { "id": "a", "text": "undo", "is_correct": false },
+        { "id": "b", "text": "down", "is_correct": true },
+        { "id": "c", "text": "revert", "is_correct": false },
+        { "id": "d", "text": "cancel", "is_correct": false }
+      ],
+      "correct_answer_explanation": "down est le nom conventionnel de la fonction, dans la plupart des outils de migration (comme Knex), décrivant comment annuler le changement appliqué par la fonction up correspondante. Ici, si up créait la table commentaires, down la supprime, permettant de revenir proprement à l'état précédent du schéma si nécessaire.",
+      "wrong_answer_explanations": {
+        "a": "'undo' n'est pas le nom conventionnel utilisé par la plupart des outils de migration JavaScript courants pour cette fonction.",
+        "c": "'revert' n'est pas le nom conventionnel utilisé par la plupart des outils de migration JavaScript courants, bien que le concept soit similaire.",
+        "d": "'cancel' n'est pas le nom conventionnel utilisé par la plupart des outils de migration JavaScript courants pour cette fonction."
+      },
+      "memory_tip": "down est la fonction conventionnelle annulant le changement appliqué par up dans une migration.",
+      "concept_tested": "nom_fonction_down_migration"
+    },
+    {
+      "id_temp": "orm-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi un ORM propose-t-il souvent des méthodes pour définir des relations entre modèles (comme hasMany ou belongsTo), plutôt que de laisser le développeur écrire manuellement chaque jointure SQL ?",
+      "code_snippet": "Utilisateur.hasMany(Commande);\nCommande.belongsTo(Utilisateur);",
+      "choices": [
+        { "id": "a", "text": "Ces méthodes interdisent complètement d'écrire une jointure SQL manuelle si nécessaire, dans tous les cas.", "is_correct": false },
+        { "id": "b", "text": "Ces méthodes remplacent complètement le besoin de définir des clés étrangères dans le schéma réel de la base de données.", "is_correct": false },
+        { "id": "c", "text": "Définir ces relations une fois permet ensuite de récupérer facilement des données associées (comme les commandes d'un utilisateur) via des méthodes simples de l'ORM, sans réécrire la logique de jointure à chaque nouvelle requête concernée.", "is_correct": true },
+        { "id": "d", "text": "Ces méthodes ne fonctionnent que pour des relations entre exactement deux tables, jamais plus.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En définissant une fois la relation entre deux modèles (comme Utilisateur.hasMany(Commande), signifiant qu'un utilisateur peut avoir plusieurs commandes), l'ORM peut ensuite générer automatiquement les jointures nécessaires pour des opérations courantes, comme récupérer un utilisateur avec toutes ses commandes associées en une seule méthode, plutôt que d'écrire manuellement la jointure SQL correspondante à chaque nouvelle requête ayant besoin de cette même relation.",
+      "wrong_answer_explanations": {
+        "a": "Définir une relation via l'ORM n'empêche jamais d'écrire une jointure SQL manuelle si un besoin précis et complexe le justifie ; l'ORM simplifie les cas courants, sans verrouiller l'accès au SQL natif.",
+        "b": "Définir une relation dans l'ORM (au niveau du code applicatif) ne remplace pas la nécessité de définir réellement une clé étrangère dans le schéma de la base de données elle-même, pour garantir l'intégrité des données au niveau du moteur de base de données.",
+        "d": "Ces méthodes de relation peuvent être combinées pour représenter des schémas impliquant de nombreuses tables reliées entre elles, pas seulement deux à la fois."
+      },
+      "memory_tip": "Définir une relation une fois dans l'ORM simplifie la récupération de données associées, sans réécrire la jointure à chaque requête.",
+      "concept_tested": "avantage_relations_orm"
+    },
+    {
+      "id_temp": "orm-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec ces modèles reliés par une relation hasMany/belongsTo, que renvoie cet appel incluant l'option d'inclusion ?",
+      "code_snippet": "const utilisateur = await Utilisateur.findOne({\n  where: { id: 1 },\n  include: Commande\n});\nconsole.log(utilisateur.Commandes);",
+      "choices": [
+        { "id": "a", "text": "undefined, car include ne fonctionne jamais avec findOne(), uniquement avec findAll().", "is_correct": false },
+        { "id": "b", "text": "Une erreur de syntaxe, car include n'est pas une option reconnue par les ORM courants.", "is_correct": false },
+        { "id": "c", "text": "Uniquement le nombre total de commandes associées, sans le détail de chacune d'elles.", "is_correct": false },
+        { "id": "d", "text": "Un tableau contenant les commandes associées à cet utilisateur, récupérées automatiquement grâce à la relation définie et à l'option include précisée dans la requête.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'option include, combinée à une relation préalablement définie (comme Utilisateur.hasMany(Commande)), indique à l'ORM de récupérer non seulement l'utilisateur demandé, mais aussi ses commandes associées, en générant automatiquement la jointure SQL nécessaire en coulisses. Le résultat, utilisateur.Commandes (le nom exact de cette propriété dépendant des conventions de l'ORM utilisé), contient alors un tableau des commandes liées à cet utilisateur précis.",
+      "wrong_answer_explanations": {
+        "a": "L'option include fonctionne aussi bien avec findOne() qu'avec findAll() dans la plupart des ORM courants ; ce n'est pas une fonctionnalité réservée à une seule de ces méthodes.",
+        "b": "include est une option standard et largement supportée par de nombreux ORM JavaScript (comme Sequelize) pour charger des données associées via une relation définie.",
+        "c": "include récupère le détail complet de chaque ligne associée, pas seulement un décompte global ; pour obtenir uniquement un nombre, il faudrait utiliser une méthode différente, comme un comptage dédié."
+      },
+      "memory_tip": "L'option include récupère les données associées via une relation définie, générant automatiquement la jointure nécessaire.",
+      "concept_tested": "option_include_relation_orm"
+    },
+    {
+      "id_temp": "orm-013",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Cette migration provoque une erreur car elle référence une table qui n'existe pas encore au moment de son exécution. Quelle ligne pose problème ?",
+      "code_snippet": "1: exports.up = (knex) => knex.schema.createTable(\"commandes\", (table) => {\n2:   table.increments(\"id\");\n3:   table.integer(\"utilisateur_id\").references(\"id\").inTable(\"utilisateurs\");\n4:   table.string(\"produit\");\n5: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : cette colonne référence la table utilisateurs comme clé étrangère, mais si la migration créant cette table utilisateurs n'a pas encore été exécutée avant celle-ci, la référence échoue faute de table cible existante.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 2", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une clé étrangère (comme celle définie à la ligne 3, référençant la table utilisateurs) exige que la table référencée existe déjà au moment de l'exécution de cette migration. Si la migration créant la table utilisateurs n'a pas encore été exécutée (par exemple si son fichier est daté après celui-ci, ou si l'ordre d'exécution n'a pas respecté cette dépendance), cette référence échoue avec une erreur, la table cible étant introuvable. Il faudrait s'assurer que la migration créant utilisateurs soit exécutée avant celle-ci, généralement en la nommant avec un horodatage antérieur.",
+      "wrong_answer_explanations": {
+        "b": "La création de la table commandes elle-même est syntaxiquement correcte ; le problème concerne la dépendance vis-à-vis d'une autre table référencée à l'intérieur.",
+        "c": "La définition de la colonne id auto-incrémentée est syntaxiquement correcte.",
+        "d": "La définition de la colonne produit est syntaxiquement correcte et sans dépendance externe."
+      },
+      "memory_tip": "Une clé étrangère référencée dans une migration exige que la table cible existe déjà, imposant un ordre d'exécution précis entre migrations dépendantes.",
+      "concept_tested": "erreur_ordre_dependance_migrations"
+    },
+    {
+      "id_temp": "orm-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept lié aux migrations et à l'ORM à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Fonction up", "right": "Décrit le changement à appliquer au schéma" },
+        { "left": "Fonction down", "right": "Décrit comment annuler ce même changement" },
+        { "left": "Dépendance entre migrations", "right": "Une table référencée en clé étrangère doit déjà exister" },
+        { "left": "Relation hasMany / belongsTo", "right": "Simplifie la récupération de données associées entre deux modèles" }
+      ],
+      "correct_answer_explanation": "Ces quatre concepts couvrent les bases essentielles du travail avec des migrations et un ORM. up et down forment une paire complémentaire permettant d'appliquer et d'annuler un changement de schéma. Les dépendances entre migrations imposent un ordre d'exécution respectant les références de clés étrangères. Et les relations entre modèles simplifient la récupération de données liées, sans réécrire manuellement chaque jointure.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "up applique, down annule, les dépendances imposent un ordre, et les relations simplifient la récupération de données liées.",
+      "concept_tested": "synthese_concepts_orm_migrations"
+    },
+    {
+      "id_temp": "orm-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quel est le principal compromis à considérer lorsqu'on utilise un ORM plutôt que d'écrire du SQL brut pour chaque requête d'une application ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un ORM interdit complètement toute requête complexe impliquant plusieurs tables reliées entre elles.", "is_correct": false },
+        { "id": "b", "text": "Un ORM simplifie et accélère l'écriture des opérations courantes, mais peut générer des requêtes SQL moins optimisées que du SQL manuel finement ajusté pour des cas très spécifiques ou des besoins de performance très précis.", "is_correct": true },
+        { "id": "c", "text": "Un ORM élimine complètement le besoin de comprendre les concepts de base des bases de données relationnelles, comme les clés primaires ou étrangères.", "is_correct": false },
+        { "id": "d", "text": "Un ORM ne fonctionne techniquement qu'avec des bases de données ne contenant qu'une seule table.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un ORM apporte un gain réel de productivité pour les opérations courantes (créer, lire, modifier, supprimer, gérer des relations simples), en évitant d'écrire manuellement du SQL répétitif. Mais pour des requêtes très spécifiques ou nécessitant une optimisation fine (des jointures complexes, des sous-requêtes particulières, des optimisations précises de performance), le SQL généré automatiquement par l'ORM peut parfois être moins efficace qu'une requête SQL manuelle soigneusement conçue pour ce cas précis, ce qui justifie que la plupart des ORM permettent malgré tout d'exécuter du SQL brut en complément quand c'est réellement nécessaire.",
+      "wrong_answer_explanations": {
+        "a": "Un ORM peut tout à fait exprimer des requêtes complexes impliquant plusieurs tables reliées, notamment via ses mécanismes de relations et d'inclusion ; ce n'est pas une limitation absolue.",
+        "c": "Comprendre les concepts fondamentaux des bases de données relationnelles reste essentiel même en utilisant un ORM, notamment pour concevoir un schéma cohérent et comprendre le comportement réel des requêtes générées.",
+        "d": "Un ORM est justement conçu pour gérer des bases de données comportant de nombreuses tables reliées entre elles ; ce n'est pas une limitation à une seule table."
+      },
+      "memory_tip": "Un ORM simplifie les opérations courantes, mais peut être moins optimisé que du SQL manuel pour des besoins très spécifiques de performance.",
+      "concept_tested": "compromis_orm_vs_sql_brut"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "ORM",
+      "short_definition": "Bibliothèque traduisant des objets du code en lignes de tables relationnelles, et inversement.",
+      "concrete_example": "Sequelize et Prisma sont des exemples d'ORM populaires en Node.js."
+    },
+    {
+      "term": "Migration",
+      "short_definition": "Fichier versionné décrivant une modification précise du schéma de base de données.",
+      "concrete_example": "Une migration peut créer une table, ajouter une colonne, ou définir une contrainte."
+    },
+    {
+      "term": "Modèle (Model)",
+      "short_definition": "Classe représentant une table, exposant des méthodes pour manipuler ses lignes.",
+      "concrete_example": "class Utilisateur extends Model { } représente la table utilisateurs."
+    },
+    {
+      "term": "Fonction up / down",
+      "short_definition": "Paire de fonctions d'une migration décrivant respectivement le changement et son annulation.",
+      "concrete_example": "up crée une table ; down la supprime, pour annuler proprement la migration."
+    },
+    {
+      "term": "Relation (hasMany / belongsTo)",
+      "short_definition": "Définition d'un lien entre deux modèles, simplifiant la récupération de données associées.",
+      "concrete_example": "Utilisateur.hasMany(Commande); permet de récupérer facilement les commandes d'un utilisateur."
+    }
+  ]
+}

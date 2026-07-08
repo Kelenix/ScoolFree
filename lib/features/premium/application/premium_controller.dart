@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/local/onboarding_store.dart';
+import '../../onboarding/data/profile_repository.dart';
 
 /// État Premium de l'utilisateur (freemium, INTAKE 3.1).
 ///
@@ -42,6 +43,16 @@ class PremiumController extends Notifier<bool> {
     final prefs = ref.read(sharedPreferencesProvider);
     final active = prefs.getBool(_kActive) ?? false;
     state = active || _trialActive(prefs.getInt(_kUntil) ?? 0);
+    // Miroir serveur (`users.is_premium`) — best-effort, sans session : no-op.
+    ref.read(profileRepositoryProvider).setPremium(state);
+  }
+
+  /// Applique un statut Premium **lu depuis le serveur** à la connexion, sans
+  /// le re-pousser (évite une boucle). N'écrase pas un essai local encore actif.
+  void applyRemote(bool remoteActive) {
+    if (!remoteActive) return;
+    ref.read(sharedPreferencesProvider).setBool(_kActive, true);
+    state = true;
   }
 }
 

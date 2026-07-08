@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "debutant",
+  "module": "Composants de base et layout",
+  "lesson": {
+    "title": "Structurer une interface avec Flexbox",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le composant Image affiche une image locale (via require) ou distante (via un objet source contenant une uri). Contrairement à une balise <img> HTML, une image distante nécessite le plus souvent une largeur et une hauteur explicites définies via le style pour s'afficher correctement."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Le ScrollView est un conteneur permettant de faire défiler son contenu, mais il rend immédiatement en mémoire tous ses enfants, même ceux non visibles à l'écran, ce qui peut poser un problème de performance avec un grand nombre d'éléments."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Flexbox est le système de mise en page fondamental de React Native. Par défaut, l'axe principal (flexDirection) est vertical ('column'), contrairement au CSS Flexbox du web où il est horizontal ('row') par défaut."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "justifyContent contrôle l'alignement des enfants le long de l'axe principal, tandis qu'alignItems contrôle leur alignement le long de l'axe secondaire (perpendiculaire). La propriété flex définit un poids relatif déterminant la part d'espace attribuée à un composant par rapport à ses frères."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Flexbox ressemble à répartir des parts d'un gâteau entre convives : flexDirection choisit le sens de la coupe, flex détermine la taille de chaque part relative aux autres, et justifyContent/alignItems positionnent les parts sur l'assiette."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "layout-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "À quoi sert le composant Image en React Native, et quelle différence importante présente-t-il par rapport à une simple balise <img> en HTML ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il permet d'afficher une image, provenant soit d'un fichier local (via require), soit d'une source distante (via un objet source contenant une uri) ; contrairement à une balise <img> HTML, il nécessite le plus souvent de définir explicitement une largeur et une hauteur via le style pour qu'une image distante s'affiche correctement.", "is_correct": true },
+        { "id": "b", "text": "Il sert uniquement à afficher des icônes vectorielles, jamais des photographies ou images bitmap classiques.", "is_correct": false },
+        { "id": "c", "text": "Il fonctionne uniquement avec des images stockées sur l'appareil, aucune image distante via une URL ne pouvant techniquement être affichée.", "is_correct": false },
+        { "id": "d", "text": "Il remplace entièrement le composant View, servant à la fois de conteneur de mise en page et d'affichage d'image.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le composant Image affiche une image locale (via require) ou distante (via un objet source contenant une uri). Contrairement à une balise <img> HTML, une image distante nécessite le plus souvent une largeur et une hauteur explicites définies via le style, sans quoi elle peut ne pas s'afficher du tout.",
+      "wrong_answer_explanations": {
+        "b": "Le composant Image affiche aussi bien des photographies que des icônes ou tout autre type d'image bitmap ; ce n'est pas limité aux seules icônes vectorielles.",
+        "c": "Le composant Image peut parfaitement afficher une image distante via une URL, en fournissant un objet source contenant une clé uri.",
+        "d": "Image et View sont deux composants distincts : View sert de conteneur de mise en page, tandis qu'Image affiche spécifiquement une image ; l'un ne remplace pas l'autre."
+      },
+      "memory_tip": "Une image distante en React Native nécessite le plus souvent une largeur et une hauteur explicites via le style, sans quoi elle peut rester invisible.",
+      "concept_tested": "composant_image_dimensions"
+    },
+    {
+      "id_temp": "layout-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Par défaut, l'axe principal (main axis) d'un conteneur Flexbox en React Native est vertical (flexDirection: 'column'), contrairement au CSS Flexbox classique du web où l'axe principal par défaut est horizontal (flexDirection: 'row').",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : en React Native, la valeur par défaut de flexDirection est 'column' (axe principal vertical), alors qu'en CSS Flexbox classique du web, la valeur par défaut est 'row' (axe principal horizontal). C'est une différence fréquemment source de surprise pour les développeurs venant du web.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : cette différence de valeur par défaut entre React Native et le CSS Flexbox du web est réelle et documentée, et explique pourquoi des éléments s'empilent verticalement par défaut en React Native."
+      },
+      "memory_tip": "React Native : flexDirection par défaut = 'column' (vertical). Web CSS : par défaut = 'row' (horizontal).",
+      "concept_tested": "flexdirection_defaut_react_native_vs_web"
+    },
+    {
+      "id_temp": "layout-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la propriété de style déterminant l'orientation de l'axe principal du layout.",
+      "code_snippet": "La propriété de style ___ détermine si les enfants d'un conteneur sont disposés en colonne ou en ligne, définissant ainsi l'axe principal du layout Flexbox.",
+      "choices": [
+        { "id": "a", "text": "flexWrap", "is_correct": false },
+        { "id": "b", "text": "flexDirection", "is_correct": true },
+        { "id": "c", "text": "alignSelf", "is_correct": false },
+        { "id": "d", "text": "position", "is_correct": false }
+      ],
+      "correct_answer_explanation": "flexDirection détermine si les enfants d'un conteneur sont disposés en colonne ('column', valeur par défaut en React Native) ou en ligne ('row'), définissant ainsi l'orientation de l'axe principal du layout Flexbox.",
+      "wrong_answer_explanations": {
+        "a": "flexWrap contrôle si les enfants d'un conteneur peuvent passer à la ligne (ou colonne) suivante lorsqu'ils manquent de place, pas l'orientation de l'axe principal lui-même.",
+        "c": "alignSelf permet à un enfant précis de redéfinir individuellement son propre alignement sur l'axe secondaire, pas l'orientation générale de l'axe principal du conteneur.",
+        "d": "position contrôle si un composant est positionné normalement dans le flux ('relative') ou de façon absolue ('absolute'), sans rapport avec l'orientation de l'axe principal."
+      },
+      "memory_tip": "flexDirection détermine l'orientation de l'axe principal : 'column' (défaut en RN) ou 'row'.",
+      "concept_tested": "definition_flexdirection"
+    },
+    {
+      "id_temp": "layout-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "En supposant que le conteneur parent occupe toute la largeur disponible, comment l'espace sera-t-il réparti entre les deux View enfants ?",
+      "code_snippet": "function Ligne() {\n  return (\n    <View style={{ flexDirection: 'row' }}>\n      <View style={{ flex: 1, backgroundColor: 'red' }} />\n      <View style={{ flex: 2, backgroundColor: 'blue' }} />\n    </View>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Les deux View enfants occuperont exactement la même largeur, la valeur numérique de la propriété flex n'ayant aucune influence sur la répartition de l'espace.", "is_correct": false },
+        { "id": "b", "text": "Seule la seconde View (bleue) sera visible, la première (rouge) étant totalement masquée car sa valeur de flex (1) est inférieure à celle de la seconde (2).", "is_correct": false },
+        { "id": "c", "text": "L'espace disponible sera réparti proportionnellement aux valeurs de flex : la View rouge occupera un tiers de la largeur totale, et la View bleue occupera les deux tiers restants, car flex définit un poids relatif de répartition de l'espace entre les enfants d'un même conteneur.", "is_correct": true },
+        { "id": "d", "text": "Une erreur de rendu se produira, deux View enfants d'un même conteneur ne pouvant techniquement pas avoir des valeurs de flex différentes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La propriété flex définit un poids relatif de répartition de l'espace disponible entre les enfants d'un même conteneur. Avec flex: 1 et flex: 2 (soit un total de 3 parts), la View rouge occupe 1/3 de la largeur totale et la View bleue occupe 2/3, le conteneur étant en flexDirection: 'row'.",
+      "wrong_answer_explanations": {
+        "a": "La valeur numérique de flex détermine justement le poids relatif de chaque enfant dans la répartition de l'espace ; des valeurs différentes produisent des largeurs différentes, pas identiques.",
+        "b": "Toutes les View avec une valeur de flex positive sont rendues et reçoivent une part de l'espace disponible ; aucune n'est masquée du simple fait d'avoir une valeur de flex plus faible qu'une autre.",
+        "d": "Des enfants d'un même conteneur peuvent parfaitement avoir des valeurs de flex différentes ; c'est même l'usage courant pour créer des proportions de largeur ou hauteur différentes entre eux."
+      },
+      "memory_tip": "flex répartit l'espace disponible proportionnellement entre les enfants d'un même conteneur, selon leurs valeurs relatives.",
+      "concept_tested": "repartition_espace_flex_proportionnel"
+    },
+    {
+      "id_temp": "layout-005",
+      "format": "match_pairs",
+      "difficulty": "facile",
+      "question_text": "Associe chaque composant de base React Native à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "View", "right": "Conteneur de base pour structurer la mise en page, sans affichage de contenu propre" },
+        { "left": "Text", "right": "Composant obligatoire pour afficher tout contenu textuel à l'écran" },
+        { "left": "Image", "right": "Composant affichant une image locale ou distante, nécessitant généralement une largeur et une hauteur explicites" },
+        { "left": "ScrollView", "right": "Conteneur permettant de faire défiler son contenu, rendant immédiatement tous ses enfants en mémoire" }
+      ],
+      "correct_answer_explanation": "Ces quatre composants forment la base de toute interface React Native : View structure, Text affiche du texte, Image affiche des images, et ScrollView permet le défilement d'un contenu.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "View structure, Text affiche du texte, Image affiche des images, ScrollView fait défiler le contenu.",
+      "concept_tested": "composants_base_react_native"
+    },
+    {
+      "id_temp": "layout-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence entre les propriétés de style justifyContent et alignItems dans un conteneur Flexbox ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "justifyContent contrôle uniquement la couleur de fond du conteneur, tandis qu'alignItems contrôle uniquement sa bordure.", "is_correct": false },
+        { "id": "b", "text": "Les deux propriétés sont strictement équivalentes et interchangeables, l'une étant simplement un alias historique de l'autre.", "is_correct": false },
+        { "id": "c", "text": "justifyContent s'applique uniquement aux composants Text, tandis qu'alignItems s'applique uniquement aux composants Image.", "is_correct": false },
+        { "id": "d", "text": "justifyContent contrôle l'alignement des enfants le long de l'axe principal (main axis, déterminé par flexDirection), tandis qu'alignItems contrôle leur alignement le long de l'axe secondaire (cross axis, perpendiculaire à l'axe principal).", "is_correct": true }
+      ],
+      "correct_answer_explanation": "justifyContent contrôle l'alignement des enfants le long de l'axe principal (déterminé par flexDirection), tandis qu'alignItems contrôle leur alignement le long de l'axe secondaire, perpendiculaire à l'axe principal. Ces deux axes sont complémentaires et permettent ensemble un positionnement précis en deux dimensions.",
+      "wrong_answer_explanations": {
+        "a": "Ni justifyContent ni alignItems ne contrôlent la couleur de fond ou la bordure d'un conteneur ; ces deux propriétés concernent exclusivement l'alignement des enfants.",
+        "b": "justifyContent et alignItems ne sont absolument pas interchangeables : elles agissent sur deux axes perpendiculaires différents, produisant des effets visuels distincts.",
+        "c": "justifyContent et alignItems s'appliquent au conteneur Flexbox lui-même (agissant sur ses enfants, quel que soit leur type), pas de façon exclusive à Text ou à Image."
+      },
+      "memory_tip": "justifyContent agit sur l'axe principal, alignItems agit sur l'axe secondaire, perpendiculaire au premier.",
+      "concept_tested": "distinction_justifycontent_alignitems"
+    },
+    {
+      "id_temp": "layout-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette image ne s'affiche jamais à l'écran, bien que l'URL soit valide et accessible. Quelle est la cause la plus probable de ce problème ?",
+      "code_snippet": "1: function Avatar() {\n2:   return (\n3:     <Image source={{ uri: 'https://exemple.com/photo.jpg' }} />\n4:   );\n5: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : aucune largeur ni hauteur n'est définie via le style du composant Image ; contrairement à une balise <img> HTML qui peut hériter d'une taille intrinsèque, un composant Image affichant une source distante (uri) nécessite le plus souvent des dimensions explicites (width et height) pour être visible, sans quoi il peut s'afficher avec une taille nulle.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : il est techniquement impossible d'afficher une image dont l'URL utilise le protocole 'https', seul le protocole 'http' étant pris en charge par le composant Image.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : une fonction composant affichant uniquement un Image (sans View englobant) ne peut techniquement jamais être rendue par React Native.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : la clé 'uri' à l'intérieur de l'objet source est mal orthographiée ; la clé attendue serait obligatoirement 'url', jamais 'uri'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Aucune largeur ni hauteur n'est définie via le style du composant Image. Contrairement à une balise <img> HTML pouvant hériter d'une taille intrinsèque, une image distante (via uri) en React Native nécessite le plus souvent des dimensions explicites (width et height) pour être visible, sans quoi elle peut s'afficher avec une taille nulle. Il faudrait ajouter un style comme '{ width: 100, height: 100 }'.",
+      "wrong_answer_explanations": {
+        "b": "Le protocole 'https' est parfaitement pris en charge par le composant Image pour afficher une image distante ; ce n'est pas une cause de non-affichage.",
+        "c": "Un composant fonctionnel peut parfaitement retourner un unique composant Image, sans View englobant obligatoire ; ce n'est pas une cause d'erreur ici.",
+        "d": "La clé attendue par l'objet source pour une image distante est bien 'uri', pas 'url' ; le code utilise ici la clé correcte."
+      },
+      "memory_tip": "Une image distante (via uri) nécessite le plus souvent des dimensions explicites (width, height) pour être visible.",
+      "concept_tested": "erreur_image_sans_dimensions"
+    },
+    {
+      "id_temp": "layout-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques pour afficher correctement une image distante en React Native.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Définir explicitement une largeur et une hauteur via le style du composant" },
+        { "id": "b", "text": "Importer le composant Image depuis react-native" },
+        { "id": "c", "text": "Insérer le composant Image ainsi configuré dans l'arborescence JSX du composant parent" },
+        { "id": "d", "text": "Fournir la prop source sous forme d'objet contenant une clé uri pour une image distante" }
+      ],
+      "correct_order": ["b", "d", "a", "c"],
+      "correct_answer_explanation": "On importe d'abord le composant Image, puis on lui fournit la prop source avec une clé uri pour une image distante. On définit ensuite explicitement une largeur et une hauteur via le style, avant d'insérer ce composant ainsi configuré dans l'arborescence JSX du composant parent.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Importer Image → fournir source (uri) → définir width/height → insérer dans le JSX.",
+      "concept_tested": "ordre_configuration_image_distante"
+    },
+    {
+      "id_temp": "layout-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Contrairement à un composant plus spécialisé comme FlatList (vu dans un module ultérieur), un ScrollView rend immédiatement en mémoire l'ensemble de ses éléments enfants, même ceux non visibles à l'écran, ce qui peut poser un problème de performance avec un grand nombre d'éléments.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un ScrollView rend immédiatement tous ses enfants en mémoire, qu'ils soient visibles à l'écran ou non, ce qui peut dégrader significativement les performances avec un grand nombre d'éléments. FlatList, vu plus tard, résout ce problème grâce à un rendu paresseux (uniquement des éléments visibles ou proches de l'être).",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est justement l'une des limites connues de ScrollView, qui motive l'utilisation de FlatList pour de longues listes de données."
+      },
+      "memory_tip": "ScrollView rend tous ses enfants immédiatement en mémoire ; FlatList, plus adapté aux longues listes, rend seulement les éléments visibles.",
+      "concept_tested": "limite_performance_scrollview"
+    },
+    {
+      "id_temp": "layout-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la propriété de style contrôlant l'alignement sur l'axe secondaire.",
+      "code_snippet": "La propriété de style ___ contrôle l'alignement des enfants d'un conteneur Flexbox le long de l'axe secondaire (cross axis), perpendiculaire à l'axe principal défini par flexDirection.",
+      "choices": [
+        { "id": "a", "text": "justifyContent", "is_correct": false },
+        { "id": "b", "text": "alignItems", "is_correct": true },
+        { "id": "c", "text": "flexWrap", "is_correct": false },
+        { "id": "d", "text": "flexBasis", "is_correct": false }
+      ],
+      "correct_answer_explanation": "alignItems contrôle l'alignement des enfants d'un conteneur Flexbox le long de l'axe secondaire (cross axis), perpendiculaire à l'axe principal défini par flexDirection.",
+      "wrong_answer_explanations": {
+        "a": "justifyContent contrôle l'alignement le long de l'axe principal, pas de l'axe secondaire.",
+        "c": "flexWrap contrôle si les enfants peuvent passer à la ligne (ou colonne) suivante lorsqu'ils manquent de place, pas leur alignement sur l'axe secondaire.",
+        "d": "flexBasis définit la taille de base d'un composant avant répartition de l'espace restant, pas son alignement sur l'axe secondaire."
+      },
+      "memory_tip": "alignItems aligne les enfants sur l'axe secondaire, perpendiculaire à l'axe principal.",
+      "concept_tested": "definition_alignitems"
+    },
+    {
+      "id_temp": "layout-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il important de connaître la valeur par défaut de flexDirection en React Native (column) lorsqu'on construit une mise en page, en particulier pour un développeur venant du CSS web classique ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que cette valeur par défaut ne peut techniquement jamais être modifiée, contrairement au CSS Flexbox du web où flexDirection peut être changé librement.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'en React Native, il est techniquement impossible d'afficher plusieurs composants côte à côte horizontalement, quelle que soit la configuration utilisée.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un développeur habitué au CSS Flexbox du web (où l'axe principal par défaut est horizontal, en ligne) pourrait être surpris de voir ses éléments s'empiler verticalement par défaut en React Native, s'il oublie que l'axe principal y est vertical (en colonne) sauf indication contraire explicite via flexDirection: 'row'.", "is_correct": true },
+        { "id": "d", "text": "Parce que cette valeur par défaut détermine également, de façon indissociable, la couleur de fond appliquée automatiquement à tous les conteneurs de l'application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un développeur habitué au CSS Flexbox du web, où l'axe principal par défaut est horizontal, pourrait être surpris de voir ses éléments s'empiler verticalement par défaut en React Native, où l'axe principal est vertical ('column') sauf indication contraire explicite via flexDirection: 'row'. Connaître cette différence évite des erreurs de mise en page fréquentes chez les développeurs venant du web.",
+      "wrong_answer_explanations": {
+        "a": "La valeur par défaut de flexDirection peut parfaitement être modifiée en React Native, tout comme en CSS Flexbox du web ; ce n'est pas une valeur figée.",
+        "b": "Il est parfaitement possible d'afficher plusieurs composants côte à côte horizontalement en React Native, en définissant flexDirection: 'row' sur le conteneur parent.",
+        "d": "flexDirection ne détermine absolument aucune couleur de fond ; ces deux aspects (orientation du layout et couleur) sont totalement indépendants."
+      },
+      "memory_tip": "flexDirection par défaut diffère entre React Native ('column') et le CSS web ('row') : une source fréquente de surprise pour les développeurs web.",
+      "concept_tested": "importance_connaissance_flexdirection_defaut"
+    },
+    {
+      "id_temp": "layout-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "En supposant que le conteneur racine occupe toute la hauteur de l'écran, comment l'espace vertical sera-t-il réparti entre les deux View enfants ?",
+      "code_snippet": "function Colonne() {\n  return (\n    <View style={{ flex: 1 }}>\n      <View style={{ flex: 1, backgroundColor: 'green' }} />\n      <View style={{ flex: 3, backgroundColor: 'yellow' }} />\n    </View>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Les deux View enfants occuperont exactement la même hauteur, indépendamment de leurs valeurs de flex respectives.", "is_correct": false },
+        { "id": "b", "text": "Seule la View jaune (flex: 3) sera rendue, la View verte étant totalement ignorée par le moteur de layout.", "is_correct": false },
+        { "id": "c", "text": "Une erreur de rendu se produira, un conteneur View ne pouvant techniquement pas définir sa propre valeur de flex tout en contenant des enfants ayant eux-mêmes une valeur de flex.", "is_correct": false },
+        { "id": "d", "text": "L'espace vertical disponible sera réparti proportionnellement : la View verte occupera un quart de la hauteur totale, et la View jaune occupera les trois quarts restants, le conteneur parent (flex: 1, flexDirection par défaut 'column') répartissant l'espace vertical entre ses enfants selon leurs valeurs de flex respectives.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le conteneur parent utilise flex: 1 pour occuper tout l'espace disponible, avec flexDirection par défaut 'column' (axe vertical). Ses deux enfants ont des valeurs de flex de 1 et 3 (total 4 parts) : la View verte occupe donc un quart de la hauteur totale, et la View jaune occupe les trois quarts restants.",
+      "wrong_answer_explanations": {
+        "a": "Les valeurs de flex différentes (1 et 3) produisent une répartition proportionnelle différente, pas une hauteur identique pour les deux View.",
+        "b": "Toute View avec une valeur de flex positive reçoit une part de l'espace disponible et est rendue ; aucune n'est ignorée du simple fait d'avoir une valeur de flex plus faible.",
+        "c": "Un conteneur peut parfaitement définir sa propre valeur de flex (relative à son propre parent) tout en ayant des enfants définissant leurs propres valeurs de flex (relatives à ce conteneur) ; ces deux niveaux de flex sont indépendants et se combinent normalement."
+      },
+      "memory_tip": "Un conteneur avec flex: 1 (column par défaut) répartit son espace vertical entre ses enfants proportionnellement à leurs valeurs de flex respectives.",
+      "concept_tested": "repartition_espace_flex_imbrique"
+    },
+    {
+      "id_temp": "layout-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "La View orange (ligne 4) ne s'affiche pas du tout à l'écran, occupant une hauteur nulle. Quelle est la cause la plus probable de ce problème ?",
+      "code_snippet": "1: function Ecran() {\n2:   return (\n3:     <View>\n4:       <View style={{ flex: 1, backgroundColor: 'orange' }} />\n5:     </View>\n6:   );\n7: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : le conteneur parent (ligne 3) ne définit aucune dimension explicite ni aucune valeur de flex ; par défaut, un View sans style occupe une taille réduite à son propre contenu, or son unique enfant utilise flex: 1, qui répartit l'espace disponible du parent — ici quasiment nul — laissant donc la View orange sans hauteur perceptible.", "is_correct": true },
+        { "id": "b", "text": "Ligne 4 : la propriété flex ne peut techniquement jamais être combinée avec la propriété backgroundColor sur un même composant.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : la valeur numérique 1 attribuée à flex est invalide ; seules les valeurs supérieures à 10 seraient techniquement acceptées par React Native.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un composant fonctionnel ne peut techniquement pas retourner un View contenant un unique enfant, un minimum de deux enfants étant requis.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le conteneur parent (ligne 3) ne définit aucune dimension explicite ni aucune valeur de flex : par défaut, un View sans style occupe une taille réduite à son propre contenu. Son unique enfant utilise flex: 1, qui répartit l'espace disponible du parent — ici quasiment nul — laissant donc la View orange sans hauteur perceptible. Il faudrait ajouter flex: 1 au conteneur parent (ligne 3) pour qu'il occupe l'espace disponible de l'écran, permettant alors à son enfant de se répartir cet espace.",
+      "wrong_answer_explanations": {
+        "b": "La propriété flex peut parfaitement être combinée avec backgroundColor sur un même composant ; ce sont deux propriétés de style indépendantes et cumulables.",
+        "c": "La valeur numérique 1 est parfaitement valide pour la propriété flex ; il n'existe aucune contrainte technique imposant une valeur minimale de 10.",
+        "d": "Un View peut parfaitement contenir un unique enfant ; il n'existe aucune obligation d'avoir un minimum de deux enfants."
+      },
+      "memory_tip": "Un enfant avec flex: 1 ne reçoit d'espace que si son conteneur parent occupe lui-même un espace défini (par exemple via son propre flex: 1).",
+      "concept_tested": "erreur_flex_sans_conteneur_dimensionne"
+    },
+    {
+      "id_temp": "layout-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque propriété de style Flexbox à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "justifyContent", "right": "Contrôle l'alignement des enfants le long de l'axe principal (main axis) d'un conteneur Flexbox" },
+        { "left": "alignItems", "right": "Contrôle l'alignement des enfants le long de l'axe secondaire (cross axis), perpendiculaire à l'axe principal" },
+        { "left": "flexDirection", "right": "Détermine l'orientation de l'axe principal du layout : 'column' (par défaut) ou 'row'" },
+        { "left": "flex", "right": "Définit un poids relatif déterminant la part d'espace disponible attribuée à un composant par rapport à ses éléments frères" }
+      ],
+      "correct_answer_explanation": "Ces quatre propriétés forment la base du système Flexbox de React Native : flexDirection oriente l'axe principal, justifyContent aligne sur cet axe, alignItems aligne sur l'axe perpendiculaire, et flex répartit l'espace entre éléments frères.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "flexDirection oriente, justifyContent aligne sur l'axe principal, alignItems aligne sur l'axe secondaire, flex répartit l'espace.",
+      "concept_tested": "proprietes_flexbox_react_native"
+    },
+    {
+      "id_temp": "layout-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il essentiel de bien maîtriser les valeurs de flex, flexDirection, justifyContent et alignItems avant d'aborder des mises en page plus complexes en React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible de construire une interface React Native sans utiliser simultanément les quatre propriétés sur chaque composant de l'application.", "is_correct": false },
+        { "id": "b", "text": "Parce que Flexbox constitue le système de mise en page fondamental de React Native (il n'existe pas d'alternative comme les tableaux HTML ou le positionnement CSS classique en premier réflexe) ; une mauvaise compréhension de ces propriétés de base entraîne fréquemment des éléments invisibles, mal proportionnés ou mal alignés, des problèmes qui se complexifient rapidement dans des interfaces à plusieurs niveaux d'imbrication.", "is_correct": true },
+        { "id": "c", "text": "Parce que ces quatre propriétés permettent, à elles seules, de gérer entièrement la navigation entre les écrans d'une application, sans bibliothèque supplémentaire.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une fois ces propriétés maîtrisées, il devient inutile d'apprendre à utiliser les composants ScrollView ou Image dans le reste de l'application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Flexbox constitue le système de mise en page fondamental de React Native. Une mauvaise compréhension de ces propriétés de base (comme démontré dans ce module avec les cas d'éléments invisibles ou mal proportionnés) entraîne fréquemment des problèmes qui se complexifient rapidement dans des interfaces à plusieurs niveaux d'imbrication, d'où l'importance de bien les maîtriser dès le début.",
+      "wrong_answer_explanations": {
+        "a": "Il n'est pas nécessaire d'utiliser simultanément les quatre propriétés sur chaque composant ; elles s'appliquent selon les besoins spécifiques de chaque conteneur, pas systématiquement partout.",
+        "c": "La navigation entre écrans en React Native repose sur des bibliothèques dédiées (comme React Navigation, vue dans un module ultérieur), pas sur les seules propriétés Flexbox.",
+        "d": "Maîtriser Flexbox ne rend en rien inutile l'apprentissage des composants ScrollView ou Image, qui répondent à des besoins différents et complémentaires."
+      },
+      "memory_tip": "Flexbox est le système de mise en page fondamental de React Native ; une mauvaise maîtrise de ses propriétés de base cause des bugs de layout récurrents.",
+      "concept_tested": "importance_maitrise_flexbox"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Flexbox (React Native)",
+      "short_definition": "Système de mise en page fondamental de React Native, basé sur la répartition de l'espace le long d'un axe principal et d'un axe secondaire.",
+      "concrete_example": "Un conteneur avec flexDirection: 'row' aligne ses enfants horizontalement au lieu de la disposition verticale par défaut."
+    },
+    {
+      "term": "flex (propriété)",
+      "short_definition": "Propriété de style définissant un poids relatif déterminant la part d'espace disponible attribuée à un composant par rapport à ses frères.",
+      "concrete_example": "Deux View avec flex: 1 et flex: 2 occupent respectivement un tiers et deux tiers de l'espace disponible."
+    },
+    {
+      "term": "ScrollView",
+      "short_definition": "Conteneur permettant de faire défiler son contenu, rendant immédiatement tous ses enfants en mémoire.",
+      "concrete_example": "Envelopper une longue liste de textes dans un ScrollView pour permettre à l'utilisateur de la parcourir par glissement."
+    },
+    {
+      "term": "Image (composant)",
+      "short_definition": "Composant affichant une image locale ou distante, nécessitant généralement une largeur et une hauteur explicites.",
+      "concrete_example": "<Image source={{ uri: 'https://exemple.com/photo.jpg' }} style={{ width: 100, height: 100 }} />"
+    }
+  ]
+}

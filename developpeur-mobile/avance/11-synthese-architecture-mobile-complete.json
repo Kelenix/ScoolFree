@@ -1,0 +1,457 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "avance",
+  "module": "Synthèse architecture mobile complète",
+  "lesson": {
+    "title": "Relier fondamentaux, bonnes pratiques avancées et mise en production",
+    "duration_estimate_minutes": 14,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "React Native traduit le JSX en véritables composants natifs, sans jamais passer par une WebView. Sur ces fondamentaux reposent l'état, les props, la navigation imbriquée, et une virtualisation soignée des listes (keyExtractor stable, images redimensionnées)."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Les bonnes pratiques avancées protègent ces fondamentaux à mesure que l'application grandit : React.memo et des références stables (useCallback/useMemo) évitent les re-rendus superflus, une architecture en couches (UI, hooks personnalisés, services) évite la duplication de logique, et une vérification d'autorisation reste toujours nécessaire côté serveur, jamais uniquement côté client."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "L'accessibilité (accessibilityLabel, accessibilityRole) et le deep linking (Universal Links vérifiés par domaine) élargissent qui peut utiliser l'application et comment elle s'intègre au reste de l'écosystème mobile."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "La mise en production combine signature sécurisée (Fastlane), déploiement progressif (à la fois pour une publication classique et pour une mise à jour OTA), et un monitoring systématique (Sentry/Crashlytics) pour détecter les problèmes qu'aucune étape précédente n'aurait révélés."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Une application mobile fiable ressemble à un bâtiment bien construit : des fondations solides (les fondamentaux), une structure renforcée contre les imprévus (les bonnes pratiques avancées), et un système de surveillance continu une fois les habitants installés (le monitoring en production)."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "synthese-mobile-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Quelle est la différence fondamentale entre React Native et une application hybride basée sur une WebView (comme Cordova), qui justifie l'expression 'composants natifs réels' souvent associée à React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "React Native traduit les composants JSX (comme View ou Text) en véritables composants d'interface natifs propres à chaque plateforme (iOS, Android), sans jamais passer par un moteur de rendu web embarqué, contrairement à une application hybride basée sur une WebView, qui affiche en réalité une page web dans un conteneur natif.", "is_correct": true },
+        { "id": "b", "text": "React Native ne peut techniquement fonctionner que sur une seule plateforme à la fois, contrairement à une application hybride, qui fonctionnerait nativement sur toutes les plateformes sans configuration supplémentaire.", "is_correct": false },
+        { "id": "c", "text": "React Native n'utilise jamais JavaScript, contrairement à une application hybride, qui reposerait exclusivement sur ce langage pour l'ensemble de son fonctionnement.", "is_correct": false },
+        { "id": "d", "text": "React Native ne peut techniquement afficher aucune image ou texte, contrairement à une application hybride basée sur une WebView, qui serait seule capable d'afficher ce type de contenu.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "React Native traduit les composants JSX en véritables composants d'interface natifs propres à chaque plateforme, sans jamais passer par un moteur de rendu web embarqué, contrairement à une application hybride basée sur une WebView, qui affiche en réalité une page web dans un conteneur natif.",
+      "wrong_answer_explanations": {
+        "b": "React Native permet justement de cibler iOS et Android depuis une seule base de code, sans nécessiter une réécriture native complète pour chaque plateforme.",
+        "c": "React Native repose au contraire fondamentalement sur JavaScript (et JSX, une extension de celui-ci) pour décrire ses composants.",
+        "d": "React Native affiche parfaitement du texte (via Text) et des images (via Image), au même titre que n'importe quelle interface mobile."
+      },
+      "memory_tip": "React Native traduit le JSX en composants natifs réels, sans jamais passer par une WebView, contrairement à une application hybride.",
+      "concept_tested": "synthese_react_native_vs_hybride"
+    },
+    {
+      "id_temp": "synthese-mobile-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Par défaut, l'axe principal (main axis) d'un conteneur Flexbox en React Native est vertical (flexDirection: 'column'), contrairement au CSS Flexbox classique du web où l'axe principal par défaut est horizontal (flexDirection: 'row'), une différence pouvant surprendre un développeur venant du web.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : React Native utilise 'column' par défaut pour flexDirection, contrairement au CSS web classique qui utilise 'row', une différence fondamentale à connaître dès les premiers écrans construits.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : cette différence de valeur par défaut entre React Native et le CSS du web est réelle et documentée."
+      },
+      "memory_tip": "flexDirection par défaut : 'column' en React Native, 'row' en CSS web classique.",
+      "concept_tested": "synthese_flexdirection_defaut"
+    },
+    {
+      "id_temp": "synthese-mobile-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom du hook stabilisant une référence de fonction pour préserver l'effet de React.memo.",
+      "code_snippet": "Pour qu'un composant enveloppé dans React.memo évite un re-rendu superflu lorsqu'une fonction lui est transmise en prop, il faut généralement stabiliser la référence de cette fonction via le hook ___.",
+      "choices": [
+        { "id": "a", "text": "useMemo", "is_correct": false },
+        { "id": "b", "text": "useCallback", "is_correct": true },
+        { "id": "c", "text": "useEffect", "is_correct": false },
+        { "id": "d", "text": "useState", "is_correct": false }
+      ],
+      "correct_answer_explanation": "useCallback mémorise la référence d'une fonction, évitant qu'elle soit recréée à chaque rendu et n'annule ainsi l'effet de React.memo sur le composant qui la reçoit en prop.",
+      "wrong_answer_explanations": {
+        "a": "useMemo mémorise le résultat d'un calcul (une valeur), pas la référence d'une fonction elle-même sans l'exécuter.",
+        "c": "useEffect exécute un effet de bord en réaction à un rendu ; il ne stabilise aucune référence de fonction transmise en prop.",
+        "d": "useState crée un état local, sans rapport avec la stabilisation d'une référence de fonction transmise en prop."
+      },
+      "memory_tip": "useCallback stabilise une référence de fonction, préservant l'effet de React.memo sur le composant qui la reçoit.",
+      "concept_tested": "synthese_usecallback_react_memo"
+    },
+    {
+      "id_temp": "synthese-mobile-004",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Après une suppression d'un produit au milieu de la liste (mettant à jour 'produits' via un nouvel appel à setProduits avec un tableau plus court), quel problème risque de se manifester dans cette FlatList ?",
+      "code_snippet": "function EcranProduits() {\n  const [produits, setProduits] = useState([]);\n\n  useEffect(() => {\n    async function charger() {\n      const donnees = await ServiceProduits.recupererTous();\n      setProduits(donnees);\n    }\n    charger();\n  }, []);\n\n  return (\n    <FlatList\n      data={produits}\n      keyExtractor={(item, index) => String(index)}\n      renderItem={({ item }) => <Text>{item.nom}</Text>}\n    />\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Aucun problème ; keyExtractor basé sur l'index reste toujours parfaitement fiable, quelle que soit l'évolution ultérieure du tableau de données.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu bloquante se produit systématiquement dès qu'un élément est retiré d'un tableau affiché par une FlatList, quelle que soit la configuration de keyExtractor.", "is_correct": false },
+        { "id": "c", "text": "keyExtractor utilise l'index de chaque élément comme identifiant, plutôt qu'un identifiant stable propre à la donnée (comme un id) ; après la suppression d'un produit, les index des éléments suivants se décalent, ce qui peut amener React à associer à tort un état ou composant existant à une donnée différente de celle qu'il représentait auparavant, provoquant un comportement visuel incohérent.", "is_correct": true },
+        { "id": "d", "text": "Le composant EcranProduits cesse immédiatement de fonctionner après toute suppression, quelle que soit la position de l'élément supprimé dans la liste.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "keyExtractor utilise l'index de chaque élément comme identifiant, plutôt qu'un identifiant stable propre à la donnée. Après la suppression d'un produit, les index des éléments suivants se décalent, ce qui peut amener React à associer à tort un état ou composant existant à une donnée différente, provoquant un comportement visuel incohérent.",
+      "wrong_answer_explanations": {
+        "a": "L'index change justement de valeur dès qu'un élément est ajouté, supprimé ou réordonné, ce qui rend keyExtractor basé sur l'index peu fiable dans ce cas précis.",
+        "b": "Aucune erreur bloquante ne se produit ; le problème est un comportement visuel potentiellement incohérent, pas un plantage de l'application.",
+        "d": "Le composant continue de fonctionner normalement après une suppression ; seul l'identifiant utilisé par keyExtractor pose un risque de cohérence visuelle, pas un arrêt complet du composant."
+      },
+      "memory_tip": "Utiliser l'index comme keyExtractor est risqué dès que la liste peut être modifiée (ajout, suppression, réordonnancement).",
+      "concept_tested": "synthese_keyextractor_index_risque"
+    },
+    {
+      "id_temp": "synthese-mobile-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque outil ou mécanisme, vu à différents moments de cette formation, à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "React.memo", "right": "Évite le re-rendu d'un composant lorsque ses props n'ont pas réellement changé" },
+        { "left": "SecureStore", "right": "Stockage chiffré adapté aux données sensibles comme un jeton d'authentification" },
+        { "left": "Universal Link", "right": "Lien https:// vérifié par la propriété d'un domaine, ouvrant directement un écran précis de l'application" },
+        { "left": "Déploiement progressif", "right": "Diffusion graduelle d'une nouvelle version à un pourcentage croissant d'utilisateurs" }
+      ],
+      "correct_answer_explanation": "Ces quatre mécanismes, abordés à différents moments de cette formation, couvrent respectivement la performance, la sécurité du stockage, l'intégration à l'écosystème mobile, et la publication maîtrisée d'une application.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "React.memo optimise le rendu, SecureStore protège les données sensibles, Universal Link ouvre un écran précis, le déploiement progressif limite les risques de publication.",
+      "concept_tested": "synthese_mecanismes_transverses"
+    },
+    {
+      "id_temp": "synthese-mobile-006",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi un module natif personnalisé représente-t-il généralement un effort de maintenance plus important qu'une solution purement JavaScript ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un module natif personnalisé ne peut techniquement jamais recevoir de mise à jour ultérieure, contrairement à du code JavaScript.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un module natif personnalisé élimine automatiquement le besoin d'écrire des tests pour la fonctionnalité qu'il expose.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un module natif personnalisé ne peut techniquement fonctionner que sur une seule plateforme, jamais sur iOS et Android simultanément.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un module natif personnalisé nécessite généralement d'écrire et de maintenir du code spécifique à chaque plateforme (Swift/Objective-C pour iOS, Kotlin/Java pour Android), doublant potentiellement la surface de code à maintenir, tester et faire évoluer par rapport à une solution purement JavaScript partagée nativement entre les deux plateformes.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un module natif personnalisé nécessite généralement d'écrire et de maintenir du code spécifique à chaque plateforme, doublant potentiellement la surface de code à maintenir, tester et faire évoluer par rapport à une solution purement JavaScript partagée nativement.",
+      "wrong_answer_explanations": {
+        "a": "Un module natif personnalisé peut parfaitement recevoir des mises à jour ultérieures, au même titre que du code JavaScript.",
+        "b": "Écrire un module natif ne dispense en rien de continuer à le tester ; cela peut même en nécessiter davantage, pour chaque plateforme concernée.",
+        "c": "Un module natif personnalisé peut parfaitement être écrit pour fonctionner sur iOS et sur Android simultanément, en développant le code natif correspondant pour chaque plateforme."
+      },
+      "memory_tip": "Un module natif personnalisé double généralement la surface de maintenance : une implémentation par plateforme.",
+      "concept_tested": "synthese_cout_module_natif"
+    },
+    {
+      "id_temp": "synthese-mobile-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce composant affiche un texte incohérent (comme '[object Promise]%') plutôt que le pourcentage réel attendu. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function EcranBatterie() {\n2:   const [niveau, setNiveau] = useState(null);\n3: \n4:   useEffect(() => {\n5:     const valeur = ModuleBatterieNatif.obtenirNiveau();\n6:     setNiveau(valeur);\n7:   }, []);\n8: \n9:   return <Text>{niveau !== null ? `${niveau}%` : 'Chargement...'}</Text>;\n10: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 4-6 : l'appel à ModuleBatterieNatif.obtenirNiveau() n'est jamais attendu via await, alors que la communication avec un module natif est généralement asynchrone et retourne une Promise ; 'valeur' contient donc directement cet objet Promise, transmis tel quel à setNiveau, plutôt que le nombre réellement résolu. Il faudrait déclarer la fonction imbriquée comme async et utiliser await devant cet appel.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : useState(null) ne peut techniquement pas être utilisé comme valeur initiale d'un état destiné à recevoir plus tard un nombre.", "is_correct": false },
+        { "id": "c", "text": "Ligne 7 : le tableau de dépendances vide ([]) empêche techniquement useEffect d'appeler correctement une méthode d'un module natif.", "is_correct": false },
+        { "id": "d", "text": "Ligne 9 : un template littéral ne peut techniquement pas afficher une valeur provenant, même indirectement, d'un module natif.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'appel à ModuleBatterieNatif.obtenirNiveau() n'est jamais attendu via await, alors que la communication avec un module natif est généralement asynchrone. 'valeur' contient donc directement l'objet Promise, transmis tel quel à setNiveau. Il faudrait déclarer la fonction imbriquée comme async et utiliser await devant cet appel.",
+      "wrong_answer_explanations": {
+        "b": "useState(null) est parfaitement valide comme valeur initiale, quel que soit le type de donnée destiné à être stocké par la suite.",
+        "c": "Un tableau de dépendances vide signifie que l'effet ne s'exécute qu'une seule fois ; cela n'empêche absolument pas l'appel à une méthode de module natif de fonctionner normalement.",
+        "d": "Un template littéral peut parfaitement afficher n'importe quelle valeur, y compris une provenant indirectement d'un module natif ; le problème vient du contenu de cette valeur (une Promise non résolue), pas du template littéral."
+      },
+      "memory_tip": "Un appel non attendu à une méthode asynchrone de module natif retourne une Promise, pas la valeur résolue attendue.",
+      "concept_tested": "synthese_await_module_natif"
+    },
+    {
+      "id_temp": "synthese-mobile-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques de construction d'une fonctionnalité complète, en réutilisant l'architecture en couches vue dans cette formation.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Enregistrer cet écran dans la navigation, pour qu'il soit atteignable depuis un autre écran ou un lien profond" },
+        { "id": "b", "text": "Créer une fonction de service centralisant l'appel réseau (couche données)" },
+        { "id": "c", "text": "Construire l'écran affichant les données via ce hook, en se concentrant uniquement sur le rendu" },
+        { "id": "d", "text": "Extraire la logique d'état et de chargement dans un hook personnalisé utilisant ce service" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On crée d'abord une fonction de service centralisant l'appel réseau, puis on extrait la logique d'état et de chargement dans un hook personnalisé utilisant ce service. On construit ensuite l'écran affichant les données via ce hook, avant de l'enregistrer dans la navigation pour qu'il soit atteignable depuis un autre écran ou un lien profond.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Service (données) → hook personnalisé (logique) → écran (affichage) → enregistrement dans la navigation.",
+      "concept_tested": "synthese_ordre_construction_fonctionnalite_complete"
+    },
+    {
+      "id_temp": "synthese-mobile-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Une vérification d'autorisation effectuée uniquement côté client (comme masquer un bouton réservé aux administrateurs) n'empêche en rien une personne d'appeler directement l'API du serveur avec une requête construite manuellement ; toute autorisation réellement sensible doit donc être vérifiée de façon systématique et contraignante côté serveur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : une vérification côté client n'adapte que l'interface visible ; seule une vérification systématique côté serveur garantit qu'une action sensible ne peut être exécutée sans autorisation réelle.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est un principe de sécurité fondamental, illustré dans ce parcours avec l'exemple d'un bouton de suppression masqué uniquement côté client."
+      },
+      "memory_tip": "Une vérification côté client n'adapte que l'interface ; l'autorisation réelle doit toujours être vérifiée côté serveur.",
+      "concept_tested": "synthese_verification_serveur_obligatoire"
+    },
+    {
+      "id_temp": "synthese-mobile-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la requête asynchrone adaptée à une mise à jour différée de l'interface.",
+      "code_snippet": "Pour éviter qu'une assertion de test échoue de façon imprévisible après une action déclenchant un appel réseau asynchrone, on préfère généralement une requête asynchrone comme ___ (utilisée avec await) plutôt que la requête synchrone getByText.",
+      "choices": [
+        { "id": "a", "text": "getByTestId", "is_correct": false },
+        { "id": "b", "text": "findByText", "is_correct": true },
+        { "id": "c", "text": "fireEvent", "is_correct": false },
+        { "id": "d", "text": "render", "is_correct": false }
+      ],
+      "correct_answer_explanation": "findByText est une requête asynchrone attendant qu'un élément apparaisse dans le rendu, adaptée à une mise à jour différée de l'interface après un appel réseau.",
+      "wrong_answer_explanations": {
+        "a": "getByTestId est, comme getByText, une requête synchrone ; elle ne résout pas le problème d'une mise à jour asynchrone survenant après l'action testée.",
+        "c": "fireEvent simule une interaction utilisateur, mais n'est pas une requête permettant de vérifier un élément apparu de façon asynchrone.",
+        "d": "render affiche un composant à tester, mais n'est pas une requête permettant d'attendre l'apparition asynchrone d'un élément."
+      },
+      "memory_tip": "findByText est une requête asynchrone, adaptée à une vérification après une mise à jour différée de l'interface.",
+      "concept_tested": "synthese_findbytext_test_asynchrone"
+    },
+    {
+      "id_temp": "synthese-mobile-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi la syntaxe imbriquée navigation.navigate('NomOnglet', { screen: 'NomEcranInterne' }) est-elle nécessaire pour atteindre un écran appartenant à un Stack.Navigator imbriqué dans un autre onglet ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un nom d'écran interne à un Stack imbriqué est automatiquement renommé par React Navigation, rendant tout appel direct impossible sans cette syntaxe.", "is_correct": false },
+        { "id": "b", "text": "Parce que cette syntaxe imbriquée est strictement obligatoire pour tout appel à navigate, quel que soit l'écran visé, y compris ceux appartenant au même navigateur que l'écran d'origine.", "is_correct": false },
+        { "id": "c", "text": "Parce que React Navigation doit d'abord savoir vers quel navigateur de plus haut niveau (ici, quel onglet) se diriger, avant de pouvoir transmettre la navigation interne vers l'écran précis souhaité à l'intérieur du Stack.Navigator propre à cet onglet ; un simple nom d'écran, sans indication de l'onglet cible, ne permettrait pas de localiser cet écran s'il n'appartient pas au même navigateur que celui où l'appel est initié.", "is_correct": true },
+        { "id": "d", "text": "Parce que cette syntaxe imbriquée permet uniquement de transmettre des données (params), sans avoir aucun rôle réel dans la localisation de l'écran ciblé par la navigation.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "React Navigation doit d'abord savoir vers quel navigateur de plus haut niveau se diriger, avant de pouvoir transmettre la navigation interne vers l'écran précis souhaité. Un simple nom d'écran, sans indication de l'onglet cible, ne permettrait pas de le localiser s'il n'appartient pas au même navigateur que celui où l'appel est initié.",
+      "wrong_answer_explanations": {
+        "a": "Les noms d'écrans internes à un Stack imbriqué ne sont jamais automatiquement renommés ; le problème réel est que ce nom n'est pas connu directement depuis un autre navigateur.",
+        "b": "La syntaxe imbriquée n'est nécessaire que pour atteindre un écran appartenant à un navigateur différent ; un appel simple suffit pour un écran du même navigateur.",
+        "d": "La syntaxe imbriquée a un rôle bien réel de localisation de l'écran (via la clé 'screen'), au-delà de la simple transmission optionnelle de données via 'params'."
+      },
+      "memory_tip": "La syntaxe navigate('Onglet', { screen: 'Ecran' }) localise d'abord le navigateur cible, puis l'écran interne visé.",
+      "concept_tested": "synthese_navigation_imbriquee"
+    },
+    {
+      "id_temp": "synthese-mobile-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le composant Etiquette se re-rend-il malgré tout à chaque appui sur '+1', bien qu'il soit enveloppé dans React.memo et que le texte affiché ('Promo') ne change jamais ?",
+      "code_snippet": "const Etiquette = React.memo(function Etiquette({ style, texte }) {\n  return <Text style={style}>{texte}</Text>;\n});\n\nfunction Ecran() {\n  const [compteur, setCompteur] = useState(0);\n  return (\n    <View>\n      <TouchableOpacity onPress={() => setCompteur(c => c + 1)}><Text>+1 ({compteur})</Text></TouchableOpacity>\n      <Etiquette style={{ color: 'red' }} texte=\"Promo\" />\n    </View>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Parce que React.memo ne peut techniquement jamais envelopper un composant recevant une prop nommée 'style', quelle que soit sa valeur.", "is_correct": false },
+        { "id": "b", "text": "Parce que la prop 'texte' change en réalité à chaque rendu, de façon invisible pour l'utilisateur, bien que sa valeur affichée semble identique.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un composant Text ne peut techniquement pas être mémorisé via React.memo, contrairement à un composant View.", "is_correct": false },
+        { "id": "d", "text": "Parce que l'objet de style {{ color: 'red' }} est un objet littéral recréé à chaque rendu du composant Ecran, avec une nouvelle référence à chaque fois, même si son contenu reste identique ; la comparaison superficielle de React.memo détecte donc cette prop 'style' comme ayant changé à chaque rendu, provoquant un nouveau rendu d'Etiquette malgré la mémoisation.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'objet de style {{ color: 'red' }} est un objet littéral recréé à chaque rendu du composant Ecran, avec une nouvelle référence à chaque fois. La comparaison superficielle de React.memo détecte cette prop comme ayant changé, provoquant un nouveau rendu malgré la mémoisation.",
+      "wrong_answer_explanations": {
+        "a": "React.memo peut parfaitement envelopper un composant recevant une prop nommée 'style', quelle que soit sa valeur ; ce n'est pas une restriction technique.",
+        "b": "La prop 'texte' reste rigoureusement identique ('Promo') à chaque rendu ; ce n'est pas elle qui provoque le nouveau rendu observé ici.",
+        "c": "Un composant utilisant Text en son sein peut parfaitement être enveloppé dans React.memo, au même titre qu'un composant utilisant View."
+      },
+      "memory_tip": "Un objet de style littéral recréé à chaque rendu change de référence, annulant l'effet de React.memo sur le composant qui le reçoit.",
+      "concept_tested": "synthese_objet_style_inline_casse_memo"
+    },
+    {
+      "id_temp": "synthese-mobile-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Après plusieurs allers-retours de l'utilisateur vers cet écran, un seul changement de connexion déclenche plusieurs fois l'affichage du message dans la console. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function EcranAccueil() {\n2:   useEffect(() => {\n3:     NetInfo.addEventListener(etat => {\n4:       console.log('Connecté :', etat.isConnected);\n5:     });\n6:   }, []);\n7: \n8:   return <Texte />;\n9: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 2-6 : le useEffect ne retourne aucune fonction de nettoyage retirant l'écouteur précédemment enregistré via NetInfo.addEventListener ; à chaque nouveau montage du composant, un nouvel écouteur s'ajoute aux précédents (jamais retirés), si bien qu'un seul changement de connexion déclenche autant d'exécutions du message que d'écouteurs actuellement accumulés.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : NetInfo.addEventListener ne peut techniquement recevoir qu'une fonction de rappel ne contenant aucun appel à console.log en son sein.", "is_correct": false },
+        { "id": "c", "text": "Ligne 6 : le tableau de dépendances vide ([]) provoque techniquement l'exécution de la fonction de rappel plusieurs fois pour un seul changement de connexion, indépendamment du nombre de montages du composant.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : la propriété 'isConnected' d'un état retourné par NetInfo ne peut techniquement être lue qu'une seule fois au total par application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le useEffect ne retourne aucune fonction de nettoyage retirant l'écouteur précédemment enregistré. À chaque nouveau montage du composant, un nouvel écouteur s'ajoute aux précédents, jamais retirés, si bien qu'un seul changement de connexion déclenche autant d'exécutions du message que d'écouteurs accumulés. Il faudrait conserver la fonction retournée par addEventListener et l'appeler dans une fonction de nettoyage.",
+      "wrong_answer_explanations": {
+        "b": "NetInfo.addEventListener peut parfaitement recevoir une fonction de rappel contenant un appel à console.log, ou n'importe quel autre traitement.",
+        "c": "Un tableau de dépendances vide signifie que l'effet ne s'exécute qu'une seule fois par montage du composant ; le problème vient du nombre de montages successifs, pas d'une exécution multiple au sein d'un même montage.",
+        "d": "La propriété 'isConnected' peut parfaitement être lue autant de fois que nécessaire, à chaque changement de connexion détecté."
+      },
+      "memory_tip": "Un écouteur non retiré dans la fonction de nettoyage d'un useEffect s'accumule à chaque montage, dupliquant le traitement d'un même événement.",
+      "concept_tested": "synthese_absence_nettoyage_ecouteur"
+    },
+    {
+      "id_temp": "synthese-mobile-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque outil de mise en production, vu vers la fin de cette formation, à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "CodePush / Expo Updates", "right": "Publient une mise à jour OTA du bundle JavaScript, sans passer par une nouvelle soumission complète au store" },
+        { "left": "Sentry / Crashlytics", "right": "Capturent automatiquement les plantages et certaines erreurs gérées d'une application en production" },
+        { "left": "accessibilityLabel", "right": "Description textuelle destinée à un lecteur d'écran, utile lorsque le contenu visuel seul n'est pas suffisamment clair" },
+        { "left": "Fastlane", "right": "Automatise des tâches répétitives de construction et de publication d'une application mobile" }
+      ],
+      "correct_answer_explanation": "Ces outils couvrent des étapes essentielles de la mise en production : mise à jour rapide (OTA), détection des problèmes (monitoring), inclusivité (accessibilité), et automatisation de la publication (Fastlane).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "CodePush met à jour le JS, Sentry/Crashlytics détectent les plantages, accessibilityLabel informe un lecteur d'écran, Fastlane automatise la publication.",
+      "concept_tested": "synthese_outils_mise_en_production"
+    },
+    {
+      "id_temp": "synthese-mobile-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi séparer une application mobile en couches distinctes (affichage, logique métier via des hooks personnalisés, accès aux données via des services) facilite-t-elle à la fois la maintenance et les tests, comme démontré à plusieurs reprises au long de cette formation ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'écrire une application React Native sans adopter cette architecture précise, quelle que soit sa taille.", "is_correct": false },
+        { "id": "b", "text": "Parce que cette séparation évite qu'une logique dupliquée (comme un calcul métier ou un appel réseau similaire) diverge discrètement entre plusieurs écrans au fil des modifications, et permet de tester un hook ou un service isolément, sans avoir à rendre un composant complet ni simuler une interaction utilisateur, réduisant ainsi les risques de bugs incohérents tout en simplifiant la vérification du comportement de chaque partie.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois cette architecture adoptée, il devient inutile de continuer à tester manuellement l'application sur un appareil réel avant sa publication.", "is_correct": false },
+        { "id": "d", "text": "Parce que cette séparation élimine entièrement le besoin de gérer un état de chargement ou d'erreur lors d'un appel réseau.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cette séparation évite qu'une logique dupliquée diverge discrètement entre plusieurs écrans, et permet de tester un hook ou un service isolément, sans avoir à rendre un composant complet ni simuler une interaction utilisateur, réduisant les risques de bugs incohérents tout en simplifiant la vérification de chaque partie.",
+      "wrong_answer_explanations": {
+        "a": "Une application peut techniquement être écrite sans cette architecture précise ; c'est une bonne pratique recommandée, pas une obligation technique du framework.",
+        "c": "Cette architecture facilite les tests automatisés, mais ne dispense jamais de tester manuellement l'application sur un appareil réel avant sa publication.",
+        "d": "La gestion d'un état de chargement ou d'erreur reste toujours nécessaire, quelle que soit l'architecture adoptée ; ce sont deux préoccupations complémentaires."
+      },
+      "memory_tip": "Une architecture en couches évite la duplication divergente de logique et simplifie le test isolé de chaque partie.",
+      "concept_tested": "synthese_importance_architecture_couches"
+    },
+    {
+      "id_temp": "synthese-mobile-016",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom du mécanisme de stockage chiffré adapté aux données sensibles.",
+      "code_snippet": "Contrairement à AsyncStorage, qui stocke ses données sans chiffrement particulier, ___ s'appuie sur des mécanismes natifs de stockage chiffré (Keychain sur iOS, Keystore sur Android), le rendant plus adapté à des données sensibles comme un jeton d'authentification.",
+      "choices": [
+        { "id": "a", "text": "NetInfo", "is_correct": false },
+        { "id": "b", "text": "Linking", "is_correct": false },
+        { "id": "c", "text": "SecureStore", "is_correct": true },
+        { "id": "d", "text": "LocalAuthentication", "is_correct": false }
+      ],
+      "correct_answer_explanation": "SecureStore s'appuie sur des mécanismes natifs de stockage chiffré (Keychain sur iOS, Keystore sur Android), le rendant plus adapté à des données sensibles comme un jeton d'authentification, contrairement à AsyncStorage.",
+      "wrong_answer_explanations": {
+        "a": "NetInfo détecte l'état de la connexion réseau, sans rapport avec le stockage chiffré de données sensibles.",
+        "b": "Linking gère les liens entrants (deep linking), sans rapport avec le stockage chiffré de données sensibles.",
+        "d": "LocalAuthentication gère l'authentification biométrique, un mécanisme complémentaire à SecureStore, mais pas celui qui stocke lui-même les données de façon chiffrée."
+      },
+      "memory_tip": "SecureStore s'appuie sur Keychain/Keystore pour un stockage chiffré, adapté aux données sensibles, contrairement à AsyncStorage.",
+      "concept_tested": "synthese_securestore_vs_asyncstorage"
+    },
+    {
+      "id_temp": "synthese-mobile-017",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi cette liste d'avatars risque-t-elle de devenir de plus en plus lente à faire défiler et de consommer une quantité de mémoire anormalement élevée ?",
+      "code_snippet": "function ListeAvatars({ utilisateurs }) {\n  return (\n    <FlatList\n      data={utilisateurs}\n      keyExtractor={(item) => item.id}\n      renderItem={({ item }) => (\n        <Image source={{ uri: item.photoOriginaleHauteResolution }} style={{ width: 40, height: 40 }} />\n      )}\n    />\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Parce que keyExtractor basé sur item.id est intrinsèquement plus lent que l'utilisation de l'index, ralentissant systématiquement le défilement de la liste.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un composant Image ne peut techniquement jamais être utilisé à l'intérieur d'une FlatList, quelle que soit sa résolution d'origine.", "is_correct": false },
+        { "id": "c", "text": "Parce que la prop style définissant une largeur et une hauteur de 40 empêche techniquement l'image de s'afficher correctement, provoquant un recalcul permanent du rendu.", "is_correct": false },
+        { "id": "d", "text": "Parce que chaque avatar affiché en 40x40 charge une image en très haute résolution ('photoOriginaleHauteResolution'), bien plus grande que nécessaire pour cet affichage ; télécharger et décoder autant d'images inutilement volumineuses, pour de nombreux éléments de la liste, consomme une quantité excessive de mémoire et de bande passante, dégradant les performances de défilement.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Chaque avatar affiché en 40x40 charge une image en très haute résolution, bien plus grande que nécessaire. Télécharger et décoder autant d'images inutilement volumineuses, pour de nombreux éléments de la liste, consomme une quantité excessive de mémoire et de bande passante, dégradant les performances de défilement.",
+      "wrong_answer_explanations": {
+        "a": "keyExtractor basé sur item.id est au contraire une bonne pratique fiable ; ce n'est pas la source du ralentissement observé ici.",
+        "b": "Un composant Image peut parfaitement être utilisé à l'intérieur d'une FlatList ; c'est même un usage très courant, comme démontré ici.",
+        "c": "Définir une largeur et une hauteur explicites est au contraire une bonne pratique nécessaire pour un affichage cohérent ; ce n'est pas la cause du ralentissement."
+      },
+      "memory_tip": "Charger des images en haute résolution pour de petits avatars dans une liste consomme mémoire et bande passante de façon disproportionnée.",
+      "concept_tested": "synthese_image_haute_resolution_liste"
+    },
+    {
+      "id_temp": "synthese-mobile-018",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce bouton reste toujours cliquable lorsque le formulaire est invalide, et devient au contraire injoignable dès que le formulaire est valide, l'inverse du comportement attendu. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function BoutonEnvoyer({ envoyer, formulaireValide }) {\n2:   return (\n3:     <Pressable onPress={envoyer} disabled={formulaireValide}>\n4:       <Text>Envoyer</Text>\n5:     </Pressable>\n6:   );\n7: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : la prop disabled est directement liée à 'formulaireValide', ce qui désactive le bouton précisément lorsque le formulaire est valide (et l'active lorsqu'il est invalide) ; la logique attendue est inversée. Il faudrait utiliser disabled={!formulaireValide} pour que le bouton soit désactivé uniquement lorsque le formulaire n'est pas valide.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1 : un composant fonctionnel ne peut techniquement recevoir qu'une seule prop de type booléen à la fois, jamais deux comme 'envoyer' et 'formulaireValide' simultanément.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : la prop disabled ne peut techniquement recevoir qu'une valeur littérale (true ou false), jamais une variable ou une expression calculée.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : un composant Text ne peut techniquement pas être l'unique enfant d'un Pressable disposant d'une prop disabled.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La prop disabled est directement liée à 'formulaireValide', ce qui désactive le bouton précisément lorsque le formulaire est valide : la logique attendue est inversée. Il faudrait utiliser disabled={!formulaireValide} pour que le bouton soit désactivé uniquement lorsque le formulaire n'est pas valide.",
+      "wrong_answer_explanations": {
+        "b": "Un composant fonctionnel peut parfaitement recevoir plusieurs props booléennes simultanément ; ce n'est absolument pas une limitation technique.",
+        "c": "La prop disabled accepte parfaitement une variable ou une expression calculée, pas uniquement une valeur littérale fixe.",
+        "d": "Un composant Text peut parfaitement être l'unique enfant d'un Pressable, quelle que soit la valeur de sa prop disabled."
+      },
+      "memory_tip": "Vérifier toujours le sens de la condition transmise à disabled : une inversion de logique désactive le bouton au mauvais moment.",
+      "concept_tested": "synthese_erreur_logique_inversee_disabled"
+    },
+    {
+      "id_temp": "synthese-mobile-019",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Un déploiement progressif (staged rollout), applicable aussi bien à une publication classique sur un store qu'à une mise à jour OTA, limite le nombre d'utilisateurs exposés à un bug non détecté avant sa découverte, réduisant ainsi l'ampleur totale de son impact par rapport à une diffusion immédiate à 100% des utilisateurs.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un déploiement progressif, qu'il s'agisse d'une publication classique ou d'une mise à jour OTA, limite le nombre d'utilisateurs exposés à un bug non détecté, réduisant l'ampleur totale de son impact.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est un principe commun aux deux types de publication, comme démontré dans les modules consacrés à chacun."
+      },
+      "memory_tip": "Un déploiement progressif, qu'il soit classique ou OTA, limite l'exposition à un bug non détecté avant sa découverte.",
+      "concept_tested": "synthese_deploiement_progressif_universel"
+    },
+    {
+      "id_temp": "synthese-mobile-020",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "En synthèse de l'ensemble de cette formation de développeur mobile, pourquoi la maîtrise combinée des fondamentaux React Native (composants, état, navigation), des bonnes pratiques avancées (performance, sécurité, architecture, accessibilité) et des processus de mise en production (CI/CD, publication, monitoring) est-elle nécessaire pour livrer une application mobile réellement fiable, plutôt que la seule connaissance de l'un de ces trois domaines ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible de publier une application mobile fonctionnelle sans maîtriser simultanément la totalité des sujets abordés dans cette formation, sans aucune exception.", "is_correct": false },
+        { "id": "b", "text": "Parce que chacun de ces trois domaines couvre une source distincte et complémentaire de risques observés tout au long de cette formation : des fondamentaux mal maîtrisés produisent des bugs visibles dès l'utilisation courante (re-rendus superflus, navigation cassée, listes mal virtualisées) ; des bonnes pratiques avancées négligées exposent l'application à des failles de sécurité, des interfaces inaccessibles ou une architecture difficile à faire évoluer ; et des processus de mise en production mal maîtrisés (signature, déploiement progressif, monitoring) empêchent de détecter et de corriger rapidement les problèmes qui surviennent malgré tout une fois l'application en production, chez de vrais utilisateurs.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois cette formation terminée, il devient inutile de continuer à se former ou à se tenir informé des évolutions de l'écosystème React Native.", "is_correct": false },
+        { "id": "d", "text": "Parce que les processus de mise en production remplacent entièrement le besoin de maîtriser les fondamentaux ou les bonnes pratiques avancées, ces derniers devenant superflus une fois un pipeline CI/CD correctement configuré.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chacun de ces trois domaines couvre une source distincte et complémentaire de risques : des fondamentaux mal maîtrisés produisent des bugs visibles dès l'utilisation courante ; des bonnes pratiques avancées négligées exposent à des failles de sécurité ou une architecture difficile à faire évoluer ; et des processus de mise en production mal maîtrisés empêchent de détecter et corriger rapidement les problèmes en production, chez de vrais utilisateurs.",
+      "wrong_answer_explanations": {
+        "a": "Une application peut techniquement fonctionner avec une maîtrise partielle de ces sujets ; le risque est alors une fiabilité réduite, pas une impossibilité technique totale de publication.",
+        "c": "L'écosystème React Native continue d'évoluer après cette formation ; une veille technologique continue reste nécessaire pour rester à jour sur les bonnes pratiques et les nouveaux outils.",
+        "d": "Un pipeline CI/CD facilite la mise en production, mais ne remplace absolument pas la nécessité de maîtriser les fondamentaux et les bonnes pratiques avancées, qui déterminent la qualité réelle du code publié."
+      },
+      "memory_tip": "Fondamentaux, bonnes pratiques avancées et mise en production couvrent chacun une source distincte de risques, complémentaires les unes des autres.",
+      "concept_tested": "synthese_globale_trois_domaines"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Architecture en couches",
+      "short_definition": "Séparation de l'application en affichage (UI), logique métier (hooks personnalisés) et accès aux données (services), pour éviter la duplication et faciliter les tests.",
+      "concrete_example": "Un écran n'appelant qu'un hook personnalisé, lui-même s'appuyant sur un service centralisant les appels réseau."
+    },
+    {
+      "term": "Déploiement progressif",
+      "short_definition": "Diffusion graduelle d'une nouvelle version (ou d'une mise à jour OTA) à un pourcentage croissant d'utilisateurs, limitant l'impact d'un bug non détecté.",
+      "concrete_example": "Une nouvelle version diffusée à 10% des utilisateurs avant d'être élargie après quelques jours sans incident."
+    },
+    {
+      "term": "Accessibilité (VoiceOver/TalkBack)",
+      "short_definition": "Compatibilité de l'application avec les lecteurs d'écran, via des descriptions textuelles claires (accessibilityLabel) et des rôles précis (accessibilityRole).",
+      "concrete_example": "Un bouton icône seul recevant un accessibilityLabel explicite, comme 'Supprimer cet article'."
+    },
+    {
+      "term": "Monitoring de production",
+      "short_definition": "Capture systématique des plantages et erreurs gérées d'une application en production, regroupées et priorisées par impact réel.",
+      "concrete_example": "Un outil comme Sentry signalant un problème affectant 340 utilisateurs distincts, avant qu'aucun d'eux ne le signale manuellement."
+    }
+  ]
+}

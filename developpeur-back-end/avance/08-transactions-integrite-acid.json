@@ -1,0 +1,351 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "avance",
+  "module": "Transactions et intégrité des données (ACID)",
+  "lesson": {
+    "title": "Garantir que des opérations liées réussissent ou échouent ensemble",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une transaction regroupe plusieurs opérations en une seule unité logique : soit toutes réussissent et sont validées ensemble (COMMIT), soit une erreur survient et toutes les modifications sont annulées (ROLLBACK), sans jamais laisser un état intermédiaire incohérent."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "ACID est l'acronyme des quatre propriétés garanties par une transaction bien implémentée : Atomicité (tout ou rien), Cohérence (les règles de la base restent respectées), Isolation (les transactions concurrentes ne s'interfèrent pas de façon incontrôlée), et Durabilité (une fois validée, une transaction résiste à une panne)."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "L'exemple classique d'une transaction est un virement bancaire : débiter un compte et créditer un autre doivent réussir ensemble, ou échouer ensemble, jamais l'un sans l'autre, sous peine de créer ou de faire disparaître de l'argent dans le système."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Une transaction fonctionne comme un contrat signé en plusieurs exemplaires : soit toutes les parties signent et le contrat entre en vigueur dans son intégralité, soit une seule partie refuse et l'ensemble du contrat est annulé, sans qu'il ne reste de version partiellement signée et ambiguë."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "transactions-acid-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Que garantit une transaction lorsqu'elle regroupe plusieurs opérations SQL en une seule unité logique ?",
+      "code_snippet": "BEGIN TRANSACTION;\nUPDATE comptes SET solde = solde - 100 WHERE id = 1;\nUPDATE comptes SET solde = solde + 100 WHERE id = 2;\nCOMMIT;",
+      "choices": [
+        { "id": "a", "text": "Soit toutes les opérations de la transaction réussissent et sont validées ensemble, soit une erreur survient et l'ensemble des modifications est annulé, sans jamais laisser un état intermédiaire incohérent.", "is_correct": true },
+        { "id": "b", "text": "Chaque opération de la transaction est validée indépendamment des autres, sans aucun lien entre elles.", "is_correct": false },
+        { "id": "c", "text": "Une transaction accélère systématiquement l'exécution de chaque requête individuelle qui la compose.", "is_correct": false },
+        { "id": "d", "text": "Une transaction chiffre automatiquement toutes les données manipulées par les requêtes qu'elle contient.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une transaction garantit l'atomicité : l'ensemble des opérations qu'elle contient forme une unité indivisible. Si toutes réussissent, COMMIT valide définitivement l'ensemble des modifications. Si une erreur survient à n'importe quel moment, un ROLLBACK annule toutes les modifications déjà effectuées depuis le début de la transaction, garantissant qu'aucun état intermédiaire incohérent (comme un compte débité sans que l'autre ne soit crédité) ne persiste jamais dans la base de données.",
+      "wrong_answer_explanations": {
+        "b": "C'est précisément l'inverse d'une transaction : ses opérations sont liées comme une seule unité logique, validées ou annulées ensemble, jamais indépendamment les unes des autres.",
+        "c": "Une transaction n'a pas d'effet direct sur la vitesse d'exécution de chaque requête individuelle ; son rôle est de garantir la cohérence globale de l'ensemble, pas d'optimiser la performance.",
+        "d": "Une transaction ne chiffre jamais automatiquement les données manipulées ; le chiffrement est une préoccupation de sécurité totalement distincte de la garantie de cohérence apportée par une transaction."
+      },
+      "memory_tip": "Une transaction garantit que toutes ses opérations réussissent ensemble (COMMIT), ou qu'aucune ne persiste en cas d'échec (ROLLBACK).",
+      "concept_tested": "definition_transaction_tout_ou_rien"
+    },
+    {
+      "id_temp": "transactions-acid-002",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : ACID est l'acronyme de quatre propriétés garanties par une transaction bien implémentée : Atomicité, Cohérence, Isolation, et Durabilité.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. ACID désigne ces quatre propriétés fondamentales : l'Atomicité garantit le tout ou rien, la Cohérence garantit que les règles et contraintes de la base restent respectées avant et après la transaction, l'Isolation garantit que des transactions concurrentes ne s'interfèrent pas de façon incontrôlée, et la Durabilité garantit qu'une transaction validée (COMMIT) résiste à une panne survenant juste après, ses modifications restant bien enregistrées de façon permanente.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait la définition standard et largement reconnue de l'acronyme ACID, désignant précisément ces quatre propriétés fondamentales des transactions dans une base de données relationnelle."
+      },
+      "memory_tip": "ACID : Atomicité (tout ou rien), Cohérence (règles respectées), Isolation (pas d'interférence incontrôlée), Durabilité (résiste à une panne).",
+      "concept_tested": "definition_acronyme_acid"
+    },
+    {
+      "id_temp": "transactions-acid-003",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète l'instruction SQL permettant d'annuler l'ensemble des modifications effectuées depuis le début d'une transaction, en cas d'erreur.",
+      "code_snippet": "BEGIN TRANSACTION;\nUPDATE comptes SET solde = solde - 100 WHERE id = 1;\n-- Une erreur survient ici\n___;",
+      "choices": [
+        { "id": "a", "text": "SELECT", "is_correct": false },
+        { "id": "b", "text": "ROLLBACK", "is_correct": true },
+        { "id": "c", "text": "CREATE", "is_correct": false },
+        { "id": "d", "text": "DELETE", "is_correct": false }
+      ],
+      "correct_answer_explanation": "ROLLBACK annule l'ensemble des modifications effectuées depuis le début de la transaction (depuis le BEGIN TRANSACTION), remettant la base de données exactement dans l'état où elle se trouvait avant que la transaction ne commence, comme si les opérations intermédiaires n'avaient jamais eu lieu. C'est l'instruction utilisée lorsqu'une erreur survient en cours de transaction, empêchant de valider un ensemble d'opérations incomplet ou incohérent.",
+      "wrong_answer_explanations": {
+        "a": "SELECT lit des données existantes ; elle n'annule aucune modification effectuée précédemment dans une transaction.",
+        "c": "CREATE crée une nouvelle structure (table, index) ; sans rapport avec l'annulation des modifications d'une transaction en cours.",
+        "d": "DELETE supprime des lignes existantes de façon ciblée ; ce n'est pas l'instruction générale permettant d'annuler l'ensemble des modifications d'une transaction entière."
+      },
+      "memory_tip": "ROLLBACK annule l'ensemble des modifications d'une transaction, remettant la base dans son état d'avant le BEGIN TRANSACTION.",
+      "concept_tested": "syntaxe_rollback"
+    },
+    {
+      "id_temp": "transactions-acid-004",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec cette transaction, que contient la base de données si une erreur survient juste après la première ligne UPDATE, avant que la seconde ne soit exécutée, et qu'un ROLLBACK est alors déclenché ?",
+      "code_snippet": "-- Solde initial : compte 1 = 500, compte 2 = 200\nBEGIN TRANSACTION;\nUPDATE comptes SET solde = solde - 100 WHERE id = 1;\n-- Erreur survient ici, avant la ligne suivante\nUPDATE comptes SET solde = solde + 100 WHERE id = 2;\nROLLBACK;",
+      "choices": [
+        { "id": "a", "text": "Le compte 1 reste à 500 et le compte 2 reste à 200, exactement comme avant le début de la transaction, car ROLLBACK annule la modification partielle déjà effectuée sur le compte 1.", "is_correct": true },
+        { "id": "b", "text": "Le compte 1 reste à 400 (déjà débité), mais le compte 2 reste à 200, car ROLLBACK n'annule que les opérations qui n'ont pas encore été exécutées.", "is_correct": false },
+        { "id": "c", "text": "Les deux comptes affichent une valeur corrompue et indéterminée après ce type d'erreur.", "is_correct": false },
+        { "id": "d", "text": "Le compte 1 est automatiquement recrédité de 200 pour compenser l'erreur survenue.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Même si la première instruction UPDATE avait déjà modifié le solde du compte 1 (le ramenant à 400) avant que l'erreur ne survienne, ROLLBACK annule l'intégralité des modifications effectuées depuis le début de la transaction, y compris celles déjà exécutées avec succès avant l'erreur. Le compte 1 revient donc à sa valeur initiale de 500, exactement comme si la transaction n'avait jamais commencé, garantissant qu'aucun état intermédiaire (compte 1 débité sans que le compte 2 ne soit crédité) ne persiste dans la base de données.",
+      "wrong_answer_explanations": {
+        "b": "ROLLBACK annule absolument toutes les modifications effectuées depuis le début de la transaction, y compris celles déjà exécutées avec succès avant l'erreur, pas seulement celles restées en attente.",
+        "c": "Une transaction correctement annulée via ROLLBACK ne laisse jamais de valeur corrompue ou indéterminée ; elle restaure précisément l'état antérieur cohérent de la base de données.",
+        "d": "Aucune compensation supplémentaire n'est appliquée automatiquement ; ROLLBACK se contente de restaurer l'état exact précédant le début de la transaction, sans ajouter ni retirer de valeur additionnelle."
+      },
+      "memory_tip": "ROLLBACK annule toutes les modifications d'une transaction, y compris celles déjà exécutées avec succès avant l'erreur survenue.",
+      "concept_tested": "comportement_rollback_apres_modification_partielle"
+    },
+    {
+      "id_temp": "transactions-acid-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque propriété ACID à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Atomicité", "right": "Toutes les opérations de la transaction réussissent ensemble, ou aucune ne persiste" },
+        { "left": "Cohérence", "right": "Les règles et contraintes de la base restent respectées avant et après la transaction" },
+        { "left": "Isolation", "right": "Des transactions concurrentes ne s'interfèrent pas de façon incontrôlée" },
+        { "left": "Durabilité", "right": "Une transaction validée résiste à une panne survenant juste après" }
+      ],
+      "correct_answer_explanation": "Ces quatre propriétés forment ensemble la garantie ACID d'une transaction fiable. L'atomicité assure le tout ou rien. La cohérence garantit que les contraintes définies (comme une clé étrangère valide) restent toujours respectées. L'isolation protège des interférences entre transactions exécutées simultanément. Et la durabilité garantit qu'une fois validée, une transaction ne peut plus être perdue, même en cas de panne immédiatement après sa validation.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Atomicité (tout ou rien), Cohérence (règles respectées), Isolation (pas d'interférence), Durabilité (résiste à une panne) : les quatre piliers ACID.",
+      "concept_tested": "correspondance_proprietes_acid"
+    },
+    {
+      "id_temp": "transactions-acid-006",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi la propriété d'isolation est-elle nécessaire lorsque plusieurs transactions s'exécutent simultanément sur les mêmes données ?",
+      "code_snippet": "-- Transaction A et Transaction B modifient le même compte simultanément",
+      "choices": [
+        { "id": "a", "text": "L'isolation empêche techniquement toute exécution simultanée de plusieurs transactions, les forçant à s'exécuter une par une, dans tous les cas.", "is_correct": false },
+        { "id": "b", "text": "L'isolation chiffre automatiquement les données manipulées par chaque transaction concurrente.", "is_correct": false },
+        { "id": "c", "text": "L'isolation n'a d'importance que si les transactions concurrentes concernent des tables complètement différentes, jamais la même table.", "is_correct": false },
+        { "id": "d", "text": "Sans isolation adéquate, une transaction pourrait lire ou être affectée par des modifications intermédiaires et non encore validées d'une autre transaction concurrente, produisant des résultats incohérents ou imprévisibles.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Lorsque deux transactions manipulent les mêmes données en même temps, l'isolation garantit que l'une ne voit pas (ou n'est pas affectée par) les modifications intermédiaires et pas encore validées de l'autre. Sans cette protection, une transaction pourrait par exemple lire une valeur temporaire qui sera annulée plus tard par un ROLLBACK de l'autre transaction, basant ses propres calculs sur une donnée qui n'aura jamais réellement existé de façon définitive, produisant des résultats incohérents ou imprévisibles.",
+      "wrong_answer_explanations": {
+        "a": "L'isolation n'empêche pas nécessairement toute exécution simultanée ; selon le niveau choisi, plusieurs transactions peuvent s'exécuter en parallèle tout en restant protégées les unes des autres, sans être systématiquement forcées à s'exécuter strictement l'une après l'autre.",
+        "b": "L'isolation ne chiffre jamais les données manipulées ; c'est une propriété de cohérence entre transactions concurrentes, sans rapport avec la confidentialité ou le chiffrement des données.",
+        "c": "L'isolation est surtout cruciale lorsque des transactions concurrentes manipulent les mêmes données (la même table, voire les mêmes lignes) ; elle est moins déterminante lorsque les transactions concernent des données totalement indépendantes, mais reste une propriété générale du système, pas une exception limitée aux tables différentes."
+      },
+      "memory_tip": "L'isolation protège une transaction de voir ou d'être affectée par les modifications intermédiaires non validées d'une autre transaction concurrente.",
+      "concept_tested": "raison_necessite_isolation"
+    },
+    {
+      "id_temp": "transactions-acid-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce code, censé garantir la cohérence d'un virement bancaire, laisse en réalité persister un état incohérent en cas d'erreur. Quelle ligne pose problème ?",
+      "code_snippet": "1: async function virement(compteA, compteB, montant) {\n2:   await db.query(\"UPDATE comptes SET solde = solde - ? WHERE id = ?\", [montant, compteA]);\n3:   await db.query(\"UPDATE comptes SET solde = solde + ? WHERE id = ?\", [montant, compteB]);\n4: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 4 : ces deux opérations ne sont jamais enveloppées dans une transaction (aucun BEGIN TRANSACTION ni COMMIT/ROLLBACK), donc si la seconde requête échoue après que la première ait réussi, le compte A resterait débité sans que le compte B ne soit jamais crédité, un état incohérent persistant définitivement dans la base de données.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans encadrer ces deux requêtes par une transaction explicite (BEGIN TRANSACTION avant, puis COMMIT en cas de succès ou ROLLBACK en cas d'erreur), chaque instruction UPDATE est validée indépendamment et immédiatement par la base de données. Si la seconde requête échoue pour une raison quelconque (après que la première ait déjà réussi et été validée), le compte A resterait débité de façon permanente, sans que le compte B ne soit jamais crédité, un état incohérent qu'aucun ROLLBACK ne pourrait plus annuler, la première modification ayant déjà été définitivement validée entre-temps.",
+      "wrong_answer_explanations": {
+        "b": "Cette requête de débit est syntaxiquement correcte en elle-même ; le problème est qu'elle n'est jamais liée à la requête suivante par une transaction commune.",
+        "c": "Cette requête de crédit est syntaxiquement correcte en elle-même ; le problème est l'absence de lien transactionnel avec la requête précédente.",
+        "d": "La déclaration de la fonction est syntaxiquement correcte ; le problème est l'absence d'une transaction encadrant les deux opérations effectuées à l'intérieur de son corps."
+      },
+      "memory_tip": "Deux opérations liées logiquement (comme un débit et un crédit) doivent toujours être encadrées par une transaction, sous peine d'incohérence en cas d'échec partiel.",
+      "concept_tested": "erreur_absence_transaction_virement"
+    },
+    {
+      "id_temp": "transactions-acid-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets dans l'ordre les étapes d'une transaction bien structurée gérant un cas d'échec potentiel.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Démarrer explicitement la transaction (BEGIN TRANSACTION)." },
+        { "id": "b", "text": "Exécuter les opérations liées logiquement les unes aux autres." },
+        { "id": "c", "text": "Si toutes les opérations réussissent, valider définitivement la transaction (COMMIT)." },
+        { "id": "d", "text": "Si une erreur survient à n'importe quel moment, annuler l'ensemble des modifications (ROLLBACK)." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Une transaction bien structurée suit cette logique : on la démarre explicitement, on exécute ensuite les opérations liées qui la composent, puis on valide définitivement l'ensemble si tout s'est bien déroulé, ou on annule la totalité des modifications si une erreur est survenue à n'importe quel moment durant l'exécution, garantissant qu'aucun état intermédiaire incohérent ne persiste jamais dans la base de données, quelle que soit l'issue de la transaction.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Démarrer, exécuter les opérations liées, puis valider (COMMIT) ou annuler (ROLLBACK) selon le résultat final obtenu.",
+      "concept_tested": "etapes_transaction_bien_structuree"
+    },
+    {
+      "id_temp": "transactions-acid-009",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : la propriété de durabilité garantit qu'une transaction validée (après un COMMIT réussi) reste enregistrée de façon permanente, même en cas de panne du serveur survenant immédiatement après cette validation.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Une fois qu'une transaction a été validée avec succès via COMMIT, la propriété de durabilité garantit que ses modifications sont enregistrées de façon permanente et résistent à une panne ultérieure du serveur (coupure de courant, redémarrage inattendu). Techniquement, cela est généralement assuré par une écriture sur un support de stockage persistant (comme un journal de transactions sur disque) avant même de confirmer le succès du COMMIT au code appelant, garantissant qu'aucune donnée validée ne soit perdue même en cas de panne immédiatement après.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait précisément la garantie apportée par la propriété de durabilité, l'une des quatre propriétés fondamentales d'ACID, justement conçue pour protéger les données validées contre une perte en cas de panne."
+      },
+      "memory_tip": "La durabilité garantit qu'une transaction validée (COMMIT) résiste à une panne survenant immédiatement après sa validation.",
+      "concept_tested": "definition_durabilite_acid"
+    },
+    {
+      "id_temp": "transactions-acid-010",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète l'instruction SQL permettant de valider définitivement l'ensemble des modifications effectuées depuis le début d'une transaction.",
+      "code_snippet": "BEGIN TRANSACTION;\nUPDATE comptes SET solde = solde - 100 WHERE id = 1;\nUPDATE comptes SET solde = solde + 100 WHERE id = 2;\n___;",
+      "choices": [
+        { "id": "a", "text": "CANCEL", "is_correct": false },
+        { "id": "b", "text": "COMMIT", "is_correct": true },
+        { "id": "c", "text": "DROP", "is_correct": false },
+        { "id": "d", "text": "PAUSE", "is_correct": false }
+      ],
+      "correct_answer_explanation": "COMMIT valide définitivement l'ensemble des modifications effectuées depuis le début de la transaction, les rendant permanentes et visibles pour toutes les autres transactions ou requêtes suivantes. Une fois ce COMMIT exécuté avec succès, il n'est plus possible d'annuler ces modifications via un simple ROLLBACK, la transaction étant considérée comme définitivement terminée et validée.",
+      "wrong_answer_explanations": {
+        "a": "'CANCEL' n'est pas l'instruction SQL standard utilisée pour valider une transaction ; le terme conventionnel est COMMIT.",
+        "c": "DROP supprime une structure existante (table, index) ; sans rapport avec la validation des modifications d'une transaction.",
+        "d": "'PAUSE' n'est pas une instruction SQL standard liée à la validation d'une transaction."
+      },
+      "memory_tip": "COMMIT valide définitivement l'ensemble des modifications d'une transaction, les rendant permanentes.",
+      "concept_tested": "syntaxe_commit"
+    },
+    {
+      "id_temp": "transactions-acid-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le niveau d'isolation d'une transaction (comme READ COMMITTED, ou SERIALIZABLE) représente-t-il un compromis entre cohérence stricte et performance ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le niveau d'isolation d'une transaction n'a techniquement aucun impact sur la performance globale du système, quel que soit le niveau choisi.", "is_correct": false },
+        { "id": "b", "text": "Le choix du niveau d'isolation ne concerne que les bases de données NoSQL, jamais les bases relationnelles classiques.", "is_correct": false },
+        { "id": "c", "text": "Un niveau d'isolation plus strict garantit une meilleure protection contre les interférences entre transactions concurrentes, mais peut aussi réduire le degré de parallélisme possible entre elles, ralentissant potentiellement le système sous forte charge concurrente.", "is_correct": true },
+        { "id": "d", "text": "Un niveau d'isolation strict comme SERIALIZABLE élimine complètement le besoin d'utiliser COMMIT ou ROLLBACK.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un niveau d'isolation strict (comme SERIALIZABLE) impose des vérifications et parfois des verrouillages plus stricts pour empêcher toute interférence entre transactions concurrentes, garantissant une cohérence maximale. Mais cette protection accrue a un coût : elle peut contraindre certaines transactions à attendre les unes les autres plus souvent, réduisant le degré de parallélisme réel du système et pouvant ralentir le traitement global sous forte charge concurrente. Un niveau moins strict (comme READ COMMITTED) permet davantage de parallélisme, au prix d'une protection moindre contre certains types d'interférences entre transactions.",
+      "wrong_answer_explanations": {
+        "a": "Le niveau d'isolation a un impact réel et mesurable sur la performance, précisément parce qu'il détermine le degré de parallélisme et de verrouillage appliqué entre transactions concurrentes.",
+        "b": "Le concept de niveau d'isolation, et le compromis qu'il représente, s'applique typiquement aux bases de données relationnelles classiques, qui définissent souvent plusieurs niveaux standards (comme READ COMMITTED ou SERIALIZABLE) ; ce n'est pas une notion réservée au NoSQL.",
+        "d": "Le niveau d'isolation ne remplace jamais le besoin de COMMIT ou ROLLBACK ; ce sont deux préoccupations distinctes et complémentaires d'une transaction, l'isolation réglant les interférences entre transactions, COMMIT/ROLLBACK réglant la validation ou l'annulation d'une transaction donnée."
+      },
+      "memory_tip": "Un niveau d'isolation plus strict protège mieux contre les interférences, mais peut réduire le parallélisme et donc la performance sous forte charge.",
+      "concept_tested": "compromis_niveau_isolation_performance"
+    },
+    {
+      "id_temp": "transactions-acid-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec cette transaction respectant une contrainte de cohérence (le solde ne peut jamais être négatif), que se passe-t-il si le débit ferait passer le solde en dessous de zéro ?",
+      "code_snippet": "-- Contrainte : CHECK (solde >= 0)\n-- Solde actuel du compte 1 : 50\nBEGIN TRANSACTION;\nUPDATE comptes SET solde = solde - 100 WHERE id = 1;\n-- Cette mise à jour violerait la contrainte CHECK (solde >= 0)\nCOMMIT;",
+      "choices": [
+        { "id": "a", "text": "Le solde devient -50 sans aucune restriction, la contrainte CHECK n'ayant aucun effet réel sur les transactions.", "is_correct": false },
+        { "id": "b", "text": "Le COMMIT réussit malgré tout, la contrainte CHECK n'étant vérifiée qu'après la validation complète de la transaction.", "is_correct": false },
+        { "id": "c", "text": "La transaction est automatiquement mise en pause indéfiniment jusqu'à ce qu'un solde suffisant soit ajouté manuellement.", "is_correct": false },
+        { "id": "d", "text": "La base de données rejette cette mise à jour en violation de la contrainte, empêchant la transaction de continuer normalement, ce qui devrait entraîner un ROLLBACK plutôt qu'un COMMIT réussi, préservant ainsi la cohérence garantie par cette contrainte.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La propriété de cohérence d'ACID garantit que les contraintes définies sur la base de données (comme CHECK (solde >= 0)) restent toujours respectées. Lorsque la mise à jour tenterait de faire passer le solde en dessous de zéro, la base de données rejette cette opération en violation de la contrainte, empêchant la transaction de se poursuivre normalement. Le code applicatif devrait alors détecter cette erreur et déclencher explicitement un ROLLBACK, plutôt que de tenter un COMMIT qui échouerait de toute façon, préservant ainsi la garantie que le solde ne devient jamais négatif, conformément à la contrainte définie.",
+      "wrong_answer_explanations": {
+        "a": "Une contrainte CHECK a justement pour effet d'empêcher toute mise à jour qui la violerait ; le solde ne peut donc jamais devenir -50 tant que cette contrainte reste active et correctement définie.",
+        "b": "Une contrainte CHECK est généralement vérifiée au moment même de l'opération qui la violerait, pas seulement après la validation complète de la transaction ; c'est précisément ce qui permet de rejeter l'opération avant qu'elle ne soit validée.",
+        "c": "Aucune mise en pause automatique de ce type n'existe ; une violation de contrainte provoque une erreur immédiate, à charge pour le code applicatif de la gérer (généralement via un ROLLBACK), pas une pause en attente d'une intervention manuelle."
+      },
+      "memory_tip": "La cohérence ACID garantit qu'une contrainte comme CHECK reste toujours respectée, rejetant toute opération qui la violerait, plutôt que de laisser un COMMIT invalide réussir.",
+      "concept_tested": "cohesion_contrainte_check_transaction"
+    },
+    {
+      "id_temp": "transactions-acid-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette transaction, censée gérer proprement une erreur potentielle, ne déclenche jamais de ROLLBACK en cas d'échec réel. Quelle ligne pose problème ?",
+      "code_snippet": "1: async function virement(compteA, compteB, montant) {\n2:   await db.query(\"BEGIN TRANSACTION\");\n3:   await db.query(\"UPDATE comptes SET solde = solde - ? WHERE id = ?\", [montant, compteA]);\n4:   await db.query(\"UPDATE comptes SET solde = solde + ? WHERE id = ?\", [montant, compteB]);\n5:   await db.query(\"COMMIT\");\n6: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 5", "is_correct": false },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Lignes 1 à 6 : cette fonction n'est entourée d'aucun bloc try/catch ; si l'une des requêtes échoue (lignes 3 ou 4), l'exception résultante empêche d'exécuter la ligne COMMIT, mais aucun ROLLBACK explicite n'est non plus déclenché, laissant potentiellement la transaction ouverte de façon incontrôlée.", "is_correct": true },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans bloc try/catch, si l'une des requêtes de mise à jour (lignes 3 ou 4) échoue, une exception est levée, interrompant l'exécution de la fonction avant d'atteindre la ligne COMMIT. Mais aucun ROLLBACK explicite n'est non plus déclenché dans ce scénario d'échec, laissant potentiellement la transaction dans un état ouvert et non résolu, ce qui peut bloquer d'autres opérations ou consommer des ressources inutilement. Il faudrait entourer ces opérations d'un try/catch, avec un appel explicite à ROLLBACK dans le bloc catch, pour garantir une gestion propre de ce scénario d'échec.",
+      "wrong_answer_explanations": {
+        "a": "L'instruction COMMIT elle-même est syntaxiquement correcte ; le problème est qu'aucun mécanisme n'assure qu'un ROLLBACK soit déclenché si cette ligne n'est jamais atteinte à cause d'une erreur précédente.",
+        "b": "Le démarrage explicite de la transaction est syntaxiquement correct ; le problème est l'absence de gestion d'erreur pour les opérations suivantes.",
+        "d": "Cette requête de crédit est syntaxiquement correcte en elle-même ; le problème concerne l'absence de gestion globale des erreurs pour l'ensemble de la transaction."
+      },
+      "memory_tip": "Toute transaction devrait être entourée d'un try/catch, avec un ROLLBACK explicite dans le catch, pour éviter qu'une transaction n'échoue sans être proprement annulée.",
+      "concept_tested": "erreur_absence_rollback_dans_catch"
+    },
+    {
+      "id_temp": "transactions-acid-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque situation liée aux transactions à sa conséquence ou sa bonne pratique correspondante.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Opérations liées sans transaction encadrante", "right": "Un échec partiel peut laisser un état incohérent définitivement persistant" },
+        { "left": "Absence de ROLLBACK dans un bloc catch", "right": "Une transaction en échec peut rester ouverte de façon incontrôlée" },
+        { "left": "Contrainte de cohérence violée pendant une transaction", "right": "La transaction devrait échouer et être annulée, plutôt que validée" },
+        { "left": "Niveau d'isolation plus strict", "right": "Meilleure protection contre les interférences, au prix d'un parallélisme réduit" }
+      ],
+      "correct_answer_explanation": "Ces quatre situations illustrent les enjeux pratiques de la gestion des transactions dans une application back-end. Elles partagent toutes le même principe sous-jacent : une transaction bien conçue doit systématiquement prévoir la gestion explicite de ses cas d'échec, sous peine de laisser persister des incohérences ou des ressources bloquées, tout en tenant compte du compromis entre cohérence stricte et performance selon le niveau d'isolation choisi.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Une transaction bien conçue prévoit toujours explicitement la gestion de ses cas d'échec, en tenant compte du compromis cohérence/performance.",
+      "concept_tested": "synthese_bonnes_pratiques_transactions"
+    },
+    {
+      "id_temp": "transactions-acid-015",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il généralement recommandé de garder une transaction aussi courte que possible en durée, plutôt que d'y inclure des opérations longues ou non essentielles (comme un appel réseau vers un service externe) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une transaction longue est techniquement limitée à une durée maximale de quelques millisecondes par la plupart des systèmes de bases de données.", "is_correct": false },
+        { "id": "b", "text": "Une transaction longue retient potentiellement des verrous sur les données concernées pendant toute sa durée, ce qui peut bloquer d'autres transactions concurrentes ayant besoin d'accéder à ces mêmes données, réduisant la capacité du système à traiter efficacement plusieurs opérations simultanées.", "is_correct": true },
+        { "id": "c", "text": "Inclure un appel réseau dans une transaction chiffre automatiquement les données échangées avec ce service externe.", "is_correct": false },
+        { "id": "d", "text": "Cette recommandation ne concerne que les applications traitant moins de 10 transactions par seconde.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une transaction, en particulier à des niveaux d'isolation plus stricts, retient souvent des verrous sur les lignes ou tables qu'elle manipule, empêchant d'autres transactions concurrentes d'accéder librement à ces mêmes données tant que la transaction en cours n'est pas terminée (COMMIT ou ROLLBACK). Inclure une opération longue ou non essentielle (comme un appel réseau vers un service externe, potentiellement lent ou instable) prolonge inutilement cette rétention de verrous, réduisant la capacité du système à traiter efficacement d'autres opérations concurrentes pendant toute cette durée. Il est donc préférable de garder une transaction aussi courte que possible, en n'y incluant que les opérations de base de données réellement nécessaires à sa cohérence.",
+      "wrong_answer_explanations": {
+        "a": "Aucune limite de durée maximale de ce type n'est imposée universellement par les systèmes de bases de données ; le problème n'est pas une limite technique stricte, mais l'impact réel sur la performance et la disponibilité des données verrouillées.",
+        "c": "Une transaction ne chiffre jamais automatiquement les données échangées avec un service externe ; le chiffrement, si nécessaire, serait assuré séparément (par exemple via HTTPS pour l'appel réseau lui-même).",
+        "d": "Cette recommandation concerne toute application utilisant des transactions, quel que soit son volume de trafic ; l'impact d'une transaction longue sur la concurrence devient même plus problématique à mesure que le volume de transactions simultanées augmente."
+      },
+      "memory_tip": "Une transaction longue retient des verrous plus longtemps, bloquant potentiellement d'autres transactions concurrentes ; la garder courte limite cet impact.",
+      "concept_tested": "raison_garder_transactions_courtes"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Transaction",
+      "short_definition": "Regroupement de plusieurs opérations en une seule unité logique, validée ou annulée entièrement.",
+      "concrete_example": "BEGIN TRANSACTION; ... COMMIT; ou ROLLBACK; encadrent une transaction."
+    },
+    {
+      "term": "ACID",
+      "short_definition": "Acronyme des quatre propriétés d'une transaction fiable : Atomicité, Cohérence, Isolation, Durabilité.",
+      "concrete_example": "L'atomicité garantit qu'un virement bancaire réussit ou échoue entièrement, jamais partiellement."
+    },
+    {
+      "term": "COMMIT",
+      "short_definition": "Instruction validant définitivement l'ensemble des modifications d'une transaction.",
+      "concrete_example": "Après COMMIT, les modifications sont permanentes et visibles par les autres requêtes."
+    },
+    {
+      "term": "ROLLBACK",
+      "short_definition": "Instruction annulant l'ensemble des modifications effectuées depuis le début d'une transaction.",
+      "concrete_example": "En cas d'erreur, ROLLBACK restaure l'état précédant le début de la transaction."
+    }
+  ]
+}

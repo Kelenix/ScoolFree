@@ -308,6 +308,29 @@
   "settingsDeleteConfirmTitle": "Delete account?",
   "settingsDeleteConfirmBody": "This action is irreversible. All your data (progress, history, settings) will be erased.",
   "settingsEditName": "Edit name",
+  "commonOpen": "Open",
+  "settingsSectionPublicProfile": "Public profile",
+  "settingsPublicProfileToggle": "Make my profile public",
+  "settingsPublicProfileHint": "Shareable via a code. You choose what's visible.",
+  "settingsPublicShowParcours": "Show my paths",
+  "settingsPublicShowBadges": "Show my badges",
+  "settingsPublicShowRank": "Show my rank",
+  "settingsPublicShowStats": "Show my stats",
+  "settingsPublicCode": "My profile code",
+  "settingsPublicView": "View my public profile",
+  "settingsPublicOpen": "Open a profile",
+  "settingsPublicOpenHint": "Enter a profile code",
+  "publicProfileTitle": "Public profile",
+  "publicProfileNotAvailable": "This profile is not public or does not exist.",
+  "publicProfileParcoursTitle": "Learning paths",
+  "publicProfileModulesCompleted": "{count, plural, =0{No module completed} =1{1 module completed} other{{count} modules completed}}",
+  "@publicProfileModulesCompleted": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "publicProfileShareMessage": "Check out my ScoolFree profile! Open the app, Settings → Open a profile, and enter my code: {code}",
+  "@publicProfileShareMessage": {
+    "placeholders": { "code": { "type": "String" } }
+  },
   "legalPrivacyBody": "Privacy policy content to finalize before release (data processing, GDPR legal basis, access/rectification/erasure rights, data controller contact).",
   "legalTermsBody": "Terms of use to finalize before release (service scope, account, subscription, liability, governing law)."
 }

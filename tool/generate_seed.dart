@@ -31,9 +31,14 @@ const String _lang = 'fr';
 
 /// Dossiers de contenu → (slug de profession).
 /// Le nom lisible de la profession est lu dans le champ "profession" du JSON.
+/// ⚠️ Le slug DOIT correspondre à celui utilisé côté app (catalogue
+/// `professions_catalog.dart` + poids de recommandation `orientation_quiz.dart`).
+/// L'ordre d'insertion fixe aussi le `sort_order` (affichage du catalogue).
 const Map<String, String> _professionFolders = {
   'developpeur-web-front-end': 'developpeur-web-front-end',
   'developpeur-back-end': 'developpeur-backend',
+  'developpeur-mobile': 'developpeur-mobile',
+  'developpeur-devops-cloud': 'devops-cloud',
 };
 
 /// Ordre des niveaux.
@@ -69,9 +74,11 @@ void main() {
   final counts = <String, int>{};
   void bump(String k) => counts[k] = (counts[k] ?? 0) + 1;
 
+  var professionOrder = 0;
   for (final entry in _professionFolders.entries) {
     final folderName = entry.key;
     final professionSlug = entry.value;
+    final professionSort = professionOrder++;
     final dir = Directory('${root.path}/$folderName');
     if (!dir.existsSync()) {
       stderr.writeln('Dossier absent, ignoré : $folderName');
@@ -105,8 +112,8 @@ void main() {
 
     out.add(
       "insert into public.professions (id, slug, sort_order, is_active) "
-      "values (${_s(professionId)}, ${_s(professionSlug)}, 0, true) "
-      "on conflict (id) do update set slug = excluded.slug;",
+      "values (${_s(professionId)}, ${_s(professionSlug)}, $professionSort, true) "
+      "on conflict (id) do update set slug = excluded.slug, sort_order = excluded.sort_order;",
     );
     out.add(
       "insert into public.profession_translations (id, profession_id, lang, name) "

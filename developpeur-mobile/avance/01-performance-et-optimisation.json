@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "avance",
+  "module": "Performance et optimisation",
+  "lesson": {
+    "title": "Éviter les re-rendus superflus avec React.memo et le profiling",
+    "duration_estimate_minutes": 10,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "React.memo enveloppe un composant pour qu'il ne se re-rende que si ses props ont réellement changé (via une comparaison superficielle), contrairement à un composant classique qui se re-rend systématiquement à chaque nouveau rendu de son parent."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "React.memo effectue une comparaison superficielle : il compare les références des objets, tableaux et fonctions transmis en props, pas leur contenu détaillé. Un objet ou une fonction recréé à chaque rendu du parent change donc de référence, annulant l'effet de la mémoisation."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "useCallback stabilise la référence d'une fonction transmise en prop, et useMemo stabilise celle d'un objet ou tableau, permettant à React.memo de détecter correctement l'absence de changement réel."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "FlatList expose des props de réglage comme initialNumToRender et windowSize pour ajuster sa virtualisation. React DevTools Profiler visualise quels composants se re-rendent et combien de temps chaque rendu prend, permettant de cibler l'optimisation là où elle a un impact réel."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "React.memo ressemble à un agent de sécurité qui ne réimprime un badge que si les informations dessus ont réellement changé ; mais s'il reçoit chaque fois une nouvelle feuille de papier (une nouvelle référence), même contenant les mêmes informations, il la traite comme différente et réimprime quand même."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "perf-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que fait React.memo lorsqu'il enveloppe un composant fonctionnel ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il fait en sorte que le composant ne se re-rende que si ses props ont réellement changé (via une comparaison superficielle) par rapport au rendu précédent, contrairement à un composant fonctionnel classique, qui se re-rend systématiquement à chaque nouveau rendu de son composant parent, même si ses propres props sont restées identiques.", "is_correct": true },
+        { "id": "b", "text": "Il transforme automatiquement un composant fonctionnel en composant de classe, une condition technique nécessaire pour bénéficier de toute optimisation de performance.", "is_correct": false },
+        { "id": "c", "text": "Il stocke en mémoire, de façon permanente, la toute première version du rendu du composant, empêchant définitivement tout nouveau rendu ultérieur, quelles que soient les props reçues par la suite.", "is_correct": false },
+        { "id": "d", "text": "Il supprime automatiquement tout composant enfant non visible à l'écran, de façon comparable à la virtualisation appliquée par une FlatList.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "React.memo fait en sorte que le composant ne se re-rende que si ses props ont réellement changé, via une comparaison superficielle, contrairement à un composant fonctionnel classique qui se re-rend systématiquement à chaque nouveau rendu de son parent.",
+      "wrong_answer_explanations": {
+        "b": "React.memo fonctionne parfaitement avec un composant fonctionnel, sans nécessiter aucune transformation en composant de classe.",
+        "c": "React.memo ne bloque pas définitivement tout nouveau rendu ; il permet au contraire un nouveau rendu dès que les props changent réellement.",
+        "d": "React.memo n'a aucun rapport avec la virtualisation d'une liste ; c'est un mécanisme distinct, applicable à n'importe quel composant, pas uniquement dans une liste."
+      },
+      "memory_tip": "React.memo évite un re-rendu si les props n'ont pas réellement changé, contrairement à un composant classique.",
+      "concept_tested": "definition_react_memo"
+    },
+    {
+      "id_temp": "perf-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un composant fonctionnel classique (non enveloppé dans React.memo) se re-rend systématiquement chaque fois que son composant parent se re-rend, même si ses propres props n'ont pas changé entre les deux rendus.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un composant fonctionnel classique se re-rend systématiquement à chaque nouveau rendu de son parent, même sans changement réel de ses props, sauf s'il est enveloppé dans React.memo.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément ce comportement par défaut que React.memo permet d'éviter."
+      },
+      "memory_tip": "Sans React.memo, un composant se re-rend systématiquement quand son parent se re-rend, même sans changement de ses props.",
+      "concept_tested": "comportement_rerendu_defaut"
+    },
+    {
+      "id_temp": "perf-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la fonction évitant un re-rendu superflu d'un composant.",
+      "code_snippet": "const CarteProduit = ___(function CarteProduit({ nom, prix }) {\n  return <Text>{nom} - {prix}€</Text>;\n});",
+      "choices": [
+        { "id": "a", "text": "useMemo", "is_correct": false },
+        { "id": "b", "text": "React.memo", "is_correct": true },
+        { "id": "c", "text": "useCallback", "is_correct": false },
+        { "id": "d", "text": "forwardRef", "is_correct": false }
+      ],
+      "correct_answer_explanation": "React.memo enveloppe un composant pour éviter son re-rendu lorsque ses props n'ont pas réellement changé par rapport au rendu précédent.",
+      "wrong_answer_explanations": {
+        "a": "useMemo mémorise le résultat d'un calcul à l'intérieur d'un composant, pas le composant lui-même dans son ensemble.",
+        "c": "useCallback mémorise la référence d'une fonction, souvent utilisé en complément de React.memo, mais ce n'est pas lui qui enveloppe le composant.",
+        "d": "forwardRef permet de transmettre une référence (ref) à travers un composant, sans rapport avec l'évitement d'un re-rendu superflu."
+      },
+      "memory_tip": "React.memo(ComposantFonction) évite un re-rendu du composant si ses props n'ont pas réellement changé.",
+      "concept_tested": "definition_react_memo_syntaxe"
+    },
+    {
+      "id_temp": "perf-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Après plusieurs appuis sur le bouton '+1', combien de fois le message 'Rendu de Pomme' s'affichera-t-il dans la console, au total ?",
+      "code_snippet": "const CarteProduit = React.memo(function CarteProduit({ nom }) {\n  console.log('Rendu de', nom);\n  return <Text>{nom}</Text>;\n});\n\nfunction Ecran() {\n  const [compteur, setCompteur] = useState(0);\n  return (\n    <View>\n      <Text>{compteur}</Text>\n      <TouchableOpacity onPress={() => setCompteur(c => c + 1)}>\n        <Text>+1</Text>\n      </TouchableOpacity>\n      <CarteProduit nom=\"Pomme\" />\n    </View>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Autant de fois qu'il y a eu d'appuis sur le bouton, CarteProduit se re-rendant systématiquement à chaque nouveau rendu d'Ecran, React.memo n'ayant techniquement aucun effet ici.", "is_correct": false },
+        { "id": "b", "text": "Zéro fois, React.memo empêchant CarteProduit de s'afficher ne serait-ce qu'une seule fois, y compris lors du tout premier rendu du composant Ecran.", "is_correct": false },
+        { "id": "c", "text": "Une seule fois, lors du tout premier rendu d'Ecran ; la prop 'nom' transmise à CarteProduit (la chaîne littérale 'Pomme') reste rigoureusement identique à chaque nouveau rendu d'Ecran, ce qui permet à React.memo de détecter l'absence de changement réel des props et d'éviter tout nouveau rendu de CarteProduit lors des appuis suivants sur le bouton.", "is_correct": true },
+        { "id": "d", "text": "Un nombre aléatoire de fois, dépendant uniquement de la vitesse à laquelle l'utilisateur appuie sur le bouton, sans rapport avec la valeur de la prop 'nom' transmise.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La prop 'nom' transmise à CarteProduit (la chaîne littérale 'Pomme') reste rigoureusement identique à chaque nouveau rendu d'Ecran. React.memo détecte donc l'absence de changement réel des props et évite tout nouveau rendu de CarteProduit lors des appuis suivants. Le message ne s'affiche donc qu'une seule fois, lors du tout premier rendu.",
+      "wrong_answer_explanations": {
+        "a": "C'est justement l'inverse : React.memo a bien un effet ici, car la prop 'nom' (une chaîne littérale simple) reste identique à chaque rendu, permettant d'éviter les re-rendus superflus.",
+        "b": "React.memo n'empêche jamais le tout premier rendu d'un composant ; il évite uniquement les rendus ultérieurs superflus lorsque les props n'ont pas changé.",
+        "d": "Le comportement de React.memo est parfaitement déterministe et ne dépend en rien de la vitesse d'appui de l'utilisateur ; il dépend uniquement du changement ou non des props transmises."
+      },
+      "memory_tip": "Une prop primitive identique (comme une chaîne littérale) permet à React.memo d'éviter efficacement les re-rendus superflus.",
+      "concept_tested": "fonctionnement_react_memo_prop_stable"
+    },
+    {
+      "id_temp": "perf-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément d'optimisation de performance à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "React.memo", "right": "Fonction enveloppant un composant pour éviter son re-rendu lorsque ses props n'ont pas réellement changé" },
+        { "left": "useCallback (avec memo)", "right": "Hook stabilisant la référence d'une fonction transmise en prop, nécessaire pour que React.memo détecte correctement l'absence de changement" },
+        { "left": "initialNumToRender (FlatList)", "right": "Prop de FlatList déterminant le nombre d'éléments rendus initialement, avant tout défilement" },
+        { "left": "React DevTools Profiler", "right": "Outil visualisant quels composants se re-rendent, et pourquoi, au sein d'une application en cours d'exécution" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent les outils principaux d'optimisation de performance : React.memo et useCallback évitent les re-rendus superflus, initialNumToRender ajuste une FlatList, et le Profiler identifie les problèmes réels.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "React.memo/useCallback évitent les re-rendus, initialNumToRender ajuste une FlatList, le Profiler identifie les vrais problèmes.",
+      "concept_tested": "elements_optimisation_performance"
+    },
+    {
+      "id_temp": "perf-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi transmettre une fonction fléchée définie directement dans le JSX (comme onPress={() => faireQuelqueChose()}) en tant que prop à un composant enveloppé dans React.memo peut-il annuler l'effet de cette optimisation ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une fonction fléchée définie dans le JSX ne peut techniquement jamais être transmise en tant que prop, quel que soit le composant destinataire.", "is_correct": false },
+        { "id": "b", "text": "Parce que React.memo interdit techniquement toute prop de type fonction, acceptant uniquement des props de type chaîne de caractères ou nombre.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une fonction fléchée définie dans le JSX provoque systématiquement une erreur de rendu lorsqu'elle est transmise à un composant enveloppé dans React.memo.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une fonction fléchée définie directement dans le JSX est recréée (une nouvelle référence en mémoire) à chaque nouveau rendu du composant parent, même si son comportement reste identique ; la comparaison superficielle effectuée par React.memo considère alors cette prop comme ayant changé à chaque rendu (puisque sa référence diffère), ce qui déclenche malgré tout un nouveau rendu du composant enveloppé, annulant l'effet recherché de l'optimisation.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une fonction fléchée définie directement dans le JSX est recréée à chaque nouveau rendu du composant parent, même si son comportement reste identique. La comparaison superficielle de React.memo considère alors cette prop comme ayant changé à chaque rendu, puisque sa référence diffère, ce qui déclenche malgré tout un nouveau rendu, annulant l'effet recherché de l'optimisation.",
+      "wrong_answer_explanations": {
+        "a": "Une fonction fléchée définie dans le JSX peut parfaitement être transmise comme prop à n'importe quel composant, y compris un composant enveloppé dans React.memo ; ce n'est pas interdit techniquement.",
+        "b": "React.memo accepte parfaitement des props de type fonction, au même titre que des chaînes de caractères ou des nombres ; ce n'est pas une restriction technique.",
+        "c": "Aucune erreur de rendu ne se produit dans ce cas ; le seul effet est que la mémoisation de React.memo perd son utilité, sans provoquer de plantage."
+      },
+      "memory_tip": "Une fonction créée directement dans le JSX change de référence à chaque rendu, annulant l'effet de React.memo sur le composant qui la reçoit.",
+      "concept_tested": "raison_fonction_inline_annule_memo"
+    },
+    {
+      "id_temp": "perf-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Malgré l'utilisation de React.memo, le message 'Rendu du bouton favori' s'affiche à chaque appui sur le bouton '+1'. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: const BoutonFavori = React.memo(function BoutonFavori({ onAppui }) {\n2:   console.log('Rendu du bouton favori');\n3:   return <TouchableOpacity onPress={onAppui}><Text>♥</Text></TouchableOpacity>;\n4: });\n5: \n6: function Ecran() {\n7:   const [compteur, setCompteur] = useState(0);\n8:   return (\n9:     <View>\n10:       <Text>{compteur}</Text>\n11:       <TouchableOpacity onPress={() => setCompteur(c => c + 1)}><Text>+1</Text></TouchableOpacity>\n12:       <BoutonFavori onAppui={() => console.log('Favori !')} />\n13:     </View>\n14:   );\n15: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 12 : la prop 'onAppui' transmise à BoutonFavori est une fonction fléchée définie directement dans le JSX, recréée à chaque nouveau rendu d'Ecran ; la comparaison superficielle de React.memo détecte donc une prop différente à chaque rendu (nouvelle référence de fonction), provoquant systématiquement un nouveau rendu de BoutonFavori malgré React.memo. Il faudrait stabiliser cette fonction via useCallback dans Ecran, avant de la transmettre à BoutonFavori.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1 : React.memo ne peut techniquement envelopper qu'un composant ne recevant aucune prop de type fonction, comme 'onAppui' ici.", "is_correct": false },
+        { "id": "c", "text": "Ligne 7 : useState ne peut techniquement pas être utilisé dans un composant contenant également un composant enveloppé dans React.memo.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : un TouchableOpacity ne peut techniquement pas être utilisé à l'intérieur d'un composant enveloppé dans React.memo.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La prop 'onAppui' transmise à BoutonFavori est une fonction fléchée définie directement dans le JSX, recréée à chaque nouveau rendu d'Ecran. La comparaison superficielle de React.memo détecte donc une prop différente à chaque rendu, provoquant systématiquement un nouveau rendu malgré React.memo. Il faudrait stabiliser cette fonction via useCallback dans Ecran, avant de la transmettre à BoutonFavori.",
+      "wrong_answer_explanations": {
+        "b": "React.memo peut parfaitement envelopper un composant recevant une prop de type fonction ; ce n'est absolument pas une restriction technique.",
+        "c": "useState peut parfaitement être utilisé dans un composant contenant également un composant enveloppé dans React.memo ; ce sont deux mécanismes indépendants et compatibles.",
+        "d": "Un TouchableOpacity peut parfaitement être utilisé à l'intérieur d'un composant enveloppé dans React.memo, sans aucune restriction technique liée à cette combinaison."
+      },
+      "memory_tip": "Une fonction inline transmise en prop à un composant memoïsé recrée une nouvelle référence à chaque rendu, annulant la mémoisation ; stabiliser via useCallback.",
+      "concept_tested": "erreur_fonction_inline_casse_memo"
+    },
+    {
+      "id_temp": "perf-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre la démarche typique d'optimisation d'un composant re-rendu inutilement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vérifier, via le profiler, que les re-rendus superflus ont bien disparu" },
+        { "id": "b", "text": "Identifier les re-rendus superflus via React DevTools Profiler" },
+        { "id": "c", "text": "Stabiliser les props de type fonction ou objet transmises à cet enfant via useCallback ou useMemo" },
+        { "id": "d", "text": "Envelopper le composant enfant concerné dans React.memo" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On identifie d'abord les re-rendus superflus via React DevTools Profiler, puis on enveloppe le composant enfant concerné dans React.memo. On stabilise ensuite les props de type fonction ou objet transmises à cet enfant via useCallback ou useMemo, avant de vérifier via le profiler que les re-rendus superflus ont bien disparu.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Identifier via le profiler → envelopper dans React.memo → stabiliser les props via useCallback/useMemo → revérifier via le profiler.",
+      "concept_tested": "ordre_demarche_optimisation_rerendu"
+    },
+    {
+      "id_temp": "perf-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : FlatList expose des props de réglage comme initialNumToRender et windowSize, permettant de contrôler plus précisément le nombre d'éléments rendus initialement ou autour de la zone visible, utile pour optimiser davantage l'affichage de très longues listes au-delà de son comportement de virtualisation par défaut.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : FlatList expose des props comme initialNumToRender et windowSize, permettant d'ajuster finement sa virtualisation pour optimiser davantage l'affichage de très longues listes.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : ces props de réglage complètent le comportement de virtualisation déjà présent par défaut dans FlatList."
+      },
+      "memory_tip": "initialNumToRender et windowSize permettent d'ajuster finement la virtualisation d'une FlatList pour de très longues listes.",
+      "concept_tested": "reglages_virtualisation_flatlist"
+    },
+    {
+      "id_temp": "perf-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de l'outil visualisant les re-rendus des composants.",
+      "code_snippet": "___ est un outil visualisant, sous forme de graphique, quels composants se re-rendent au sein d'une application en cours d'exécution, et combien de temps chaque rendu a pris.",
+      "choices": [
+        { "id": "a", "text": "Metro", "is_correct": false },
+        { "id": "b", "text": "React DevTools Profiler", "is_correct": true },
+        { "id": "c", "text": "ESLint", "is_correct": false },
+        { "id": "d", "text": "Flipper", "is_correct": false }
+      ],
+      "correct_answer_explanation": "React DevTools Profiler visualise sous forme de graphique quels composants se re-rendent au sein d'une application en cours d'exécution, et combien de temps chaque rendu a pris.",
+      "wrong_answer_explanations": {
+        "a": "Metro est le bundler de React Native, responsable d'empaqueter le code JavaScript ; il ne fournit pas de visualisation des re-rendus de composants.",
+        "c": "ESLint est un outil d'analyse statique du code, sans rapport avec la visualisation des re-rendus en cours d'exécution.",
+        "d": "Flipper regroupe plusieurs vues de débogage (réseau, journaux, plantages...), mais la visualisation détaillée des re-rendus et de leur durée est spécifiquement le rôle de React DevTools Profiler."
+      },
+      "memory_tip": "React DevTools Profiler visualise quels composants se re-rendent et combien de temps chaque rendu a pris.",
+      "concept_tested": "definition_react_devtools_profiler"
+    },
+    {
+      "id_temp": "perf-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le fait que React.memo n'effectue qu'une comparaison superficielle (shallow) des props, plutôt qu'une comparaison profonde de leur contenu, a-t-il une conséquence pratique importante sur la façon de l'utiliser efficacement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une comparaison superficielle empêcherait techniquement React.memo de fonctionner avec des props de type chaîne de caractères ou nombre, uniquement avec des objets.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une comparaison superficielle est, dans tous les cas, strictement plus lente à exécuter qu'une comparaison profonde du contenu complet des props.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une comparaison superficielle compare les références des objets, tableaux ou fonctions transmis en props, plutôt que leur contenu détaillé ; si un objet ou un tableau prop est recréé à chaque rendu du parent (même avec un contenu strictement identique), sa référence diffère à chaque fois, ce qui fait que React.memo considère cette prop comme ayant changé, rendant nécessaire une stabilisation de cette référence (via useMemo par exemple) pour que la mémoisation soit réellement efficace.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'une comparaison superficielle ignore systématiquement toutes les props de type fonction, uniquement en tenant compte des props de type chaîne de caractères ou nombre lors de sa comparaison.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une comparaison superficielle compare les références des objets, tableaux ou fonctions transmis en props, plutôt que leur contenu détaillé. Si un objet ou tableau prop est recréé à chaque rendu du parent, sa référence diffère à chaque fois, ce qui fait que React.memo considère cette prop comme ayant changé, rendant nécessaire une stabilisation via useMemo pour une mémoisation réellement efficace.",
+      "wrong_answer_explanations": {
+        "a": "Une comparaison superficielle fonctionne parfaitement avec des chaînes de caractères ou des nombres (comparés directement par valeur) ; ce n'est pas une limitation réservée aux objets.",
+        "b": "Une comparaison superficielle est en réalité généralement plus rapide qu'une comparaison profonde, pas plus lente ; ce n'est pas la raison de la conséquence pratique évoquée.",
+        "d": "Une comparaison superficielle prend bien en compte les props de type fonction (en comparant leur référence), au même titre que les objets ou tableaux ; elle ne les ignore absolument pas."
+      },
+      "memory_tip": "La comparaison superficielle de React.memo compare des références, pas du contenu : un objet/tableau/fonction recréé change de référence, invalidant la mémoisation.",
+      "concept_tested": "consequence_comparaison_superficielle"
+    },
+    {
+      "id_temp": "perf-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le composant Etiquette se re-rend-il malgré tout à chaque appui sur '+1', bien qu'il soit enveloppé dans React.memo et que le texte affiché ('Promo') ne change jamais ?",
+      "code_snippet": "const Etiquette = React.memo(function Etiquette({ style, texte }) {\n  console.log('Rendu de', texte);\n  return <Text style={style}>{texte}</Text>;\n});\n\nfunction Ecran() {\n  const [compteur, setCompteur] = useState(0);\n  return (\n    <View>\n      <TouchableOpacity onPress={() => setCompteur(c => c + 1)}><Text>+1 ({compteur})</Text></TouchableOpacity>\n      <Etiquette style={{ color: 'red' }} texte=\"Promo\" />\n    </View>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Parce que React.memo ne peut techniquement jamais envelopper un composant recevant une prop nommée 'style', quelle que soit sa valeur.", "is_correct": false },
+        { "id": "b", "text": "Parce que la prop 'texte' change en réalité à chaque rendu, de façon invisible pour l'utilisateur, bien que sa valeur affichée semble identique.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un composant Text ne peut techniquement pas être mémorisé via React.memo, contrairement à un composant View.", "is_correct": false },
+        { "id": "d", "text": "Parce que l'objet de style {{ color: 'red' }} est un objet littéral recréé à chaque rendu du composant Ecran, avec une nouvelle référence à chaque fois, même si son contenu reste identique ; la comparaison superficielle de React.memo détecte donc cette prop 'style' comme ayant changé à chaque rendu, provoquant un nouveau rendu d'Etiquette malgré la mémoisation.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'objet de style {{ color: 'red' }} est un objet littéral recréé à chaque rendu du composant Ecran, avec une nouvelle référence à chaque fois, même si son contenu reste identique. La comparaison superficielle de React.memo détecte donc cette prop 'style' comme ayant changé, provoquant un nouveau rendu d'Etiquette malgré la mémoisation.",
+      "wrong_answer_explanations": {
+        "a": "React.memo peut parfaitement envelopper un composant recevant une prop nommée 'style', quelle que soit sa valeur ; ce n'est pas une restriction technique.",
+        "b": "La prop 'texte' reste rigoureusement identique ('Promo') à chaque rendu ; ce n'est pas elle qui provoque le nouveau rendu observé ici.",
+        "c": "Un composant utilisant Text en son sein peut parfaitement être enveloppé dans React.memo, au même titre qu'un composant utilisant View ; ce n'est absolument pas une limitation liée au type de composant utilisé à l'intérieur."
+      },
+      "memory_tip": "Un objet de style littéral recréé à chaque rendu change de référence, annulant l'effet de React.memo sur le composant qui le reçoit.",
+      "concept_tested": "bug_objet_style_inline_casse_memo"
+    },
+    {
+      "id_temp": "perf-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Le composant Etiquette se re-rend à chaque appui sur '+1', malgré React.memo. Quelle est la cause de ce problème, et comment le corriger généralement ?",
+      "code_snippet": "1: const Etiquette = React.memo(function Etiquette({ style, texte }) {\n2:   console.log('Rendu de', texte);\n3:   return <Text style={style}>{texte}</Text>;\n4: });\n5: \n6: function Ecran() {\n7:   const [compteur, setCompteur] = useState(0);\n8:   return (\n9:     <View>\n10:       <TouchableOpacity onPress={() => setCompteur(c => c + 1)}><Text>+1 ({compteur})</Text></TouchableOpacity>\n11:       <Etiquette style={{ color: 'red' }} texte=\"Promo\" />\n12:     </View>\n13:   );\n14: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 11 : l'objet de style {{ color: 'red' }} est un objet littéral recréé à chaque rendu d'Ecran, avec une nouvelle référence à chaque fois ; la comparaison superficielle de React.memo considère alors cette prop comme ayant changé, provoquant un nouveau rendu d'Etiquette. Il faudrait extraire cet objet de style en dehors du composant (ou le mémoriser via useMemo), afin qu'il conserve la même référence entre les rendus.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1 : React.memo ne peut techniquement envelopper qu'un composant recevant une seule prop au total, jamais deux comme 'style' et 'texte' ici.", "is_correct": false },
+        { "id": "c", "text": "Ligne 7 : useState ne peut techniquement pas être utilisé dans un composant contenant également un composant enveloppé dans React.memo recevant une prop de style.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : la prop 'style' d'un composant Text ne peut techniquement pas provenir d'une prop reçue par ce composant, uniquement d'un style défini localement via StyleSheet.create.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'objet de style {{ color: 'red' }} est un objet littéral recréé à chaque rendu d'Ecran, avec une nouvelle référence à chaque fois. La comparaison superficielle de React.memo considère alors cette prop comme ayant changé, provoquant un nouveau rendu d'Etiquette. Il faudrait extraire cet objet de style en dehors du composant (par exemple via StyleSheet.create, en dehors du composant) ou le mémoriser via useMemo, afin qu'il conserve la même référence entre les rendus.",
+      "wrong_answer_explanations": {
+        "b": "React.memo peut parfaitement envelopper un composant recevant plusieurs props simultanément, comme 'style' et 'texte' ; ce n'est absolument pas limité à une seule prop.",
+        "c": "useState peut parfaitement être utilisé dans un composant contenant également un composant enveloppé dans React.memo, quelle que soit la nature des props reçues par ce dernier.",
+        "d": "La prop 'style' d'un composant Text peut parfaitement provenir d'une prop reçue par le composant qui l'affiche, transmise depuis un composant parent ; ce n'est absolument pas limité à un style défini localement."
+      },
+      "memory_tip": "Un objet de style défini en dehors du composant (via StyleSheet.create) ou mémorisé via useMemo conserve la même référence, préservant l'effet de React.memo.",
+      "concept_tested": "erreur_style_inline_react_memo"
+    },
+    {
+      "id_temp": "perf-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept avancé d'optimisation à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Comparaison superficielle (shallow)", "right": "Méthode de comparaison de React.memo basée sur la référence des objets, tableaux et fonctions, pas sur leur contenu détaillé" },
+        { "left": "windowSize (FlatList)", "right": "Prop déterminant la quantité de contenu virtualisé conservé en mémoire autour de la zone actuellement visible" },
+        { "left": "removeClippedSubviews", "right": "Option pouvant améliorer la mémoire utilisée en détachant du rendu natif les vues actuellement hors de l'écran" },
+        { "left": "React DevTools Profiler (flame graph)", "right": "Représentation visuelle du temps de rendu de chaque composant, aidant à identifier les re-rendus coûteux ou superflus" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent des aspects plus fins de l'optimisation : la nature de la comparaison de React.memo, deux réglages avancés de FlatList, et l'utilité du flame graph du Profiler.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Comparaison superficielle compare des références, windowSize et removeClippedSubviews ajustent FlatList, le flame graph révèle les rendus coûteux.",
+      "concept_tested": "concepts_avances_optimisation_synthese"
+    },
+    {
+      "id_temp": "perf-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il important de s'appuyer sur des outils de profiling (comme React DevTools Profiler) pour identifier un problème de performance réel avant d'appliquer des optimisations comme React.memo ou les réglages de FlatList, plutôt que d'optimiser à l'aveugle ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'utiliser React.memo sans avoir préalablement lancé React DevTools Profiler au moins une fois sur le projet.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'optimiser un composant qui ne pose en réalité aucun problème de performance réel n'apporte aucun bénéfice perceptible, tout en ajoutant de la complexité au code (comme la nécessité de stabiliser soigneusement des props via useCallback ou useMemo, sous peine d'annuler l'effet recherché comme démontré dans ce module) ; s'appuyer sur un outil de profiling permet de concentrer cet effort d'optimisation là où il a réellement un impact mesurable, plutôt que de l'appliquer de façon généralisée et parfois inutile.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois un outil de profiling utilisé une seule fois sur un projet, il devient inutile de le réutiliser à nouveau, quelles que soient les évolutions futures de l'application.", "is_correct": false },
+        { "id": "d", "text": "Parce que React DevTools Profiler corrige automatiquement, sans aucune intervention du développeur, tout problème de performance qu'il détecte au sein de l'application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Optimiser un composant qui ne pose en réalité aucun problème de performance réel n'apporte aucun bénéfice perceptible, tout en ajoutant de la complexité au code. S'appuyer sur un outil de profiling permet de concentrer cet effort d'optimisation là où il a réellement un impact mesurable, plutôt que de l'appliquer de façon généralisée et parfois inutile, comme démontré tout au long de ce module.",
+      "wrong_answer_explanations": {
+        "a": "React.memo peut techniquement être utilisé sans avoir jamais lancé React DevTools Profiler ; ce dernier est une aide au diagnostic, pas un prérequis technique obligatoire.",
+        "c": "Un outil de profiling reste utile à chaque nouvelle évolution significative de l'application, pas uniquement lors d'une unique utilisation initiale.",
+        "d": "React DevTools Profiler se contente de visualiser et signaler les re-rendus et leur durée ; il ne corrige jamais lui-même le code, cette responsabilité restant celle du développeur."
+      },
+      "memory_tip": "Le profiling permet de concentrer l'effort d'optimisation là où il a un impact réel, évitant une complexité ajoutée sans bénéfice mesurable.",
+      "concept_tested": "importance_profiling_avant_optimisation"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "React.memo",
+      "short_definition": "Fonction enveloppant un composant pour éviter son re-rendu lorsque ses props n'ont pas réellement changé (comparaison superficielle).",
+      "concrete_example": "const CarteProduit = React.memo(function CarteProduit({ nom }) { ... });"
+    },
+    {
+      "term": "useCallback (stabiliser une prop fonction)",
+      "short_definition": "Hook mémorisant la référence d'une fonction, nécessaire pour que React.memo détecte correctement l'absence de changement d'une prop fonction.",
+      "concrete_example": "const gererAppui = useCallback(() => console.log('Favori !'), []);"
+    },
+    {
+      "term": "Comparaison superficielle (shallow comparison)",
+      "short_definition": "Méthode de comparaison basée sur la référence des objets, tableaux et fonctions, pas sur leur contenu détaillé.",
+      "concrete_example": "Deux objets { color: 'red' } créés séparément sont différents pour une comparaison superficielle, même avec un contenu identique."
+    },
+    {
+      "term": "React DevTools Profiler",
+      "short_definition": "Outil visualisant quels composants se re-rendent, et pourquoi, ainsi que la durée de chaque rendu, au sein d'une application en cours d'exécution.",
+      "concrete_example": "Repérer, via un flame graph, qu'un composant se re-rend inutilement à chaque appui sur un bouton sans rapport avec lui."
+    }
+  ]
+}

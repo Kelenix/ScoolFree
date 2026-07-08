@@ -1,0 +1,357 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "debutant",
+  "module": "Introduction au CI/CD",
+  "lesson": {
+    "title": "Comprendre le fonctionnement concret d'un pipeline",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un pipeline CI/CD est une séquence automatisée d'étapes (build, test, déploiement...) déclenchée à chaque changement de code, définie et exécutée par un outil dédié (GitHub Actions, Jenkins, GitLab CI...). Sa configuration est généralement décrite dans un fichier versionné avec le code source, suivant le principe de 'pipeline as code'."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un pipeline configuré en 'fail-fast' s'arrête dès qu'une étape échoue, empêchant les étapes suivantes (comme le build ou le déploiement) de s'exécuter sur un code dont les tests ont échoué. Sans dépendance explicite déclarée entre jobs, plusieurs jobs d'un même pipeline s'exécutent par défaut en parallèle et indépendamment les uns des autres."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "De nombreuses équipes déploient d'abord un changement sur un environnement de staging, aussi proche que possible de la production, avant un déploiement final, parfois précédé d'une étape d'approbation manuelle pour les changements à fort impact, même après la réussite automatisée des étapes précédentes."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Un artifact est un fichier produit par une étape du pipeline (comme le résultat d'un build), réutilisable par une étape suivante ou téléchargeable après l'exécution. Un cache basé sur le hash d'un fichier de dépendances (comme package-lock.json) évite de réinstaller inutilement les mêmes dépendances tant que ce fichier n'a pas changé."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un pipeline CI/CD ressemble à une chaîne de contrôle qualité dans une usine : chaque poste de contrôle (test, build, déploiement) doit valider le produit avant qu'il ne passe au suivant, et un défaut détecté à un poste arrête immédiatement la chaîne, empêchant un produit défectueux d'atteindre le client final."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "cicd-intro-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce qu'un pipeline CI/CD ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une séquence automatisée d'étapes (comme build, test, déploiement) déclenchée à chaque changement de code, définie et exécutée par un outil dédié (comme GitHub Actions, Jenkins ou GitLab CI).", "is_correct": true },
+        { "id": "b", "text": "Un unique serveur physique dédié exclusivement à l'hébergement du code source d'une application.", "is_correct": false },
+        { "id": "c", "text": "Une méthode manuelle où chaque étape doit être déclenchée individuellement par un développeur, sans aucune automatisation.", "is_correct": false },
+        { "id": "d", "text": "Un langage de programmation utilisé exclusivement pour écrire des tests unitaires.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un pipeline CI/CD est une séquence d'étapes automatisées (installation des dépendances, tests, build, déploiement...) déclenchée automatiquement à chaque changement de code pertinent, exécutée par un outil dédié qui orchestre l'ensemble de ce processus sans intervention manuelle à chaque étape.",
+      "wrong_answer_explanations": {
+        "b": "Un pipeline CI/CD n'est pas un serveur physique dédié à l'hébergement du code ; c'est un processus automatisé qui peut s'exécuter sur des infrastructures variées, souvent gérées par l'outil CI/CD lui-même.",
+        "c": "C'est justement l'inverse d'un pipeline CI/CD : celui-ci vise précisément à automatiser ces étapes, plutôt que de les faire déclencher manuellement une par une par un développeur.",
+        "d": "Un pipeline CI/CD n'est pas un langage de programmation ; il orchestre l'exécution de commandes et d'outils divers, potentiellement écrits dans de nombreux langages différents, dont les tests unitaires ne sont qu'une étape parmi d'autres."
+      },
+      "memory_tip": "Un pipeline CI/CD = une séquence d'étapes automatisées, déclenchée à chaque changement de code, exécutée par un outil dédié.",
+      "concept_tested": "definition_pipeline_ci_cd"
+    },
+    {
+      "id_temp": "cicd-intro-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : La configuration d'un pipeline CI/CD est généralement décrite dans un fichier versionné avec le code source (comme .github/workflows/ci.yml), suivant le principe de 'pipeline as code'.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : la plupart des outils CI/CD modernes (GitHub Actions, GitLab CI...) permettent de décrire la configuration du pipeline dans un fichier (souvent au format YAML) versionné aux côtés du code source, un principe appelé 'pipeline as code', qui bénéficie des mêmes avantages que le versioning du code lui-même.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément la pratique courante et recommandée pour la plupart des outils CI/CD modernes, plutôt qu'une configuration purement manuelle via une interface graphique."
+      },
+      "memory_tip": "Pipeline as code = la configuration du pipeline est un fichier versionné, pas une configuration cachée dans une interface.",
+      "concept_tested": "principe_pipeline_as_code"
+    },
+    {
+      "id_temp": "cicd-intro-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la clé de premier niveau d'un workflow GitHub Actions qui définit l'événement déclenchant l'exécution du pipeline (ici, un push sur la branche main).",
+      "code_snippet": "___:\n  push:\n    branches: [main]",
+      "choices": [
+        { "id": "a", "text": "jobs", "is_correct": false },
+        { "id": "b", "text": "on", "is_correct": true },
+        { "id": "c", "text": "steps", "is_correct": false },
+        { "id": "d", "text": "runs-on", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La clé 'on' définit l'événement (ou les événements) déclenchant l'exécution d'un workflow GitHub Actions, comme un push sur une branche précise, l'ouverture d'une pull request, ou un déclenchement planifié.",
+      "wrong_answer_explanations": {
+        "a": "'jobs' est la section listant les différents travaux (jobs) que le workflow doit exécuter, pas celle définissant l'événement déclencheur.",
+        "c": "'steps' liste les étapes successives à l'intérieur d'un job précis, pas l'événement déclenchant l'ensemble du workflow.",
+        "d": "'runs-on' précise l'environnement d'exécution (comme 'ubuntu-latest') d'un job donné, pas l'événement déclenchant le workflow."
+      },
+      "memory_tip": "'on' définit ce qui déclenche le workflow ; 'jobs' et 'steps' définissent ce qu'il exécute une fois déclenché.",
+      "concept_tested": "cle_on_declencheur_github_actions"
+    },
+    {
+      "id_temp": "cicd-intro-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Dans un pipeline CI/CD configuré par défaut pour s'arrêter à la première étape en échec, que se passe-t-il concernant les étapes 3 et 4 si l'étape 2 échoue ?",
+      "code_snippet": "# Pipeline CI (exécution séquentielle par défaut)\n# Étape 1 : installer les dépendances (réussit)\n# Étape 2 : lancer les tests unitaires (échoue, un test est en échec)\n# Étape 3 : construire l'application (build)\n# Étape 4 : déployer en production",
+      "choices": [
+        { "id": "a", "text": "Les étapes 3 et 4 s'exécutent normalement, indépendamment du résultat de l'étape 2.", "is_correct": false },
+        { "id": "b", "text": "Seule l'étape 4 (déploiement) est ignorée ; l'étape 3 (build) s'exécute tout de même normalement.", "is_correct": false },
+        { "id": "c", "text": "Les étapes 3 et 4 ne s'exécutent pas : le pipeline s'arrête dès l'échec de l'étape 2, empêchant tout build ou déploiement d'un code dont les tests ont échoué.", "is_correct": true },
+        { "id": "d", "text": "Le pipeline relance automatiquement l'étape 2 en boucle jusqu'à ce qu'elle réussisse, avant de continuer.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Dans une exécution séquentielle avec arrêt à la première erreur (fail-fast), l'échec de l'étape 2 (tests unitaires) empêche l'exécution des étapes suivantes. Ni le build (étape 3) ni le déploiement (étape 4) ne s'exécutent, évitant ainsi de construire ou de déployer un code dont les tests ont révélé un problème.",
+      "wrong_answer_explanations": {
+        "a": "C'est justement le comportement qu'un pipeline configuré en fail-fast cherche à éviter : continuer les étapes suivantes malgré un échec précédent, risquant de déployer un code défaillant.",
+        "b": "Le build (étape 3) est également concerné par l'arrêt du pipeline ; ce n'est pas seulement le déploiement final qui est ignoré, mais bien toutes les étapes suivant l'échec.",
+        "d": "Un pipeline configuré de cette façon ne relance pas automatiquement une étape en échec ; il s'arrête simplement, laissant à l'équipe le soin de corriger le problème puis de redéclencher une nouvelle exécution."
+      },
+      "memory_tip": "Fail-fast : un échec stoppe tout le reste du pipeline, empêchant un build ou un déploiement basé sur un code non validé.",
+      "concept_tested": "comportement_fail_fast_pipeline"
+    },
+    {
+      "id_temp": "cicd-intro-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept d'un pipeline CI/CD à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Trigger (déclencheur)", "right": "Événement qui déclenche l'exécution du pipeline, comme un push ou une pull request" },
+        { "left": "Job (ou étape)", "right": "Unité de travail du pipeline, comme l'exécution des tests ou la construction de l'application" },
+        { "left": "Artifact", "right": "Fichier produit par une étape du pipeline (comme un build), réutilisable par une étape suivante ou téléchargeable" },
+        { "left": "Environnement (staging, production...)", "right": "Contexte de déploiement cible, souvent associé à sa propre configuration et ses propres règles d'approbation" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent le fonctionnement d'un pipeline : ce qui le déclenche (trigger), ce qu'il exécute (jobs), ce qu'il produit (artifacts), et où il déploie finalement (environnements).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Trigger déclenche, job exécute, artifact produit un résultat réutilisable, environnement définit la destination du déploiement.",
+      "concept_tested": "concepts_fondamentaux_pipeline"
+    },
+    {
+      "id_temp": "cicd-intro-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi de nombreux pipelines CI/CD intègrent-ils une étape d'approbation manuelle avant le déploiement en environnement de production, même lorsque toutes les étapes précédentes (tests, build) ont réussi automatiquement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une approbation manuelle remplace entièrement le besoin d'exécuter des tests automatisés avant cette étape.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un pipeline CI/CD ne peut techniquement jamais déployer automatiquement en production, quelle que soit sa configuration.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une approbation manuelle ralentit volontairement le pipeline pour des raisons de facturation du fournisseur cloud.", "is_correct": false },
+        { "id": "d", "text": "Parce que certaines équipes préfèrent garder un dernier point de contrôle humain avant un déploiement en production, en particulier pour des changements à fort impact, malgré la réussite automatisée des étapes précédentes, offrant une occasion supplémentaire de repérer un problème non détecté par les tests automatisés.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Même avec des tests automatisés fiables, certaines équipes préfèrent conserver un dernier point de contrôle humain avant un déploiement en production, en particulier pour des changements jugés à fort impact ou risque. Cette étape d'approbation manuelle n'est pas une négation de la confiance dans l'automatisation, mais une garantie supplémentaire, notamment pour des situations que les tests automatisés ne couvriraient pas nécessairement.",
+      "wrong_answer_explanations": {
+        "a": "L'approbation manuelle vient en complément des tests automatisés, pas à leur place ; les deux mécanismes coexistent généralement dans un pipeline bien conçu.",
+        "b": "De nombreux pipelines CI/CD sont au contraire configurés pour un déploiement automatique complet en production (déploiement continu), sans étape d'approbation manuelle ; ce choix dépend de la politique de chaque équipe, pas d'une impossibilité technique.",
+        "c": "Une étape d'approbation manuelle n'a aucun rapport avec la facturation d'un fournisseur cloud ; c'est un choix organisationnel de contrôle, indépendant des coûts d'infrastructure."
+      },
+      "memory_tip": "Une approbation manuelle avant production ajoute un dernier filet de sécurité humain, en complément (pas à la place) des tests automatisés.",
+      "concept_tested": "interet_approbation_manuelle_avant_production"
+    },
+    {
+      "id_temp": "cicd-intro-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette équipe constate que des déploiements en production ont parfois lieu alors que les tests venaient tout juste d'échouer. Quelle est la cause dans cette configuration ?",
+      "code_snippet": "1: jobs:\n2:   tests:\n3:     runs-on: ubuntu-latest\n4:     steps:\n5:       - run: npm test\n6:   deploiement:\n7:     runs-on: ubuntu-latest\n8:     steps:\n9:       - run: ./deploy.sh",
+      "choices": [
+        { "id": "a", "text": "Lignes 6 à 9 : le job 'deploiement' ne déclare aucune dépendance (comme 'needs: tests') envers le job 'tests' ; par défaut, plusieurs jobs d'un même pipeline s'exécutent en parallèle et indépendamment les uns des autres, permettant au déploiement de s'exécuter même si les tests échouent ailleurs, sans jamais attendre leur résultat.", "is_correct": true },
+        { "id": "b", "text": "Ligne 5 : 'npm test' ne peut techniquement pas être utilisé comme unique étape d'un job de tests.", "is_correct": false },
+        { "id": "c", "text": "Ligne 9 : './deploy.sh' ne peut techniquement pas être exécuté depuis un job nommé 'deploiement'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : 'runs-on: ubuntu-latest' ne peut techniquement pas être utilisé pour un job de tests.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans dépendance explicite déclarée (par exemple via 'needs: tests' dans le job 'deploiement'), plusieurs jobs d'un même pipeline s'exécutent par défaut en parallèle et indépendamment les uns des autres. Le job 'deploiement' peut donc démarrer et se terminer sans jamais attendre le résultat du job 'tests', permettant à un déploiement de s'exécuter même si les tests échouent en parallèle. Il faudrait ajouter une dépendance explicite pour garantir que le déploiement n'a lieu qu'après la réussite confirmée des tests.",
+      "wrong_answer_explanations": {
+        "b": "'npm test' est une commande parfaitement standard et suffisante comme unique étape d'un job de tests, tant qu'elle exécute effectivement la suite de tests du projet.",
+        "c": "'./deploy.sh' est une commande parfaitement valide à exécuter depuis n'importe quel job, y compris un job nommé 'deploiement' ; il n'existe pas de contrainte de nommage de ce type.",
+        "d": "'runs-on: ubuntu-latest' est une configuration standard précisant l'environnement d'exécution d'un job, utilisable aussi bien pour un job de tests que pour tout autre type de job."
+      },
+      "memory_tip": "Sans dépendance explicite (needs), les jobs d'un pipeline s'exécutent en parallèle : un déploiement peut alors avoir lieu sans attendre le résultat des tests.",
+      "concept_tested": "absence_dependance_entre_jobs_paralleles"
+    },
+    {
+      "id_temp": "cicd-intro-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'un pipeline CI/CD multi-environnements.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Déployer en environnement de production (après approbation)" },
+        { "id": "b", "text": "Installer les dépendances" },
+        { "id": "c", "text": "Construire l'application (build)" },
+        { "id": "d", "text": "Exécuter les tests automatisés" },
+        { "id": "e", "text": "Déployer en environnement de staging" }
+      ],
+      "correct_order": ["b", "d", "c", "e", "a"],
+      "correct_answer_explanation": "Le pipeline installe d'abord les dépendances, exécute les tests automatisés, construit l'application, la déploie sur un environnement de staging pour validation, puis en production, généralement après une étape d'approbation pour les changements les plus sensibles.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Dépendances → tests → build → staging → production (après approbation si nécessaire).",
+      "concept_tested": "ordre_pipeline_multi_environnements"
+    },
+    {
+      "id_temp": "cicd-intro-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Un pipeline CI/CD ne peut être déclenché que manuellement par un développeur cliquant sur un bouton ; il ne peut techniquement jamais démarrer automatiquement suite à un push de code.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : un pipeline CI/CD peut être configuré pour se déclencher automatiquement suite à divers événements, comme un push sur une branche précise, l'ouverture d'une pull request, ou même une planification régulière (par exemple chaque nuit). Le déclenchement manuel reste possible dans certains outils, mais n'est absolument pas la seule option, ni même la plus courante en pratique.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : le déclenchement automatique suite à un push ou une pull request est au contraire l'un des usages les plus courants et les plus utiles d'un pipeline CI/CD."
+      },
+      "memory_tip": "Un pipeline CI/CD se déclenche généralement automatiquement (push, pull request, planification), pas uniquement via un clic manuel.",
+      "concept_tested": "declenchement_automatique_pipeline"
+    },
+    {
+      "id_temp": "cicd-intro-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette définition d'un élément produit par un pipeline CI/CD.",
+      "code_snippet": "Un ___ est un fichier ou un ensemble de fichiers produit par une étape du pipeline (comme le résultat d'un build), pouvant être conservé pour être réutilisé par une étape suivante ou téléchargé après l'exécution du pipeline.",
+      "choices": [
+        { "id": "a", "text": "trigger", "is_correct": false },
+        { "id": "b", "text": "artifact", "is_correct": true },
+        { "id": "c", "text": "commit", "is_correct": false },
+        { "id": "d", "text": "webhook", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un artifact désigne un fichier (ou un ensemble de fichiers) produit par une étape d'un pipeline, comme les fichiers résultant d'un build ou un rapport de tests, pouvant être conservé et réutilisé par une étape suivante du même pipeline, ou mis à disposition en téléchargement une fois l'exécution terminée.",
+      "wrong_answer_explanations": {
+        "a": "Un trigger est l'événement qui déclenche l'exécution du pipeline (comme un push), pas un fichier produit par l'une de ses étapes.",
+        "c": "Un commit est un enregistrement d'un ensemble de modifications dans l'historique Git ; ce n'est pas un fichier produit par une étape de pipeline.",
+        "d": "Un webhook est un mécanisme de notification HTTP déclenché par un événement (parfois utilisé pour déclencher un pipeline), pas un fichier produit par ses étapes."
+      },
+      "memory_tip": "Un artifact est un résultat conservé d'une étape de pipeline (comme un build), réutilisable ou téléchargeable ensuite.",
+      "concept_tested": "definition_artifact_pipeline"
+    },
+    {
+      "id_temp": "cicd-intro-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi de nombreuses équipes déploient-elles d'abord un changement sur un environnement de 'staging' (ou de pré-production) avant de le déployer en production ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un environnement de staging remplace entièrement le besoin d'exécuter des tests automatisés dans le pipeline.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un environnement de staging est techniquement le seul endroit où le code source peut être compilé ou construit.", "is_correct": false },
+        { "id": "c", "text": "Parce que le staging permet de vérifier le comportement du changement dans un environnement aussi proche que possible de la production (configuration, données, intégrations...), réduisant le risque de découvrir un problème seulement après un déploiement en production réelle.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un environnement de staging est obligatoirement hébergé chez un fournisseur cloud différent de celui utilisé pour la production.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un environnement de staging, conçu pour ressembler autant que possible à la production (configuration, intégrations avec d'autres services, volumes de données représentatifs...), permet de vérifier le comportement réel d'un changement avant son déploiement final. Cela réduit le risque de découvrir un problème seulement une fois en production, où l'impact sur les utilisateurs réels serait bien plus important.",
+      "wrong_answer_explanations": {
+        "a": "Le staging complète les tests automatisés en offrant une validation dans un environnement proche de la réalité ; il ne remplace en rien le besoin de tests automatisés au sein du pipeline.",
+        "b": "La construction (build) de l'application peut avoir lieu dans n'importe quelle étape du pipeline, indépendamment d'un environnement de staging, qui sert plutôt à valider le comportement du changement une fois déployé.",
+        "d": "Rien n'impose que le staging soit hébergé chez un fournisseur différent de celui de la production ; de nombreuses équipes hébergent les deux environnements chez le même fournisseur, simplement avec une configuration ou des ressources distinctes."
+      },
+      "memory_tip": "Le staging valide le comportement réel d'un changement dans un environnement proche de la production, avant d'y déployer réellement.",
+      "concept_tested": "interet_environnement_staging"
+    },
+    {
+      "id_temp": "cicd-intro-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que se passe-t-il concernant l'étape d'installation des dépendances lors des exécutions 2 et 3 ?",
+      "code_snippet": "# Le pipeline met en cache le dossier node_modules/, la clé de cache étant\n# calculée à partir du hash du fichier package-lock.json.\n#\n# Exécution 1 : package-lock.json = version A → cache créé\n# Exécution 2 : package-lock.json = version A (inchangé) → ?\n# Exécution 3 : package-lock.json = version B (modifié) → ?",
+      "choices": [
+        { "id": "a", "text": "Les dépendances sont systématiquement réinstallées intégralement lors des trois exécutions, le cache n'ayant aucun effet réel.", "is_correct": false },
+        { "id": "b", "text": "Le cache est utilisé lors des trois exécutions, y compris l'exécution 3, malgré la modification de package-lock.json.", "is_correct": false },
+        { "id": "c", "text": "Le pipeline échoue systématiquement dès qu'un cache existe déjà d'une exécution précédente.", "is_correct": false },
+        { "id": "d", "text": "Lors de l'exécution 2, le cache correspondant à la clé (basée sur le hash de package-lock.json, inchangé) est retrouvé et réutilisé, évitant une réinstallation complète ; lors de l'exécution 3, la clé de cache change (package-lock.json ayant été modifié), donc aucun cache correspondant n'est trouvé, et les dépendances sont réinstallées puis mises en cache sous cette nouvelle clé.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La clé de cache étant basée sur le hash de package-lock.json, elle reste identique tant que ce fichier ne change pas (exécution 2), permettant de retrouver et réutiliser le cache existant sans réinstaller les dépendances. Dès que package-lock.json change (exécution 3), la clé de cache change également, aucun cache correspondant à cette nouvelle clé n'existe encore, donc les dépendances sont réinstallées, puis mises en cache sous cette nouvelle clé pour les exécutions futures.",
+      "wrong_answer_explanations": {
+        "a": "C'est justement l'objectif du mécanisme de cache décrit ici que d'éviter une réinstallation systématique lorsque la clé de cache (basée sur package-lock.json) reste inchangée.",
+        "b": "Le cache est spécifique à sa clé ; un changement de cette clé (dû à la modification de package-lock.json) empêche de réutiliser un cache associé à une clé désormais différente.",
+        "c": "L'existence d'un cache provenant d'une exécution précédente ne provoque aucun échec du pipeline ; c'est au contraire une situation normale et recherchée pour accélérer les exécutions suivantes."
+      },
+      "memory_tip": "Un cache basé sur le hash d'un fichier de dépendances n'est réutilisé que si ce fichier reste identique ; un changement invalide automatiquement la clé de cache.",
+      "concept_tested": "cache_dependances_base_sur_hash_fichier"
+    },
+    {
+      "id_temp": "cicd-intro-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce pipeline, dont le fichier de configuration est versionné dans le dépôt Git du projet, présente un risque de sécurité important. Lequel ?",
+      "code_snippet": "1: jobs:\n2:   deploiement:\n3:     runs-on: ubuntu-latest\n4:     steps:\n5:       - run: |\n6:           curl -u admin:motDePasseSecret123 https://api.serveur-production.com/deploy",
+      "choices": [
+        { "id": "a", "text": "Ligne 6 : les identifiants de déploiement (admin:motDePasseSecret123) sont codés en dur directement dans le fichier de configuration du pipeline, lui-même versionné dans le dépôt Git ; ils devraient plutôt être stockés dans un mécanisme de secrets dédié fourni par l'outil CI/CD, jamais écrits en clair dans un fichier versionné.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : 'runs-on: ubuntu-latest' ne peut techniquement pas être utilisé pour un job de déploiement.", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : l'utilisation du symbole '|' pour une commande multi-lignes n'est techniquement pas valide dans un pipeline CI/CD.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un pipeline ne peut techniquement contenir qu'un seul job nommé 'deploiement'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les identifiants de déploiement sont codés en dur directement dans le fichier de configuration du pipeline, lui-même versionné dans le dépôt Git : ils se retrouvent donc visibles dans l'historique partagé du dépôt, accessibles à quiconque y a accès. La quasi-totalité des outils CI/CD proposent un mécanisme de secrets dédié (variables chiffrées, gestionnaire de secrets...), permettant de référencer ces identifiants sans jamais les écrire en clair dans un fichier versionné.",
+      "wrong_answer_explanations": {
+        "b": "'runs-on: ubuntu-latest' est une configuration standard d'environnement d'exécution, utilisable pour n'importe quel type de job, y compris un job de déploiement.",
+        "c": "Le symbole '|' est une syntaxe YAML parfaitement standard permettant de définir une commande (ou un bloc de commandes) sur plusieurs lignes ; ce n'est pas une syntaxe invalide dans un pipeline CI/CD.",
+        "d": "Un job peut porter n'importe quel nom, y compris 'deploiement' ; il n'existe pas de restriction empêchant un pipeline de contenir un job portant ce nom."
+      },
+      "memory_tip": "Un identifiant codé en dur dans un fichier de pipeline versionné reste exposé dans l'historique Git : utilise toujours le mécanisme de secrets dédié de l'outil CI/CD.",
+      "concept_tested": "risque_secret_code_en_dur_pipeline"
+    },
+    {
+      "id_temp": "cicd-intro-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept CI/CD à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Pipeline as code", "right": "Décrire la configuration du pipeline dans un fichier versionné avec le code source, plutôt que via une configuration manuelle dans une interface" },
+        { "left": "Fail-fast", "right": "Arrêter immédiatement le pipeline dès qu'une étape échoue, plutôt que de continuer inutilement les étapes suivantes" },
+        { "left": "Rollback", "right": "Revenir à une version précédente stable de l'application après la détection d'un problème suite à un déploiement" },
+        { "left": "Environnement de staging", "right": "Environnement de pré-production, aussi proche que possible de la production, utilisé pour valider un changement avant son déploiement final" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent des aspects complémentaires d'un pipeline CI/CD bien conçu : versionner sa configuration (pipeline as code), s'arrêter rapidement en cas d'échec (fail-fast), pouvoir revenir en arrière en cas de problème (rollback), et valider un changement avant sa mise en production définitive (staging).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Pipeline as code versionne la config, fail-fast arrête vite, rollback revient en arrière, staging valide avant la production.",
+      "concept_tested": "concepts_cles_pipeline_ci_cd"
+    },
+    {
+      "id_temp": "cicd-intro-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il généralement préférable de définir la configuration d'un pipeline CI/CD sous forme de fichier versionné ('pipeline as code'), plutôt que de la configurer uniquement via l'interface graphique de l'outil CI/CD ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une interface graphique ne permet techniquement jamais de configurer un pipeline CI/CD, quel que soit l'outil utilisé.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un fichier de configuration versionné bénéficie des mêmes avantages que le code source lui-même (historique des modifications, revue de code, possibilité de revenir à une version antérieure), et reste synchronisé avec le code qu'il construit et déploie, contrairement à une configuration manuelle stockée uniquement dans l'interface de l'outil.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'un fichier de configuration versionné s'exécute automatiquement plus rapidement qu'une configuration définie via une interface graphique.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une configuration définie via une interface graphique ne peut techniquement jamais être associée à un projet contenant plus d'un seul fichier.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un fichier de configuration de pipeline versionné bénéficie des mêmes avantages que le code source : historique complet des modifications, possibilité de revue de code avant un changement de configuration, et capacité à revenir facilement à une version antérieure si nécessaire. Il reste également naturellement synchronisé avec le code qu'il construit et déploie, à chaque branche ou version du projet, ce qu'une configuration purement manuelle dans l'interface de l'outil ne garantit pas aussi facilement.",
+      "wrong_answer_explanations": {
+        "a": "De nombreux outils CI/CD proposent effectivement une configuration via interface graphique ; ce n'est pas une impossibilité technique, simplement une approche différente avec ses propres limites.",
+        "c": "Le format de définition de la configuration (fichier versionné ou interface graphique) n'a pas d'impact direct sur la vitesse d'exécution du pipeline lui-même une fois déclenché.",
+        "d": "Une configuration définie via interface graphique peut généralement s'appliquer à des projets de toute taille, contenant un nombre quelconque de fichiers ; ce n'est pas une limitation liée à la taille du projet."
+      },
+      "memory_tip": "Un pipeline en fichier versionné profite de l'historique, de la revue de code et reste synchronisé avec le code, contrairement à une configuration cachée dans une interface.",
+      "concept_tested": "avantage_pipeline_as_code_vs_interface"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Pipeline CI/CD",
+      "short_definition": "Séquence automatisée d'étapes (build, test, déploiement) déclenchée à chaque changement de code.",
+      "concrete_example": "Un workflow GitHub Actions qui installe les dépendances, teste, construit et déploie l'application à chaque push."
+    },
+    {
+      "term": "Trigger (déclencheur)",
+      "short_definition": "Événement qui déclenche l'exécution d'un pipeline, comme un push ou une pull request.",
+      "concrete_example": "Un push sur la branche main déclenche automatiquement l'exécution du pipeline CI."
+    },
+    {
+      "term": "Artifact",
+      "short_definition": "Fichier produit par une étape du pipeline, réutilisable par une étape suivante ou téléchargeable.",
+      "concrete_example": "Le dossier 'build/' généré par l'étape de compilation est conservé comme artifact pour l'étape de déploiement."
+    },
+    {
+      "term": "Environnement de staging",
+      "short_definition": "Environnement de pré-production, aussi proche que possible de la production, utilisé pour valider un changement.",
+      "concrete_example": "Un changement est d'abord déployé sur staging pour vérification, avant un déploiement en production."
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "debutant",
+  "module": "Stockage local de base",
+  "lesson": {
+    "title": "Persister des données simples avec AsyncStorage",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "AsyncStorage stocke localement des données simples sous forme de paires clé-valeur, qui restent disponibles même après la fermeture complète et la relance de l'application, contrairement à un état géré par useState qui se réinitialise à chaque nouveau lancement."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Les méthodes d'AsyncStorage (setItem, getItem, removeItem) sont asynchrones et retournent des promesses ; il faut utiliser await (dans une fonction async) ou .then pour récupérer effectivement le résultat, plutôt que de le lire de façon immédiate et synchrone."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "AsyncStorage ne peut stocker que des chaînes de caractères. JSON.stringify convertit un objet ou un tableau en texte stockable ; JSON.parse effectue l'opération inverse lors de la lecture, reconstituant l'objet ou le tableau d'origine."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Oublier await devant AsyncStorage.getItem fait récupérer directement l'objet Promise en cours de résolution, plutôt que la valeur réellement stockée. Oublier JSON.parse fait manipuler une chaîne brute au lieu de l'objet attendu."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "AsyncStorage ressemble à un casier postal : y déposer ou y récupérer un colis prend un peu de temps (d'où la Promise), et le contenu doit être emballé sous forme standardisée (une chaîne de caractères) plutôt que remis tel quel dans sa forme originale."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "storage-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "À quoi sert AsyncStorage en React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "À stocker localement des données simples sous forme de paires clé-valeur, qui restent disponibles même après la fermeture complète et la relance de l'application, contrairement à un état géré par useState qui se réinitialise à chaque nouveau lancement.", "is_correct": true },
+        { "id": "b", "text": "À envoyer automatiquement des données vers un serveur distant à intervalles réguliers, sans configuration réseau supplémentaire.", "is_correct": false },
+        { "id": "c", "text": "À afficher une interface de formulaire pré-remplie, générée automatiquement à partir des données précédemment saisies par l'utilisateur.", "is_correct": false },
+        { "id": "d", "text": "À remplacer entièrement useState pour gérer l'ensemble des états d'interface d'une application, y compris ceux qui n'ont pas besoin d'être conservés après fermeture.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "AsyncStorage stocke localement des données simples sous forme de paires clé-valeur, qui restent disponibles même après la fermeture complète et la relance de l'application, contrairement à un état géré par useState qui se réinitialise à chaque nouveau lancement.",
+      "wrong_answer_explanations": {
+        "b": "AsyncStorage ne déclenche aucun envoi réseau automatique ; c'est un mécanisme de stockage purement local, sur l'appareil lui-même.",
+        "c": "AsyncStorage ne génère aucune interface de formulaire ; c'est un mécanisme de stockage de données, indépendant de tout affichage visuel.",
+        "d": "AsyncStorage ne remplace pas useState ; useState reste adapté aux états qui n'ont pas besoin de persister après la fermeture de l'application, tandis qu'AsyncStorage complète ce besoin pour les données à conserver durablement."
+      },
+      "memory_tip": "AsyncStorage persiste des données clé-valeur même après fermeture de l'application, contrairement à useState.",
+      "concept_tested": "definition_asyncstorage"
+    },
+    {
+      "id_temp": "storage-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Les méthodes d'AsyncStorage (comme setItem ou getItem) sont asynchrones et retournent des promesses (Promise) ; il est donc nécessaire d'utiliser await (dans une fonction async) ou .then pour récupérer effectivement le résultat, plutôt que de lire une valeur de façon immédiate et synchrone.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : les méthodes d'AsyncStorage sont asynchrones et retournent des promesses. Il faut utiliser await ou .then pour récupérer effectivement le résultat, plutôt que de le lire de façon immédiate et synchrone.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : cette nature asynchrone est une caractéristique fondamentale d'AsyncStorage, à bien comprendre pour éviter des erreurs de manipulation de Promise non résolues."
+      },
+      "memory_tip": "AsyncStorage retourne des Promise : await ou .then sont nécessaires pour en récupérer le résultat réel.",
+      "concept_tested": "nature_asynchrone_asyncstorage"
+    },
+    {
+      "id_temp": "storage-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la méthode enregistrant une valeur dans le stockage local.",
+      "code_snippet": "Pour enregistrer une valeur sous une clé donnée dans le stockage local, on utilise l'appel AsyncStorage.___('cléUtilisateur', valeur);",
+      "choices": [
+        { "id": "a", "text": "save", "is_correct": false },
+        { "id": "b", "text": "setItem", "is_correct": true },
+        { "id": "c", "text": "store", "is_correct": false },
+        { "id": "d", "text": "write", "is_correct": false }
+      ],
+      "correct_answer_explanation": "AsyncStorage.setItem('cléUtilisateur', valeur) enregistre la valeur sous la clé donnée dans le stockage local.",
+      "wrong_answer_explanations": {
+        "a": "save n'est pas le nom de la méthode standard d'AsyncStorage pour enregistrer une valeur ; c'est setItem qui remplit ce rôle.",
+        "c": "store n'est pas le nom de la méthode standard d'AsyncStorage ; c'est setItem qui est utilisée pour enregistrer une valeur.",
+        "d": "write n'est pas le nom de la méthode standard d'AsyncStorage ; c'est setItem qui est utilisée pour enregistrer une valeur."
+      },
+      "memory_tip": "AsyncStorage.setItem(clé, valeur) enregistre une valeur sous une clé donnée.",
+      "concept_tested": "definition_setitem"
+    },
+    {
+      "id_temp": "storage-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Qu'affiche la console lorsque la fonction chargerPseudo est exécutée ?",
+      "code_snippet": "async function chargerPseudo() {\n  await AsyncStorage.setItem('pseudo', 'Alex');\n  const valeur = await AsyncStorage.getItem('pseudo');\n  console.log(valeur);\n}",
+      "choices": [
+        { "id": "a", "text": "Une Promise en attente (pending), la valeur réelle 'Alex' n'étant techniquement jamais accessible via console.log après un await.", "is_correct": false },
+        { "id": "b", "text": "undefined, AsyncStorage.getItem ne pouvant techniquement retourner une valeur que si elle a été enregistrée dans un fichier de configuration statique, jamais dynamiquement via setItem.", "is_correct": false },
+        { "id": "c", "text": "'Alex', car setItem enregistre la valeur sous la clé 'pseudo', puis getItem la récupère ; l'utilisation du mot-clé await permet d'attendre la résolution de chacune de ces deux promesses avant de poursuivre l'exécution, garantissant que 'valeur' contient bien la chaîne 'Alex' au moment du console.log.", "is_correct": true },
+        { "id": "d", "text": "Rien du tout, console.log ne pouvant techniquement pas afficher une valeur provenant d'une fonction déclarée avec le mot-clé async.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "setItem enregistre la valeur 'Alex' sous la clé 'pseudo', puis getItem la récupère. L'utilisation du mot-clé await permet d'attendre la résolution de chacune de ces deux promesses avant de poursuivre l'exécution, garantissant que 'valeur' contient bien la chaîne 'Alex' au moment du console.log.",
+      "wrong_answer_explanations": {
+        "a": "Le mot-clé await attend justement la résolution complète de la promesse avant de continuer l'exécution ; la variable 'valeur' contient donc la valeur résolue ('Alex'), pas une Promise en attente.",
+        "b": "AsyncStorage.getItem récupère parfaitement une valeur enregistrée dynamiquement via setItem ; ce n'est absolument pas limité à des données définies dans un fichier de configuration statique.",
+        "d": "console.log peut parfaitement afficher une valeur calculée à l'intérieur d'une fonction async, une fois celle-ci résolue via await ; ce n'est pas une limitation technique."
+      },
+      "memory_tip": "await attend la résolution complète d'une Promise avant de poursuivre, garantissant une valeur réelle plutôt qu'une Promise en attente.",
+      "concept_tested": "fonctionnement_await_asyncstorage"
+    },
+    {
+      "id_temp": "storage-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément d'AsyncStorage à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "AsyncStorage", "right": "Mécanisme de stockage local persistant sous forme de paires clé-valeur, disponible même après fermeture de l'application" },
+        { "left": "setItem", "right": "Méthode enregistrant une valeur (une chaîne de caractères) sous une clé donnée dans le stockage local" },
+        { "left": "getItem", "right": "Méthode récupérant, de façon asynchrone, la valeur précédemment enregistrée sous une clé donnée" },
+        { "left": "removeItem", "right": "Méthode supprimant du stockage local la valeur associée à une clé donnée" }
+      ],
+      "correct_answer_explanation": "Ces éléments forment la base d'AsyncStorage : setItem enregistre, getItem récupère, et removeItem supprime une valeur associée à une clé, le tout de façon persistante et asynchrone.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "setItem enregistre, getItem récupère, removeItem supprime une valeur associée à une clé dans AsyncStorage.",
+      "concept_tested": "elements_asyncstorage"
+    },
+    {
+      "id_temp": "storage-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi faut-il utiliser JSON.stringify avant d'enregistrer un objet ou un tableau avec AsyncStorage.setItem, puis JSON.parse après l'avoir récupéré avec getItem ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'AsyncStorage chiffre automatiquement toute donnée passée à JSON.stringify, contrairement à une simple chaîne de caractères non transformée.", "is_correct": false },
+        { "id": "b", "text": "Parce que JSON.stringify est nécessaire uniquement pour les valeurs numériques, jamais pour les objets ou tableaux, qu'AsyncStorage peut stocker directement tels quels.", "is_correct": false },
+        { "id": "c", "text": "Parce que JSON.parse accélère techniquement le temps de lecture d'AsyncStorage, indépendamment du type de donnée initialement stocké.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'AsyncStorage ne peut stocker que des chaînes de caractères ; JSON.stringify convertit un objet ou un tableau en une représentation textuelle stockable, tandis que JSON.parse effectue l'opération inverse lors de la lecture, reconstituant l'objet ou le tableau d'origine à partir de cette représentation textuelle.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "AsyncStorage ne peut stocker que des chaînes de caractères. JSON.stringify convertit un objet ou un tableau en une représentation textuelle stockable, tandis que JSON.parse effectue l'opération inverse lors de la lecture, reconstituant l'objet ou le tableau d'origine à partir de cette représentation textuelle.",
+      "wrong_answer_explanations": {
+        "a": "JSON.stringify ne chiffre absolument rien ; il se contente de convertir une structure de données JavaScript en texte, lisible tel quel par quiconque y accède.",
+        "b": "JSON.stringify est surtout nécessaire pour les objets et les tableaux, qu'AsyncStorage ne peut pas stocker directement ; une valeur numérique simple nécessiterait une conversion différente (comme String()), mais le cas central ici concerne bien les objets et tableaux.",
+        "c": "JSON.parse n'a aucun effet sur la vitesse de lecture d'AsyncStorage ; son rôle est uniquement de reconvertir une chaîne de caractères en structure de données exploitable."
+      },
+      "memory_tip": "AsyncStorage ne stocke que des chaînes : JSON.stringify avant d'écrire, JSON.parse après avoir lu un objet ou un tableau.",
+      "concept_tested": "necessite_json_stringify_parse"
+    },
+    {
+      "id_temp": "storage-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "L'appel à enregistrerUtilisateur provoque une erreur au moment de l'exécution. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: async function enregistrerUtilisateur(utilisateur) {\n2:   await AsyncStorage.setItem('utilisateur', utilisateur);\n3: }\n4: \n5: enregistrerUtilisateur({ nom: 'Alex', age: 25 });",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : AsyncStorage.setItem attend une chaîne de caractères comme second argument, or 'utilisateur' est ici un objet JavaScript brut ; il faudrait le convertir au préalable via JSON.stringify(utilisateur), avant de le transmettre à setItem.", "is_correct": true },
+        { "id": "b", "text": "Ligne 5 : une fonction déclarée avec le mot-clé async ne peut techniquement jamais être appelée directement avec un objet en argument, uniquement avec une chaîne de caractères ou un nombre.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : une fonction async ne peut techniquement recevoir qu'un seul paramètre nommé exactement 'utilisateur', tout autre nom provoquant une erreur.", "is_correct": false },
+        { "id": "d", "text": "Ligne 2 : AsyncStorage.setItem ne peut techniquement être appelée qu'une seule fois par application, un second appel provoquant systématiquement une erreur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "AsyncStorage.setItem attend une chaîne de caractères comme second argument, or 'utilisateur' est ici un objet JavaScript brut. Il faudrait le convertir au préalable via JSON.stringify(utilisateur), avant de le transmettre à setItem, par exemple : AsyncStorage.setItem('utilisateur', JSON.stringify(utilisateur)).",
+      "wrong_answer_explanations": {
+        "b": "Une fonction async peut parfaitement être appelée avec un objet en argument, comme n'importe quelle fonction JavaScript classique ; ce n'est pas une restriction technique.",
+        "c": "Une fonction async peut recevoir un paramètre portant n'importe quel nom valide choisi par le développeur ; il n'existe aucune contrainte imposant le nom 'utilisateur' spécifiquement.",
+        "d": "AsyncStorage.setItem peut parfaitement être appelée plusieurs fois au cours de la vie d'une application, pour différentes clés ou pour mettre à jour une même clé ; ce n'est absolument pas limité à un seul appel."
+      },
+      "memory_tip": "AsyncStorage.setItem exige une chaîne de caractères : convertir un objet via JSON.stringify avant de l'enregistrer.",
+      "concept_tested": "erreur_setitem_sans_stringify"
+    },
+    {
+      "id_temp": "storage-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques pour persister puis relire un objet via AsyncStorage.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Reconvertir la chaîne récupérée en objet ou tableau via JSON.parse" },
+        { "id": "b", "text": "Convertir la donnée à stocker (objet ou tableau) en chaîne via JSON.stringify" },
+        { "id": "c", "text": "Appeler AsyncStorage.getItem avec cette même clé pour récupérer la chaîne stockée" },
+        { "id": "d", "text": "Appeler AsyncStorage.setItem avec une clé et la chaîne obtenue" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On convertit d'abord la donnée en chaîne via JSON.stringify, puis on l'enregistre via AsyncStorage.setItem avec une clé. On récupère ensuite cette chaîne via AsyncStorage.getItem avec la même clé, avant de la reconvertir en objet ou tableau via JSON.parse.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "JSON.stringify → setItem → getItem → JSON.parse, pour persister puis relire un objet via AsyncStorage.",
+      "concept_tested": "ordre_persistance_relecture_objet"
+    },
+    {
+      "id_temp": "storage-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Les données enregistrées via AsyncStorage persistent après la fermeture complète et la relance de l'application, contrairement à un état géré par useState, qui repart systématiquement de sa valeur initiale à chaque nouveau lancement de l'application.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : les données enregistrées via AsyncStorage persistent après la fermeture complète et la relance de l'application, contrairement à un état géré par useState, qui repart systématiquement de sa valeur initiale à chaque nouveau lancement.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément la différence fondamentale entre un état local (useState) et un stockage persistant (AsyncStorage)."
+      },
+      "memory_tip": "AsyncStorage persiste entre les lancements de l'application ; useState repart de sa valeur initiale à chaque nouveau lancement.",
+      "concept_tested": "persistance_vs_etat_local"
+    },
+    {
+      "id_temp": "storage-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la méthode récupérant une valeur précédemment enregistrée.",
+      "code_snippet": "Pour récupérer une valeur précédemment enregistrée sous une clé donnée, on utilise l'appel await AsyncStorage.___('cléUtilisateur');",
+      "choices": [
+        { "id": "a", "text": "readItem", "is_correct": false },
+        { "id": "b", "text": "getItem", "is_correct": true },
+        { "id": "c", "text": "fetchItem", "is_correct": false },
+        { "id": "d", "text": "loadItem", "is_correct": false }
+      ],
+      "correct_answer_explanation": "AsyncStorage.getItem('cléUtilisateur') récupère, de façon asynchrone, la valeur précédemment enregistrée sous cette clé.",
+      "wrong_answer_explanations": {
+        "a": "readItem n'est pas le nom de la méthode standard d'AsyncStorage pour récupérer une valeur ; c'est getItem qui remplit ce rôle.",
+        "c": "fetchItem n'est pas le nom de la méthode standard d'AsyncStorage ; c'est getItem qui est utilisée pour récupérer une valeur.",
+        "d": "loadItem n'est pas le nom de la méthode standard d'AsyncStorage ; c'est getItem qui est utilisée pour récupérer une valeur."
+      },
+      "memory_tip": "AsyncStorage.getItem(clé) récupère, de façon asynchrone, la valeur enregistrée sous cette clé.",
+      "concept_tested": "definition_getitem"
+    },
+    {
+      "id_temp": "storage-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi oublier le mot-clé await devant un appel à AsyncStorage.getItem produit-il un résultat inattendu, plutôt qu'une simple absence de valeur ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'AsyncStorage.getItem, sans await, retourne systématiquement la chaîne vide ('') plutôt que la valeur réellement enregistrée sous la clé demandée.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un appel à AsyncStorage.getItem sans await provoque toujours une erreur bloquante immédiate, empêchant toute exécution ultérieure du code.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'AsyncStorage.getItem retourne toujours une Promise, que ce mot-clé soit utilisé ou non ; sans await (ou sans .then), la variable récupère alors directement cet objet Promise en cours de résolution, plutôt que la valeur réellement stockée une fois cette promesse résolue, ce qui peut conduire à manipuler par erreur un objet Promise comme s'il s'agissait de la donnée attendue.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'oublier await transforme automatiquement l'appel à getItem en un appel à setItem, écrasant par erreur la valeur précédemment enregistrée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "AsyncStorage.getItem retourne toujours une Promise, que le mot-clé await soit utilisé ou non. Sans await (ou sans .then), la variable récupère alors directement cet objet Promise en cours de résolution, plutôt que la valeur réellement stockée une fois cette promesse résolue, ce qui peut conduire à manipuler par erreur un objet Promise comme s'il s'agissait de la donnée attendue.",
+      "wrong_answer_explanations": {
+        "a": "AsyncStorage.getItem ne retourne jamais une chaîne vide par défaut en l'absence d'await ; elle retourne toujours une Promise, quel que soit le contexte d'appel.",
+        "b": "L'absence d'await devant un appel à getItem ne provoque aucune erreur bloquante immédiate ; le code continue simplement à s'exécuter avec un objet Promise à la place de la valeur attendue.",
+        "d": "Oublier await n'a strictement aucun effet sur le choix entre getItem et setItem ; ce sont deux méthodes bien distinctes, appelées explicitement par leur propre nom dans le code."
+      },
+      "memory_tip": "Sans await, une variable censée contenir la valeur d'AsyncStorage.getItem contient en réalité l'objet Promise lui-même.",
+      "concept_tested": "consequence_oubli_await"
+    },
+    {
+      "id_temp": "storage-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "En supposant qu'une valeur 'Alex' ait déjà été enregistrée sous la clé 'pseudo', qu'affiche la console lors de l'exécution de cette fonction ?",
+      "code_snippet": "async function afficherPseudo() {\n  const valeur = AsyncStorage.getItem('pseudo');\n  console.log(valeur);\n}",
+      "choices": [
+        { "id": "a", "text": "'Alex', la fonction afficherPseudo étant déclarée avec le mot-clé async, ce qui résout automatiquement toute promesse rencontrée en son sein, même sans await explicite.", "is_correct": false },
+        { "id": "b", "text": "Une chaîne vide (''), AsyncStorage.getItem ne pouvant techniquement retourner une valeur significative que si elle est directement affichée dans un composant Text.", "is_correct": false },
+        { "id": "c", "text": "undefined, le mot-clé async empêchant systématiquement l'exécution de tout appel à une méthode d'AsyncStorage en son sein.", "is_correct": false },
+        { "id": "d", "text": "Un objet Promise en cours de résolution (ou déjà résolu, selon le moment exact de l'exécution du console.log), et non la valeur 'Alex' elle-même ; l'absence du mot-clé await devant AsyncStorage.getItem fait que 'valeur' contient directement la Promise retournée par cette méthode, pas la donnée qu'elle finira par contenir une fois résolue.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'absence du mot-clé await devant AsyncStorage.getItem fait que 'valeur' contient directement la Promise retournée par cette méthode, pas la donnée qu'elle finira par contenir une fois résolue. La console affiche donc un objet Promise, et non la chaîne 'Alex' attendue.",
+      "wrong_answer_explanations": {
+        "a": "Le simple fait qu'une fonction soit déclarée async ne résout automatiquement aucune promesse en son sein ; seul le mot-clé await explicite, utilisé devant un appel donné, déclenche cette résolution.",
+        "b": "AsyncStorage.getItem retourne bien une valeur significative (via sa Promise), indépendamment de tout affichage dans un composant Text ; le problème ici est l'absence d'await, pas une limitation liée à l'affichage.",
+        "c": "Le mot-clé async n'empêche absolument pas l'exécution d'un appel à une méthode d'AsyncStorage ; il permet au contraire d'utiliser await à l'intérieur de la fonction, ce qui n'est simplement pas fait ici."
+      },
+      "memory_tip": "Sans await, une variable censée contenir le résultat de getItem contient en réalité l'objet Promise, pas la valeur résolue.",
+      "concept_tested": "bug_await_manquant_getitem"
+    },
+    {
+      "id_temp": "storage-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "En supposant que la valeur stockée sous la clé 'utilisateur' soit la chaîne '{\"nom\":\"Alex\",\"age\":25}', cette fonction affiche 'Âge : undefined' au lieu de 'Âge : 25'. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: async function afficherAgeUtilisateur() {\n2:   const brut = await AsyncStorage.getItem('utilisateur');\n3:   console.log('Âge : ' + brut.age);\n4: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2-3 : la valeur récupérée via getItem reste une chaîne de caractères brute (le texte '{\"nom\":\"Alex\",\"age\":25}'), jamais automatiquement reconvertie en objet JavaScript ; accéder directement à 'brut.age' sur cette chaîne ne donne donc jamais la valeur numérique attendue. Il faudrait d'abord convertir cette chaîne via JSON.parse(brut), puis accéder à la propriété age de l'objet obtenu.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : AsyncStorage.getItem ne peut techniquement récupérer qu'une seule propriété à la fois, jamais un objet complet contenant plusieurs propriétés comme nom et age.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : la concaténation d'une chaîne de caractères et d'une valeur numérique (comme 'Âge : ' + brut.age) provoque systématiquement une erreur bloquante en JavaScript.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : une fonction async ne peut techniquement pas contenir plus d'un seul appel await en son sein, ce qui empêcherait ici toute exécution correcte.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La valeur récupérée via getItem reste une chaîne de caractères brute, jamais automatiquement reconvertie en objet JavaScript. Accéder directement à 'brut.age' sur cette chaîne ne donne donc jamais la valeur numérique attendue (une chaîne n'a pas de propriété 'age'). Il faudrait d'abord convertir cette chaîne via JSON.parse(brut), puis accéder à la propriété age de l'objet obtenu : const utilisateur = JSON.parse(brut); puis utilisateur.age.",
+      "wrong_answer_explanations": {
+        "b": "AsyncStorage.getItem récupère l'intégralité de la chaîne enregistrée sous une clé donnée, y compris une représentation complète d'un objet à plusieurs propriétés une fois convertie ; ce n'est pas limité à une seule propriété.",
+        "c": "La concaténation d'une chaîne et d'une valeur (même undefined) ne provoque aucune erreur bloquante en JavaScript ; elle produit simplement une chaîne contenant le texte 'undefined', comme observé ici.",
+        "d": "Une fonction async peut parfaitement contenir plusieurs appels await successifs ; ce n'est absolument pas limité à un seul appel."
+      },
+      "memory_tip": "Une valeur lue via AsyncStorage.getItem reste une chaîne brute : il faut la reconvertir via JSON.parse avant d'accéder à ses propriétés.",
+      "concept_tested": "erreur_acces_propriete_sans_parse"
+    },
+    {
+      "id_temp": "storage-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque mécanisme lié à AsyncStorage à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "JSON.stringify", "right": "Convertit un objet ou un tableau JavaScript en une chaîne de caractères, stockable par AsyncStorage" },
+        { "left": "JSON.parse", "right": "Reconvertit une chaîne de caractères JSON en objet ou tableau JavaScript exploitable" },
+        { "left": "Nature asynchrone (Promise)", "right": "Caractéristique des méthodes d'AsyncStorage nécessitant await ou .then pour en récupérer le résultat" },
+        { "left": "Persistance entre redémarrages", "right": "Propriété des données stockées via AsyncStorage, restant disponibles même après fermeture complète de l'application" }
+      ],
+      "correct_answer_explanation": "Ces mécanismes couvrent les points essentiels d'AsyncStorage : sérialiser avant d'écrire (stringify), désérialiser après avoir lu (parse), gérer la nature asynchrone, et profiter de la persistance entre redémarrages.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "stringify avant d'écrire, parse après avoir lu, toujours asynchrone, et persistant entre redémarrages.",
+      "concept_tested": "mecanismes_asyncstorage_synthese"
+    },
+    {
+      "id_temp": "storage-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il important de bien comprendre la nature asynchrone d'AsyncStorage et la nécessité de sérialiser les données (JSON.stringify / JSON.parse) avant d'aborder, dans un module ultérieur, le stockage sécurisé de données sensibles comme un jeton d'authentification ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible de stocker plus d'une seule valeur à la fois avec AsyncStorage, quelle que soit la complexité de l'application.", "is_correct": false },
+        { "id": "b", "text": "Parce que ces deux mécanismes fondamentaux (nature asynchrone, sérialisation en chaîne de caractères) s'appliquent également aux mécanismes de stockage plus avancés et sécurisés qui seront étudiés par la suite ; une mauvaise compréhension de l'un ou l'autre peut conduire à manipuler par erreur une Promise non résolue, ou à tenter d'accéder directement à une propriété sur une chaîne de caractères brute non convertie, comme démontré dans ce module.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois AsyncStorage maîtrisé, il devient inutile d'apprendre par la suite à sécuriser le stockage de données sensibles comme un jeton d'authentification.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'AsyncStorage remplace entièrement le besoin d'effectuer des appels réseau vers un serveur distant pour toute donnée utilisée par l'application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ces deux mécanismes fondamentaux (nature asynchrone, sérialisation en chaîne de caractères) s'appliquent également aux mécanismes de stockage plus avancés et sécurisés qui seront étudiés par la suite. Une mauvaise compréhension de l'un ou l'autre peut conduire à manipuler par erreur une Promise non résolue, ou à tenter d'accéder directement à une propriété sur une chaîne de caractères brute non convertie, comme démontré dans les exemples de ce module.",
+      "wrong_answer_explanations": {
+        "a": "AsyncStorage peut parfaitement stocker de nombreuses valeurs simultanément, chacune associée à sa propre clé ; ce n'est absolument pas limité à une seule valeur.",
+        "c": "Cette maîtrise de base est au contraire un prérequis essentiel pour aborder correctement le stockage sécurisé de données sensibles, qui repose sur des principes asynchrones similaires.",
+        "d": "AsyncStorage est un mécanisme de stockage purement local ; il ne remplace en rien les appels réseau nécessaires pour communiquer avec un serveur distant."
+      },
+      "memory_tip": "La nature asynchrone et la sérialisation vues avec AsyncStorage se retrouvent dans les mécanismes de stockage plus avancés et sécurisés.",
+      "concept_tested": "importance_bases_avant_stockage_securise"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "AsyncStorage",
+      "short_definition": "Mécanisme de stockage local persistant sous forme de paires clé-valeur, disponible même après fermeture de l'application.",
+      "concrete_example": "Stocker la langue préférée de l'utilisateur pour la retrouver au prochain lancement de l'application."
+    },
+    {
+      "term": "setItem / getItem",
+      "short_definition": "Méthodes asynchrones d'AsyncStorage permettant respectivement d'enregistrer et de récupérer une valeur associée à une clé.",
+      "concrete_example": "await AsyncStorage.setItem('theme', 'sombre'); puis await AsyncStorage.getItem('theme');"
+    },
+    {
+      "term": "JSON.stringify / JSON.parse",
+      "short_definition": "Fonctions convertissant respectivement un objet en chaîne de caractères stockable, et une chaîne de caractères en objet exploitable.",
+      "concrete_example": "JSON.stringify({ nom: 'Alex' }) produit '{\"nom\":\"Alex\"}', que JSON.parse reconvertit en objet."
+    },
+    {
+      "term": "Persistance des données",
+      "short_definition": "Propriété d'une donnée stockée restant disponible après la fermeture et la relance de l'application, contrairement à un état local.",
+      "concrete_example": "Un pseudonyme enregistré via AsyncStorage reste disponible même après avoir quitté puis rouvert l'application."
+    }
+  ]
+}

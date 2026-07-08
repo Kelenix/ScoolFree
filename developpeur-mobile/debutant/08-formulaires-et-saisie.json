@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "debutant",
+  "module": "Formulaires et saisie utilisateur",
+  "lesson": {
+    "title": "Construire un champ de saisie contrôlé",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "TextInput affiche un champ de saisie de texte. Un TextInput est dit 'contrôlé' lorsque sa valeur affichée provient d'un état (via value), et que toute saisie met à jour ce même état via onChangeText, l'état devenant la source unique de vérité."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "placeholder affiche un texte indicatif visible uniquement lorsque le champ est vide, disparaissant dès la première saisie ; il ne représente jamais la valeur réellement saisie par l'utilisateur."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "secureTextEntry masque visuellement chaque caractère saisi, typiquement pour un mot de passe. keyboardType adapte le clavier virtuel affiché (numérique, e-mail...), mais n'empêche pas techniquement la saisie d'autres caractères : ce n'est pas un mécanisme de validation."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Une validation basique vérifie la valeur saisie avant de considérer un formulaire comme valide, par exemple en vérifiant qu'un champ n'est pas vide (après avoir retiré les espaces avec trim()) avant sa soumission."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un TextInput contrôlé ressemble à un tableau blanc relié à une caméra qui enregistre en direct tout ce qui y est écrit : ce que montre le tableau (value) correspond toujours exactement à ce que la caméra a enregistré (l'état), jamais à autre chose."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "form-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "À quoi sert le composant TextInput, associé à sa prop onChangeText, dans un formulaire React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "TextInput affiche un champ de saisie de texte ; sa prop onChangeText reçoit une fonction appelée à chaque modification du texte saisi par l'utilisateur, permettant généralement de synchroniser cette valeur avec un état local via useState.", "is_correct": true },
+        { "id": "b", "text": "TextInput affiche uniquement du texte non modifiable par l'utilisateur, un équivalent direct du composant Text mais avec une bordure visuelle par défaut.", "is_correct": false },
+        { "id": "c", "text": "TextInput envoie automatiquement une requête réseau à chaque caractère saisi, sans nécessiter aucune configuration supplémentaire de la part du développeur.", "is_correct": false },
+        { "id": "d", "text": "TextInput ne peut être utilisé que pour saisir des mots de passe, tout autre type de saisie nécessitant un composant distinct.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "TextInput affiche un champ de saisie de texte modifiable par l'utilisateur. Sa prop onChangeText reçoit une fonction appelée à chaque modification du texte saisi, permettant généralement de synchroniser cette valeur avec un état local via useState.",
+      "wrong_answer_explanations": {
+        "b": "TextInput est justement destiné à recevoir une saisie modifiable de l'utilisateur, contrairement à Text qui affiche un contenu non éditable.",
+        "c": "TextInput ne déclenche aucune requête réseau automatique ; c'est au développeur de décider s'il souhaite envoyer une requête, et à quel moment, en réaction à la saisie.",
+        "d": "TextInput est un composant générique de saisie de texte, utilisable pour des e-mails, des noms, des recherches ou des mots de passe ; ce dernier cas nécessite simplement la prop supplémentaire secureTextEntry."
+      },
+      "memory_tip": "TextInput affiche un champ de saisie ; onChangeText est appelé à chaque modification du texte saisi.",
+      "concept_tested": "definition_textinput"
+    },
+    {
+      "id_temp": "form-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un TextInput est dit 'contrôlé' lorsque la valeur qu'il affiche provient directement d'un état (via la prop value), et que toute saisie de l'utilisateur met à jour ce même état via onChangeText, l'état constituant alors la source unique de vérité pour ce qui est affiché.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un composant contrôlé tire sa valeur affichée d'un état, et toute saisie de l'utilisateur met à jour ce même état, qui devient ainsi la source unique de vérité pour ce qui est affiché.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément la définition du fonctionnement 'contrôlé' d'un champ de saisie en React et React Native."
+      },
+      "memory_tip": "Un composant contrôlé tire sa valeur d'un état, qui devient la source unique de vérité pour ce qui est affiché.",
+      "concept_tested": "definition_composant_controle"
+    },
+    {
+      "id_temp": "form-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la prop appelée à chaque modification du texte saisi.",
+      "code_snippet": "La prop ___ de TextInput reçoit une fonction appelée à chaque modification du texte saisi, recevant directement la nouvelle valeur sous forme de chaîne de caractères.",
+      "choices": [
+        { "id": "a", "text": "onChange", "is_correct": false },
+        { "id": "b", "text": "onChangeText", "is_correct": true },
+        { "id": "c", "text": "onInput", "is_correct": false },
+        { "id": "d", "text": "onValueChange", "is_correct": false }
+      ],
+      "correct_answer_explanation": "onChangeText reçoit une fonction appelée à chaque modification du texte saisi, recevant directement la nouvelle valeur sous forme de chaîne de caractères, ce qui simplifie sa transmission directe à une fonction de mise à jour d'état comme setNom.",
+      "wrong_answer_explanations": {
+        "a": "onChange existe aussi sur TextInput, mais transmet un objet événement plus complexe, pas directement la chaîne de caractères comme onChangeText.",
+        "c": "onInput n'est pas la prop standard de TextInput en React Native ; c'est un nom plus associé au développement web classique.",
+        "d": "onValueChange n'est pas la prop standard de TextInput pour le texte saisi ; ce nom est plutôt utilisé par d'autres composants comme un slider ou un sélecteur."
+      },
+      "memory_tip": "onChangeText transmet directement la nouvelle valeur de texte saisie, sous forme de chaîne de caractères.",
+      "concept_tested": "definition_onchangetext"
+    },
+    {
+      "id_temp": "form-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Si l'utilisateur tape la lettre 'A' dans le champ, que va afficher le composant Text situé juste en dessous ?",
+      "code_snippet": "function FormulaireNom() {\n  const [nom, setNom] = useState('');\n\n  return (\n    <View>\n      <TextInput value={nom} onChangeText={setNom} placeholder=\"Votre nom\" />\n      <Text>Bonjour {nom}</Text>\n    </View>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Toujours 'Bonjour ' (sans aucun nom), le composant Text n'étant jamais recalculé lorsqu'un TextInput change de valeur.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu, la prop onChangeText ne pouvant techniquement pas recevoir directement une fonction de mise à jour d'état comme setNom sans fonction intermédiaire.", "is_correct": false },
+        { "id": "c", "text": "'Bonjour A', car onChangeText appelle setNom avec la nouvelle valeur saisie ('A'), ce qui met à jour l'état 'nom' et déclenche un nouveau rendu du composant, affichant alors cette valeur à la fois dans le TextInput (via value={nom}) et dans le Text situé en dessous.", "is_correct": true },
+        { "id": "d", "text": "'Bonjour Votre nom', le texte du placeholder étant automatiquement inséré dans le Text situé en dessous dès qu'une saisie a lieu.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "onChangeText appelle setNom avec la nouvelle valeur saisie ('A'), ce qui met à jour l'état 'nom' et déclenche un nouveau rendu du composant. Cette valeur s'affiche alors à la fois dans le TextInput (via value={nom}) et dans le Text situé en dessous, qui affiche donc 'Bonjour A'.",
+      "wrong_answer_explanations": {
+        "a": "Le composant Text est justement recalculé à chaque nouveau rendu déclenché par la mise à jour de l'état 'nom', reflétant donc la valeur saisie.",
+        "b": "onChangeText peut parfaitement recevoir directement la fonction de mise à jour d'état (setNom) comme valeur, sans fonction intermédiaire ; c'est même un raccourci très courant, puisque les deux fonctions attendent une chaîne de caractères en argument.",
+        "d": "Le texte du placeholder n'est jamais inséré automatiquement ailleurs dans l'interface ; il disparaît simplement de l'affichage du TextInput dès qu'une saisie a lieu, sans affecter le composant Text."
+      },
+      "memory_tip": "onChangeText={setNom} met à jour l'état à chaque saisie, ce qui se reflète partout où cet état est utilisé.",
+      "concept_tested": "fonctionnement_textinput_controle"
+    },
+    {
+      "id_temp": "form-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément lié aux formulaires React Native à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "TextInput", "right": "Composant affichant un champ de saisie de texte, contrôlable via les props value et onChangeText" },
+        { "left": "onChangeText", "right": "Prop recevant une fonction appelée à chaque modification du texte saisi, avec la nouvelle valeur en argument" },
+        { "left": "secureTextEntry", "right": "Prop booléenne masquant visuellement le texte saisi, utilisée typiquement pour un champ de mot de passe" },
+        { "left": "keyboardType", "right": "Prop adaptant le type de clavier virtuel affiché (numérique, e-mail...) selon la nature attendue de la saisie" }
+      ],
+      "correct_answer_explanation": "Ces éléments forment la base des formulaires React Native : TextInput est le champ, onChangeText capte la saisie, secureTextEntry masque le texte, et keyboardType adapte le clavier virtuel affiché.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "TextInput est le champ, onChangeText capte la saisie, secureTextEntry masque, keyboardType adapte le clavier.",
+      "concept_tested": "elements_formulaires_react_native"
+    },
+    {
+      "id_temp": "form-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que fait précisément la prop secureTextEntry sur un composant TextInput, et à quel usage correspond-elle typiquement ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle chiffre la valeur saisie avant de l'envoyer automatiquement à un serveur distant, sans configuration réseau supplémentaire de la part du développeur.", "is_correct": false },
+        { "id": "b", "text": "Elle empêche techniquement toute modification ultérieure de la valeur saisie une fois le champ rempli une première fois.", "is_correct": false },
+        { "id": "c", "text": "Elle limite le nombre de caractères pouvant être saisis à un maximum de huit, une valeur couramment recommandée pour un mot de passe.", "is_correct": false },
+        { "id": "d", "text": "Elle masque visuellement chaque caractère saisi (généralement affiché sous forme de points), sans en modifier la valeur réellement stockée dans l'état ; c'est l'équivalent React Native d'un champ input de type 'password' en développement web, typiquement utilisée pour un champ de mot de passe.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "secureTextEntry masque visuellement chaque caractère saisi (généralement affiché sous forme de points), sans en modifier la valeur réellement stockée dans l'état. C'est l'équivalent React Native d'un champ input de type 'password' en développement web, typiquement utilisée pour un champ de mot de passe.",
+      "wrong_answer_explanations": {
+        "a": "secureTextEntry ne déclenche aucun chiffrement ni envoi réseau automatique ; elle affecte uniquement l'affichage visuel du texte saisi, pas son traitement réseau.",
+        "b": "secureTextEntry n'empêche absolument pas la modification ultérieure de la valeur saisie ; l'utilisateur peut continuer à modifier le champ normalement, seul son affichage visuel change.",
+        "c": "secureTextEntry ne limite aucun nombre de caractères ; une limite de longueur se gérerait séparément, par exemple via la prop maxLength."
+      },
+      "memory_tip": "secureTextEntry masque visuellement le texte saisi, sans modifier sa valeur réelle stockée dans l'état.",
+      "concept_tested": "definition_securetextentry"
+    },
+    {
+      "id_temp": "form-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "L'utilisateur ne parvient jamais à saisir le moindre caractère dans ce champ, le texte affiché restant toujours vide. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function FormulaireEmail() {\n2:   const [email, setEmail] = useState('');\n3: \n4:   return (\n5:     <TextInput\n6:       value={email}\n7:       placeholder=\"Adresse e-mail\"\n8:       keyboardType=\"email-address\"\n9:     />\n10:   );\n11: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 5-9 : le TextInput reçoit une prop value liée à l'état 'email', mais aucune prop onChangeText n'est fournie pour mettre à jour cet état lors de la saisie ; l'état restant toujours à sa valeur initiale (chaîne vide), le champ semble bloqué et n'affiche jamais aucun caractère saisi.", "is_correct": true },
+        { "id": "b", "text": "Ligne 8 : la valeur 'email-address' n'est techniquement pas reconnue comme keyboardType valide, ce qui bloque toute saisie dans le champ.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : useState('') ne peut techniquement pas être utilisé comme valeur initiale d'un champ destiné à recevoir une adresse e-mail.", "is_correct": false },
+        { "id": "d", "text": "Ligne 7 : un TextInput ne peut techniquement recevoir une prop placeholder que s'il ne reçoit également aucune prop value.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le TextInput reçoit une prop value liée à l'état 'email', mais aucune prop onChangeText n'est fournie pour mettre à jour cet état lors de la saisie. L'état restant toujours à sa valeur initiale (chaîne vide), le champ semble bloqué et n'affiche jamais aucun caractère saisi. Il faudrait ajouter onChangeText={setEmail}.",
+      "wrong_answer_explanations": {
+        "b": "'email-address' est une valeur parfaitement valide pour keyboardType ; elle adapte simplement le clavier virtuel affiché, sans bloquer la saisie.",
+        "c": "useState('') est parfaitement valide comme valeur initiale, quel que soit le type de donnée attendu par la suite (e-mail, nom, nombre...).",
+        "d": "Un TextInput peut parfaitement recevoir simultanément une prop value et une prop placeholder ; le placeholder s'affiche simplement tant que la valeur est vide."
+      },
+      "memory_tip": "Un TextInput avec value mais sans onChangeText reste figé sur sa valeur initiale : la saisie ne met jamais à jour l'affichage.",
+      "concept_tested": "erreur_onchangetext_manquant"
+    },
+    {
+      "id_temp": "form-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques de construction d'un champ de saisie contrôlé.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Utiliser la valeur de l'état lors de la validation ou de la soumission du formulaire" },
+        { "id": "b", "text": "Créer un état local via useState pour stocker la valeur du champ" },
+        { "id": "c", "text": "Lier la prop value du TextInput à cet état" },
+        { "id": "d", "text": "Fournir une fonction à la prop onChangeText pour mettre à jour l'état à chaque saisie" }
+      ],
+      "correct_order": ["b", "c", "d", "a"],
+      "correct_answer_explanation": "On crée d'abord un état local via useState, puis on lie la prop value du TextInput à cet état. On fournit ensuite une fonction à onChangeText pour mettre à jour l'état à chaque saisie, avant de pouvoir enfin utiliser la valeur de l'état lors de la validation ou de la soumission du formulaire.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Créer l'état → lier value → fournir onChangeText → utiliser la valeur lors de la validation.",
+      "concept_tested": "ordre_construction_champ_controle"
+    },
+    {
+      "id_temp": "form-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : La prop keyboardType (par exemple 'numeric' ou 'email-address') adapte uniquement le type de clavier virtuel affiché à l'utilisateur, mais n'empêche pas techniquement, à elle seule, la saisie d'autres types de caractères ; elle ne remplace donc pas une validation explicite des données saisies.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : keyboardType adapte uniquement le clavier virtuel suggéré à l'utilisateur, mais n'empêche pas techniquement, à elle seule, la saisie d'autres types de caractères par des moyens détournés. Une validation explicite des données saisies reste nécessaire.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : keyboardType reste un simple confort d'interface, pas un mécanisme de validation fiable des caractères réellement saisis."
+      },
+      "memory_tip": "keyboardType adapte le clavier affiché, mais ne remplace jamais une validation explicite des données saisies.",
+      "concept_tested": "keyboardtype_pas_validation"
+    },
+    {
+      "id_temp": "form-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la prop masquant visuellement le texte saisi dans un champ.",
+      "code_snippet": "Pour masquer visuellement les caractères saisis dans un champ de mot de passe, on utilise la prop booléenne ___ sur le composant TextInput.",
+      "choices": [
+        { "id": "a", "text": "hideText", "is_correct": false },
+        { "id": "b", "text": "secureTextEntry", "is_correct": true },
+        { "id": "c", "text": "password", "is_correct": false },
+        { "id": "d", "text": "obscureText", "is_correct": false }
+      ],
+      "correct_answer_explanation": "secureTextEntry est la prop booléenne standard de TextInput permettant de masquer visuellement les caractères saisis, typiquement pour un champ de mot de passe.",
+      "wrong_answer_explanations": {
+        "a": "hideText n'est pas le nom de la prop standard de React Native pour cet usage ; c'est secureTextEntry qui remplit ce rôle.",
+        "c": "password n'est pas une prop de TextInput en React Native ; ce terme est plutôt associé à l'attribut type='password' en développement web classique.",
+        "d": "obscureText n'est pas le nom de la prop standard de React Native pour masquer un texte saisi ; c'est secureTextEntry qui remplit ce rôle."
+      },
+      "memory_tip": "secureTextEntry masque visuellement les caractères saisis, typiquement pour un champ de mot de passe.",
+      "concept_tested": "identification_securetextentry"
+    },
+    {
+      "id_temp": "form-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi un TextInput doit-il recevoir à la fois une prop value liée à un état et une prop onChangeText mettant à jour ce même état, plutôt que de se contenter d'une prop placeholder pour afficher une valeur par défaut ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un TextInput sans prop value ni onChangeText provoque systématiquement une erreur bloquante empêchant tout affichage du composant.", "is_correct": false },
+        { "id": "b", "text": "Parce que la prop placeholder met automatiquement à jour un état local, rendant inutile toute prop value ou onChangeText supplémentaire.", "is_correct": false },
+        { "id": "c", "text": "Parce que placeholder n'affiche qu'un texte indicatif visible uniquement lorsque le champ est vide, disparaissant dès la première saisie, sans jamais représenter la valeur réellement saisie par l'utilisateur ; pour que le composant reste synchronisé avec un état (et donc 'contrôlé'), il faut explicitement lier value à cet état et onChangeText pour le mettre à jour à chaque saisie.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un TextInput ne peut techniquement recevoir qu'une seule prop à la fois parmi value, onChangeText et placeholder, jamais plusieurs simultanément.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "placeholder n'affiche qu'un texte indicatif visible uniquement lorsque le champ est vide, disparaissant dès la première saisie, sans jamais représenter la valeur réellement saisie par l'utilisateur. Pour que le composant reste synchronisé avec un état (et donc 'contrôlé'), il faut explicitement lier value à cet état et onChangeText pour le mettre à jour à chaque saisie.",
+      "wrong_answer_explanations": {
+        "a": "Un TextInput sans value ni onChangeText s'affiche parfaitement (comme un champ 'non contrôlé') ; ce n'est pas une erreur bloquante, seulement un mode de fonctionnement différent, moins prévisible pour lire la valeur saisie.",
+        "b": "placeholder ne met absolument jamais à jour un état local ; c'est un simple texte d'affichage statique, indépendant de tout état.",
+        "d": "Un TextInput peut parfaitement recevoir simultanément value, onChangeText et placeholder ; ces trois props sont complémentaires et couramment utilisées ensemble."
+      },
+      "memory_tip": "placeholder n'est qu'un indicatif visuel ; value + onChangeText sont nécessaires pour un champ réellement synchronisé avec un état.",
+      "concept_tested": "difference_placeholder_value_controle"
+    },
+    {
+      "id_temp": "form-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Si l'utilisateur appuie sur 'Se connecter' après avoir saisi uniquement un espace dans le champ e-mail et rien dans le champ mot de passe, que va afficher le composant Text destiné aux erreurs ?",
+      "code_snippet": "function FormulaireConnexion() {\n  const [email, setEmail] = useState('');\n  const [motDePasse, setMotDePasse] = useState('');\n  const [erreur, setErreur] = useState('');\n\n  function valider() {\n    if (email.trim() === '' || motDePasse.trim() === '') {\n      setErreur('Veuillez remplir tous les champs.');\n    } else {\n      setErreur('');\n    }\n  }\n\n  return (\n    <View>\n      <TextInput value={email} onChangeText={setEmail} placeholder=\"E-mail\" />\n      <TextInput value={motDePasse} onChangeText={setMotDePasse} placeholder=\"Mot de passe\" secureTextEntry />\n      <TouchableOpacity onPress={valider}><Text>Se connecter</Text></TouchableOpacity>\n      <Text>{erreur}</Text>\n    </View>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Rien du tout, un champ contenant un espace étant techniquement toujours considéré comme rempli par la fonction valider.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu, la méthode trim() ne pouvant techniquement pas être appelée sur une valeur provenant d'un état géré par useState.", "is_correct": false },
+        { "id": "c", "text": "Le message d'erreur s'affiche uniquement à cause du champ mot de passe vide, l'espace saisi dans le champ e-mail étant à lui seul suffisant pour valider ce champ comme rempli.", "is_correct": false },
+        { "id": "d", "text": "'Veuillez remplir tous les champs.', car email.trim() retire l'espace saisi, produisant une chaîne vide ('') qui satisfait la condition email.trim() === '' ; le champ mot de passe étant lui aussi vide, la condition du if est remplie et le message d'erreur est affiché.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "email.trim() retire l'espace saisi, produisant une chaîne vide ('') qui satisfait la condition email.trim() === ''. Le champ mot de passe étant lui aussi vide, la condition du if (reliée par un OU logique) est remplie, et le message 'Veuillez remplir tous les champs.' est affiché.",
+      "wrong_answer_explanations": {
+        "a": "Un champ contenant uniquement un espace n'est pas considéré comme rempli ici, précisément grâce à trim() qui retire les espaces avant la comparaison avec une chaîne vide.",
+        "b": "La méthode trim() s'applique parfaitement à une chaîne de caractères, y compris une valeur stockée dans un état géré par useState, qui reste une chaîne de caractères classique.",
+        "c": "Le champ e-mail (contenant uniquement un espace) est lui aussi considéré comme vide après trim(), en plus du champ mot de passe ; les deux conditions contribuent au résultat, pas uniquement le mot de passe."
+      },
+      "memory_tip": "trim() retire les espaces avant de comparer à une chaîne vide, évitant qu'un simple espace soit considéré comme une saisie valide.",
+      "concept_tested": "validation_trim_champ_vide"
+    },
+    {
+      "id_temp": "form-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Un utilisateur parvient à saisir la valeur 'abc' dans ce champ malgré keyboardType='numeric', provoquant un comportement de validation inattendu. Pourquoi cela est-il possible ?",
+      "code_snippet": "1: function FormulaireAge() {\n2:   const [age, setAge] = useState('');\n3: \n4:   function valider() {\n5:     if (age > 0) {\n6:       console.log('Âge valide');\n7:     }\n8:   }\n9: \n10:   return (\n11:     <TextInput\n12:       value={age}\n13:       onChangeText={setAge}\n14:       placeholder=\"Âge\"\n15:       keyboardType=\"numeric\"\n16:     />\n17:   );\n18: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 15 : keyboardType='numeric' adapte uniquement le clavier virtuel suggéré à l'utilisateur (affichant de préférence un clavier numérique), mais n'empêche pas techniquement la saisie d'autres caractères par des moyens détournés (comme un clavier externe, un collage de texte, ou certains claviers tiers) ; ce n'est pas un mécanisme de validation stricte des caractères réellement acceptés.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : useState('') ne peut techniquement pas être utilisé comme valeur initiale d'un champ destiné à recevoir un nombre.", "is_correct": false },
+        { "id": "c", "text": "Ligne 13 : onChangeText ne peut techniquement recevoir directement setAge que si keyboardType est défini sur 'default', jamais sur 'numeric'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 5 : la comparaison 'age > 0' provoque systématiquement une erreur bloquante lorsque 'age' est une chaîne de caractères plutôt qu'un nombre.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "keyboardType='numeric' adapte uniquement le clavier virtuel suggéré à l'utilisateur, mais n'empêche pas techniquement la saisie d'autres caractères par des moyens détournés (clavier externe, collage de texte, certains claviers tiers). Ce n'est pas un mécanisme de validation stricte : il faudrait ajouter une vérification explicite des caractères saisis (par exemple via une expression régulière) avant de considérer la valeur comme un nombre valide.",
+      "wrong_answer_explanations": {
+        "b": "useState('') est parfaitement valide comme valeur initiale, y compris pour un champ destiné à recevoir ensuite une valeur numérique saisie sous forme de texte.",
+        "c": "onChangeText peut recevoir directement setAge indépendamment de la valeur de keyboardType ; ces deux props sont totalement indépendantes l'une de l'autre.",
+        "d": "La comparaison 'age > 0' ne provoque aucune erreur bloquante lorsque age est une chaîne comme 'abc' ; JavaScript effectue une conversion qui rend simplement cette comparaison fausse, sans interrompre l'exécution du programme."
+      },
+      "memory_tip": "keyboardType='numeric' est un simple confort de clavier, jamais une garantie que seuls des chiffres ont été saisis.",
+      "concept_tested": "erreur_confusion_keyboardtype_validation"
+    },
+    {
+      "id_temp": "form-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept de formulaire à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Composant contrôlé", "right": "Composant dont la valeur affichée provient d'un état, mis à jour explicitement à chaque saisie via une fonction comme onChangeText" },
+        { "left": "placeholder", "right": "Texte indicatif affiché uniquement lorsque le champ est vide, disparaissant dès la première saisie" },
+        { "left": "multiline", "right": "Prop booléenne permettant à un TextInput d'accepter une saisie sur plusieurs lignes" },
+        { "left": "Validation basique (ex: champ vide)", "right": "Vérification simple effectuée sur la valeur saisie avant de considérer un formulaire comme valide, par exemple avant sa soumission" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les bases d'un formulaire React Native fiable : le fonctionnement contrôlé garantit la synchronisation avec l'état, placeholder guide l'utilisateur, multiline permet une saisie longue, et la validation basique vérifie les données avant soumission.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Composant contrôlé synchronise l'état, placeholder guide, multiline permet plusieurs lignes, la validation basique vérifie avant soumission.",
+      "concept_tested": "concepts_formulaires_synthese"
+    },
+    {
+      "id_temp": "form-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il essentiel de maîtriser le fonctionnement d'un TextInput contrôlé (value + onChangeText) et une validation basique avant d'aborder des formulaires plus complexes ou des flux d'authentification dans les modules suivants ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible d'utiliser plus d'un seul TextInput au sein d'un même écran, quel que soit le nombre de champs nécessaires.", "is_correct": false },
+        { "id": "b", "text": "Parce que la quasi-totalité des interactions utilisateur nécessitant une saisie (connexion, recherche, formulaire de profil...) reposent sur ce même schéma de base ; une mauvaise compréhension du fonctionnement contrôlé d'un TextInput ou de la validation basique des données saisies peut conduire à des champs qui semblent bloqués, ou à des formulaires acceptant des données invalides, comme démontré dans ce module.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois ce schéma de base maîtrisé, il devient inutile d'apprendre par la suite à gérer l'authentification ou le stockage sécurisé des données saisies.", "is_correct": false },
+        { "id": "d", "text": "Parce que keyboardType, à lui seul, garantit une validation complète et fiable de toute donnée saisie, rendant superflue toute vérification supplémentaire du côté du code.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La quasi-totalité des interactions utilisateur nécessitant une saisie reposent sur ce même schéma de base. Une mauvaise compréhension du fonctionnement contrôlé d'un TextInput ou de la validation basique des données saisies peut conduire à des champs qui semblent bloqués, ou à des formulaires acceptant des données invalides, comme démontré dans les exemples de ce module.",
+      "wrong_answer_explanations": {
+        "a": "Un écran peut parfaitement contenir plusieurs TextInput simultanément, chacun géré par son propre état ; ce n'est absolument pas limité à un seul champ par écran.",
+        "c": "Cette maîtrise de base est au contraire un prérequis essentiel pour aborder correctement l'authentification ou le stockage sécurisé, qui reposent largement sur des formulaires de saisie contrôlés.",
+        "d": "keyboardType n'est qu'un confort d'interface pour le clavier affiché, comme démontré dans ce module ; il ne garantit jamais, à lui seul, la validité des données réellement saisies."
+      },
+      "memory_tip": "Le schéma de base (TextInput contrôlé + validation) est le socle de la quasi-totalité des formulaires mobiles, y compris l'authentification.",
+      "concept_tested": "importance_maitrise_formulaires_base"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "TextInput",
+      "short_definition": "Composant affichant un champ de saisie de texte, contrôlable via les props value et onChangeText.",
+      "concrete_example": "<TextInput value={nom} onChangeText={setNom} placeholder=\"Votre nom\" />"
+    },
+    {
+      "term": "Composant contrôlé",
+      "short_definition": "Composant dont la valeur affichée provient d'un état, mis à jour explicitement à chaque saisie, l'état étant la source unique de vérité.",
+      "concrete_example": "Un TextInput avec value={email} et onChangeText={setEmail} est un champ contrôlé."
+    },
+    {
+      "term": "secureTextEntry",
+      "short_definition": "Prop booléenne de TextInput masquant visuellement le texte saisi, typiquement pour un champ de mot de passe.",
+      "concrete_example": "<TextInput value={motDePasse} onChangeText={setMotDePasse} secureTextEntry />"
+    },
+    {
+      "term": "keyboardType",
+      "short_definition": "Prop de TextInput adaptant le type de clavier virtuel affiché selon la nature attendue de la saisie, sans valider les caractères saisis.",
+      "concrete_example": "<TextInput keyboardType=\"numeric\" /> affiche de préférence un clavier numérique."
+    }
+  ]
+}

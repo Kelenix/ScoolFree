@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "avance",
+  "module": "Sécurité avancée — CORS, CSRF, rate limiting",
+  "lesson": {
+    "title": "Protéger une API contre des abus plus subtils",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "CORS (Cross-Origin Resource Sharing) est un mécanisme de sécurité du navigateur limitant par défaut les requêtes qu'une page web peut envoyer vers un domaine différent du sien, sauf si ce domaine l'autorise explicitement via des en-têtes précis."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "CSRF (Cross-Site Request Forgery) est une attaque où un site malveillant tente de faire exécuter, à l'insu de l'utilisateur, une action sur un autre site où il est déjà authentifié, en exploitant le fait que son navigateur enverrait automatiquement ses cookies de session."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Le rate limiting (limitation de débit) restreint le nombre de requêtes qu'un client peut envoyer à une API sur une période donnée, protégeant contre les abus (comme des tentatives de connexion répétées) et les surcharges accidentelles ou malveillantes."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Le rate limiting fonctionne comme un tourniquet limitant le nombre de personnes pouvant entrer par minute dans un lieu : au-delà d'un certain rythme, l'accès est temporairement refusé, protégeant l'ensemble du système contre un afflux excessif, qu'il soit accidentel ou intentionnel."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "securite-avancee-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Qu'est-ce que CORS (Cross-Origin Resource Sharing) ?",
+      "code_snippet": "res.setHeader(\"Access-Control-Allow-Origin\", \"https://monsite.com\");",
+      "choices": [
+        { "id": "a", "text": "Un mécanisme de sécurité du navigateur limitant par défaut les requêtes qu'une page peut envoyer vers un domaine différent du sien, sauf autorisation explicite via des en-têtes précis.", "is_correct": true },
+        { "id": "b", "text": "Un protocole de chiffrement remplaçant complètement le besoin d'utiliser HTTPS.", "is_correct": false },
+        { "id": "c", "text": "Une base de données spécialisée dans le stockage des origines autorisées d'une application.", "is_correct": false },
+        { "id": "d", "text": "Un langage de programmation utilisé exclusivement pour la sécurité back-end.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "CORS est un mécanisme implémenté par les navigateurs (pas par le serveur lui-même) qui restreint par défaut les requêtes JavaScript effectuées depuis une page web vers un domaine différent de celui qui l'a servie (une requête 'cross-origin'). Le serveur cible doit explicitement autoriser cette origine via des en-têtes comme Access-Control-Allow-Origin, sinon le navigateur bloque la réponse avant qu'elle ne soit accessible au script ayant initié la requête, une protection contre certaines utilisations abusives d'une API par des sites non autorisés.",
+      "wrong_answer_explanations": {
+        "b": "CORS et HTTPS sont deux mécanismes de sécurité totalement distincts : HTTPS chiffre la communication en transit, alors que CORS contrôle quelles origines sont autorisées à effectuer des requêtes cross-origin ; l'un ne remplace jamais l'autre.",
+        "c": "CORS n'est pas une base de données ; c'est un ensemble de règles et d'en-têtes HTTP appliqués et vérifiés par le navigateur, sans nécessiter de stockage dédié particulier.",
+        "d": "CORS n'est pas un langage de programmation ; c'est un mécanisme de sécurité basé sur des en-têtes HTTP, interprété par le navigateur du client."
+      },
+      "memory_tip": "CORS est appliqué par le navigateur, restreignant les requêtes cross-origin sauf autorisation explicite du serveur cible.",
+      "concept_tested": "definition_cors"
+    },
+    {
+      "id_temp": "securite-avancee-002",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : une attaque CSRF exploite le fait que le navigateur d'une victime déjà authentifiée sur un site enverrait automatiquement ses cookies de session, même pour une requête déclenchée depuis un site malveillant différent.",
+      "code_snippet": "<img src=\"https://banque.exemple.com/transfert?montant=1000&destinataire=attaquant\" />",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Si une victime est déjà connectée à banque.exemple.com (avec un cookie de session valide stocké dans son navigateur), et visite ensuite un site malveillant contenant une requête cachée vers banque.exemple.com (comme cette balise img déguisée), le navigateur inclut automatiquement le cookie de session existant dans cette requête, potentiellement déclenchant une action (comme un virement) sans que la victime n'en ait explicitement conscience ni n'ait donné son consentement pour cette action précise sur ce site tiers.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le principe même de l'attaque CSRF, précisément basée sur l'envoi automatique des cookies de session par le navigateur, même pour une requête initiée depuis un site tiers malveillant."
+      },
+      "memory_tip": "Une attaque CSRF exploite l'envoi automatique des cookies de session par le navigateur, même pour une requête initiée par un site malveillant tiers.",
+      "concept_tested": "principe_attaque_csrf"
+    },
+    {
+      "id_temp": "securite-avancee-003",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le nom de l'en-tête HTTP que le serveur doit renvoyer pour autoriser explicitement une origine précise à effectuer des requêtes cross-origin.",
+      "code_snippet": "res.setHeader(\"Access-Control-___-Origin\", \"https://monsite.com\");",
+      "choices": [
+        { "id": "a", "text": "Deny", "is_correct": false },
+        { "id": "b", "text": "Allow", "is_correct": true },
+        { "id": "c", "text": "Block", "is_correct": false },
+        { "id": "d", "text": "Reject", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'en-tête Access-Control-Allow-Origin, avec la valeur d'une origine précise (ou * pour autoriser toutes les origines, une pratique à utiliser avec prudence), indique au navigateur que cette origine est explicitement autorisée à recevoir la réponse d'une requête cross-origin vers ce serveur. Sans cet en-tête (ou avec une valeur ne correspondant pas à l'origine réelle de la requête), le navigateur bloque l'accès à la réponse depuis le script ayant initié la requête.",
+      "wrong_answer_explanations": {
+        "a": "'Deny' n'est pas le terme utilisé dans le nom standard de cet en-tête CORS ; le terme conventionnel est Allow.",
+        "c": "'Block' n'est pas le terme utilisé dans le nom standard de cet en-tête CORS.",
+        "d": "'Reject' n'est pas le terme utilisé dans le nom standard de cet en-tête CORS."
+      },
+      "memory_tip": "Access-Control-Allow-Origin autorise explicitement une origine précise à recevoir la réponse d'une requête cross-origin.",
+      "concept_tested": "syntaxe_entete_access_control_allow_origin"
+    },
+    {
+      "id_temp": "securite-avancee-004",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Un serveur ne définit aucun en-tête CORS. Que se passe-t-il lorsqu'une page web servie depuis https://autresite.com tente d'appeler cette API via fetch() depuis du JavaScript ?",
+      "code_snippet": "fetch(\"https://api.exemple.com/donnees\")\n  .then(res => res.json())\n  .then(donnees => console.log(donnees));\n// Exécuté depuis une page servie par https://autresite.com",
+      "choices": [
+        { "id": "a", "text": "La requête réussit normalement, car CORS ne s'applique que si l'API le demande explicitement via un paramètre de requête.", "is_correct": false },
+        { "id": "b", "text": "Le serveur refuse même de recevoir la requête, qui n'atteint jamais son infrastructure.", "is_correct": false },
+        { "id": "c", "text": "Le navigateur bloque l'accès à la réponse depuis ce script, car l'API n'a explicitement autorisé aucune origine cross-origin via un en-tête CORS approprié.", "is_correct": true },
+        { "id": "d", "text": "CORS ne concerne que les requêtes POST, jamais les requêtes GET comme celle-ci.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans en-tête Access-Control-Allow-Origin correspondant à l'origine réelle de la page appelante (ici https://autresite.com), le navigateur bloque l'accès à la réponse depuis le script JavaScript ayant initié la requête, même si le serveur a effectivement traité et répondu à cette requête en interne. C'est une protection appliquée côté navigateur, empêchant un site potentiellement malveillant d'exploiter silencieusement une API tierce sans autorisation explicite.",
+      "wrong_answer_explanations": {
+        "a": "CORS s'applique automatiquement par défaut pour toute requête cross-origin effectuée via JavaScript (comme fetch), sans qu'aucun paramètre de requête particulier ne soit nécessaire pour l'activer ; c'est un comportement par défaut du navigateur.",
+        "b": "La requête HTTP elle-même atteint généralement bien le serveur, qui peut la traiter normalement ; c'est l'accès à la réponse depuis le script du navigateur qui est bloqué, pas la réception de la requête par le serveur.",
+        "d": "CORS s'applique aux requêtes cross-origin quelle que soit leur méthode HTTP (GET, POST, ou autre) ; ce n'est pas une restriction limitée à une seule méthode."
+      },
+      "memory_tip": "Sans en-tête CORS approprié, le navigateur bloque l'accès à la réponse d'une requête cross-origin, même si le serveur l'a traitée normalement en interne.",
+      "concept_tested": "comportement_absence_entete_cors"
+    },
+    {
+      "id_temp": "securite-avancee-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque mécanisme de sécurité back-end à sa protection principale.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "CORS", "right": "Contrôle quelles origines peuvent effectuer des requêtes cross-origin autorisées" },
+        { "left": "Token CSRF", "right": "Vérifie qu'une requête sensible provient bien du site légitime, pas d'un site tiers" },
+        { "left": "Rate limiting", "right": "Restreint le nombre de requêtes qu'un client peut envoyer sur une période donnée" },
+        { "left": "SameSite (cookie)", "right": "Limite l'envoi automatique d'un cookie lors de requêtes provenant d'un autre site" }
+      ],
+      "correct_answer_explanation": "Ces quatre mécanismes protègent contre des menaces distinctes mais complémentaires. CORS contrôle les origines autorisées à interagir avec une API. Un token CSRF garantit qu'une requête sensible provient bien d'une page légitime du site, pas d'une tentative de falsification externe. Le rate limiting protège contre les abus de volume de requêtes. Et l'attribut SameSite d'un cookie limite son envoi automatique dans des contextes cross-site, réduisant la surface d'attaque CSRF elle-même.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "CORS contrôle les origines, un token CSRF vérifie la légitimité d'une requête sensible, le rate limiting restreint le volume, SameSite limite l'envoi cross-site d'un cookie.",
+      "concept_tested": "vocabulaire_mecanismes_securite_avancee"
+    },
+    {
+      "id_temp": "securite-avancee-006",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi un token CSRF, unique et imprévisible, inclus dans un formulaire légitime, protège-t-il contre une attaque CSRF classique ?",
+      "code_snippet": "<form action=\"/transfert\" method=\"POST\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"a1b2c3d4...\" />\n  <!-- autres champs du formulaire -->\n</form>",
+      "choices": [
+        { "id": "a", "text": "Un token CSRF chiffre automatiquement l'intégralité des données du formulaire avant leur envoi.", "is_correct": false },
+        { "id": "b", "text": "Un token CSRF empêche techniquement tout accès au site depuis un navigateur autre que celui ayant initialement chargé le formulaire.", "is_correct": false },
+        { "id": "c", "text": "Un token CSRF remplace complètement le besoin d'authentifier l'utilisateur avant d'accepter une action sensible.", "is_correct": false },
+        { "id": "d", "text": "Un site malveillant tiers, ne connaissant pas ce token unique et imprévisible généré par le serveur légitime pour cette session précise, ne peut pas l'inclure dans sa requête falsifiée, permettant au serveur de rejeter les requêtes sensibles dépourvues d'un token valide et correspondant.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le serveur génère un token unique et imprévisible, associé à la session de l'utilisateur, et l'inclut dans les formulaires légitimes qu'il sert. Lorsqu'une requête sensible (comme un transfert) est reçue, le serveur vérifie que le token CSRF fourni correspond bien à celui attendu pour cette session. Un site malveillant tentant une attaque CSRF ne peut pas connaître ce token (il n'a jamais eu accès au formulaire légitime chargé depuis le vrai site), et ne peut donc pas l'inclure dans sa requête falsifiée, ce qui permet au serveur de détecter et rejeter cette tentative.",
+      "wrong_answer_explanations": {
+        "a": "Un token CSRF n'a aucun rôle de chiffrement ; c'est une valeur de vérification permettant de confirmer l'origine légitime d'une requête, pas un mécanisme de protection de la confidentialité des données transmises.",
+        "b": "Un token CSRF ne restreint pas techniquement l'accès au site depuis un navigateur particulier ; il vérifie simplement qu'une requête sensible précise provient bien d'un contexte légitime ayant chargé le bon formulaire au préalable.",
+        "c": "Un token CSRF complète l'authentification, il ne la remplace jamais ; l'utilisateur doit toujours être authentifié séparément (par exemple via une session ou un JWT) pour que ses actions soient associées à son identité réelle."
+      },
+      "memory_tip": "Un token CSRF unique et imprévisible permet au serveur de vérifier qu'une requête sensible provient bien d'un formulaire légitimement chargé, pas d'un site tiers malveillant.",
+      "concept_tested": "raison_protection_token_csrf"
+    },
+    {
+      "id_temp": "securite-avancee-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette configuration CORS, censée être sécurisée, expose en réalité l'API à un risque important. Quelle ligne pose problème ?",
+      "code_snippet": "1: app.use((req, res, next) => {\n2:   res.setHeader(\"Access-Control-Allow-Origin\", \"*\");\n3:   res.setHeader(\"Access-Control-Allow-Credentials\", \"true\");\n4:   next();\n5: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 combinée à la ligne 3 : autoriser absolument toutes les origines (*) tout en acceptant les identifiants (cookies, en-têtes d'authentification) via Allow-Credentials crée une combinaison dangereuse, permettant potentiellement à n'importe quel site tiers d'effectuer des requêtes authentifiées vers cette API au nom de l'utilisateur.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 4", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Autoriser toutes les origines avec Access-Control-Allow-Origin: * est déjà risqué en soi, mais devient particulièrement dangereux lorsqu'il est combiné à Access-Control-Allow-Credentials: true, qui indique au navigateur d'inclure les cookies et informations d'authentification dans les requêtes cross-origin. Cette combinaison permettrait potentiellement à n'importe quel site web tiers d'effectuer des requêtes authentifiées vers cette API au nom de l'utilisateur, exactement le type de risque que CORS est censé limiter. La plupart des navigateurs et spécifications interdisent d'ailleurs cette combinaison spécifique (un caractère générique avec les credentials autorisés), exigeant de préciser une origine exacte plutôt qu'un caractère générique dans ce cas.",
+      "wrong_answer_explanations": {
+        "b": "La déclaration du middleware elle-même est syntaxiquement correcte ; le problème se situe dans la combinaison des valeurs définies à l'intérieur.",
+        "c": "L'appel à next() est syntaxiquement correct et nécessaire pour poursuivre le traitement de la requête.",
+        "d": "La fermeture du middleware est syntaxiquement correcte et sans rapport avec le problème de configuration CORS."
+      },
+      "memory_tip": "Combiner Access-Control-Allow-Origin: * avec Access-Control-Allow-Credentials: true crée une faille de sécurité dangereuse.",
+      "concept_tested": "erreur_combinaison_cors_wildcard_credentials"
+    },
+    {
+      "id_temp": "securite-avancee-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets dans l'ordre les étapes de mise en place d'un rate limiting basique sur une route sensible d'une API.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Choisir une fenêtre de temps et un nombre maximal de requêtes autorisées durant cette fenêtre." },
+        { "id": "b", "text": "Enregistrer, pour chaque client (souvent identifié par son adresse IP), le nombre de requêtes déjà effectuées dans la fenêtre en cours." },
+        { "id": "c", "text": "À chaque nouvelle requête, vérifier si ce client a déjà atteint la limite autorisée." },
+        { "id": "d", "text": "Si la limite est atteinte, renvoyer un code de statut 429 (Too Many Requests) plutôt que de traiter la requête normalement." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Mettre en place un rate limiting basique suit cette progression logique : on définit d'abord les paramètres de la limite (fenêtre de temps, nombre maximal de requêtes), on enregistre ensuite le nombre de requêtes effectuées par chaque client durant cette fenêtre, on vérifie cette limite à chaque nouvelle requête reçue, et si elle est dépassée, on renvoie un code 429 signalant explicitement ce refus temporaire, plutôt que de traiter la requête comme si de rien n'était.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Définir la limite, compter les requêtes par client, vérifier à chaque nouvelle requête, puis renvoyer 429 si la limite est dépassée.",
+      "concept_tested": "etapes_mise_en_place_rate_limiting"
+    },
+    {
+      "id_temp": "securite-avancee-009",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : l'attribut SameSite d'un cookie, réglé sur 'Strict', empêche ce cookie d'être envoyé lors d'une requête provenant d'un site différent, réduisant significativement la surface d'attaque CSRF.",
+      "code_snippet": "res.cookie(\"session_id\", idSession, { sameSite: \"strict\" });",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Avec sameSite: 'strict', le navigateur n'envoie ce cookie que pour des requêtes provenant du même site que celui qui l'a défini, jamais pour une requête initiée depuis un site tiers (comme dans un scénario d'attaque CSRF classique). Cela réduit considérablement le risque, puisque même si un site malveillant tente une requête vers le site légitime, le cookie de session ne serait pas automatiquement inclus, empêchant l'action sensible de s'exécuter avec les identifiants de la victime.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le comportement précis de l'attribut SameSite réglé sur 'strict', justement conçu pour empêcher l'envoi automatique d'un cookie lors de requêtes provenant d'un site différent, une protection efficace contre certains scénarios CSRF."
+      },
+      "memory_tip": "SameSite: 'strict' empêche l'envoi automatique d'un cookie lors de requêtes provenant d'un site différent, réduisant la surface d'attaque CSRF.",
+      "concept_tested": "protection_samesite_strict_csrf"
+    },
+    {
+      "id_temp": "securite-avancee-010",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le code de statut HTTP conventionnellement renvoyé lorsqu'un client dépasse la limite de requêtes autorisées par le rate limiting.",
+      "code_snippet": "if (nombreRequetes > limite) {\n  return res.status(___).send(\"Trop de requêtes, veuillez réessayer plus tard.\");\n}",
+      "choices": [
+        { "id": "a", "text": "403", "is_correct": false },
+        { "id": "b", "text": "429", "is_correct": true },
+        { "id": "c", "text": "404", "is_correct": false },
+        { "id": "d", "text": "500", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le code 429 (Too Many Requests) est le code de statut HTTP standard conventionnellement utilisé pour signaler qu'un client a dépassé la limite de requêtes autorisées sur une période donnée, l'invitant explicitement à réessayer plus tard, souvent accompagné d'un en-tête Retry-After précisant après combien de temps une nouvelle tentative serait acceptée.",
+      "wrong_answer_explanations": {
+        "a": "403 (Forbidden) signale un accès interdit indépendamment du volume de requêtes, une situation différente du dépassement d'une limite de débit.",
+        "c": "404 (Not Found) signale qu'une ressource est introuvable, sans rapport avec un dépassement de limite de requêtes.",
+        "d": "500 (Internal Server Error) signale une erreur interne du serveur, pas un refus délibéré lié à un dépassement de limite de requêtes du client."
+      },
+      "memory_tip": "429 (Too Many Requests) est le code de statut standard signalant un dépassement de la limite de requêtes autorisées.",
+      "concept_tested": "code_statut_429_rate_limiting"
+    },
+    {
+      "id_temp": "securite-avancee-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi le rate limiting est-il particulièrement important sur une route de connexion (login), au-delà de sa protection générale contre les abus de volume ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Il empêche définitivement tout utilisateur légitime de se connecter plus d'une fois par jour.", "is_correct": false },
+        { "id": "b", "text": "Il chiffre automatiquement le mot de passe soumis lors de chaque tentative de connexion.", "is_correct": false },
+        { "id": "c", "text": "Sans limite, un attaquant pourrait tenter un très grand nombre de combinaisons de mots de passe en peu de temps (une attaque par force brute), le rate limiting ralentissant considérablement ce type de tentative en restreignant le nombre d'essais possibles sur une période donnée.", "is_correct": true },
+        { "id": "d", "text": "Il remplace complètement le besoin de hacher les mots de passe stockés en base de données.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une route de connexion est une cible privilégiée pour une attaque par force brute, où un attaquant teste automatiquement un très grand nombre de combinaisons de mots de passe possibles en peu de temps. En limitant le nombre de tentatives de connexion autorisées sur une période donnée (par exemple, 5 tentatives par 15 minutes pour une même adresse IP ou un même compte), le rate limiting ralentit considérablement ce type d'attaque, la rendant beaucoup moins praticable dans un délai raisonnable, sans nécessairement bloquer un utilisateur légitime ayant simplement fait quelques erreurs de frappe.",
+      "wrong_answer_explanations": {
+        "a": "Un rate limiting bien calibré autorise un nombre raisonnable de tentatives sur une période donnée (comme plusieurs essais par 15 minutes), sans empêcher un utilisateur légitime de se connecter normalement plusieurs fois par jour.",
+        "b": "Le rate limiting ne chiffre ni ne transforme jamais le contenu des données soumises ; il se contente de compter et limiter le nombre de requêtes, une préoccupation distincte du chiffrement.",
+        "d": "Le rate limiting et le hachage des mots de passe sont deux protections complémentaires mais distinctes ; l'un ne remplace jamais l'autre, chacun protégeant contre un risque différent."
+      },
+      "memory_tip": "Le rate limiting sur une route de connexion ralentit considérablement les attaques par force brute, en limitant le nombre de tentatives possibles.",
+      "concept_tested": "importance_rate_limiting_route_connexion"
+    },
+    {
+      "id_temp": "securite-avancee-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec ce middleware de rate limiting configuré pour 5 requêtes par minute, que se passe-t-il si un même client envoie une sixième requête dans la même minute ?",
+      "code_snippet": "const limiteur = rateLimit({ windowMs: 60000, max: 5 });\napp.use(\"/api/connexion\", limiteur);",
+      "choices": [
+        { "id": "a", "text": "La sixième requête est traitée normalement, car la limite ne s'applique qu'à partir de la dixième requête par défaut.", "is_correct": false },
+        { "id": "b", "text": "Toutes les requêtes précédentes de ce client sont automatiquement annulées, y compris celles déjà traitées avec succès.", "is_correct": false },
+        { "id": "c", "text": "Le serveur redémarre automatiquement pour réinitialiser le compteur de requêtes.", "is_correct": false },
+        { "id": "d", "text": "La sixième requête est rejetée par le middleware, généralement avec un code de statut 429, car elle dépasse la limite de 5 requêtes autorisées durant cette fenêtre d'une minute.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Avec windowMs: 60000 (une fenêtre de 60 000 millisecondes, soit une minute) et max: 5 (5 requêtes maximum autorisées durant cette fenêtre), toute requête dépassant ce nombre durant la même fenêtre de temps est rejetée par le middleware de rate limiting, généralement avec un code de statut 429, avant même d'atteindre la logique de traitement normale de la route concernée.",
+      "wrong_answer_explanations": {
+        "a": "La configuration précise explicitement max: 5, la limite s'applique donc dès la sixième requête, pas seulement à partir d'une dixième requête hypothétique et non configurée ici.",
+        "b": "Le rate limiting ne revient jamais sur les requêtes précédentes déjà traitées avec succès ; il ne fait que rejeter les nouvelles requêtes dépassant la limite durant la fenêtre en cours.",
+        "c": "Un dépassement de rate limiting ne provoque jamais un redémarrage du serveur ; le compteur se réinitialise simplement après l'expiration de la fenêtre de temps configurée, sans nécessiter aucun redémarrage."
+      },
+      "memory_tip": "Un middleware de rate limiting rejette les requêtes dépassant la limite configurée pour la fenêtre de temps en cours, généralement avec un code 429.",
+      "concept_tested": "comportement_depassement_limite_rate_limiting"
+    },
+    {
+      "id_temp": "securite-avancee-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce rate limiting, censé protéger une route de connexion sensible, reste inefficace contre un attaquant déterminé. Quelle ligne illustre le plus directement cette faiblesse ?",
+      "code_snippet": "1: const limiteur = rateLimit({\n2:   windowMs: 60000,\n3:   max: 1000\n4: });\n5: app.use(\"/api/connexion\", limiteur);",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : autoriser jusqu'à 1000 requêtes par minute sur une route de connexion est bien trop permissif pour freiner efficacement une attaque par force brute, qui pourrait ainsi tester un très grand nombre de mots de passe en très peu de temps malgré cette limite théorique.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 1", "is_correct": false },
+        { "id": "d", "text": "Ligne 5", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Bien qu'un rate limiting soit techniquement en place, une limite de 1000 requêtes par minute reste bien trop élevée pour freiner efficacement une attaque par force brute ciblant une route de connexion sensible : un attaquant pourrait encore tester un très grand nombre de combinaisons de mots de passe en un temps raisonnable, rendant cette protection largement inefficace en pratique. Une limite bien plus stricte (comme 5 à 10 tentatives par 15 minutes) serait beaucoup plus appropriée pour ce type de route particulièrement sensible.",
+      "wrong_answer_explanations": {
+        "b": "La définition de la fenêtre de temps (une minute) est syntaxiquement correcte ; le problème est la valeur choisie pour le nombre maximal de requêtes autorisées durant cette fenêtre.",
+        "c": "L'appel à rateLimit() est syntaxiquement correct pour créer un middleware de limitation ; le problème concerne les valeurs de configuration choisies, pas la syntaxe de création elle-même.",
+        "d": "L'application du middleware à la route /api/connexion est syntaxiquement correcte ; le problème est la permissivité excessive de la configuration du middleware lui-même."
+      },
+      "memory_tip": "Une limite de rate limiting trop permissive, même techniquement en place, reste inefficace pour freiner une attaque déterminée sur une route sensible.",
+      "concept_tested": "erreur_limite_rate_limiting_trop_permissive"
+    },
+    {
+      "id_temp": "securite-avancee-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque erreur de configuration de sécurité à sa conséquence potentielle.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "CORS avec origine * combinée à Allow-Credentials", "right": "Permet potentiellement à n'importe quel site tiers d'effectuer des requêtes authentifiées" },
+        { "left": "Absence de token CSRF sur une action sensible", "right": "Un site malveillant peut potentiellement déclencher cette action à l'insu de l'utilisateur" },
+        { "left": "Rate limiting avec une limite bien trop permissive", "right": "Reste inefficace pour freiner une attaque par force brute déterminée" },
+        { "left": "Cookie de session sans attribut SameSite adapté", "right": "Envoyé automatiquement même pour des requêtes provenant d'un site tiers" }
+      ],
+      "correct_answer_explanation": "Ces quatre erreurs de configuration illustrent des failles de sécurité back-end fréquentes, chacune ouvrant une porte différente à un type d'abus précis. Elles partagent toutes le même enseignement : une protection de sécurité, même techniquement présente, doit être correctement calibrée et combinée aux autres pour être réellement efficace, une configuration trop permissive ou incomplète pouvant largement en annuler le bénéfice recherché.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Une protection de sécurité mal calibrée ou incomplète peut largement annuler le bénéfice recherché, malgré sa présence technique.",
+      "concept_tested": "synthese_erreurs_configuration_securite"
+    },
+    {
+      "id_temp": "securite-avancee-015",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi CORS, CSRF et le rate limiting sont-ils considérés comme des protections complémentaires plutôt que substituables les unes aux autres ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un seul de ces trois mécanismes suffit toujours largement, les deux autres étant redondants et inutiles dans la pratique.", "is_correct": false },
+        { "id": "b", "text": "Chacun de ces mécanismes protège contre un vecteur d'attaque distinct (origines non autorisées, falsification de requêtes sensibles, abus de volume de requêtes) ; combiner ces protections offre une défense plus complète qu'aucune d'entre elles ne pourrait apporter seule.", "is_correct": true },
+        { "id": "c", "text": "Ces trois mécanismes sont techniquement incompatibles entre eux et ne peuvent jamais être mis en place simultanément sur une même API.", "is_correct": false },
+        { "id": "d", "text": "CORS, CSRF et le rate limiting protègent tous exactement contre le même type d'attaque, rendant leur combinaison purement redondante.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "CORS contrôle quelles origines peuvent interagir avec une API depuis un navigateur. La protection contre CSRF vérifie la légitimité d'une requête sensible provenant potentiellement d'un site tiers exploitant des cookies existants. Et le rate limiting protège contre des abus de volume, qu'ils proviennent d'une origine autorisée ou non. Ces trois préoccupations sont distinctes : une API pourrait par exemple avoir une configuration CORS parfaite tout en restant vulnérable à une attaque CSRF si aucun token n'est vérifié, ou vulnérable à une attaque par force brute sans rate limiting adapté. Combiner ces protections offre une défense en profondeur plus robuste que ne le ferait chacune isolément.",
+      "wrong_answer_explanations": {
+        "b": "Chaque mécanisme protège contre un risque spécifique que les autres ne couvrent pas ; se reposer sur un seul d'entre eux laisserait des vecteurs d'attaque entiers non couverts.",
+        "c": "Ces trois mécanismes sont fréquemment mis en place simultanément dans une même application, sans aucune incompatibilité technique entre eux ; ils sont même complémentaires par conception.",
+        "d": "Ces trois mécanismes protègent contre des types d'attaques bien distincts (origines non autorisées, falsification de requêtes, abus de volume), pas contre exactement la même menace ; leur combinaison n'est donc pas redondante."
+      },
+      "memory_tip": "CORS, CSRF et rate limiting protègent contre des vecteurs d'attaque distincts, leur combinaison offrant une défense plus complète que chacun isolément.",
+      "concept_tested": "complementarite_mecanismes_securite_avancee"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "CORS",
+      "short_definition": "Mécanisme du navigateur restreignant les requêtes cross-origin, sauf autorisation explicite du serveur.",
+      "concrete_example": "Access-Control-Allow-Origin: https://monsite.com autorise cette origine précise."
+    },
+    {
+      "term": "CSRF",
+      "short_definition": "Attaque exploitant l'envoi automatique des cookies de session pour falsifier une requête sensible.",
+      "concrete_example": "Un site malveillant tente de déclencher un virement bancaire à l'insu de l'utilisateur connecté."
+    },
+    {
+      "term": "Token CSRF",
+      "short_definition": "Valeur unique et imprévisible vérifiant qu'une requête sensible provient bien du site légitime.",
+      "concrete_example": "Un champ caché du formulaire contenant un token vérifié par le serveur à la soumission."
+    },
+    {
+      "term": "Rate limiting",
+      "short_definition": "Restriction du nombre de requêtes qu'un client peut envoyer sur une période donnée.",
+      "concrete_example": "Maximum 5 tentatives de connexion autorisées par 15 minutes pour une même adresse IP."
+    },
+    {
+      "term": "SameSite (cookie)",
+      "short_definition": "Attribut de cookie limitant son envoi automatique lors de requêtes provenant d'un autre site.",
+      "concrete_example": "{ sameSite: \"strict\" } empêche l'envoi du cookie pour une requête cross-site."
+    }
+  ]
+}

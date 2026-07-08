@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "avance",
+  "module": "Monitoring et crash reporting",
+  "lesson": {
+    "title": "Détecter les problèmes de production avant qu'un utilisateur ne les signale",
+    "duration_estimate_minutes": 10,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "La grande majorité des utilisateurs rencontrant un plantage ne le signalent jamais manuellement. Sans une capture automatique via un outil comme Sentry ou Crashlytics, l'équipe pourrait rester dans l'ignorance de problèmes affectant réellement de nombreux utilisateurs."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un rapport de plantage inclut une trace d'erreur (nécessitant des source maps pour être lisible), des informations sur l'appareil, et des breadcrumbs : une séquence d'événements ayant précédé le plantage."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un outil de rapport de plantage regroupe les nombreuses occurrences d'un même problème sous-jacent en un seul rapport, permettant de prioriser selon l'impact réel (nombre d'utilisateurs distincts affectés) plutôt que selon le nombre brut d'occurrences."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Suivre aussi les erreurs non fatales (une exception interceptée sans plantage complet) évite qu'un problème dégradant silencieusement l'expérience reste invisible. Un outil de monitoring ne doit jamais capturer de données sensibles dans ses breadcrumbs."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un monitoring de plantages ressemble à des détecteurs de fumée répartis dans tout un bâtiment : sans eux, un incendie discret dans une pièce isolée pourrait passer totalement inaperçu jusqu'à devenir bien plus grave."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "monitoring-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi un outil de rapport de plantage automatique (comme Sentry ou Crashlytics) est-il important pour une application mobile en production ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que la grande majorité des utilisateurs rencontrant un plantage ne le signalent jamais manuellement à l'équipe de développement ; sans une capture automatique de ces plantages, l'équipe pourrait rester dans l'ignorance de problèmes significatifs affectant réellement de nombreux utilisateurs en conditions réelles.", "is_correct": true },
+        { "id": "b", "text": "Parce qu'un tel outil corrige automatiquement, sans aucune intervention de l'équipe de développement, tout plantage qu'il détecte au sein de l'application.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un tel outil est exigé par Apple et par Google comme condition obligatoire à la publication de toute application sur leurs stores respectifs.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un tel outil empêche techniquement tout nouveau plantage de se produire, une fois correctement installé et configuré au sein de l'application.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La grande majorité des utilisateurs rencontrant un plantage ne le signalent jamais manuellement. Sans une capture automatique, l'équipe pourrait rester dans l'ignorance de problèmes significatifs affectant réellement de nombreux utilisateurs.",
+      "wrong_answer_explanations": {
+        "b": "Un outil de rapport de plantage détecte et rapporte les problèmes, mais ne corrige jamais lui-même le code source ; cette responsabilité reste toujours celle de l'équipe de développement.",
+        "c": "Aucun store officiel n'exige l'intégration d'un outil de rapport de plantage comme condition obligatoire de publication ; c'est une bonne pratique recommandée, pas une obligation.",
+        "d": "Un outil de rapport de plantage ne prévient absolument aucun plantage ; il se contente de détecter et de rapporter ceux qui se produisent réellement."
+      },
+      "memory_tip": "La plupart des utilisateurs ne signalent jamais un plantage manuellement ; un outil de rapport automatique comble ce manque de visibilité.",
+      "concept_tested": "raison_importance_rapport_plantage"
+    },
+    {
+      "id_temp": "monitoring-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un rapport de plantage inclut généralement une trace d'erreur (stack trace), des informations sur l'appareil et le système d'exploitation concernés, ainsi qu'une séquence d'événements ayant précédé le plantage (souvent appelés 'breadcrumbs') ; cette trace d'erreur nécessite généralement des source maps pour être réellement lisible et exploitable, comme évoqué dans un module précédent sur le débogage.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un rapport de plantage inclut une trace d'erreur, des informations sur l'appareil, et des breadcrumbs, cette trace nécessitant des source maps pour être réellement exploitable.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : ces éléments constituent la base de ce qu'un rapport de plantage fournit généralement à une équipe de développement."
+      },
+      "memory_tip": "Un rapport de plantage inclut trace d'erreur, infos appareil, et breadcrumbs ; la trace nécessite des source maps pour être lisible.",
+      "concept_tested": "contenu_rapport_plantage"
+    },
+    {
+      "id_temp": "monitoring-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le terme désignant la séquence d'événements précédant un plantage.",
+      "code_snippet": "Les ___ (breadcrumbs) enregistrent une séquence d'événements survenus juste avant un plantage (comme une navigation entre écrans ou un appel réseau), aidant à reconstituer le contexte exact ayant mené à ce problème.",
+      "choices": [
+        { "id": "a", "text": "journaux Metro", "is_correct": false },
+        { "id": "b", "text": "miettes de pain", "is_correct": true },
+        { "id": "c", "text": "source maps", "is_correct": false },
+        { "id": "d", "text": "captures d'écran", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les 'miettes de pain' (breadcrumbs) enregistrent une séquence d'événements survenus juste avant un plantage, aidant à reconstituer le contexte exact ayant mené à ce problème.",
+      "wrong_answer_explanations": {
+        "a": "Les journaux Metro concernent le bundler JavaScript pendant le développement, sans rapport avec la reconstitution du contexte d'un plantage en production.",
+        "c": "Les source maps traduisent une trace d'erreur minifiée en code source lisible, un rôle différent de celui des breadcrumbs, qui retracent une séquence d'événements.",
+        "d": "Une capture d'écran n'est pas le terme désignant une séquence d'événements précédant un plantage ; ce terme est 'breadcrumbs' (miettes de pain)."
+      },
+      "memory_tip": "Les breadcrumbs (miettes de pain) retracent la séquence d'événements ayant précédé un plantage.",
+      "concept_tested": "definition_breadcrumbs"
+    },
+    {
+      "id_temp": "monitoring-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que signifie concrètement ce regroupement en '1 problème' plutôt que l'affichage de 512 entrées séparées et indépendantes ?",
+      "code_snippet": "// Un même bug provoque un plantage identique chez de nombreux utilisateurs différents.\n// L'outil de rapport de plantage regroupe automatiquement ces occurrences.\n// Tableau de bord affiché : '1 problème détecté — 512 occurrences — 340 utilisateurs distincts affectés'",
+      "choices": [
+        { "id": "a", "text": "Que seuls les 340 premiers utilisateurs affectés ont été réellement pris en compte par l'outil, les 172 occurrences restantes étant ignorées ou supprimées automatiquement.", "is_correct": false },
+        { "id": "b", "text": "Que l'outil de rapport de plantage a corrigé lui-même ce problème après sa 512e occurrence, empêchant tout nouvel utilisateur supplémentaire d'être affecté à l'avenir.", "is_correct": false },
+        { "id": "c", "text": "Que l'outil a identifié que ces 512 occurrences correspondent en réalité à la même cause sous-jacente (probablement la même ligne de code ou le même type d'erreur), et les a donc regroupées en un seul problème identifiable, plutôt que de forcer l'équipe à examiner 512 rapports séparés ; cela permet notamment de prioriser ce problème selon son impact réel, ici 340 utilisateurs distincts affectés, plutôt que selon le seul nombre brut d'occurrences.", "is_correct": true },
+        { "id": "d", "text": "Que ce plantage est nécessairement moins grave qu'un plantage affiché comme plusieurs problèmes distincts, le regroupement réduisant automatiquement la gravité perçue par l'outil.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'outil a identifié que ces 512 occurrences correspondent à la même cause sous-jacente, et les a regroupées en un seul problème identifiable. Cela permet de prioriser ce problème selon son impact réel, ici 340 utilisateurs distincts affectés, plutôt que selon le seul nombre brut d'occurrences.",
+      "wrong_answer_explanations": {
+        "a": "Toutes les occurrences sont bien prises en compte par l'outil ; aucune n'est ignorée ou supprimée, elles sont simplement regroupées sous un même problème identifiable.",
+        "b": "Un outil de rapport de plantage ne corrige jamais lui-même un problème détecté ; cette correction reste toujours la responsabilité de l'équipe de développement.",
+        "d": "Le regroupement en un seul problème est une question de présentation et d'organisation des rapports, sans rapport avec une évaluation automatique de la gravité réelle du problème."
+      },
+      "memory_tip": "Le regroupement fusionne les occurrences d'un même bug sous-jacent, permettant de prioriser selon les utilisateurs réellement affectés.",
+      "concept_tested": "fonctionnement_regroupement_plantages"
+    },
+    {
+      "id_temp": "monitoring-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept de monitoring et de rapport de plantage à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Sentry / Crashlytics", "right": "Outils capturant automatiquement les plantages (et certaines erreurs gérées) d'une application en production" },
+        { "left": "Breadcrumbs (miettes de pain)", "right": "Séquence d'événements ayant précédé un plantage, aidant à reconstituer le contexte exact du problème" },
+        { "left": "Regroupement / déduplication", "right": "Fusion de nombreuses occurrences d'un même problème sous-jacent en un seul rapport identifiable" },
+        { "left": "Erreur non fatale (non-fatal)", "right": "Erreur interceptée (via try/catch par exemple) sans provoquer de plantage complet, mais pouvant néanmoins dégrader l'expérience utilisateur" }
+      ],
+      "correct_answer_explanation": "Ces éléments forment la base d'un monitoring efficace : les outils capturent, les breadcrumbs contextualisent, le regroupement organise, et le suivi des erreurs non fatales élargit la visibilité au-delà des seuls plantages complets.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Sentry/Crashlytics capturent, les breadcrumbs contextualisent, le regroupement organise, les erreurs non fatales élargissent la visibilité.",
+      "concept_tested": "elements_monitoring_plantages"
+    },
+    {
+      "id_temp": "monitoring-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il utile de suivre également les erreurs non fatales (comme une exception interceptée via try/catch) via un outil de rapport de plantage, plutôt que de se limiter uniquement aux plantages complets de l'application ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une erreur non fatale finit toujours, sans exception, par provoquer un plantage complet quelques instants plus tard, rendant ce suivi équivalent à celui des plantages.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un outil de rapport de plantage ne peut techniquement détecter que des erreurs non fatales, jamais de véritables plantages complets de l'application.", "is_correct": false },
+        { "id": "c", "text": "Parce que suivre les erreurs non fatales est une obligation légale dans la plupart des pays, contrairement au suivi des plantages complets, qui resterait facultatif.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une exception interceptée (par exemple lors d'un appel réseau ayant échoué) peut dégrader silencieusement l'expérience utilisateur (données manquantes, écran vide ou obsolète affiché) sans jamais provoquer de plantage visible ; sans un suivi explicite de ces erreurs non fatales, ce type de problème pourrait rester totalement invisible pour l'équipe de développement, alors qu'il affecte réellement l'expérience d'une partie des utilisateurs.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une exception interceptée peut dégrader silencieusement l'expérience utilisateur sans jamais provoquer de plantage visible. Sans un suivi explicite de ces erreurs non fatales, ce type de problème pourrait rester totalement invisible pour l'équipe de développement.",
+      "wrong_answer_explanations": {
+        "a": "Une erreur non fatale correctement interceptée ne provoque justement pas systématiquement un plantage ultérieur ; c'est précisément pour cela qu'elle peut rester invisible sans suivi explicite.",
+        "b": "Un outil de rapport de plantage peut détecter à la fois des plantages complets et des erreurs non fatales, ce n'est pas limité à l'un ou l'autre.",
+        "c": "Il n'existe aucune obligation légale généralisée imposant le suivi des erreurs non fatales ; c'est une bonne pratique recommandée, pas une exigence réglementaire."
+      },
+      "memory_tip": "Une erreur non fatale peut dégrader silencieusement l'expérience utilisateur sans jamais provoquer de plantage visible, d'où l'intérêt de la suivre.",
+      "concept_tested": "raison_suivi_erreurs_non_fatales"
+    },
+    {
+      "id_temp": "monitoring-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "L'équipe de développement ignore totalement qu'un nombre significatif d'utilisateurs rencontre régulièrement une erreur lors du chargement de leur profil. Quelle est la cause de ce manque de visibilité ?",
+      "code_snippet": "1: async function chargerProfil(id) {\n2:   try {\n3:     const reponse = await fetch(`https://api.exemple.com/utilisateurs/${id}`);\n4:     return await reponse.json();\n5:   } catch (erreur) {\n6:     // Rien ici\n7:   }\n8: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 6 : le bloc catch intercepte bien l'erreur survenue (par exemple une erreur réseau), mais ne fait absolument rien avec elle ; ni un affichage à l'utilisateur, ni surtout un signalement explicite à l'outil de rapport de plantage (comme Sentry ou Crashlytics), rendant cette erreur totalement invisible pour l'équipe de développement, malgré son occurrence réelle et régulière chez les utilisateurs concernés.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : la méthode fetch ne peut techniquement jamais provoquer d'erreur interceptable par un bloc try/catch, quelle que soit la nature du problème réseau rencontré.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : une fonction async ne peut techniquement pas être surveillée par un outil de rapport de plantage, contrairement à une fonction synchrone classique.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : reponse.json() ne peut techniquement jamais être appelée à l'intérieur d'un bloc try, uniquement en dehors de toute structure de gestion d'erreur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le bloc catch intercepte bien l'erreur survenue, mais ne fait absolument rien avec elle : ni affichage à l'utilisateur, ni signalement à l'outil de rapport de plantage. Cette erreur reste donc totalement invisible pour l'équipe, malgré son occurrence réelle et régulière. Il faudrait au minimum signaler cette erreur à l'outil de monitoring utilisé.",
+      "wrong_answer_explanations": {
+        "b": "fetch peut parfaitement provoquer une erreur interceptable par try/catch, par exemple en cas de problème réseau ; c'est même l'un des cas d'usage les plus courants de cette structure.",
+        "c": "Une fonction async peut parfaitement être surveillée par un outil de rapport de plantage, au même titre qu'une fonction synchrone ; ce n'est pas une limitation technique.",
+        "d": "reponse.json() peut parfaitement être appelée à l'intérieur d'un bloc try, c'est même l'usage recommandé pour capturer une éventuelle erreur lors de cet appel."
+      },
+      "memory_tip": "Un bloc catch vide masque totalement une erreur réelle et régulière, la rendant invisible pour l'équipe de développement.",
+      "concept_tested": "erreur_catch_vide_sans_signalement"
+    },
+    {
+      "id_temp": "monitoring-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques de triage d'un problème de plantage.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Publier un correctif et surveiller la baisse du taux d'occurrence de ce problème" },
+        { "id": "b", "text": "Examiner les problèmes regroupés, triés par nombre d'utilisateurs distincts affectés plutôt que par nombre brut d'occurrences" },
+        { "id": "c", "text": "Tenter de reproduire le problème localement à partir de ce contexte" },
+        { "id": "d", "text": "Inspecter la trace d'erreur (via les source maps) et les événements ayant précédé le problème" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On examine d'abord les problèmes regroupés, triés par nombre d'utilisateurs distincts affectés, puis on inspecte la trace d'erreur et les événements ayant précédé le problème. On tente ensuite de reproduire le problème localement, avant de publier un correctif et de surveiller la baisse du taux d'occurrence.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Trier par utilisateurs affectés → inspecter trace et contexte → reproduire localement → publier et surveiller le correctif.",
+      "concept_tested": "ordre_triage_plantage"
+    },
+    {
+      "id_temp": "monitoring-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Un outil de rapport de plantage ne devrait jamais être configuré pour capturer des données sensibles de l'utilisateur (comme un mot de passe, un jeton d'authentification, ou des données personnelles) au sein des événements contextuels (breadcrumbs) ou des informations jointes à un rapport, ce principe rejoignant celui déjà évoqué concernant l'absence de journalisation de données sensibles dans les journaux classiques de l'application.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un outil de rapport de plantage ne devrait jamais capturer de données sensibles dans ses breadcrumbs ou informations contextuelles, un principe déjà évoqué pour les journaux classiques.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : les données sensibles restent tout aussi risquées, qu'elles apparaissent dans un simple console.log ou dans les breadcrumbs d'un outil de monitoring."
+      },
+      "memory_tip": "Ne jamais capturer de données sensibles dans les breadcrumbs ou informations contextuelles d'un outil de rapport de plantage.",
+      "concept_tested": "confidentialite_breadcrumbs"
+    },
+    {
+      "id_temp": "monitoring-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le terme désignant une erreur interceptée sans plantage complet.",
+      "code_snippet": "Une exception interceptée via try/catch, sans provoquer de plantage complet de l'application, mais pouvant tout de même dégrader l'expérience utilisateur, est généralement qualifiée d'erreur ___.",
+      "choices": [
+        { "id": "a", "text": "critique", "is_correct": false },
+        { "id": "b", "text": "non fatale", "is_correct": true },
+        { "id": "c", "text": "native", "is_correct": false },
+        { "id": "d", "text": "silencieuse", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une exception interceptée sans provoquer de plantage complet est généralement qualifiée d'erreur non fatale (non-fatal), à distinguer d'un plantage complet.",
+      "wrong_answer_explanations": {
+        "a": "Le terme 'critique' n'est pas le qualificatif standard utilisé pour une erreur interceptée sans plantage ; il évoque plutôt une gravité, pas ce type spécifique d'erreur.",
+        "c": "Le terme 'native' évoque le code natif d'une plateforme, sans rapport avec la distinction entre erreur interceptée et plantage complet.",
+        "d": "Le terme 'silencieuse' n'est pas le qualificatif standard utilisé par les outils de monitoring pour ce type d'erreur ; le terme consacré est 'non fatale'."
+      },
+      "memory_tip": "Une erreur interceptée sans plantage complet est qualifiée d'erreur non fatale (non-fatal).",
+      "concept_tested": "definition_erreur_non_fatale"
+    },
+    {
+      "id_temp": "monitoring-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi prioriser les problèmes de plantage selon le nombre d'utilisateurs distincts affectés (plutôt que selon le seul nombre brut d'occurrences enregistrées) donne-t-il généralement une meilleure idée de leur impact réel ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un nombre brut d'occurrences est techniquement toujours strictement égal au nombre d'utilisateurs distincts affectés, rendant cette distinction purement théorique et sans conséquence pratique.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un problème affectant un grand nombre d'utilisateurs distincts est toujours automatiquement corrigé en priorité par l'outil de rapport de plantage lui-même, sans intervention humaine nécessaire.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un même utilisateur peut déclencher un même bug de très nombreuses fois (par exemple en restant bloqué dans une boucle répétant l'action problématique), gonflant artificiellement le nombre brut d'occurrences sans que cela ne reflète un impact réellement large ; à l'inverse, un problème touchant modérément mais une seule fois chacun un très grand nombre d'utilisateurs distincts représente souvent un impact business plus large et plus urgent à corriger, même si son nombre brut d'occurrences reste comparativement plus faible.", "is_correct": true },
+        { "id": "d", "text": "Parce que le nombre d'utilisateurs distincts affectés est une donnée technique impossible à mesurer de façon fiable par un outil de rapport de plantage, contrairement au nombre brut d'occurrences.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un même utilisateur peut déclencher un même bug de très nombreuses fois, gonflant artificiellement le nombre brut d'occurrences. À l'inverse, un problème touchant un très grand nombre d'utilisateurs distincts représente souvent un impact business plus large, même si son nombre brut d'occurrences reste comparativement plus faible.",
+      "wrong_answer_explanations": {
+        "a": "Le nombre brut d'occurrences et le nombre d'utilisateurs distincts affectés peuvent différer significativement, un même utilisateur pouvant déclencher plusieurs fois le même bug ; ce n'est absolument pas toujours égal.",
+        "b": "Aucun outil de rapport de plantage ne corrige automatiquement un problème, quel que soit le nombre d'utilisateurs affectés ; la correction reste toujours de la responsabilité de l'équipe.",
+        "d": "Le nombre d'utilisateurs distincts affectés est une donnée parfaitement mesurable par un outil de rapport de plantage, généralement via un identifiant unique associé à chaque utilisateur ou appareil."
+      },
+      "memory_tip": "Le nombre d'utilisateurs distincts affectés reflète mieux l'impact réel qu'un nombre brut d'occurrences, qu'un seul utilisateur peut gonfler artificiellement.",
+      "concept_tested": "raison_priorisation_utilisateurs_affectes"
+    },
+    {
+      "id_temp": "monitoring-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Ce code affiche bien un message dans la console en cas d'erreur, plutôt qu'un bloc catch totalement vide. Pourquoi l'équipe de développement risque-t-elle malgré tout de rester dans l'ignorance de ce problème s'il survient régulièrement en production ?",
+      "code_snippet": "async function chargerCommandes(idUtilisateur) {\n  try {\n    const reponse = await fetch(`https://api.exemple.com/commandes/${idUtilisateur}`);\n    return await reponse.json();\n  } catch (erreur) {\n    console.log('Erreur de chargement des commandes', erreur);\n    return [];\n  }\n}",
+      "choices": [
+        { "id": "a", "text": "Parce que console.log ne peut techniquement afficher aucun message contenant le mot 'erreur', ce terme étant réservé par le système d'exploitation.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un bloc catch renvoyant un tableau vide ([]) au lieu de laisser l'erreur se propager provoque systématiquement un plantage complet de l'application, visible immédiatement par l'équipe.", "is_correct": false },
+        { "id": "c", "text": "Parce que console.log envoie automatiquement chaque message affiché vers l'outil de rapport de plantage utilisé par l'équipe, rendant ce problème visible par défaut, sans configuration supplémentaire.", "is_correct": false },
+        { "id": "d", "text": "Parce que console.log affiche un message uniquement dans la console de débogage locale de l'appareil sur lequel l'application s'exécute à cet instant précis ; en production, personne ne consulte activement la console de chaque appareil des utilisateurs réels, rendant ce message effectivement invisible pour l'équipe, à moins qu'il ne soit également signalé explicitement à un outil de rapport de plantage comme Sentry ou Crashlytics, capable de centraliser ce type d'information à distance.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "console.log affiche un message uniquement dans la console de débogage locale de l'appareil concerné. En production, personne ne consulte activement la console de chaque appareil des utilisateurs réels, rendant ce message effectivement invisible pour l'équipe, à moins qu'il ne soit également signalé explicitement à un outil de rapport de plantage.",
+      "wrong_answer_explanations": {
+        "a": "console.log peut parfaitement afficher un message contenant n'importe quel mot, y compris 'erreur' ; ce n'est absolument pas un terme réservé bloquant son affichage.",
+        "b": "Retourner un tableau vide en cas d'erreur, à l'intérieur d'un catch, évite justement un plantage complet ; c'est même la raison pour laquelle l'erreur passe inaperçue, plutôt que de provoquer un plantage visible.",
+        "c": "console.log n'envoie jamais automatiquement ses messages vers un outil de rapport de plantage ; une intégration explicite (comme un appel dédié à l'outil concerné) est nécessaire pour cela."
+      },
+      "memory_tip": "console.log reste local à l'appareil ; en production, un signalement explicite à un outil de monitoring est nécessaire pour que l'équipe en ait connaissance.",
+      "concept_tested": "limite_console_log_production"
+    },
+    {
+      "id_temp": "monitoring-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette erreur survient réellement de façon récurrente en production, mais l'équipe de développement ne l'a découverte que plusieurs semaines plus tard, via une plainte directe d'un utilisateur. Quelle est la cause de ce délai de détection ?",
+      "code_snippet": "1: async function chargerCommandes(idUtilisateur) {\n2:   try {\n3:     const reponse = await fetch(`https://api.exemple.com/commandes/${idUtilisateur}`);\n4:     return await reponse.json();\n5:   } catch (erreur) {\n6:     console.log('Erreur de chargement des commandes', erreur);\n7:     return [];\n8:   }\n9: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 6 : l'erreur interceptée est uniquement affichée via console.log, un message visible seulement dans la console de débogage locale de l'appareil concerné, jamais centralisé ni transmis à distance ; en production, personne ne consulte la console de chaque appareil des utilisateurs réels, rendant cette information effectivement invisible pour l'équipe tant qu'elle n'est pas explicitement signalée à un outil de rapport de plantage comme Sentry ou Crashlytics.", "is_correct": true },
+        { "id": "b", "text": "Ligne 7 : retourner un tableau vide ([]) en cas d'erreur empêche techniquement tout outil de rapport de plantage de détecter que cette fonction a rencontré un problème, quelle que soit sa configuration.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : l'utilisation d'un gabarit littéral (template literal) pour construire l'URL de la requête empêche techniquement tout outil de rapport de plantage de fonctionner correctement sur cette fonction.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : une fonction async ne peut techniquement pas être surveillée par un outil de rapport de plantage comme Sentry ou Crashlytics, contrairement à une fonction synchrone classique.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'erreur interceptée est uniquement affichée via console.log, un message visible seulement dans la console locale de l'appareil concerné, jamais centralisé. En production, personne ne consulte la console de chaque appareil, rendant cette information invisible tant qu'elle n'est pas explicitement signalée à un outil de rapport de plantage. Il faudrait ajouter un appel explicite à cet outil dans le bloc catch, en plus ou à la place de console.log.",
+      "wrong_answer_explanations": {
+        "b": "Retourner un tableau vide n'empêche en rien un outil de rapport de plantage de détecter le problème, à condition d'être explicitement signalé à cet outil dans le bloc catch ; ce n'est pas une limitation technique liée à la valeur de retour.",
+        "c": "Un gabarit littéral est une syntaxe JavaScript standard, parfaitement compatible avec n'importe quel outil de rapport de plantage ; ce n'est pas la cause du problème.",
+        "d": "Une fonction async peut parfaitement être surveillée par un outil de rapport de plantage, au même titre qu'une fonction synchrone ; ce n'est pas une limitation technique."
+      },
+      "memory_tip": "Un message affiché uniquement via console.log reste invisible en production tant qu'il n'est pas signalé explicitement à un outil de monitoring centralisé.",
+      "concept_tested": "erreur_signalement_console_log_uniquement"
+    },
+    {
+      "id_temp": "monitoring-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque bonne pratique de monitoring à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Priorisation par utilisateurs affectés", "right": "Trier les problèmes selon le nombre d'utilisateurs distincts touchés plutôt que selon le nombre brut d'occurrences" },
+        { "left": "Capture des erreurs gérées (non-fatal)", "right": "Signalement explicite d'exceptions interceptées à l'outil de rapport de plantage, même sans provoquer de plantage complet" },
+        { "left": "Confidentialité des breadcrumbs", "right": "Principe consistant à ne jamais inclure de données sensibles dans les événements contextuels envoyés à l'outil de monitoring" },
+        { "left": "Alerte de pic d'erreurs", "right": "Notification déclenchée lorsqu'un nouveau type de problème apparaît ou qu'un taux d'erreur augmente significativement" }
+      ],
+      "correct_answer_explanation": "Ces bonnes pratiques couvrent les aspects essentiels d'un monitoring efficace : prioriser par impact réel, élargir la visibilité aux erreurs non fatales, protéger les données sensibles, et être alerté rapidement des nouveaux problèmes.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Prioriser par utilisateurs affectés, capturer aussi les erreurs non fatales, protéger les données sensibles, être alerté des pics d'erreurs.",
+      "concept_tested": "bonnes_pratiques_monitoring_synthese"
+    },
+    {
+      "id_temp": "monitoring-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi un monitoring systématique des erreurs (plantages complets et erreurs non fatales, correctement regroupés, sans données sensibles, avec des alertes appropriées) est-il essentiel pour maintenir la fiabilité d'une application mobile en production à grande échelle ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible de publier une application mobile sur un store officiel sans avoir préalablement intégré un outil de rapport de plantage comme Sentry ou Crashlytics.", "is_correct": false },
+        { "id": "b", "text": "Parce que, comme démontré dans ce module, la grande majorité des utilisateurs ne signalent jamais manuellement un problème rencontré, et une erreur simplement affichée via console.log ou interceptée sans signalement explicite reste invisible pour l'équipe de développement malgré son occurrence réelle ; un monitoring systématique, correctement priorisé par impact réel et respectueux des données sensibles, permet de détecter et corriger des problèmes de production que l'équipe n'aurait sinon découverts que tardivement, voire jamais.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois un tel monitoring mis en place, il devient inutile de continuer à écrire des tests automatisés ou à effectuer des revues de code avant chaque publication.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un outil de rapport de plantage élimine automatiquement, sans intervention du développeur, la cause sous-jacente de chaque problème qu'il détecte.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La grande majorité des utilisateurs ne signalent jamais manuellement un problème, et une erreur simplement affichée via console.log ou interceptée sans signalement reste invisible pour l'équipe. Un monitoring systématique, correctement priorisé et respectueux des données sensibles, permet de détecter et corriger des problèmes que l'équipe n'aurait sinon découverts que tardivement, voire jamais.",
+      "wrong_answer_explanations": {
+        "a": "Aucun store officiel n'exige l'intégration d'un outil de rapport de plantage comme condition obligatoire de publication ; c'est une bonne pratique recommandée, pas une obligation technique.",
+        "c": "Un monitoring de production ne remplace jamais les tests automatisés ou les revues de code ; ce sont des pratiques complémentaires, chacune couvrant une étape différente du cycle de développement.",
+        "d": "Un outil de rapport de plantage détecte et signale les problèmes, mais ne corrige jamais lui-même leur cause sous-jacente ; cette correction reste toujours la responsabilité de l'équipe de développement."
+      },
+      "memory_tip": "Un monitoring systématique révèle des problèmes de production qui resteraient sinon invisibles, découverts tardivement ou jamais.",
+      "concept_tested": "importance_monitoring_systematique"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Sentry / Crashlytics",
+      "short_definition": "Outils capturant automatiquement les plantages (et certaines erreurs gérées) d'une application en production.",
+      "concrete_example": "Un plantage survenu chez un utilisateur est automatiquement rapporté avec sa trace d'erreur, sans action de sa part."
+    },
+    {
+      "term": "Breadcrumbs (miettes de pain)",
+      "short_definition": "Séquence d'événements ayant précédé un plantage, aidant à reconstituer le contexte exact du problème.",
+      "concrete_example": "Navigation vers l'écran panier, puis appui sur 'Valider', juste avant le plantage constaté."
+    },
+    {
+      "term": "Regroupement / déduplication",
+      "short_definition": "Fusion de nombreuses occurrences d'un même problème sous-jacent en un seul rapport identifiable.",
+      "concrete_example": "512 occurrences d'un même bug regroupées en '1 problème — 340 utilisateurs distincts affectés'."
+    },
+    {
+      "term": "Erreur non fatale (non-fatal)",
+      "short_definition": "Erreur interceptée (via try/catch par exemple) sans provoquer de plantage complet, mais pouvant néanmoins dégrader l'expérience utilisateur.",
+      "concrete_example": "Un appel réseau échoué, intercepté et signalé à l'outil de monitoring, sans faire planter l'application."
+    }
+  ]
+}

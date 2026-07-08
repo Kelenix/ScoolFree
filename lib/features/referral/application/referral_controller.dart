@@ -2,7 +2,9 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/config/env.dart';
 import '../../../core/local/onboarding_store.dart';
+import '../../../core/supabase/supabase_providers.dart';
 import '../../premium/application/premium_controller.dart';
 
 /// Récompense de parrainage (INTAKE 3.5).
@@ -14,12 +16,18 @@ enum RedeemResult { success, empty, ownCode, alreadyRedeemed }
 /// Caractères du code (sans I/O/0/1 ambigus).
 const _codeAlphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
-/// Génère un code de parrainage lisible (pure, testable).
+/// Génère un code de parrainage lisible (repli hors-session uniquement).
 String generateReferralCode([Random? rng]) {
   final r = rng ?? Random.secure();
   return List.generate(6, (_) => _codeAlphabet[r.nextInt(_codeAlphabet.length)])
       .join();
 }
+
+/// Code de parrainage **déterministe et unique par compte**, dérivé de l'id du
+/// compte (UUID unique). Stable, jamais partagé entre comptes ni restauré par
+/// une sauvegarde. Pur → testable.
+String accountReferralCode(String userId) =>
+    userId.replaceAll('-', '').substring(0, 8).toUpperCase();
 
 class ReferralInfo {
   const ReferralInfo({
@@ -43,11 +51,24 @@ class ReferralController extends Notifier<ReferralInfo> {
   @override
   ReferralInfo build() {
     final prefs = ref.watch(sharedPreferencesProvider);
-    var code = prefs.getString(_kCode);
-    if (code == null || code.isEmpty) {
-      code = generateReferralCode();
-      prefs.setString(_kCode, code);
+
+    // Code lié au COMPTE connecté (unique, stable). Hors session (dev / avant
+    // connexion), repli sur un code local — jamais montré à un vrai utilisateur,
+    // qui est toujours connecté pour accéder au parrainage.
+    String? code;
+    if (Env.hasSupabaseConfig) {
+      ref.watch(authStateChangesProvider); // recalcul au login/logout
+      final userId = ref.watch(currentSessionProvider)?.user.id;
+      if (userId != null) code = accountReferralCode(userId);
     }
+    if (code == null) {
+      code = prefs.getString(_kCode);
+      if (code == null || code.isEmpty) {
+        code = generateReferralCode();
+        prefs.setString(_kCode, code);
+      }
+    }
+
     return ReferralInfo(
       code: code,
       redeemed: prefs.getBool(_kRedeemed) ?? false,

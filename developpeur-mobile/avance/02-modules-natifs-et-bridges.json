@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "avance",
+  "module": "Modules natifs et bridges",
+  "lesson": {
+    "title": "Comprendre le pont entre JavaScript et le code natif",
+    "duration_estimate_minutes": 10,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un module natif est un pont vers du code natif spécifique à une plateforme (Swift/Objective-C sur iOS, Kotlin/Java sur Android), rendant accessible depuis JavaScript une fonctionnalité non exposée par les composants et API de base de React Native."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Historiquement, le 'bridge' désigne un canal de communication asynchrone entre le thread JavaScript et le thread natif, les échanges se faisant sous forme de messages sérialisés, plutôt que par un appel direct et immédiat."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "L'architecture plus récente basée sur JSI (JavaScript Interface) vise une communication plus directe entre JavaScript et le code natif, réduisant la latence liée à la sérialisation systématique des messages de l'ancien bridge."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "De nombreux besoins courants (caméra, géolocalisation, biométrie) sont déjà couverts par des packages communautaires bien maintenus. Écrire un module natif personnalisé nécessite généralement du code spécifique à chaque plateforme, doublant la surface de maintenance."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Le bridge ressemble à un service postal traditionnel entre deux pays parlant des langues différentes : chaque message doit être traduit (sérialisé) avant l'envoi, ce qui prend du temps ; JSI ressemble plutôt à un interprète présent en direct, permettant un échange plus rapide et immédiat."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "natif-bridge-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi un module natif est-il parfois nécessaire dans une application React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que certaines fonctionnalités spécifiques à une plateforme (comme l'accès à un SDK propriétaire, un capteur particulier, ou une API native récente) ne sont pas exposées directement par les composants et API de base de React Native ; un module natif permet alors d'écrire ce pont vers le code natif (Swift/Objective-C sur iOS, Kotlin/Java sur Android) pour rendre cette fonctionnalité accessible depuis JavaScript.", "is_correct": true },
+        { "id": "b", "text": "Parce qu'il est techniquement impossible d'écrire la moindre application React Native sans inclure au moins un module natif personnalisé, quel que soit son besoin réel.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un module natif remplace entièrement le besoin d'écrire du code JavaScript, l'intégralité de l'application devant alors être réécrite en Swift et en Kotlin.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un module natif accélère systématiquement le temps de démarrage de l'application, indépendamment de la fonctionnalité qu'il expose réellement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Certaines fonctionnalités spécifiques à une plateforme ne sont pas exposées directement par les composants et API de base de React Native. Un module natif permet alors d'écrire ce pont vers le code natif pour rendre cette fonctionnalité accessible depuis JavaScript.",
+      "wrong_answer_explanations": {
+        "b": "De très nombreuses applications React Native fonctionnent parfaitement sans le moindre module natif personnalisé, en s'appuyant uniquement sur les API de base ou des packages communautaires existants.",
+        "c": "Un module natif complète le code JavaScript pour des besoins précis ; il ne remplace absolument pas l'ensemble du développement JavaScript de l'application.",
+        "d": "Un module natif n'a aucun effet automatique sur le temps de démarrage de l'application ; son rôle est d'exposer une fonctionnalité native précise, pas d'optimiser les performances générales."
+      },
+      "memory_tip": "Un module natif expose une fonctionnalité native non disponible dans les API de base de React Native.",
+      "concept_tested": "raison_module_natif"
+    },
+    {
+      "id_temp": "natif-bridge-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Dans l'architecture historique de React Native, le 'bridge' (pont) désigne un canal de communication asynchrone entre le thread JavaScript et le thread natif, les échanges entre les deux se faisant sous forme de messages sérialisés (proches du JSON), plutôt que par un appel direct et immédiat.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : le bridge historique de React Native est un canal de communication asynchrone entre JavaScript et le natif, basé sur des messages sérialisés plutôt qu'un appel direct et immédiat.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : cette nature asynchrone et sérialisée du bridge explique notamment pourquoi les appels à un module natif retournent généralement une Promise."
+      },
+      "memory_tip": "Le bridge historique communique de façon asynchrone, via des messages sérialisés, entre JavaScript et le code natif.",
+      "concept_tested": "definition_bridge_historique"
+    },
+    {
+      "id_temp": "natif-bridge-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom du canal de communication asynchrone historique entre JavaScript et le natif.",
+      "code_snippet": "Dans l'architecture historique de React Native, le canal de communication asynchrone entre le code JavaScript et le code natif est appelé le ___.",
+      "choices": [
+        { "id": "a", "text": "pipeline", "is_correct": false },
+        { "id": "b", "text": "bridge", "is_correct": true },
+        { "id": "c", "text": "socket", "is_correct": false },
+        { "id": "d", "text": "kernel", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le bridge est le nom donné au canal de communication asynchrone historique entre le code JavaScript et le code natif dans React Native.",
+      "wrong_answer_explanations": {
+        "a": "pipeline n'est pas le terme standard utilisé pour désigner ce canal de communication dans l'architecture historique de React Native.",
+        "c": "socket évoque un mécanisme de communication réseau bas niveau, pas le terme spécifique désignant ce canal interne à React Native.",
+        "d": "kernel évoque le noyau d'un système d'exploitation, sans rapport avec le canal de communication entre JavaScript et le natif dans React Native."
+      },
+      "memory_tip": "Le bridge est le canal de communication asynchrone historique entre JavaScript et le code natif.",
+      "concept_tested": "definition_terme_bridge"
+    },
+    {
+      "id_temp": "natif-bridge-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi cet appel à une méthode d'un module natif ('ModuleBatterieNatif.obtenirNiveau') est-il précédé du mot-clé await ?",
+      "code_snippet": "async function obtenirNiveauBatterie() {\n  const niveau = await ModuleBatterieNatif.obtenirNiveau();\n  console.log('Niveau de batterie :', niveau);\n}",
+      "choices": [
+        { "id": "a", "text": "Parce qu'un module natif ne peut techniquement jamais être appelé sans le mot-clé await, quelle que soit la méthode concernée, y compris des méthodes purement synchrones.", "is_correct": false },
+        { "id": "b", "text": "Parce que await accélère techniquement le temps de communication entre JavaScript et le code natif, contrairement à un appel sans await.", "is_correct": false },
+        { "id": "c", "text": "Parce que la communication entre le code JavaScript et le code natif, historiquement effectuée via le bridge, est asynchrone ; une méthode de module natif renvoie donc généralement une Promise, qu'il faut attendre via await (ou .then) pour obtenir la valeur réellement résolue, plutôt que l'objet Promise lui-même.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'await est une exigence de style de code sans conséquence technique réelle, purement esthétique, lors de l'appel d'une méthode de module natif.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La communication entre JavaScript et le code natif, historiquement effectuée via le bridge, est asynchrone. Une méthode de module natif renvoie donc généralement une Promise, qu'il faut attendre via await pour obtenir la valeur réellement résolue, plutôt que l'objet Promise lui-même.",
+      "wrong_answer_explanations": {
+        "a": "Certaines méthodes de module natif peuvent être synchrones selon leur conception, mais la grande majorité des méthodes exposées suivent un modèle asynchrone basé sur des Promises ; ce n'est pas une obligation universelle et absolue.",
+        "b": "await n'accélère en rien la communication réelle entre JavaScript et le natif ; il se contente d'attendre la résolution de la Promise déjà en cours, sans modifier sa vitesse d'exécution.",
+        "d": "await a une conséquence technique bien réelle ici : sans lui, 'niveau' contiendrait l'objet Promise non résolu plutôt que la valeur numérique attendue."
+      },
+      "memory_tip": "La communication avec un module natif est généralement asynchrone : await est nécessaire pour obtenir la valeur réellement résolue.",
+      "concept_tested": "raison_await_module_natif"
+    },
+    {
+      "id_temp": "natif-bridge-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept de module natif à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Module natif", "right": "Pont vers du code natif spécifique à une plateforme, rendant accessible depuis JavaScript une fonctionnalité non exposée par React Native de base" },
+        { "left": "Bridge (pont, architecture historique)", "right": "Canal de communication asynchrone entre le thread JavaScript et le thread natif, basé sur des messages sérialisés" },
+        { "left": "JSI (nouvelle architecture)", "right": "Interface permettant une communication plus directe entre JavaScript et le code natif, visant à réduire la latence de l'ancien bridge" },
+        { "left": "Code natif par plateforme (Swift/Kotlin)", "right": "Code spécifique à chaque système d'exploitation, nécessaire à l'écriture d'un module natif personnalisé pour iOS et pour Android" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les bases des modules natifs : leur rôle de pont, le mécanisme de communication historique (bridge), son évolution (JSI), et la nécessité de code spécifique à chaque plateforme.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Un module natif est un pont, communiquant historiquement via le bridge (ou JSI), nécessitant du code par plateforme.",
+      "concept_tested": "elements_modules_natifs"
+    },
+    {
+      "id_temp": "natif-bridge-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il généralement recommandé de rechercher un package communautaire existant et bien maintenu, avant d'envisager d'écrire un module natif personnalisé pour un besoin donné ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement interdit par React Native d'écrire un module natif personnalisé, seuls les packages communautaires étant autorisés.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un package communautaire garantit systématiquement, sans exception possible, une meilleure performance qu'un module natif personnalisé équivalent.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un module natif personnalisé ne peut techniquement fonctionner que sur une seule plateforme à la fois, jamais sur iOS et Android simultanément.", "is_correct": false },
+        { "id": "d", "text": "Parce que de nombreux besoins courants (comme l'accès à la caméra, à la géolocalisation ou à la biométrie, déjà vus dans des modules précédents) sont déjà couverts par des packages communautaires bien maintenus, testés par de nombreux développeurs ; réécrire soi-même un module natif équivalent duplique un effort de maintenance déjà assumé par la communauté, sur deux plateformes distinctes, sans bénéfice réel si un package existant répond déjà correctement au besoin.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "De nombreux besoins courants sont déjà couverts par des packages communautaires bien maintenus, testés par de nombreux développeurs. Réécrire soi-même un module natif équivalent duplique un effort de maintenance déjà assumé par la communauté, sans bénéfice réel si un package existant répond déjà correctement au besoin.",
+      "wrong_answer_explanations": {
+        "a": "Il n'existe aucune interdiction technique d'écrire un module natif personnalisé ; c'est une possibilité tout à fait légitime, réservée aux besoins non couverts par l'existant.",
+        "b": "Un package communautaire n'est pas systématiquement plus performant qu'un module natif personnalisé ; sa recommandation repose plutôt sur l'économie d'effort de maintenance et sa fiabilité déjà éprouvée.",
+        "c": "Un module natif personnalisé peut parfaitement être écrit pour fonctionner sur iOS et sur Android simultanément, en développant le code natif correspondant pour chaque plateforme."
+      },
+      "memory_tip": "Un package communautaire existant évite de dupliquer un effort de maintenance déjà assumé par la communauté sur deux plateformes.",
+      "concept_tested": "raison_privilegier_package_existant"
+    },
+    {
+      "id_temp": "natif-bridge-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette fonction affiche systématiquement un objet Promise dans la console, plutôt que la valeur numérique attendue du niveau de batterie. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function obtenirNiveauBatterie() {\n2:   const niveau = ModuleBatterieNatif.obtenirNiveau();\n3:   console.log('Niveau de batterie :', niveau);\n4: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : l'appel à ModuleBatterieNatif.obtenirNiveau() n'est précédé d'aucun await (et la fonction elle-même n'est pas déclarée async) ; la communication avec un module natif étant généralement asynchrone, cette méthode retourne une Promise, que 'niveau' contient alors directement, plutôt que la valeur numérique résolue du niveau de batterie. Il faudrait déclarer la fonction comme async et utiliser await devant cet appel.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1 : une fonction interagissant avec un module natif ne peut techniquement pas être déclarée sans le mot-clé async, quelle que soit sa nature synchrone ou asynchrone.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : console.log ne peut techniquement pas afficher une valeur provenant d'un module natif, uniquement des valeurs calculées directement en JavaScript.", "is_correct": false },
+        { "id": "d", "text": "Ligne 2 : ModuleBatterieNatif.obtenirNiveau() ne peut techniquement être appelée qu'une seule fois par application, un second appel provoquant systématiquement une erreur.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'appel à ModuleBatterieNatif.obtenirNiveau() n'est précédé d'aucun await, et la fonction n'est pas déclarée async. La communication avec un module natif étant généralement asynchrone, cette méthode retourne une Promise, que 'niveau' contient alors directement. Il faudrait déclarer la fonction comme async et utiliser await devant cet appel.",
+      "wrong_answer_explanations": {
+        "b": "Une fonction peut parfaitement interagir avec un module natif sans être déclarée async, si la méthode appelée est réellement synchrone ; le problème ici vient du fait que cette méthode particulière est asynchrone et n'est pas attendue correctement.",
+        "c": "console.log peut parfaitement afficher n'importe quelle valeur, y compris un objet Promise ou une valeur provenant d'un module natif ; ce n'est pas une limitation technique de console.log.",
+        "d": "ModuleBatterieNatif.obtenirNiveau() peut parfaitement être appelée plusieurs fois au cours de la vie d'une application, à chaque fois qu'une nouvelle lecture du niveau de batterie est nécessaire."
+      },
+      "memory_tip": "Un appel non attendu (sans await) à une méthode asynchrone de module natif retourne une Promise, pas la valeur résolue attendue.",
+      "concept_tested": "erreur_module_natif_sans_await"
+    },
+    {
+      "id_temp": "natif-bridge-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre la démarche typique avant d'écrire un module natif personnalisé.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Implémenter ce module natif pour chaque plateforme ciblée (iOS et Android)" },
+        { "id": "b", "text": "Vérifier si la fonctionnalité native nécessaire est déjà exposée par les API de base de React Native" },
+        { "id": "c", "text": "Si aucun package adapté n'existe, évaluer si l'écriture d'un module natif personnalisé se justifie réellement" },
+        { "id": "d", "text": "Rechercher un package communautaire existant et bien maintenu couvrant ce besoin" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On vérifie d'abord si la fonctionnalité native nécessaire est déjà exposée par les API de base de React Native, puis on recherche un package communautaire existant et bien maintenu. Si aucun package adapté n'existe, on évalue si l'écriture d'un module natif personnalisé se justifie réellement, avant de l'implémenter pour chaque plateforme ciblée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Vérifier les API de base → chercher un package existant → évaluer la justification d'un module personnalisé → implémenter par plateforme.",
+      "concept_tested": "ordre_demarche_avant_module_natif"
+    },
+    {
+      "id_temp": "natif-bridge-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : L'architecture plus récente basée sur JSI (JavaScript Interface) vise à permettre une communication plus directe entre JavaScript et le code natif, réduisant la latence et la surcharge liées à la sérialisation systématique des messages qu'impose l'ancien bridge asynchrone, en particulier pour des scénarios nécessitant des échanges fréquents et rapides.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : JSI vise une communication plus directe entre JavaScript et le natif, réduisant la latence liée à la sérialisation systématique des messages de l'ancien bridge, notamment pour des échanges fréquents et rapides.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément l'objectif principal de l'évolution vers une architecture basée sur JSI."
+      },
+      "memory_tip": "JSI vise une communication plus directe, réduisant la latence de sérialisation de l'ancien bridge asynchrone.",
+      "concept_tested": "objectif_jsi"
+    },
+    {
+      "id_temp": "natif-bridge-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de l'interface de la nouvelle architecture de communication.",
+      "code_snippet": "L'architecture plus récente de React Native s'appuie notamment sur ___ (JavaScript Interface), permettant une communication plus directe entre JavaScript et le code natif.",
+      "choices": [
+        { "id": "a", "text": "API", "is_correct": false },
+        { "id": "b", "text": "JSI", "is_correct": true },
+        { "id": "c", "text": "SDK", "is_correct": false },
+        { "id": "d", "text": "NDK", "is_correct": false }
+      ],
+      "correct_answer_explanation": "JSI (JavaScript Interface) est le nom de l'interface sur laquelle s'appuie l'architecture plus récente de React Native, permettant une communication plus directe entre JavaScript et le code natif.",
+      "wrong_answer_explanations": {
+        "a": "API est un terme générique désignant une interface de programmation, pas le nom spécifique de cette interface de communication de la nouvelle architecture.",
+        "c": "SDK désigne un kit de développement logiciel plus général, pas le nom spécifique de cette interface de communication.",
+        "d": "NDK désigne le kit de développement natif Android, un concept différent de l'interface de communication JavaScript/natif propre à React Native."
+      },
+      "memory_tip": "JSI (JavaScript Interface) est le nom de l'interface de la nouvelle architecture de communication de React Native.",
+      "concept_tested": "definition_jsi"
+    },
+    {
+      "id_temp": "natif-bridge-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi écrire et maintenir un module natif personnalisé représente-t-il généralement un effort plus important qu'une solution purement JavaScript, au-delà de la simple écriture initiale du code ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un module natif personnalisé ne peut techniquement être testé que par l'équipe l'ayant initialement écrit, aucun autre développeur ne pouvant vérifier son bon fonctionnement.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un module natif personnalisé empêche automatiquement toute mise à jour future de la version de React Native utilisée par le projet.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un module natif personnalisé nécessite généralement d'écrire et de maintenir du code spécifique à chaque plateforme ciblée (Swift ou Objective-C pour iOS, Kotlin ou Java pour Android), doublant potentiellement la surface de code à maintenir, tester et faire évoluer par rapport à une solution purement JavaScript partagée nativement entre les deux plateformes.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un module natif personnalisé ne peut techniquement recevoir aucune mise à jour ultérieure une fois publié, contrairement à du code JavaScript pouvant être modifié à tout moment.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un module natif personnalisé nécessite généralement d'écrire et de maintenir du code spécifique à chaque plateforme ciblée, doublant potentiellement la surface de code à maintenir, tester et faire évoluer par rapport à une solution purement JavaScript partagée nativement entre les deux plateformes.",
+      "wrong_answer_explanations": {
+        "a": "Un module natif personnalisé peut parfaitement être testé et vérifié par n'importe quel développeur de l'équipe, pas uniquement celui l'ayant initialement écrit.",
+        "b": "Un module natif personnalisé n'empêche pas nécessairement les mises à jour futures de React Native, même si des ajustements peuvent parfois être nécessaires lors de changements majeurs.",
+        "d": "Un module natif personnalisé peut parfaitement recevoir des mises à jour ultérieures, au même titre que du code JavaScript, à condition de maintenir ce code natif dans le temps."
+      },
+      "memory_tip": "Un module natif personnalisé double généralement la surface de code à maintenir : une version par plateforme (iOS et Android).",
+      "concept_tested": "cout_maintenance_module_natif"
+    },
+    {
+      "id_temp": "natif-bridge-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que va afficher ce composant EcranBatterie une fois monté, en supposant que ModuleBatterieNatif.obtenirNiveau() retourne une Promise se résolvant avec le nombre 82 ?",
+      "code_snippet": "function EcranBatterie() {\n  const [niveau, setNiveau] = useState(null);\n\n  useEffect(() => {\n    const valeur = ModuleBatterieNatif.obtenirNiveau();\n    setNiveau(valeur);\n  }, []);\n\n  return <Text>{niveau !== null ? `${niveau}%` : 'Chargement...'}</Text>;\n}",
+      "choices": [
+        { "id": "a", "text": "'82%', useEffect convertissant automatiquement toute Promise transmise à un état via setNiveau en sa valeur résolue finale.", "is_correct": false },
+        { "id": "b", "text": "Une erreur de rendu bloquante se produit immédiatement, un état ne pouvant techniquement jamais recevoir un objet Promise comme valeur.", "is_correct": false },
+        { "id": "c", "text": "'Chargement...' indéfiniment, la condition 'niveau !== null' restant fausse tant que la Promise retournée par obtenirNiveau() n'est pas explicitement résolue via await.", "is_correct": false },
+        { "id": "d", "text": "'[object Promise]%' (ou une valeur équivalente non exploitable), car 'valeur' contient l'objet Promise retourné par obtenirNiveau() sans jamais être attendu via await ; 'niveau' est donc immédiatement défini à cet objet Promise (une valeur non nulle, donc distincte de l'état de chargement initial), mais son affichage via le template littéral produit un texte non exploitable plutôt que le pourcentage réel 82, qui ne sera jamais reflété tel quel dans l'interface.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "'valeur' contient l'objet Promise retourné par obtenirNiveau() sans jamais être attendu via await. 'niveau' est donc immédiatement défini à cet objet Promise (une valeur non nulle), mais son affichage via le template littéral produit un texte non exploitable comme '[object Promise]%' plutôt que le pourcentage réel 82.",
+      "wrong_answer_explanations": {
+        "a": "useEffect ne convertit jamais automatiquement une Promise transmise à setNiveau en sa valeur résolue ; l'état reçoit directement l'objet Promise tel quel, sans résolution automatique.",
+        "b": "Un état peut parfaitement recevoir un objet Promise comme valeur, sans provoquer d'erreur de rendu bloquante ; le problème est un affichage incohérent, pas un plantage.",
+        "c": "La condition 'niveau !== null' devient vraie dès que setNiveau(valeur) est appelée avec l'objet Promise (qui n'est pas null), pas seulement une fois la Promise résolue ; l'affichage bascule donc immédiatement, mais avec un contenu incorrect."
+      },
+      "memory_tip": "Un état recevant directement une Promise (sans await) affiche un texte non exploitable, pas la valeur réellement résolue.",
+      "concept_tested": "bug_promise_dans_etat_sans_await"
+    },
+    {
+      "id_temp": "natif-bridge-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "L'écran affiche un texte incohérent (comme '[object Promise]%') plutôt que le pourcentage réel de batterie attendu. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: function EcranBatterie() {\n2:   const [niveau, setNiveau] = useState(null);\n3: \n4:   useEffect(() => {\n5:     const valeur = ModuleBatterieNatif.obtenirNiveau();\n6:     setNiveau(valeur);\n7:   }, []);\n8: \n9:   return <Text>{niveau !== null ? `${niveau}%` : 'Chargement...'}</Text>;\n10: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 5-6 : l'appel à ModuleBatterieNatif.obtenirNiveau() n'est jamais attendu via await, alors que la communication avec un module natif est généralement asynchrone et retourne une Promise ; 'valeur' contient donc directement cet objet Promise, transmis tel quel à setNiveau, plutôt que le nombre représentant réellement le niveau de batterie une fois celui-ci résolu. Il faudrait déclarer la fonction imbriquée comme async et utiliser await devant cet appel, avant d'appeler setNiveau avec la valeur réellement résolue.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : useState(null) ne peut techniquement pas être utilisé comme valeur initiale d'un état destiné à recevoir plus tard une valeur numérique comme un pourcentage de batterie.", "is_correct": false },
+        { "id": "c", "text": "Ligne 7 : le tableau de dépendances vide ([]) empêche techniquement useEffect d'appeler correctement une méthode d'un module natif, quelle que soit sa nature synchrone ou asynchrone.", "is_correct": false },
+        { "id": "d", "text": "Ligne 9 : un template littéral (comme `${niveau}%`) ne peut techniquement pas être utilisé pour afficher une valeur provenant, même indirectement, d'un module natif.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'appel à ModuleBatterieNatif.obtenirNiveau() n'est jamais attendu via await, alors que la communication avec un module natif est généralement asynchrone et retourne une Promise. 'valeur' contient donc directement cet objet Promise. Il faudrait déclarer la fonction imbriquée comme async et utiliser await devant cet appel, avant d'appeler setNiveau avec la valeur réellement résolue.",
+      "wrong_answer_explanations": {
+        "b": "useState(null) est parfaitement valide comme valeur initiale, quel que soit le type de donnée destiné à être stocké par la suite, y compris un nombre.",
+        "c": "Un tableau de dépendances vide n'empêche absolument pas useEffect d'appeler correctement une méthode de module natif ; il détermine seulement la fréquence d'exécution de l'effet, pas la validité de l'appel qu'il contient.",
+        "d": "Un template littéral peut parfaitement afficher n'importe quelle valeur, y compris une provenant indirectement d'un module natif ; le problème vient du contenu de cette valeur (une Promise non résolue), pas du template littéral lui-même."
+      },
+      "memory_tip": "Un appel non attendu à une méthode asynchrone de module natif transmet une Promise à l'état, produisant un affichage incohérent.",
+      "concept_tested": "erreur_promise_module_natif_dans_useeffect"
+    },
+    {
+      "id_temp": "natif-bridge-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept d'architecture native à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Ancienne architecture (bridge asynchrone)", "right": "Communication entre JavaScript et le code natif basée sur des messages sérialisés, échangés de façon asynchrone" },
+        { "left": "Nouvelle architecture (JSI)", "right": "Interface visant une communication plus directe entre JavaScript et le code natif, réduisant la latence de l'ancien bridge" },
+        { "left": "Code natif par plateforme", "right": "Code spécifique à chaque système d'exploitation (Swift/Objective-C, Kotlin/Java), nécessaire à un module natif personnalisé" },
+        { "left": "Package communautaire existant", "right": "Solution déjà écrite et maintenue par la communauté, à privilégier avant d'envisager un module natif personnalisé" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent l'évolution de l'architecture native de React Native et les considérations pratiques liées à l'écriture d'un module natif personnalisé.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "L'ancienne architecture (bridge) et la nouvelle (JSI) gèrent la communication ; code par plateforme et packages existants sont des considérations pratiques.",
+      "concept_tested": "concepts_architecture_native_synthese"
+    },
+    {
+      "id_temp": "natif-bridge-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi comprendre quand et pourquoi utiliser un module natif (ainsi que son mécanisme de communication avec JavaScript) est-il important pour prendre de bonnes décisions d'architecture au sein d'une application React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement obligatoire d'inclure au moins un module natif personnalisé dans chaque application React Native, quel que soit son besoin réel.", "is_correct": false },
+        { "id": "b", "text": "Parce que cette compréhension permet d'arbitrer correctement entre le confort et la portabilité d'une solution purement JavaScript, et la nécessité parfois réelle d'accéder à une fonctionnalité native spécifique, tout en anticipant le coût de maintenance supplémentaire (code par plateforme, gestion de l'asynchronisme du bridge) qu'implique un module natif personnalisé, plutôt que d'en écrire un par réflexe là où un package existant ou une solution JavaScript suffirait déjà.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois cette compréhension acquise, il devient inutile de continuer à tester une application sur un appareil réel avant sa publication, un module natif fonctionnant nécessairement de façon identique partout.", "is_correct": false },
+        { "id": "d", "text": "Parce que la nouvelle architecture basée sur JSI élimine complètement le besoin de choisir entre JavaScript et du code natif, l'ensemble du code natif existant devenant automatiquement obsolète.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cette compréhension permet d'arbitrer correctement entre le confort et la portabilité d'une solution purement JavaScript, et la nécessité parfois réelle d'accéder à une fonctionnalité native spécifique, tout en anticipant le coût de maintenance supplémentaire qu'implique un module natif personnalisé, plutôt que d'en écrire un par réflexe là où un package existant suffirait déjà.",
+      "wrong_answer_explanations": {
+        "a": "Aucune application React Native n'est obligée d'inclure un module natif personnalisé ; de nombreuses applications fonctionnent parfaitement sans en avoir besoin.",
+        "c": "Comprendre les modules natifs ne dispense jamais de tester une application sur un appareil réel ; le comportement natif peut varier selon les appareils et versions de système d'exploitation.",
+        "d": "JSI change le mécanisme de communication interne, mais ne rend absolument pas obsolète le besoin de code natif lorsque celui-ci est réellement justifié ; le choix entre JavaScript et natif reste toujours pertinent."
+      },
+      "memory_tip": "Comprendre les modules natifs permet d'arbitrer entre confort JavaScript et nécessité native, en anticipant le coût de maintenance réel.",
+      "concept_tested": "importance_comprehension_modules_natifs"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Module natif",
+      "short_definition": "Pont vers du code natif spécifique à une plateforme, rendant accessible depuis JavaScript une fonctionnalité non exposée par React Native de base.",
+      "concrete_example": "Un module natif exposant une fonctionnalité propriétaire d'un SDK bancaire non disponible en JavaScript."
+    },
+    {
+      "term": "Bridge (architecture historique)",
+      "short_definition": "Canal de communication asynchrone entre le thread JavaScript et le thread natif, basé sur des messages sérialisés.",
+      "concrete_example": "Un appel à un module natif qui retourne une Promise, reflétant cette communication asynchrone."
+    },
+    {
+      "term": "JSI (nouvelle architecture)",
+      "short_definition": "Interface (JavaScript Interface) permettant une communication plus directe entre JavaScript et le code natif, réduisant la latence de l'ancien bridge.",
+      "concrete_example": "Des échanges fréquents et rapides entre JS et natif, plus performants grâce à JSI qu'avec l'ancien bridge sérialisé."
+    },
+    {
+      "term": "Package communautaire existant",
+      "short_definition": "Solution déjà écrite et maintenue par la communauté, à privilégier avant d'envisager un module natif personnalisé.",
+      "concrete_example": "Utiliser une bibliothèque de géolocalisation déjà maintenue plutôt que d'écrire son propre module natif équivalent."
+    }
+  ]
+}

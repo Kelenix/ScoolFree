@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "avance",
+  "module": "Optimisation des coûts cloud (FinOps)",
+  "lesson": {
+    "title": "Dépenser juste ce qu'il faut, où il le faut",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le rightsizing ajuste le type et la taille des ressources pour correspondre précisément à l'usage réel observé, ni surdimensionné (gaspillage) ni sous-dimensionné (risque de performance). Une pratique de tagging cohérente facilite l'attribution précise des coûts à l'équipe ou au projet réellement responsable."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un budget cloud déclenche une alerte automatique dès qu'un pourcentage défini est atteint, avant la facture complète. FinOps est une discipline partagée entre équipes techniques (qui comprennent l'impact des choix d'architecture) et équipes financières (qui apportent la visibilité budgétaire globale)."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Couvrir un trafic de base stable et prévisible avec des instances réservées ou un plan d'épargne, tout en laissant un groupe d'auto-scaling ajouter des instances à la demande pour les pics occasionnels, combine économies sur la charge prévisible et flexibilité pour l'imprévisible."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Réserver une capacité basée sur un pic rare plutôt que sur le trafic de base habituel annule les bénéfices économiques attendus, en payant en continu pour une capacité largement inutilisée. Une politique de cycle de vie déplace automatiquement des objets de stockage vers une classe moins coûteuse après un délai sans accès."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Réserver une capacité correspondant au pic maximal annuel ressemble à louer un camion de déménagement toute l'année pour un seul jour de déménagement ; combiner une réservation de base avec de l'à la demande pour les pics ressemble plutôt à posséder une petite voiture au quotidien et louer un plus grand véhicule seulement les jours où c'est réellement nécessaire."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "couts-cloud-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce que le 'rightsizing' dans une démarche d'optimisation des coûts cloud ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "La pratique consistant à ajuster le type et la taille des ressources (instances, bases de données...) pour qu'elles correspondent précisément à l'usage réel observé, ni surdimensionnées (gaspillage) ni sous-dimensionnées (risque de performance), plutôt que de conserver un dimensionnement choisi arbitrairement ou par excès de prudence.", "is_correct": true },
+        { "id": "b", "text": "La pratique consistant à toujours choisir la plus grande taille d'instance disponible chez un fournisseur cloud, par mesure de sécurité.", "is_correct": false },
+        { "id": "c", "text": "Un service cloud qui redimensionne automatiquement et sans aucune supervision humaine l'intégralité de l'infrastructure d'une organisation.", "is_correct": false },
+        { "id": "d", "text": "Une technique de compression des fichiers stockés, sans rapport avec le dimensionnement des instances de calcul.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le rightsizing consiste à ajuster précisément le type et la taille des ressources selon l'usage réel observé (via des métriques comme l'utilisation CPU ou mémoire), évitant à la fois le gaspillage d'un surdimensionnement inutile et le risque de performance d'un sous-dimensionnement, plutôt que de s'en tenir à un choix initial arbitraire ou par excès de prudence.",
+      "wrong_answer_explanations": {
+        "b": "C'est l'inverse du rightsizing : choisir systématiquement la plus grande taille disponible par mesure de prudence conduit justement à un surdimensionnement coûteux et inutile, que le rightsizing cherche précisément à éviter.",
+        "c": "Le rightsizing implique généralement une analyse et une décision, humaine ou semi-automatisée mais supervisée, basée sur des données d'usage réelles ; ce n'est pas un processus totalement automatique et sans aucune supervision.",
+        "d": "Le rightsizing concerne le dimensionnement des ressources de calcul ou de base de données selon l'usage réel, pas la compression de fichiers stockés, un sujet totalement différent."
+      },
+      "memory_tip": "Le rightsizing ajuste précisément les ressources à l'usage réel observé, ni trop ni trop peu.",
+      "concept_tested": "definition_rightsizing"
+    },
+    {
+      "id_temp": "couts-cloud-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Une pratique de tagging cohérente (associer des étiquettes comme 'équipe', 'projet' ou 'environnement' à chaque ressource cloud) facilite l'attribution précise des coûts à l'équipe ou au projet réellement responsable de leur consommation.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : associer des étiquettes cohérentes (équipe, projet, environnement) à chaque ressource permet ensuite de filtrer et de regrouper les coûts facturés selon ces critères, facilitant grandement l'attribution précise des dépenses à l'équipe ou au projet réellement responsable de leur consommation.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément l'intérêt principal d'une stratégie de tagging cohérente dans une démarche d'optimisation et de gouvernance des coûts cloud."
+      },
+      "memory_tip": "Un tagging cohérent permet de regrouper et d'attribuer précisément les coûts à l'équipe ou au projet responsable.",
+      "concept_tested": "interet_tagging_couts"
+    },
+    {
+      "id_temp": "couts-cloud-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette description d'un outil de suivi des dépenses cloud.",
+      "code_snippet": "Un ___ configuré chez un fournisseur cloud permet de définir un montant de dépense mensuel prévu, déclenchant une alerte automatique dès qu'un pourcentage défini de ce montant est atteint ou dépassé, avant même la réception de la facture complète en fin de mois.",
+      "choices": [
+        { "id": "a", "text": "registre", "is_correct": false },
+        { "id": "b", "text": "budget", "is_correct": true },
+        { "id": "c", "text": "sous-réseau", "is_correct": false },
+        { "id": "d", "text": "rôle IAM", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un budget cloud définit un montant de dépense mensuel prévu, déclenchant une alerte automatique dès qu'un pourcentage défini (par exemple 80% ou 100%) de ce montant est atteint ou dépassé, permettant une détection précoce d'une dérive de coûts, bien avant la réception de la facture complète.",
+      "wrong_answer_explanations": {
+        "a": "Un registre héberge des images de conteneurs ; il n'a aucun rapport avec le suivi ou l'alerte sur les dépenses cloud.",
+        "c": "Un sous-réseau est un concept d'organisation réseau au sein d'un VPC ; il n'a aucun rapport avec le suivi des dépenses.",
+        "d": "Un rôle IAM gère des permissions d'accès ; il n'a aucun rapport avec la définition d'un montant de dépense prévu et son suivi."
+      },
+      "memory_tip": "Un budget cloud alerte automatiquement dès qu'un seuil de dépense défini est atteint, avant la facture complète.",
+      "concept_tested": "definition_budget_cloud"
+    },
+    {
+      "id_temp": "couts-cloud-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que suggère cette observation dans une démarche de rightsizing ?",
+      "code_snippet": "// Une instance de type 'large' (8 vCPU, 32 Go de RAM) affiche, sur les 3 derniers mois,\n// une utilisation moyenne de 8% du CPU et 12% de la RAM, sans jamais dépasser 15%\n// sur l'une ou l'autre de ces deux métriques, même lors des pics de trafic observés.",
+      "choices": [
+        { "id": "a", "text": "Qu'il faut immédiatement doubler la taille de cette instance, une utilisation aussi faible indiquant systématiquement un risque de saturation imminente.", "is_correct": false },
+        { "id": "b", "text": "Que cette instance est parfaitement dimensionnée et ne doit surtout pas être modifiée, une utilisation faible étant toujours signe d'une bonne pratique cloud.", "is_correct": false },
+        { "id": "c", "text": "Que cette instance est probablement surdimensionnée par rapport à son usage réel (jamais plus de 15% d'utilisation, même lors des pics) ; migrer vers un type d'instance plus petit permettrait probablement de réduire significativement les coûts, tout en conservant une marge de sécurité suffisante par rapport à l'usage réellement observé.", "is_correct": true },
+        { "id": "d", "text": "Que cette instance devrait être supprimée immédiatement et sans autre analyse, une utilisation inférieure à 15% signalant toujours une ressource totalement inutile.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une utilisation systématiquement faible (jamais plus de 15% du CPU ou de la RAM, même lors des pics observés sur 3 mois) suggère que cette instance est probablement surdimensionnée par rapport à son besoin réel. Migrer vers un type d'instance plus petit permettrait probablement de réduire significativement les coûts, tout en conservant une marge de sécurité raisonnable par rapport à l'usage réellement constaté.",
+      "wrong_answer_explanations": {
+        "a": "Une utilisation faible n'indique en rien un risque de saturation imminente ; c'est au contraire un signe de surdimensionnement, suggérant une réduction plutôt qu'une augmentation de taille.",
+        "b": "Une utilisation faible et constante suggère justement un potentiel d'optimisation (réduction de taille), pas une confirmation que le dimensionnement actuel est optimal ; c'est même l'inverse d'une bonne pratique de rightsizing.",
+        "d": "Une utilisation faible ne signifie pas que la ressource est inutile ; elle peut rester nécessaire pour l'application, simplement avec un dimensionnement excessif par rapport à ce besoin réel, d'où l'intérêt d'un rightsizing plutôt qu'une suppression pure et simple."
+      },
+      "memory_tip": "Une utilisation constamment faible, même lors des pics, suggère un surdimensionnement à corriger par rightsizing, pas une suppression ni un doublement de taille.",
+      "concept_tested": "interpretation_donnees_rightsizing"
+    },
+    {
+      "id_temp": "couts-cloud-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept d'optimisation des coûts cloud à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Rightsizing", "right": "Ajuste le type et la taille des ressources pour correspondre précisément à l'usage réel observé" },
+        { "left": "Tagging de coûts", "right": "Associe des étiquettes (équipe, projet, environnement) aux ressources, facilitant l'attribution précise des coûts" },
+        { "left": "Budget cloud", "right": "Définit un montant de dépense prévu, déclenchant une alerte automatique en cas de dépassement d'un seuil" },
+        { "left": "Plan d'épargne (savings plan)", "right": "Engagement sur un volume d'utilisation ou une durée, en échange d'un tarif réduit par rapport au tarif à la demande" }
+      ],
+      "correct_answer_explanation": "Ces pratiques forment les leviers courants d'optimisation des coûts cloud : ajuster le dimensionnement (rightsizing), attribuer les coûts (tagging), surveiller les dépenses (budget), et réduire les tarifs sur les charges prévisibles (plans d'épargne).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Rightsizing ajuste le dimensionnement, tagging attribue les coûts, budget surveille les dépenses, plan d'épargne réduit le tarif sur l'engagement.",
+      "concept_tested": "concepts_optimisation_couts_cloud"
+    },
+    {
+      "id_temp": "couts-cloud-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi l'optimisation des coûts cloud (souvent appelée 'FinOps') est-elle généralement présentée comme une responsabilité partagée entre les équipes techniques et les équipes financières, plutôt qu'une tâche confiée exclusivement à l'une ou l'autre ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une équipe financière est techniquement incapable de lire la moindre facture cloud sans l'intervention directe d'un développeur.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une équipe technique n'a techniquement jamais accès aux informations de facturation d'un compte cloud, quel que soit le fournisseur.", "is_correct": false },
+        { "id": "c", "text": "Parce que les fournisseurs cloud imposent contractuellement la présence d'au moins un représentant financier dans toute décision technique liée à l'infrastructure.", "is_correct": false },
+        { "id": "d", "text": "Parce que les équipes techniques comprennent le mieux les choix d'architecture ayant un impact direct sur les coûts (type d'instance, stratégie de mise à l'échelle, classe de stockage...), tandis que les équipes financières apportent la visibilité budgétaire globale et les priorités de l'organisation ; combiner ces deux perspectives permet des décisions d'optimisation à la fois techniquement pertinentes et alignées sur les priorités financières réelles.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Les équipes techniques comprennent le mieux les choix d'architecture ayant un impact direct sur les coûts (type d'instance, stratégie de mise à l'échelle, classe de stockage...), tandis que les équipes financières apportent la visibilité budgétaire globale et les priorités stratégiques de l'organisation. Combiner ces deux perspectives complémentaires permet des décisions d'optimisation à la fois techniquement pertinentes et réellement alignées sur les priorités financières de l'organisation.",
+      "wrong_answer_explanations": {
+        "a": "Une équipe financière peut parfaitement consulter et analyser une facture cloud de façon autonome, notamment grâce à des outils de reporting dédiés ; ce n'est pas une incapacité technique nécessitant systématiquement un développeur.",
+        "b": "De nombreux fournisseurs cloud donnent accès aux informations de facturation à des identités IAM appropriées, y compris techniques, selon les permissions accordées ; ce n'est pas une restriction systématique et universelle.",
+        "c": "Aucun fournisseur cloud n'impose contractuellement la présence d'un représentant financier dans les décisions techniques d'architecture ; c'est une pratique organisationnelle volontaire, pas une obligation contractuelle du fournisseur."
+      },
+      "memory_tip": "FinOps combine l'expertise technique sur l'impact des choix d'architecture et la visibilité budgétaire globale des équipes financières.",
+      "concept_tested": "interet_responsabilite_partagee_finops"
+    },
+    {
+      "id_temp": "couts-cloud-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi cette absence totale de tagging complique-t-elle sérieusement l'investigation de cette hausse de facturation inhabituelle ?",
+      "code_snippet": "1: # Une facture cloud mensuelle inhabituellement élevée est détectée.\n2: # Aucune ressource du compte cloud (instances, bases de données, buckets...)\n3: # n'est associée à la moindre étiquette (tag) permettant d'identifier\n4: # l'équipe, le projet ou l'environnement responsable de sa création.",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 4 : sans la moindre étiquette associée aux ressources, il devient extrêmement difficile de déterminer rapidement quelle équipe, quel projet ou quel environnement est réellement à l'origine de cette hausse de coûts, obligeant à examiner manuellement chaque ressource individuellement plutôt que de simplement filtrer et regrouper les coûts par équipe ou projet responsable, ce qu'un tagging cohérent aurait permis de faire immédiatement.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1 : une facture cloud mensuelle ne peut techniquement jamais dépasser un montant fixe, quelle que soit la consommation réelle de ressources.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : il est techniquement impossible d'associer une étiquette à un bucket de stockage, contrairement aux instances de calcul.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : un environnement (comme 'production' ou 'développement') ne peut techniquement jamais être utilisé comme critère de regroupement des coûts cloud.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans la moindre étiquette associée aux ressources, il devient extrêmement difficile de déterminer rapidement quelle équipe, quel projet ou quel environnement est réellement à l'origine d'une hausse de coûts. L'équipe doit alors examiner manuellement chaque ressource individuellement, un processus lent et fastidieux, plutôt que de simplement filtrer et regrouper les coûts par équipe ou projet responsable via les outils de facturation du fournisseur, ce qu'un tagging cohérent aurait permis de faire quasi instantanément.",
+      "wrong_answer_explanations": {
+        "b": "Une facture cloud n'est jamais plafonnée à un montant fixe par défaut ; elle reflète directement la consommation réelle de ressources, qui peut varier significativement d'un mois à l'autre.",
+        "c": "Un bucket de stockage peut parfaitement être associé à des étiquettes (tags), exactement comme une instance de calcul ; ce n'est pas une limitation technique propre à ce type de ressource.",
+        "d": "L'environnement (production, développement, staging...) est justement l'un des critères de tagging les plus couramment utilisés pour regrouper et analyser les coûts cloud ; ce n'est pas une restriction technique empêchant cet usage."
+      },
+      "memory_tip": "Sans tagging cohérent, identifier l'origine d'une hausse de coûts nécessite un examen manuel fastidieux, plutôt qu'un simple filtrage par équipe ou projet.",
+      "concept_tested": "risque_absence_tagging_investigation_couts"
+    },
+    {
+      "id_temp": "couts-cloud-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes de mise en place d'une discipline d'optimisation des coûts cloud.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "S'engager sur des plans d'épargne ou des instances réservées pour les charges de travail stables et prévisibles" },
+        { "id": "b", "text": "Mettre en place une stratégie de tagging cohérente sur l'ensemble des ressources" },
+        { "id": "c", "text": "Examiner régulièrement les recommandations de rightsizing basées sur l'usage réel observé" },
+        { "id": "d", "text": "Configurer des budgets et des alertes de dépassement pour chaque équipe ou projet" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On met d'abord en place une stratégie de tagging cohérente, puis des budgets et alertes pour chaque équipe ou projet. Les recommandations de rightsizing sont ensuite examinées régulièrement, avant de s'engager sur des plans d'épargne ou des instances réservées pour les charges de travail identifiées comme stables et prévisibles.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Tagging cohérent → budgets et alertes → rightsizing régulier → engagements de réservation pour les charges stables.",
+      "concept_tested": "ordre_mise_en_place_discipline_couts"
+    },
+    {
+      "id_temp": "couts-cloud-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Une fois qu'une organisation s'est engagée sur un plan d'épargne (savings plan) ou une instance réservée pour un an, elle est totalement libre d'ajuster cet engagement à tout moment sans aucune conséquence financière, exactement comme pour une instance à la demande.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : un engagement de réservation ou un plan d'épargne implique généralement un engagement financier réel sur la durée choisie, avec une flexibilité d'ajustement limitée et potentiellement des conséquences (perte de la réduction tarifaire, pénalités selon les conditions) en cas de modification anticipée, contrairement à une instance à la demande qui ne comporte aucun engagement de ce type.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : c'est précisément la contrepartie du tarif réduit obtenu via un engagement de réservation ou un plan d'épargne, une flexibilité bien moindre qu'avec une instance à la demande sans engagement."
+      },
+      "memory_tip": "Un engagement de réservation implique une flexibilité réduite et un risque financier en cas d'ajustement anticipé, contrairement à l'instance à la demande.",
+      "concept_tested": "limite_flexibilite_engagement_reservation"
+    },
+    {
+      "id_temp": "couts-cloud-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette description d'une politique de stockage automatisant la réduction des coûts.",
+      "code_snippet": "Une politique de ___ appliquée à un bucket de stockage déplace automatiquement les objets vers une classe de stockage moins coûteuse après un certain délai (par exemple, vers une classe archive après 90 jours sans accès), sans intervention manuelle répétée de l'équipe.",
+      "choices": [
+        { "id": "a", "text": "réplication", "is_correct": false },
+        { "id": "b", "text": "cycle de vie", "is_correct": true },
+        { "id": "c", "text": "chiffrement", "is_correct": false },
+        { "id": "d", "text": "verrouillage", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une politique de cycle de vie (lifecycle) déplace automatiquement les objets d'un bucket vers une classe de stockage moins coûteuse après un délai défini sans accès, sans intervention manuelle répétée, automatisant ainsi une optimisation de coûts qui serait autrement fastidieuse à appliquer objet par objet.",
+      "wrong_answer_explanations": {
+        "a": "Une politique de réplication copie des objets vers un autre emplacement ou une autre région ; elle ne change en rien leur classe de stockage tarifaire.",
+        "c": "Une politique de chiffrement protège la confidentialité du contenu stocké ; elle n'a aucun rapport avec le changement automatique de classe de stockage selon la fréquence d'accès.",
+        "d": "Une politique de verrouillage empêche la modification ou la suppression d'objets pendant une durée définie ; elle n'a aucun rapport avec le changement automatique de classe de stockage."
+      },
+      "memory_tip": "Une politique de cycle de vie automatise le déplacement d'objets vers une classe de stockage moins coûteuse selon la fréquence d'accès réelle.",
+      "concept_tested": "definition_politique_cycle_de_vie"
+    },
+    {
+      "id_temp": "couts-cloud-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Une application a un trafic de base stable et prévisible tout au long de la journée, avec des pics occasionnels et imprévisibles. Quelle approche combinée permettrait d'optimiser les coûts tout en gérant ces pics ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Utiliser exclusivement des instances à la demande pour l'intégralité du trafic, base stable comme pics, sans jamais recourir à un engagement de réservation.", "is_correct": false },
+        { "id": "b", "text": "Utiliser exclusivement des instances réservées, y compris pour couvrir l'intégralité des pics de trafic les plus élevés jamais observés, même rares.", "is_correct": false },
+        { "id": "c", "text": "Couvrir le trafic de base stable et prévisible avec des instances réservées ou un plan d'épargne (tarif réduit pour un engagement adapté à une charge constante), tout en laissant un groupe d'auto-scaling ajouter des instances à la demande (ou spot, si la tolérance aux interruptions le permet) uniquement lors des pics occasionnels, combinant ainsi économies sur la charge prévisible et flexibilité pour l'imprévisible.", "is_correct": true },
+        { "id": "d", "text": "Supprimer entièrement l'application pendant les heures sans trafic, en la recréant automatiquement dès qu'un nouveau pic est détecté.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Couvrir le trafic de base stable et prévisible avec des instances réservées ou un plan d'épargne permet de bénéficier d'un tarif réduit sur cette charge constante et connue à l'avance. Laisser un groupe d'auto-scaling ajouter des instances à la demande (ou spot, selon la tolérance aux interruptions) uniquement lors des pics occasionnels et imprévisibles évite de payer un engagement de réservation pour une capacité rarement utilisée, combinant ainsi le meilleur des deux approches.",
+      "wrong_answer_explanations": {
+        "a": "N'utiliser que des instances à la demande, même pour la charge de base stable et prévisible, renonce à la réduction tarifaire que permettrait un engagement de réservation adapté à cette charge constante et connue.",
+        "b": "Réserver une capacité couvrant l'intégralité des pics les plus élevés reviendrait à payer en continu pour une capacité largement inutilisée le reste du temps, annulant les bénéfices économiques attendus de cette réservation.",
+        "d": "Recréer entièrement une application à chaque pic de trafic serait bien trop lent pour répondre efficacement à un pic soudain et imprévisible ; l'auto-scaling ajoute des instances à des applications déjà en cours d'exécution, sans reconstruction complète depuis zéro."
+      },
+      "memory_tip": "Combiner instances réservées pour la charge de base stable et auto-scaling à la demande pour les pics optimise les coûts tout en gardant de la flexibilité.",
+      "concept_tested": "combinaison_reserve_et_autoscaling"
+    },
+    {
+      "id_temp": "couts-cloud-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Quelle économie quotidienne représente l'usage d'instances réservées plutôt qu'à la demande pour couvrir ce seul trafic de base stable, sur ces 4 instances tournant 24h/24 ?",
+      "code_snippet": "// Trafic de base stable : nécessite 4 instances en permanence, 24h/24\n// Instance à la demande : 0,10 $/heure ; Instance réservée équivalente : 0,06 $/heure (engagement 1 an)\n//\n// Sur 24 heures, ces 4 instances de base tournent en continu.",
+      "choices": [
+        { "id": "a", "text": "Aucune économie réelle, une instance réservée coûtant en réalité toujours plus cher qu'une instance à la demande équivalente sur une aussi courte période de 24 heures.", "is_correct": false },
+        { "id": "b", "text": "0,16 $ d'économie au total sur la journée, le nombre d'instances n'ayant aucune influence sur le calcul de l'économie réalisée.", "is_correct": false },
+        { "id": "c", "text": "9,60 $ d'économie, mais uniquement au-delà de la première semaine complète d'utilisation continue de ces instances réservées.", "is_correct": false },
+        { "id": "d", "text": "3,84 $ d'économie sur 24 heures (4 instances × 24 heures × (0,10 $ - 0,06 $) = 4 × 24 × 0,04 = 3,84 $), cette économie se répétant chaque jour tant que ces 4 instances continuent de couvrir ce même trafic de base stable, justifiant l'engagement pris sur une charge prévisible et constante.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'écart tarifaire par instance et par heure est de 0,10 $ - 0,06 $ = 0,04 $. Sur 4 instances tournant 24 heures sur 24, cela représente 4 × 24 × 0,04 $ = 3,84 $ d'économie quotidienne, une économie qui se répète chaque jour tant que ces 4 instances continuent de couvrir ce même trafic de base stable, justifiant pleinement l'engagement pris sur cette charge prévisible et constante dans le temps.",
+      "wrong_answer_explanations": {
+        "a": "Une instance réservée est justement conçue pour coûter moins cher qu'une instance à la demande équivalente, en échange d'un engagement sur la durée ; ce n'est pas plus cher, même calculé sur une seule journée.",
+        "b": "Ce calcul ignore à tort le nombre d'instances (4) concernées ; l'économie totale doit être multipliée par ce nombre d'instances tournant simultanément, pas calculée pour une seule instance uniquement.",
+        "c": "L'économie liée à la différence de tarif horaire s'applique dès le premier jour d'utilisation, sans attendre une semaine complète ; il n'existe pas de délai de carence de ce type avant que l'économie ne s'applique réellement."
+      },
+      "memory_tip": "L'économie totale d'un tarif réservé se calcule en multipliant l'écart de tarif horaire par le nombre d'instances ET par la durée réelle d'utilisation.",
+      "concept_tested": "calcul_economie_instances_reservees"
+    },
+    {
+      "id_temp": "couts-cloud-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi cet engagement de réservation, basé sur le pic maximal plutôt que sur le trafic de base habituel, risque-t-il d'annuler les bénéfices économiques attendus d'une instance réservée ?",
+      "code_snippet": "1: # L'équipe finance décide de réserver, sur un engagement d'un an, une capacité\n2: # d'instances correspondant au pic de trafic maximal observé lors du Black Friday,\n3: # cette capacité réservée étant appliquée en permanence tout au long de l'année,\n4: # alors que ce pic ne survient qu'une seule journée par an.",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 4 : réserver une capacité correspondant au pic maximal annuel, appliquée en permanence toute l'année, revient à payer pour une capacité largement surdimensionnée et inutilisée la majeure partie du temps (364 jours sur 365) ; le tarif réduit de la réservation ne compense alors absolument pas le fait de payer en continu pour des ressources dont le besoin réel ne survient qu'une seule journée par an, annulant l'intérêt économique de cette réservation.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : un engagement de réservation ne peut techniquement jamais être basé sur un pic de trafic, uniquement sur une moyenne annuelle fixe.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : il est techniquement impossible qu'un pic de trafic ne survienne qu'une seule journée par an, tout pic devant nécessairement se répéter au moins une fois par mois.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : une capacité réservée ne peut techniquement pas être appliquée en continu sur toute une année, la durée maximale d'un engagement étant limitée à 30 jours consécutifs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Réserver une capacité correspondant au pic maximal annuel (Black Friday), appliquée en permanence tout au long de l'année, revient à payer pour une capacité largement surdimensionnée et inutilisée la majeure partie du temps (364 jours sur 365). Le tarif réduit de la réservation ne compense absolument pas le fait de payer en continu pour des ressources dont le besoin réel ne survient qu'une seule journée par an, annulant totalement l'intérêt économique attendu de cette réservation. Il aurait fallu réserver une capacité correspondant au trafic de base habituel, en couvrant le pic ponctuel via de l'auto-scaling à la demande, comme vu précédemment.",
+      "wrong_answer_explanations": {
+        "b": "Un engagement de réservation peut techniquement être basé sur n'importe quelle capacité choisie par l'organisation, y compris (à tort) un pic de trafic ; ce n'est pas une restriction technique empêchant ce choix, seulement une décision économiquement inadaptée.",
+        "c": "Un pic de trafic annuel ponctuel et unique (comme le Black Friday) est un scénario parfaitement réaliste et courant pour de nombreuses entreprises ; ce n'est pas une impossibilité technique ou statistique.",
+        "d": "Une capacité réservée peut parfaitement être appliquée en continu sur une durée d'un an complet, c'est même l'objet même d'un engagement de réservation annuel ; il n'existe pas de limitation à 30 jours consécutifs."
+      },
+      "memory_tip": "Réserver une capacité basée sur un pic rare, appliquée en continu toute l'année, annule les bénéfices économiques attendus d'une réservation adaptée au trafic de base réel.",
+      "concept_tested": "risque_sur_engagement_reservation_base_sur_pic"
+    },
+    {
+      "id_temp": "couts-cloud-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "FinOps", "right": "Discipline et culture partagée entre équipes techniques et financières visant à optimiser en continu les coûts cloud" },
+        { "left": "Politique de cycle de vie (stockage)", "right": "Déplace automatiquement des objets vers une classe de stockage moins coûteuse après un certain délai sans accès" },
+        { "left": "Sur-engagement de réservation", "right": "Réserver une capacité basée sur un pic rare plutôt que sur le trafic de base habituel, annulant les bénéfices économiques attendus" },
+        { "left": "Combinaison réservé + auto-scaling", "right": "Couvre le trafic de base stable avec des instances réservées, et les pics occasionnels avec des instances à la demande ou spot" }
+      ],
+      "correct_answer_explanation": "Ces concepts illustrent la discipline FinOps en pratique : une culture partagée (FinOps), des mécanismes d'automatisation du stockage (cycle de vie), un piège à éviter (sur-engagement), et une combinaison efficace de stratégies (réservé + auto-scaling).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "FinOps est la culture globale, cycle de vie automatise le stockage, sur-engagement est un piège à éviter, réservé+auto-scaling combine efficacement les deux besoins.",
+      "concept_tested": "concepts_finops_synthese"
+    },
+    {
+      "id_temp": "couts-cloud-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi l'optimisation des coûts cloud est-elle généralement présentée comme une discipline continue à maintenir dans le temps, plutôt qu'un projet ponctuel réalisé une seule fois puis considéré comme terminé ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un fournisseur cloud modifie techniquement ses tarifs de façon aléatoire et imprévisible chaque semaine, rendant toute optimisation immédiatement obsolète.", "is_correct": false },
+        { "id": "b", "text": "Parce que l'usage réel d'une infrastructure évolue constamment (nouvelles ressources créées, trafic changeant, charges de travail abandonnées mais jamais nettoyées) ; une optimisation réalisée à un instant donné (rightsizing, réservations adaptées à la charge du moment) peut rapidement devenir obsolète si elle n'est jamais réexaminée, nécessitant un suivi régulier plutôt qu'une action isolée et définitive.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'il est techniquement impossible d'automatiser la moindre partie de cette optimisation, chaque ajustement devant être réalisé manuellement à chaque fois.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une organisation n'a techniquement le droit d'optimiser ses coûts cloud qu'une seule fois par an, selon les conditions contractuelles standard des fournisseurs cloud.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'usage réel d'une infrastructure cloud évolue constamment : de nouvelles ressources sont créées, le trafic change au fil du temps, et certaines charges de travail sont parfois abandonnées sans être proprement nettoyées. Une optimisation réalisée à un instant donné (comme un rightsizing ou des réservations adaptées à la charge du moment) peut donc rapidement devenir obsolète si elle n'est jamais réexaminée, ce qui nécessite un suivi et un ajustement réguliers plutôt qu'une action isolée et considérée comme définitivement terminée.",
+      "wrong_answer_explanations": {
+        "a": "Les tarifs d'un fournisseur cloud évoluent généralement de façon annoncée et progressive, pas aléatoirement chaque semaine ; ce n'est pas la principale raison pour laquelle l'optimisation doit rester continue.",
+        "c": "De nombreux aspects de l'optimisation des coûts peuvent au contraire être partiellement automatisés (alertes de budget, politiques de cycle de vie, recommandations de rightsizing) ; ce n'est pas une action purement manuelle à chaque fois.",
+        "d": "Aucune restriction contractuelle standard de ce type n'existe chez les fournisseurs cloud ; une organisation peut ajuster ses ressources et ses engagements aussi souvent que nécessaire, dans les limites de ses propres engagements de réservation en cours."
+      },
+      "memory_tip": "L'usage réel d'une infrastructure évolue constamment : une optimisation ponctuelle devient vite obsolète sans suivi régulier.",
+      "concept_tested": "necessite_optimisation_continue_couts"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Rightsizing",
+      "short_definition": "Ajustement du type et de la taille des ressources pour correspondre précisément à l'usage réel observé.",
+      "concrete_example": "Remplacer une instance 'large' utilisée à 8% de son CPU par un type d'instance plus petit et moins coûteux."
+    },
+    {
+      "term": "Tagging de coûts",
+      "short_definition": "Association d'étiquettes (équipe, projet, environnement) aux ressources, facilitant l'attribution précise des coûts.",
+      "concrete_example": "Une instance taguée team=paiement, env=production, permettant de filtrer les coûts par équipe."
+    },
+    {
+      "term": "FinOps",
+      "short_definition": "Discipline et culture partagée entre équipes techniques et financières visant à optimiser en continu les coûts cloud.",
+      "concrete_example": "Une réunion mensuelle entre l'équipe technique et l'équipe finance pour revoir les recommandations de rightsizing."
+    },
+    {
+      "term": "Plan d'épargne / instance réservée",
+      "short_definition": "Engagement sur un volume d'utilisation ou une durée, en échange d'un tarif réduit par rapport au tarif à la demande.",
+      "concrete_example": "Réserver 4 instances pour un an à 0,06 $/heure au lieu de 0,10 $/heure à la demande, pour couvrir un trafic de base stable."
+    }
+  ]
+}

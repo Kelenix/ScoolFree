@@ -1,0 +1,351 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "avance",
+  "module": "Bases de données NoSQL — Concepts vs relationnel",
+  "lesson": {
+    "title": "Choisir entre structure rigide et flexibilité",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Une base de données NoSQL (Not Only SQL) désigne une famille de systèmes de stockage ne suivant pas le modèle relationnel classique en tables, offrant souvent plus de flexibilité de structure au prix de certaines garanties de cohérence stricte."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une base de données orientée documents (comme MongoDB) stocke des enregistrements sous forme de documents proches de JSON, chacun pouvant avoir une structure légèrement différente, contrairement à une table relationnelle où toutes les lignes partagent rigoureusement les mêmes colonnes."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Une base relationnelle privilégie la normalisation (éviter la duplication de données, via des relations entre tables), alors qu'une base NoSQL orientée documents privilégie souvent la dénormalisation (regrouper des données liées dans un même document), optimisant la lecture au prix d'une possible duplication."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Une base relationnelle fonctionne comme un classeur strictement organisé avec des fiches identiques pour chaque catégorie, alors qu'une base orientée documents ressemble à une pile de dossiers où chaque dossier peut contenir des informations organisées légèrement différemment selon son contenu réel."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "nosql-001",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Qu'est-ce qui différencie fondamentalement une base de données orientée documents (comme MongoDB) d'une base de données relationnelle classique ?",
+      "code_snippet": "{ \"_id\": 1, \"nom\": \"Alex\", \"adresses\": [{ \"ville\": \"Lyon\" }, { \"ville\": \"Paris\" }] }",
+      "choices": [
+        { "id": "a", "text": "Une base orientée documents stocke des enregistrements sous forme de documents pouvant avoir une structure légèrement différente les uns des autres, plutôt que des lignes devant toutes partager rigoureusement les mêmes colonnes comme dans une table relationnelle.", "is_correct": true },
+        { "id": "b", "text": "Une base orientée documents ne peut techniquement stocker aucune donnée numérique, uniquement du texte.", "is_correct": false },
+        { "id": "c", "text": "Une base orientée documents élimine complètement le besoin d'un serveur pour fonctionner.", "is_correct": false },
+        { "id": "d", "text": "Une base orientée documents ne peut être interrogée que par un unique client à la fois, jamais plusieurs simultanément.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Dans une base relationnelle, toutes les lignes d'une même table partagent rigoureusement le même ensemble de colonnes, défini à l'avance par le schéma. Dans une base orientée documents, chaque document (proche d'un objet JSON) peut avoir une structure légèrement différente des autres documents de la même collection, offrant une flexibilité que le modèle relationnel strict ne permet pas nativement, comme illustré ici avec un tableau imbriqué d'adresses directement au sein du document.",
+      "wrong_answer_explanations": {
+        "b": "Une base orientée documents peut stocker toutes sortes de types de données (nombres, texte, booléens, tableaux, objets imbriqués), exactement comme une base relationnelle ; ce n'est pas une limitation technique de ce type de stockage.",
+        "c": "Une base orientée documents nécessite tout autant un serveur (ou un processus dédié) pour fonctionner qu'une base relationnelle classique ; ce n'est pas une différence entre ces deux approches.",
+        "d": "Une base orientée documents peut être interrogée simultanément par de nombreux clients, exactement comme une base relationnelle, sans limitation à un seul client à la fois."
+      },
+      "memory_tip": "Une base orientée documents autorise une structure flexible par document, contrairement aux colonnes rigoureusement identiques d'une table relationnelle.",
+      "concept_tested": "difference_document_vs_relationnel"
+    },
+    {
+      "id_temp": "nosql-002",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : une base orientée documents privilégie souvent la dénormalisation (regrouper des données liées dans un même document), optimisant la lecture au prix d'une possible duplication de certaines données.",
+      "code_snippet": "{ \"commandeId\": 1, \"produit\": \"Clavier\", \"client\": { \"nom\": \"Alex\", \"email\": \"alex@exemple.com\" } }",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. Ici, les informations du client (nom, email) sont directement intégrées dans le document de la commande, plutôt que d'être stockées séparément et reliées via une clé étrangère comme dans un modèle relationnel normalisé. Cela permet de récupérer toutes les informations nécessaires en une seule lecture du document, sans avoir besoin d'une jointure, au prix d'une possible duplication : si plusieurs commandes du même client existent, ses informations (nom, email) seraient répétées dans chaque document de commande, plutôt que centralisées une seule fois dans une table utilisateurs séparée.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une caractéristique fréquente des bases orientées documents, où la dénormalisation (regrouper des données liées) est une pratique courante, précisément pour optimiser la lecture en évitant des jointures."
+      },
+      "memory_tip": "La dénormalisation regroupe des données liées dans un même document, optimisant la lecture au prix d'une possible duplication.",
+      "concept_tested": "denormalisation_bases_documents"
+    },
+    {
+      "id_temp": "nosql-003",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le terme désignant la pratique consistant à organiser des données relationnelles pour éviter leur duplication, via des relations entre tables distinctes.",
+      "code_snippet": "La ___ organise les données pour éviter leur duplication, en séparant les informations en tables reliées entre elles.",
+      "choices": [
+        { "id": "a", "text": "compression", "is_correct": false },
+        { "id": "b", "text": "normalisation", "is_correct": true },
+        { "id": "c", "text": "authentification", "is_correct": false },
+        { "id": "d", "text": "pagination", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La normalisation est le principe consistant à organiser les données relationnelles pour éviter leur duplication, en séparant les informations en tables distinctes reliées entre elles via des clés primaires et étrangères, une approche privilégiée par les bases de données relationnelles classiques, par opposition à la dénormalisation souvent pratiquée dans les bases orientées documents.",
+      "wrong_answer_explanations": {
+        "a": "La compression réduit la taille physique des données stockées, un concept technique distinct de l'organisation logique des données pour éviter leur duplication.",
+        "c": "L'authentification vérifie l'identité d'un utilisateur, un concept de sécurité totalement distinct de l'organisation des données pour éviter leur duplication.",
+        "d": "La pagination limite le nombre de résultats renvoyés par une requête, un concept distinct de l'organisation structurelle des données elles-mêmes."
+      },
+      "memory_tip": "La normalisation évite la duplication de données en les séparant en tables reliées, une approche typique des bases relationnelles.",
+      "concept_tested": "definition_normalisation"
+    },
+    {
+      "id_temp": "nosql-004",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec cette collection de documents MongoDB, contenant des structures légèrement différentes, que se passe-t-il lors d'une requête cherchant tous les documents ayant une propriété 'telephone' ?",
+      "code_snippet": "{ \"_id\": 1, \"nom\": \"Alex\", \"telephone\": \"0600000000\" }\n{ \"_id\": 2, \"nom\": \"Sam\" }\n\ndb.utilisateurs.find({ telephone: { $exists: true } });",
+      "choices": [
+        { "id": "a", "text": "Une erreur est levée, car tous les documents d'une même collection doivent techniquement posséder exactement les mêmes propriétés.", "is_correct": false },
+        { "id": "b", "text": "Seul le document avec _id 1 est renvoyé, car c'est le seul possédant effectivement la propriété telephone ; le document _id 2, ne l'ayant jamais définie, est naturellement exclu de ce résultat.", "is_correct": true },
+        { "id": "c", "text": "Les deux documents sont renvoyés, la propriété manquante étant automatiquement remplie avec une valeur vide par défaut.", "is_correct": false },
+        { "id": "d", "text": "Aucun document n'est renvoyé, car une collection ne peut techniquement pas contenir de documents aux structures différentes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une collection orientée documents autorise justement des documents de structures différentes : ici, le document _id 1 possède la propriété telephone, alors que le document _id 2 ne la possède pas du tout. La requête utilisant $exists: true filtre précisément les documents possédant réellement cette propriété, renvoyant donc uniquement le document _id 1, sans qu'aucune erreur ne soit levée par cette différence de structure entre documents.",
+      "wrong_answer_explanations": {
+        "a": "Une collection orientée documents autorise justement des documents de structures différentes, sans exiger que chacun possède exactement le même ensemble de propriétés ; ce n'est pas une erreur.",
+        "c": "MongoDB ne remplit jamais automatiquement une propriété manquante avec une valeur par défaut ; une propriété absente reste simplement absente du document concerné.",
+        "d": "Une collection orientée documents peut parfaitement contenir des documents aux structures différentes ; c'est même l'une des caractéristiques centrales de ce modèle, contrairement à une table relationnelle stricte."
+      },
+      "memory_tip": "Une collection orientée documents autorise des structures différentes ; une requête filtrant sur une propriété précise n'inclut que les documents la possédant réellement.",
+      "concept_tested": "flexibilite_structure_documents_requete"
+    },
+    {
+      "id_temp": "nosql-005",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque concept lié aux bases NoSQL et relationnelles à sa définition.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Base orientée documents", "right": "Stocke des enregistrements sous forme de documents à structure flexible" },
+        { "left": "Normalisation", "right": "Sépare les données en tables reliées pour éviter leur duplication" },
+        { "left": "Dénormalisation", "right": "Regroupe des données liées dans un même enregistrement, dupliquant parfois certaines informations" },
+        { "left": "Schéma flexible", "right": "Absence de contrainte stricte imposant que tous les enregistrements partagent les mêmes propriétés" }
+      ],
+      "correct_answer_explanation": "Ces quatre concepts permettent de comparer les approches relationnelle et NoSQL orientée documents. La normalisation, typique du modèle relationnel, structure les données pour éviter la duplication. La dénormalisation, plus fréquente en NoSQL, regroupe des données liées pour optimiser la lecture, au prix d'une possible duplication. Et le schéma flexible d'une base orientée documents permet à chaque enregistrement d'avoir une structure potentiellement différente des autres.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Normalisation sépare pour éviter la duplication, dénormalisation regroupe au prix d'une duplication possible, schéma flexible autorise des structures différentes par document.",
+      "concept_tested": "vocabulaire_nosql_relationnel"
+    },
+    {
+      "id_temp": "nosql-006",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Dans quel contexte une base orientée documents, avec sa flexibilité de structure et sa tendance à la dénormalisation, est-elle souvent préférée à une base relationnelle stricte ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une base orientée documents est requise uniquement pour des applications ne manipulant aucune donnée textuelle.", "is_correct": false },
+        { "id": "b", "text": "Une base orientée documents est toujours strictement supérieure à une base relationnelle, quel que soit le contexte, sans aucune exception.", "is_correct": false },
+        { "id": "c", "text": "Une base relationnelle ne peut techniquement jamais gérer plus de quelques centaines de lignes par table.", "is_correct": false },
+        { "id": "d", "text": "Lorsque les données manipulées ont une structure susceptible d'évoluer fréquemment ou de varier significativement d'un enregistrement à l'autre, et que les lectures fréquentes bénéficieraient de regrouper des informations liées en un seul document, plutôt que de les répartir sur plusieurs tables nécessitant des jointures répétées.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une base orientée documents devient particulièrement intéressante lorsque la structure des données est susceptible d'évoluer fréquemment (ajouter un nouveau champ à certains enregistrements sans devoir modifier le schéma de toute une table), ou lorsque les informations généralement consultées ensemble (comme une commande et les détails de son client) peuvent être regroupées en un seul document, évitant les jointures répétées qui seraient nécessaires dans un modèle relationnel strict pour obtenir ces mêmes informations combinées.",
+      "wrong_answer_explanations": {
+        "a": "Une base orientée documents gère parfaitement des données textuelles, numériques, ou de tout autre type ; ce n'est pas une limitation ni une exigence liée à l'absence de texte.",
+        "b": "Aucune des deux approches n'est universellement supérieure ; chacune convient mieux à des besoins différents, selon la stabilité de structure recherchée et les exigences de cohérence.",
+        "c": "Une base relationnelle bien conçue et indexée gère couramment des millions de lignes par table sans difficulté ; ce n'est absolument pas une limitation à quelques centaines de lignes."
+      },
+      "memory_tip": "Une base orientée documents convient bien aux structures évolutives et aux données fréquemment consultées ensemble, évitant des jointures répétées.",
+      "concept_tested": "contexte_pertinent_base_documents"
+    },
+    {
+      "id_temp": "nosql-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette modélisation orientée documents, censée éviter les jointures, introduit en réalité un risque d'incohérence lors d'une mise à jour. Quelle ligne illustre le plus directement ce problème ?",
+      "code_snippet": "1: { \"commandeId\": 1, \"client\": { \"nom\": \"Alex\", \"email\": \"alex@exemple.com\" } }\n2: { \"commandeId\": 2, \"client\": { \"nom\": \"Alex\", \"email\": \"alex@exemple.com\" } }\n3: // L'email d'Alex est modifié dans une seule de ces deux commandes",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : si l'email d'Alex change, il faudrait mettre à jour cette information dans chaque document de commande où elle est dupliquée (lignes 1 et 2), sous peine d'incohérence si une seule d'entre elles est effectivement mise à jour, oubliant l'autre.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 2", "is_correct": false },
+        { "id": "d", "text": "Aucune ligne ne pose problème, cette modélisation est parfaitement sûre dans tous les cas.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En dupliquant les informations du client (nom, email) dans chaque document de commande, une mise à jour de cette information (comme un changement d'email) doit être répercutée dans tous les documents où elle apparaît, sous peine d'incohérence si une seule commande est mise à jour et pas les autres, laissant coexister des informations client différentes selon la commande consultée. C'est le compromis inhérent à la dénormalisation : elle optimise la lecture (pas de jointure nécessaire), mais complique la mise à jour cohérente d'une information dupliquée à plusieurs endroits.",
+      "wrong_answer_explanations": {
+        "b": "Ce document représente correctement une commande avec les informations du client à ce moment précis ; ce n'est pas cette ligne isolée qui pose problème, mais la mise à jour incohérente évoquée à la ligne 3.",
+        "c": "Ce document représente également correctement une commande ; le problème survient uniquement si l'une des deux occurrences dupliquées est mise à jour sans l'autre.",
+        "d": "Cette modélisation présente bien un risque réel d'incohérence lors d'une mise à jour d'une information dupliquée, un compromis à bien comprendre avant d'adopter cette approche."
+      },
+      "memory_tip": "Dupliquer une information dans plusieurs documents impose de la mettre à jour partout où elle apparaît, sous peine d'incohérence entre documents.",
+      "concept_tested": "risque_incoherence_donnees_dupliquees"
+    },
+    {
+      "id_temp": "nosql-008",
+      "format": "drag_drop",
+      "difficulty": "difficile",
+      "question_text": "Remets dans l'ordre les étapes de réflexion typiques pour choisir entre une base relationnelle et une base orientée documents pour un nouveau projet.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Analyser la structure réelle des données : est-elle stable et bien définie, ou susceptible de varier significativement ?" },
+        { "id": "b", "text": "Évaluer les besoins de cohérence : les relations entre données doivent-elles être garanties strictement (comme des transactions financières) ?" },
+        { "id": "c", "text": "Considérer les patterns de lecture attendus : les données liées sont-elles généralement lues ensemble, bénéficiant d'un regroupement ?" },
+        { "id": "d", "text": "Choisir l'approche (relationnelle, orientée documents, ou une combinaison des deux) la mieux adaptée à ces besoins réels identifiés." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Choisir entre une base relationnelle et une base orientée documents suit cette démarche réfléchie : analyser d'abord la stabilité réelle de la structure des données, évaluer ensuite les besoins de cohérence stricte entre différentes entités, considérer les patterns de lecture attendus (données consultées ensemble ou séparément), puis choisir l'approche la mieux adaptée à ces besoins réels, plutôt que de suivre une mode ou une préférence arbitraire sans analyse préalable du contexte réel du projet.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Analyser la stabilité de structure, les besoins de cohérence, et les patterns de lecture, avant de choisir l'approche la mieux adaptée au contexte réel.",
+      "concept_tested": "demarche_choix_relationnel_vs_documents"
+    },
+    {
+      "id_temp": "nosql-009",
+      "format": "vrai_faux",
+      "difficulty": "difficile",
+      "question_text": "Affirmation : il est tout à fait possible, et même courant, d'utiliser à la fois une base de données relationnelle et une base NoSQL au sein d'une même application, chacune pour les besoins auxquels elle est la mieux adaptée.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. De nombreuses applications réelles combinent plusieurs systèmes de stockage selon les besoins précis de chaque partie du système : une base relationnelle pour des données nécessitant une cohérence stricte (comme des informations financières), une base orientée documents pour des données à structure plus flexible ou moins critique en termes de cohérence stricte (comme un catalogue de produits aux attributs variables), et éventuellement Redis pour du caching, comme vu dans un module précédent. Cette approche, parfois appelée 'polyglot persistence', permet d'exploiter les forces de chaque type de stockage pour l'usage auquel il correspond le mieux.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une pratique architecturale courante et légitime, consistant à combiner plusieurs systèmes de stockage adaptés chacun à des besoins différents au sein d'une même application."
+      },
+      "memory_tip": "Combiner plusieurs systèmes de stockage (relationnel, NoSQL, cache) selon les besoins de chaque partie d'une application est une pratique courante et légitime.",
+      "concept_tested": "combinaison_multiples_systemes_stockage"
+    },
+    {
+      "id_temp": "nosql-010",
+      "format": "fill_blank",
+      "difficulty": "difficile",
+      "question_text": "Complète le nom de la base de données orientée documents la plus couramment citée en exemple dans l'écosystème JavaScript et Node.js.",
+      "code_snippet": "___ est une base de données orientée documents largement utilisée avec Node.js.",
+      "choices": [
+        { "id": "a", "text": "MySQL", "is_correct": false },
+        { "id": "b", "text": "MongoDB", "is_correct": true },
+        { "id": "c", "text": "PostgreSQL", "is_correct": false },
+        { "id": "d", "text": "SQLite", "is_correct": false }
+      ],
+      "correct_answer_explanation": "MongoDB est l'une des bases de données orientées documents les plus couramment utilisées et citées en exemple, en particulier dans l'écosystème JavaScript et Node.js, souvent accompagnée d'un ODM (Object-Document Mapping, l'équivalent d'un ORM pour ce type de base) comme Mongoose, facilitant sa manipulation depuis du code JavaScript.",
+      "wrong_answer_explanations": {
+        "a": "MySQL est un système de gestion de bases de données relationnelles, pas une base orientée documents.",
+        "c": "PostgreSQL est également un système de gestion de bases de données relationnelles (bien qu'il propose aussi un support pour des types de données JSON), pas fondamentalement une base orientée documents.",
+        "d": "SQLite est un système de gestion de bases de données relationnelles léger, souvent utilisé pour des applications simples ou embarquées, pas une base orientée documents."
+      },
+      "memory_tip": "MongoDB est l'exemple le plus courant de base de données orientée documents dans l'écosystème JavaScript.",
+      "concept_tested": "exemple_mongodb"
+    },
+    {
+      "id_temp": "nosql-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi une base relationnelle reste-t-elle souvent préférée pour des données nécessitant des garanties de cohérence strictes, comme des transactions financières impliquant plusieurs comptes ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une base relationnelle est techniquement incapable de gérer plus d'une transaction à la fois, quel que soit le contexte.", "is_correct": false },
+        { "id": "b", "text": "Une base NoSQL orientée documents interdit complètement toute forme de transaction, quel que soit le système utilisé.", "is_correct": false },
+        { "id": "c", "text": "Les garanties de cohérence stricte offertes par les transactions ACID d'une base relationnelle (vues dans un module ultérieur) sont historiquement plus matures et largement éprouvées pour ce type de besoin critique, où une opération impliquant plusieurs entités liées doit réussir ou échouer entièrement, sans état intermédiaire incohérent.", "is_correct": true },
+        { "id": "d", "text": "Cette préférence ne concerne que les applications gérant moins de 100 transactions par jour.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les bases de données relationnelles ont historiquement été conçues et éprouvées autour de garanties de cohérence strictes (les propriétés ACID, approfondies dans un module ultérieur), particulièrement adaptées à des opérations comme un virement bancaire impliquant simultanément un débit et un crédit sur deux comptes différents, qui doivent réussir ou échouer entièrement ensemble, sans jamais laisser un état intermédiaire incohérent (un compte débité sans que l'autre ne soit crédité, par exemple). Bien que certaines bases NoSQL modernes proposent aujourd'hui des mécanismes de transaction, les bases relationnelles restent souvent le choix privilégié et le plus mature pour ce type de besoin critique.",
+      "wrong_answer_explanations": {
+        "a": "Une base relationnelle gère couramment un très grand nombre de transactions simultanées, exactement conçue pour ce type de charge ; ce n'est absolument pas une limitation technique de ce système.",
+        "b": "De nombreuses bases NoSQL modernes proposent aujourd'hui des mécanismes de transaction, au moins pour certaines opérations ; ce n'est pas une interdiction technique absolue et universelle.",
+        "d": "Cette préférence pour les garanties de cohérence stricte des bases relationnelles concerne des besoins critiques de cohérence, indépendamment du volume total de transactions traitées par l'application."
+      },
+      "memory_tip": "Les bases relationnelles offrent des garanties de cohérence stricte (ACID), historiquement matures et privilégiées pour des opérations critiques comme des transactions financières.",
+      "concept_tested": "raison_preference_relationnel_coherence_stricte"
+    },
+    {
+      "id_temp": "nosql-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Avec cette modélisation relationnelle classique nécessitant une jointure, comparée à une modélisation orientée documents dénormalisée équivalente, quelle est la différence principale de comportement pour une lecture simple d'une commande avec son client ?",
+      "code_snippet": "-- Modèle relationnel : nécessite une jointure\nSELECT * FROM commandes JOIN clients ON commandes.client_id = clients.id WHERE commandes.id = 1;\n\n// Modèle document : donnée déjà regroupée\ndb.commandes.findOne({ commandeId: 1 });",
+      "choices": [
+        { "id": "a", "text": "Aucune des deux requêtes ne peut techniquement renvoyer les informations du client concerné.", "is_correct": false },
+        { "id": "b", "text": "Les deux approches sont strictement identiques en termes de nombre d'opérations nécessaires pour obtenir le même résultat final.", "is_correct": false },
+        { "id": "c", "text": "La requête orientée documents nécessite systématiquement plus d'opérations que la requête relationnelle équivalente, quel que soit le contexte.", "is_correct": false },
+        { "id": "d", "text": "La requête relationnelle doit combiner deux tables via une jointure pour obtenir les informations complètes, alors que la requête orientée documents récupère directement toutes les informations nécessaires en une seule lecture, la donnée du client étant déjà regroupée dans le document de la commande.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La requête relationnelle doit explicitement joindre la table commandes à la table clients pour reconstituer les informations complètes, une opération supplémentaire par rapport à une simple lecture. La requête orientée documents, elle, n'a besoin que d'une seule opération de lecture (findOne), puisque les informations du client ont déjà été regroupées au sein du document de la commande lors de sa création, illustrant concrètement le compromis entre normalisation (nécessitant des jointures) et dénormalisation (favorisant une lecture directe et regroupée).",
+      "wrong_answer_explanations": {
+        "a": "Les deux requêtes sont parfaitement capables de renvoyer les informations du client, chacune selon son propre mécanisme (jointure pour l'une, regroupement préalable pour l'autre).",
+        "b": "Le nombre d'opérations diffère bien entre les deux approches : la requête relationnelle nécessite une jointure explicite entre deux tables, alors que la requête orientée documents effectue une seule lecture directe.",
+        "c": "C'est en réalité l'inverse dans cet exemple précis : la requête orientée documents nécessite ici moins d'opérations, la donnée étant déjà regroupée, contrairement à la requête relationnelle qui doit exécuter une jointure supplémentaire."
+      },
+      "memory_tip": "Une jointure relationnelle combine deux tables lors de la lecture ; un document dénormalisé regroupe déjà ces informations, évitant cette étape supplémentaire.",
+      "concept_tested": "comparaison_lecture_jointure_vs_document_regroupe"
+    },
+    {
+      "id_temp": "nosql-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette application choisit une base orientée documents pour des données nécessitant pourtant une cohérence transactionnelle stricte entre plusieurs entités liées. Quelle ligne illustre le mieux ce choix potentiellement risqué ?",
+      "code_snippet": "1: // Système de virement bancaire entre deux comptes\n2: db.comptes.updateOne({ id: compteA }, { $inc: { solde: -100 } });\n3: // Si cette ligne échoue après la précédente, le compte A est débité sans que B ne soit crédité\n4: db.comptes.updateOne({ id: compteB }, { $inc: { solde: 100 } });",
+      "choices": [
+        { "id": "a", "text": "Ligne 1", "is_correct": false },
+        { "id": "b", "text": "Ligne 3", "is_correct": false },
+        { "id": "c", "text": "Lignes 2 à 4 : ces deux opérations de mise à jour sont exécutées indépendamment l'une de l'autre, sans garantie transactionnelle les liant ; si la seconde échoue après que la première ait réussi, le compte A serait débité sans que le compte B ne soit jamais crédité, un état incohérent que ce système ne détecte ni ne corrige automatiquement.", "is_correct": true },
+        { "id": "d", "text": "Aucune ligne ne pose problème, ce code garantit déjà une cohérence parfaite entre les deux comptes.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans mécanisme transactionnel explicite liant ces deux opérations de mise à jour (garantissant que les deux réussissent ensemble, ou qu'aucune des deux ne soit appliquée en cas d'échec de l'une d'elles), un échec survenant entre les deux opérations laisserait le système dans un état incohérent : le compte A débité, mais le compte B jamais crédité, une somme d'argent effectivement perdue dans le système. C'est précisément ce type de scénario critique qui justifie souvent la préférence pour une base relationnelle avec de véritables transactions ACID pour ce genre d'opération, plutôt qu'une série d'opérations NoSQL indépendantes sans garantie transactionnelle liée.",
+      "wrong_answer_explanations": {
+        "a": "Ce commentaire descriptif n'a aucun effet sur l'exécution réelle du code ; il décrit simplement le contexte du scénario.",
+        "b": "Ce commentaire décrit correctement le risque réel du scénario ; ce n'est pas cette ligne de commentaire elle-même qui cause le problème, mais l'absence de garantie transactionnelle entre les deux opérations qu'elle décrit.",
+        "d": "Ce code ne garantit absolument aucune cohérence entre les deux opérations ; c'est justement l'absence de cette garantie qui constitue le problème central de ce scénario."
+      },
+      "memory_tip": "Des opérations liées nécessitant une cohérence stricte entre elles devraient être protégées par une véritable transaction, pas exécutées indépendamment sans garantie liée.",
+      "concept_tested": "risque_absence_transaction_operations_liees"
+    },
+    {
+      "id_temp": "nosql-014",
+      "format": "match_pairs",
+      "difficulty": "difficile",
+      "question_text": "Associe chaque scénario métier au type de base de données généralement le plus adapté.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Virements bancaires entre plusieurs comptes", "right": "Base relationnelle, pour ses garanties de cohérence transactionnelle stricte" },
+        { "left": "Catalogue de produits aux attributs très variables", "right": "Base orientée documents, pour sa flexibilité de structure" },
+        { "left": "Résultat d'une requête coûteuse à réutiliser rapidement", "right": "Redis (ou système de cache en mémoire), pour sa rapidité d'accès" },
+        { "left": "Historique d'activité utilisateur consulté généralement en bloc", "right": "Base orientée documents, pour regrouper les événements liés en un même document" }
+      ],
+      "correct_answer_explanation": "Ces quatre scénarios illustrent comment le choix du type de stockage dépend directement des besoins réels de chaque cas d'usage : cohérence stricte pour des opérations financières critiques, flexibilité de structure pour des données variables, rapidité d'accès pour du caching, et regroupement de données généralement consultées ensemble. Une architecture réelle combine souvent plusieurs de ces approches selon les besoins précis de chaque partie du système.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le choix du type de stockage dépend des besoins réels de chaque cas d'usage : cohérence, flexibilité, rapidité, ou regroupement de données liées.",
+      "concept_tested": "synthese_choix_stockage_selon_scenario"
+    },
+    {
+      "id_temp": "nosql-015",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi est-il réducteur de considérer que les bases NoSQL sont universellement 'plus rapides' que les bases relationnelles, une affirmation parfois entendue de façon trop généralisée ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les bases NoSQL sont en réalité systématiquement plus lentes que les bases relationnelles, sans aucune exception possible.", "is_correct": false },
+        { "id": "b", "text": "La performance réelle dépend fortement du cas d'usage précis (type de requêtes effectuées, structure des données, présence d'index adaptés) : une base relationnelle bien indexée peut être tout aussi rapide, voire plus rapide, qu'une base NoSQL mal utilisée pour un besoin qui correspondrait en réalité mieux au modèle relationnel.", "is_correct": true },
+        { "id": "c", "text": "La vitesse d'une base de données ne dépend jamais de la façon dont elle est utilisée ou configurée, uniquement de sa catégorie générale (NoSQL ou relationnelle).", "is_correct": false },
+        { "id": "d", "text": "Cette comparaison de performance n'a de sens que pour des bases de données contenant moins de 1000 lignes ou documents.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La performance d'une base de données dépend d'un ensemble de facteurs concrets : la nature des requêtes effectuées, la structure réelle des données, la présence (ou l'absence) d'index adaptés, et la configuration générale du système. Une base relationnelle correctement indexée pour les requêtes qu'elle traite réellement peut être tout aussi rapide, voire plus rapide, qu'une base NoSQL mal exploitée ou utilisée pour un besoin qui correspondrait en réalité mieux au modèle relationnel. Affirmer qu'une catégorie entière de bases de données est 'toujours plus rapide' ignore cette réalité nuancée, dépendante du contexte précis d'utilisation.",
+      "wrong_answer_explanations": {
+        "a": "Les bases NoSQL ne sont pas non plus systématiquement plus lentes ; leur performance, comme celle des bases relationnelles, dépend du contexte précis d'utilisation, pas d'une supériorité ou infériorité universelle et automatique.",
+        "c": "La façon dont une base de données est utilisée et configurée (index, structure des requêtes) a un impact réel et souvent déterminant sur sa performance, quelle que soit sa catégorie générale.",
+        "d": "Cette comparaison de performance reste pertinente à toute échelle, y compris pour de très grands volumes de données, où les différences d'approche (index, structure) ont souvent un impact encore plus marqué."
+      },
+      "memory_tip": "La performance réelle dépend du cas d'usage précis et de la configuration, pas d'une supériorité universelle et automatique d'une catégorie de base de données sur l'autre.",
+      "concept_tested": "nuance_performance_nosql_vs_relationnel"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "NoSQL",
+      "short_definition": "Famille de systèmes de stockage ne suivant pas le modèle relationnel classique en tables.",
+      "concrete_example": "MongoDB (orienté documents) et Redis (clé-valeur) sont des exemples de bases NoSQL."
+    },
+    {
+      "term": "Base orientée documents",
+      "short_definition": "Base NoSQL stockant des enregistrements sous forme de documents à structure flexible.",
+      "concrete_example": "{ \"nom\": \"Alex\", \"adresses\": [...] } est un exemple de document."
+    },
+    {
+      "term": "Normalisation",
+      "short_definition": "Organisation des données relationnelles en tables reliées, pour éviter leur duplication.",
+      "concrete_example": "Séparer utilisateurs et commandes en deux tables reliées par une clé étrangère."
+    },
+    {
+      "term": "Dénormalisation",
+      "short_definition": "Regroupement de données liées dans un même enregistrement, optimisant la lecture au prix d'une duplication possible.",
+      "concrete_example": "Inclure les informations du client directement dans le document d'une commande."
+    }
+  ]
+}

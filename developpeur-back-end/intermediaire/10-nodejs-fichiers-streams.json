@@ -1,0 +1,351 @@
+{
+  "profession": "Développeur Back-End",
+  "level": "intermediaire",
+  "module": "Node.js — Fichiers et streams basique",
+  "lesson": {
+    "title": "Lire et écrire des fichiers efficacement",
+    "duration_estimate_minutes": 7,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le module natif fs (file system) de Node.js permet de lire, écrire, et manipuler des fichiers sur le disque, avec des versions synchrones (bloquantes) et asynchrones (non bloquantes) de ses principales méthodes."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "fs.readFile() charge l'intégralité d'un fichier en mémoire avant de le rendre disponible, ce qui devient problématique pour des fichiers volumineux, consommant potentiellement une quantité de mémoire excessive."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un stream permet de traiter un fichier par petits morceaux successifs (chunks), sans jamais charger l'intégralité du contenu en mémoire simultanément, une approche essentielle pour manipuler efficacement de gros fichiers ou des flux de données continus."
+      },
+      {
+        "card_order": 4,
+        "type": "analogy",
+        "content": "Un stream fonctionne comme regarder une vidéo en streaming plutôt que de télécharger le fichier entier avant de le visionner : les données arrivent et sont traitées progressivement, morceau par morceau, sans attendre que l'intégralité soit disponible d'un coup."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "nodejs-streams-001",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que fait cette méthode du module fs de Node.js ?",
+      "code_snippet": "fs.readFile(\"donnees.txt\", \"utf8\", (erreur, contenu) => {\n  console.log(contenu);\n});",
+      "choices": [
+        { "id": "a", "text": "Elle lit l'intégralité du fichier donnees.txt de façon asynchrone, puis appelle le callback fourni avec son contenu une fois la lecture terminée.", "is_correct": true },
+        { "id": "b", "text": "Elle bloque l'exécution de tout le programme jusqu'à ce que le fichier soit entièrement lu, empêchant toute autre opération entre-temps.", "is_correct": false },
+        { "id": "c", "text": "Elle supprime le fichier donnees.txt après en avoir affiché le contenu dans la console.", "is_correct": false },
+        { "id": "d", "text": "Elle crée un nouveau fichier vide nommé donnees.txt s'il n'existe pas encore.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "fs.readFile() lit l'intégralité du contenu d'un fichier de façon asynchrone (non bloquante), puis appelle la fonction de callback fournie une fois la lecture terminée, avec le contenu du fichier disponible (ici, décodé en texte grâce à l'encodage 'utf8' précisé) ou une erreur si la lecture a échoué. Pendant cette lecture, Node.js peut continuer à traiter d'autres tâches, sans attendre bloquant sur cette opération.",
+      "wrong_answer_explanations": {
+        "b": "fs.readFile() (sans le suffixe Sync) est justement la version asynchrone et non bloquante de cette opération ; c'est fs.readFileSync() qui bloquerait l'exécution jusqu'à la fin de la lecture.",
+        "c": "fs.readFile() est une opération de lecture pure ; elle ne supprime jamais le fichier lu, cette opération relèverait d'une méthode distincte comme fs.unlink().",
+        "d": "fs.readFile() tente de lire un fichier existant et échoue avec une erreur s'il n'existe pas ; elle ne crée jamais automatiquement un fichier manquant."
+      },
+      "memory_tip": "fs.readFile() lit un fichier de façon asynchrone, sans bloquer l'exécution du reste du programme pendant la lecture.",
+      "concept_tested": "comportement_fs_readfile"
+    },
+    {
+      "id_temp": "nodejs-streams-002",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : fs.readFile() charge l'intégralité du contenu d'un fichier en mémoire avant de le rendre disponible, ce qui peut devenir problématique pour des fichiers très volumineux.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. fs.readFile() attend que l'intégralité du fichier soit lue et chargée en mémoire avant d'appeler le callback avec son contenu complet. Pour un fichier de plusieurs gigaoctets, cela consommerait une quantité de mémoire équivalente, potentiellement au-delà de ce que le processus Node.js peut raisonnablement gérer, provoquant des ralentissements voire un plantage par manque de mémoire. C'est précisément pour cette raison que les streams existent, permettant de traiter un fichier par petits morceaux, sans jamais charger l'intégralité en mémoire simultanément.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait une limitation réelle et documentée de fs.readFile(), qui charge effectivement l'intégralité du fichier en mémoire, un problème potentiel pour des fichiers volumineux."
+      },
+      "memory_tip": "fs.readFile() charge l'intégralité d'un fichier en mémoire, ce qui devient problématique pour de très gros fichiers.",
+      "concept_tested": "limitation_memoire_readfile"
+    },
+    {
+      "id_temp": "nodejs-streams-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la méthode du module fs permettant de créer un flux de lecture, traitant un fichier par morceaux plutôt que de le charger entièrement en mémoire.",
+      "code_snippet": "const flux = fs.___(\"gros-fichier.txt\");\nflux.on(\"data\", (morceau) => console.log(morceau.length));",
+      "choices": [
+        { "id": "a", "text": "readFile", "is_correct": false },
+        { "id": "b", "text": "createReadStream", "is_correct": true },
+        { "id": "c", "text": "openSync", "is_correct": false },
+        { "id": "d", "text": "watchFile", "is_correct": false }
+      ],
+      "correct_answer_explanation": "fs.createReadStream() crée un flux de lecture, permettant de traiter le contenu d'un fichier par morceaux successifs (chunks), plutôt que de charger l'intégralité en mémoire d'un coup comme le ferait fs.readFile(). Chaque morceau reçu déclenche l'événement 'data', avec le contenu partiel disponible pour être traité progressivement, une approche efficace pour de gros fichiers.",
+      "wrong_answer_explanations": {
+        "a": "fs.readFile() charge l'intégralité du fichier en mémoire d'un coup, l'approche que les streams cherchent justement à éviter pour de gros fichiers.",
+        "c": "fs.openSync() ouvre un descripteur de fichier de façon synchrone, mais ne crée pas directement un flux traitant le contenu par morceaux comme createReadStream().",
+        "d": "fs.watchFile() surveille les changements apportés à un fichier au fil du temps, un usage totalement différent de la lecture progressive de son contenu."
+      },
+      "memory_tip": "fs.createReadStream() crée un flux de lecture, traitant un fichier par morceaux successifs plutôt qu'en une seule fois.",
+      "concept_tested": "methode_create_read_stream"
+    },
+    {
+      "id_temp": "nodejs-streams-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec ce flux de lecture, dans quel ordre ces événements se déclenchent-ils typiquement lors de la lecture réussie d'un fichier ?",
+      "code_snippet": "const flux = fs.createReadStream(\"donnees.txt\");\nflux.on(\"data\", (morceau) => console.log(\"Morceau reçu\"));\nflux.on(\"end\", () => console.log(\"Lecture terminée\"));",
+      "choices": [
+        { "id": "a", "text": "\"Lecture terminée\" s'affiche toujours avant le premier \"Morceau reçu\", quel que soit le contenu du fichier.", "is_correct": false },
+        { "id": "b", "text": "Seul \"Lecture terminée\" s'affiche ; l'événement \"data\" ne se déclenche jamais avec un flux de lecture.", "is_correct": false },
+        { "id": "c", "text": "\"Morceau reçu\" s'affiche une ou plusieurs fois (selon la taille du fichier et des morceaux), puis \"Lecture terminée\" s'affiche une seule fois, une fois tout le contenu traité.", "is_correct": true },
+        { "id": "d", "text": "\"Morceau reçu\" et \"Lecture terminée\" s'affichent exactement une seule fois chacun, peu importe la taille réelle du fichier.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un flux de lecture émet l'événement 'data' à chaque nouveau morceau du fichier reçu, ce qui peut se produire plusieurs fois pour un fichier suffisamment volumineux (découpé en plusieurs morceaux successifs). Une fois que l'intégralité du fichier a été lue et que tous les morceaux ont été émis, l'événement 'end' se déclenche une seule fois, signalant que la lecture est terminée. L'ordre logique est donc : plusieurs 'data' (selon la taille), puis un seul 'end' final.",
+      "wrong_answer_explanations": {
+        "a": "L'événement 'end' ne se déclenche qu'après que tout le contenu ait été émis via 'data' ; il ne peut donc jamais précéder le premier morceau reçu.",
+        "b": "L'événement 'data' est justement l'événement central d'un flux de lecture, se déclenchant à chaque morceau de contenu reçu ; il est essentiel à son fonctionnement, pas absent.",
+        "d": "Le nombre de fois où 'data' se déclenche dépend directement de la taille du fichier et de la taille des morceaux découpés ; pour un fichier suffisamment gros, cet événement se déclenche généralement plusieurs fois, pas une seule."
+      },
+      "memory_tip": "Un flux de lecture émet 'data' à chaque morceau reçu (potentiellement plusieurs fois), puis 'end' une seule fois à la fin.",
+      "concept_tested": "ordre_evenements_stream_lecture"
+    },
+    {
+      "id_temp": "nodejs-streams-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque méthode ou événement lié aux fichiers et aux streams à sa fonction.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "fs.readFile()", "right": "Lit l'intégralité d'un fichier en mémoire, de façon asynchrone" },
+        { "left": "fs.createReadStream()", "right": "Crée un flux traitant un fichier par morceaux successifs" },
+        { "left": "Événement 'data'", "right": "Se déclenche à chaque nouveau morceau de contenu reçu par le flux" },
+        { "left": "Événement 'end'", "right": "Se déclenche une seule fois, une fois toute la lecture terminée" }
+      ],
+      "correct_answer_explanation": "Ces éléments forment les bases de la manipulation de fichiers en Node.js, entre l'approche simple (readFile, tout charger d'un coup) et l'approche par flux (createReadStream, traiter progressivement), avec ses événements caractéristiques 'data' (à chaque morceau) et 'end' (une fois terminé), permettant de traiter efficacement des fichiers de toute taille sans surcharger la mémoire disponible.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "readFile charge tout d'un coup, createReadStream traite par morceaux via 'data', et signale la fin via 'end'.",
+      "concept_tested": "vocabulaire_fichiers_streams"
+    },
+    {
+      "id_temp": "nodejs-streams-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi préfère-t-on utiliser un stream plutôt que fs.readFile() pour envoyer un fichier volumineux (comme une vidéo) en réponse à une requête HTTP ?",
+      "code_snippet": "app.get(\"/video\", (req, res) => {\n  const flux = fs.createReadStream(\"video.mp4\");\n  flux.pipe(res);\n});",
+      "choices": [
+        { "id": "a", "text": "Un stream compresse automatiquement le fichier vidéo à un format plus léger avant de l'envoyer.", "is_correct": false },
+        { "id": "b", "text": "fs.readFile() est techniquement incapable de lire un fichier vidéo, contrairement à un fichier texte.", "is_correct": false },
+        { "id": "c", "text": "Un stream chiffre automatiquement le contenu du fichier envoyé, contrairement à fs.readFile().", "is_correct": false },
+        { "id": "d", "text": "Un stream permet de commencer à envoyer les premiers morceaux du fichier au client dès qu'ils sont disponibles, sans attendre que l'intégralité du fichier soit chargée en mémoire, réduisant la consommation mémoire et le délai avant que le client ne commence à recevoir des données.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Avec fs.readFile(), il faudrait attendre que l'intégralité du fichier vidéo (potentiellement plusieurs centaines de mégaoctets) soit chargée en mémoire avant même de commencer à envoyer quoi que ce soit au client, consommant une quantité de mémoire importante et retardant le début de la réception côté client. Avec un stream, combiné à .pipe(res), les morceaux du fichier sont envoyés au fur et à mesure qu'ils sont lus depuis le disque, réduisant la consommation mémoire du serveur et permettant au client de commencer à recevoir (et potentiellement à lire) le contenu bien plus tôt.",
+      "wrong_answer_explanations": {
+        "a": "Un stream ne compresse ni ne transforme automatiquement le contenu du fichier ; il se contente de le transmettre progressivement, morceau par morceau, dans son format d'origine.",
+        "b": "fs.readFile() peut techniquement lire n'importe quel type de fichier, y compris une vidéo (en tant que données binaires) ; le problème n'est pas une incapacité technique, mais l'inefficacité mémoire pour de gros fichiers.",
+        "c": "Un stream ne chiffre jamais automatiquement le contenu transmis ; le chiffrement serait assuré séparément par HTTPS lors du transport, indépendamment de l'utilisation d'un stream ou non."
+      },
+      "memory_tip": "Un stream envoie les morceaux au fur et à mesure de leur disponibilité, réduisant la mémoire utilisée et le délai avant réception côté client.",
+      "concept_tested": "avantage_stream_reponse_http_fichier_volumineux"
+    },
+    {
+      "id_temp": "nodejs-streams-007",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Ce serveur, censé traiter efficacement de gros fichiers, provoque une consommation mémoire excessive lorsqu'un fichier volumineux est demandé. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: app.get(\"/fichier\", (req, res) => {\n2:   fs.readFile(\"gros-fichier.zip\", (erreur, contenu) => {\n3:     res.send(contenu);\n4:   });\n5: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : fs.readFile() charge l'intégralité du fichier en mémoire avant de l'envoyer, ce qui consomme une mémoire proportionnelle à la taille du fichier ; utiliser fs.createReadStream() combiné à .pipe(res) éviterait ce chargement complet en mémoire.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1", "is_correct": false },
+        { "id": "c", "text": "Ligne 3", "is_correct": false },
+        { "id": "d", "text": "Ligne 4", "is_correct": false }
+      ],
+      "correct_answer_explanation": "fs.readFile() charge l'intégralité du fichier gros-fichier.zip en mémoire avant même de pouvoir commencer à l'envoyer au client, ce qui pour un fichier volumineux peut consommer une quantité de mémoire disproportionnée, surtout si plusieurs clients demandent ce même fichier simultanément. Remplacer cette approche par fs.createReadStream(\"gros-fichier.zip\").pipe(res) permettrait de transmettre le fichier progressivement, sans jamais le charger intégralement en mémoire, une approche bien plus économe pour ce type de fichier.",
+      "wrong_answer_explanations": {
+        "b": "La déclaration de la route est syntaxiquement correcte ; le problème concerne la méthode de lecture du fichier utilisée à l'intérieur.",
+        "c": "res.send(contenu) serait correctement exécuté une fois le contenu disponible ; le problème est la façon dont ce contenu a été obtenu, pas son envoi en lui-même.",
+        "d": "La fermeture des accolades est syntaxiquement correcte et sans rapport avec le problème de consommation mémoire."
+      },
+      "memory_tip": "Pour un gros fichier, fs.createReadStream().pipe(res) évite de charger l'intégralité en mémoire, contrairement à fs.readFile().",
+      "concept_tested": "erreur_readfile_gros_fichier_memoire"
+    },
+    {
+      "id_temp": "nodejs-streams-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes de mise en place d'un flux de lecture envoyant un fichier en réponse HTTP.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Importer le module fs natif de Node.js." },
+        { "id": "b", "text": "Dans la route concernée, créer un flux de lecture avec fs.createReadStream()." },
+        { "id": "c", "text": "Connecter ce flux à l'objet réponse (res) avec la méthode .pipe()." },
+        { "id": "d", "text": "Le client reçoit progressivement le contenu du fichier, morceau par morceau." }
+      ],
+      "correct_order": ["a", "b", "c", "d"],
+      "correct_answer_explanation": "Mettre en place un flux de lecture pour une réponse HTTP suit cette progression logique : on importe d'abord le module fs, on crée ensuite un flux de lecture pour le fichier concerné dans la route appropriée, on connecte ce flux à la réponse avec .pipe(), qui gère automatiquement l'envoi progressif de chaque morceau lu, et le client reçoit finalement le contenu petit à petit, sans que le serveur n'ait jamais besoin de charger l'intégralité du fichier en mémoire simultanément.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Importer fs, créer le flux avec createReadStream, connecter avec .pipe(res), puis le client reçoit progressivement le contenu.",
+      "concept_tested": "etapes_mise_en_place_stream_reponse_http"
+    },
+    {
+      "id_temp": "nodejs-streams-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : la méthode .pipe() connecte un flux de lecture à un flux d'écriture (comme res, l'objet réponse HTTP), gérant automatiquement le transfert des morceaux de données de l'un vers l'autre.",
+      "code_snippet": "fs.createReadStream(\"fichier.txt\").pipe(res);",
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'affirmation est vraie. .pipe() connecte un flux lisible (comme celui créé par createReadStream()) à un flux inscriptible (comme res, l'objet réponse HTTP, qui peut lui-même être traité comme un flux d'écriture), en gérant automatiquement le transfert de chaque morceau de données lu vers la destination, sans que le développeur n'ait besoin d'écouter manuellement l'événement 'data' et d'écrire chaque morceau lui-même dans la destination.",
+      "wrong_answer_explanations": {
+        "b": "Cette réponse ignorerait le rôle précis de .pipe(), justement conçu pour automatiser et simplifier le transfert de données entre un flux lisible et un flux inscriptible."
+      },
+      "memory_tip": ".pipe() connecte automatiquement un flux lisible à un flux inscriptible, gérant le transfert des morceaux de données sans intervention manuelle.",
+      "concept_tested": "role_methode_pipe"
+    },
+    {
+      "id_temp": "nodejs-streams-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la méthode connectant automatiquement un flux lisible à un flux inscriptible, gérant le transfert des données entre les deux.",
+      "code_snippet": "fs.createReadStream(\"donnees.csv\").___(res);",
+      "choices": [
+        { "id": "a", "text": "send", "is_correct": false },
+        { "id": "b", "text": "pipe", "is_correct": true },
+        { "id": "c", "text": "write", "is_correct": false },
+        { "id": "d", "text": "read", "is_correct": false }
+      ],
+      "correct_answer_explanation": ".pipe() est la méthode standard des flux Node.js permettant de connecter un flux lisible à un flux inscriptible, automatisant le transfert de chaque morceau de données lu vers la destination, sans avoir à gérer manuellement les événements 'data' et les appels d'écriture correspondants.",
+      "wrong_answer_explanations": {
+        "a": "'send' n'est pas une méthode des flux Node.js natifs ; c'est plutôt une méthode disponible sur l'objet réponse dans Express, avec un rôle différent (envoyer directement un contenu complet).",
+        "c": "'write' permet d'écrire manuellement un morceau de données dans un flux inscriptible, mais ne connecte pas automatiquement un flux lisible entier à cette destination comme le fait .pipe().",
+        "d": "'read' permet de lire manuellement un morceau depuis un flux lisible, mais ne gère pas automatiquement la connexion complète vers un flux inscriptible comme le fait .pipe()."
+      },
+      "memory_tip": ".pipe() connecte un flux lisible à un flux inscriptible, automatisant tout le transfert de données entre eux.",
+      "concept_tested": "syntaxe_methode_pipe"
+    },
+    {
+      "id_temp": "nodejs-streams-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi est-il important d'écouter l'événement 'error' sur un flux, en plus des événements 'data' et 'end' ?",
+      "code_snippet": "const flux = fs.createReadStream(\"fichier.txt\");\nflux.on(\"error\", (erreur) => console.log(\"Erreur du flux :\", erreur.message));",
+      "choices": [
+        { "id": "a", "text": "L'événement 'error' est requis uniquement pour les flux d'écriture, jamais pour les flux de lecture.", "is_correct": false },
+        { "id": "b", "text": "L'événement 'error' se déclenche systématiquement, même en l'absence de toute erreur réelle pendant la lecture.", "is_correct": false },
+        { "id": "c", "text": "Sans ce gestionnaire, une erreur survenant pendant la lecture (comme un fichier introuvable ou un problème d'accès) pourrait interrompre le programme de façon incontrôlée, plutôt que d'être traitée explicitement.", "is_correct": true },
+        { "id": "d", "text": "Écouter l'événement 'error' empêche complètement toute erreur de survenir pendant la lecture du fichier.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un flux, comme n'importe quelle opération d'entrée-sortie, peut échouer pour diverses raisons (fichier introuvable, permissions insuffisantes, disque plein). Sans gestionnaire explicite sur l'événement 'error', cette erreur pourrait ne pas être correctement interceptée par le reste du programme, provoquant potentiellement un comportement inattendu voire un plantage du processus Node.js dans certains cas. Écouter explicitement cet événement permet de réagir proprement (journaliser l'erreur, informer le client, tenter une action de secours) plutôt que de laisser l'erreur non gérée.",
+      "wrong_answer_explanations": {
+        "a": "L'événement 'error' est pertinent pour les flux de lecture comme pour les flux d'écriture ; ce n'est pas une préoccupation limitée à un seul type de flux.",
+        "b": "L'événement 'error' ne se déclenche que lorsqu'une erreur réelle survient effectivement pendant le traitement du flux, jamais de façon systématique ou arbitraire sans cause réelle.",
+        "d": "Écouter l'événement 'error' permet de réagir à une erreur survenue, mais ne l'empêche jamais de se produire ; c'est un mécanisme de gestion, pas de prévention."
+      },
+      "memory_tip": "Toujours écouter l'événement 'error' d'un flux, pour éviter qu'une erreur survenue pendant sa lecture ou son écriture ne reste non gérée.",
+      "concept_tested": "importance_evenement_error_stream"
+    },
+    {
+      "id_temp": "nodejs-streams-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Avec ce code, que se passe-t-il si le fichier fichier-inexistant.txt n'existe pas sur le disque ?",
+      "code_snippet": "const flux = fs.createReadStream(\"fichier-inexistant.txt\");\nflux.on(\"data\", (morceau) => console.log(\"Donnée reçue\"));\nflux.on(\"error\", (erreur) => console.log(\"Erreur :\", erreur.code));",
+      "choices": [
+        { "id": "a", "text": "\"Donnée reçue\" s'affiche quand même, avec un contenu vide généré automatiquement.", "is_correct": false },
+        { "id": "b", "text": "Rien ne s'affiche du tout, car createReadStream() ne peut jamais échouer.", "is_correct": false },
+        { "id": "c", "text": "Le programme plante immédiatement et de façon non récupérable, quel que soit le gestionnaire d'erreur mis en place.", "is_correct": false },
+        { "id": "d", "text": "L'événement 'error' se déclenche, affichant un message avec un code d'erreur (généralement ENOENT, signifiant fichier introuvable), sans que 'data' ne se déclenche jamais.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Puisque le fichier n'existe pas, le flux ne peut jamais commencer à lire le moindre contenu : l'événement 'data' ne se déclenche donc jamais. À la place, l'événement 'error' se déclenche, avec un objet d'erreur dont la propriété code vaut généralement 'ENOENT' (Error NO ENTry, signifiant que le fichier ou chemin demandé n'existe pas), correctement intercepté ici par le gestionnaire défini sur cet événement.",
+      "wrong_answer_explanations": {
+        "a": "Un flux de lecture ne génère jamais de contenu artificiel en cas d'échec ; sans fichier existant, aucun morceau de données réel ne peut être émis via l'événement 'data'.",
+        "b": "createReadStream() peut parfaitement échouer, notamment si le fichier ciblé n'existe pas ou n'est pas accessible ; c'est précisément pour cela que l'événement 'error' existe et doit être surveillé.",
+        "c": "Grâce au gestionnaire explicite sur l'événement 'error', cette situation est correctement interceptée et gérée, sans provoquer de plantage non contrôlé du programme."
+      },
+      "memory_tip": "Un fichier introuvable déclenche l'événement 'error' du flux (souvent avec le code ENOENT), jamais l'événement 'data'.",
+      "concept_tested": "comportement_erreur_fichier_introuvable_stream"
+    },
+    {
+      "id_temp": "nodejs-streams-013",
+      "format": "bug_hunting",
+      "difficulty": "moyen",
+      "question_text": "Ce serveur plante silencieusement (sans réponse claire au client) lorsqu'un fichier demandé n'existe pas sur le disque. Sur quelle ligne se trouve le problème ?",
+      "code_snippet": "1: app.get(\"/fichier/:nom\", (req, res) => {\n2:   const flux = fs.createReadStream(req.params.nom);\n3:   flux.pipe(res);\n4: });",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : aucun gestionnaire n'est attaché à l'événement 'error' du flux, donc si le fichier demandé n'existe pas, l'erreur n'est jamais interceptée ni communiquée clairement au client, qui pourrait rester sans réponse cohérente.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2", "is_correct": false },
+        { "id": "c", "text": "Ligne 1", "is_correct": false },
+        { "id": "d", "text": "Aucune ligne ne pose problème, ce code gère déjà correctement tous les cas possibles.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans gestionnaire explicite sur l'événement 'error' du flux, une erreur survenant pendant la lecture (comme un fichier introuvable, correspondant à un nom fourni par le client via req.params.nom) n'est jamais interceptée par le code, et le client pourrait rester sans réponse claire, ou recevoir une réponse incomplète et confuse. Il faudrait ajouter flux.on('error', (erreur) => res.status(404).send('Fichier introuvable')); pour gérer explicitement ce cas et informer correctement le client de l'échec.",
+      "wrong_answer_explanations": {
+        "b": "La création du flux de lecture est syntaxiquement correcte ; le problème est l'absence de gestion d'erreur associée à ce flux.",
+        "c": "La déclaration de la route est syntaxiquement correcte ; le problème concerne l'absence de gestion d'erreur à l'intérieur de son corps.",
+        "d": "Ce code laisse effectivement un cas d'erreur (fichier introuvable) totalement non géré, sans réponse claire pour le client ; une correction reste nécessaire."
+      },
+      "memory_tip": "Un flux utilisé dans une route HTTP doit toujours avoir un gestionnaire d'erreur explicite, pour informer clairement le client en cas d'échec.",
+      "concept_tested": "absence_gestion_erreur_stream_route"
+    },
+    {
+      "id_temp": "nodejs-streams-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque situation liée aux fichiers et aux streams à sa bonne pratique correspondante.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Envoi d'un gros fichier en réponse HTTP", "right": "Utiliser un stream avec .pipe() plutôt que fs.readFile()" },
+        { "left": "Erreur potentielle pendant la lecture d'un flux", "right": "Toujours attacher un gestionnaire sur l'événement 'error'" },
+        { "left": "Transfert de données entre un flux lisible et inscriptible", "right": "Utiliser .pipe() plutôt que de gérer manuellement chaque morceau" },
+        { "left": "Petit fichier de configuration à charger une seule fois", "right": "fs.readFile() reste parfaitement adapté, sans besoin de stream" }
+      ],
+      "correct_answer_explanation": "Ces quatre situations illustrent que le choix entre fs.readFile() et un stream dépend du contexte : pour de petits fichiers ponctuels (comme un fichier de configuration), la simplicité de readFile() reste tout à fait appropriée, alors que pour de gros fichiers ou des flux de données continus, un stream avec une gestion d'erreur explicite et l'utilisation de .pipe() devient la pratique recommandée pour rester efficace en mémoire et robuste face aux erreurs.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Le choix entre readFile et stream dépend du contexte : simplicité pour un petit fichier ponctuel, efficacité mémoire pour un gros fichier ou un flux continu.",
+      "concept_tested": "synthese_choix_readfile_vs_stream"
+    },
+    {
+      "id_temp": "nodejs-streams-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi le concept de stream, initialement pensé pour les fichiers, s'applique-t-il aussi naturellement aux requêtes et réponses HTTP dans Node.js ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les requêtes et réponses HTTP sont converties automatiquement en fichiers temporaires avant tout traitement par Node.js.", "is_correct": false },
+        { "id": "b", "text": "Une requête ou une réponse HTTP peut elle-même être traitée comme un flux de données arrivant ou partant progressivement, ce qui permet d'utiliser les mêmes mécanismes (comme .pipe()) pour connecter un fichier à une réponse, ou le corps d'une requête à un traitement progressif.", "is_correct": true },
+        { "id": "c", "text": "Ce concept ne s'applique en réalité qu'aux fichiers ; les requêtes et réponses HTTP fonctionnent selon un mécanisme totalement différent et incompatible.", "is_correct": false },
+        { "id": "d", "text": "Les streams ne sont utilisables qu'avec des fichiers de très petite taille, jamais avec des flux réseau comme HTTP.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "En Node.js, req (la requête) et res (la réponse) sont eux-mêmes implémentés comme des flux : req est un flux lisible (les données du corps de la requête arrivent progressivement), et res est un flux inscriptible (les données de la réponse partent progressivement vers le client). C'est précisément cette conception cohérente qui permet d'utiliser .pipe() pour connecter directement un flux de fichier à res, ou de traiter le corps d'une requête volumineuse (comme un envoi de fichier) de façon progressive, sans jamais avoir besoin de le charger entièrement en mémoire avant de commencer le traitement.",
+      "wrong_answer_explanations": {
+        "a": "Node.js ne convertit jamais les requêtes ou réponses HTTP en fichiers temporaires sur le disque ; elles restent des flux de données en mémoire, traités progressivement.",
+        "c": "Les requêtes et réponses HTTP partagent au contraire la même interface de flux (readable/writable) que les fichiers en Node.js, ce qui permet justement d'utiliser les mêmes mécanismes comme .pipe() entre les deux.",
+        "d": "Les streams sont justement particulièrement utiles pour des flux de données volumineux ou continus, que ce soit des fichiers ou des connexions réseau comme HTTP ; ce n'est pas une limitation aux petits fichiers."
+      },
+      "memory_tip": "req et res sont eux-mêmes des flux (lisible et inscriptible), ce qui permet d'utiliser .pipe() entre un fichier et une réponse HTTP.",
+      "concept_tested": "req_res_comme_streams_http"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "fs (file system)",
+      "short_definition": "Module natif de Node.js permettant de lire, écrire et manipuler des fichiers.",
+      "concrete_example": "fs.readFile(\"donnees.txt\", \"utf8\", callback); lit un fichier texte."
+    },
+    {
+      "term": "Stream",
+      "short_definition": "Mécanisme traitant des données par morceaux successifs, sans tout charger en mémoire d'un coup.",
+      "concrete_example": "fs.createReadStream(\"gros-fichier.zip\") traite le fichier morceau par morceau."
+    },
+    {
+      "term": ".pipe()",
+      "short_definition": "Méthode connectant automatiquement un flux lisible à un flux inscriptible.",
+      "concrete_example": "fs.createReadStream(\"fichier.txt\").pipe(res); envoie le fichier progressivement."
+    },
+    {
+      "term": "Événement 'data' / 'end' / 'error'",
+      "short_definition": "Signaux émis par un flux : nouveau morceau reçu, lecture terminée, ou erreur survenue.",
+      "concrete_example": "flux.on(\"error\", (e) => console.log(e.code)); intercepte une erreur du flux."
+    }
+  ]
+}

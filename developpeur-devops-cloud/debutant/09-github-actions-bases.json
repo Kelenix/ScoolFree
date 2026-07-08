@@ -1,0 +1,357 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "debutant",
+  "module": "GitHub Actions bases",
+  "lesson": {
+    "title": "Automatiser des workflows directement dans GitHub",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Les workflows GitHub Actions sont des fichiers YAML placés dans le dossier .github/workflows/ à la racine du dépôt. La clé 'on' définit l'événement déclencheur, 'jobs' liste les travaux à exécuter (chacun sur sa propre machine virtuelle par défaut), et 'steps' liste les étapes successives d'un job."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Une étape peut soit exécuter une commande shell via 'run', soit référencer une action réutilisable existante via 'uses' (comme 'actions/checkout@v4', qui récupère le code source du dépôt sur la machine virtuelle, indispensable avant d'exécuter des commandes dépendant de ce code)."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un identifiant sensible (comme un token d'API) doit être défini comme un secret du dépôt via l'interface GitHub, puis référencé dans le workflow via '${{ secrets.NOM_DU_SECRET }}', sans jamais écrire sa valeur réelle dans le fichier YAML, ni l'afficher explicitement dans les journaux d'exécution."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "En plus des déclencheurs automatiques (push, pull_request, schedule...), l'événement 'workflow_dispatch' permet de déclencher manuellement un workflow depuis l'interface GitHub, à la demande. Les variables d'environnement peuvent être définies au niveau du workflow, d'un job, ou d'une étape précise, la définition la plus spécifique prenant le pas pour la durée de cette étape."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un workflow GitHub Actions ressemble à une liste d'instructions données à un assistant temporaire qui arrive sur une machine totalement vide : il doit d'abord récupérer le dossier de travail (checkout) avant de pouvoir exécuter la moindre tâche qui en dépend, comme installer des dépendances ou lancer des tests."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "gh-actions-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Où doivent être placés les fichiers de workflow GitHub Actions au sein d'un dépôt pour être automatiquement détectés ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Dans le dossier .github/workflows/, à la racine du dépôt, sous forme de fichiers YAML (par exemple .github/workflows/ci.yml).", "is_correct": true },
+        { "id": "b", "text": "N'importe où dans le dépôt, à condition que le nom du fichier commence par 'github-'.", "is_correct": false },
+        { "id": "c", "text": "Uniquement dans un dépôt séparé, distinct du dépôt contenant le code source de l'application.", "is_correct": false },
+        { "id": "d", "text": "Dans un fichier unique nommé obligatoirement 'actions.json' à la racine du dépôt.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "GitHub Actions détecte automatiquement tout fichier YAML placé dans le dossier .github/workflows/ à la racine du dépôt, chaque fichier définissant un workflow indépendant, avec sa propre configuration de déclenchement et de jobs.",
+      "wrong_answer_explanations": {
+        "b": "L'emplacement du fichier compte bien plus que son nom : un fichier respectant une convention de nommage mais situé en dehors de .github/workflows/ ne sera pas détecté comme un workflow.",
+        "c": "Les workflows GitHub Actions sont définis directement dans le même dépôt que le code qu'ils construisent et déploient, dans le dossier .github/workflows/, pas dans un dépôt séparé.",
+        "d": "GitHub Actions utilise le format YAML, pas JSON, pour ses fichiers de workflow, et permet d'en définir plusieurs, chacun dans son propre fichier au sein de .github/workflows/."
+      },
+      "memory_tip": ".github/workflows/ est l'emplacement standard où GitHub Actions cherche automatiquement les fichiers de workflow YAML.",
+      "concept_tested": "emplacement_fichiers_workflow"
+    },
+    {
+      "id_temp": "gh-actions-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un workflow GitHub Actions peut contenir plusieurs jobs, chacun s'exécutant par défaut sur sa propre machine virtuelle isolée, fournie par GitHub.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un workflow peut définir plusieurs jobs sous la clé 'jobs', et chacun s'exécute par défaut sur sa propre machine virtuelle isolée, fournie et gérée par GitHub, indépendamment des autres jobs, sauf dépendance explicite déclarée entre eux.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : chaque job d'un workflow GitHub Actions démarre bien sur sa propre machine virtuelle isolée par défaut, à moins d'une configuration spécifique différente."
+      },
+      "memory_tip": "Chaque job GitHub Actions démarre sur sa propre machine virtuelle isolée, par défaut.",
+      "concept_tested": "isolation_jobs_machines_virtuelles"
+    },
+    {
+      "id_temp": "gh-actions-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la clé permettant à cette étape de référencer une action réutilisable existante (ici, celle qui récupère le code source du dépôt), plutôt que d'exécuter directement une commande shell.",
+      "code_snippet": "steps:\n  - ___: actions/checkout@v4\n  - run: npm install",
+      "choices": [
+        { "id": "a", "text": "run", "is_correct": false },
+        { "id": "b", "text": "uses", "is_correct": true },
+        { "id": "c", "text": "with", "is_correct": false },
+        { "id": "d", "text": "env", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'uses' référence une action réutilisable existante (ici 'actions/checkout@v4', qui récupère le code source du dépôt), par opposition à 'run', qui exécute directement une commande shell définie dans l'étape elle-même.",
+      "wrong_answer_explanations": {
+        "a": "'run' exécute une commande shell directement définie dans l'étape, comme 'npm install' juste après ; ce n'est pas la clé utilisée pour référencer une action réutilisable existante.",
+        "c": "'with' permet de passer des paramètres à une action déjà référencée via 'uses' ; elle ne sert pas, seule, à référencer l'action elle-même.",
+        "d": "'env' définit des variables d'environnement pour une étape ; elle n'a aucun rapport avec le référencement d'une action réutilisable."
+      },
+      "memory_tip": "'uses' référence une action existante ; 'run' exécute directement une commande shell.",
+      "concept_tested": "difference_uses_vs_run"
+    },
+    {
+      "id_temp": "gh-actions-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Qu'affichent respectivement l'Étape 1 et l'Étape 2 de ce job ?",
+      "code_snippet": "jobs:\n  exemple:\n    runs-on: ubuntu-latest\n    env:\n      MESSAGE: valeur-du-job\n    steps:\n      - name: Étape 1\n        run: echo \"$MESSAGE\"\n      - name: Étape 2\n        env:\n          MESSAGE: valeur-de-etape\n        run: echo \"$MESSAGE\"",
+      "choices": [
+        { "id": "a", "text": "Les deux étapes affichent 'valeur-du-job', la variable définie au niveau d'une étape précise ne pouvant jamais redéfinir celle du job.", "is_correct": false },
+        { "id": "b", "text": "Les deux étapes affichent 'valeur-de-etape', la dernière définition rencontrée dans tout le fichier l'emportant systématiquement sur toutes les précédentes.", "is_correct": false },
+        { "id": "c", "text": "L'Étape 1 affiche 'valeur-du-job' (héritée de la variable définie au niveau du job, aucune redéfinition locale n'étant présente), tandis que l'Étape 2 affiche 'valeur-de-etape' (la variable d'environnement définie spécifiquement pour cette étape prenant le pas sur celle du job pour la durée de cette étape précise).", "is_correct": true },
+        { "id": "d", "text": "Une erreur est levée, car la même variable d'environnement ne peut techniquement pas être définie à la fois au niveau du job et au niveau d'une étape.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une variable d'environnement définie au niveau du job (ici MESSAGE: valeur-du-job) s'applique par défaut à toutes ses étapes. L'Étape 1, ne redéfinissant rien localement, hérite donc de cette valeur. L'Étape 2 définit sa propre variable MESSAGE au niveau de l'étape (valeur-de-etape), qui prend le pas sur celle du job uniquement pour la durée de cette étape précise, sans affecter les autres étapes du job.",
+      "wrong_answer_explanations": {
+        "a": "Une variable définie au niveau d'une étape prend justement le pas sur celle du job pour cette étape précise ; ce n'est pas une redéfinition interdite, mais un comportement de priorité standard.",
+        "b": "Seule l'Étape 2 redéfinit explicitement la variable ; l'Étape 1 n'est pas concernée par cette redéfinition et continue donc d'hériter de la valeur définie au niveau du job.",
+        "d": "Définir la même variable d'environnement à différents niveaux (workflow, job, étape) est parfaitement valide en GitHub Actions ; la définition la plus spécifique l'emporte simplement pour la portée concernée, sans provoquer d'erreur."
+      },
+      "memory_tip": "Une variable définie au niveau d'une étape prend le pas sur celle du job, mais seulement pour cette étape précise.",
+      "concept_tested": "priorite_variables_environnement_par_niveau"
+    },
+    {
+      "id_temp": "gh-actions-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque clé d'un workflow GitHub Actions à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "on", "right": "Définit l'événement déclenchant l'exécution du workflow" },
+        { "left": "jobs", "right": "Liste les travaux indépendants à exécuter, chacun sur sa propre machine virtuelle par défaut" },
+        { "left": "steps", "right": "Liste les étapes successives exécutées au sein d'un même job" },
+        { "left": "runs-on", "right": "Précise le type de machine virtuelle (système d'exploitation) sur laquelle un job s'exécute" }
+      ],
+      "correct_answer_explanation": "Ces clés forment la structure de base d'un workflow GitHub Actions : 'on' définit le déclencheur, 'jobs' liste les travaux, 'runs-on' précise leur environnement d'exécution, et 'steps' détaille les étapes successives de chaque job.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "on déclenche, jobs liste les travaux, runs-on précise l'environnement, steps détaille les étapes.",
+      "concept_tested": "structure_workflow_github_actions"
+    },
+    {
+      "id_temp": "gh-actions-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Comment une équipe doit-elle référencer un identifiant sensible (comme un token d'API) dans un workflow GitHub Actions, sans jamais l'écrire en clair dans le fichier YAML versionné ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "En écrivant directement la valeur du token dans le fichier YAML, celui-ci étant automatiquement chiffré par GitHub avant d'être versionné.", "is_correct": false },
+        { "id": "b", "text": "En stockant le token dans un fichier séparé nommé 'token.txt', ajouté au dépôt à côté du fichier de workflow.", "is_correct": false },
+        { "id": "c", "text": "En demandant à chaque contributeur du dépôt de saisir manuellement ce token à chaque exécution du workflow.", "is_correct": false },
+        { "id": "d", "text": "En définissant ce token comme un secret du dépôt (ou de l'organisation) via l'interface GitHub, puis en le référençant dans le workflow via la syntaxe '${{ secrets.NOM_DU_SECRET }}', sans jamais écrire sa valeur réelle dans le fichier YAML.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "GitHub propose un mécanisme dédié de secrets, configurable via l'interface du dépôt (ou de l'organisation), stockant la valeur sensible de façon chiffrée. Le workflow y fait référence via '${{ secrets.NOM_DU_SECRET }}', sans jamais que la valeur réelle n'apparaisse dans le fichier YAML versionné, ni ne soit visible dans l'historique du dépôt.",
+      "wrong_answer_explanations": {
+        "a": "Un fichier YAML versionné n'est jamais automatiquement chiffré par GitHub ; toute valeur écrite en clair dans ce fichier reste visible dans l'historique du dépôt pour quiconque y a accès.",
+        "b": "Un fichier séparé ajouté au dépôt reste tout aussi versionné (et donc visible) que le fichier de workflow lui-même ; cela n'apporte aucune protection supplémentaire par rapport à un secret codé en dur.",
+        "c": "Un déclenchement automatique de workflow (par exemple suite à un push) ne permet à personne de saisir manuellement une valeur à chaque exécution ; le mécanisme de secrets est justement conçu pour éviter ce besoin."
+      },
+      "memory_tip": "Un secret GitHub se configure via l'interface et se référence par ${{ secrets.NOM }}, jamais écrit en clair dans le fichier de workflow.",
+      "concept_tested": "usage_secrets_github_actions"
+    },
+    {
+      "id_temp": "gh-actions-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Même si TOKEN_API est correctement défini comme un secret GitHub, cette étape de workflow présente un risque. Lequel ?",
+      "code_snippet": "1: steps:\n2:   - name: Déploiement\n3:     env:\n4:       TOKEN_API: ${{ secrets.TOKEN_API }}\n5:     run: |\n6:       echo \"Le token utilisé est : $TOKEN_API\"\n7:       curl -H \"Authorization: Bearer $TOKEN_API\" https://api.exemple.com/deploy",
+      "choices": [
+        { "id": "a", "text": "Ligne 6 : la commande echo affiche explicitement la valeur du secret TOKEN_API dans les journaux d'exécution du workflow, ce qui reste une pratique risquée à éviter, même si GitHub masque automatiquement certaines occurrences connues de secrets dans les journaux.", "is_correct": true },
+        { "id": "b", "text": "Ligne 4 : la syntaxe '${{ secrets.TOKEN_API }}' ne peut techniquement pas être utilisée à l'intérieur d'une clé 'env'.", "is_correct": false },
+        { "id": "c", "text": "Ligne 7 : curl ne peut techniquement pas être utilisé avec un en-tête d'autorisation contenant une variable d'environnement.", "is_correct": false },
+        { "id": "d", "text": "Ligne 2 : un step nommé 'Déploiement' ne peut techniquement pas contenir plusieurs commandes dans le même bloc 'run'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Afficher explicitement un secret via echo (ou toute autre commande) dans les journaux d'exécution reste une pratique risquée, même si GitHub tente de masquer automatiquement certaines occurrences exactes de valeurs connues comme secrets dans les journaux affichés. Cette protection n'est pas absolue (par exemple si le secret est transformé ou concaténé avant d'être affiché), et il vaut mieux éviter systématiquement d'afficher un secret, quelle que soit la confiance accordée au masquage automatique de la plateforme.",
+      "wrong_answer_explanations": {
+        "b": "La syntaxe '${{ secrets.NOM }}' est justement l'usage standard et recommandé pour référencer un secret à l'intérieur d'une clé 'env' d'une étape de workflow.",
+        "c": "curl est parfaitement capable d'inclure une variable d'environnement dans un en-tête HTTP comme 'Authorization' ; c'est même un usage très courant pour authentifier une requête.",
+        "d": "Un bloc 'run' utilisant le symbole '|' peut parfaitement contenir plusieurs commandes successives, exécutées les unes après les autres ; ce n'est pas une restriction technique."
+      },
+      "memory_tip": "Même défini comme secret GitHub, ne jamais afficher explicitement sa valeur via echo ou une commande similaire dans les journaux du workflow.",
+      "concept_tested": "risque_affichage_secret_dans_logs"
+    },
+    {
+      "id_temp": "gh-actions-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre hiérarchique typique les clés d'un workflow GitHub Actions, de la plus générale à la plus spécifique.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "steps : liste des étapes du job" },
+        { "id": "b", "text": "name : nom du workflow" },
+        { "id": "c", "text": "runs-on : environnement d'exécution du job" },
+        { "id": "d", "text": "on : événement déclencheur" },
+        { "id": "e", "text": "jobs : liste des jobs" }
+      ],
+      "correct_order": ["b", "d", "e", "c", "a"],
+      "correct_answer_explanation": "Un workflow GitHub Actions s'organise typiquement en partant du nom du workflow, puis de son déclencheur ('on'), puis de la liste des jobs ('jobs'), chacun précisant son environnement d'exécution ('runs-on') avant de détailler ses étapes successives ('steps').",
+      "wrong_answer_explanations": {},
+      "memory_tip": "name → on → jobs → runs-on (par job) → steps (par job) : du plus général au plus spécifique.",
+      "concept_tested": "hierarchie_cles_workflow"
+    },
+    {
+      "id_temp": "gh-actions-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Il est impossible de déclencher manuellement un workflow GitHub Actions ; celui-ci ne peut être déclenché qu'automatiquement, jamais à la demande d'un utilisateur.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : l'événement 'workflow_dispatch', déclaré sous la clé 'on', permet précisément de déclencher manuellement un workflow depuis l'interface GitHub, à la demande d'un utilisateur disposant des droits nécessaires, en plus des déclencheurs automatiques comme push ou pull_request.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : 'workflow_dispatch' est justement conçu pour permettre un déclenchement manuel à la demande, en complément des déclencheurs automatiques disponibles."
+      },
+      "memory_tip": "workflow_dispatch permet un déclenchement manuel d'un workflow depuis l'interface GitHub, à la demande.",
+      "concept_tested": "declenchement_manuel_workflow_dispatch"
+    },
+    {
+      "id_temp": "gh-actions-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète la clé sous 'on' qui permet de déclencher manuellement ce workflow depuis l'interface GitHub, à la demande, plutôt qu'automatiquement suite à un événement du dépôt.",
+      "code_snippet": "on:\n  ___:",
+      "choices": [
+        { "id": "a", "text": "push", "is_correct": false },
+        { "id": "b", "text": "workflow_dispatch", "is_correct": true },
+        { "id": "c", "text": "pull_request", "is_correct": false },
+        { "id": "d", "text": "schedule", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'workflow_dispatch' est l'événement permettant de déclencher un workflow manuellement, à la demande, depuis l'interface GitHub (bouton 'Run workflow'), plutôt qu'automatiquement suite à un événement du dépôt.",
+      "wrong_answer_explanations": {
+        "a": "'push' déclenche automatiquement le workflow suite à un push sur le dépôt ; ce n'est pas un déclenchement manuel à la demande.",
+        "c": "'pull_request' déclenche automatiquement le workflow suite à l'ouverture ou la mise à jour d'une pull request ; ce n'est pas non plus un déclenchement manuel.",
+        "d": "'schedule' déclenche automatiquement le workflow selon une planification régulière (comme chaque nuit) ; ce n'est pas un déclenchement à la demande d'un utilisateur."
+      },
+      "memory_tip": "workflow_dispatch = le seul déclencheur parmi ceux-ci actionné manuellement, à la demande, depuis l'interface GitHub.",
+      "concept_tested": "cle_workflow_dispatch"
+    },
+    {
+      "id_temp": "gh-actions-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi une équipe utilise-t-elle souvent des actions existantes du marketplace GitHub Actions (comme 'actions/checkout' ou 'actions/setup-node'), plutôt que de réécrire elle-même chaque étape depuis zéro avec des commandes shell ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement interdit d'utiliser des commandes shell directement dans un workflow GitHub Actions.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une action du marketplace s'exécute toujours instantanément, sans consommer aucun temps d'exécution du workflow.", "is_correct": false },
+        { "id": "c", "text": "Parce que ces actions réutilisables encapsulent une logique déjà testée et maintenue par la communauté ou par GitHub lui-même (comme récupérer le code source ou installer une version précise de Node.js), évitant de réécrire et de maintenir soi-même cette logique dans chaque projet.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'une action du marketplace remplace entièrement le besoin de définir des jobs ou des steps dans le fichier de workflow.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Des actions comme 'actions/checkout' ou 'actions/setup-node' encapsulent une logique déjà testée, maintenue et améliorée au fil du temps par la communauté ou par GitHub lui-même. Les réutiliser évite à chaque équipe de réécrire et de maintenir sa propre version de cette logique (gestion de cas particuliers, mises à jour de compatibilité...) dans chacun de ses projets.",
+      "wrong_answer_explanations": {
+        "a": "Les commandes shell via 'run' restent parfaitement utilisables et courantes dans un workflow GitHub Actions ; les actions réutilisables ('uses') sont un complément, pas une obligation exclusive.",
+        "b": "Une action du marketplace consomme bien du temps d'exécution réel, comme n'importe quelle autre étape d'un job ; ce n'est pas une exécution instantanée et gratuite.",
+        "d": "Une action référencée via 'uses' reste une étape parmi d'autres, à l'intérieur d'un job défini sous 'jobs' et 'steps' ; elle ne remplace pas la nécessité de définir cette structure globale du workflow."
+      },
+      "memory_tip": "Réutiliser une action du marketplace évite de réécrire et maintenir soi-même une logique déjà testée par la communauté.",
+      "concept_tested": "interet_actions_marketplace"
+    },
+    {
+      "id_temp": "gh-actions-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Dans quelles situations ce workflow sera-t-il déclenché ?",
+      "code_snippet": "on:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]",
+      "choices": [
+        { "id": "a", "text": "Uniquement lors d'un push direct sur la branche main ; les pull requests ne déclenchent jamais ce workflow, quelle que soit leur branche cible.", "is_correct": false },
+        { "id": "b", "text": "Uniquement lors de l'ouverture d'une pull request ciblant main ; un push direct sur main ne déclenche jamais ce workflow.", "is_correct": false },
+        { "id": "c", "text": "Ce workflow ne se déclenche jamais automatiquement ; il nécessite systématiquement un déclenchement manuel, quelle que soit la configuration de la clé 'on'.", "is_correct": false },
+        { "id": "d", "text": "Ce workflow se déclenche à la fois lors d'un push direct sur la branche main, et lors de l'ouverture (ou de la mise à jour) d'une pull request ciblant la branche main, ces deux événements étant tous deux déclarés sous la clé 'on'.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La clé 'on' peut déclarer plusieurs événements déclencheurs simultanément. Ici, 'push' (limité à la branche main) et 'pull_request' (limité aux pull requests ciblant main) sont tous deux déclarés : le workflow se déclenche donc dans l'une ou l'autre de ces situations, sans que l'une exclue l'autre.",
+      "wrong_answer_explanations": {
+        "a": "'pull_request' est également déclaré sous 'on' ; ce choix ignore à tort ce second déclencheur, pourtant bien présent dans la configuration.",
+        "b": "'push' est également déclaré sous 'on' ; ce choix ignore à tort ce premier déclencheur, pourtant bien présent dans la configuration.",
+        "c": "La présence des clés 'push' et 'pull_request' sous 'on' déclenche bien ce workflow automatiquement dans ces deux situations ; aucun déclenchement manuel n'est requis ici, contrairement à ce que suggère ce choix."
+      },
+      "memory_tip": "Plusieurs événements peuvent être déclarés ensemble sous 'on' : le workflow se déclenche dès que l'un d'eux survient.",
+      "concept_tested": "declencheurs_multiples_combines"
+    },
+    {
+      "id_temp": "gh-actions-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce workflow échoue systématiquement dès la première étape, la machine virtuelle ne trouvant aucun fichier package.json. Quelle est la cause du problème ?",
+      "code_snippet": "1: jobs:\n2:   tests:\n3:     runs-on: ubuntu-latest\n4:     steps:\n5:       - name: Installer les dépendances\n6:         run: npm install\n7:       - name: Lancer les tests\n8:         run: npm test",
+      "choices": [
+        { "id": "a", "text": "Lignes 4 à 8 : aucune étape 'uses: actions/checkout' n'est présente avant l'exécution de 'npm install' ; la machine virtuelle fournie par GitHub Actions démarre vide, sans aucun fichier du dépôt, tant que cette action n'a pas explicitement récupéré le code source.", "is_correct": true },
+        { "id": "b", "text": "Ligne 6 : 'npm install' ne peut techniquement pas être la toute première commande exécutée dans un job GitHub Actions.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : 'runs-on: ubuntu-latest' ne peut techniquement pas être utilisé pour un job exécutant des tests.", "is_correct": false },
+        { "id": "d", "text": "Ligne 8 : 'npm test' ne peut techniquement pas suivre une étape nommée 'Installer les dépendances'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Contrairement à une idée reçue, la machine virtuelle fournie par GitHub Actions démarre complètement vide, sans aucun fichier du dépôt. Il faut explicitement ajouter une étape '- uses: actions/checkout@v4' avant toute commande dépendant du code source (comme npm install), afin que ce code soit effectivement récupéré sur la machine avant que ces commandes ne s'exécutent.",
+      "wrong_answer_explanations": {
+        "b": "'npm install' peut parfaitement être la première commande exécutée dans un job, à condition que le code source (dont package.json) soit déjà présent, ce qui nécessite justement une étape de checkout préalable.",
+        "c": "'runs-on: ubuntu-latest' est un environnement d'exécution parfaitement standard, utilisable pour tout type de job, y compris un job de tests.",
+        "d": "Rien n'empêche techniquement 'npm test' de suivre une étape nommée 'Installer les dépendances' ; c'est même l'enchaînement logique attendu, le problème réel étant l'absence de code source récupéré en amont."
+      },
+      "memory_tip": "Sans 'actions/checkout' en première étape, la machine virtuelle GitHub Actions démarre vide, sans aucun fichier du dépôt.",
+      "concept_tested": "necessite_checkout_avant_commandes_projet"
+    },
+    {
+      "id_temp": "gh-actions-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément GitHub Actions à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "actions/checkout", "right": "Action réutilisable qui récupère le code source du dépôt sur la machine virtuelle du job" },
+        { "left": "secrets", "right": "Valeurs sensibles stockées de façon chiffrée par GitHub, référencées sans jamais apparaître en clair dans le fichier de workflow" },
+        { "left": "workflow_dispatch", "right": "Événement permettant de déclencher manuellement un workflow depuis l'interface GitHub" },
+        { "left": "env", "right": "Clé définissant des variables d'environnement, au niveau du workflow, d'un job, ou d'une étape précise" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent des besoins courants d'un workflow GitHub Actions : récupérer le code (checkout), protéger des valeurs sensibles (secrets), permettre un déclenchement à la demande (workflow_dispatch), et configurer des variables selon différents niveaux de portée (env).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "checkout récupère le code, secrets protège les valeurs sensibles, workflow_dispatch permet un déclenchement manuel, env configure des variables à différents niveaux.",
+      "concept_tested": "elements_cles_github_actions"
+    },
+    {
+      "id_temp": "gh-actions-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une équipe qui héberge déjà son code source sur GitHub choisit-elle souvent GitHub Actions plutôt qu'un outil CI/CD totalement externe, pour ses premiers pipelines ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un outil CI/CD externe ne peut techniquement jamais être connecté à un dépôt hébergé sur GitHub, quelle que soit sa configuration.", "is_correct": false },
+        { "id": "b", "text": "Parce que GitHub Actions s'intègre nativement avec le dépôt (déclenchement automatique sur push ou pull request, affichage du statut directement dans l'interface GitHub, accès simplifié aux secrets du dépôt), simplifiant la mise en place initiale par rapport à un outil externe nécessitant une intégration supplémentaire.", "is_correct": true },
+        { "id": "c", "text": "Parce que GitHub Actions est le seul outil au monde techniquement capable d'exécuter des tests automatisés.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un outil CI/CD externe facture systématiquement plus cher que GitHub Actions, quel que soit le volume d'utilisation réel.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "GitHub Actions s'intègre nativement au dépôt déjà hébergé sur GitHub : déclenchement automatique sur les événements du dépôt (push, pull request), affichage du statut du workflow directement dans l'interface (par exemple sur une pull request), et accès simplifié aux secrets déjà configurés pour ce dépôt. Cela simplifie considérablement la mise en place initiale par rapport à un outil externe, qui nécessiterait une configuration d'intégration supplémentaire entre les deux plateformes.",
+      "wrong_answer_explanations": {
+        "a": "De nombreux outils CI/CD externes proposent au contraire une intégration avec des dépôts GitHub (via des webhooks ou des applications dédiées) ; ce n'est pas une impossibilité technique.",
+        "c": "De nombreux outils CI/CD (Jenkins, GitLab CI, CircleCI...) sont tout aussi capables d'exécuter des tests automatisés ; GitHub Actions n'a aucune exclusivité technique sur cette capacité.",
+        "d": "Les modèles de facturation varient d'un outil à l'autre et selon le volume d'utilisation réel ; il n'existe pas de règle universelle garantissant qu'un outil externe soit systématiquement plus coûteux que GitHub Actions."
+      },
+      "memory_tip": "L'intégration native de GitHub Actions avec le dépôt simplifie la mise en place initiale, sans configuration d'intégration supplémentaire.",
+      "concept_tested": "interet_integration_native_github_actions"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Workflow (GitHub Actions)",
+      "short_definition": "Fichier YAML dans .github/workflows/ décrivant un pipeline automatisé déclenché par un événement du dépôt.",
+      "concrete_example": ".github/workflows/ci.yml déclenché à chaque push sur la branche main."
+    },
+    {
+      "term": "Job",
+      "short_definition": "Travail indépendant d'un workflow, s'exécutant par défaut sur sa propre machine virtuelle isolée.",
+      "concrete_example": "Un job 'tests' et un job 'deploiement' au sein d'un même workflow, chacun sur sa propre machine virtuelle."
+    },
+    {
+      "term": "Secret (GitHub Actions)",
+      "short_definition": "Valeur sensible stockée de façon chiffrée par GitHub, référencée sans jamais apparaître en clair dans le workflow.",
+      "concrete_example": "${{ secrets.TOKEN_API }} référence un token stocké dans les paramètres du dépôt."
+    },
+    {
+      "term": "workflow_dispatch",
+      "short_definition": "Événement permettant de déclencher manuellement un workflow depuis l'interface GitHub.",
+      "concrete_example": "Cliquer sur 'Run workflow' dans l'onglet Actions pour lancer manuellement un déploiement."
+    }
+  ]
+}

@@ -804,6 +804,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsEditName => 'Edit name';
 
   @override
+  String get commonOpen => 'Open';
+
+  @override
+  String get settingsSectionPublicProfile => 'Public profile';
+
+  @override
+  String get settingsPublicProfileToggle => 'Make my profile public';
+
+  @override
+  String get settingsPublicProfileHint =>
+      'Shareable via a code. You choose what\'s visible.';
+
+  @override
+  String get settingsPublicShowParcours => 'Show my paths';
+
+  @override
+  String get settingsPublicShowBadges => 'Show my badges';
+
+  @override
+  String get settingsPublicShowRank => 'Show my rank';
+
+  @override
+  String get settingsPublicShowStats => 'Show my stats';
+
+  @override
+  String get settingsPublicCode => 'My profile code';
+
+  @override
+  String get settingsPublicView => 'View my public profile';
+
+  @override
+  String get settingsPublicOpen => 'Open a profile';
+
+  @override
+  String get settingsPublicOpenHint => 'Enter a profile code';
+
+  @override
+  String get publicProfileTitle => 'Public profile';
+
+  @override
+  String get publicProfileNotAvailable =>
+      'This profile is not public or does not exist.';
+
+  @override
+  String get publicProfileParcoursTitle => 'Learning paths';
+
+  @override
+  String publicProfileModulesCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count modules completed',
+      one: '1 module completed',
+      zero: 'No module completed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String publicProfileShareMessage(String code) {
+    return 'Check out my ScoolFree profile! Open the app, Settings → Open a profile, and enter my code: $code';
+  }
+
+  @override
   String get legalPrivacyBody =>
       'Privacy policy content to finalize before release (data processing, GDPR legal basis, access/rectification/erasure rights, data controller contact).';
 

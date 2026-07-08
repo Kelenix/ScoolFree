@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "avance",
+  "module": "Stratégies de déploiement avancées",
+  "lesson": {
+    "title": "Déployer en réduisant le risque et l'impact d'un problème",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un déploiement blue-green maintient deux environnements identiques, un seul actif à la fois ; le trafic bascule instantanément vers l'environnement nouvellement validé, l'ancien restant disponible pour un retour en arrière rapide. Un déploiement canary route progressivement une proportion croissante du trafic réel vers la nouvelle version, en surveillant son comportement."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un feature flag active ou désactive une fonctionnalité à l'exécution, sans nouveau déploiement, découplant le déploiement du code de sa mise à disposition effective. Il permet un 'kill switch' rapide en cas de problème détecté après activation, sans déploiement d'urgence."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Un test A/B compare le comportement ou les résultats métier de deux versions exposées simultanément à des groupes distincts, contrairement au canary dont l'objectif principal est de détecter un problème technique avant une exposition complète."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Le blue-green offre un retour en arrière quasi instantané, au prix de maintenir temporairement deux environnements complets ; le rolling update évite ce doublement de ressources, au prix d'un retour en arrière moins immédiat. Une migration de base de données appliquée avant la bascule doit rester compatible avec l'ancienne version encore active."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un déploiement canary ressemble à goûter une nouvelle recette servie d'abord à quelques tables seulement, avant de la proposer à l'ensemble du restaurant si aucun retour négatif n'est signalé ; un blue-green ressemble plutôt à basculer instantanément toute la salle vers une cuisine de secours identique, déjà prête, en cas de besoin."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "deploiement-avance-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce qu'un déploiement blue-green ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une stratégie consistant à maintenir deux environnements de production identiques (bleu et vert), un seul étant actif à la fois ; la nouvelle version est déployée et testée sur l'environnement inactif, puis le trafic bascule instantanément vers celui-ci une fois validé, l'ancien environnement restant disponible pour un retour en arrière rapide si nécessaire.", "is_correct": true },
+        { "id": "b", "text": "Une stratégie consistant à peindre symboliquement les serveurs de couleurs différentes selon leur version, sans impact réel sur le déploiement lui-même.", "is_correct": false },
+        { "id": "c", "text": "Une stratégie qui déploie systématiquement une nouvelle version directement sur l'environnement de production existant, en écrasant l'ancienne version sans possibilité de retour en arrière.", "is_correct": false },
+        { "id": "d", "text": "Une stratégie réservée exclusivement aux applications n'ayant jamais eu de mise à jour depuis leur création initiale.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un déploiement blue-green maintient deux environnements de production identiques, un seul actif à la fois. La nouvelle version est déployée et testée sur l'environnement inactif, puis le trafic bascule instantanément vers celui-ci une fois validé, l'ancien environnement restant disponible et inchangé, permettant un retour en arrière rapide en cas de problème détecté après la bascule.",
+      "wrong_answer_explanations": {
+        "b": "'Bleu' et 'vert' sont de simples noms conventionnels désignant les deux environnements ; il ne s'agit absolument pas d'un marquage visuel symbolique sans impact réel.",
+        "c": "C'est l'inverse d'un déploiement blue-green : celui-ci évite justement d'écraser directement l'environnement de production actif, en le préservant intact pendant que la nouvelle version est déployée séparément sur l'autre environnement.",
+        "d": "Un déploiement blue-green peut être utilisé pour n'importe quelle application, y compris celle ayant déjà connu de nombreuses mises à jour précédentes ; ce n'est pas réservé à un cas particulier."
+      },
+      "memory_tip": "Blue-green = deux environnements identiques, bascule instantanée, ancien environnement disponible pour un retour en arrière rapide.",
+      "concept_tested": "definition_deploiement_blue_green"
+    },
+    {
+      "id_temp": "deploiement-avance-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un déploiement canary consiste à router initialement une petite proportion du trafic réel vers la nouvelle version d'une application, tout en surveillant son comportement, avant d'augmenter progressivement cette proportion si aucun problème n'est détecté.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un déploiement canary route d'abord une petite proportion du trafic réel vers la nouvelle version, tout en surveillant activement son comportement, avant d'augmenter progressivement cette proportion si aucun problème n'est détecté, limitant ainsi l'impact d'un éventuel problème non anticipé.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément le principe fondamental d'un déploiement canary, nommé par analogie avec les canaris utilisés autrefois dans les mines pour détecter un danger avant qu'il n'affecte l'ensemble des mineurs."
+      },
+      "memory_tip": "Canary = petite proportion de trafic d'abord, surveillance active, augmentation progressive si tout va bien.",
+      "concept_tested": "definition_deploiement_canary"
+    },
+    {
+      "id_temp": "deploiement-avance-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette définition d'un mécanisme découplant déploiement et mise à disposition d'une fonctionnalité.",
+      "code_snippet": "Un ___ permet d'activer ou de désactiver une fonctionnalité précise à l'exécution, sans nouveau déploiement, découplant ainsi le déploiement du code (mise en production) de sa mise à disposition effective aux utilisateurs (activation réelle).",
+      "choices": [
+        { "id": "a", "text": "rollback", "is_correct": false },
+        { "id": "b", "text": "feature flag", "is_correct": true },
+        { "id": "c", "text": "health check", "is_correct": false },
+        { "id": "d", "text": "webhook", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un feature flag (drapeau de fonctionnalité) permet d'activer ou de désactiver une fonctionnalité précise à l'exécution, sans nouveau déploiement, découplant ainsi le moment où le code est déployé en production de celui où la fonctionnalité est réellement mise à disposition des utilisateurs.",
+      "wrong_answer_explanations": {
+        "a": "Un rollback consiste à revenir à une version antérieure d'une application ; ce n'est pas le mécanisme permettant d'activer ou de désactiver une fonctionnalité précise sans redéploiement.",
+        "c": "Un health check vérifie le bon fonctionnement général d'une application ; il n'a aucun rapport avec l'activation ou la désactivation ciblée d'une fonctionnalité précise.",
+        "d": "Un webhook est un mécanisme de notification HTTP déclenché par un événement ; il n'a aucun rapport avec l'activation conditionnelle d'une fonctionnalité à l'exécution."
+      },
+      "memory_tip": "Un feature flag découple le déploiement du code de son activation réelle auprès des utilisateurs.",
+      "concept_tested": "definition_feature_flag"
+    },
+    {
+      "id_temp": "deploiement-avance-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Quelle action permet de résoudre ce bug critique le plus rapidement possible, grâce à cette stratégie blue-green ?",
+      "code_snippet": "// Une équipe utilise un déploiement blue-green : l'environnement 'vert' vient de recevoir\n// 100% du trafic après bascule depuis 'bleu'. Un bug critique est découvert 2 minutes après.\n// L'environnement 'bleu' (l'ancienne version) est toujours actif et inchangé, en attente.",
+      "choices": [
+        { "id": "a", "text": "Reconstruire entièrement une nouvelle version corrigée, puis la déployer depuis zéro sur un troisième environnement, l'unique méthode possible avec cette stratégie.", "is_correct": false },
+        { "id": "b", "text": "Attendre que le bug soit corrigé et qu'une nouvelle image soit construite et testée avant de pouvoir reprendre un trafic normal, aucun retour en arrière rapide n'étant possible avec cette stratégie.", "is_correct": false },
+        { "id": "c", "text": "Rebasculer immédiatement le trafic vers l'environnement 'bleu', resté actif et inchangé avec l'ancienne version stable, ce qui permet un retour en arrière quasi instantané, sans avoir à reconstruire ni redéployer quoi que ce soit dans l'urgence.", "is_correct": true },
+        { "id": "d", "text": "Modifier directement le code de l'environnement 'vert' en production, sans passer par un nouveau déploiement, pour corriger le bug en temps réel.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'un des principaux intérêts d'un déploiement blue-green est justement de garder l'ancien environnement ('bleu') actif et inchangé pendant un certain temps après la bascule. En cas de problème critique découvert peu après cette bascule, il suffit de rebasculer immédiatement le trafic vers cet environnement 'bleu' stable, offrant un retour en arrière quasi instantané, sans reconstruction ni redéploiement dans l'urgence.",
+      "wrong_answer_explanations": {
+        "a": "Reconstruire une nouvelle version depuis zéro serait bien plus lent qu'un simple rebasculement vers l'environnement 'bleu' déjà disponible et fonctionnel ; ce n'est absolument pas l'unique méthode possible ici.",
+        "b": "C'est précisément l'inverse de l'intérêt principal du blue-green, qui permet justement un retour en arrière rapide vers l'environnement resté inchangé, sans attendre la correction complète du bug.",
+        "d": "Modifier directement le code en production sans passer par un déploiement structuré est une pratique risquée et déconseillée ; le rebasculement vers l'environnement stable existant est une solution bien plus sûre et rapide."
+      },
+      "memory_tip": "Le blue-green permet un retour en arrière quasi instantané en rebasculant vers l'ancien environnement resté actif et inchangé.",
+      "concept_tested": "interet_rollback_rapide_blue_green"
+    },
+    {
+      "id_temp": "deploiement-avance-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque stratégie ou mécanisme de déploiement à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Déploiement blue-green", "right": "Deux environnements identiques, bascule instantanée du trafic, retour en arrière rapide vers l'ancien environnement inchangé" },
+        { "left": "Déploiement canary", "right": "Route progressivement une proportion croissante du trafic réel vers la nouvelle version, en surveillant son comportement" },
+        { "left": "Feature flag", "right": "Active ou désactive une fonctionnalité à l'exécution, sans nouveau déploiement, découplant déploiement et mise à disposition" },
+        { "left": "Rolling update", "right": "Remplace progressivement les anciennes instances par de nouvelles, sans environnement dupliqué distinct" }
+      ],
+      "correct_answer_explanation": "Ces stratégies répondent à des besoins complémentaires de gestion du risque lors d'un déploiement : bascule rapide et réversible (blue-green), exposition progressive et surveillée (canary), contrôle fin de l'activation d'une fonctionnalité (feature flag), et remplacement progressif sans duplication complète (rolling update).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Blue-green bascule et revient vite ; canary expose progressivement ; feature flag active/désactive sans déployer ; rolling update remplace progressivement sans dupliquer.",
+      "concept_tested": "concepts_strategies_deploiement"
+    },
+    {
+      "id_temp": "deploiement-avance-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une équipe privilégierait-elle un déploiement canary plutôt qu'un déploiement basculant instantanément 100% du trafic vers la nouvelle version, pour une application à fort trafic ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un déploiement canary est techniquement le seul moyen de déployer une application contenant plus d'un seul fichier de code.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un déploiement canary élimine complètement le besoin de surveiller la nouvelle version après son déploiement.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un déploiement canary garantit qu'aucun bug ne pourra jamais être introduit par la nouvelle version, contrairement à un basculement complet.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un déploiement canary limite l'impact d'un problème non détecté lors des tests précédents à une petite fraction seulement des utilisateurs réels exposés à la nouvelle version, permettant de détecter ce problème et de revenir en arrière avant qu'il n'affecte l'ensemble du trafic, contrairement à un basculement complet exposant immédiatement 100% des utilisateurs à un éventuel problème.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un déploiement canary limite délibérément l'exposition initiale de la nouvelle version à une petite fraction du trafic réel. Si un problème non détecté lors des tests précédents se manifeste, seule cette petite fraction d'utilisateurs est affectée, laissant le temps de détecter et corriger le problème avant d'augmenter l'exposition, contrairement à un basculement complet et immédiat qui exposerait instantanément 100% des utilisateurs à ce même problème.",
+      "wrong_answer_explanations": {
+        "a": "Un déploiement canary n'a aucun rapport avec le nombre de fichiers de code d'une application ; ce n'est pas une contrainte technique de ce type qui justifie son usage.",
+        "b": "C'est l'inverse : un déploiement canary nécessite au contraire une surveillance active et continue du trafic exposé à la nouvelle version, c'est même l'essence de cette stratégie.",
+        "c": "Aucune stratégie de déploiement, canary comprise, ne garantit l'absence totale de bugs dans une nouvelle version ; elle limite seulement l'impact d'un éventuel problème non détecté, sans l'empêcher complètement."
+      },
+      "memory_tip": "Un canary limite l'exposition d'un problème non détecté à une petite fraction du trafic, plutôt qu'à 100% des utilisateurs immédiatement.",
+      "concept_tested": "interet_canary_vs_basculement_complet"
+    },
+    {
+      "id_temp": "deploiement-avance-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette procédure de déploiement canary rate l'essentiel de l'intérêt de cette stratégie. Pourquoi ?",
+      "code_snippet": "1: # Procédure de déploiement canary de l'équipe :\n2: # 1. Déployer la nouvelle version sur 5% du trafic\n3: # 2. Attendre exactement 10 minutes, sans consulter le moindre tableau de bord ni la moindre alerte\n4: # 3. Augmenter automatiquement à 100% du trafic, quelle que soit la situation constatée",
+      "choices": [
+        { "id": "a", "text": "Lignes 2 à 4 : la procédure augmente automatiquement le trafic vers la nouvelle version après un délai fixe, sans jamais consulter la moindre métrique ou alerte pendant cette période d'observation ; l'intérêt principal d'un déploiement canary est justement de surveiller activement le comportement de la nouvelle version sur ce trafic réduit avant d'en augmenter la proportion, ce que cette procédure ne fait absolument pas.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : il est techniquement impossible de déployer une nouvelle version sur exactement 5% du trafic, ce pourcentage n'étant pas une valeur valide.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : une procédure de déploiement ne peut techniquement jamais définir une durée d'attente précise comme 10 minutes.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : un trafic ne peut techniquement jamais atteindre 100% après avoir commencé à 5%, ces deux valeurs étant incompatibles entre elles.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cette procédure augmente automatiquement le trafic vers la nouvelle version après un simple délai fixe, sans jamais consulter la moindre métrique ou alerte pendant cette période d'observation. Or, l'intérêt central d'un déploiement canary réside justement dans la surveillance active du comportement de la nouvelle version sur ce trafic réduit, permettant de détecter un problème avant d'augmenter l'exposition. Sans cette surveillance réelle, la procédure perd tout son intérêt protecteur et devient équivalente à un déploiement complet simplement retardé de 10 minutes.",
+      "wrong_answer_explanations": {
+        "b": "5% est une proportion de trafic parfaitement valide et couramment utilisée pour une phase initiale de déploiement canary ; ce n'est pas une valeur technique impossible.",
+        "c": "Une procédure de déploiement peut parfaitement définir n'importe quelle durée d'attente précise, y compris 10 minutes ; ce n'est pas une restriction technique.",
+        "d": "Un trafic peut parfaitement passer de 5% à 100% au fil d'un déploiement canary progressif ; ces deux valeurs ne sont pas incompatibles, elles représentent simplement deux étapes différentes du même processus."
+      },
+      "memory_tip": "Un déploiement canary sans surveillance active des métriques pendant la période d'observation perd tout son intérêt protecteur.",
+      "concept_tested": "anti_pattern_canary_sans_surveillance"
+    },
+    {
+      "id_temp": "deploiement-avance-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes d'un déploiement canary mené correctement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Atteindre 100% du trafic une fois la nouvelle version pleinement validée" },
+        { "id": "b", "text": "Déployer la nouvelle version sur une petite proportion du trafic réel (par exemple 5%)" },
+        { "id": "c", "text": "Surveiller activement les métriques et alertes concernant spécifiquement ce trafic" },
+        { "id": "d", "text": "Augmenter progressivement cette proportion si aucun problème n'est détecté" }
+      ],
+      "correct_order": ["b", "c", "d", "a"],
+      "correct_answer_explanation": "On déploie d'abord la nouvelle version sur une petite proportion du trafic, puis on surveille activement les métriques et alertes concernant spécifiquement ce trafic. Si aucun problème n'est détecté, la proportion exposée est augmentée progressivement, jusqu'à atteindre 100% une fois la nouvelle version pleinement validée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Petite proportion → surveillance active → augmentation progressive si tout va bien → 100% une fois pleinement validé.",
+      "concept_tested": "ordre_deploiement_canary_correct"
+    },
+    {
+      "id_temp": "deploiement-avance-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Un feature flag ne peut être utilisé que pour activer une fonctionnalité de façon définitive et irréversible, sans jamais pouvoir la désactiver à nouveau une fois activée.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : un feature flag peut être activé ou désactivé à tout moment, dans les deux sens, sans nouveau déploiement. C'est justement ce qui permet un 'kill switch' rapide : désactiver immédiatement une fonctionnalité problématique après son activation, si un problème est détecté.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : la réversibilité dans les deux sens (activation ET désactivation) est précisément l'un des principaux intérêts pratiques d'un feature flag."
+      },
+      "memory_tip": "Un feature flag peut être activé ou désactivé à tout moment, dans les deux sens, permettant un kill switch rapide en cas de problème.",
+      "concept_tested": "reversibilite_feature_flag"
+    },
+    {
+      "id_temp": "deploiement-avance-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette distinction entre déploiement canary et un autre type de test.",
+      "code_snippet": "Contrairement à un déploiement canary, dont l'objectif principal est de détecter un problème technique avant une exposition complète, un test ___ vise plutôt à comparer le comportement ou les résultats métier (comme le taux de conversion) de deux versions différentes, exposées simultanément à des groupes d'utilisateurs distincts.",
+      "choices": [
+        { "id": "a", "text": "de charge", "is_correct": false },
+        { "id": "b", "text": "A/B", "is_correct": true },
+        { "id": "c", "text": "de fumée (smoke test)", "is_correct": false },
+        { "id": "d", "text": "de non-régression", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un test A/B compare le comportement ou les résultats métier (comme le taux de conversion, l'engagement...) de deux versions différentes, exposées simultanément à des groupes d'utilisateurs distincts, contrairement à un déploiement canary dont l'objectif principal reste la détection d'un problème technique avant une exposition complète.",
+      "wrong_answer_explanations": {
+        "a": "Un test de charge évalue la capacité d'un système à supporter un volume de trafic donné ; ce n'est pas une comparaison de résultats métier entre deux versions différentes exposées simultanément.",
+        "c": "Un test de fumée (smoke test) vérifie rapidement qu'une application fonctionne dans ses grandes lignes après un déploiement ; ce n'est pas une comparaison de résultats métier entre deux versions.",
+        "d": "Un test de non-régression vérifie qu'un changement n'a pas cassé une fonctionnalité existante ; ce n'est pas non plus une comparaison de résultats métier entre deux versions exposées simultanément."
+      },
+      "memory_tip": "Le canary détecte un problème technique ; le test A/B compare des résultats métier entre deux versions exposées simultanément.",
+      "concept_tested": "distinction_canary_vs_test_ab"
+    },
+    {
+      "id_temp": "deploiement-avance-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "En quoi le fait de déployer du code protégé par un feature flag désactivé (sans l'activer immédiatement) présente-t-il un intérêt pratique pour une équipe ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Cela empêche définitivement ce code d'être un jour exécuté, quelle que soit la configuration future du feature flag.", "is_correct": false },
+        { "id": "b", "text": "Cela garantit que ce code ne contient techniquement plus aucun bug, le simple fait de le protéger par un feature flag corrigeant automatiquement ses éventuelles erreurs.", "is_correct": false },
+        { "id": "c", "text": "Cela permet de déployer ce code en production de façon anticipée et sans risque immédiat (puisqu'il reste inactif), pour ensuite l'activer précisément au moment souhaité (voire pour un sous-ensemble précis d'utilisateurs), ou de le désactiver rapidement ('kill switch') en cas de problème détecté après son activation, sans nécessiter un nouveau déploiement dans l'urgence.", "is_correct": true },
+        { "id": "d", "text": "Cela élimine complètement le besoin de tester ce code avant son activation effective auprès des utilisateurs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Déployer du code protégé par un feature flag désactivé permet de le mettre en production de façon anticipée, sans risque immédiat puisqu'il reste inactif tant qu'il n'est pas explicitement activé. L'équipe peut ensuite choisir précisément quand l'activer (voire pour un sous-ensemble ciblé d'utilisateurs), et surtout le désactiver rapidement ('kill switch') si un problème est détecté après son activation, sans nécessiter un nouveau déploiement dans l'urgence, ce qui serait bien plus lent.",
+      "wrong_answer_explanations": {
+        "a": "Un code déployé derrière un feature flag désactivé reste parfaitement capable d'être exécuté dès que ce flag est activé ; ce n'est absolument pas un empêchement définitif et permanent.",
+        "b": "Un feature flag n'a aucun effet correctif sur le code qu'il protège ; il se contente d'en contrôler l'activation, sans jamais corriger automatiquement d'éventuelles erreurs présentes dans ce code.",
+        "d": "Le code protégé par un feature flag doit continuer à être testé avant son activation effective ; le feature flag ne remplace en rien cette nécessité de validation préalable."
+      },
+      "memory_tip": "Un feature flag permet de déployer du code sans risque immédiat, puis de l'activer précisément au bon moment, ou de le désactiver rapidement en cas de problème.",
+      "concept_tested": "interet_deploiement_derriere_feature_flag"
+    },
+    {
+      "id_temp": "deploiement-avance-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Quel compromis économique cette comparaison met-elle en évidence entre ces deux stratégies ?",
+      "code_snippet": "// Une équipe compare deux stratégies pour son prochain déploiement :\n// Blue-green : nécessite de maintenir temporairement deux environnements de production\n// complets et identiques (double des ressources habituelles) pendant la transition.\n// Rolling update : remplace progressivement les instances existantes, sans jamais\n// doubler entièrement l'infrastructure.",
+      "choices": [
+        { "id": "a", "text": "Aucun compromis réel, les deux stratégies consommant systématiquement exactement les mêmes ressources, quelle que soit leur méthode de bascule du trafic.", "is_correct": false },
+        { "id": "b", "text": "Le rolling update coûte toujours plus cher que le blue-green, doubler temporairement l'infrastructure n'ayant en réalité aucun impact sur les coûts.", "is_correct": false },
+        { "id": "c", "text": "Le blue-green élimine complètement le besoin de payer pour la moindre ressource d'infrastructure pendant la période de transition.", "is_correct": false },
+        { "id": "d", "text": "Le blue-green offre un retour en arrière particulièrement rapide et simple, au prix de devoir temporairement maintenir (et payer) deux environnements complets et identiques pendant la transition, alors qu'un rolling update évite ce doublement de ressources, au prix d'un retour en arrière généralement moins instantané qu'un simple rebasculement de trafic vers un environnement resté inchangé.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Cette comparaison met en évidence un compromis classique entre rapidité de retour en arrière et coût d'infrastructure : le blue-green offre un retour en arrière particulièrement rapide et simple, au prix de devoir temporairement maintenir (et payer) deux environnements complets et identiques pendant la transition. Un rolling update évite ce doublement de ressources, mais son retour en arrière est généralement moins instantané qu'un simple rebasculement vers un environnement resté totalement inchangé.",
+      "wrong_answer_explanations": {
+        "a": "Les deux stratégies ont des profils de consommation de ressources bien différents pendant la transition ; le blue-green double temporairement l'infrastructure, contrairement au rolling update, ce n'est pas une consommation identique.",
+        "b": "C'est l'inverse : c'est le blue-green qui nécessite temporairement le double des ressources habituelles, pas le rolling update, qui évite justement ce doublement.",
+        "c": "Le blue-green ne réduit à zéro aucun coût d'infrastructure ; il en augmente au contraire temporairement le volume, en maintenant deux environnements complets simultanément."
+      },
+      "memory_tip": "Blue-green = retour en arrière rapide, mais double temporairement l'infrastructure ; rolling update = pas de doublement, mais retour en arrière moins instantané.",
+      "concept_tested": "compromis_cout_blue_green_vs_rolling_update"
+    },
+    {
+      "id_temp": "deploiement-avance-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette équipe rencontre des erreurs en production dès l'étape 1, avant même d'avoir basculé le moindre trafic vers 'vert'. Quelle est la cause du problème ?",
+      "code_snippet": "1: # Étapes suivies par l'équipe pour ce déploiement blue-green :\n2: # 1. Appliquer une migration de base de données qui renomme une colonne existante,\n3: #    utilisée par le code de l'environnement 'bleu' actuellement actif et recevant tout le trafic.\n4: # 2. Déployer la nouvelle version (compatible avec la colonne renommée) sur l'environnement 'vert'.\n5: # 3. Basculer le trafic vers 'vert' une fois les tests validés.",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : la migration de base de données renommant une colonne est appliquée AVANT le basculement du trafic, alors que l'environnement 'bleu', toujours actif et recevant 100% du trafic à ce moment précis, utilise encore l'ancien nom de cette colonne dans son code ; cette migration casse donc immédiatement l'environnement 'bleu' en production, avant même que la nouvelle version compatible n'ait été déployée sur 'vert'.", "is_correct": true },
+        { "id": "b", "text": "Ligne 4 : un environnement nommé 'vert' ne peut techniquement pas recevoir un déploiement tant que l'environnement 'bleu' reçoit encore du trafic.", "is_correct": false },
+        { "id": "c", "text": "Ligne 5 : un basculement de trafic ne peut techniquement s'effectuer qu'après une validation manuelle explicite, jamais automatiquement.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : il est techniquement impossible de déployer une nouvelle version sur un environnement nommé 'vert' dans une stratégie blue-green.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La migration de base de données renommant une colonne est appliquée avant le basculement du trafic, alors que l'environnement 'bleu', toujours actif et recevant 100% du trafic à ce moment précis, utilise encore l'ancien nom de cette colonne dans son code. Cette migration casse donc immédiatement l'environnement 'bleu' en production, bien avant que la nouvelle version compatible n'ait été déployée sur 'vert' et que le trafic n'y soit basculé. Une migration de ce type devrait rester rétrocompatible (par exemple, conserver temporairement l'ancienne et la nouvelle colonne) le temps que la transition blue-green soit totalement terminée.",
+      "wrong_answer_explanations": {
+        "b": "Un environnement 'vert' peut parfaitement recevoir un déploiement pendant que 'bleu' continue de recevoir tout le trafic ; c'est même le principe de base d'une stratégie blue-green, ces deux étapes étant censées être indépendantes.",
+        "c": "Un basculement de trafic peut parfaitement être automatisé une fois les tests validés, sans nécessiter obligatoirement une validation manuelle explicite à chaque fois ; ce n'est pas une restriction technique de cette stratégie.",
+        "d": "Il n'existe aucune restriction technique empêchant de déployer une nouvelle version sur un environnement nommé 'vert' ; c'est justement l'usage prévu de cet environnement dans une stratégie blue-green."
+      },
+      "memory_tip": "Une migration de base de données appliquée avant la bascule blue-green doit rester compatible avec l'ancienne version encore active, sous peine de la casser immédiatement.",
+      "concept_tested": "risque_migration_non_compatible_blue_green"
+    },
+    {
+      "id_temp": "deploiement-avance-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Kill switch (feature flag)", "right": "Désactive rapidement une fonctionnalité problématique après son activation, sans nouveau déploiement" },
+        { "left": "Test A/B", "right": "Compare le comportement ou les résultats métier de deux versions exposées simultanément à des groupes d'utilisateurs distincts" },
+        { "left": "Migration de base de données rétrocompatible", "right": "Modification de schéma restant compatible avec l'ancienne ET la nouvelle version du code pendant la période de transition" },
+        { "left": "Retour en arrière blue-green", "right": "Rebasculement quasi instantané du trafic vers l'environnement resté inchangé, sans reconstruction ni redéploiement" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent des mécanismes complémentaires de gestion du risque lors d'un déploiement : réactivité face à un problème (kill switch, retour en arrière blue-green), comparaison de résultats (test A/B), et compatibilité pendant une transition (migration rétrocompatible).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Kill switch désactive vite, test A/B compare des résultats, migration rétrocompatible évite de casser l'ancienne version, retour en arrière blue-green rebascule instantanément.",
+      "concept_tested": "concepts_deploiement_avance_synthese"
+    },
+    {
+      "id_temp": "deploiement-avance-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi n'existe-t-il pas une seule 'meilleure' stratégie de déploiement universelle (blue-green, canary, rolling update, feature flags), mais plutôt un choix à faire selon le contexte de chaque application ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une seule de ces stratégies est techniquement compatible avec Kubernetes, les autres étant réservées à des infrastructures totalement différentes.", "is_correct": false },
+        { "id": "b", "text": "Parce que chaque stratégie répond différemment à des contraintes réelles comme le budget d'infrastructure disponible, la tolérance au risque, la nécessité ou non d'un retour en arrière quasi instantané, ou le besoin de cibler précisément certains utilisateurs ; le meilleur choix dépend donc du contexte, des contraintes et des priorités propres à chaque application et à chaque équipe.", "is_correct": true },
+        { "id": "c", "text": "Parce que ces quatre stratégies sont en réalité strictement interchangeables et produisent toujours exactement le même résultat, quel que soit le contexte.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une application ne peut techniquement utiliser qu'une seule de ces stratégies sur toute la durée de son existence, sans jamais pouvoir en changer.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chaque stratégie répond différemment à des contraintes réelles et concrètes : le budget disponible pour doubler temporairement l'infrastructure (blue-green), la tolérance au risque et le besoin de surveillance progressive (canary), la nécessité de cibler précisément certains utilisateurs ou de désactiver rapidement une fonctionnalité (feature flags), ou simplement la volonté d'éviter de dupliquer l'infrastructure (rolling update). Le meilleur choix dépend donc du contexte, des contraintes et des priorités propres à chaque application et à chaque équipe, pas d'une hiérarchie universelle entre ces stratégies.",
+      "wrong_answer_explanations": {
+        "a": "Ces quatre stratégies peuvent toutes être mises en œuvre dans un contexte Kubernetes (ou d'autres infrastructures) ; ce n'est pas une question de compatibilité technique exclusive avec un seul outil.",
+        "c": "Ces stratégies produisent des résultats et des compromis très différents (coût, rapidité de retour en arrière, granularité du ciblage) ; elles ne sont absolument pas interchangeables ou équivalentes dans tous les contextes.",
+        "d": "Une application peut parfaitement combiner ou changer de stratégie de déploiement au fil du temps, selon l'évolution de ses besoins, de son budget ou de sa maturité opérationnelle ; ce n'est pas un choix figé et définitif."
+      },
+      "memory_tip": "Chaque stratégie de déploiement répond à des contraintes différentes (coût, risque, rapidité de retour en arrière, ciblage) : le bon choix dépend du contexte réel de chaque application.",
+      "concept_tested": "choix_strategie_deploiement_selon_contexte"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Déploiement blue-green",
+      "short_definition": "Deux environnements identiques, un seul actif ; bascule instantanée du trafic, retour en arrière rapide possible.",
+      "concrete_example": "Le trafic bascule de 'bleu' vers 'vert' une fois la nouvelle version validée, 'bleu' restant disponible."
+    },
+    {
+      "term": "Déploiement canary",
+      "short_definition": "Expose progressivement une proportion croissante du trafic réel à une nouvelle version, sous surveillance active.",
+      "concrete_example": "5% du trafic vers la nouvelle version, surveillance des métriques, puis augmentation progressive si tout va bien."
+    },
+    {
+      "term": "Feature flag",
+      "short_definition": "Mécanisme activant ou désactivant une fonctionnalité à l'exécution, sans nouveau déploiement.",
+      "concrete_example": "Une nouvelle fonctionnalité déployée mais désactivée, activée plus tard pour un sous-ensemble d'utilisateurs."
+    },
+    {
+      "term": "Test A/B",
+      "short_definition": "Compare le comportement ou les résultats métier de deux versions exposées simultanément à des groupes distincts.",
+      "concrete_example": "Comparer le taux de conversion entre deux designs de page de paiement différents."
+    }
+  ]
+}

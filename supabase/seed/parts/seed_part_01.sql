@@ -1,7 +1,7 @@
--- ScoolFree seed — partie 01/07 (généré). Executer les parties dans le bon ordre (01 -> 07) dans le SQL Editor.
+-- ScoolFree seed — partie 01/16 (généré). Executer les parties dans le bon ordre (01 -> 16) dans le SQL Editor.
 begin;
 -- ####### PROFESSION : developpeur-web-front-end #######
-insert into public.professions (id, slug, sort_order, is_active) values ('8c31be7f-3f09-5db7-8d4e-fd9767bb40e1', 'developpeur-web-front-end', 0, true) on conflict (id) do update set slug = excluded.slug;
+insert into public.professions (id, slug, sort_order, is_active) values ('8c31be7f-3f09-5db7-8d4e-fd9767bb40e1', 'developpeur-web-front-end', 0, true) on conflict (id) do update set slug = excluded.slug, sort_order = excluded.sort_order;
 insert into public.profession_translations (id, profession_id, lang, name) values ('ce32f1bb-8e8f-5b30-a8c6-a8af5f8fd031', '8c31be7f-3f09-5db7-8d4e-fd9767bb40e1', 'fr', 'Développeur Web Front-End') on conflict (id) do update set name = excluded.name;
 insert into public.levels (id, profession_id, code, sort_order) values ('b682a3e1-5764-5aee-bc09-618661b1bba0', '8c31be7f-3f09-5db7-8d4e-fd9767bb40e1', 'avance', 2) on conflict (id) do nothing;
 insert into public.levels (id, profession_id, code, sort_order) values ('d434f1d5-edd8-58b1-822a-87624f48cbeb', '8c31be7f-3f09-5db7-8d4e-fd9767bb40e1', 'debutant', 0) on conflict (id) do nothing;

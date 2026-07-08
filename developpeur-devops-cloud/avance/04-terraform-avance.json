@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "avance",
+  "module": "Terraform avancé",
+  "lesson": {
+    "title": "Partager l'état et réutiliser des configurations à grande échelle",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un backend distant centralise le fichier d'état Terraform, le rendant accessible et partagé de façon cohérente par toute une équipe, plutôt que dispersé sur les machines locales de chacun. Le verrouillage d'état empêche deux exécutions simultanées de 'terraform apply' de modifier en même temps la même infrastructure."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un module Terraform regroupe une logique de création de ressources réutilisable et paramétrable, instanciable plusieurs fois avec des valeurs différentes à chaque fois (comme un type d'instance différent selon l'environnement), sans dupliquer cette logique."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Les workspaces permettent de gérer plusieurs états distincts (un par environnement) à partir d'une même configuration de base, sans dupliquer les fichiers .tf. Une variable déclarée 'sensitive = true' masque sa valeur dans la sortie affichée par les commandes Terraform."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "'terraform import' associe une ressource déjà existante (créée manuellement ou autrement) à une ressource déclarée dans la configuration, sans la recréer. Une data source référence en lecture seule une ressource existante, non gérée par la configuration courante, évitant de coder en dur un identifiant qui pourrait devenir obsolète."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un état Terraform local et non verrouillé partagé entre plusieurs personnes ressemble à plusieurs personnes modifiant simultanément le même document sur des copies locales différentes, sans savoir ce que les autres ont déjà changé : un backend distant avec verrouillage ressemble plutôt à un document partagé en temps réel, où une seule personne peut écrire à la fois."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "terraform-avance-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi est-il généralement déconseillé de stocker le fichier d'état Terraform (terraform.tfstate) uniquement en local sur la machine d'un seul développeur, dans un contexte d'équipe ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que chaque membre de l'équipe a alors sa propre copie potentiellement différente de cet état, risquant de provoquer des conflits, des écrasements ou des incohérences si plusieurs personnes exécutent Terraform sur la même infrastructure sans partager un état commun et à jour.", "is_correct": true },
+        { "id": "b", "text": "Parce qu'un fichier d'état local ne peut techniquement contenir aucune information sur les ressources créées.", "is_correct": false },
+        { "id": "c", "text": "Parce que Terraform refuse techniquement de s'exécuter si le fichier d'état n'est pas stocké sur un serveur distant.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un fichier d'état local est automatiquement supprimé par Terraform après chaque exécution de 'terraform apply'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un fichier d'état stocké uniquement en local sur la machine d'un développeur n'est jamais automatiquement synchronisé avec celui des autres membres de l'équipe. Chacun risque alors de travailler avec une copie potentiellement obsolète ou différente de cet état, ce qui peut provoquer des conflits, des écrasements de changements, ou des incohérences si plusieurs personnes exécutent Terraform sur la même infrastructure sans partager un état commun et à jour.",
+      "wrong_answer_explanations": {
+        "b": "Un fichier d'état local contient exactement les mêmes informations qu'un fichier d'état distant ; le problème n'est pas son contenu, mais son absence de partage cohérent entre plusieurs personnes.",
+        "c": "Terraform fonctionne parfaitement avec un état purement local, notamment pour un usage individuel ; ce n'est pas une obligation technique de stocker l'état à distance, seulement une bonne pratique fortement recommandée en équipe.",
+        "d": "Le fichier d'état n'est jamais automatiquement supprimé après une exécution de 'terraform apply' ; il est au contraire mis à jour et conservé pour les exécutions futures."
+      },
+      "memory_tip": "Un état local non partagé entre plusieurs personnes risque des conflits et des incohérences en cas d'exécutions concurrentes.",
+      "concept_tested": "risque_etat_local_en_equipe"
+    },
+    {
+      "id_temp": "terraform-avance-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un backend distant (remote backend), comme un stockage d'objets cloud, permet de centraliser le fichier d'état Terraform, le rendant accessible et partagé de façon cohérente par toute une équipe, plutôt que dispersé sur les machines locales de chacun.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un backend distant centralise le fichier d'état dans un emplacement partagé (comme un bucket de stockage d'objets), accessible par toute l'équipe, garantissant que chacun travaille bien à partir du même état à jour, plutôt que de copies locales potentiellement divergentes.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément le rôle et l'intérêt principal d'un backend distant dans un contexte d'équipe travaillant sur la même infrastructure."
+      },
+      "memory_tip": "Un backend distant centralise l'état Terraform, garantissant que toute l'équipe travaille à partir de la même version à jour.",
+      "concept_tested": "definition_backend_distant"
+    },
+    {
+      "id_temp": "terraform-avance-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette description d'un mécanisme protégeant le fichier d'état Terraform lors d'exécutions concurrentes.",
+      "code_snippet": "Le ___ du fichier d'état empêche deux exécutions simultanées de 'terraform apply' de modifier en même temps la même infrastructure, ce qui pourrait corrompre l'état ou provoquer des changements incohérents ; une seconde exécution doit attendre que la première ait terminé et libéré ce verrou.",
+      "choices": [
+        { "id": "a", "text": "chiffrement", "is_correct": false },
+        { "id": "b", "text": "verrouillage", "is_correct": true },
+        { "id": "c", "text": "versionnage", "is_correct": false },
+        { "id": "d", "text": "clonage", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le verrouillage (locking) du fichier d'état empêche deux exécutions simultanées de 'terraform apply' de modifier en même temps la même infrastructure, forçant une seconde exécution à attendre que la première ait terminé et libéré ce verrou, évitant ainsi une corruption de l'état ou des changements incohérents.",
+      "wrong_answer_explanations": {
+        "a": "Le chiffrement protège la confidentialité du contenu du fichier d'état stocké, mais ne prévient pas les exécutions concurrentes ; ce n'est pas le mécanisme décrit ici.",
+        "c": "Le versionnage conserve plusieurs versions successives d'un fichier, mais ne bloque pas activement des exécutions concurrentes en cours ; ce n'est pas non plus ce mécanisme précis.",
+        "d": "Le clonage dupliquerait le fichier d'état, ce qui aggraverait justement le risque d'incohérence entre plusieurs copies, plutôt que de l'empêcher."
+      },
+      "memory_tip": "Le verrouillage d'état empêche deux 'terraform apply' simultanés de modifier en même temps la même infrastructure.",
+      "concept_tested": "definition_verrouillage_etat"
+    },
+    {
+      "id_temp": "terraform-avance-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que produit cette configuration utilisant deux fois le même module 'instance-web' ?",
+      "code_snippet": "module \"serveur_dev\" {\n  source = \"./modules/instance-web\"\n  type_instance = \"t3.micro\"\n}\n\nmodule \"serveur_production\" {\n  source = \"./modules/instance-web\"\n  type_instance = \"t3.large\"\n}",
+      "choices": [
+        { "id": "a", "text": "Une erreur de configuration, un même module ne pouvant techniquement être référencé qu'une seule fois au sein d'un même projet Terraform.", "is_correct": false },
+        { "id": "b", "text": "Une seule instance créée au total, la seconde déclaration de module écrasant silencieusement la première.", "is_correct": false },
+        { "id": "c", "text": "Deux instances distinctes, chacune créée selon la même structure définie une seule fois dans le module 'instance-web', mais avec des valeurs de variables différentes ('t3.micro' pour l'une, 't3.large' pour l'autre), illustrant la réutilisation d'une même logique de création paramétrée par des valeurs distinctes.", "is_correct": true },
+        { "id": "d", "text": "Deux instances strictement identiques, utilisant toutes deux le type 't3.micro', la valeur du second bloc 'type_instance' étant ignorée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un même module Terraform peut parfaitement être instancié plusieurs fois, chaque instanciation portant un nom distinct ('serveur_dev', 'serveur_production') et pouvant recevoir des valeurs de variables différentes. Ici, deux instances distinctes sont créées, chacune suivant la même logique de création définie une seule fois dans le module 'instance-web', mais avec un type d'instance différent selon l'environnement visé.",
+      "wrong_answer_explanations": {
+        "a": "Un module peut au contraire être référencé et instancié un nombre quelconque de fois au sein d'un même projet, à condition que chaque instanciation porte un nom distinct ; ce n'est absolument pas une erreur.",
+        "b": "Chaque bloc 'module' avec un nom distinct crée sa propre instance indépendante ; il n'y a aucun écrasement silencieux entre deux instanciations différentes.",
+        "d": "Chaque instanciation du module reçoit ses propres valeurs de variables, indépendamment des autres ; la valeur 't3.large' du second bloc est bien prise en compte pour cette instance précise, pas ignorée."
+      },
+      "memory_tip": "Un module peut être instancié plusieurs fois, chaque instance recevant ses propres valeurs de variables distinctes.",
+      "concept_tested": "instanciation_multiple_module"
+    },
+    {
+      "id_temp": "terraform-avance-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept Terraform avancé à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Backend distant (remote backend)", "right": "Stocke le fichier d'état de façon centralisée et partagée, accessible par toute l'équipe" },
+        { "left": "Verrouillage d'état (state locking)", "right": "Empêche deux exécutions simultanées de modifier en même temps la même infrastructure" },
+        { "left": "Module Terraform", "right": "Regroupement réutilisable et paramétrable de ressources, instanciable plusieurs fois avec des valeurs différentes" },
+        { "left": "Data source", "right": "Référence en lecture seule une ressource déjà existante, non gérée par la configuration Terraform courante" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent la collaboration en équipe (backend distant, verrouillage) et la réutilisabilité (modules, data sources) d'une configuration Terraform avancée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Backend distant centralise, verrouillage protège les exécutions concurrentes, module réutilise, data source référence sans gérer.",
+      "concept_tested": "concepts_terraform_avance"
+    },
+    {
+      "id_temp": "terraform-avance-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une configuration Terraform utiliserait-elle une 'data source' pour référencer un VPC déjà existant (créé manuellement ou par une autre configuration), plutôt que de coder en dur son identifiant directement dans le code ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une data source chiffre automatiquement toutes les informations qu'elle récupère sur la ressource existante.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un identifiant codé en dur ne peut techniquement jamais être utilisé dans une configuration Terraform, quelle que soit la ressource concernée.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une data source crée automatiquement une nouvelle copie de la ressource existante, évitant tout risque de modification accidentelle de l'originale.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'une data source récupère dynamiquement les informations actuelles de la ressource existante (via une recherche par nom ou par tag, par exemple), rendant la configuration plus robuste face à un changement futur de cet identifiant, plutôt que de dépendre d'une valeur figée et codée en dur qui pourrait devenir obsolète ou incorrecte si la ressource référencée venait à changer.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Une data source récupère dynamiquement les informations actuelles d'une ressource existante (par exemple via une recherche par nom ou par tag), plutôt que de dépendre d'un identifiant figé et codé en dur, potentiellement obsolète si cette ressource venait à être recréée ou modifiée ailleurs. Cela rend la configuration plus robuste et plus facilement réutilisable dans différents contextes.",
+      "wrong_answer_explanations": {
+        "a": "Une data source ne chiffre absolument rien automatiquement ; elle se contente de récupérer en lecture seule des informations existantes sur une ressource, sans opération de chiffrement.",
+        "b": "Un identifiant codé en dur peut techniquement être utilisé dans une configuration Terraform ; ce n'est pas interdit, seulement une pratique moins robuste qu'une data source dans de nombreux cas.",
+        "c": "Une data source ne crée jamais de nouvelle ressource ni de copie ; elle se contente de lire des informations sur une ressource déjà existante, sans la dupliquer ni la modifier."
+      },
+      "memory_tip": "Une data source récupère dynamiquement les informations d'une ressource existante, plus robuste qu'un identifiant codé en dur pouvant devenir obsolète.",
+      "concept_tested": "interet_data_source_vs_id_code_en_dur"
+    },
+    {
+      "id_temp": "terraform-avance-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Quel risque concret cette situation fait-elle courir à l'infrastructure gérée par cette configuration ?",
+      "code_snippet": "1: # L'équipe utilise Terraform avec un fichier d'état stocké uniquement en local,\n2: # sur la machine de chaque développeur, sans backend distant ni verrouillage.\n3: # Deux développeurs exécutent 'terraform apply' presque simultanément,\n4: # chacun depuis sa propre copie locale, légèrement différente, du fichier d'état.",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 4 : sans backend distant partagé ni verrouillage, chaque développeur travaille sur sa propre copie potentiellement obsolète de l'état ; deux applications quasi simultanées peuvent alors se baser sur des informations divergentes, risquant de provoquer des changements incohérents, l'écrasement des modifications de l'un par l'autre, ou une corruption de la compréhension réelle de l'infrastructure existante par Terraform.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : il est techniquement impossible d'exécuter 'terraform apply' à moins de cinq minutes d'intervalle, quelle que soit la configuration utilisée.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : un fichier d'état local ne peut techniquement jamais être utilisé par plus d'un seul développeur sur toute la durée de vie d'un projet.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : deux copies locales d'un même fichier d'état sont techniquement toujours parfaitement identiques, rendant ce scénario impossible en pratique.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Sans backend distant partagé ni mécanisme de verrouillage, chaque développeur travaille avec sa propre copie locale de l'état, potentiellement déjà obsolète par rapport aux changements récents de l'autre. Deux exécutions de 'terraform apply' presque simultanées, basées sur des informations divergentes, risquent de provoquer des changements incohérents, l'écrasement des modifications de l'un par l'autre, voire une corruption durable de la compréhension que Terraform a de l'infrastructure réellement existante. C'est précisément ce type de risque qu'un backend distant avec verrouillage permet d'éviter.",
+      "wrong_answer_explanations": {
+        "b": "Aucune contrainte technique de délai minimal entre deux exécutions de 'terraform apply' n'existe par défaut ; le risque décrit vient de l'absence de partage et de verrouillage de l'état, pas d'une limitation de fréquence.",
+        "c": "Un fichier d'état local peut techniquement être utilisé (bien que ce ne soit pas recommandé) par plusieurs développeurs successivement ou en copiant le fichier ; le problème réside dans l'absence de synchronisation et de verrouillage entre ces usages, pas dans une impossibilité technique absolue.",
+        "d": "Deux copies locales du même fichier d'état peuvent parfaitement diverger si des changements ont été appliqués séparément par chaque développeur sans synchronisation entre eux ; ce n'est pas une identité garantie."
+      },
+      "memory_tip": "Sans backend distant ni verrouillage, des exécutions concurrentes de Terraform depuis des états locaux divergents risquent une corruption de la compréhension réelle de l'infrastructure.",
+      "concept_tested": "risque_etat_local_concurrent"
+    },
+    {
+      "id_temp": "terraform-avance-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes de mise en place d'un backend distant partagé par une équipe.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Chaque membre de l'équipe utilise désormais ce même état partagé, avec verrouillage automatique" },
+        { "id": "b", "text": "Créer un espace de stockage distant dédié (comme un bucket) pour héberger le fichier d'état" },
+        { "id": "c", "text": "Configurer ce backend distant dans la configuration Terraform" },
+        { "id": "d", "text": "Exécuter 'terraform init' pour migrer l'état local existant vers ce backend distant" }
+      ],
+      "correct_order": ["b", "c", "d", "a"],
+      "correct_answer_explanation": "On crée d'abord un espace de stockage distant dédié à l'état, puis on configure ce backend dans la configuration Terraform. 'terraform init' migre ensuite l'état local existant vers ce backend distant, et chaque membre de l'équipe utilise désormais ce même état partagé, avec verrouillage automatique lors de chaque exécution.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Créer le stockage distant → configurer le backend → migrer l'état existant via init → l'équipe partage désormais cet état verrouillé.",
+      "concept_tested": "ordre_mise_en_place_backend_distant"
+    },
+    {
+      "id_temp": "terraform-avance-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Un module Terraform ne peut techniquement être instancié qu'une seule fois au sein d'un même projet, quel que soit le nombre de ressources similaires à créer.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : un même module peut être instancié autant de fois que nécessaire au sein d'un même projet, chaque instanciation portant un nom distinct et pouvant recevoir des valeurs de variables différentes, précisément pour créer plusieurs ressources similaires selon la même logique commune.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : c'est justement l'un des principaux intérêts des modules Terraform que de pouvoir être instanciés plusieurs fois, avec des paramètres différents à chaque fois."
+      },
+      "memory_tip": "Un module Terraform peut être instancié autant de fois que nécessaire, chaque instanciation ayant son propre nom et ses propres valeurs.",
+      "concept_tested": "instanciation_multiple_module_possible"
+    },
+    {
+      "id_temp": "terraform-avance-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette description d'un mécanisme Terraform permettant de gérer plusieurs environnements à partir d'une même configuration.",
+      "code_snippet": "Les ___ Terraform permettent de gérer plusieurs états distincts (par exemple un par environnement : dev, staging, production) à partir d'une seule et même configuration de base, sans dupliquer les fichiers .tf eux-mêmes.",
+      "choices": [
+        { "id": "a", "text": "providers", "is_correct": false },
+        { "id": "b", "text": "espaces de travail (workspaces)", "is_correct": true },
+        { "id": "c", "text": "backends", "is_correct": false },
+        { "id": "d", "text": "modules", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Les espaces de travail (workspaces) Terraform permettent de gérer plusieurs états distincts (par exemple un par environnement) à partir d'une seule et même configuration de base, en changeant simplement d'espace de travail actif, sans dupliquer les fichiers .tf eux-mêmes.",
+      "wrong_answer_explanations": {
+        "a": "Un provider permet à Terraform de communiquer avec un fournisseur cloud précis ; il n'a pas de rapport direct avec la gestion de plusieurs états distincts pour différents environnements.",
+        "c": "Un backend définit où et comment le fichier d'état est stocké (local ou distant) ; ce n'est pas le mécanisme permettant de gérer plusieurs états distincts par environnement à partir d'une même configuration.",
+        "d": "Un module regroupe une logique de ressources réutilisable, mais ne gère pas en lui-même plusieurs états distincts par environnement ; les workspaces répondent spécifiquement à ce besoin."
+      },
+      "memory_tip": "Les workspaces gèrent plusieurs états distincts à partir d'une même configuration de base, sans dupliquer les fichiers .tf.",
+      "concept_tested": "definition_workspace_terraform"
+    },
+    {
+      "id_temp": "terraform-avance-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi déclarer une variable Terraform avec l'attribut 'sensitive = true' (par exemple pour un mot de passe de base de données) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que cela chiffre automatiquement cette valeur avant de l'envoyer au fournisseur cloud concerné.", "is_correct": false },
+        { "id": "b", "text": "Parce que cela empêche techniquement cette variable d'être utilisée dans la configuration d'une quelconque ressource réelle.", "is_correct": false },
+        { "id": "c", "text": "Parce que cela masque la valeur de cette variable dans la sortie affichée par les commandes Terraform (comme 'terraform plan' ou 'terraform apply'), réduisant le risque qu'elle n'apparaisse accidentellement en clair dans un terminal partagé ou dans des journaux de pipeline CI/CD.", "is_correct": true },
+        { "id": "d", "text": "Parce que cela supprime automatiquement cette variable du fichier d'état une fois la ressource concernée créée.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Marquer une variable comme 'sensitive = true' masque sa valeur réelle dans la sortie affichée par les commandes Terraform (plan, apply), réduisant le risque qu'elle apparaisse accidentellement en clair dans un terminal partagé, une capture d'écran, ou des journaux de pipeline CI/CD consultables par d'autres personnes.",
+      "wrong_answer_explanations": {
+        "a": "L'attribut 'sensitive' ne chiffre absolument rien avant l'envoi au fournisseur cloud ; il agit uniquement sur l'affichage de cette valeur dans la sortie des commandes Terraform elles-mêmes.",
+        "b": "Une variable sensible peut parfaitement être utilisée normalement dans la configuration d'une ressource réelle ; cet attribut ne restreint en rien son usage fonctionnel, seulement son affichage.",
+        "d": "Une variable sensible reste bien présente dans le fichier d'état (qui doit lui-même être protégé séparément, par exemple via le chiffrement du backend distant) ; 'sensitive' ne la supprime jamais automatiquement de cet état."
+      },
+      "memory_tip": "'sensitive = true' masque une valeur dans l'affichage des commandes Terraform, sans la chiffrer ni la retirer du fichier d'état.",
+      "concept_tested": "attribut_sensitive_variable"
+    },
+    {
+      "id_temp": "terraform-avance-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que se passe-t-il concrètement lors de l'exécution de cette commande 'terraform import', par rapport à l'instance déjà existante ?",
+      "code_snippet": "# Une instance cloud a été créée manuellement via la console web il y a plusieurs mois,\n# avant l'adoption de Terraform par l'équipe.\n# L'équipe écrit maintenant un bloc de configuration .tf décrivant cette instance\n# telle qu'elle existe réellement, puis exécute 'terraform import aws_instance.ancienne_instance i-0123456789abcdef'.",
+      "choices": [
+        { "id": "a", "text": "L'instance existante est supprimée puis recréée à l'identique par Terraform, afin de garantir sa gestion complète par la configuration.", "is_correct": false },
+        { "id": "b", "text": "Une seconde instance strictement identique est créée en plus de la première, doublant ainsi les ressources réellement existantes.", "is_correct": false },
+        { "id": "c", "text": "La commande échoue systématiquement, Terraform ne pouvant techniquement gérer que des ressources qu'il a lui-même créées depuis leur origine.", "is_correct": false },
+        { "id": "d", "text": "L'instance existante (identifiée par 'i-0123456789abcdef') n'est ni supprimée ni recréée ; Terraform associe simplement cette ressource déjà existante à la ressource déclarée dans la configuration ('aws_instance.ancienne_instance'), en mettant à jour son fichier d'état pour refléter cette correspondance, permettant désormais de la gérer via Terraform sans l'avoir recréée.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "'terraform import' associe une ressource déjà existante à la ressource correspondante déclarée dans la configuration, en mettant à jour le fichier d'état pour refléter cette correspondance, sans jamais supprimer ni recréer la ressource réelle. Cela permet de faire gérer par Terraform une ressource initialement créée manuellement, à condition que le bloc de configuration .tf corresponde fidèlement à son état réel (sous peine d'écarts détectés lors d'un futur 'terraform plan').",
+      "wrong_answer_explanations": {
+        "a": "'terraform import' ne supprime ni ne recrée jamais la ressource concernée ; c'est précisément son intérêt de pouvoir intégrer une ressource existante sans devoir la recréer.",
+        "b": "Aucune duplication de ressource ne se produit lors d'un import ; la commande se contente d'établir une correspondance entre une ressource déjà existante et sa déclaration dans la configuration.",
+        "c": "Terraform peut justement gérer des ressources qu'il n'a pas lui-même créées à l'origine, précisément grâce à la commande 'terraform import', conçue pour ce cas d'usage."
+      },
+      "memory_tip": "terraform import associe une ressource déjà existante à sa déclaration dans la configuration, sans jamais la supprimer ni la recréer.",
+      "concept_tested": "fonctionnement_terraform_import"
+    },
+    {
+      "id_temp": "terraform-avance-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Ce module, censé être réutilisable pour créer un bucket similaire dans n'importe quel projet ou environnement, pose un problème de conception. Lequel ?",
+      "code_snippet": "1: # modules/bucket-stockage/main.tf\n2: resource \"aws_s3_bucket\" \"bucket\" {\n3:   bucket = \"mon-entreprise-donnees-production-eu-west-3\"\n4: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 3 : le nom du bucket est codé en dur, incluant même des détails spécifiques comme 'production' et 'eu-west-3' ; toute tentative de réutiliser ce module pour un autre environnement (comme 'staging') ou une autre région échouerait ou créerait un nom incorrect, alors qu'il aurait fallu déclarer ce nom via une variable d'entrée du module, permettant de le personnaliser à chaque instanciation.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : la ressource 'aws_s3_bucket' ne peut techniquement pas être définie à l'intérieur d'un module Terraform, uniquement dans la configuration racine.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : un module ne peut techniquement pas être organisé dans un dossier nommé 'modules/'.", "is_correct": false },
+        { "id": "d", "text": "Ligne 3 : un nom de bucket ne peut techniquement pas contenir le mot 'production'.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le nom du bucket est codé en dur, incluant même des détails spécifiques comme 'production' et 'eu-west-3'. Toute tentative de réutiliser ce module pour un autre environnement (comme 'staging') ou une autre région produirait soit un nom incorrect et trompeur, soit un conflit si ce nom exact existe déjà (les noms de bucket devant généralement être uniques). Il aurait fallu déclarer ce nom via une variable d'entrée du module (par exemple 'variable \"nom_bucket\"'), permettant de le personnaliser librement à chaque instanciation du module.",
+      "wrong_answer_explanations": {
+        "b": "Une ressource comme 'aws_s3_bucket' peut parfaitement être définie à l'intérieur d'un module Terraform ; c'est même l'usage principal des modules, qui encapsulent des ressources réutilisables.",
+        "c": "Un module peut parfaitement être organisé dans un dossier nommé 'modules/' (ou tout autre nom de dossier valide) ; ce n'est pas une contrainte technique de Terraform.",
+        "d": "Un nom de bucket peut parfaitement contenir le mot 'production' ; ce n'est pas interdit techniquement, le problème est que cette valeur est figée alors qu'elle devrait être paramétrable."
+      },
+      "memory_tip": "Un module réutilisable ne devrait jamais coder en dur une valeur spécifique à un environnement ou une région : elle doit être déclarée en variable d'entrée du module.",
+      "concept_tested": "anti_pattern_valeur_codee_en_dur_module_terraform"
+    },
+    {
+      "id_temp": "terraform-avance-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept Terraform à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Workspace Terraform", "right": "Permet de gérer plusieurs états distincts à partir d'une même configuration de base, sans dupliquer les fichiers .tf" },
+        { "left": "terraform import", "right": "Associe une ressource déjà existante (créée manuellement ou autrement) à une ressource déclarée dans la configuration, sans la recréer" },
+        { "left": "Variable sensible (sensitive = true)", "right": "Masque la valeur d'une variable dans la sortie affichée par les commandes Terraform" },
+        { "left": "Module réutilisable", "right": "Regroupement paramétrable de ressources, instanciable plusieurs fois avec des valeurs différentes à chaque fois" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent la gestion de plusieurs environnements (workspaces), l'intégration de ressources préexistantes (import), la protection de l'affichage de valeurs sensibles, et la réutilisation de logiques communes (modules).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Workspace gère plusieurs états, import intègre une ressource existante, sensitive masque l'affichage, module réutilise une logique paramétrable.",
+      "concept_tested": "concepts_terraform_synthese"
+    },
+    {
+      "id_temp": "terraform-avance-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi des pratiques comme le backend distant avec verrouillage, les modules réutilisables et les workspaces deviennent-elles particulièrement importantes à mesure qu'une équipe et son infrastructure gérée par Terraform grandissent ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une infrastructure gérée par une seule personne ne peut techniquement jamais utiliser Terraform, ces pratiques n'étant utiles qu'à partir d'un certain nombre d'utilisateurs fixe et universel.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'elles répondent à des risques concrets qui s'aggravent avec l'échelle : un état non partagé et non verrouillé devient dangereux dès que plusieurs personnes appliquent des changements, une configuration dupliquée pour chaque ressource similaire devient difficile à maintenir sans modules, et gérer plusieurs environnements sans les confondre devient plus délicat sans une séparation claire comme les workspaces.", "is_correct": true },
+        { "id": "c", "text": "Parce que Terraform refuse techniquement de fonctionner correctement au-delà d'un nombre fixe de ressources gérées, sans ces pratiques avancées.", "is_correct": false },
+        { "id": "d", "text": "Parce que ces pratiques avancées remplacent entièrement le besoin de comprendre les commandes de base de Terraform (init, plan, apply) vues précédemment.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ces pratiques avancées répondent à des risques concrets qui s'aggravent avec l'échelle : un état non partagé et non verrouillé devient particulièrement dangereux dès que plusieurs personnes appliquent des changements simultanément, une configuration dupliquée pour chaque ressource similaire devient difficile à maintenir de façon cohérente sans modules, et gérer plusieurs environnements distincts sans les confondre devient plus délicat sans une séparation claire comme les workspaces.",
+      "wrong_answer_explanations": {
+        "a": "Terraform peut parfaitement être utilisé par une seule personne, y compris sans backend distant ; ces pratiques deviennent surtout utiles à mesure que l'équipe et la complexité grandissent, pas à partir d'un seuil fixe et universel.",
+        "c": "Terraform ne connaît aucune limite fixe de ressources gérées au-delà de laquelle il cesserait de fonctionner correctement sans ces pratiques ; leur intérêt est organisationnel et lié aux risques de collaboration, pas à une contrainte technique de volume.",
+        "d": "Ces pratiques avancées s'appuient justement sur les commandes de base (init, plan, apply) déjà vues précédemment ; elles les complètent, sans jamais en remplacer la compréhension nécessaire."
+      },
+      "memory_tip": "Ces pratiques avancées répondent à des risques de collaboration et de maintenabilité qui s'aggravent concrètement avec la croissance de l'équipe et de l'infrastructure.",
+      "concept_tested": "interet_pratiques_avancees_terraform_a_l_echelle"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Backend distant",
+      "short_definition": "Emplacement centralisé et partagé où est stocké le fichier d'état Terraform, accessible par toute l'équipe.",
+      "concrete_example": "Un bucket de stockage d'objets hébergeant terraform.tfstate, partagé par toute l'équipe DevOps."
+    },
+    {
+      "term": "Verrouillage d'état (state locking)",
+      "short_definition": "Mécanisme empêchant deux exécutions simultanées de modifier en même temps la même infrastructure.",
+      "concrete_example": "Une seconde exécution de terraform apply attend que la première ait terminé et libéré le verrou."
+    },
+    {
+      "term": "Module Terraform",
+      "short_definition": "Regroupement réutilisable et paramétrable de ressources, instanciable plusieurs fois avec des valeurs différentes.",
+      "concrete_example": "Un module 'instance-web' instancié deux fois, avec un type d'instance différent pour dev et production."
+    },
+    {
+      "term": "terraform import",
+      "short_definition": "Commande associant une ressource déjà existante à une ressource déclarée dans la configuration, sans la recréer.",
+      "concrete_example": "terraform import aws_instance.ancienne_instance i-0123456789abcdef intègre une instance créée manuellement."
+    }
+  ]
+}

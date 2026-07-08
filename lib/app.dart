@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/config/env.dart';
 import 'core/supabase/supabase_providers.dart';
+import 'core/sync/session_sync.dart';
 import 'core/theme/app_theme.dart';
 import 'features/premium/application/premium_controller.dart';
 import 'features/premium/data/purchase_service.dart';
@@ -43,6 +44,12 @@ class _ScoolFreeAppState extends ConsumerState<ScoolFreeApp> {
           (prev, next) {
         final user = next.value?.session?.user;
         if (user == null || user.isAnonymous) return;
+
+        // Réconcilie onboarding / progression / premium local ↔ serveur à chaque
+        // connexion (source de vérité serveur restaurée après réinstallation).
+        ref.read(sessionSyncServiceProvider).syncOnLogin(user);
+
+        // Le nom affiché reflète TOUJOURS le compte connecté.
         final raw =
             user.userMetadata?['full_name'] ?? user.userMetadata?['name'];
         var name = raw is String ? raw.trim() : '';

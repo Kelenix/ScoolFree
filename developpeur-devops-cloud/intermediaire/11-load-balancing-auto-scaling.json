@@ -1,0 +1,356 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "intermediaire",
+  "module": "Load balancing et auto-scaling cloud",
+  "lesson": {
+    "title": "Ajuster automatiquement la capacité à la demande réelle",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Un répartiteur de charge managé distribue automatiquement le trafic entrant entre plusieurs instances, en effectuant des vérifications de santé pour éviter d'envoyer du trafic vers une cible défaillante. Une couche 7 (comme un Application Load Balancer) route selon le contenu de la requête HTTP ; une couche 4 route selon adresses IP et ports uniquement."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "Un groupe d'auto-scaling ajuste automatiquement le nombre d'instances actives entre une capacité minimale et maximale définies, selon une métrique surveillée (comme l'utilisation CPU) ou selon une planification connue à l'avance (scheduled scaling)."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Une politique 'target tracking' ajuste automatiquement la capacité pour maintenir une métrique proche d'une valeur cible (par exemple 50 % de CPU) : si l'utilisation grimpe, des instances sont ajoutées ; si elle redescend, des instances sont retirées."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Lorsqu'une nouvelle instance est créée par le groupe d'auto-scaling, le répartiteur de charge l'enregistre automatiquement parmi ses cibles. Sans délai de grâce (connection draining), une requête en cours de traitement risque d'être brutalement interrompue lors de l'arrêt d'une instance retirée pendant une réduction de capacité."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Un groupe d'auto-scaling associé à un répartiteur de charge ressemble à un centre d'appels qui ouvre ou ferme automatiquement des postes supplémentaires selon le nombre réel d'appels entrants, redirigeant chaque nouvel appel vers un poste disponible, sans jamais avoir besoin qu'un responsable n'ajuste manuellement les effectifs en temps réel."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "lb-autoscaling-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Qu'est-ce qu'un répartiteur de charge managé (managed load balancer) proposé par un fournisseur cloud ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Un service entièrement géré par le fournisseur cloud qui distribue automatiquement le trafic entrant entre plusieurs instances ou ressources cibles, tout en effectuant des vérifications de santé pour éviter d'envoyer du trafic vers une cible défaillante.", "is_correct": true },
+        { "id": "b", "text": "Un service qui construit automatiquement le code source d'une application à partir de zéro, sans configuration supplémentaire.", "is_correct": false },
+        { "id": "c", "text": "Un type de base de données spécialisée exclusivement dans le stockage de journaux d'application.", "is_correct": false },
+        { "id": "d", "text": "Un outil qui chiffre automatiquement l'intégralité du code source d'une application avant son déploiement.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un répartiteur de charge managé distribue automatiquement le trafic entrant entre plusieurs instances ou ressources cibles, tout en effectuant des vérifications de santé régulières pour cesser d'envoyer du trafic vers une cible défaillante, sans que l'équipe n'ait à gérer elle-même l'infrastructure sous-jacente de ce répartiteur.",
+      "wrong_answer_explanations": {
+        "b": "Un répartiteur de charge ne construit ni ne génère aucun code source ; il se contente de distribuer le trafic réseau entrant vers des ressources déjà existantes.",
+        "c": "Un répartiteur de charge n'est pas un service de stockage de journaux ; c'est un service réseau de distribution du trafic vers des cibles multiples.",
+        "d": "Un répartiteur de charge ne chiffre pas automatiquement le code source d'une application ; son rôle concerne uniquement la distribution du trafic réseau entrant."
+      },
+      "memory_tip": "Un répartiteur de charge managé distribue le trafic entre plusieurs cibles et effectue des vérifications de santé, sans que l'équipe ne gère son infrastructure.",
+      "concept_tested": "definition_load_balancer_manage"
+    },
+    {
+      "id_temp": "lb-autoscaling-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un groupe d'auto-scaling (auto-scaling group) peut ajuster automatiquement le nombre d'instances actives entre un minimum et un maximum définis, selon une métrique surveillée comme l'utilisation moyenne du CPU.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : un groupe d'auto-scaling ajuste automatiquement le nombre d'instances actives, à la hausse comme à la baisse, en respectant une capacité minimale et maximale définies, selon une politique de scaling basée sur une métrique surveillée comme l'utilisation moyenne du CPU.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément le rôle central d'un groupe d'auto-scaling, ajuster dynamiquement la capacité entre des bornes définies, selon la demande réelle observée."
+      },
+      "memory_tip": "Un groupe d'auto-scaling ajuste automatiquement la capacité entre un minimum et un maximum, selon une métrique surveillée.",
+      "concept_tested": "definition_groupe_auto_scaling"
+    },
+    {
+      "id_temp": "lb-autoscaling-003",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette description d'un type de répartiteur de charge.",
+      "code_snippet": "Un répartiteur de charge de couche ___ (comme un Application Load Balancer) peut router le trafic selon le contenu de la requête HTTP elle-même (chemin d'URL, en-têtes...), contrairement à un répartiteur de couche 4 qui se contente de router selon les adresses IP et ports, sans lire le contenu applicatif de la requête.",
+      "choices": [
+        { "id": "a", "text": "2", "is_correct": false },
+        { "id": "b", "text": "7", "is_correct": true },
+        { "id": "c", "text": "3", "is_correct": false },
+        { "id": "d", "text": "1", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Un répartiteur de charge de couche 7 (le niveau applicatif du modèle OSI) peut analyser le contenu réel de la requête HTTP (chemin d'URL, en-têtes, cookies...) pour décider vers quelle cible la router, offrant une granularité bien plus fine qu'un répartiteur de couche 4, qui se contente d'informations réseau de plus bas niveau (adresses IP, ports).",
+      "wrong_answer_explanations": {
+        "a": "La couche 2 du modèle OSI concerne la liaison de données (adresses MAC) ; ce n'est pas le niveau auquel un répartiteur de charge applicatif analyse le contenu HTTP.",
+        "c": "La couche 3 concerne le routage réseau (adresses IP) ; ce n'est pas non plus le niveau permettant d'analyser le contenu applicatif d'une requête HTTP.",
+        "d": "La couche 1 concerne la transmission physique des signaux ; elle n'a aucun rapport avec l'analyse du contenu applicatif d'une requête."
+      },
+      "memory_tip": "Couche 7 = niveau applicatif, permet de router selon le contenu réel de la requête HTTP, contrairement à la couche 4 (IP/port uniquement).",
+      "concept_tested": "distinction_load_balancer_couche_7"
+    },
+    {
+      "id_temp": "lb-autoscaling-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Combien d'instances seront réellement actives après ce déclenchement, sachant que 4 + 3 = 7 ?",
+      "code_snippet": "// Un groupe d'auto-scaling est configuré avec :\n// capacité minimale = 2, capacité maximale = 10, capacité souhaitée actuelle = 4\n//\n// Une politique de scaling basée sur le CPU déclenche l'ajout de 3 instances\n// supplémentaires suite à un pic de charge soudain.",
+      "choices": [
+        { "id": "a", "text": "10 instances, un groupe d'auto-scaling montant systématiquement jusqu'à sa capacité maximale dès qu'une politique de scaling se déclenche, quelle que soit l'ampleur réelle du besoin.", "is_correct": false },
+        { "id": "b", "text": "2 instances, la capacité minimale du groupe primant toujours sur toute politique de scaling déclenchée.", "is_correct": false },
+        { "id": "c", "text": "7 instances (4 + 3), ce nombre restant bien inférieur à la capacité maximale de 10 définie pour ce groupe, la politique de scaling peut donc s'appliquer intégralement sans être plafonnée.", "is_correct": true },
+        { "id": "d", "text": "Une erreur bloque ce scaling, un groupe d'auto-scaling ne pouvant techniquement ajuster sa capacité que par palier de une instance à la fois.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La capacité souhaitée passe de 4 à 4 + 3 = 7 instances suite au déclenchement de cette politique de scaling. Ce nouveau nombre (7) restant inférieur à la capacité maximale définie (10), la politique peut s'appliquer intégralement, sans être plafonnée par cette limite supérieure. Le groupe atteindra donc réellement 7 instances actives.",
+      "wrong_answer_explanations": {
+        "a": "Un groupe d'auto-scaling n'atteint sa capacité maximale que si une politique de scaling le demande explicitement à ce niveau, ou si un plafonnement intervient ; ici, la demande (7) reste bien en dessous du maximum (10), donc le groupe ne monte pas jusqu'à 10.",
+        "b": "La capacité minimale (2) n'est qu'une borne inférieure ; elle ne limite jamais une augmentation de capacité déclenchée par une politique de scaling, elle empêche seulement une réduction en dessous de cette valeur.",
+        "d": "Un groupe d'auto-scaling peut ajuster sa capacité de plusieurs instances à la fois en une seule opération, sans être limité à un ajustement d'une seule instance à chaque déclenchement."
+      },
+      "memory_tip": "La nouvelle capacité souhaitée (ancienne + ajustement) s'applique intégralement tant qu'elle reste dans les bornes min/max définies.",
+      "concept_tested": "calcul_capacite_auto_scaling"
+    },
+    {
+      "id_temp": "lb-autoscaling-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept de répartition de charge ou d'auto-scaling à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Répartiteur de charge de couche 4", "right": "Route le trafic selon les adresses IP et ports, sans lire le contenu applicatif de la requête" },
+        { "left": "Répartiteur de charge de couche 7", "right": "Route le trafic selon le contenu de la requête elle-même (chemin d'URL, en-têtes HTTP...)" },
+        { "left": "Groupe d'auto-scaling", "right": "Ajuste automatiquement le nombre d'instances actives entre une capacité minimale et maximale définies" },
+        { "left": "Politique de scaling", "right": "Règle déterminant quand et de combien ajuster la capacité, selon une métrique surveillée (comme l'utilisation CPU)" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent la répartition de charge (couches 4 et 7, selon la granularité de routage) et l'ajustement automatique de capacité (groupe d'auto-scaling et ses politiques associées).",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Couche 4 route selon IP/port, couche 7 selon le contenu ; le groupe d'auto-scaling ajuste la capacité selon une politique basée sur une métrique.",
+      "concept_tested": "concepts_load_balancing_auto_scaling"
+    },
+    {
+      "id_temp": "lb-autoscaling-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi combine-t-on généralement un groupe d'auto-scaling avec un répartiteur de charge, plutôt que d'utiliser l'un sans l'autre ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un groupe d'auto-scaling ne peut techniquement démarrer la moindre nouvelle instance sans qu'un répartiteur de charge ne soit configuré au préalable.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un répartiteur de charge chiffre automatiquement le trafic destiné aux instances créées par le groupe d'auto-scaling.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un groupe d'auto-scaling remplace entièrement le besoin de définir un type d'instance ou une image de démarrage.", "is_correct": false },
+        { "id": "d", "text": "Parce que lorsqu'une nouvelle instance est créée par le groupe d'auto-scaling (ou qu'une instance défaillante est retirée), le répartiteur de charge l'enregistre ou la retire automatiquement de la liste des cibles vers lesquelles il distribue le trafic, assurant une répartition cohérente sans intervention manuelle à chaque changement de capacité.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "L'intérêt principal de cette combinaison réside dans leur intégration automatique : chaque nouvelle instance créée par le groupe d'auto-scaling est automatiquement enregistrée comme cible par le répartiteur de charge, et chaque instance retirée (défaillante ou suite à une réduction de capacité) en est automatiquement retirée. Cette synchronisation évite toute intervention manuelle à chaque changement de capacité, garantissant que le trafic est toujours correctement réparti sur les instances réellement actives à un instant donné.",
+      "wrong_answer_explanations": {
+        "a": "Un groupe d'auto-scaling peut parfaitement démarrer des instances sans répartiteur de charge associé (bien que ce soit moins utile pour une application recevant du trafic web) ; ce n'est pas une dépendance technique obligatoire.",
+        "b": "Un répartiteur de charge ne chiffre en rien automatiquement le trafic qu'il distribue ; le chiffrement (via HTTPS/TLS) est une configuration distincte, indépendante de son rôle de répartition.",
+        "c": "Un groupe d'auto-scaling nécessite justement de définir un type d'instance et une image de démarrage (souvent via un modèle de lancement) ; il ne remplace absolument pas ce besoin."
+      },
+      "memory_tip": "Le répartiteur de charge enregistre ou retire automatiquement les instances gérées par le groupe d'auto-scaling, sans intervention manuelle.",
+      "concept_tested": "interet_combinaison_lb_autoscaling"
+    },
+    {
+      "id_temp": "lb-autoscaling-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Quelle conséquence directe ce changement de chemin va-t-il provoquer au niveau du répartiteur de charge ?",
+      "code_snippet": "1: # Le répartiteur de charge effectue une vérification de santé en interrogeant\n2: # le chemin '/statut' toutes les 10 secondes sur chaque instance.\n3: # L'application a été mise à jour récemment : ce chemin s'appelle désormais\n4: # '/health' et '/statut' renvoie systématiquement une erreur 404.",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 4 : le répartiteur de charge continue d'interroger '/statut', qui renvoie désormais systématiquement une erreur ; il va donc considérer toutes les instances comme défaillantes (unhealthy) l'une après l'autre, et cesser de leur envoyer du trafic, provoquant potentiellement une indisponibilité complète du service si toutes les instances sont retirées de la rotation, alors même que l'application fonctionne parfaitement sur sa nouvelle route '/health'.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : une vérification de santé ne peut techniquement être exécutée qu'une seule fois, jamais de façon répétée toutes les 10 secondes.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : une application ne peut techniquement pas changer le chemin de sa route de vérification de santé après sa mise en production initiale.", "is_correct": false },
+        { "id": "d", "text": "Ligne 4 : une erreur 404 ne peut techniquement jamais être renvoyée par une application en réponse à une vérification de santé.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le répartiteur de charge continue d'interroger l'ancien chemin '/statut', configuré indépendamment de l'application elle-même, sans savoir que celle-ci a changé de route. Recevant systématiquement une erreur 404 à chaque vérification, il considère chaque instance comme défaillante et cesse de lui envoyer du trafic, ce qui peut conduire à retirer toutes les instances de la rotation et provoquer une indisponibilité complète du service, alors même que l'application fonctionne parfaitement sur sa nouvelle route '/health'. Il faudrait impérativement mettre à jour la configuration du répartiteur de charge pour interroger le nouveau chemin correct.",
+      "wrong_answer_explanations": {
+        "b": "Une vérification de santé est justement conçue pour être répétée régulièrement (ici toutes les 10 secondes), afin de détecter en continu l'état réel de chaque instance ; ce n'est pas une opération à usage unique.",
+        "c": "Une application peut parfaitement changer le chemin de sa route de vérification de santé au fil de ses évolutions ; le vrai problème est que la configuration du répartiteur de charge n'a pas été mise à jour en conséquence.",
+        "d": "Une erreur 404 est justement une réponse HTTP tout à fait possible pour n'importe quelle route inexistante, y compris une ancienne route de vérification de santé désormais supprimée ou renommée."
+      },
+      "memory_tip": "Un changement de route de vérification de santé côté application doit systématiquement être répercuté dans la configuration du répartiteur de charge, sous peine de retirer toutes les instances de la rotation.",
+      "concept_tested": "risque_desynchronisation_health_check_lb"
+    },
+    {
+      "id_temp": "lb-autoscaling-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes de mise en place d'une architecture avec répartiteur de charge et auto-scaling.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Définir une politique de scaling basée sur une métrique surveillée (comme l'utilisation CPU)" },
+        { "id": "b", "text": "Créer un modèle de lancement décrivant le type d'instance et l'image à utiliser" },
+        { "id": "c", "text": "Associer un répartiteur de charge à ce groupe d'auto-scaling" },
+        { "id": "d", "text": "Créer le groupe d'auto-scaling avec une capacité minimale, maximale et souhaitée" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On crée d'abord un modèle de lancement décrivant le type d'instance et l'image à utiliser pour chaque nouvelle instance, puis le groupe d'auto-scaling lui-même avec ses bornes de capacité. Un répartiteur de charge est ensuite associé à ce groupe, avant de définir une politique de scaling basée sur une métrique surveillée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Modèle de lancement → groupe d'auto-scaling (capacités) → répartiteur de charge associé → politique de scaling basée sur une métrique.",
+      "concept_tested": "ordre_mise_en_place_lb_autoscaling"
+    },
+    {
+      "id_temp": "lb-autoscaling-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Un groupe d'auto-scaling ne peut ajuster sa capacité qu'à la hausse ; il ne peut techniquement jamais réduire automatiquement le nombre d'instances actives, même après la fin d'un pic de charge.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : un groupe d'auto-scaling peut ajuster sa capacité aussi bien à la hausse (scale-out) qu'à la baisse (scale-in), selon la métrique surveillée et la politique de scaling configurée, réduisant automatiquement le nombre d'instances actives une fois un pic de charge terminé, évitant de payer pour des ressources devenues inutiles.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : la capacité de réduire automatiquement le nombre d'instances (scale-in) est justement l'un des principaux intérêts économiques d'un groupe d'auto-scaling, au même titre que sa capacité à l'augmenter."
+      },
+      "memory_tip": "Un groupe d'auto-scaling ajuste sa capacité dans les deux sens : à la hausse pendant un pic, à la baisse une fois celui-ci terminé.",
+      "concept_tested": "capacite_scale_in_scale_out"
+    },
+    {
+      "id_temp": "lb-autoscaling-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette description d'un second type de politique de scaling.",
+      "code_snippet": "En plus d'une politique basée sur une métrique surveillée, un groupe d'auto-scaling peut aussi appliquer une politique de scaling ___, augmentant préventivement sa capacité à des horaires précis et connus à l'avance (comme chaque jour ouvré à 8h), indépendamment de toute métrique observée en temps réel.",
+      "choices": [
+        { "id": "a", "text": "manuel", "is_correct": false },
+        { "id": "b", "text": "planifié", "is_correct": true },
+        { "id": "c", "text": "vertical", "is_correct": false },
+        { "id": "d", "text": "aléatoire", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une politique de scaling planifiée (scheduled scaling) augmente ou réduit préventivement la capacité à des horaires précis et connus à l'avance, indépendamment de toute métrique observée en temps réel, utile par exemple pour anticiper un pic de trafic récurrent et prévisible (comme l'ouverture des bureaux chaque matin), sans attendre qu'une politique basée sur une métrique ne réagisse après coup.",
+      "wrong_answer_explanations": {
+        "a": "Un scaling 'manuel' impliquerait une intervention humaine directe à chaque ajustement, pas une automatisation basée sur un horaire connu à l'avance.",
+        "c": "Un scaling 'vertical' concerne le remplacement d'une instance par un type plus puissant, pas un ajustement planifié du nombre d'instances à un horaire précis.",
+        "d": "Un scaling 'aléatoire' n'existe pas comme type de politique standard ; les ajustements de capacité suivent toujours une logique définie (métrique surveillée ou planification), jamais un tirage aléatoire."
+      },
+      "memory_tip": "Le scaling planifié ajuste la capacité à des horaires connus à l'avance, sans attendre qu'une métrique en temps réel ne réagisse après coup.",
+      "concept_tested": "scaling_planifie_scheduled"
+    },
+    {
+      "id_temp": "lb-autoscaling-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Une politique de scaling 'target tracking' est configurée pour maintenir l'utilisation moyenne du CPU des instances autour de 50 %. Comment cette politique réagit-elle concrètement si l'utilisation moyenne réelle grimpe à 80 % ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Elle ignore ce dépassement tant que l'utilisation moyenne ne dépasse pas 100 %, un seuil plancher fixe pour toute action de scaling.", "is_correct": false },
+        { "id": "b", "text": "Elle réduit automatiquement le nombre d'instances actives, en supposant qu'une utilisation CPU élevée signale un trop grand nombre d'instances inutilisées.", "is_correct": false },
+        { "id": "c", "text": "Elle ajoute automatiquement des instances supplémentaires, cherchant à ramener l'utilisation moyenne du CPU vers la valeur cible de 50 % en répartissant la charge totale sur davantage d'instances.", "is_correct": true },
+        { "id": "d", "text": "Elle bascule automatiquement toutes les instances existantes vers un type d'instance disposant de plus de vCPU, sans jamais changer leur nombre total.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Une politique 'target tracking' ajuste continuellement le nombre d'instances pour maintenir la métrique surveillée proche de sa valeur cible. Si l'utilisation moyenne du CPU grimpe à 80 % (bien au-dessus de la cible de 50 %), la politique ajoute automatiquement des instances supplémentaires, répartissant ainsi la charge totale sur davantage de ressources, ce qui fait naturellement redescendre l'utilisation moyenne par instance vers la valeur cible recherchée.",
+      "wrong_answer_explanations": {
+        "a": "Une politique 'target tracking' réagit dès que la métrique s'écarte significativement de sa valeur cible (ici 50 %), sans attendre un seuil arbitraire de 100 % pour agir.",
+        "b": "C'est l'inverse : une utilisation CPU élevée signale au contraire un besoin de davantage de ressources, ce qui déclenche un ajout d'instances, pas une réduction.",
+        "d": "Une politique de scaling classique (comme target tracking) ajuste le nombre d'instances (mise à l'échelle horizontale), pas leur type individuel (mise à l'échelle verticale), qui nécessiterait une action distincte et généralement manuelle."
+      },
+      "memory_tip": "Target tracking ajoute des instances quand la métrique dépasse la cible, ramenant sa valeur moyenne vers l'objectif recherché.",
+      "concept_tested": "fonctionnement_target_tracking"
+    },
+    {
+      "id_temp": "lb-autoscaling-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que risque-t-il de se passer pour cette requête en cours de traitement au moment où l'instance est arrêtée ?",
+      "code_snippet": "// Un groupe d'auto-scaling réduit sa capacité de 5 à 3 instances suite à une baisse de charge.\n// L'une des instances sélectionnées pour être arrêtée traite justement, à cet instant précis,\n// une requête utilisateur de longue durée (upload d'un gros fichier), sans mécanisme\n// de délai de grâce (connection draining) configuré.",
+      "choices": [
+        { "id": "a", "text": "Rien du tout, un groupe d'auto-scaling attendant toujours automatiquement la fin de toute requête en cours sur une instance avant de l'arrêter, même sans configuration explicite.", "is_correct": false },
+        { "id": "b", "text": "La requête est automatiquement transférée en cours de route vers une autre instance active, sans aucune interruption perceptible, quelle que soit la configuration.", "is_correct": false },
+        { "id": "c", "text": "L'instance concernée reste active indéfiniment tant que cette unique requête n'est pas terminée, empêchant toute réduction de capacité tant qu'elle est en cours.", "is_correct": false },
+        { "id": "d", "text": "Cette requête risque d'être brutalement interrompue si l'instance est arrêtée avant qu'elle ne se termine, sans mécanisme de délai de grâce (connection draining) permettant de laisser le temps aux requêtes en cours de se terminer proprement avant l'arrêt effectif de l'instance retirée du groupe.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Sans mécanisme de délai de grâce (connection draining) configuré, une instance sélectionnée pour être arrêtée lors d'une réduction de capacité peut l'être immédiatement, sans attendre la fin des requêtes en cours de traitement sur celle-ci. La requête d'upload en cours risque donc d'être brutalement interrompue. Le connection draining, s'il est configuré, laisserait au contraire un délai permettant à ces requêtes en cours de se terminer proprement avant l'arrêt effectif de l'instance, tout en cessant de lui envoyer de nouvelles requêtes entre-temps.",
+      "wrong_answer_explanations": {
+        "a": "Ce comportement d'attente n'est pas automatique par défaut ; il nécessite justement la configuration explicite d'un mécanisme de délai de grâce (connection draining), absent ici selon l'énoncé.",
+        "b": "Aucun transfert automatique et transparent d'une requête déjà en cours de traitement vers une autre instance n'existe par défaut ; une requête interrompue en cours de route devrait généralement être relancée depuis le client.",
+        "c": "Un groupe d'auto-scaling n'attend pas indéfiniment la fin d'une requête individuelle pour procéder à une réduction de capacité, sauf configuration spécifique en ce sens ; sans délai de grâce configuré, l'arrêt peut intervenir sans attendre cette fin."
+      },
+      "memory_tip": "Sans délai de grâce (connection draining), une requête en cours peut être brutalement interrompue lors de l'arrêt d'une instance retirée par l'auto-scaling.",
+      "concept_tested": "risque_absence_connection_draining"
+    },
+    {
+      "id_temp": "lb-autoscaling-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi cette politique de scaling risque-t-elle de ne jamais se déclencher, alors même que l'application souffre régulièrement de pics de charge réels ?",
+      "code_snippet": "1: # Politique de scaling configurée pour surveiller le trafic réseau entrant/sortant\n2: # des instances, avec un seuil de déclenchement à 80% d'utilisation de la bande passante.\n3: # L'application est en réalité fortement consommatrice de CPU (calculs intensifs),\n4: # avec un trafic réseau resté faible et stable, même lors des pics de charge réels.",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 4 : la politique surveille l'utilisation de la bande passante réseau, une métrique qui reste faible et stable pour cette application, alors que son véritable goulot d'étranglement est l'utilisation du CPU ; surveiller une métrique qui ne reflète pas la réalité de la charge de l'application empêche la politique de se déclencher au bon moment, même lors de pics de charge réels non liés au réseau.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : un seuil de déclenchement de 80% ne peut techniquement jamais être configuré pour une métrique réseau, uniquement pour une métrique CPU.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : une application ne peut techniquement pas être à la fois consommatrice de CPU et avoir un trafic réseau stable.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : une politique de scaling ne peut techniquement surveiller qu'une seule métrique par groupe d'auto-scaling, sur toute sa durée de vie, sans possibilité de la changer.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La politique surveille l'utilisation de la bande passante réseau, une métrique qui reste faible et stable pour cette application, même lors de ses pics de charge réels (qui se manifestent plutôt par une forte utilisation du CPU, pas du réseau). Surveiller une métrique déconnectée du véritable goulot d'étranglement de l'application empêche la politique de se déclencher au bon moment, laissant l'application souffrir de pics de charge non détectés par cette politique mal choisie. Il faudrait reconfigurer la politique pour surveiller l'utilisation du CPU, la métrique réellement pertinente pour cette application.",
+      "wrong_answer_explanations": {
+        "b": "Un seuil de déclenchement de 80% peut parfaitement être configuré pour n'importe quelle métrique surveillée, y compris une métrique réseau ; ce n'est pas une restriction technique.",
+        "c": "Une application peut parfaitement être fortement consommatrice de CPU tout en ayant un trafic réseau resté faible et stable ; ce sont deux dimensions indépendantes de la charge d'une application (calcul vs bande passante).",
+        "d": "Une politique de scaling peut parfaitement être modifiée après sa création initiale pour surveiller une métrique différente, plus pertinente pour l'application concernée ; ce n'est pas figé de façon permanente."
+      },
+      "memory_tip": "Une politique de scaling doit surveiller la métrique reflétant réellement le goulot d'étranglement de l'application, sous peine de ne jamais se déclencher au bon moment.",
+      "concept_tested": "metrique_mal_choisie_politique_scaling"
+    },
+    {
+      "id_temp": "lb-autoscaling-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque concept à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Capacité minimale/maximale/souhaitée", "right": "Bornes et valeur actuelle définissant combien d'instances un groupe d'auto-scaling doit maintenir actives" },
+        { "left": "Scaling planifié (scheduled)", "right": "Ajuste préventivement la capacité à des horaires connus à l'avance, indépendamment d'une métrique en temps réel" },
+        { "left": "Target tracking", "right": "Ajuste automatiquement la capacité pour maintenir une métrique surveillée proche d'une valeur cible définie" },
+        { "left": "Connection draining (délai de grâce)", "right": "Laisse le temps aux requêtes en cours de se terminer proprement avant l'arrêt effectif d'une instance retirée" }
+      ],
+      "correct_answer_explanation": "Ces concepts couvrent les mécanismes essentiels d'un auto-scaling bien configuré : des bornes de capacité claires, des politiques de scaling adaptées (planifiée ou basée sur une métrique), et une gestion propre de l'arrêt des instances retirées.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Bornes de capacité définissent les limites, scaling planifié anticipe, target tracking réagit à une métrique, connection draining arrête proprement.",
+      "concept_tested": "concepts_capacite_scaling_arret_propre"
+    },
+    {
+      "id_temp": "lb-autoscaling-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "En quoi la combinaison d'un répartiteur de charge et d'un groupe d'auto-scaling illustre-t-elle concrètement le principe d'élasticité propre au cloud computing, évoqué dès les bases du cloud ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un répartiteur de charge et un groupe d'auto-scaling ne peuvent techniquement fonctionner que dans un environnement on-premise, jamais dans le cloud public.", "is_correct": false },
+        { "id": "b", "text": "Parce que cette combinaison ajuste automatiquement, à la hausse comme à la baisse, la quantité de ressources de calcul réellement utilisées selon la demande observée en temps réel, tout en répartissant le trafic vers les instances disponibles à chaque instant, incarnant concrètement la promesse de ne payer que pour les ressources réellement nécessaires, sans intervention manuelle constante.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'un groupe d'auto-scaling élimine complètement le besoin de surveiller la moindre métrique une fois configuré initialement.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'un répartiteur de charge chiffre automatiquement toutes les données échangées entre les instances qu'il gère, rendant tout le reste secondaire.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cette combinaison ajuste automatiquement, à la hausse comme à la baisse, la quantité de ressources de calcul réellement utilisées selon la demande observée en temps réel (via l'auto-scaling), tout en répartissant efficacement le trafic vers les instances disponibles à chaque instant (via le répartiteur de charge). C'est l'incarnation concrète de l'élasticité cloud évoquée dès les bases du cloud computing : ne payer que pour les ressources réellement nécessaires à un instant donné, sans intervention manuelle constante pour ajuster cette capacité.",
+      "wrong_answer_explanations": {
+        "a": "Répartiteurs de charge et groupes d'auto-scaling sont au contraire des services très largement proposés et utilisés dans le cloud public par la plupart des grands fournisseurs, pas réservés à un environnement on-premise.",
+        "c": "Un groupe d'auto-scaling nécessite au contraire une surveillance continue de sa métrique configurée pour fonctionner correctement ; il ne l'élimine absolument pas une fois mis en place.",
+        "d": "Un répartiteur de charge ne chiffre pas automatiquement les données échangées ; son rôle principal reste la distribution du trafic, le chiffrement relevant d'une configuration distincte."
+      },
+      "memory_tip": "La combinaison LB + auto-scaling incarne l'élasticité cloud : ajuster automatiquement la capacité réelle à la demande, sans intervention manuelle constante.",
+      "concept_tested": "lb_autoscaling_incarne_elasticite_cloud"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Groupe d'auto-scaling",
+      "short_definition": "Ensemble d'instances dont le nombre est ajusté automatiquement entre une capacité minimale et maximale.",
+      "concrete_example": "Un groupe avec min=2, max=10, ajustant sa capacité selon l'utilisation CPU moyenne observée."
+    },
+    {
+      "term": "Répartiteur de charge (couche 4 / couche 7)",
+      "short_definition": "Service distribuant le trafic entre plusieurs cibles, selon les IP/ports (couche 4) ou le contenu HTTP (couche 7).",
+      "concrete_example": "Un Application Load Balancer routant /api vers un service et /images vers un autre, selon le chemin d'URL."
+    },
+    {
+      "term": "Target tracking",
+      "short_definition": "Politique de scaling ajustant automatiquement la capacité pour maintenir une métrique proche d'une valeur cible.",
+      "concrete_example": "Une politique visant 50 % d'utilisation CPU, ajoutant des instances si cette valeur grimpe à 80 %."
+    },
+    {
+      "term": "Connection draining",
+      "short_definition": "Délai de grâce laissant le temps aux requêtes en cours de se terminer avant l'arrêt effectif d'une instance retirée.",
+      "concrete_example": "Une instance retirée du groupe cesse de recevoir de nouvelles requêtes, mais termine celles déjà en cours avant de s'arrêter."
+    }
+  ]
+}

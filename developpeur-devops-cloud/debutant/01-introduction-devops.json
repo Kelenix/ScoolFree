@@ -1,0 +1,357 @@
+{
+  "profession": "DevOps / Cloud",
+  "level": "debutant",
+  "module": "Introduction au DevOps",
+  "lesson": {
+    "title": "Comprendre la culture et les objectifs du DevOps",
+    "duration_estimate_minutes": 8,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le DevOps est une culture et un ensemble de pratiques visant à rapprocher les équipes de développement (Dev) et d'exploitation (Ops), en favorisant la collaboration, l'automatisation, et des livraisons plus fréquentes et plus fiables, plutôt que des transmissions séquentielles entre équipes séparées."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "L'intégration continue (CI) consiste à fusionner et tester automatiquement le code de plusieurs développeurs très fréquemment. La livraison continue (Continuous Delivery) garde l'application toujours prête à être déployée, la mise en production restant déclenchée manuellement. Le déploiement continu (Continuous Deployment) va plus loin en déployant automatiquement chaque changement ayant passé tous les tests."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "L'automatisation est un pilier central du DevOps : automatiser les tests, le build et le déploiement réduit les erreurs humaines et rend les processus reproductibles. L'infrastructure as Code (IaC) applique ce même principe à l'infrastructure elle-même, décrite sous forme de fichiers de configuration versionnés plutôt que configurée manuellement."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Le principe du 'shift-left' consiste à intégrer des pratiques comme les tests ou la sécurité le plus tôt possible dans le cycle de développement. Une culture DevOps mature privilégie aussi des analyses d'incidents sans recherche de coupable individuel ('blameless postmortem'), afin d'encourager la transparence plutôt que la dissimulation des erreurs."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Une organisation en silos ressemble à une chaîne de production où chaque équipe transmet son travail à la suivante sans jamais se parler directement. Le DevOps ressemble plutôt à une équipe de cuisine qui travaille ensemble en temps réel, chacun voyant l'impact de son travail sur celui des autres."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "devops-intro-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Que désigne fondamentalement la culture DevOps au sein d'une organisation informatique ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Une culture et un ensemble de pratiques visant à rapprocher les équipes de développement (Dev) et d'exploitation (Ops), en favorisant la collaboration, l'automatisation et des livraisons plus fréquentes et plus fiables.", "is_correct": true },
+        { "id": "b", "text": "Un langage de programmation spécifique dédié exclusivement à l'automatisation des serveurs.", "is_correct": false },
+        { "id": "c", "text": "Un poste unique remplaçant entièrement les développeurs et les administrateurs système par une seule personne polyvalente dans toute organisation.", "is_correct": false },
+        { "id": "d", "text": "Une norme légale obligatoire encadrant la manière dont les entreprises doivent héberger leurs serveurs.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le DevOps désigne avant tout une culture organisationnelle et un ensemble de pratiques (pas un outil ou une norme unique) visant à rapprocher développement et exploitation, en misant sur la collaboration continue et l'automatisation pour livrer des changements plus souvent, tout en maintenant un niveau de fiabilité élevé.",
+      "wrong_answer_explanations": {
+        "b": "DevOps n'est pas un langage de programmation ; c'est une approche organisationnelle et culturelle qui s'appuie sur divers outils (CI/CD, conteneurisation, IaC...), pas un langage unique.",
+        "c": "DevOps ne vise pas à supprimer des équipes ou des rôles, mais à améliorer la collaboration entre elles ; de nombreuses organisations DevOps matures conservent des rôles distincts tout en favorisant les responsabilités partagées.",
+        "d": "DevOps n'est pas une obligation légale ni une norme réglementaire ; c'est un choix organisationnel et culturel adopté volontairement par une équipe ou une entreprise."
+      },
+      "memory_tip": "DevOps = culture + collaboration + automatisation, pas un outil ni une obligation légale.",
+      "concept_tested": "definition_culture_devops"
+    },
+    {
+      "id_temp": "devops-intro-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : Un des objectifs principaux du DevOps est de réduire le temps entre l'écriture d'un changement de code et sa mise en production, tout en maintenant un niveau de fiabilité élevé.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : le DevOps vise justement à réduire ce délai (souvent appelé 'lead time') entre un changement de code et sa mise en production réelle, en s'appuyant sur l'automatisation et la collaboration, sans sacrifier la fiabilité et la qualité des livraisons.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : accélérer les livraisons tout en maintenant la fiabilité est précisément l'un des objectifs centraux mis en avant par la culture DevOps."
+      },
+      "memory_tip": "DevOps cherche à livrer plus vite ET plus fiable, pas l'un au détriment de l'autre.",
+      "concept_tested": "objectifs_devops_vitesse_fiabilite"
+    },
+    {
+      "id_temp": "devops-intro-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète cette définition d'une pratique fondamentale du DevOps.",
+      "code_snippet": "___ désigne la pratique consistant à fusionner très fréquemment les modifications de code de plusieurs développeurs dans une branche commune, en lançant automatiquement une suite de tests à chaque fusion pour détecter les problèmes le plus tôt possible.",
+      "choices": [
+        { "id": "a", "text": "Le débogage", "is_correct": false },
+        { "id": "b", "text": "L'intégration continue (CI)", "is_correct": true },
+        { "id": "c", "text": "La virtualisation", "is_correct": false },
+        { "id": "d", "text": "La sauvegarde incrémentale", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'intégration continue (Continuous Integration, CI) consiste précisément à fusionner fréquemment le code de plusieurs contributeurs dans une branche partagée, avec une exécution automatique des tests à chaque fusion, permettant de détecter rapidement les conflits ou régressions.",
+      "wrong_answer_explanations": {
+        "a": "Le débogage consiste à rechercher et corriger une erreur précise dans le code ; ce n'est pas une pratique de fusion fréquente et automatisée entre développeurs.",
+        "c": "La virtualisation consiste à exécuter un système au sein d'un autre via une machine virtuelle ; cela n'a pas de rapport direct avec la fusion fréquente de code et l'exécution automatique de tests.",
+        "d": "La sauvegarde incrémentale concerne la copie de sécurité progressive de données ; ce n'est pas une pratique de développement collaboratif liée à la fusion de code."
+      },
+      "memory_tip": "CI = fusionner souvent + tester automatiquement à chaque fusion.",
+      "concept_tested": "definition_integration_continue"
+    },
+    {
+      "id_temp": "devops-intro-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Si la commande 'npm test' échoue (renvoie un code de sortie différent de zéro), qu'affiche ce script, sachant qu'il utilise 'set -e' ?",
+      "code_snippet": "#!/bin/bash\nset -e\necho \"Installation des dépendances\"\nnpm install\necho \"Exécution des tests\"\nnpm test\necho \"Build de l'application\"\nnpm run build\necho \"Pipeline terminé avec succès\"",
+      "choices": [
+        { "id": "a", "text": "Toutes les lignes s'exécutent normalement jusqu'à la fin, y compris 'Pipeline terminé avec succès', peu importe l'échec de npm test.", "is_correct": false },
+        { "id": "b", "text": "Seul 'Installation des dépendances' s'affiche, car npm install échoue systématiquement avant même d'atteindre npm test.", "is_correct": false },
+        { "id": "c", "text": "'Installation des dépendances' et 'Exécution des tests' s'affichent, mais le script s'arrête immédiatement après l'échec de 'npm test' à cause de 'set -e', sans jamais afficher 'Build de l'application' ni 'Pipeline terminé avec succès'.", "is_correct": true },
+        { "id": "d", "text": "Le script ignore silencieusement l'échec de npm test et redémarre automatiquement depuis le début.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "'set -e' fait terminer immédiatement le script dès qu'une commande échoue (code de sortie différent de zéro). Le script affiche donc 'Installation des dépendances', exécute npm install (supposé réussir), affiche 'Exécution des tests', puis npm test échoue : le script s'arrête à cet instant précis, sans jamais exécuter les lignes suivantes (build et message de succès). C'est exactement le comportement recherché dans un pipeline CI/CD : ne pas continuer à construire ou déployer du code dont les tests ont échoué.",
+      "wrong_answer_explanations": {
+        "a": "'set -e' empêche justement la poursuite du script après un échec ; les lignes suivant l'échec de npm test ne s'exécutent donc pas.",
+        "b": "Rien dans l'énoncé n'indique que npm install échoue ; c'est bien npm test qui est présenté comme échouant dans ce scénario.",
+        "d": "'set -e' ne redémarre jamais automatiquement un script depuis le début ; il se contente d'arrêter immédiatement son exécution à l'endroit de l'échec."
+      },
+      "memory_tip": "'set -e' fait qu'un script bash s'arrête net à la première commande en échec, sans continuer plus loin.",
+      "concept_tested": "arret_pipeline_sur_echec_set_e"
+    },
+    {
+      "id_temp": "devops-intro-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque pratique DevOps fondamentale à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Intégration continue (CI)", "right": "Fusionner et tester automatiquement le code de plusieurs développeurs très fréquemment" },
+        { "left": "Livraison continue (Continuous Delivery)", "right": "Garder l'application toujours prête à être déployée en production, la mise en production restant déclenchée manuellement" },
+        { "left": "Déploiement continu (Continuous Deployment)", "right": "Déployer automatiquement en production chaque changement ayant passé tous les tests, sans intervention manuelle" },
+        { "left": "Infrastructure as Code (IaC)", "right": "Définir et gérer l'infrastructure via des fichiers de configuration versionnés, plutôt que manuellement" }
+      ],
+      "correct_answer_explanation": "Ces quatre pratiques se complètent : la CI garantit un code régulièrement intégré et testé, la livraison continue prépare ce code à être déployé à tout moment, le déploiement continu automatise cette mise en production elle-même, et l'infrastructure as Code applique ces mêmes principes d'automatisation et de versioning à l'infrastructure sous-jacente.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "CI teste souvent ; livraison continue prépare le déploiement ; déploiement continu l'automatise ; IaC applique tout ça à l'infrastructure.",
+      "concept_tested": "pratiques_fondamentales_ci_cd_iac"
+    },
+    {
+      "id_temp": "devops-intro-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Que signifie le principe du 'shift-left' souvent associé à la culture DevOps ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Déplacer physiquement les serveurs de production vers un nouveau centre de données.", "is_correct": false },
+        { "id": "b", "text": "Réserver exclusivement les tests à la toute fin du cycle de développement, juste avant la mise en production.", "is_correct": false },
+        { "id": "c", "text": "Remplacer entièrement les tests manuels par des tests automatisés, sans aucune exception possible.", "is_correct": false },
+        { "id": "d", "text": "Intégrer des pratiques comme les tests, la sécurité ou la revue de code le plus tôt possible dans le cycle de développement, plutôt que de les réserver à la toute fin, afin de détecter les problèmes plus rapidement et à moindre coût.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Le 'shift-left' consiste à déplacer ('shift') vers la gauche (donc plus tôt) dans le cycle de développement des activités comme les tests, la sécurité ou la revue de code, habituellement réalisées en toute fin de cycle. Détecter un problème tôt (par exemple dès l'écriture du code) coûte généralement bien moins cher à corriger qu'une fois découvert en production.",
+      "wrong_answer_explanations": {
+        "a": "Le 'shift-left' est un principe organisationnel concernant le moment où certaines activités sont réalisées dans le cycle de développement ; il n'a aucun rapport avec un déplacement physique de matériel informatique.",
+        "b": "C'est l'exact opposé du shift-left : réserver les tests à la toute fin ('shift-right' dans un sens dégradé) est justement ce que ce principe cherche à éviter.",
+        "c": "Le shift-left ne concerne pas exclusivement l'automatisation des tests ; il porte plus largement sur le moment où l'on intègre des vérifications (tests, sécurité, qualité) dans le cycle, qu'elles soient automatisées ou non."
+      },
+      "memory_tip": "Shift-left = détecter les problèmes plus tôt (à gauche sur la frise du cycle de développement), pas plus tard.",
+      "concept_tested": "principe_shift_left"
+    },
+    {
+      "id_temp": "devops-intro-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette équipe se plaint de bugs fréquents découverts uniquement après la mise en production. Quelle est la cause probable dans ce script de déploiement ?",
+      "code_snippet": "1: #!/bin/bash\n2: git pull origin main\n3: npm install\n4: npm run build\n5: scp -r build/ serveur-production:/var/www/app\n6: echo \"Déploiement terminé\"",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 6 : aucune étape d'exécution des tests automatisés n'est présente avant le déploiement en production ; le code est construit puis directement déployé, sans aucune vérification préalable de son bon fonctionnement.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : git pull ne peut techniquement pas être utilisé dans un script de déploiement automatisé.", "is_correct": false },
+        { "id": "c", "text": "Ligne 4 : npm run build ne peut techniquement pas précéder une étape de copie de fichiers vers un serveur distant.", "is_correct": false },
+        { "id": "d", "text": "Ligne 5 : scp ne peut techniquement pas être utilisé pour transférer un dossier contenant plusieurs fichiers.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ce script récupère le code, installe les dépendances, construit l'application, puis la déploie directement en production, sans jamais exécuter la moindre suite de tests automatisés entre-temps. Un code qui compile ou se construit sans erreur n'est pas nécessairement un code qui fonctionne correctement : l'absence de tests avant le déploiement explique pourquoi des bugs ne sont découverts qu'une fois en production, alors qu'un pipeline CI/CD bien conçu inclurait une étape de tests avant toute mise en production.",
+      "wrong_answer_explanations": {
+        "b": "git pull est une commande parfaitement valide et couramment utilisée pour récupérer le code source dans un script de déploiement automatisé.",
+        "c": "Il est parfaitement normal et courant qu'une étape de build précède une étape de copie des fichiers construits vers un serveur distant ; c'est l'ordre logique attendu.",
+        "d": "scp -r est justement l'option permettant de copier récursivement un dossier entier (et donc plusieurs fichiers) vers un serveur distant ; ce n'est pas une limitation technique."
+      },
+      "memory_tip": "Un build qui réussit ne garantit pas un code sans bug : sans étape de tests avant déploiement, les problèmes ne sont découverts qu'en production.",
+      "concept_tested": "absence_tests_avant_deploiement"
+    },
+    {
+      "id_temp": "devops-intro-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'un pipeline CI/CD basique, du commit du développeur jusqu'au déploiement.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Les tests automatisés sont exécutés" },
+        { "id": "b", "text": "Un développeur pousse son code sur une branche partagée" },
+        { "id": "c", "text": "L'application est déployée (si toutes les étapes précédentes réussissent)" },
+        { "id": "d", "text": "Le pipeline CI récupère le code et installe les dépendances" },
+        { "id": "e", "text": "L'application est construite (build)" }
+      ],
+      "correct_order": ["b", "d", "a", "e", "c"],
+      "correct_answer_explanation": "Le pipeline démarre lorsqu'un développeur pousse son code, ce qui déclenche la récupération du code et l'installation des dépendances par le système CI. Les tests automatisés sont ensuite exécutés pour valider le changement, puis l'application est construite (build), et enfin déployée si toutes les étapes précédentes ont réussi.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Push → récupération/installation → tests → build → déploiement, dans cet ordre.",
+      "concept_tested": "ordre_etapes_pipeline_ci_cd"
+    },
+    {
+      "id_temp": "devops-intro-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Dans une culture DevOps mature, un incident de production doit systématiquement être suivi d'une recherche du responsable individuel à blâmer, afin de sanctionner l'erreur commise.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": false },
+        { "id": "b", "text": "Faux", "is_correct": true }
+      ],
+      "correct_answer_explanation": "C'est faux : une culture DevOps mature privilégie généralement des analyses d'incidents 'blameless' (sans recherche de coupable individuel), en se concentrant sur les causes systémiques et les améliorations de processus plutôt que sur la sanction d'une personne. Cette approche encourage la transparence : les équipes sont plus enclines à signaler honnêtement un problème si elles ne craignent pas d'être individuellement blâmées.",
+      "wrong_answer_explanations": {
+        "a": "L'affirmation est fausse : chercher systématiquement un responsable individuel à blâmer va à l'encontre des principes DevOps, qui privilégient l'analyse des causes systémiques et l'apprentissage collectif plutôt que la sanction individuelle."
+      },
+      "memory_tip": "Postmortem 'blameless' = comprendre pourquoi le système a permis l'erreur, pas qui blâmer personnellement.",
+      "concept_tested": "culture_blameless_postmortem"
+    },
+    {
+      "id_temp": "devops-intro-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète cette définition d'une pratique clé du DevOps appliquée à l'infrastructure.",
+      "code_snippet": "___ consiste à décrire l'infrastructure (serveurs, réseaux, bases de données) sous forme de fichiers de configuration versionnés, plutôt que de la configurer manuellement étape par étape via une interface graphique.",
+      "choices": [
+        { "id": "a", "text": "Le versioning sémantique", "is_correct": false },
+        { "id": "b", "text": "L'infrastructure as Code (IaC)", "is_correct": true },
+        { "id": "c", "text": "Le load balancing", "is_correct": false },
+        { "id": "d", "text": "Le sharding", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'infrastructure as Code (IaC) applique les mêmes principes que le développement logiciel (fichiers versionnés, revue de code, historique des changements) à la définition de l'infrastructure elle-même, permettant de la recréer de façon reproductible et de suivre précisément son évolution dans le temps.",
+      "wrong_answer_explanations": {
+        "a": "Le versioning sémantique concerne la numérotation des versions d'un logiciel (majeure.mineure.correctif) ; cela n'a pas de rapport avec la description de l'infrastructure sous forme de fichiers de configuration.",
+        "c": "Le load balancing concerne la répartition du trafic entre plusieurs serveurs ; ce n'est pas une pratique de description de l'infrastructure sous forme de code.",
+        "d": "Le sharding concerne le partitionnement des données d'une base de données entre plusieurs instances ; cela n'a pas de rapport avec la définition de l'infrastructure sous forme de fichiers versionnés."
+      },
+      "memory_tip": "IaC = l'infrastructure décrite et versionnée comme du code, pas configurée manuellement clic par clic.",
+      "concept_tested": "definition_infrastructure_as_code"
+    },
+    {
+      "id_temp": "devops-intro-011",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "En quoi une approche DevOps se distingue-t-elle typiquement d'une organisation traditionnelle où développement et exploitation fonctionnent en silos séparés ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "DevOps élimine complètement le besoin d'une équipe d'exploitation (Ops), les développeurs devant alors gérer physiquement les serveurs eux-mêmes dans une salle de serveurs.", "is_correct": false },
+        { "id": "b", "text": "DevOps interdit formellement toute communication directe entre les développeurs et les équipes d'exploitation.", "is_correct": false },
+        { "id": "c", "text": "DevOps favorise une collaboration continue et un partage des responsabilités entre développement et exploitation tout au long du cycle de vie de l'application, alors qu'une organisation en silos se caractérise souvent par des transmissions ('handoffs') séquentielles et peu de communication directe entre ces équipes.", "is_correct": true },
+        { "id": "d", "text": "DevOps impose que chaque application existante soit obligatoirement réécrite entièrement avant de pouvoir en bénéficier.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'organisation traditionnelle en silos se caractérise souvent par un développement qui livre un produit fini à une équipe d'exploitation séparée, avec peu d'échanges directs entre elles pendant le cycle de vie du projet. DevOps favorise au contraire une collaboration continue et un partage des responsabilités (par exemple, les développeurs participent à la surveillance de leur code en production), réduisant les frictions liées à ces transmissions séquentielles.",
+      "wrong_answer_explanations": {
+        "a": "DevOps ne supprime pas le besoin de compétences d'exploitation ; il favorise plutôt une collaboration renforcée entre développement et exploitation, souvent via une automatisation poussée, pas une suppression pure et simple de ces compétences.",
+        "b": "C'est l'exact opposé de la réalité : DevOps encourage justement une communication directe et continue entre développement et exploitation, plutôt que de l'interdire.",
+        "d": "L'adoption d'une culture DevOps ne nécessite pas de réécrire entièrement une application existante ; c'est avant tout un changement organisationnel et de pratiques, applicable progressivement à des applications déjà en place."
+      },
+      "memory_tip": "Silos = transmissions séquentielles peu communicantes ; DevOps = collaboration continue et responsabilités partagées.",
+      "concept_tested": "devops_vs_organisation_silos"
+    },
+    {
+      "id_temp": "devops-intro-012",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Que va afficher ce script si la suite de tests échoue (un test est en échec) ?",
+      "code_snippet": "#!/bin/bash\nnpm test\necho \"Code de sortie de npm test : $?\"",
+      "choices": [
+        { "id": "a", "text": "Code de sortie de npm test : 0, car un échec de test ne modifie jamais le code de sortie renvoyé par npm.", "is_correct": false },
+        { "id": "b", "text": "Le script s'arrête immédiatement sans jamais afficher la ligne echo, car npm test a échoué.", "is_correct": false },
+        { "id": "c", "text": "Rien ne s'affiche du tout, car un test en échec empêche techniquement l'exécution de toute commande echo suivante.", "is_correct": false },
+        { "id": "d", "text": "Code de sortie de npm test : (un nombre différent de zéro, par exemple 1), car un échec de la suite de tests fait terminer npm test avec un code de sortie différent de zéro, reflété dans la variable spéciale $?.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "La variable spéciale $? contient le code de sortie de la dernière commande exécutée. Lorsqu'une suite de tests échoue, npm test se termine avec un code de sortie différent de zéro (par convention, 0 signifie un succès, toute autre valeur signale un échec). Sans 'set -e' dans ce script, l'exécution continue normalement jusqu'à la ligne echo suivante, qui affiche donc ce code de sortie non nul.",
+      "wrong_answer_explanations": {
+        "a": "Par convention Unix, un code de sortie de 0 signale un succès ; un échec de test fait au contraire que npm test se termine avec un code différent de zéro.",
+        "b": "Ce script n'utilise pas 'set -e' ; sans cette option, bash continue normalement l'exécution des commandes suivantes même après l'échec d'une commande précédente.",
+        "c": "L'échec d'une commande n'empêche pas l'exécution des commandes suivantes dans un script bash standard (sans 'set -e') ; la ligne echo s'exécute donc normalement."
+      },
+      "memory_tip": "$? contient toujours le code de sortie de la commande précédente : 0 = succès, différent de 0 = échec.",
+      "concept_tested": "code_sortie_variable_speciale_bash"
+    },
+    {
+      "id_temp": "devops-intro-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Cette procédure de déploiement pose un problème typique que la culture et l'automatisation DevOps cherchent justement à éviter. Lequel ?",
+      "code_snippet": "1: # Procédure de déploiement (connue uniquement de Sophie)\n2: # 1. Se connecter en SSH au serveur\n3: # 2. Copier manuellement les nouveaux fichiers un par un\n4: # 3. Redémarrer le service à la main avec une commande dont Sophie seule se souvient\n5: # 4. Vérifier visuellement que le site fonctionne encore",
+      "choices": [
+        { "id": "a", "text": "Lignes 1 à 5 : le déploiement repose entièrement sur une procédure manuelle non automatisée et connue d'une seule personne, ce qui le rend lent, sujet aux erreurs humaines, difficilement reproductible, et risqué si cette personne est absente.", "is_correct": true },
+        { "id": "b", "text": "Ligne 2 : une connexion SSH ne peut techniquement jamais être utilisée pour déployer une application.", "is_correct": false },
+        { "id": "c", "text": "Ligne 3 : il est techniquement impossible de copier plusieurs fichiers un par un vers un serveur distant.", "is_correct": false },
+        { "id": "d", "text": "Ligne 5 : une vérification visuelle du bon fonctionnement d'un site est une pratique techniquement invalide en informatique.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Cette procédure repose entièrement sur des étapes manuelles connues d'une seule personne (Sophie), sans aucune automatisation ni documentation partagée. Ce type de dépendance à une personne unique ('bus factor' de 1) rend le déploiement lent, sujet aux erreurs humaines, difficilement reproductible de façon fiable, et risqué en cas d'absence de cette personne. L'automatisation (scripts de déploiement, pipelines CI/CD) est justement la réponse DevOps à ce genre de fragilité organisationnelle.",
+      "wrong_answer_explanations": {
+        "b": "Une connexion SSH est une méthode parfaitement valide et couramment utilisée pour accéder à un serveur distant dans le cadre d'un déploiement, automatisé ou non.",
+        "c": "Il est tout à fait possible, bien que peu efficace, de copier des fichiers un par un vers un serveur distant ; ce n'est pas une impossibilité technique, seulement une pratique peu robuste comparée à l'automatisation.",
+        "d": "Une vérification visuelle du fonctionnement d'un site est une pratique parfaitement réalisable techniquement ; le problème ici n'est pas cette vérification en elle-même, mais l'absence totale d'automatisation et de documentation partagée de l'ensemble du processus."
+      },
+      "memory_tip": "Une procédure manuelle connue d'une seule personne est un risque organisationnel majeur : automatiser et documenter réduit cette dépendance.",
+      "concept_tested": "risque_procedure_manuelle_non_documentee"
+    },
+    {
+      "id_temp": "devops-intro-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque catégorie d'outil DevOps à son rôle principal.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Système de contrôle de version (Git)", "right": "Suit l'historique des modifications du code et permet la collaboration entre plusieurs développeurs" },
+        { "left": "Outil de CI/CD (GitHub Actions, Jenkins...)", "right": "Automatise l'exécution des tests, le build et le déploiement à chaque changement de code" },
+        { "left": "Outil de conteneurisation (Docker)", "right": "Empaquette une application avec toutes ses dépendances dans un environnement isolé et reproductible" },
+        { "left": "Outil de monitoring (Prometheus, Grafana...)", "right": "Surveille en continu l'état et la performance de l'application une fois en production" }
+      ],
+      "correct_answer_explanation": "Ces quatre catégories d'outils couvrent l'ensemble du cycle de vie DevOps : le contrôle de version organise la collaboration sur le code, les outils de CI/CD automatisent sa validation et son déploiement, la conteneurisation garantit un environnement d'exécution reproductible, et le monitoring permet de surveiller le comportement réel de l'application une fois en production.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Git pour collaborer, CI/CD pour automatiser, conteneurs pour empaqueter, monitoring pour surveiller.",
+      "concept_tested": "categories_outils_devops"
+    },
+    {
+      "id_temp": "devops-intro-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi l'automatisation est-elle considérée comme un pilier central de la culture DevOps, plutôt qu'un simple bonus optionnel ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'une tâche automatisée s'exécute toujours instantanément, sans jamais consommer de temps de calcul.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'automatiser des tâches répétitives comme les tests, le build ou le déploiement réduit les erreurs humaines, accélère les livraisons, et rend les processus reproductibles de façon fiable, indépendamment de la personne qui les déclenche.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une tâche automatisée ne nécessite techniquement plus jamais d'être surveillée une fois mise en place.", "is_correct": false },
+        { "id": "d", "text": "Parce que l'automatisation remplace entièrement le besoin de tester le code avant sa mise en production.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'automatisation des tâches répétitives (tests, build, déploiement, provisionnement d'infrastructure) réduit les erreurs humaines liées à des étapes manuelles répétées, accélère considérablement les livraisons, et surtout rend ces processus reproductibles de façon fiable et documentée, indépendamment de la personne qui les déclenche, contrairement à une procédure manuelle connue d'une seule personne.",
+      "wrong_answer_explanations": {
+        "a": "Une tâche automatisée consomme toujours du temps et des ressources de calcul réelles ; l'automatisation apporte de la fiabilité et de la rapidité relative, pas une exécution instantanée et gratuite.",
+        "c": "Même automatisés, les processus doivent continuer à être surveillés (via le monitoring et les logs), notamment pour détecter un échec du processus automatisé lui-même.",
+        "d": "L'automatisation du build et du déploiement ne remplace pas le besoin de tests ; au contraire, l'automatisation des tests eux-mêmes fait partie intégrante de cette stratégie, mais reste une étape distincte et nécessaire."
+      },
+      "memory_tip": "Automatiser réduit l'erreur humaine et rend un processus reproductible, peu importe qui le déclenche.",
+      "concept_tested": "automatisation_pilier_central_devops"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "DevOps",
+      "short_definition": "Culture et pratiques rapprochant développement et exploitation, misant sur la collaboration et l'automatisation.",
+      "concrete_example": "Une équipe où développeurs et administrateurs système collaborent en continu, plutôt que de se transmettre le travail séquentiellement."
+    },
+    {
+      "term": "Intégration continue (CI)",
+      "short_definition": "Pratique consistant à fusionner et tester automatiquement le code de plusieurs développeurs très fréquemment.",
+      "concrete_example": "Chaque push sur une branche partagée déclenche automatiquement l'exécution de la suite de tests."
+    },
+    {
+      "term": "Livraison / Déploiement continu",
+      "short_definition": "Maintenir l'application toujours prête à être déployée (livraison continue), voire la déployer automatiquement (déploiement continu).",
+      "concrete_example": "Un changement ayant passé tous les tests est automatiquement mis en production, sans validation manuelle supplémentaire (déploiement continu)."
+    },
+    {
+      "term": "Infrastructure as Code (IaC)",
+      "short_definition": "Description et gestion de l'infrastructure via des fichiers de configuration versionnés plutôt que manuellement.",
+      "concrete_example": "Un fichier Terraform décrivant un serveur et son réseau, versionné dans Git comme du code source."
+    }
+  ]
+}

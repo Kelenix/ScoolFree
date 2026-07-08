@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "intermediaire",
+  "module": "Authentification mobile",
+  "lesson": {
+    "title": "Protéger un jeton d'authentification avec SecureStore et la biométrie",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "AsyncStorage stocke ses données sans chiffrement particulier. Un jeton d'authentification, donnée sensible permettant potentiellement d'agir au nom de l'utilisateur, nécessite un stockage chiffré comme SecureStore plutôt qu'un stockage simple non chiffré."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "SecureStore s'appuie sur des mécanismes natifs de stockage chiffré propres à chaque plateforme (Keychain sur iOS, Keystore sur Android), plus adaptés que AsyncStorage pour des données sensibles."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Avant de proposer une connexion par biométrie, il faut vérifier hasHardwareAsync() (le capteur existe-t-il) et isEnrolledAsync() (une empreinte ou un visage est-il enregistré), plutôt que de supposer que cette option est toujours disponible."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Une authentification biométrique réussie confirme uniquement l'identité de l'utilisateur ; elle ne récupère aucune donnée elle-même. Un jeton d'accès a généralement une durée de vie limitée, réduisant l'impact d'une éventuelle fuite malgré les protections en place."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "SecureStore ressemble à un coffre-fort chiffré, la biométrie à la clé permettant de l'ouvrir, et la durée de vie limitée du jeton à un document qui s'autodétruit après un certain temps, même s'il venait à être dérobé."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "auth-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Pourquoi AsyncStorage (vu dans un module précédent) est-il généralement déconseillé pour stocker un jeton d'authentification, contrairement à des données comme une préférence de thème ou un pseudonyme ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'AsyncStorage stocke ses données sans chiffrement particulier, sous une forme relativement accessible sur l'appareil ; un jeton d'authentification, qui permet potentiellement d'agir au nom de l'utilisateur, est une donnée sensible nécessitant un stockage chiffré et mieux protégé, comme celui offert par SecureStore, plutôt qu'un stockage simple non chiffré.", "is_correct": true },
+        { "id": "b", "text": "Parce qu'AsyncStorage ne peut techniquement stocker que des valeurs numériques, jamais une chaîne de caractères comme un jeton d'authentification.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'AsyncStorage supprime automatiquement toute donnée stockée depuis plus de 24 heures, rendant son usage incompatible avec un jeton destiné à être conservé plus longtemps.", "is_correct": false },
+        { "id": "d", "text": "Parce qu'AsyncStorage nécessite une connexion réseau active en permanence pour fonctionner, contrairement à un mécanisme de stockage sécurisé comme SecureStore.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "AsyncStorage stocke ses données sans chiffrement particulier, sous une forme relativement accessible sur l'appareil. Un jeton d'authentification est une donnée sensible nécessitant un stockage chiffré et mieux protégé, comme celui offert par SecureStore.",
+      "wrong_answer_explanations": {
+        "b": "AsyncStorage stocke justement des chaînes de caractères, y compris un jeton d'authentification ; ce n'est pas limité aux seules valeurs numériques.",
+        "c": "AsyncStorage ne supprime aucune donnée automatiquement après un délai fixe ; les données persistent jusqu'à suppression explicite ou désinstallation de l'application.",
+        "d": "AsyncStorage est un mécanisme de stockage purement local, ne nécessitant aucune connexion réseau pour fonctionner ; ce n'est pas un critère de choix entre AsyncStorage et SecureStore."
+      },
+      "memory_tip": "AsyncStorage n'est pas chiffré ; un jeton d'authentification, donnée sensible, nécessite un stockage chiffré comme SecureStore.",
+      "concept_tested": "raison_asyncstorage_inadapte_jeton"
+    },
+    {
+      "id_temp": "auth-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : SecureStore s'appuie sur des mécanismes natifs de stockage chiffré propres à chaque plateforme (le Keychain sur iOS, le Keystore sur Android) pour stocker des données de façon plus protégée qu'AsyncStorage, ce qui le rend plus approprié pour des données sensibles comme un jeton d'authentification.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : SecureStore s'appuie sur le Keychain (iOS) et le Keystore (Android) pour un stockage chiffré, plus approprié qu'AsyncStorage pour des données sensibles comme un jeton d'authentification.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément la raison pour laquelle SecureStore est recommandé pour ce type de données sensibles."
+      },
+      "memory_tip": "SecureStore s'appuie sur Keychain (iOS) et Keystore (Android) pour un stockage chiffré, adapté aux données sensibles.",
+      "concept_tested": "definition_securestore"
+    },
+    {
+      "id_temp": "auth-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la méthode enregistrant une valeur via SecureStore.",
+      "code_snippet": "await SecureStore.___('jetonAuth', jeton);",
+      "choices": [
+        { "id": "a", "text": "setItem", "is_correct": false },
+        { "id": "b", "text": "setItemAsync", "is_correct": true },
+        { "id": "c", "text": "storeAsync", "is_correct": false },
+        { "id": "d", "text": "saveSecureAsync", "is_correct": false }
+      ],
+      "correct_answer_explanation": "SecureStore.setItemAsync('jetonAuth', jeton) enregistre la valeur sous la clé donnée, de façon chiffrée, via le mécanisme natif sécurisé de la plateforme.",
+      "wrong_answer_explanations": {
+        "a": "setItem (sans le suffixe Async) n'est pas le nom de la méthode standard de SecureStore ; ses méthodes sont asynchrones et portent le suffixe Async.",
+        "c": "storeAsync n'est pas le nom standard de cette méthode dans SecureStore ; c'est setItemAsync qui remplit ce rôle.",
+        "d": "saveSecureAsync n'est pas le nom standard de cette méthode dans SecureStore ; c'est setItemAsync qui remplit ce rôle."
+      },
+      "memory_tip": "SecureStore.setItemAsync(clé, valeur) enregistre une valeur de façon chiffrée.",
+      "concept_tested": "definition_setitemasync"
+    },
+    {
+      "id_temp": "auth-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Après un appel réussi à sauvegarderJeton('abc123'), que retournera un appel ultérieur à recupererJeton() ?",
+      "code_snippet": "async function sauvegarderJeton(jeton) {\n  await SecureStore.setItemAsync('jetonAuth', jeton);\n}\n\nasync function recupererJeton() {\n  const valeur = await SecureStore.getItemAsync('jetonAuth');\n  return valeur;\n}",
+      "choices": [
+        { "id": "a", "text": "null, SecureStore ne pouvant techniquement jamais relire une valeur précédemment enregistrée via setItemAsync, contrairement à AsyncStorage.", "is_correct": false },
+        { "id": "b", "text": "Un objet chiffré illisible, encore chiffré, que le code devrait déchiffrer manuellement avant de pouvoir l'utiliser comme un jeton exploitable.", "is_correct": false },
+        { "id": "c", "text": "'abc123', la valeur exacte précédemment enregistrée via setItemAsync sous la même clé ('jetonAuth') ; SecureStore se charge lui-même du chiffrement et du déchiffrement en interne, de façon transparente pour le code qui l'utilise, restituant donc directement la valeur d'origine.", "is_correct": true },
+        { "id": "d", "text": "Une erreur bloquante, getItemAsync ne pouvant techniquement être appelée que depuis la même fonction ayant préalablement appelé setItemAsync.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "SecureStore se charge lui-même du chiffrement et du déchiffrement en interne, de façon transparente pour le code qui l'utilise. getItemAsync restitue donc directement la valeur d'origine, 'abc123'.",
+      "wrong_answer_explanations": {
+        "a": "SecureStore permet parfaitement de relire une valeur précédemment enregistrée via setItemAsync, au même titre qu'AsyncStorage, mais de façon chiffrée en interne.",
+        "b": "SecureStore déchiffre lui-même la valeur en interne avant de la retourner ; le code appelant reçoit directement la valeur d'origine, pas une forme encore chiffrée.",
+        "d": "getItemAsync peut parfaitement être appelée depuis n'importe quelle fonction, indépendamment de celle ayant appelé setItemAsync précédemment ; ce n'est pas une contrainte technique."
+      },
+      "memory_tip": "SecureStore gère le chiffrement et le déchiffrement en interne : getItemAsync retourne directement la valeur d'origine.",
+      "concept_tested": "fonctionnement_securestore_chiffrement_transparent"
+    },
+    {
+      "id_temp": "auth-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément lié à l'authentification mobile à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "SecureStore", "right": "Mécanisme de stockage chiffré, plus adapté qu'AsyncStorage pour des données sensibles comme un jeton d'authentification" },
+        { "left": "Keychain / Keystore", "right": "Mécanismes natifs de stockage chiffré propres à iOS et Android, utilisés en interne par SecureStore" },
+        { "left": "LocalAuthentication", "right": "Bibliothèque permettant de demander une confirmation d'identité via la biométrie (empreinte digitale, reconnaissance faciale) de l'appareil" },
+        { "left": "hasHardwareAsync", "right": "Fonction vérifiant si l'appareil dispose du matériel nécessaire à une authentification biométrique" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent les bases de l'authentification mobile sécurisée : SecureStore protège la donnée, Keychain/Keystore le permettent en interne, et LocalAuthentication confirme l'identité via la biométrie.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "SecureStore protège, Keychain/Keystore l'implémentent en interne, LocalAuthentication confirme l'identité biométrique.",
+      "concept_tested": "elements_authentification_mobile"
+    },
+    {
+      "id_temp": "auth-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi une application doit-elle vérifier hasHardwareAsync() et isEnrolledAsync() avant de proposer une connexion par biométrie à l'utilisateur, plutôt que de supposer que cette option est toujours disponible ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement obligatoire d'appeler ces deux fonctions avant absolument tout appel à une fonction de l'API LocalAuthentication, sans aucun rapport avec la disponibilité réelle de la biométrie.", "is_correct": false },
+        { "id": "b", "text": "Parce que ces deux fonctions déclenchent automatiquement l'installation d'un capteur biométrique virtuel sur les appareils qui n'en disposent pas physiquement.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'une application ne proposant pas de connexion par biométrie serait automatiquement rejetée par les stores officiels lors de sa publication.", "is_correct": false },
+        { "id": "d", "text": "Parce que tous les appareils ne disposent pas nécessairement d'un capteur biométrique (hasHardwareAsync), et que même un appareil équipé peut n'avoir aucune empreinte ou visage enregistré par l'utilisateur (isEnrolledAsync) ; proposer une option de connexion biométrique sans vérifier au préalable ces deux conditions risquerait d'offrir un choix non fonctionnel ou de provoquer un échec inattendu pour une partie des utilisateurs.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Tous les appareils ne disposent pas nécessairement d'un capteur biométrique, et même un appareil équipé peut n'avoir aucune empreinte ou visage enregistré. Proposer une option de connexion biométrique sans vérifier au préalable ces deux conditions risquerait d'offrir un choix non fonctionnel ou de provoquer un échec inattendu pour une partie des utilisateurs.",
+      "wrong_answer_explanations": {
+        "a": "Ces deux fonctions ont un rôle précis de vérification de disponibilité réelle, pas une obligation systématique déconnectée de tout contexte d'usage biométrique.",
+        "b": "Ces fonctions se contentent de vérifier un état matériel existant ; elles n'installent ni ne créent aucun capteur biométrique virtuel sur l'appareil.",
+        "c": "Il n'existe aucune obligation, de la part des stores officiels, de proposer une connexion par biométrie ; de nombreuses applications parfaitement acceptées n'offrent pas cette option."
+      },
+      "memory_tip": "Vérifier hasHardwareAsync et isEnrolledAsync évite de proposer une option biométrique non fonctionnelle sur certains appareils ou configurations.",
+      "concept_tested": "importance_verification_disponibilite_biometrie"
+    },
+    {
+      "id_temp": "auth-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Un audit de sécurité signale que le jeton d'authentification de l'utilisateur est stocké de façon insuffisamment protégée sur l'appareil. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: async function connexionReussie(jeton) {\n2:   await AsyncStorage.setItem('jetonAuth', jeton);\n3: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 2 : le jeton d'authentification, une donnée sensible, est stocké via AsyncStorage, un mécanisme de stockage non chiffré ; il serait préférable d'utiliser SecureStore.setItemAsync('jetonAuth', jeton) à la place, qui s'appuie sur un stockage chiffré natif (Keychain sur iOS, Keystore sur Android), plus adapté à ce type de donnée sensible.", "is_correct": true },
+        { "id": "b", "text": "Ligne 1 : une fonction async ne peut techniquement pas recevoir un paramètre nommé 'jeton', ce nom étant réservé par le système d'exploitation.", "is_correct": false },
+        { "id": "c", "text": "Ligne 2 : AsyncStorage.setItem ne peut techniquement stocker qu'une seule valeur au total par application, ce qui expliquerait ce défaut de protection.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : la fonction devrait obligatoirement être renommée 'connexionSecurisee' pour que son contenu soit interprété comme concernant une donnée sensible.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le jeton d'authentification, une donnée sensible, est stocké via AsyncStorage, un mécanisme de stockage non chiffré. Il serait préférable d'utiliser SecureStore.setItemAsync('jetonAuth', jeton) à la place, qui s'appuie sur un stockage chiffré natif, plus adapté à ce type de donnée sensible.",
+      "wrong_answer_explanations": {
+        "b": "Un paramètre de fonction peut porter n'importe quel nom valide en JavaScript, y compris 'jeton' ; ce n'est absolument pas un nom réservé par le système d'exploitation.",
+        "c": "AsyncStorage.setItem peut parfaitement stocker de nombreuses valeurs différentes, chacune associée à sa propre clé ; ce n'est pas limité à une seule valeur au total.",
+        "d": "Le nom donné à une fonction n'a strictement aucune influence sur la sécurité réelle du mécanisme de stockage utilisé en son sein ; c'est le choix du mécanisme lui-même qui détermine le niveau de protection."
+      },
+      "memory_tip": "Un jeton d'authentification stocké via AsyncStorage (non chiffré) constitue une faille de sécurité ; utiliser SecureStore à la place.",
+      "concept_tested": "erreur_jeton_stocke_asyncstorage"
+    },
+    {
+      "id_temp": "auth-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques d'une récupération de jeton protégée par biométrie.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Utiliser ce jeton récupéré pour effectuer une requête authentifiée" },
+        { "id": "b", "text": "Vérifier la disponibilité du matériel et de l'enrôlement biométrique (hasHardwareAsync, isEnrolledAsync)" },
+        { "id": "c", "text": "Si l'authentification réussit, récupérer le jeton depuis SecureStore" },
+        { "id": "d", "text": "Appeler authenticateAsync pour demander une confirmation biométrique à l'utilisateur" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On vérifie d'abord la disponibilité du matériel et de l'enrôlement biométrique, puis on appelle authenticateAsync pour demander une confirmation à l'utilisateur. Si l'authentification réussit, on récupère le jeton depuis SecureStore, avant de l'utiliser pour effectuer une requête authentifiée.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Vérifier la disponibilité biométrique → authenticateAsync → récupérer le jeton via SecureStore si succès → utiliser ce jeton.",
+      "concept_tested": "ordre_flux_recuperation_jeton_biometrie"
+    },
+    {
+      "id_temp": "auth-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Une authentification biométrique réussie (authenticateAsync résolue avec success: true) ne déchiffre ni ne récupère elle-même aucune donnée ; elle confirme uniquement l'identité de l'utilisateur, l'application devant ensuite appeler séparément SecureStore pour récupérer la donnée protégée qu'elle souhaite réellement utiliser.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : authenticateAsync confirme uniquement l'identité de l'utilisateur ; l'application doit ensuite appeler séparément SecureStore pour récupérer la donnée protégée réellement souhaitée.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : ce sont deux étapes distinctes et complémentaires, l'une confirmant l'identité, l'autre récupérant la donnée protégée."
+      },
+      "memory_tip": "authenticateAsync confirme l'identité ; récupérer la donnée protégée nécessite un appel séparé à SecureStore.",
+      "concept_tested": "distinction_authentification_recuperation_donnee"
+    },
+    {
+      "id_temp": "auth-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom de la fonction déclenchant l'invite d'authentification biométrique.",
+      "code_snippet": "const resultat = await LocalAuthentication.___({\n  promptMessage: 'Confirmez votre identité'\n});\nif (resultat.success) {\n  // ...\n}",
+      "choices": [
+        { "id": "a", "text": "verifyAsync", "is_correct": false },
+        { "id": "b", "text": "authenticateAsync", "is_correct": true },
+        { "id": "c", "text": "loginAsync", "is_correct": false },
+        { "id": "d", "text": "confirmIdentityAsync", "is_correct": false }
+      ],
+      "correct_answer_explanation": "authenticateAsync déclenche l'invite d'authentification biométrique auprès de l'utilisateur, retournant un résultat indiquant si l'authentification a réussi.",
+      "wrong_answer_explanations": {
+        "a": "verifyAsync n'est pas le nom standard de cette fonction dans LocalAuthentication ; c'est authenticateAsync qui remplit ce rôle.",
+        "c": "loginAsync n'est pas le nom standard de cette fonction dans LocalAuthentication ; c'est authenticateAsync qui remplit ce rôle.",
+        "d": "confirmIdentityAsync n'est pas le nom standard de cette fonction dans LocalAuthentication ; c'est authenticateAsync qui remplit ce rôle."
+      },
+      "memory_tip": "authenticateAsync déclenche l'invite biométrique et retourne un résultat indiquant si l'authentification a réussi.",
+      "concept_tested": "definition_authenticateasync"
+    },
+    {
+      "id_temp": "auth-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi un jeton d'authentification (access token) a-t-il généralement une durée de vie limitée (une expiration), plutôt que de rester valide indéfiniment une fois émis ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un jeton sans expiration consommerait techniquement une quantité de mémoire toujours croissante sur l'appareil de l'utilisateur, jusqu'à provoquer un plantage.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'une expiration est uniquement une contrainte imposée par SecureStore, qui refuserait techniquement de stocker une valeur destinée à être conservée indéfiniment.", "is_correct": false },
+        { "id": "c", "text": "Parce que limiter la durée de vie d'un jeton réduit la fenêtre de temps durant laquelle il resterait exploitable s'il venait à être compromis (par exemple intercepté ou extrait malgré les protections en place) ; un jeton expiré rapidement limite ainsi l'impact potentiel d'une fuite, un principe de sécurité connu sous le nom de réduction de la surface d'exposition dans le temps.", "is_correct": true },
+        { "id": "d", "text": "Parce qu'un jeton sans expiration empêcherait techniquement l'utilisateur de se déconnecter volontairement de l'application à tout moment.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Limiter la durée de vie d'un jeton réduit la fenêtre de temps durant laquelle il resterait exploitable s'il venait à être compromis. Un jeton expiré rapidement limite ainsi l'impact potentiel d'une fuite, un principe de sécurité de réduction de la surface d'exposition dans le temps.",
+      "wrong_answer_explanations": {
+        "a": "Un jeton, qu'il ait ou non une expiration, occupe une quantité de mémoire fixe et négligeable ; ce n'est absolument pas une question de consommation mémoire croissante.",
+        "b": "SecureStore n'impose aucune contrainte de durée de conservation des valeurs qu'il stocke ; la durée de vie d'un jeton est une décision prise côté serveur d'authentification, indépendante de SecureStore.",
+        "d": "Un utilisateur peut se déconnecter volontairement à tout moment, indépendamment de la durée de vie du jeton ; ce sont deux mécanismes distincts."
+      },
+      "memory_tip": "Un jeton à durée de vie limitée réduit l'impact potentiel d'une fuite, en limitant la fenêtre de temps durant laquelle il reste exploitable.",
+      "concept_tested": "raison_expiration_jeton"
+    },
+    {
+      "id_temp": "auth-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Sur un appareil ne disposant d'aucun capteur biométrique, que se passe-t-il lors de l'exécution de cette fonction ?",
+      "code_snippet": "async function seConnecterAvecBiometrie() {\n  const materiel = await LocalAuthentication.hasHardwareAsync();\n  const enrole = await LocalAuthentication.isEnrolledAsync();\n\n  if (!materiel || !enrole) {\n    console.log('Biométrie indisponible, proposer une connexion par mot de passe');\n    return;\n  }\n\n  const resultat = await LocalAuthentication.authenticateAsync({\n    promptMessage: 'Confirmez votre identité'\n  });\n\n  if (resultat.success) {\n    const jeton = await SecureStore.getItemAsync('jetonAuth');\n    console.log('Connecté avec le jeton :', jeton);\n  }\n}",
+      "choices": [
+        { "id": "a", "text": "L'application tente tout de même d'appeler authenticateAsync, provoquant un plantage immédiat et bloquant de l'application entière.", "is_correct": false },
+        { "id": "b", "text": "La fonction attend indéfiniment que l'utilisateur connecte un capteur biométrique externe à l'appareil avant de poursuivre son exécution.", "is_correct": false },
+        { "id": "c", "text": "SecureStore.getItemAsync est appelée malgré tout, retournant systématiquement une valeur vide plutôt que le jeton réellement stocké.", "is_correct": false },
+        { "id": "d", "text": "'materiel' vaut false (aucun capteur biométrique disponible), ce qui déclenche la condition du if (ligne '!materiel || !enrole'), affichant le message invitant à proposer une connexion par mot de passe, et provoquant un retour anticipé (return) avant même d'appeler authenticateAsync ou d'accéder à SecureStore.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "'materiel' vaut false, ce qui déclenche la condition du if, affichant le message invitant à proposer une connexion par mot de passe, et provoquant un retour anticipé (return) avant même d'appeler authenticateAsync ou d'accéder à SecureStore.",
+      "wrong_answer_explanations": {
+        "a": "Le code vérifie justement la disponibilité du matériel avant d'appeler authenticateAsync, précisément pour éviter un tel appel sur un appareil incompatible.",
+        "b": "La fonction ne reste pas en attente indéfiniment ; elle affiche immédiatement le message et retourne (return) dès que la condition du if est remplie.",
+        "c": "SecureStore.getItemAsync n'est jamais appelée dans ce scénario, le retour anticipé (return) interrompant l'exécution de la fonction avant d'atteindre ce code."
+      },
+      "memory_tip": "Une vérification préalable de hasHardwareAsync/isEnrolledAsync permet un retour anticipé propre, évitant tout appel inutile ou risqué.",
+      "concept_tested": "fonctionnement_verification_prealable_biometrie"
+    },
+    {
+      "id_temp": "auth-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Sur un appareil ne disposant d'aucun capteur biométrique ou n'ayant aucune empreinte enregistrée, cette fonction produit un comportement d'échec peu clair pour l'utilisateur, sans lui proposer d'alternative. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: async function seConnecterAvecBiometrie() {\n2:   const resultat = await LocalAuthentication.authenticateAsync({\n3:     promptMessage: 'Confirmez votre identité'\n4:   });\n5: \n6:   if (resultat.success) {\n7:     const jeton = await SecureStore.getItemAsync('jetonAuth');\n8:     console.log('Connecté avec le jeton :', jeton);\n9:   }\n10: }",
+      "choices": [
+        { "id": "a", "text": "Lignes 2-4 : la fonction appelle directement authenticateAsync sans avoir préalablement vérifié, via hasHardwareAsync() et isEnrolledAsync(), si l'appareil dispose réellement du matériel et de l'enrôlement nécessaires ; sur un appareil qui n'en dispose pas, cet appel échoue ou se comporte de façon peu prévisible, sans qu'aucune alternative claire (comme une connexion par mot de passe) ne soit proposée à l'utilisateur.", "is_correct": true },
+        { "id": "b", "text": "Ligne 6 : la propriété 'success' de l'objet retourné par authenticateAsync ne peut techniquement jamais valoir true sur un appareil sans capteur biométrique, ce qui serait normal et non un bug.", "is_correct": false },
+        { "id": "c", "text": "Ligne 7 : SecureStore.getItemAsync ne peut techniquement être appelée qu'après un appel réussi à hasHardwareAsync(), qu'elle soit ou non liée à une authentification biométrique.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : une fonction async destinée à la connexion biométrique ne peut techniquement pas être nommée 'seConnecterAvecBiometrie', ce nom étant réservé par LocalAuthentication.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La fonction appelle directement authenticateAsync sans avoir préalablement vérifié, via hasHardwareAsync() et isEnrolledAsync(), si l'appareil dispose réellement du matériel et de l'enrôlement nécessaires. Sur un appareil qui n'en dispose pas, cet appel échoue ou se comporte de façon peu prévisible, sans qu'aucune alternative claire ne soit proposée à l'utilisateur. Il faudrait ajouter ces vérifications avant d'appeler authenticateAsync.",
+      "wrong_answer_explanations": {
+        "b": "Il est vrai que 'success' ne vaudra probablement pas true sans capteur, mais le vrai problème est l'absence de vérification préalable et de message clair, pas le comportement de 'success' en lui-même.",
+        "c": "SecureStore.getItemAsync n'a aucune dépendance technique envers hasHardwareAsync() ; elle peut être appelée indépendamment de tout contexte biométrique.",
+        "d": "Une fonction async peut porter n'importe quel nom valide choisi par le développeur ; il n'existe aucun nom réservé par LocalAuthentication."
+      },
+      "memory_tip": "Sans vérification préalable de hasHardwareAsync/isEnrolledAsync, un appel direct à authenticateAsync peut échouer sans alternative claire pour l'utilisateur.",
+      "concept_tested": "erreur_authenticateasync_sans_verification"
+    },
+    {
+      "id_temp": "auth-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément avancé de l'authentification mobile à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "authenticateAsync", "right": "Fonction déclenchant l'invite biométrique, retournant un résultat indiquant si l'authentification a réussi" },
+        { "left": "isEnrolledAsync", "right": "Fonction vérifiant si l'utilisateur a effectivement enregistré une empreinte ou un visage sur l'appareil" },
+        { "left": "Jeton d'accès (durée de vie limitée)", "right": "Donnée d'authentification volontairement valide pendant une durée réduite, pour limiter les conséquences d'une éventuelle fuite" },
+        { "left": "SecureStore vs AsyncStorage", "right": "Choix entre un stockage chiffré adapté aux données sensibles, et un stockage non chiffré adapté aux données non sensibles" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent les aspects avancés de l'authentification mobile : la confirmation biométrique, la vérification d'enrôlement, la durée de vie limitée d'un jeton, et le bon choix de mécanisme de stockage.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "authenticateAsync confirme, isEnrolledAsync vérifie l'enrôlement, un jeton limité réduit les risques, SecureStore protège les données sensibles.",
+      "concept_tested": "elements_avances_authentification_synthese"
+    },
+    {
+      "id_temp": "auth-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi combiner stockage sécurisé (SecureStore), confirmation biométrique (LocalAuthentication), et jetons à durée de vie limitée constitue-t-il une approche particulièrement robuste pour protéger l'accès au compte d'un utilisateur dans une application mobile ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'il est techniquement impossible de mettre en place plus d'un seul de ces trois mécanismes simultanément au sein d'une même application mobile.", "is_correct": false },
+        { "id": "b", "text": "Parce que chacun de ces mécanismes protège contre un risque différent et complémentaire : SecureStore protège la donnée stockée elle-même contre une lecture non autorisée sur l'appareil, la biométrie confirme que la personne utilisant l'application est bien l'utilisateur légitime, et une durée de vie limitée du jeton réduit l'impact d'une éventuelle fuite malgré ces protections ; leur combinaison réduit ainsi les risques à plusieurs niveaux complémentaires plutôt qu'à un seul.", "is_correct": true },
+        { "id": "c", "text": "Parce qu'une fois ces trois mécanismes mis en place, il devient inutile de continuer à gérer un état de chargement ou d'erreur lors des appels réseau liés à l'authentification.", "is_correct": false },
+        { "id": "d", "text": "Parce que la biométrie remplace entièrement le besoin de stocker un jeton d'authentification, l'identité de l'utilisateur étant alors vérifiée uniquement via son empreinte ou son visage à chaque utilisation.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Chacun de ces mécanismes protège contre un risque différent et complémentaire : SecureStore protège la donnée stockée elle-même, la biométrie confirme l'identité de l'utilisateur, et une durée de vie limitée du jeton réduit l'impact d'une éventuelle fuite malgré ces protections. Leur combinaison réduit ainsi les risques à plusieurs niveaux complémentaires plutôt qu'à un seul.",
+      "wrong_answer_explanations": {
+        "a": "Ces trois mécanismes peuvent parfaitement être combinés simultanément au sein d'une même application ; c'est même l'approche recommandée pour une sécurité robuste.",
+        "c": "La mise en place de ces mécanismes de sécurité ne dispense en rien de continuer à gérer correctement les états de chargement ou d'erreur des appels réseau liés à l'authentification, deux préoccupations complémentaires.",
+        "d": "La biométrie confirme l'identité de l'utilisateur, mais ne remplace pas le besoin de stocker un jeton d'authentification, qui reste nécessaire pour prouver au serveur que l'utilisateur est bien connecté."
+      },
+      "memory_tip": "SecureStore, biométrie et jeton limité protègent chacun contre un risque différent et complémentaire.",
+      "concept_tested": "importance_combinaison_mecanismes_securite"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "SecureStore",
+      "short_definition": "Mécanisme de stockage chiffré, plus adapté qu'AsyncStorage pour des données sensibles comme un jeton d'authentification.",
+      "concrete_example": "await SecureStore.setItemAsync('jetonAuth', jeton); puis await SecureStore.getItemAsync('jetonAuth');"
+    },
+    {
+      "term": "LocalAuthentication (authenticateAsync)",
+      "short_definition": "Bibliothèque et fonction permettant de demander une confirmation d'identité via la biométrie de l'appareil.",
+      "concrete_example": "const resultat = await LocalAuthentication.authenticateAsync({ promptMessage: 'Confirmez votre identité' });"
+    },
+    {
+      "term": "hasHardwareAsync / isEnrolledAsync",
+      "short_definition": "Fonctions vérifiant respectivement la présence d'un capteur biométrique et l'enregistrement effectif d'une empreinte ou d'un visage.",
+      "concrete_example": "if (!(await LocalAuthentication.hasHardwareAsync())) { proposerConnexionParMotDePasse(); }"
+    },
+    {
+      "term": "Jeton d'accès (durée de vie limitée)",
+      "short_definition": "Donnée d'authentification volontairement valide pendant une durée réduite, pour limiter les conséquences d'une éventuelle fuite.",
+      "concrete_example": "Un jeton expirant après une heure, nécessitant une reconnexion ou un rafraîchissement au-delà de ce délai."
+    }
+  ]
+}

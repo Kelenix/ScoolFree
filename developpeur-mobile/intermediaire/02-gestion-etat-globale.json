@@ -1,0 +1,356 @@
+{
+  "profession": "Développeur Mobile",
+  "level": "intermediaire",
+  "module": "Gestion d'état globale",
+  "lesson": {
+    "title": "Partager un état sans transmission manuelle via les props",
+    "duration_estimate_minutes": 9,
+    "cards": [
+      {
+        "card_order": 1,
+        "type": "text",
+        "content": "Le 'prop drilling' désigne la nécessité de transmettre une donnée à travers de nombreux composants intermédiaires qui n'en ont eux-mêmes aucune utilité, simplement pour qu'elle atteigne un composant plus profondément imbriqué qui en a réellement besoin."
+      },
+      {
+        "card_order": 2,
+        "type": "text",
+        "content": "La Context API permet à un composant profondément imbriqué d'accéder directement à une valeur partagée, sans transmission manuelle via les props à chaque niveau. Un Provider définit cette valeur, et useContext permet de la lire depuis un composant descendant."
+      },
+      {
+        "card_order": 3,
+        "type": "text",
+        "content": "Par défaut, tout composant consommant un contexte via useContext se re-rend à chaque changement de la valeur fournie par son Provider, même si seule une petite partie ne le concerne pas directement. Cela rend la Context API moins adaptée à une donnée changeant très fréquemment."
+      },
+      {
+        "card_order": 4,
+        "type": "text",
+        "content": "Redux et Zustand sont des bibliothèques externes fournissant un magasin d'état centralisé (store), souvent mieux adaptées qu'un simple Context pour un état partagé complexe ou fréquemment mis à jour, grâce à une granularité de mise à jour plus fine."
+      },
+      {
+        "card_order": 5,
+        "type": "analogy",
+        "content": "Le prop drilling ressemble à transmettre un message de personne à personne dans une longue file, chacune devant le répéter sans en avoir l'utilité. La Context API ressemble plutôt à une annonce diffusée directement à tous ceux qui l'écoutent, sans intermédiaire à traverser."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id_temp": "etatglobal-001",
+      "format": "qcm",
+      "difficulty": "facile",
+      "question_text": "Quel problème la gestion d'état globale (via Context API, Redux ou Zustand) cherche-t-elle principalement à résoudre ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Le 'prop drilling', c'est-à-dire la nécessité de transmettre une donnée à travers de nombreux composants intermédiaires qui n'en ont eux-mêmes aucune utilité, simplement pour qu'elle atteigne un composant plus profondément imbriqué qui en a réellement besoin.", "is_correct": true },
+        { "id": "b", "text": "L'impossibilité technique d'utiliser plus d'un seul composant fonctionnel au sein d'une même application React Native.", "is_correct": false },
+        { "id": "c", "text": "La nécessité de recompiler entièrement l'application à chaque changement d'état, quel que soit le mécanisme de gestion d'état utilisé.", "is_correct": false },
+        { "id": "d", "text": "L'absence totale de possibilité de stocker des données côté serveur, obligeant à tout gérer exclusivement côté client.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "La gestion d'état globale cherche principalement à résoudre le 'prop drilling', c'est-à-dire la nécessité de transmettre une donnée à travers de nombreux composants intermédiaires qui n'en ont eux-mêmes aucune utilité, simplement pour qu'elle atteigne un composant plus profondément imbriqué qui en a réellement besoin.",
+      "wrong_answer_explanations": {
+        "b": "Une application React Native peut parfaitement contenir de nombreux composants fonctionnels ; ce n'est absolument pas une limitation technique en cause ici.",
+        "c": "Aucun mécanisme de gestion d'état ne nécessite de recompilation manuelle de l'application à chaque changement d'état ; React re-rend simplement les composants concernés.",
+        "d": "La gestion d'état globale côté client (Context, Redux, Zustand) est indépendante du stockage de données côté serveur ; ce sont deux préoccupations distinctes et complémentaires."
+      },
+      "memory_tip": "La gestion d'état globale résout principalement le problème du prop drilling à travers de nombreux composants intermédiaires.",
+      "concept_tested": "definition_probleme_prop_drilling"
+    },
+    {
+      "id_temp": "etatglobal-002",
+      "format": "vrai_faux",
+      "difficulty": "facile",
+      "question_text": "Affirmation : La Context API de React permet à un composant profondément imbriqué dans l'arborescence d'accéder directement à une valeur partagée, sans que celle-ci ait besoin d'être transmise explicitement via les props de chacun des composants intermédiaires situés entre la source de cette valeur et le composant qui la consomme.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : la Context API permet à un composant profondément imbriqué d'accéder directement à une valeur partagée, sans transmission explicite via les props de chaque composant intermédiaire.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément l'objectif principal de la Context API, résoudre le problème du prop drilling."
+      },
+      "memory_tip": "La Context API évite de transmettre une valeur explicitement à travers chaque composant intermédiaire de l'arborescence.",
+      "concept_tested": "definition_context_api"
+    },
+    {
+      "id_temp": "etatglobal-003",
+      "format": "fill_blank",
+      "difficulty": "facile",
+      "question_text": "Complète le nom de la fonction créant un contexte React.",
+      "code_snippet": "const ThemeContext = ___();",
+      "choices": [
+        { "id": "a", "text": "useContext", "is_correct": false },
+        { "id": "b", "text": "createContext", "is_correct": true },
+        { "id": "c", "text": "createStore", "is_correct": false },
+        { "id": "d", "text": "useState", "is_correct": false }
+      ],
+      "correct_answer_explanation": "createContext crée un objet contexte, utilisé ensuite via son Provider pour partager une valeur, et via useContext pour la consommer.",
+      "wrong_answer_explanations": {
+        "a": "useContext consomme la valeur d'un contexte déjà créé ; il ne crée pas lui-même ce contexte.",
+        "c": "createStore n'est pas une fonction standard de React ; ce terme est plutôt associé à des bibliothèques externes comme Redux.",
+        "d": "useState crée un état local à un composant, sans rapport avec la création d'un contexte partagé à travers l'arborescence."
+      },
+      "memory_tip": "createContext() crée l'objet contexte, utilisé ensuite avec Provider et useContext.",
+      "concept_tested": "definition_createcontext"
+    },
+    {
+      "id_temp": "etatglobal-004",
+      "format": "spot_output",
+      "difficulty": "moyen",
+      "question_text": "Qu'affiche le composant Profil dans cette application ?",
+      "code_snippet": "const UtilisateurContext = createContext(null);\n\nfunction Profil() {\n  const utilisateur = useContext(UtilisateurContext);\n  return <Text>Bonjour {utilisateur.prenom}</Text>;\n}\n\nfunction App() {\n  return (\n    <UtilisateurContext.Provider value={{ prenom: 'Alex' }}>\n      <Profil />\n    </UtilisateurContext.Provider>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Une erreur de rendu, useContext ne pouvant techniquement être utilisé qu'à l'intérieur du composant définissant lui-même le Provider correspondant.", "is_correct": false },
+        { "id": "b", "text": "'Bonjour ' suivi de rien, la valeur transmise au Provider n'étant techniquement jamais accessible depuis un composant enfant comme Profil.", "is_correct": false },
+        { "id": "c", "text": "'Bonjour Alex', car useContext(UtilisateurContext) récupère la valeur fournie par le UtilisateurContext.Provider le plus proche englobant le composant Profil, ici l'objet { prenom: 'Alex' }, dont la propriété prenom est ensuite affichée.", "is_correct": true },
+        { "id": "d", "text": "'Bonjour null', la valeur initiale transmise à createContext(null) prenant systématiquement le pas sur celle fournie par le Provider.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "useContext(UtilisateurContext) récupère la valeur fournie par le UtilisateurContext.Provider le plus proche englobant le composant Profil, ici l'objet { prenom: 'Alex' }, dont la propriété prenom est ensuite affichée. Le composant affiche donc 'Bonjour Alex'.",
+      "wrong_answer_explanations": {
+        "a": "useContext peut parfaitement être utilisé dans n'importe quel composant descendant du Provider correspondant, pas uniquement dans le composant définissant ce Provider.",
+        "b": "La valeur transmise à un Provider est justement accessible depuis n'importe quel composant descendant via useContext ; ce n'est absolument pas inaccessible.",
+        "d": "La valeur par défaut transmise à createContext (ici null) n'est utilisée que si aucun Provider correspondant n'englobe le composant consommateur ; ici, un Provider fournit bien une valeur explicite, qui prend le pas sur cette valeur par défaut."
+      },
+      "memory_tip": "useContext récupère la valeur du Provider le plus proche englobant le composant, pas la valeur par défaut de createContext si un Provider existe.",
+      "concept_tested": "fonctionnement_provider_usecontext"
+    },
+    {
+      "id_temp": "etatglobal-005",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque élément de la Context API à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Context API", "right": "Mécanisme React permettant de partager une valeur à travers l'arborescence de composants, sans transmission manuelle via les props à chaque niveau" },
+        { "left": "Provider", "right": "Composant définissant la valeur d'un contexte, rendue accessible à l'ensemble de ses composants descendants" },
+        { "left": "useContext", "right": "Hook permettant à un composant de lire la valeur actuelle d'un contexte donné" },
+        { "left": "Prop drilling", "right": "Problème consistant à transmettre une donnée à travers de nombreux composants intermédiaires qui n'en ont eux-mêmes aucune utilité" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent le fonctionnement de base de la Context API : elle résout le prop drilling, le Provider fournit la valeur, et useContext permet de la lire depuis n'importe quel composant descendant.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "La Context API résout le prop drilling ; Provider fournit la valeur, useContext la lit.",
+      "concept_tested": "elements_context_api"
+    },
+    {
+      "id_temp": "etatglobal-006",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Pourquoi la Context API n'est-elle pas toujours le choix le plus adapté pour une donnée partagée changeant très fréquemment (comme une valeur mise à jour plusieurs fois par seconde) ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce que createContext ne peut techniquement être appelée qu'une seule fois par application, quelle que soit la fréquence de changement de la donnée partagée.", "is_correct": false },
+        { "id": "b", "text": "Parce qu'un Provider ne peut techniquement transmettre qu'une valeur strictement constante, ne pouvant jamais changer après le premier rendu de l'application.", "is_correct": false },
+        { "id": "c", "text": "Parce qu'un composant utilisant useContext ne peut techniquement lire la valeur d'un contexte qu'une seule fois, lors du tout premier rendu de l'application.", "is_correct": false },
+        { "id": "d", "text": "Parce que, par défaut, tout composant consommant un contexte via useContext se re-rend à chaque changement de la valeur fournie par son Provider, même si seule une petite partie de cette valeur a réellement changé ou ne concerne pas directement ce composant ; pour une donnée mise à jour très fréquemment, cela peut entraîner de nombreux rendus superflus, une situation que des bibliothèques externes comme Redux ou Zustand permettent souvent de mieux maîtriser grâce à une granularité plus fine.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Par défaut, tout composant consommant un contexte via useContext se re-rend à chaque changement de la valeur fournie par son Provider, même si seule une petite partie de cette valeur a réellement changé. Pour une donnée mise à jour très fréquemment, cela peut entraîner de nombreux rendus superflus, une situation que des bibliothèques externes comme Redux ou Zustand permettent souvent de mieux maîtriser grâce à une granularité plus fine.",
+      "wrong_answer_explanations": {
+        "a": "createContext peut parfaitement être appelée plusieurs fois dans une même application, pour créer différents contextes indépendants ; ce n'est pas limité à un seul appel.",
+        "b": "Un Provider peut parfaitement transmettre une valeur qui change au fil du temps, généralement basée sur un état géré via useState ; ce n'est absolument pas limité à une valeur constante.",
+        "c": "useContext relit la valeur du contexte à chaque rendu du composant, pas uniquement lors du tout premier rendu ; c'est justement ce qui permet de refléter les changements ultérieurs."
+      },
+      "memory_tip": "Tout consommateur d'un contexte se re-rend à chaque changement de sa valeur, ce qui peut devenir coûteux pour des données très fréquemment mises à jour.",
+      "concept_tested": "limite_context_donnees_frequentes"
+    },
+    {
+      "id_temp": "etatglobal-007",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Le composant BoutonTheme affiche toujours 'Thème actuel : clair', quelle que soit la valeur réellement souhaitée pour le thème de l'application. Quelle est la cause de ce problème ?",
+      "code_snippet": "1: const ThemeContext = createContext('clair');\n2: \n3: function BoutonTheme() {\n4:   const theme = useContext(ThemeContext);\n5:   return <Text>Thème actuel : {theme}</Text>;\n6: }\n7: \n8: function App() {\n9:   return <BoutonTheme />;\n10: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 9 : BoutonTheme n'est jamais englobé dans un ThemeContext.Provider fournissant une valeur explicite ; useContext retourne alors la valeur par défaut transmise à createContext (ici 'clair', ligne 1), et non une valeur potentiellement différente qui aurait été fournie par un Provider s'il en existait un.", "is_correct": true },
+        { "id": "b", "text": "Ligne 4 : useContext ne peut techniquement être appelée qu'à l'intérieur d'un composant nommé exactement 'Provider', jamais dans un composant portant un autre nom comme BoutonTheme.", "is_correct": false },
+        { "id": "c", "text": "Ligne 1 : createContext ne peut techniquement recevoir aucune valeur par défaut en argument, cet argument étant systématiquement ignoré par React.", "is_correct": false },
+        { "id": "d", "text": "Ligne 8 : un composant App ne peut techniquement retourner qu'un unique composant enfant s'il n'est pas lui-même englobé dans un Context.Provider.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "BoutonTheme n'est jamais englobé dans un ThemeContext.Provider fournissant une valeur explicite ; useContext retourne alors la valeur par défaut transmise à createContext (ici 'clair'), et non une valeur potentiellement différente qui aurait été fournie par un Provider s'il en existait un. Il faudrait englober BoutonTheme dans un ThemeContext.Provider value={...} pour fournir une valeur différente.",
+      "wrong_answer_explanations": {
+        "b": "useContext peut être appelée dans n'importe quel composant, quel que soit son nom ; il n'existe aucune contrainte de nommage liée à 'Provider'.",
+        "c": "createContext accepte parfaitement une valeur par défaut en argument (ici 'clair') ; cette valeur est justement utilisée lorsqu'aucun Provider correspondant n'englobe le composant consommateur, comme démontré ici.",
+        "d": "Un composant peut parfaitement retourner un unique composant enfant sans être lui-même englobé dans un Context.Provider ; ce n'est pas une contrainte technique."
+      },
+      "memory_tip": "Sans Provider englobant, useContext retourne la valeur par défaut transmise à createContext, pas une valeur personnalisée attendue.",
+      "concept_tested": "erreur_provider_manquant"
+    },
+    {
+      "id_temp": "etatglobal-008",
+      "format": "drag_drop",
+      "difficulty": "moyen",
+      "question_text": "Remets dans l'ordre les étapes typiques de mise en place et d'utilisation d'un contexte partagé.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Mettre à jour la valeur (généralement via un état) pour la propager à tous les composants consommateurs" },
+        { "id": "b", "text": "Créer le contexte via createContext, avec une valeur par défaut optionnelle" },
+        { "id": "c", "text": "Consommer cette valeur dans un composant descendant via useContext" },
+        { "id": "d", "text": "Envelopper la partie concernée de l'arborescence dans un Context.Provider, en lui fournissant une valeur" }
+      ],
+      "correct_order": ["b", "d", "c", "a"],
+      "correct_answer_explanation": "On crée d'abord le contexte via createContext, puis on enveloppe la partie concernée de l'arborescence dans un Context.Provider fournissant une valeur. On consomme ensuite cette valeur dans un composant descendant via useContext, avant de pouvoir mettre à jour cette valeur pour la propager à tous les composants consommateurs.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "createContext → Context.Provider avec une valeur → useContext dans un descendant → mettre à jour la valeur pour propager les changements.",
+      "concept_tested": "ordre_mise_en_place_contexte"
+    },
+    {
+      "id_temp": "etatglobal-009",
+      "format": "vrai_faux",
+      "difficulty": "moyen",
+      "question_text": "Affirmation : Des bibliothèques externes comme Redux ou Zustand fournissent un magasin d'état centralisé (store), utilisable à travers de nombreuses parties d'une application, et sont généralement mieux adaptées qu'un simple Context React pour un état partagé complexe ou mis à jour très fréquemment.",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Vrai", "is_correct": true },
+        { "id": "b", "text": "Faux", "is_correct": false }
+      ],
+      "correct_answer_explanation": "C'est exact : Redux et Zustand fournissent un magasin d'état centralisé, généralement mieux adapté qu'un simple Context React pour un état partagé complexe ou mis à jour très fréquemment.",
+      "wrong_answer_explanations": {
+        "b": "L'affirmation est vraie : c'est précisément la raison pour laquelle ces bibliothèques externes existent et complètent la Context API dans certains scénarios."
+      },
+      "memory_tip": "Redux et Zustand offrent un store centralisé, souvent mieux adapté qu'un Context pour un état complexe ou fréquemment mis à jour.",
+      "concept_tested": "role_redux_zustand"
+    },
+    {
+      "id_temp": "etatglobal-010",
+      "format": "fill_blank",
+      "difficulty": "moyen",
+      "question_text": "Complète le nom du hook permettant de lire la valeur d'un contexte.",
+      "code_snippet": "Pour lire la valeur actuellement fournie par un contexte donné à l'intérieur d'un composant, on utilise le hook ___(MonContexte).",
+      "choices": [
+        { "id": "a", "text": "useState", "is_correct": false },
+        { "id": "b", "text": "useContext", "is_correct": true },
+        { "id": "c", "text": "useReducer", "is_correct": false },
+        { "id": "d", "text": "useProvider", "is_correct": false }
+      ],
+      "correct_answer_explanation": "useContext(MonContexte) permet de lire la valeur actuellement fournie par le Provider correspondant le plus proche, à l'intérieur d'un composant.",
+      "wrong_answer_explanations": {
+        "a": "useState crée un état local à un composant, sans rapport avec la lecture de la valeur d'un contexte partagé.",
+        "c": "useReducer gère un état local via un mécanisme de réducteur, souvent combiné avec Context, mais ne lit pas lui-même directement une valeur de contexte.",
+        "d": "useProvider n'est pas un hook standard de React ; c'est useContext qui permet de lire la valeur fournie par un Provider."
+      },
+      "memory_tip": "useContext(MonContexte) lit la valeur fournie par le Provider correspondant le plus proche.",
+      "concept_tested": "definition_usecontext"
+    },
+    {
+      "id_temp": "etatglobal-011",
+      "format": "qcm",
+      "difficulty": "difficile",
+      "question_text": "Pourquoi la Context API reste-t-elle un choix généralement approprié pour une donnée comme le thème visuel de l'application ou l'utilisateur actuellement authentifié, malgré la limite évoquée concernant les données changeant très fréquemment ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "Parce qu'un thème visuel ou un utilisateur authentifié ne peuvent techniquement jamais être stockés autrement que via la Context API, aucune alternative n'existant pour ce type de donnée.", "is_correct": false },
+        { "id": "b", "text": "Parce que la Context API empêche automatiquement toute modification ultérieure du thème ou de l'utilisateur authentifié, une fois définis lors du tout premier rendu de l'application.", "is_correct": false },
+        { "id": "c", "text": "Parce que ce type de donnée change généralement rarement au cours de l'utilisation de l'application (l'utilisateur reste connecté pendant une session entière, change rarement de thème) ; le nombre de rendus supplémentaires déclenchés par un changement occasionnel de ces valeurs reste donc limité, contrairement à une donnée mise à jour en continu, pour laquelle cette même limite deviendrait bien plus problématique.", "is_correct": true },
+        { "id": "d", "text": "Parce que Redux et Zustand ne peuvent techniquement pas être utilisés pour stocker un thème visuel ou un utilisateur authentifié, ce type de donnée étant réservé exclusivement à la Context API.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Ce type de donnée change généralement rarement au cours de l'utilisation de l'application. Le nombre de rendus supplémentaires déclenchés par un changement occasionnel de ces valeurs reste donc limité, contrairement à une donnée mise à jour en continu, pour laquelle cette même limite deviendrait bien plus problématique.",
+      "wrong_answer_explanations": {
+        "a": "Un thème visuel ou un utilisateur authentifié peuvent parfaitement être stockés via d'autres mécanismes, comme Redux ou Zustand ; la Context API n'est pas la seule option technique possible.",
+        "b": "La Context API n'empêche absolument aucune modification ultérieure de la valeur qu'elle transmet ; un Provider peut parfaitement fournir une valeur basée sur un état modifiable à tout moment.",
+        "d": "Redux et Zustand peuvent parfaitement être utilisés pour stocker un thème visuel ou un utilisateur authentifié ; ce n'est absolument pas réservé exclusivement à la Context API."
+      },
+      "memory_tip": "La Context API convient bien aux données changeant rarement (thème, utilisateur authentifié), limitant l'impact des rendus superflus.",
+      "concept_tested": "adequation_context_donnees_rares"
+    },
+    {
+      "id_temp": "etatglobal-012",
+      "format": "spot_output",
+      "difficulty": "difficile",
+      "question_text": "Que se passe-t-il, en termes de rendu, à chaque fois que App se re-rend (par exemple suite à un changement d'un autre état non lié à 'utilisateur'), même si 'utilisateur' lui-même n'a pas changé ?",
+      "code_snippet": "function App() {\n  const [utilisateur, setUtilisateur] = useState({ prenom: 'Alex' });\n\n  return (\n    <UtilisateurContext.Provider value={{ utilisateur, setUtilisateur }}>\n      <Ecran />\n    </UtilisateurContext.Provider>\n  );\n}",
+      "choices": [
+        { "id": "a", "text": "Aucun re-rendu supplémentaire n'est déclenché chez les composants consommant ce contexte, React comparant automatiquement le contenu de chaque objet transmis à value pour éviter tout rendu superflu.", "is_correct": false },
+        { "id": "b", "text": "Seul le composant App se re-rend, aucun composant consommant UtilisateurContext via useContext n'étant jamais affecté par un nouveau rendu de App.", "is_correct": false },
+        { "id": "c", "text": "Une erreur de rendu se produit, un Provider ne pouvant techniquement recevoir un objet littéral créé directement dans le JSX comme valeur de sa prop value.", "is_correct": false },
+        { "id": "d", "text": "Un nouvel objet littéral ({ utilisateur, setUtilisateur }) est créé à chaque rendu de App, avec une référence différente de la précédente, même si son contenu reste identique ; tous les composants consommant ce contexte via useContext se re-rendent alors, React se basant par défaut sur la référence de cet objet plutôt que sur une comparaison approfondie de son contenu pour déterminer si la valeur du contexte a changé.", "is_correct": true }
+      ],
+      "correct_answer_explanation": "Un nouvel objet littéral est créé à chaque rendu de App, avec une référence différente de la précédente, même si son contenu reste identique. Tous les composants consommant ce contexte via useContext se re-rendent alors, React se basant par défaut sur la référence de cet objet plutôt que sur une comparaison approfondie de son contenu pour déterminer si la valeur du contexte a changé.",
+      "wrong_answer_explanations": {
+        "a": "React ne compare jamais automatiquement le contenu détaillé d'un objet transmis à value ; il se base sur la référence de cet objet, ce qui provoque justement ce re-rendu superflu ici.",
+        "b": "Les composants consommant un contexte via useContext sont justement affectés par un changement de référence de la valeur du Provider englobant, pas seulement le composant App lui-même.",
+        "c": "Un Provider peut parfaitement recevoir un objet littéral créé directement dans le JSX comme valeur de sa prop value ; ce n'est pas une erreur, seulement une pratique pouvant entraîner des re-rendus superflus."
+      },
+      "memory_tip": "Un objet littéral recréé à chaque rendu du Provider change de référence, provoquant un re-rendu de tous ses consommateurs, même sans changement réel de contenu.",
+      "concept_tested": "reference_objet_provider_rerendu"
+    },
+    {
+      "id_temp": "etatglobal-013",
+      "format": "bug_hunting",
+      "difficulty": "difficile",
+      "question_text": "Chaque incrémentation de 'compteurNotifications' (un état totalement indépendant de l'utilisateur) provoque un nouveau rendu de tous les composants consommant UtilisateurContext via useContext, même les plus profondément imbriqués et sans lien direct avec les notifications. Quelle est la cause de ce comportement, et comment l'éviter généralement ?",
+      "code_snippet": "1: function App() {\n2:   const [utilisateur, setUtilisateur] = useState({ prenom: 'Alex' });\n3:   const [compteurNotifications, setCompteurNotifications] = useState(0);\n4: \n5:   return (\n6:     <UtilisateurContext.Provider value={{ utilisateur, setUtilisateur }}>\n7:       <Ecran compteur={compteurNotifications} onIncrementer={() => setCompteurNotifications(c => c + 1)} />\n8:     </UtilisateurContext.Provider>\n9:   );\n10: }",
+      "choices": [
+        { "id": "a", "text": "Ligne 6 : l'objet transmis à value ({ utilisateur, setUtilisateur }) est recréé littéralement à chaque rendu de App, y compris lors d'un rendu déclenché par un changement de 'compteurNotifications' sans rapport direct ; sa référence change donc systématiquement, provoquant un nouveau rendu de tous les composants consommant ce contexte. Il est généralement recommandé de mémoriser cet objet (par exemple via useMemo), afin qu'il ne change de référence que lorsque 'utilisateur' change réellement.", "is_correct": true },
+        { "id": "b", "text": "Ligne 3 : un composant ne peut techniquement définir qu'un seul état via useState, l'utilisation d'un second useState (ici pour compteurNotifications) provoquant un nouveau rendu de tous les contextes de l'application.", "is_correct": false },
+        { "id": "c", "text": "Ligne 7 : la prop onIncrementer transmise à Ecran ne peut techniquement pas être définie comme une fonction fléchée directement dans le JSX, ce qui forcerait tous les contextes englobants à se re-rendre.", "is_correct": false },
+        { "id": "d", "text": "Ligne 1 : un composant nommé App ne peut techniquement contenir plus d'un seul Provider de contexte, ce qui provoquerait ici un rendu en boucle de l'ensemble de l'arborescence.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "L'objet transmis à value est recréé littéralement à chaque rendu de App, y compris lors d'un rendu déclenché par un changement de 'compteurNotifications' sans rapport direct. Sa référence change donc systématiquement, provoquant un nouveau rendu de tous les composants consommant ce contexte. Il est généralement recommandé de mémoriser cet objet (par exemple via useMemo), afin qu'il ne change de référence que lorsque 'utilisateur' change réellement.",
+      "wrong_answer_explanations": {
+        "b": "Un composant peut parfaitement définir plusieurs états indépendants via plusieurs appels à useState ; ce n'est absolument pas limité à un seul état, et cela ne provoque aucun re-rendu automatique des contextes de l'application.",
+        "c": "Une fonction fléchée définie directement dans le JSX (comme onIncrementer) est une pratique parfaitement valide et courante ; elle n'a aucun effet sur le re-rendu des contextes englobants.",
+        "d": "Un composant peut parfaitement contenir plusieurs Provider de contextes différents ; ce n'est absolument pas limité à un seul, et cela ne provoque aucun rendu en boucle."
+      },
+      "memory_tip": "Mémoriser (via useMemo) l'objet transmis à value d'un Provider évite qu'il soit recréé à chaque rendu, limitant les re-rendus superflus des consommateurs.",
+      "concept_tested": "erreur_valeur_provider_non_memorisee"
+    },
+    {
+      "id_temp": "etatglobal-014",
+      "format": "match_pairs",
+      "difficulty": "moyen",
+      "question_text": "Associe chaque outil ou concept de gestion d'état globale à sa description.",
+      "code_snippet": null,
+      "pairs": [
+        { "left": "Redux", "right": "Bibliothèque externe fournissant un magasin d'état centralisé (store), avec des règles strictes de mise à jour via des actions" },
+        { "left": "Zustand", "right": "Bibliothèque externe de gestion d'état global, réputée pour sa simplicité et sa configuration minimale par rapport à Redux" },
+        { "left": "Valeur de Provider recréée à chaque rendu", "right": "Cause fréquente de re-rendus superflus chez les composants consommant un contexte, si l'objet transmis à value n'est pas mémorisé" },
+        { "left": "useMemo (pour la valeur d'un Provider)", "right": "Technique permettant de conserver la même référence d'objet tant que ses dépendances réelles n'ont pas changé, limitant les re-rendus superflus" }
+      ],
+      "correct_answer_explanation": "Ces éléments couvrent les alternatives et bonnes pratiques de la gestion d'état globale : Redux et Zustand comme bibliothèques externes, et la mémorisation de la valeur d'un Provider pour limiter les re-rendus superflus.",
+      "wrong_answer_explanations": {},
+      "memory_tip": "Redux est strict et structuré, Zustand est minimaliste, et useMemo évite qu'un Provider recrée sa valeur à chaque rendu.",
+      "concept_tested": "outils_gestion_etat_globale"
+    },
+    {
+      "id_temp": "etatglobal-015",
+      "format": "qcm",
+      "difficulty": "moyen",
+      "question_text": "Comment choisir, de façon générale, entre la Context API et une bibliothèque externe comme Redux ou Zustand pour gérer un état partagé au sein d'une application React Native ?",
+      "code_snippet": null,
+      "choices": [
+        { "id": "a", "text": "En choisissant systématiquement Redux, quelle que soit la complexité réelle de l'état partagé, la Context API étant en réalité obsolète et déconseillée dans tous les cas.", "is_correct": false },
+        { "id": "b", "text": "En tenant compte à la fois de la fréquence de mise à jour de la donnée partagée et de la complexité de sa logique de mise à jour : la Context API convient généralement bien à des données changeant rarement et à la logique simple (thème, utilisateur authentifié), tandis qu'une bibliothèque externe comme Redux ou Zustand devient souvent plus adaptée pour un état partagé complexe, fréquemment mis à jour, ou nécessitant une logique de mise à jour plus élaborée impliquant de nombreux composants.", "is_correct": true },
+        { "id": "c", "text": "En choisissant systématiquement la Context API, quelle que soit la complexité réelle de l'état partagé, les bibliothèques externes comme Redux ou Zustand n'apportant aucun avantage concret dans aucun scénario.", "is_correct": false },
+        { "id": "d", "text": "En se basant uniquement sur la popularité de la bibliothèque au moment du démarrage du projet, la nature de la donnée partagée n'ayant aucune influence réelle sur ce choix.", "is_correct": false }
+      ],
+      "correct_answer_explanation": "Le choix se fait en tenant compte à la fois de la fréquence de mise à jour de la donnée partagée et de la complexité de sa logique de mise à jour. La Context API convient généralement bien à des données changeant rarement et à la logique simple, tandis qu'une bibliothèque externe comme Redux ou Zustand devient souvent plus adaptée pour un état partagé complexe ou fréquemment mis à jour, comme démontré tout au long de ce module.",
+      "wrong_answer_explanations": {
+        "a": "La Context API n'est absolument pas obsolète ; elle reste parfaitement adaptée à de nombreux scénarios de données partagées changeant rarement, comme démontré dans ce module.",
+        "c": "La Context API n'est pas systématiquement le meilleur choix ; les bibliothèques externes apportent un avantage réel pour un état complexe ou fréquemment mis à jour, comme expliqué dans ce module.",
+        "d": "La popularité d'une bibliothèque ne devrait pas être le seul critère de choix ; la nature réelle de la donnée partagée (fréquence de mise à jour, complexité) reste le critère déterminant."
+      },
+      "memory_tip": "Choisir entre Context API et bibliothèque externe selon la fréquence de mise à jour et la complexité de la logique de l'état partagé.",
+      "concept_tested": "critere_choix_gestion_etat"
+    }
+  ],
+  "glossary_terms": [
+    {
+      "term": "Context API",
+      "short_definition": "Mécanisme React permettant de partager une valeur à travers l'arborescence de composants, sans transmission manuelle via les props à chaque niveau.",
+      "concrete_example": "Un ThemeContext partageant le thème visuel actuel à tous les composants de l'application."
+    },
+    {
+      "term": "Provider",
+      "short_definition": "Composant définissant la valeur d'un contexte, rendue accessible à l'ensemble de ses composants descendants.",
+      "concrete_example": "<UtilisateurContext.Provider value={{ utilisateur, setUtilisateur }}>...</UtilisateurContext.Provider>"
+    },
+    {
+      "term": "useContext",
+      "short_definition": "Hook permettant à un composant de lire la valeur actuellement fournie par le Provider correspondant le plus proche.",
+      "concrete_example": "const { utilisateur } = useContext(UtilisateurContext);"
+    },
+    {
+      "term": "Prop drilling",
+      "short_definition": "Problème consistant à transmettre une donnée à travers de nombreux composants intermédiaires qui n'en ont eux-mêmes aucune utilité.",
+      "concrete_example": "Transmettre 'utilisateur' via props à travers cinq composants imbriqués, alors que seul le dernier en a réellement besoin."
+    }
+  ]
+}

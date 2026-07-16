@@ -1,4 +1,5 @@
 {
   "SUPABASE_URL": "https://VOTRE-REF.supabase.co",
-  "SUPABASE_ANON_KEY": "votre-cle-anon-publishable"
+  "SUPABASE_ANON_KEY": "votre-cle-anon-publishable",
+  "GOOGLE_WEB_CLIENT_ID": "xxxx.apps.googleusercontent.com"
 }

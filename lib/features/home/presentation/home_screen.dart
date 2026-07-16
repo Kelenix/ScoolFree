@@ -52,53 +52,72 @@ class HomeScreen extends ConsumerWidget {
             heartsLabel: heartsLabel,
             streak: progress.streak,
             xp: progress.totalXp,
+            activeToday: progress.secondsToday > 0,
+            // L'en-tête prend la couleur d'accent du métier en cours.
+            accent: professionColor(professionSlug),
           ),
           Padding(
             padding: AppSpacing.screenPadding,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _ContinueCard(
-                  l10n: l10n,
-                  title: resumeTitle,
-                  onTap: () {
-                    // Reprend le module en cours seulement s'il n'est pas terminé ;
-                    // sinon bascule sur l'onglet Parcours (module suivant en évidence).
-                    final resumeId = progress.resumeModuleId;
-                    if (resumeId != null) {
-                      context.pushNamed(
-                        'module',
-                        pathParameters: {'id': resumeId},
-                      );
-                    } else {
-                      context.goNamed('parcours');
-                    }
-                  },
+                // Les cartes apparaissent en cascade (60 ms de décalage chacune).
+                _Staggered(
+                  index: 0,
+                  child: _ContinueCard(
+                    l10n: l10n,
+                    title: resumeTitle,
+                    onTap: () {
+                      // Reprend le module en cours seulement s'il n'est pas terminé ;
+                      // sinon bascule sur l'onglet Parcours (module suivant en évidence).
+                      final resumeId = progress.resumeModuleId;
+                      if (resumeId != null) {
+                        context.pushNamed(
+                          'module',
+                          pathParameters: {'id': resumeId},
+                        );
+                      } else {
+                        context.goNamed('parcours');
+                      }
+                    },
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                _DailyGoalCard(
-                  l10n: l10n,
-                  minutesToday: progress.minutesToday,
-                  goalMinutes: progress.goalMinutes,
-                  progress: progress.dailyProgress,
+                _Staggered(
+                  index: 1,
+                  child: _DailyGoalCard(
+                    l10n: l10n,
+                    minutesToday: progress.minutesToday,
+                    goalMinutes: progress.goalMinutes,
+                    progress: progress.dailyProgress,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                _LeagueCard(
-                  l10n: l10n,
-                  league: kLeagues[ref.watch(leagueControllerProvider)],
-                  onTap: () => context.pushNamed('league'),
+                _Staggered(
+                  index: 2,
+                  child: _LeagueCard(
+                    l10n: l10n,
+                    league: kLeagues[ref.watch(leagueControllerProvider)],
+                    onTap: () => context.pushNamed('league'),
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                _ChallengeCard(
-                  l10n: l10n,
-                  done: ref.watch(challengeDoneThisWeekProvider),
-                  onTap: () => context.pushNamed('challenge'),
+                _Staggered(
+                  index: 3,
+                  child: _ChallengeCard(
+                    l10n: l10n,
+                    done: ref.watch(challengeDoneThisWeekProvider),
+                    onTap: () => context.pushNamed('challenge'),
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                _ReviewCard(
-                  l10n: l10n,
-                  dueCount: ref.watch(dueReviewCountProvider),
-                  onTap: () => context.pushNamed('review'),
+                _Staggered(
+                  index: 4,
+                  child: _ReviewCard(
+                    l10n: l10n,
+                    dueCount: ref.watch(dueReviewCountProvider),
+                    onTap: () => context.pushNamed('review'),
+                  ),
                 ),
               ],
             ),
@@ -115,6 +134,8 @@ class _Header extends StatelessWidget {
     required this.heartsLabel,
     required this.streak,
     required this.xp,
+    required this.activeToday,
+    required this.accent,
   });
 
   final AppLocalizations l10n;
@@ -122,9 +143,16 @@ class _Header extends StatelessWidget {
   final int streak;
   final int xp;
 
+  /// Vrai si l'utilisateur a déjà appris aujourd'hui (série sécurisée).
+  final bool activeToday;
+
+  /// Couleur d'accent du métier actif.
+  final Color accent;
+
   @override
   Widget build(BuildContext context) {
     return GradientHeader(
+      color: accent,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -150,6 +178,11 @@ class _Header extends StatelessWidget {
                 value: '$streak',
                 color: context.scool.streakFlame,
                 onSurface: true,
+                countUp: true,
+                // Flamme vivante quand la série est sécurisée aujourd'hui,
+                // grisée tant qu'aucune activité du jour (série en danger).
+                pulse: streak > 0 && activeToday,
+                dimmed: streak > 0 && !activeToday,
               ),
               const SizedBox(width: AppSpacing.sm),
               StatPill(
@@ -164,10 +197,59 @@ class _Header extends StatelessWidget {
                 value: '$xp',
                 color: context.scool.xpGold,
                 onSurface: true,
+                countUp: true,
               ),
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Apparition en cascade : glissement montant + fondu, décalé de 60 ms par
+/// carte pour donner du rythme à l'arrivée sur l'accueil.
+class _Staggered extends StatefulWidget {
+  const _Staggered({required this.index, required this.child});
+
+  final int index;
+  final Widget child;
+
+  @override
+  State<_Staggered> createState() => _StaggeredState();
+}
+
+class _StaggeredState extends State<_Staggered>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 380),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(Duration(milliseconds: 60 * widget.index), () {
+      if (mounted) _controller.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final curved =
+        CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic);
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: Tween<Offset>(begin: const Offset(0, 0.10), end: Offset.zero)
+            .animate(curved),
+        child: widget.child,
       ),
     );
   }
@@ -186,15 +268,7 @@ class _ContinueCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 350),
-      curve: Curves.easeOutBack,
-      builder: (context, t, child) => Transform.scale(
-        scale: 0.96 + 0.04 * t.clamp(0, 1),
-        child: Opacity(opacity: t.clamp(0, 1), child: child),
-      ),
-      child: ScoolCard(
+    return ScoolCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -239,7 +313,6 @@ class _ContinueCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
     );
   }
 }

@@ -7,7 +7,19 @@
 
 - **Nom projet** : ScoolFree — « Le Duolingo des métiers IT »
 - **Phase courante** : **Pré-publication**. Audit complet réalisé le 2026-07-04 : code des Phases 0→3 livré **et vérifié** ; Phases 4-6 partielles (voir tableau). Prochaine grande étape : **campagne de tests** (`docs/test-plan.md`) puis **1re mise en ligne**.
-- **Dernière mise à jour** : 2026-07-04
+- **Dernière mise à jour** : 2026-07-16
+
+## Améliorations visuelles (2026-07-16)
+
+4 packs UI livrés en mode AUTONOME, **zéro dépendance ajoutée** (détail : ADR-012) :
+compteurs animés + confettis + haptique différenciée + flamme de série vivante (quiz/accueil) ;
+parcours « carte de jeu » (tronçons de chemin entre nœuds, bulle COMMENCER flottante,
+auto-scroll vers le module courant, bannières en dégradé) ; squelettes shimmer sur 7 écrans +
+transitions de pages communes + cascade des cartes d'accueil ; couleur d'accent par métier
+(en-tête accueil + catalogue) et mascotte contextuelle (encouragement/endormie).
+Nouveaux widgets partagés : `count_up.dart`, `confetti_burst.dart`, `skeleton.dart`.
+Vérifié : `flutter analyze` 0 issue, **104 tests verts**. À contrôler visuellement sur
+appareil lors de la campagne de tests (`docs/test-plan.md`).
 - **Santé** : 🟢 OK — **vérifié le 2026-07-04** : `flutter analyze` **0 issue** ; **69 tests unitaires verts** ; **build APK debug OK** (~91 s, loopback Gradle résolu) ; **contenu Supabase chargé & lisible** (REST : 1040 questions, 70 leçons, 2 professions) ; **Edge Function `delete-account` déployée** (ACTIVE v1). **Tests appareil §4 bien avancés** (2026-07-04, user) : auth email, onboarding, parcours/quiz, cœurs, gamification, glossaire/profil/paramètres OK. Restent AVANT mise en ligne : finir §4 (Google login en release, notifications, monétisation sandbox, hors-ligne, RGPD), §5 sécurité, §6 store + comptes/consoles (RevenueCat, AdMob, Play, légal).
 - **Prochaine action** : dérouler `docs/test-plan.md` (tests avant publication). La mise en ligne elle-même sera pilotée avec l'utilisateur (comptes/consoles = `docs/manual-tasks.md`).
 

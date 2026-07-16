@@ -5,6 +5,43 @@
 
 ---
 
+## ADR-012 — Améliorations visuelles « juice » sans nouvelle dépendance
+
+- **Date** : 2026-07-16
+- **Statut** : Accepté
+- **Décideur** : Claude (rôle : mobile-ui-designer). Déclencheur : demande utilisateur
+  d'améliorations visuelles, mode AUTONOME.
+- **Contexte** : l'app avait une base visuelle solide (thème custom, mascotte, chemin zigzag)
+  mais des spinners génériques, peu de célébration à la réussite et un parcours sans lien
+  visuel entre les nœuds.
+- **Décision** : 4 packs livrés **sans aucune dépendance ajoutée** (tout en Flutter natif :
+  CustomPainter, AnimationController, ShaderMask) :
+  1. **Juice gamification** — compteurs animés (`CountUp`/`CountUpText`), confettis maison
+     (`ConfettiBurst`, CustomPainter balistique), haptique différenciée (léger/correct,
+     fort/erreur, célébration fin de quiz), flamme de série pulsante (grisée si aucune
+     activité du jour), badges du résultat en cascade (`_PopIn`).
+  2. **Parcours carte de jeu** — tronçons de chemin entre nœuds (`_PathConnector`, plein si
+     conquis / pointillé sinon), bulle « COMMENCER » flottante sur le nœud courant
+     (réutilise la chaîne l10n `parcoursStart`), auto-scroll vers le module courant
+     (`Scrollable.ensureVisible`, alignement 0.35), bannières de niveau en dégradé.
+  3. **Chargements & transitions** — shimmer maison (`Shimmer`/`SkeletonBox`/`SkeletonCards`/
+     `SkeletonPath`) remplaçant les `CircularProgressIndicator` de 7 écrans (parcours,
+     catalogue, leçon, quiz, glossaire, défi, profil public) ; transition commune
+     slide+fade (`_slideFadePage`) sur les 12 routes plein écran ; cartes de l'accueil en
+     cascade (60 ms/carte).
+  4. **Finitions** — couleur d'accent **par métier** (`ProfessionMeta.color` +
+     `professionColor`) appliquée à l'en-tête d'accueil (`GradientHeader.color`) et aux
+     cartes du catalogue ; mascotte contextuelle (encouragement après 2 erreurs consécutives
+     dans le panneau de feedback, endormie sur l'état vide du parcours). Le splash était déjà
+     animé (aucun changement).
+- **Alternatives écartées** : packages `confetti`/`shimmer`/`countup` (3 dépendances de plus
+  pour ~100 lignes de code maison chacune) ; ligne de chemin globale en un seul CustomPainter
+  au-dessus de la liste (fragile : hauteurs de nœuds variables selon les titres) — les
+  tronçons entre nœuds sont déterministes et robustes.
+- **Conséquences** : `flutter analyze` 0 issue ; 104 tests verts ; aucun changement d'API
+  publique hors ajouts optionnels (`StatPill.countUp/pulse/dimmed`, `FeedbackPanel.encourage`,
+  `GradientHeader.color`, `ProfessionMeta.color` requis mais catalogue interne).
+
 ## ADR-011 — Isolation par compte du cache local + backup Android désactivé
 
 - **Date** : 2026-07-08

@@ -8,6 +8,7 @@ import '../../../core/theme/theme_x.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../../shared/widgets/scool_card.dart';
+import '../../../shared/widgets/skeleton.dart';
 import '../application/challenge_controller.dart';
 import '../domain/weekly_challenge.dart';
 
@@ -91,8 +92,9 @@ class ChallengeScreen extends ConsumerWidget {
               const Spacer(),
               if (!done)
                 questionsAsync.when(
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
+                  // Squelette à la taille du bouton de lancement.
+                  loading: () => const Shimmer(
+                      child: SkeletonBox(height: 56, radius: AppRadius.md)),
                   error: (e, _) => PrimaryButton(
                     label: l10n.commonRetry,
                     onPressed: () => ref.invalidate(challengeQuestionsProvider),

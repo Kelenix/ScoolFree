@@ -6,6 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_x.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/skeleton.dart';
 import '../data/glossary_repository.dart';
 import '../domain/glossary_models.dart';
 import 'glossary_term_sheet.dart';
@@ -57,7 +58,7 @@ class _GlossaryScreenState extends ConsumerState<GlossaryScreen> {
           ),
           Expanded(
             child: glossaryAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => const SkeletonCards(count: 6, cardHeight: 64),
               error: (e, _) => Center(child: Text(l10n.commonError)),
               data: (terms) {
                 // 1) Recherche globale.

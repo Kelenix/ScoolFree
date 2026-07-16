@@ -7,6 +7,7 @@ import '../../../core/theme/theme_x.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../../shared/widgets/scool_progress_bar.dart';
+import '../../../shared/widgets/skeleton.dart';
 import '../../glossary/presentation/glossary_text.dart';
 import '../../progress/application/progress_controller.dart';
 import '../application/content_providers.dart';
@@ -61,7 +62,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     return Scaffold(
       body: SafeArea(
         child: lessonAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SkeletonCards(count: 3, cardHeight: 150),
           error: (e, _) => _Message(
             icon: Icons.error_outline,
             color: context.scool.danger,

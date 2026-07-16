@@ -7,6 +7,7 @@ import '../../../core/theme/theme_x.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_message_dialog.dart';
 import '../../../shared/widgets/scool_card.dart';
+import '../../../shared/widgets/skeleton.dart';
 import '../../offline/data/offline_pack_service.dart';
 import '../../premium/application/premium_controller.dart';
 import '../application/content_providers.dart';
@@ -68,7 +69,7 @@ class _CatalogueScreenState extends ConsumerState<CatalogueScreen> {
       appBar: AppBar(title: Text(l10n.catalogueTitle)),
       body: SafeArea(
         child: professionsAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SkeletonCards(count: 5, cardHeight: 92),
           error: (e, _) => Center(child: Text(l10n.commonError)),
           data: (professions) => ListView(
             padding: AppSpacing.screenPadding,
@@ -85,6 +86,7 @@ class _CatalogueScreenState extends ConsumerState<CatalogueScreen> {
                 _ProfessionCard(
                   name: p.name,
                   icon: professionIcon(p.slug),
+                  accent: professionColor(p.slug),
                   active: p.slug == active,
                   downloaded: downloaded.contains(p.slug),
                   downloading: _downloading.contains(p.slug),
@@ -110,6 +112,7 @@ class _ProfessionCard extends StatelessWidget {
   const _ProfessionCard({
     required this.name,
     required this.icon,
+    required this.accent,
     required this.active,
     required this.downloaded,
     required this.downloading,
@@ -119,6 +122,9 @@ class _ProfessionCard extends StatelessWidget {
 
   final String name;
   final IconData icon;
+
+  /// Couleur d'accent propre au métier (icône, surbrillance).
+  final Color accent;
   final bool active;
   final bool downloaded;
   final bool downloading;
@@ -128,7 +134,7 @@ class _ProfessionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final color = context.colors.primary;
+    final color = accent;
     return ScoolCard(
       onTap: onTap,
       background: active ? color.withValues(alpha: 0.10) : null,

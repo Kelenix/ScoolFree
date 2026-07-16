@@ -35,5 +35,5 @@ final dueReviewIdsProvider = Provider<List<String>>((ref) {
   final all = ref
       .watch(spacedRepetitionControllerProvider)
       .dueIds(DateTime.now());
-  return all.take(15).toList();
+  return all.take(6).toList();
 });

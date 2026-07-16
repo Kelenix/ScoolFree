@@ -11,14 +11,23 @@ class GradientHeader extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = const EdgeInsets.fromLTRB(20, 8, 20, 24),
+    this.color,
   });
 
   final Widget child;
   final EdgeInsets padding;
 
+  /// Couleur de base du dégradé (accent du métier actif) ; vert de marque par
+  /// défaut. La teinte foncée est dérivée automatiquement.
+  final Color? color;
+
   @override
   Widget build(BuildContext context) {
     final double statusBar = MediaQuery.of(context).padding.top;
+    final Color base = color ?? AppColors.primary;
+    final HSLColor hsl = HSLColor.fromColor(base);
+    final Color darkEnd =
+        hsl.withLightness((hsl.lightness - 0.10).clamp(0.0, 1.0)).toColor();
     return AnnotatedRegion<SystemUiOverlayStyle>(
       // Icônes de statut blanches sur le dégradé, SANS toucher à la barre de
       // navigation du bas (SystemUiOverlayStyle.light la forcerait en noir).
@@ -33,14 +42,15 @@ class GradientHeader extends StatelessWidget {
       child: Container(
         width: double.infinity,
         padding: padding.copyWith(top: padding.top + statusBar),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [AppColors.primary, Color(0xFF46A302)],
+            colors: [base, darkEnd],
           ),
-          borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
-          boxShadow: [
+          borderRadius:
+              const BorderRadius.vertical(bottom: Radius.circular(28)),
+          boxShadow: const [
             BoxShadow(
               color: Color(0x33000000),
               blurRadius: 12,

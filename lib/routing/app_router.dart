@@ -45,6 +45,31 @@ Session? _safeSession() {
   }
 }
 
+/// Transition commune des écrans plein écran : glissement montant + fondu,
+/// cohérente sur toute l'app (plus douce que le défaut Material).
+CustomTransitionPage<void> _slideFadePage(GoRouterState state, Widget child) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: const Duration(milliseconds: 280),
+    reverseTransitionDuration: const Duration(milliseconds: 220),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      final curved =
+          CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
+      return FadeTransition(
+        opacity: curved,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.06),
+            end: Offset.zero,
+          ).animate(curved),
+          child: child,
+        ),
+      );
+    },
+  );
+}
+
 /// Fournit le routeur applicatif (go_router) avec gardes d'authentification.
 ///
 /// - Non connecté → redirigé vers `/sign-in` (sauf sur les écrans d'auth).
@@ -122,78 +147,99 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/module/:id',
         name: 'module',
-        builder: (context, state) => LessonScreen(
-          moduleId: state.pathParameters['id']!,
-          moduleTitle: (state.extra as ModuleInfo?)?.title,
+        pageBuilder: (context, state) => _slideFadePage(
+          state,
+          LessonScreen(
+            moduleId: state.pathParameters['id']!,
+            moduleTitle: (state.extra as ModuleInfo?)?.title,
+          ),
         ),
       ),
       GoRoute(
         path: '/module/:id/quiz',
         name: 'quiz',
-        builder: (context, state) => QuizScreen(
-          moduleId: state.pathParameters['id']!,
-          moduleTitle: (state.extra as ModuleInfo?)?.title,
+        pageBuilder: (context, state) => _slideFadePage(
+          state,
+          QuizScreen(
+            moduleId: state.pathParameters['id']!,
+            moduleTitle: (state.extra as ModuleInfo?)?.title,
+          ),
         ),
       ),
       GoRoute(
         path: '/review',
         name: 'review',
-        builder: (context, state) =>
-            QuizScreen(reviewQuestionIds: ref.read(dueReviewIdsProvider)),
+        pageBuilder: (context, state) => _slideFadePage(
+          state,
+          QuizScreen(reviewQuestionIds: ref.read(dueReviewIdsProvider)),
+        ),
       ),
       GoRoute(
         path: '/challenge',
         name: 'challenge',
-        builder: (context, state) => const ChallengeScreen(),
+        pageBuilder: (context, state) =>
+            _slideFadePage(state, const ChallengeScreen()),
       ),
       GoRoute(
         path: '/league',
         name: 'league',
-        builder: (context, state) => const LeagueScreen(),
+        pageBuilder: (context, state) =>
+            _slideFadePage(state, const LeagueScreen()),
       ),
       GoRoute(
         path: '/premium',
         name: 'premium',
-        builder: (context, state) => const PaywallScreen(),
+        pageBuilder: (context, state) =>
+            _slideFadePage(state, const PaywallScreen()),
       ),
       GoRoute(
         path: '/catalogue',
         name: 'catalogue',
-        builder: (context, state) => const CatalogueScreen(),
+        pageBuilder: (context, state) =>
+            _slideFadePage(state, const CatalogueScreen()),
       ),
       GoRoute(
         path: '/referral',
         name: 'referral',
-        builder: (context, state) => const ReferralScreen(),
+        pageBuilder: (context, state) =>
+            _slideFadePage(state, const ReferralScreen()),
       ),
       GoRoute(
         path: '/challenge/quiz',
         name: 'challengeQuiz',
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final (questions, weekKey) =
               state.extra as (List<QuizQuestion>, String);
-          return QuizScreen(
-            preloadedQuestions: questions,
-            challengeWeekKey: weekKey,
+          return _slideFadePage(
+            state,
+            QuizScreen(
+              preloadedQuestions: questions,
+              challengeWeekKey: weekKey,
+            ),
           );
         },
       ),
       GoRoute(
         path: '/settings',
         name: 'settings',
-        builder: (context, state) => const SettingsScreen(),
+        pageBuilder: (context, state) =>
+            _slideFadePage(state, const SettingsScreen()),
       ),
       GoRoute(
         path: '/u/:code',
         name: 'publicProfile',
-        builder: (context, state) =>
-            PublicProfileScreen(code: state.pathParameters['code']!),
+        pageBuilder: (context, state) => _slideFadePage(
+          state,
+          PublicProfileScreen(code: state.pathParameters['code']!),
+        ),
       ),
       GoRoute(
         path: '/legal/:kind',
         name: 'legal',
-        builder: (context, state) =>
-            LegalScreen(kind: state.pathParameters['kind']!),
+        pageBuilder: (context, state) => _slideFadePage(
+          state,
+          LegalScreen(kind: state.pathParameters['kind']!),
+        ),
       ),
       // --- Coquille avec barre de navigation basse (onglets à état conservé) ---
       StatefulShellRoute.indexedStack(

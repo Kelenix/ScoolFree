@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_x.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../shared/widgets/mascot.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../domain/quiz_models.dart';
 
@@ -14,11 +15,15 @@ class FeedbackPanel extends StatelessWidget {
     required this.result,
     required this.onContinue,
     this.isPremium = true,
+    this.encourage = false,
     this.onUpgrade,
   });
 
   final AnswerResult result;
   final VoidCallback onContinue;
+
+  /// Affiche la mascotte d'encouragement (série d'erreurs en cours).
+  final bool encourage;
 
   /// Gratuit : l'explication détaillée est réservée au Premium (INTAKE 1.6).
   final bool isPremium;
@@ -62,10 +67,14 @@ class FeedbackPanel extends StatelessWidget {
                 Icon(ok ? Icons.check_circle_rounded : Icons.cancel_rounded,
                     color: accent, size: 30),
                 const SizedBox(width: AppSpacing.sm),
-                Text(
-                  ok ? l10n.quizCorrect : l10n.quizIncorrect,
-                  style: context.text.titleLarge?.copyWith(color: accent),
+                Expanded(
+                  child: Text(
+                    ok ? l10n.quizCorrect : l10n.quizIncorrect,
+                    style: context.text.titleLarge?.copyWith(color: accent),
+                  ),
                 ),
+                if (!ok && encourage)
+                  const Mascot(MascotPose.encourage, height: 56),
               ],
             ),
             if (detail != null && detail.isNotEmpty) ...[

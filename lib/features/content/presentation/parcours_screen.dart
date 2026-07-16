@@ -14,8 +14,10 @@ import '../../../shared/widgets/app_illustration.dart';
 import '../../../shared/widgets/app_message_dialog.dart';
 import '../../../shared/widgets/mascot.dart';
 import '../../../shared/widgets/primary_button.dart';
+import '../../../shared/widgets/skeleton.dart';
 import '../application/content_providers.dart';
 import '../domain/content_models.dart';
+import '../domain/professions_catalog.dart';
 import 'module_start_sheet.dart';
 
 /// État d'un nœud du parcours.
@@ -56,21 +58,21 @@ class ParcoursScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final parcoursAsync = ref.watch(parcoursProvider);
+    final professionSlug = ref.watch(activeProfessionProvider);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.parcoursTitle),
-        actions: [
-          IconButton(
-            tooltip: l10n.catalogueSwitch,
-            icon: const Icon(Icons.swap_horiz_rounded),
-            onPressed: () => context.pushNamed('catalogue'),
-          ),
-        ],
+        // Le titre EST le sélecteur de métier : nom visible + flèche, tactile.
+        title: _ProfessionSwitcher(
+          name: professionDisplayName(professionSlug),
+          icon: professionIcon(professionSlug),
+          tooltip: l10n.catalogueSwitch,
+          onTap: () => context.pushNamed('catalogue'),
+        ),
       ),
       body: SafeArea(
         child: parcoursAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SkeletonPath(),
           error: (e, _) => _ErrorState(
             message: l10n.commonError,
             onRetry: () => ref.invalidate(parcoursProvider),
@@ -97,6 +99,66 @@ class ParcoursScreen extends ConsumerWidget {
   }
 }
 
+/// Sélecteur de métier de la barre du parcours : pastille bien visible avec
+/// l'icône et le **nom du métier actif** + flèche, qui ouvre le catalogue.
+class _ProfessionSwitcher extends StatelessWidget {
+  const _ProfessionSwitcher({
+    required this.name,
+    required this.icon,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  final String name;
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: context.colors.primary.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          child: Container(
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.md, vertical: 6),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadius.pill),
+              border: Border.all(
+                  color: context.colors.primary.withValues(alpha: 0.4),
+                  width: 2),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 20, color: context.colors.primary),
+                const SizedBox(width: AppSpacing.sm),
+                Flexible(
+                  child: Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.text.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.xs),
+                Icon(Icons.expand_more_rounded,
+                    size: 22, color: context.scool.textMuted),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Premier module non terminé (dans l'ordre) → nœud « en cours ».
 String? _firstUncompleted(Parcours parcours, Set<String> completed) {
   for (final level in parcours.levels) {
@@ -107,7 +169,7 @@ String? _firstUncompleted(Parcours parcours, Set<String> completed) {
   return null;
 }
 
-class _PathView extends StatelessWidget {
+class _PathView extends StatefulWidget {
   const _PathView({
     required this.parcours,
     required this.l10n,
@@ -123,20 +185,46 @@ class _PathView extends StatelessWidget {
   final bool isPremium;
 
   @override
+  State<_PathView> createState() => _PathViewState();
+}
+
+class _PathViewState extends State<_PathView> {
+  /// Clé posée sur le nœud « en cours » pour le défilement automatique.
+  final GlobalKey _currentKey = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    // À l'ouverture, amène le module en cours dans le tiers haut de l'écran.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _currentKey.currentContext;
+      if (ctx != null) {
+        Scrollable.ensureVisible(
+          ctx,
+          alignment: 0.35,
+          duration: const Duration(milliseconds: 600),
+          curve: Curves.easeInOutCubic,
+        );
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.only(bottom: AppSpacing.xxxl),
       children: [
-        for (final level in parcours.levels)
+        for (final level in widget.parcours.levels)
           if (level.modules.isNotEmpty)
             _LevelSection(
               level: level,
               color: _levelColor(context, level.code),
-              l10n: l10n,
-              completed: completed,
-              currentId: currentId,
+              l10n: widget.l10n,
+              completed: widget.completed,
+              currentId: widget.currentId,
+              currentKey: _currentKey,
               // Gratuit : seuls les modules Débutant sont accessibles (INTAKE 3.1).
-              locked: level.code != 'debutant' && !isPremium,
+              locked: level.code != 'debutant' && !widget.isPremium,
             ),
       ],
     );
@@ -152,6 +240,7 @@ class _LevelSection extends StatelessWidget {
     required this.l10n,
     required this.completed,
     required this.currentId,
+    required this.currentKey,
     required this.locked,
   });
 
@@ -160,6 +249,7 @@ class _LevelSection extends StatelessWidget {
   final AppLocalizations l10n;
   final Set<String> completed;
   final String? currentId;
+  final GlobalKey currentKey;
   final bool locked;
 
   NodeStatus _statusOf(ModuleInfo m) {
@@ -185,23 +275,34 @@ class _LevelSection extends StatelessWidget {
           const SizedBox(height: AppSpacing.xl),
           for (int i = 0; i < level.modules.length; i++) ...[
             _PathNode(
+              key: level.modules[i].id == currentId ? currentKey : null,
               module: level.modules[i],
               index: i,
               color: color,
               status: _statusOf(level.modules[i]),
               locked: locked,
             ),
-            // Décorations ludiques entre les nœuds (coffre / mascotte robot).
-            if ((i + 1) % 3 == 0 && i != level.modules.length - 1)
-              _PathDeco(
-                index: i,
-                icon: (i ~/ 3).isEven
-                    ? Icons.redeem_rounded
-                    : Icons.smart_toy_rounded,
+            if (i != level.modules.length - 1) ...[
+              // Tronçon de chemin reliant ce nœud au suivant : plein aux
+              // couleurs du niveau une fois le module terminé, pointillé sinon.
+              _PathConnector(
+                fromDx: math.sin(i * 0.9) * 0.55,
+                toDx: math.sin((i + 1) * 0.9) * 0.55,
                 color: color,
-                unlocked: !locked &&
-                    completed.contains(level.modules[i].id),
+                reached: !locked && completed.contains(level.modules[i].id),
               ),
+              // Décorations ludiques entre les nœuds (coffre / mascotte robot).
+              if ((i + 1) % 3 == 0)
+                _PathDeco(
+                  index: i,
+                  icon: (i ~/ 3).isEven
+                      ? Icons.redeem_rounded
+                      : Icons.smart_toy_rounded,
+                  color: color,
+                  unlocked: !locked &&
+                      completed.contains(level.modules[i].id),
+                ),
+            ],
           ],
           // Trophée de fin de niveau (s'illumine quand tout est terminé).
           _LevelTrophy(
@@ -213,6 +314,99 @@ class _LevelSection extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Tronçon de chemin entre deux nœuds : courbe douce d'un centre de nœud à
+/// l'autre. Plein et coloré quand le tronçon est « conquis » (module précédent
+/// terminé), pointillé et neutre sinon.
+class _PathConnector extends StatelessWidget {
+  const _PathConnector({
+    required this.fromDx,
+    required this.toDx,
+    required this.color,
+    required this.reached,
+  });
+
+  /// Alignements horizontaux (-1..1) des nœuds de départ et d'arrivée.
+  final double fromDx;
+  final double toDx;
+  final Color color;
+  final bool reached;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 34,
+      width: double.infinity,
+      child: CustomPaint(
+        painter: _ConnectorPainter(
+          fromDx: fromDx,
+          toDx: toDx,
+          color: reached
+              ? color.withValues(alpha: 0.55)
+              : context.scool.border,
+          dashed: !reached,
+        ),
+      ),
+    );
+  }
+}
+
+class _ConnectorPainter extends CustomPainter {
+  const _ConnectorPainter({
+    required this.fromDx,
+    required this.toDx,
+    required this.color,
+    required this.dashed,
+  });
+
+  final double fromDx;
+  final double toDx;
+  final Color color;
+  final bool dashed;
+
+  /// Largeur du bloc d'un nœud (bouton + titre) : sert à convertir
+  /// l'alignement (-1..1) en position x du centre du nœud.
+  static const double _nodeWidth = 140;
+
+  double _centerX(double dx, double width) =>
+      (width - _nodeWidth) / 2 * (1 + dx) + _nodeWidth / 2;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
+
+    final x1 = _centerX(fromDx, size.width);
+    final x2 = _centerX(toDx, size.width);
+    // Déborde légèrement en haut/bas pour toucher visuellement les nœuds.
+    final path = Path()
+      ..moveTo(x1, -10)
+      ..cubicTo(x1, size.height * 0.55, x2, size.height * 0.45, x2,
+          size.height + 10);
+
+    if (!dashed) {
+      canvas.drawPath(path, paint);
+      return;
+    }
+    for (final metric in path.computeMetrics()) {
+      double d = 0;
+      while (d < metric.length) {
+        canvas.drawPath(metric.extractPath(d, d + 7), paint);
+        d += 15;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ConnectorPainter oldDelegate) =>
+      oldDelegate.fromDx != fromDx ||
+      oldDelegate.toDx != toDx ||
+      oldDelegate.color != color ||
+      oldDelegate.dashed != dashed;
 }
 
 /// Élément décoratif non interactif du chemin (coffre de récompense, mascotte).
@@ -317,7 +511,18 @@ class _LevelBanner extends StatelessWidget {
       padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.lg, vertical: AppSpacing.md),
       decoration: BoxDecoration(
-        color: color,
+        // Dégradé de la couleur du niveau pour un relief plus vivant.
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            color,
+            HSLColor.fromColor(color)
+                .withLightness(
+                    (HSLColor.fromColor(color).lightness - 0.12).clamp(0.0, 1.0))
+                .toColor(),
+          ],
+        ),
         borderRadius: AppRadius.card,
         boxShadow: [
           BoxShadow(
@@ -365,6 +570,7 @@ class _LevelBanner extends StatelessWidget {
 /// avec le numéro du module et son titre dessous.
 class _PathNode extends StatelessWidget {
   const _PathNode({
+    super.key,
     required this.module,
     required this.index,
     required this.color,
@@ -395,6 +601,12 @@ class _PathNode extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            // Bulle « Commencer » flottante au-dessus du module en cours.
+            if (status == NodeStatus.current && !locked)
+              _StartBubble(
+                label: AppLocalizations.of(context).parcoursStart,
+                color: color,
+              ),
             _NodeButton(
               number: module.sortOrder,
               base: base,
@@ -432,6 +644,86 @@ class _PathNode extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Bulle « Commencer » qui flotte doucement au-dessus du nœud en cours,
+/// avec sa petite flèche vers le bas (façon Duolingo).
+class _StartBubble extends StatefulWidget {
+  const _StartBubble({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  State<_StartBubble> createState() => _StartBubbleState();
+}
+
+class _StartBubbleState extends State<_StartBubble>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Color surface = context.theme.cardTheme.color ?? Colors.white;
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) => Transform.translate(
+        offset: Offset(0, -4 * Curves.easeInOut.transform(_controller.value)),
+        child: child,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+            decoration: BoxDecoration(
+              color: surface,
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              border: Border.all(color: context.scool.border, width: 2),
+            ),
+            child: Text(
+              widget.label.toUpperCase(),
+              style: context.text.labelLarge?.copyWith(color: widget.color),
+            ),
+          ),
+          // Petite flèche : carré bordé pivoté à 45°, rogné à sa moitié basse.
+          SizedBox(
+            width: 14,
+            height: 8,
+            child: ClipRect(
+              child: OverflowBox(
+                maxWidth: 14,
+                maxHeight: 14,
+                alignment: Alignment.topCenter,
+                child: Transform.rotate(
+                  angle: math.pi / 4,
+                  child: Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: surface,
+                      border: Border.all(color: context.scool.border, width: 2),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+        ],
       ),
     );
   }
@@ -562,7 +854,8 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const AppIllustration('empty_content', height: 140),
+            // Mascotte endormie : rien à apprendre ici pour l'instant.
+            const Mascot(MascotPose.sleep, height: 140),
             const SizedBox(height: AppSpacing.md),
             Text(message,
                 textAlign: TextAlign.center, style: context.text.bodyLarge),

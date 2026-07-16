@@ -5,6 +5,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_x.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/scool_card.dart';
+import '../../../shared/widgets/skeleton.dart';
 import '../../../shared/widgets/stat_pill.dart';
 import '../../badges/domain/badge.dart';
 import '../../progress/domain/rank.dart';
@@ -30,7 +31,7 @@ class PublicProfileScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.publicProfileTitle)),
       body: SafeArea(
         child: async.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SkeletonCards(count: 3, cardHeight: 120),
           error: (_, _) => _NotAvailable(l10n: l10n),
           data: (profile) => profile == null
               ? _NotAvailable(l10n: l10n)

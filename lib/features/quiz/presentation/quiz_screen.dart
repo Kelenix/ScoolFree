@@ -22,6 +22,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_message_dialog.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../../shared/widgets/scool_progress_bar.dart';
+import '../../../shared/widgets/skeleton.dart';
 import '../data/quiz_repository.dart';
 import '../domain/quiz_models.dart';
 import 'widgets/choice_question_view.dart';
@@ -66,6 +67,10 @@ class QuizScreen extends ConsumerStatefulWidget {
 }
 
 class _QuizScreenState extends ConsumerState<QuizScreen> {
+  /// Taille maximale d'un quiz de module : sessions courtes et motivantes.
+  /// Les questions non tirées restent disponibles (rejoue, révisions).
+  static const int _maxQuestions = 6;
+
   List<QuizQuestion>? _questions;
   Object? _error;
   bool _loading = true;
@@ -75,6 +80,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
   AnswerResult? _result;
   bool _checking = false;
   int _correct = 0;
+  int _wrongStreak = 0;
   bool _finished = false;
   late final DateTime _startedAt;
   List<ScoolBadge> _newBadges = const [];
@@ -113,7 +119,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       final q = widget.preloadedQuestions ??
           (widget.isReview
               ? await repo.getQuestionsByIds(widget.reviewQuestionIds!)
-              : await repo.getModuleQuiz(widget.moduleId!));
+              : _sample(await repo.getModuleQuiz(widget.moduleId!)));
       setState(() {
         _questions = q;
         _loading = false;
@@ -126,6 +132,16 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
     }
   }
 
+  /// Tire au plus [_maxQuestions] questions du module, **au hasard** mais en
+  /// conservant l'ordre pédagogique d'origine : chaque session est courte et
+  /// deux passages sur le même module ne montrent pas les mêmes questions.
+  List<QuizQuestion> _sample(List<QuizQuestion> all) {
+    if (all.length <= _maxQuestions) return all;
+    final indices = List<int>.generate(all.length, (i) => i)..shuffle();
+    final kept = indices.take(_maxQuestions).toList()..sort();
+    return [for (final i in kept) all[i]];
+  }
+
   Future<void> _check() async {
     final question = _questions![_index];
     setState(() => _checking = true);
@@ -133,14 +149,18 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       final res = await ref
           .read(quizRepositoryProvider)
           .checkAnswer(question.id, _draft!);
-      unawaited(HapticFeedback.mediumImpact());
+      // Haptique différenciée : léger si correct, marqué si erreur.
+      unawaited(
+          res.correct ? HapticFeedback.lightImpact() : HapticFeedback.heavyImpact());
       // Répétition espacée : planifie la prochaine révision de cette question.
       ref
           .read(spacedRepetitionControllerProvider.notifier)
           .record(question.id, res.correct);
       if (res.correct) {
         _correct++;
+        _wrongStreak = 0;
       } else {
+        _wrongStreak++;
         ref.read(heartsControllerProvider.notifier).loseHeart();
       }
       setState(() {
@@ -181,6 +201,8 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             .read(challengeControllerProvider.notifier)
             .markCompleted(widget.challengeWeekKey!);
       }
+      // Vibration de célébration à l'arrivée sur l'écran de résultat.
+      unawaited(HapticFeedback.heavyImpact());
       setState(() => _finished = true);
       return;
     }
@@ -206,7 +228,26 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
 
   Widget _buildBody(AppLocalizations l10n, HeartsState hearts) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator());
+      // Squelette « question + réponses » le temps du chargement.
+      return Shimmer(
+        child: ListView(
+          padding: AppSpacing.screenPadding,
+          physics: const NeverScrollableScrollPhysics(),
+          children: const [
+            SkeletonBox(height: 22, width: 250),
+            SizedBox(height: AppSpacing.sm),
+            SkeletonBox(height: 22, width: 170),
+            SizedBox(height: AppSpacing.xl),
+            SkeletonBox(height: 60),
+            SizedBox(height: AppSpacing.md),
+            SkeletonBox(height: 60),
+            SizedBox(height: AppSpacing.md),
+            SkeletonBox(height: 60),
+            SizedBox(height: AppSpacing.md),
+            SkeletonBox(height: 60),
+          ],
+        ),
+      );
     }
     if (_error != null) {
       return _CenteredMessage(
@@ -262,6 +303,8 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
           FeedbackPanel(
             result: _result!,
             isPremium: ref.watch(premiumProvider),
+            // Mascotte d'encouragement après 2 erreurs consécutives.
+            encourage: _wrongStreak >= 2,
             onUpgrade: () => context.pushNamed('premium'),
             onContinue: _next,
           ),

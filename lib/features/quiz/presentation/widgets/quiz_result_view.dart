@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_x.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../shared/widgets/confetti_burst.dart';
+import '../../../../shared/widgets/count_up.dart';
 import '../../../../shared/widgets/mascot.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../badges/domain/badge.dart';
@@ -29,8 +31,13 @@ class QuizResultView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final bool goodScore = total > 0 && correct / total >= 0.6;
     return SafeArea(
-      child: Padding(
+      child: Stack(
+        children: [
+          // Confettis plein écran derrière le contenu quand le score est bon.
+          if (goodScore) const Positioned.fill(child: ConfettiBurst()),
+          Padding(
         padding: AppSpacing.screenPadding,
         child: Column(
           children: [
@@ -43,9 +50,7 @@ class QuizResultView extends StatelessWidget {
                   Transform.scale(scale: t.clamp(0, 1.2), child: child),
               // Mascotte : trophée si bon score, encouragement sinon.
               child: Mascot(
-                total > 0 && correct / total >= 0.6
-                    ? MascotPose.trophy
-                    : MascotPose.encourage,
+                goodScore ? MascotPose.trophy : MascotPose.encourage,
                 height: 150,
               ),
             ),
@@ -60,16 +65,27 @@ class QuizResultView extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _ResultBadge(
-                  icon: Icons.check_circle_rounded,
-                  color: context.scool.success,
-                  label: l10n.quizScoreLabel(correct, total),
+                _PopIn(
+                  delayMs: 250,
+                  child: _ResultBadge(
+                    icon: Icons.check_circle_rounded,
+                    color: context.scool.success,
+                    label: l10n.quizScoreLabel(correct, total),
+                  ),
                 ),
                 const SizedBox(width: AppSpacing.md),
-                _ResultBadge(
-                  icon: Icons.bolt,
-                  color: context.scool.xpGold,
-                  label: l10n.quizXpEarned(xp),
+                _PopIn(
+                  delayMs: 500,
+                  // XP qui « comptent » vers le haut, effet récompense.
+                  child: CountUp(
+                    value: xp,
+                    duration: const Duration(milliseconds: 1200),
+                    builder: (context, v) => _ResultBadge(
+                      icon: Icons.bolt,
+                      color: context.scool.xpGold,
+                      label: l10n.quizXpEarned(v),
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -83,8 +99,10 @@ class QuizResultView extends StatelessWidget {
                 alignment: WrapAlignment.center,
                 spacing: AppSpacing.lg,
                 children: [
-                  for (final b in newBadges)
-                    Column(
+                  for (final (i, b) in newBadges.indexed)
+                    _PopIn(
+                      delayMs: 700 + i * 180,
+                      child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Container(
@@ -107,6 +125,7 @@ class QuizResultView extends StatelessWidget {
                                   ?.copyWith(fontWeight: FontWeight.w700)),
                         ),
                       ],
+                      ),
                     ),
                 ],
               ),
@@ -131,7 +150,49 @@ class QuizResultView extends StatelessWidget {
             PrimaryButton(label: l10n.quizFinish, onPressed: onFinish),
           ],
         ),
+          ),
+        ],
       ),
+    );
+  }
+}
+
+/// Apparition différée avec rebond (cascade des éléments de résultat).
+class _PopIn extends StatefulWidget {
+  const _PopIn({required this.child, this.delayMs = 0});
+  final Widget child;
+  final int delayMs;
+
+  @override
+  State<_PopIn> createState() => _PopInState();
+}
+
+class _PopInState extends State<_PopIn> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 450),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(Duration(milliseconds: widget.delayMs), () {
+      if (mounted) _controller.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = CurvedAnimation(parent: _controller, curve: Curves.easeOutBack);
+    return FadeTransition(
+      opacity: CurvedAnimation(parent: _controller, curve: Curves.easeOut),
+      child: ScaleTransition(scale: scale, child: widget.child),
     );
   }
 }

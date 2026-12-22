@@ -1,4 +1,4 @@
-# CLAUDE.md — <Nom du projet> (Application MOBILE)
+# CLAUDE.md — ScoolFree (Application MOBILE)
 
 > Ce projet est construit avec le système de skills **AI Delivery Team**.
 > 👉 Copie ce fichier à la racine de ton projet mobile (il garde le nom `CLAUDE.md`).

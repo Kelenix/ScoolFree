@@ -7,8 +7,12 @@
 ### Apprends les métiers de l'informatique en t'amusant, comme un jeu. 🎮
 
 [![Version](https://img.shields.io/badge/version-1.0.1-58CC02)](#)
-[![Android](https://img.shields.io/badge/Disponible%20sur-Android-3DDC84?logo=android&logoColor=white)](#)
+[![Android](https://img.shields.io/badge/Disponible%20sur-Android-3DDC84?logo=android&logoColor=white)](https://play.google.com/store/apps/details?id=com.scoolfree.scoolfree)
 [![Langue](https://img.shields.io/badge/langue-Fran%C3%A7ais-blue)](#)
+
+**[Télécharger sur Google Play](https://play.google.com/store/apps/details?id=com.scoolfree.scoolfree)**
+
+<img src="https://play-lh.googleusercontent.com/YPIpg4TD7RsRxKuJN_oMi3F4VAS69e6QaghuG7_vMgsHMcCGedA0QSBMX4bfAfuHe0sT9CtPbmvSsTgiZhw9zy0=w526" width="23%" alt="Capture de ScoolFree 1"> <img src="https://play-lh.googleusercontent.com/PyW7LcVuYQOlRyCIxzrLbqzuEYd1LoweEhFo-G6rZpPoC8rxaoa40BdwO1qHKyCVYzvbLZsEnU3JA-7moz1Onzc=w526" width="23%" alt="Capture de ScoolFree 2"> <img src="https://play-lh.googleusercontent.com/0uJj_PDr6b3oo82IyeTeVXOj8O63L9GzTD_pvTpNdU_VzZlINlEu1qvXEl4z9marN1WzKr41Aaz0awDDFrGRpCs=w526" width="23%" alt="Capture de ScoolFree 3"> <img src="https://play-lh.googleusercontent.com/Qjxu6JCUwUkCptXUpml1JYk4YTPQMyqwiNdQpOkUNOmwKa6jvVDXf5KAIG3jFE4WJFe0mMNVw80wj7jXd9WJWQ=w526" width="23%" alt="Capture de ScoolFree 4">
 
 </div>
 
@@ -180,3 +184,7 @@ flutter build appbundle --release --dart-define-from-file=env/prod.json
 **Fait avec ❤️ — apprends un métier de l'informatique, 5 minutes à la fois.**
 
 </div>
+
+## Licence
+
+© 2026 Djouaka Kelefack Lionel (Kelenix). Tous droits réservés, voir [LICENSE](LICENSE).
